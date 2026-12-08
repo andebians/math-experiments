@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent Domination versus Minimum Maximal Matching in Cubic Graphs (Archived)</title>
+</head>
+<body>
+<p><a href="../../index.html">Math Experiments</a></p>
+<h1>Independent Domination versus Minimum Maximal Matching in Cubic Graphs (Archived)</h1>
+<p>Experiment 006</p>
+<p><strong>The mathematical content was generated primarily by AI. It has not been independently reviewed by a human expert. Correctness and novelty claims remain provisional.</strong></p>
+<h2>Date</h2>
+<p>7 December 2026.</p>
+<h2>Original research question and reference</h2>
+<p>TxGraffiti Conjecture 3 in <a href="https://github.com/google-deepmind/formal-conjectures">google-deepmind/formal-conjectures</a> (Arxiv/2507.17780): for regular graphs, the independent domination number is at most the minimum size of a maximal matching.</p>
+<h2>Abstract</h2>
+<p>The conjecture had already been refuted by others, with cubic counterexamples on 48 and 50 vertices. We recomputed their invariants with two exact methods and confirmed them. For the question of the smallest counterexample, we reduced the only open case on 46 vertices to the minimum size of an unsatisfiable formula with clauses of size at most 3 and each literal occurring at most twice, with exactly one 2-clause. That size is unknown. Searches near the known examples found no smaller counterexample.</p>
+<h2>Verification status</h2>
+<ul>
+<li><strong>Classification:</strong> rediscovery and verification of prior art. The 46-vertex reduction is our own unreviewed work and remains unresolved.</li>
+<li>Exhaustive check that all connected cubic graphs up to 20 vertices and 4-regular graphs up to 14 vertices satisfy the inequality, in agreement with earlier work.</li>
+<li>Negative evidence: about 43,000 graphs in the 46-vertex case, all satisfying the inequality.</li>
+<li>Model: Claude Opus 5.5 (claude-opus-5-5) in Claude Code. The human researcher chose the problems, priorities, budgets and verification standards; the AI wrote the code, ran the computations and drafted the text. About 1&ndash;2 CPU-hours.</li>
+</ul>
+<h2>PDF</h2>
+<p>None. This is an archived project.</p>
+<h2>LaTeX source</h2>
+<p>None.</p>
+<h2>Code and proof files</h2>
+<p><a href="NOTES.md">NOTES.md</a>. Large search outputs (about 40 MB) are regenerable and are not included.</p>
+<ul>
+<li><a href="code/dom.c">code/dom.c</a></li>
+<li><a href="code/fsa.py">code/fsa.py</a></li>
+<li><a href="code/fsurg.py">code/fsurg.py</a></li>
+<li><a href="code/gupta.g6">code/gupta.g6</a></li>
+<li><a href="code/gupta.py">code/gupta.py</a></li>
+<li><a href="code/ilp.py">code/ilp.py</a></li>
+<li><a href="code/itest.c">code/itest.c</a></li>
+<li><a href="code/msa.c">code/msa.c</a></li>
+<li><a href="code/mucheck.py">code/mucheck.py</a></li>
+<li><a href="code/p48.g6">code/p48.g6</a></li>
+<li><a href="code/pitchford50.g6">code/pitchford50.g6</a></li>
+<li><a href="code/sa.py">code/sa.py</a></li>
+<li><a href="code/surgery.py">code/surgery.py</a></li>
+<li><a href="code/txg.c">code/txg.c</a></li>
+</ul>
+<h2>Related discussions</h2>
+<ul>
+<li>48-vertex counterexample: <a href="https://github.com/ipitchford/txgraffiti-order48-successor">ipitchford/txgraffiti-order48-successor</a></li>
+<li>50-vertex counterexample: <a href="https://github.com/ipitchford/txgraffiti-conjecture3-resolution">ipitchford/txgraffiti-conjecture3-resolution</a></li>
+</ul>
+<h2>Revision history</h2>
+<p>8 December 2026: first version.</p>
+<hr>
+<p><a href="../../index.html">Back to Math Experiments</a></p>
+</body>
+</html>

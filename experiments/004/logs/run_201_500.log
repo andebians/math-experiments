@@ -1,0 +1,75 @@
+{'om_classes': 9, 'groups': 21, 'om_classes_single_Lambda': 4, 'om_classes_multi_Lambda': 5, 'separated_by_t<=2': 4, 'separated_by_t<=3': 1}
+done 0s hits []
+{'om_classes': 32, 'groups': 77, 'om_classes_multi_Lambda': 23, 'separated_by_t<=2': 14, 'separated_by_t<=3': 9, 'om_classes_single_Lambda': 9}
+done 0s hits []
+{'om_classes': 28, 'groups': 114, 'om_classes_single_Lambda': 3, 'om_classes_multi_Lambda': 25, 'separated_by_t<=3': 14, 'separated_by_t<=2': 11}
+done 0s hits []
+{'om_classes': 37, 'groups': 86, 'om_classes_single_Lambda': 18, 'om_classes_multi_Lambda': 19, 'separated_by_t<=2': 16, 'separated_by_t<=3': 3}
+done 0s hits []
+{'om_classes': 2, 'groups': 5, 'om_classes_multi_Lambda': 2, 'separated_by_t<=2': 1, 'separated_by_t<=3': 1}
+done 0s hits []
+{'om_classes': 1, 'groups': 2, 'om_classes_single_Lambda': 1}
+done 0s hits []
+{'om_classes': 6, 'groups': 14, 'om_classes_single_Lambda': 2, 'om_classes_multi_Lambda': 4, 'separated_by_t<=2': 2, 'separated_by_t<=3': 2}
+done 0s hits []
+{'om_classes': 9, 'groups': 21, 'om_classes_single_Lambda': 4, 'om_classes_multi_Lambda': 5, 'separated_by_t<=2': 4, 'separated_by_t<=3': 1}
+done 0s hits []
+{'om_classes': 1, 'groups': 2, 'om_classes_single_Lambda': 1}
+done 0s hits []
+HIT order 288 groups (id, Lambda-class): [(610, 61936), (621, 726314)]
+{'om_classes': 172, 'groups': 677, 'om_classes_multi_Lambda': 149, 'separated_by_t<=4': 2, 'om_classes_single_Lambda': 23, 'separated_by_t<=3': 67, 'separated_by_t<=2': 78, 'separated_by_t<=6': 1}
+done 1s hits [(288, [(610, 61936), (621, 726314)])]
+{'om_classes': 3, 'groups': 6, 'om_classes_single_Lambda': 3}
+done 0s hits []
+{'om_classes': 2, 'groups': 4, 'om_classes_single_Lambda': 2}
+done 0s hits []
+{'om_classes': 5, 'groups': 13, 'om_classes_single_Lambda': 2, 'om_classes_multi_Lambda': 3, 'separated_by_t<=2': 2, 'separated_by_t<=3': 1}
+done 0s hits []
+{'om_classes': 162, 'groups': 1276, 'om_classes_single_Lambda': 25, 'om_classes_multi_Lambda': 137, 'separated_by_t<=3': 96, 'separated_by_t<=2': 41}
+done 3s hits []
+{'om_classes': 37, 'groups': 109, 'om_classes_multi_Lambda': 24, 'separated_by_t<=2': 14, 'separated_by_t<=3': 9, 'om_classes_single_Lambda': 13, 'separated_by_t<=4': 1}
+done 0s hits []
+{'om_classes': 33, 'groups': 83, 'om_classes_single_Lambda': 15, 'om_classes_multi_Lambda': 18, 'separated_by_t<=2': 13, 'separated_by_t<=3': 5}
+done 0s hits []
+{'om_classes': 1, 'groups': 2, 'om_classes_single_Lambda': 1}
+done 0s hits []
+{'om_classes': 3, 'groups': 7, 'om_classes_single_Lambda': 3}
+done 0s hits []
+{'om_classes': 28, 'groups': 114, 'om_classes_single_Lambda': 3, 'om_classes_multi_Lambda': 25, 'separated_by_t<=3': 14, 'separated_by_t<=2': 11}
+done 0s hits []
+{'om_classes': 1, 'groups': 2, 'om_classes_multi_Lambda': 1, 'separated_by_t<=2': 1}
+done 0s hits []
+{'om_classes': 5, 'groups': 13, 'om_classes_single_Lambda': 2, 'om_classes_multi_Lambda': 3, 'separated_by_t<=2': 2, 'separated_by_t<=3': 1}
+done 0s hits []
+{'om_classes': 1, 'groups': 2, 'om_classes_single_Lambda': 1}
+done 0s hits []
+{'om_classes': 16, 'groups': 38, 'om_classes_single_Lambda': 8, 'om_classes_multi_Lambda': 8, 'separated_by_t<=3': 4, 'separated_by_t<=2': 4}
+done 0s hits []
+{'om_classes': 622, 'groups': 17572, 'om_classes_multi_Lambda': 578, 'separated_by_t<=4': 11, 'om_classes_single_Lambda': 44, 'separated_by_t<=3': 359, 'separated_by_t<=2': 173, 'separated_by_t<=7': 30, 'separated_by_t<=6': 5}
+done 82s hits []
+{'om_classes': 1, 'groups': 2, 'om_classes_single_Lambda': 1}
+done 0s hits []
+{'om_classes': 47, 'groups': 116, 'om_classes_single_Lambda': 20, 'om_classes_multi_Lambda': 27, 'separated_by_t<=2': 21, 'separated_by_t<=3': 6}
+done 0s hits []
+{'om_classes': 38, 'groups': 142, 'om_classes_single_Lambda': 7, 'om_classes_multi_Lambda': 31, 'separated_by_t<=3': 18, 'separated_by_t<=2': 13}
+done 1s hits []
+HIT order 432 groups (id, Lambda-class): [(95, 565391), (96, 178493)]
+{'om_classes': 160, 'groups': 474, 'om_classes_single_Lambda': 47, 'om_classes_multi_Lambda': 113, 'separated_by_t<=2': 74, 'separated_by_t<=3': 38}
+done 2s hits [(432, [(95, 565391), (96, 178493)])]
+{'om_classes': 2, 'groups': 4, 'om_classes_single_Lambda': 2}
+done 0s hits []
+{'om_classes': 122, 'groups': 1055, 'om_classes_single_Lambda': 17, 'om_classes_multi_Lambda': 105, 'separated_by_t<=3': 72, 'separated_by_t<=2': 33}
+done 5s hits []
+{'om_classes': 9, 'groups': 21, 'om_classes_single_Lambda': 4, 'om_classes_multi_Lambda': 5, 'separated_by_t<=2': 4, 'separated_by_t<=3': 1}
+done 0s hits []
+{'om_classes': 197, 'groups': 803, 'om_classes_single_Lambda': 39, 'om_classes_multi_Lambda': 158, 'separated_by_t<=3': 77, 'separated_by_t<=2': 78, 'separated_by_t<=4': 1, 'separated_by_t<=6': 2}
+done 3s hits []
+HIT order 486 groups (id, Lambda-class): [(165, 692816), (166, 23487)]
+HIT order 486 groups (id, Lambda-class): [(105, 475036), (177, 664618), (238, 664618)]
+HIT order 486 groups (id, Lambda-class): [(103, 194719), (236, 13183)]
+{'om_classes': 30, 'groups': 178, 'om_classes_multi_Lambda': 25, 'separated_by_t<=7': 1, 'separated_by_t<=4': 5, 'separated_by_t<=2': 9, 'separated_by_t<=3': 7, 'om_classes_single_Lambda': 5}
+done 1s hits [(486, [(165, 692816), (166, 23487)]), (486, [(105, 475036), (177, 664618), (238, 664618)]), (486, [(103, 194719), (236, 13183)])]
+{'om_classes': 5, 'groups': 13, 'om_classes_single_Lambda': 2, 'om_classes_multi_Lambda': 3, 'separated_by_t<=2': 2, 'separated_by_t<=3': 1}
+done 0s hits []
+{'om_classes': 10, 'groups': 26, 'om_classes_multi_Lambda': 8, 'separated_by_t<=2': 4, 'separated_by_t<=3': 4, 'om_classes_single_Lambda': 2}
+done 0s hits []

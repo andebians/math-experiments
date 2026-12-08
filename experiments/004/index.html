@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Groups of Order 288 with Isomorphic Power-Map Digraphs but No Simultaneous Power-Preserving Bijection</title>
+</head>
+<body>
+<p><a href="../../index.html">Math Experiments</a></p>
+<h1>Two Groups of Order 288 with Isomorphic Power-Map Digraphs but No Simultaneous Power-Preserving Bijection</h1>
+<p>Experiment 004</p>
+<p><strong>The mathematical content was generated primarily by AI. It has not been independently reviewed by a human expert. Correctness and novelty claims remain provisional.</strong></p>
+<h2>Date</h2>
+<p>8 December 2026.</p>
+<h2>Original research question and reference</h2>
+<p>Problem 6.1 of A. Fernandes, C. Qureshi, L. Reis, S. Ribas, <a href="https://arxiv.org/abs/2609.20516">On a class of combinatorial group invariants</a>, arXiv:2609.20516. It asks: do there exist finite groups G, H such that, for every integer t, the functional digraphs of x &rarr; x<sup>t</sup> are isomorphic (G ~<sub>5</sub> H), although no single bijection f satisfies f(x<sup>t</sup>) = f(x)<sup>t</sup> for all x and t (G not ~<sub>2</sub> H)?</p>
+<h2>Abstract</h2>
+<p>SmallGroup(288,610) and SmallGroup(288,621) form such a pair. Non-equivalence is proved by a counting invariant: the number of elements x of order 12 such that x<sup>6</sup> has exactly 84 square roots of order 4 and x<sup>4</sup> has exactly 19 fourth roots of order 6. This number is 24 for the first group and 0 for the second, and every simultaneous power-preserving bijection preserves it. Isomorphism of the power-map digraphs is certified by explicit bijections for all exponents mod 12. A search of all groups of order up to 500 finds no such pair of smaller order. The minimality result is conditional on Theorems 1.7 and 1.8 of the source paper.</p>
+<h2>Verification status</h2>
+<ul>
+<li><strong>Classification:</strong> new result, not independently verified. The question itself was answered earlier by another group (an example of order 4374, see Related discussions). The order-288 pair, the counting proof and the minimality are, as far as we found, new.</li>
+<li>Main theorem (b), non-equivalence: short proof (Lemma 3 of the note), using counts computed independently in GAP (code/invariant.g) and in Python from exported power tables (code/invariant_check.py).</li>
+<li>Main theorem (a), power-map digraph isomorphism: explicit bijections (certificates/cert_288_610_621.g), checked in GAP against the group multiplication (code/verify_cert.g).</li>
+<li>Minimality (no pair below order 288): computer-assisted. It depends on Theorems 1.7 and 1.8 of arXiv:2609.20516 (formalised without sorry in google-deepmind/formal-papers-2026; we did not build that formalisation), on the completeness of the GAP SmallGroups library, and on nauty certificates for 1203 pairs. A GAP-only audit separates every remaining pair below 288 by an explicit invariant (logs/audit_min.log, logs/audit_192.log).</li>
+<li>Further pairs up to order 500: (432,95)/(432,96), (486,165)/(486,166), (486,103)/(486,236), (486,105)/(486,177); each certified in the same way.</li>
+<li>Limitations: not reviewed by a human expert. No conceptual explanation of why these groups behave this way. The search stops at order 500.</li>
+<li>Model: Claude Opus 5.5 (claude-opus-5-5) in Claude Code. The human researcher chose the problems, priorities, budgets and verification standards; the AI wrote the code, ran the computations and drafted the text. GAP 4.16.1, nauty 2.9.3, pynauty 2.8.8.1, Python 3.15.2, networkx 3.7. About 30 CPU-minutes on one laptop.</li>
+</ul>
+<h2>PDF</h2>
+<p><a href="note.pdf">note.pdf</a></p>
+<h2>LaTeX source</h2>
+<p><a href="note.tex">note.tex</a></p>
+<h2>Code and proof files</h2>
+<p>Research log and reproduction instructions: <a href="NOTES.md">NOTES.md</a>. To reproduce the main theorem with GAP 4.16.1, run from this directory <code>gap -q code/invariant.g</code> (counting invariant), and in a GAP session <code>Read("certificates/cert_288_610_621.g"); Read("code/verify_cert.g");</code> (isomorphism certificates). The full search exports (about 500 MB) are regenerable with code/export.g and are not included.</p>
+<ul>
+<li><a href="code/analyze.py">code/analyze.py</a></li>
+<li><a href="code/analyze2.py">code/analyze2.py</a></li>
+<li><a href="code/audit_192.g">code/audit_192.g</a></li>
+<li><a href="code/audit_192_pairs.g">code/audit_192_pairs.g</a></li>
+<li><a href="code/audit_min.g">code/audit_min.g</a></li>
+<li><a href="code/ctrl_dread.py">code/ctrl_dread.py</a></li>
+<li><a href="code/dre_hash.py">code/dre_hash.py</a></li>
+<li><a href="code/dread.py">code/dread.py</a></li>
+<li><a href="code/export.g">code/export.g</a></li>
+<li><a href="code/fg_iso.py">code/fg_iso.py</a></li>
+<li><a href="code/invariant.g">code/invariant.g</a></li>
+<li><a href="code/invariant2.g">code/invariant2.g</a></li>
+<li><a href="code/invariant_check.py">code/invariant_check.py</a></li>
+<li><a href="code/local_inv.py">code/local_inv.py</a></li>
+<li><a href="code/meet_inv.py">code/meet_inv.py</a></li>
+<li><a href="code/pair_info.g">code/pair_info.g</a></li>
+<li><a href="code/reduce.py">code/reduce.py</a></li>
+<li><a href="code/run1.g">code/run1.g</a></li>
+<li><a href="code/run2.g">code/run2.g</a></li>
+<li><a href="code/test_fgcanon.py">code/test_fgcanon.py</a></li>
+<li><a href="code/test_lamcert.py">code/test_lamcert.py</a></li>
+<li><a href="code/verify_cert.g">code/verify_cert.g</a></li>
+</ul><ul>
+<li><a href="certificates/cert_288_610_621.g">certificates/cert_288_610_621.g</a></li>
+<li><a href="certificates/cert_288_610_621.json">certificates/cert_288_610_621.json</a></li>
+<li><a href="certificates/cert_432_95_96.g">certificates/cert_432_95_96.g</a></li>
+<li><a href="certificates/cert_432_95_96.json">certificates/cert_432_95_96.json</a></li>
+<li><a href="certificates/cert_486_103_236.g">certificates/cert_486_103_236.g</a></li>
+<li><a href="certificates/cert_486_103_236.json">certificates/cert_486_103_236.json</a></li>
+<li><a href="certificates/cert_486_105_177.g">certificates/cert_486_105_177.g</a></li>
+<li><a href="certificates/cert_486_105_177.json">certificates/cert_486_105_177.json</a></li>
+<li><a href="certificates/cert_486_105_238.g">certificates/cert_486_105_238.g</a></li>
+<li><a href="certificates/cert_486_105_238.json">certificates/cert_486_105_238.json</a></li>
+<li><a href="certificates/cert_486_165_166.g">certificates/cert_486_165_166.g</a></li>
+<li><a href="certificates/cert_486_165_166.json">certificates/cert_486_165_166.json</a></li>
+</ul><ul>
+<li><a href="logs/audit_192.log">logs/audit_192.log</a></li>
+<li><a href="logs/audit_min.log">logs/audit_min.log</a></li>
+<li><a href="logs/gap_201_500.log">logs/gap_201_500.log</a></li>
+<li><a href="logs/run_201_500.log">logs/run_201_500.log</a></li>
+<li><a href="logs/run_2_200.log">logs/run_2_200.log</a></li>
+</ul>
+<h2>Related discussions</h2>
+<ul>
+<li>Earlier answer to Problem 6.1 (order 4374): <a href="https://github.com/the-omega-institute/trureturing-source-theories/blob/HEAD/docs/develop/theory/FINITE_GROUP_POWER_MAP_SEPARATION.md">the-omega-institute/trureturing-source-theories</a>. Not verified by us.</li>
+<li>Lean formalisation of the source paper: <a href="https://github.com/google-deepmind/formal-papers-2026/tree/HEAD/arxiv/2609.20516">google-deepmind/formal-papers-2026</a>.</li>
+</ul>
+<h2>Revision history</h2>
+<p>8 December 2026: first version.</p>
+<hr>
+<p><a href="../../index.html">Back to Math Experiments</a></p>
+</body>
+</html>

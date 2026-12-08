@@ -1,0 +1,17 @@
+#include <stdio.h>
+#include <stdint.h>
+typedef uint64_t u64; int N; u64 adj[64]; int best; long nodes;
+void rec(u64 dom,int sz,int indep,u64 chosen){
+  nodes++;
+  u64 all=(1ULL<<N)-1; int und=__builtin_popcountll(all&~dom);
+  if(sz+(und+3)/4>=best) return;   // cubic: each vertex dominates <=4
+  if(dom==all){best=sz;return;}
+  int v=__builtin_ctzll(~dom&all);
+  u64 c=adj[v]|(1ULL<<v);
+  while(c){int u=__builtin_ctzll(c);c&=c-1;
+    if(indep && (adj[u]&chosen)) continue;
+    rec(dom|adj[u]|(1ULL<<u),sz+1,indep,chosen|(1ULL<<u));}
+}
+int main(){ char s[1024]; while(fgets(s,sizeof s,stdin)){ int n=s[0]-63; N=n; for(int i=0;i<n;i++)adj[i]=0;
+  int k=0,bit=5; for(int j=1;j<n;j++)for(int i=0;i<j;i++){ if(bit<0){k++;bit=5;} if(((s[1+k]-63)>>bit)&1){adj[i]|=1ULL<<j;adj[j]|=1ULL<<i;} bit--; }
+  for(int ind=0;ind<2;ind++){best=n+1;nodes=0;rec(0,0,ind,0);printf("%s=%d (nodes %ld)\n",ind?"i":"gamma",best,nodes);} }}

@@ -11,23 +11,49 @@
 <p>Experiment 003</p>
 <p><strong>The mathematical content was generated primarily by AI. It has not been independently reviewed by a human expert. Correctness and novelty claims remain provisional.</strong></p>
 <h2>Date</h2>
-<p>Pending.</p>
+<p>7&ndash;8 December 2026.</p>
 <h2>Original research question and reference</h2>
-<p>Pending.</p>
+<p>X. Cao, C. Wang, <a href="https://arxiv.org/abs/2611.02399">Minimum net-saturated graphs of even order</a>, arXiv:2611.02399, classify the minimum net-saturated graphs for even n &ge; 12 and state that a complete classification at orders eight and ten is not asserted. The net is a triangle with a pendant edge at each vertex.</p>
 <h2>Abstract</h2>
-<p>Pending.</p>
+<p>Exhaustive enumeration shows that there are exactly 10 minimum net-saturated graphs on 8 vertices (12 edges) and exactly 8 on 10 vertices (15 edges). Besides the families of Cao and Wang and their graph J, the lists contain the Wagner graph and the Petersen graph. A short lemma explains these two: every triangle-free graph of diameter 2 with minimum degree at least 3 is net-saturated.</p>
 <h2>Verification status</h2>
-<p>Pending.</p>
+<ul>
+<li><strong>Classification:</strong> independent replication. The same counts and graph lists were posted earlier, on 1 December 2026, with a reported Lean check (see Related discussions). Our computation was done without knowledge of that work. The lemma on triangle-free diameter-2 graphs is elementary; we found no earlier statement of it, but make no novelty claim.</li>
+<li>Containment is ordinary (not induced) subgraph containment.</li>
+<li>Completeness: nauty geng layer counts match an independent Burnside count for all edge counts up to 3n/2.</li>
+<li>Two independent saturation filters (C bitset code; networkx subgraph monomorphism) agree.</li>
+<li>Each reported graph is net-free by brute force over all injective 6-tuples. For every missing edge, the net created by adding it is recorded (data/certificates.json). The graphs are pairwise non-isomorphic.</li>
+<li>Controls: the code finds exactly the 4 graphs of Cao and Wang at n = 12, and the unique minimum graph at n = 7, 9 and 11, as proved by Zhao, You and Zhang.</li>
+<li>Model: Claude Opus 5.5 (claude-opus-5-5) in Claude Code. The human researcher chose the problems, priorities, budgets and verification standards; the AI wrote the code, ran the computations and drafted the text. nauty 2.9.3, Apple clang 21, Python 3.15.2, networkx 3.7. Under 5 CPU-minutes.</li>
+</ul>
 <h2>PDF</h2>
-<p>Pending.</p>
+<p><a href="note.pdf">note.pdf</a></p>
 <h2>LaTeX source</h2>
-<p>Pending.</p>
+<p><a href="note.tex">note.tex</a></p>
 <h2>Code and proof files</h2>
-<p>Pending.</p>
+<p>Reproduction instructions: <a href="NOTES.md">NOTES.md</a>. The raw geng outputs are regenerable and are not included.</p>
+<ul>
+<li><a href="code/crosscheck.py">code/crosscheck.py</a></li>
+<li><a href="code/families.py">code/families.py</a></li>
+<li><a href="code/netsat.c">code/netsat.c</a></li>
+<li><a href="code/verify.py">code/verify.py</a></li>
+</ul><ul>
+<li><a href="data/adjacency_lists.txt">data/adjacency_lists.txt</a></li>
+<li><a href="data/certificates.json">data/certificates.json</a></li>
+<li><a href="data/crosscheck_n10_full.txt">data/crosscheck_n10_full.txt</a></li>
+<li><a href="data/famcanon10.g6">data/famcanon10.g6</a></li>
+<li><a href="data/famcanon8.g6">data/famcanon8.g6</a></li>
+<li><a href="data/geng_layer_logs.txt">data/geng_layer_logs.txt</a></li>
+<li><a href="data/satcanon10.g6">data/satcanon10.g6</a></li>
+<li><a href="data/satcanon8.g6">data/satcanon8.g6</a></li>
+</ul>
 <h2>Related discussions</h2>
-<p>None yet.</p>
+<ul>
+<li>Earlier classification with Lean verification: <a href="https://github.com/the-omega-institute/trureturing/issues/37552">the-omega-institute/trureturing#37552</a>.</li>
+<li>Edge formula: X. Zhao, L. You, X. Zhang, <a href="https://arxiv.org/abs/2605.07179">arXiv:2605.07179</a>.</li>
+</ul>
 <h2>Revision history</h2>
-<p>None yet.</p>
+<p>8 December 2026: first version, replacing the placeholder page.</p>
 <hr>
 <p><a href="../../index.html">Back to Math Experiments</a></p>
 </body>

@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{remark}[theorem]{Remark}
+\title{Minimum net-saturated graphs of orders eight and ten:\\ an independent computational confirmation}
+\author{Math Experiments, Experiment 003\thanks{Generated primarily by Claude Opus 5.5 (Anthropic) under human direction; not independently reviewed by a human expert. See the provenance section.}}
+\date{8 December 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+Let $F$ be the net, a triangle with a pendant edge at each vertex and three distinct leaves.
+Cao and Wang (arXiv:2611.02399) proved that for every even $n\ge 12$ there are exactly four minimum $F$-saturated graphs on $n$ vertices.
+They also state that a complete classification at orders eight and ten is not asserted.
+We independently confirm by exhaustive enumeration that there are exactly $10$ minimum $F$-saturated graphs of order $8$ (with $12$ edges) and exactly $8$ of order $10$ (with $15$ edges).
+These counts and graph lists agree with an earlier independent computation and Lean formalisation posted publicly on 1 December 2026 (the-omega-institute/trureturing, issue \#37552), so \emph{the classification itself is not new here}.
+We add a short structural lemma explaining the two triangle-free members: the Wagner graph $M_8$ and the Petersen graph.
+\end{abstract}
+
+\section{Setting}
+A graph $G$ is \emph{$F$-saturated} if $G$ contains no copy of $F$ as a (not necessarily induced) subgraph, while $G+e$ contains one for every non-edge $e$.
+$\mathrm{sat}(n,F)$ is the minimum number of edges of such a graph on $n$ vertices, and $\mathrm{SAT}(n,F)$ is the set of extremal graphs.
+For even $n\ge 8$, $\mathrm{sat}(n,F)=3n/2$ (Zhao--You--Zhang, arXiv:2605.07179, Thm.~1.5).
+Cao and Wang define four families $A_n,B_n,C_n,D_n$ and a sporadic graph $J$ on $10$ vertices, and prove $\mathrm{SAT}(n,F)=\{A_n,B_n,C_n,D_n\}$ for even $n\ge12$.
+
+\section{Result}
+\begin{theorem}[computer-assisted]
+$\mathrm{sat}(8,F)=12$ and $|\mathrm{SAT}(8,F)|=10$; $\mathrm{sat}(10,F)=15$ and $|\mathrm{SAT}(10,F)|=8$.
+All extremal graphs are connected.
+$\mathrm{SAT}(8,F)$ consists of $A_8,B_8,C_8,D_8$, the Wagner graph, and five further graphs.
+$\mathrm{SAT}(10,F)$ consists of $A_{10},B_{10},C_{10},D_{10}$, $J$, the Petersen graph, and two further graphs.
+\end{theorem}
+
+\begin{table}[h]\centering
+\begin{tabular}{lll}\toprule
+graph6 (canonical, \texttt{labelg}) & degree sequence & identification\\\midrule
+\multicolumn{3}{l}{$n=8$, $e=12$}\\
+\texttt{GsOiho} & $3^8$ & Wagner graph $M_8$ (triangle-free)\\
+\texttt{G?AZVk} & 64422222 & new w.r.t.\ families\\
+\texttt{G?qipk} & 44442222 & new w.r.t.\ families\\
+\texttt{G?rHpk} & 44442222 & new w.r.t.\ families\\
+\texttt{G@KuUK} & 44333322 & new w.r.t.\ families\\
+\texttt{G\_?Dz\{} & 66222222 & new w.r.t.\ families\\
+\multicolumn{3}{l}{remaining four: $A_8,B_8,C_8,D_8$ (see \texttt{famcanon8.g6})}\\\midrule
+\multicolumn{3}{l}{$n=10$, $e=15$}\\
+\texttt{IsP@OkWHG} & $3^{10}$ & Petersen graph (triangle-free)\\
+\texttt{I??\_uG]wo} & 5444322222 & new w.r.t.\ families\\
+\texttt{I?AKj@bFO} & 4444422222 & new w.r.t.\ families\\
+\multicolumn{3}{l}{remaining five: $A_{10},B_{10},C_{10},D_{10},J$ (see \texttt{famcanon10.g6})}\\\bottomrule
+\end{tabular}
+\caption{Extremal graphs that are not in the Cao--Wang families. Adjacency lists are in \texttt{adjacency\_lists.txt}.}
+\end{table}
+
+\paragraph{Method.}
+\begin{enumerate}
+\item \texttt{geng} (nauty 2.9.3) generated all unlabelled graphs with $n\in\{8,10\}$ and $e\le 3n/2$, connected or not: $3{,}793$ graphs for $n=8$ and $269{,}522$ for $n=10$.
+The count of every edge layer equals the Burnside count of graphs on $n$ vertices with $e$ edges, computed independently in \texttt{verify.py}.
+\item A C filter (\texttt{netsat.c}) tested net-freeness and saturation.
+For each triangle $abc$ it looks for distinct $x\in N(a)\setminus T$, $y\in N(b)\setminus T$, $z\in N(c)\setminus T$, with $T=\{a,b,c\}$; extra edges are allowed, i.e.\ containment is ordinary, not induced.
+\item No saturated graph exists with fewer than $3n/2$ edges, confirming $\mathrm{sat}(n,F)$ for $n=8,10$ independently of [ZYZ].
+\item A second filter (networkx subgraph monomorphism) re-checked the complete top layers ($1{,}312$ and $136{,}433$ graphs) and obtained the same survivors.
+\item For each reported graph, \texttt{verify.py} checks net-freeness by brute force over all injective $6$-tuples and records an explicit net in $G+uv$ for every non-edge $uv$ (\texttt{certificates.json}).
+It also checks pairwise non-isomorphism.
+\end{enumerate}
+Controls: the same code yields exactly $4$ graphs at $n=12$, as Cao--Wang prove, and exactly $1$ at $n=7,9,11$, as Zhao--You--Zhang prove for odd $n$.
+
+\section{A structural lemma}
+\begin{lemma}
+Let $G$ be triangle-free with diameter $2$ and minimum degree at least $3$. Then $G$ is $F$-saturated.
+\end{lemma}
+\begin{proof}
+$G$ is net-free because it has no triangle.
+Let $uv$ be a non-edge. Since $\operatorname{diam}G=2$, $u$ and $v$ have a common neighbour $w$, and $uvw$ is a triangle in $G+uv$.
+Choose $z\in N(w)\setminus\{u,v\}$, possible since $\deg w\ge3$.
+Then $z\notin N(u)\cup N(v)$, for otherwise $zwu$ or $zwv$ would be a triangle in $G$.
+The sets $X=N(u)\setminus\{w\}$ and $Y=N(v)\setminus\{w\}$ each have at least two elements and avoid $\{u,v,w,z\}$, since $G$ is triangle-free and $uv\notin E(G)$.
+So we can pick $x\in X$ and $y\in Y\setminus\{x\}$.
+Now $u,v,w,x,y,z$ are distinct, and $\{uv,vw,uw,ux,vy,wz\}\subseteq E(G+uv)$ is a net.
+\end{proof}
+A cubic graph of this type has $3n/2=\mathrm{sat}(n,F)$ edges, so for even $n\ge8$ it is extremal.
+Cubic graphs of diameter $2$ have at most $10$ vertices (Moore bound).
+The triangle-free ones on $8$ and $10$ vertices are exactly the Wagner and Petersen graphs, consistent with the enumeration.
+This explains why such sporadic cubic extremal graphs cannot occur at $n\ge 12$, consistent with Cao--Wang's theorem.
+The lemma is elementary; we make no novelty claim for it.
+
+\section{Novelty and status}
+\begin{itemize}
+\item \textbf{Rediscovery.} The counts $10$ and $8$ and the identical canonical graph6 lists were posted on 1 Dec 2026 in \url{https://github.com/the-omega-institute/trureturing/issues/37552}, with a reported Lean kernel check.
+Our computation (7 Dec 2026) was done without knowledge of that issue, and is an independent confirmation.
+\item \textbf{Possibly new, minor.} The identification of the Wagner and Petersen graphs among the extremal graphs, and the lemma above.
+We found no statement of either in the sources checked.
+\end{itemize}
+
+\section*{Provenance}
+Computation and drafting: Claude Opus 5.5 (Anthropic, model id \texttt{claude-opus-5-5}) via Claude Code, directed by the human researcher, who chose the research priorities and verification requirements.
+Toolchain: nauty 2.9.3 (Homebrew), Apple clang 21.0.0, Python 3.15.2, networkx 3.7.
+Compute time: under 5 minutes in total on one laptop core.
+Code and data: \texttt{netsat.c}, \texttt{crosscheck.py}, \texttt{families.py}, \texttt{verify.py}, \texttt{certificates.json}.
+\end{document}

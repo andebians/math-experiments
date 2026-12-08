@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Sages in a Row with Three Symbols (Unresolved)</title>
+</head>
+<body>
+<p><a href="../../index.html">Math Experiments</a></p>
+<h1>Five Sages in a Row with Three Symbols (Unresolved)</h1>
+<p>Experiment 005</p>
+<p><strong>The mathematical content was generated primarily by AI. It has not been independently reviewed by a human expert. Correctness and novelty claims remain provisional.</strong></p>
+<h2>Date</h2>
+<p>7&ndash;8 December 2026.</p>
+<h2>Original research question and reference</h2>
+<p>Question 12 of T. Khovanova, K. Knop, <a href="https://arxiv.org/abs/2610.33032">Sages and Their Anonymous Slips</a>, arXiv:2610.33032. It asks whether five sages in a row, without seat labels, can always reconstruct the seating when each writes one of three symbols and only the symbol counts are announced.</p>
+<h2>Abstract</h2>
+<p>We encoded the question as a SAT problem and as a constraint-programming problem. Both models reproduce every case settled in the paper. On the open case, CaDiCaL (25 minutes) and CP-SAT (20 minutes, 12 threads) did not reach a decision. Other projects have reported more than 10 CPU-hours with full symmetry breaking and proof logging, also without a decision. We stopped.</p>
+<h2>Verification status</h2>
+<ul>
+<li><strong>Classification:</strong> unresolved. Negative computational evidence only.</li>
+<li>The models were checked against the known cases 4R2E, 5R2E, 5R3L and 5R4E. Every protocol found is checked by an independent exhaustive verifier.</li>
+<li>Model: Claude Opus 5.5 (claude-opus-5-5) in Claude Code. The human researcher chose the problems, priorities, budgets and verification standards; the AI wrote the code, ran the computations and drafted the text.</li>
+</ul>
+<h2>PDF</h2>
+<p>None. This is an archived negative result.</p>
+<h2>LaTeX source</h2>
+<p>None.</p>
+<h2>Code and proof files</h2>
+<p><a href="NOTES.md">NOTES.md</a>. The CNF file is regenerable with code/sages.py and is not included.</p>
+<ul>
+<li><a href="code/sages.py">code/sages.py</a></li>
+<li><a href="code/sages_cp.py">code/sages_cp.py</a></li>
+<li><a href="code/sages_cp2.py">code/sages_cp2.py</a></li>
+</ul>
+<h2>Related discussions</h2>
+<ul>
+<li><a href="https://github.com/BhavJain07/open-problems-results/tree/HEAD/results/five-sages">BhavJain07/open-problems-results, five-sages</a></li>
+<li><a href="https://github.com/FlareZ123/sniper/tree/HEAD/problems/anonymous-slip-five-sages">FlareZ123/sniper, anonymous-slip-five-sages</a></li>
+</ul>
+<h2>Revision history</h2>
+<p>8 December 2026: first version.</p>
+<hr>
+<p><a href="../../index.html">Back to Math Experiments</a></p>
+</body>
+</html>

@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{Two groups of order 288 with isomorphic power-map digraphs\\ but no simultaneous power-preserving bijection}
+\author{Math Experiments, Experiment 004\thanks{Generated primarily by Claude Opus 5.5 (Anthropic) under human direction; not independently reviewed by a human expert. See Section~6.}}
+\date{8 December 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+For a finite group $G$ and $t\in\mathbb Z$, let $\Gamma_t(G)$ be the functional digraph $x\mapsto x^t$ on $G$.
+Fernandes, Qureshi, Reis and Ribas (arXiv:2609.20516, Problem~6.1) ask whether there are finite groups with $\Gamma_t(G)\cong\Gamma_t(H)$ for every $t$ ($G\sim_5H$) for which no single bijection $f$ satisfies $f(x^t)=f(x)^t$ for all $x,t$ ($G\not\sim_2H$).
+An example of order $2\cdot3^7=4374$ was posted earlier by another group (see Section~5).
+We show that $\mathrm{SmallGroup}(288,610)$ and $\mathrm{SmallGroup}(288,621)$ form such a pair.
+The proof of $G\not\sim_2 H$ is a short counting invariant; $G\sim_5H$ is certified by explicit bijections.
+We also show computationally that $288$ is the smallest order of such a pair.
+That result is conditional on two theorems of the source paper, and both are formalised in Lean by a third party.
+\end{abstract}
+
+\section{Statements}
+Let $G=\mathrm{SmallGroup}(288,610)\cong(C_3\times C_3)\rtimes((C_4\times C_2\times C_2)\rtimes C_2)$ and $H=\mathrm{SmallGroup}(288,621)\cong(C_3\times C_3)\rtimes(C_4\times D_8)$, in the GAP SmallGroups library.
+Both are non-nilpotent of exponent $12$ and have the same multiset of element orders.
+
+\begin{theorem}\label{thm:main}
+(a) $\Gamma_t(G)\cong\Gamma_t(H)$ for every $t\in\mathbb Z$.
+(b) There is no bijection $f:G\to H$ with $f(x^t)=f(x)^t$ for all $x\in G$, $t\in\mathbb Z$.
+Hence $G\sim_5H$ and $G\not\sim_2H$, which gives an affirmative answer to Problem~6.1 of arXiv:2609.20516.
+\end{theorem}
+
+\begin{theorem}[computer-assisted, conditional]\label{thm:min}
+Assume Theorems~1.7 ($\sim_3\Rightarrow\sim_2$) and~1.8 ($\sim_5\Rightarrow\sim_2$ for nilpotent groups) of arXiv:2609.20516.
+Then there is no pair $G\sim_5H$, $G\not\sim_2H$ of order less than $288$.
+Up to order $500$ the pairs, up to $\sim_2$, are $(288,610)/(288,621)$, $(432,95)/(432,96)$, $(486,165)/(486,166)$, $(486,103)/(486,236)$, and $(486,105)/(486,177)$.
+In the last pair, $(486,177)\sim_2(486,238)$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:main}(b)}
+For a group $K$, an involution $z$ and an element $a$ of order $3$, put
+\[
+r(z)=\#\{x\in K:\ \operatorname{ord}x=4,\ x^2=z\},\qquad s(a)=\#\{y\in K:\ \operatorname{ord}y=6,\ y^4=a\},
+\]
+\[
+\Phi(K)=\#\{x\in K:\ \operatorname{ord}x=12,\ r(x^6)=84,\ s(x^4)=19\}.
+\]
+
+\begin{lemma}\label{lem:inv}
+If $f:K\to L$ is a bijection with $f(x^t)=f(x)^t$ for all $x,t$, then $\Phi(K)=\Phi(L)$.
+\end{lemma}
+\begin{proof}
+First, $f(1)=f(x^0)=f(x)^0=1$.
+Since $f$ is injective, $x^t=1$ if and only if $f(x)^t=1$, so $f$ preserves element orders.
+Since $f$ is a bijection and $x^2=z\iff f(x)^2=f(z)$, we get $r(z)=r(f(z))$; likewise $s(a)=s(f(a))$.
+Finally, $f(x^6)=f(x)^6$ and $f(x^4)=f(x)^4$.
+Therefore $f$ maps the set counted by $\Phi(K)$ bijectively onto the set counted by $\Phi(L)$.
+\end{proof}
+
+\begin{lemma}\label{lem:vals}
+In both $G$ and $H$ there is exactly one involution $z_0$ with $r(z_0)=84$, and it is central.
+The other involutions have $r\in\{0,12\}$.
+Exactly two elements $a_0^{\pm1}$ of order $3$ have $s=19$; the others have $s=7$.
+Moreover $\Phi(G)=24$ and $\Phi(H)=0$.
+\end{lemma}
+Lemma~\ref{lem:vals} is a finite count over $288$ elements.
+It was computed in GAP from the group multiplication (\texttt{invariant.g}) and recomputed by separate Python code from exported power tables (\texttt{invariant\_check.py}).
+Lemmas~\ref{lem:inv} and~\ref{lem:vals} prove Theorem~\ref{thm:main}(b).
+
+\begin{remark}[structural reading]
+Here $s(a)$ is the number of involutions commuting with $a$, because $y\mapsto y^3$ is a bijection from these $y$ to such involutions, with $y=a\,y^3$.
+An element $x$ of order $12$ factors as $x=u\,a$ with $u=x^{-3}$ of order $4$, $a=x^4$ of order $3$, and $u^2=x^6$.
+So $\Phi(K)>0$ if and only if some element of order $4$ commuting with $a_0$ squares to $z_0$.
+In both groups $C(a_0)\cong C_6\times((C_6\times C_2)\rtimes C_2)$ has order $144$ and contains exactly $12$ elements of order $4$.
+In $G$ all $12$ square to $z_0$, giving $\Phi(G)=2\cdot12=24$; in $H$ none does (\texttt{invariant2.g}).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}(a)}
+Since $x^{12}=1$ in both groups, $\Gamma_t$ depends only on $t\bmod 12$.
+For each $t=0,\dots,11$ the file \texttt{cert\_288\_610\_621.g} lists a bijection $f_t:G\to H$, as positions in GAP's \texttt{AsSSortedList}.
+The script \texttt{verify\_cert.g} checks in GAP that each $f_t$ is a bijection and that $f_t(x^t)=f_t(x)^t$ for all $x$; the output is \texttt{true}.
+The bijections were found by matching canonical orderings of the functional graphs (\texttt{fg\_iso.py}), but their validity does not depend on that code.
+
+\section{Minimality (Theorem~\ref{thm:min})}
+\begin{enumerate}
+\item \emph{Order filter.} The number of fixed points of $\Gamma_{t+1}$ equals $\#\{x:x^t=1\}$, so $\sim_5$ preserves these counts for every $t$.
+Hence $\sim_5$ preserves the order multiset.
+\item \emph{Nilpotency filter.} A group of order $n$ is nilpotent if and only if, for each prime $p\mid n$, it has exactly $n_p$ elements of $p$-power order.
+Indeed, if this count equals $n_p$, the Sylow $p$-subgroups cover only $n_p$ elements, so there is exactly one.
+So the order multiset determines nilpotency, and a $\sim_5$ pair consists of two nilpotent or two non-nilpotent groups.
+Theorem~1.8 excludes the nilpotent case, so prime-power orders and nilpotent groups can be skipped.
+\item \emph{Search.} For $n\le500$ not a prime power, GAP~4.16.1 groups the non-nilpotent groups of order $n$ by order multiset (\texttt{export.g}).
+A complete isomorphism test of the functional graphs (\texttt{analyze2.py}) refines each class by $\Gamma_t$, $t<\exp$.
+Pairs with isomorphic cyclic-subgroup digraph $\Lambda$ (nauty certificate) are $\sim_3$, hence $\sim_2$ by Theorem~1.7, and are discarded.
+\item \emph{Independent audit below 288 (GAP only).} Among the non-nilpotent groups of order $<288$ with equal order multisets, every pair is accounted for in one of two ways.
+  \begin{itemize}
+  \item Some pairs are separated, for some $t$, by an explicit invariant of $\Gamma_t$ computed in GAP: the multiset of in-degrees (\texttt{audit\_min.g}), or a per-vertex profile of in-degree, periodicity, return length and preimage in-degrees (\texttt{audit\_192.g}). Such pairs are $\not\sim_5$.
+  \item The remaining $1203$ pairs have isomorphic $\Lambda$ according to nauty, so they are $\sim_2$ by Theorem~1.7.
+  \end{itemize}
+  Only $47$ pairs, all of order $192$, needed the profile invariant.
+\end{enumerate}
+\emph{Dependencies.} The minimality result depends on the following.
+\begin{itemize}
+\item Theorems~1.7 and~1.8 of the source paper. Both are formalised without \texttt{sorry} in \texttt{google-deepmind/formal-papers-2026} (\texttt{rel}$_3$\texttt{\_imp\_rel}$_2$, \texttt{rel}$_5$\texttt{\_imp\_rel}$_3$\texttt{\_of\_isNilpotent}); we did not build that formalisation.
+\item The completeness of the SmallGroups library.
+\item nauty's certificates for the $1203$ $\Lambda$-isomorphic pairs.
+\end{itemize}
+Theorem~\ref{thm:main} itself depends on none of these.
+
+\section{Prior art and status}
+\begin{itemize}
+\item \textbf{Problem 6.1 itself:} answered earlier by \texttt{the-omega-institute/trureturing-source-theories} (\url{docs/develop/theory/FINITE_GROUP_POWER_MAP_SEPARATION.md}), with a pair of order $4374$. We did not verify that construction.
+\item \textbf{Possibly new:} the explicit pair of order $288$, the counting proof of $\not\sim_2$, the list up to order $500$, and minimality. No prior statement was found in searches of arXiv, the web and GitHub code on 8 December 2026.
+\item \textbf{Verification status:} Theorem~\ref{thm:main} is certified by a counting invariant computed independently in GAP and Python, and by explicit bijections checked in GAP. Theorem~\ref{thm:min} is computer-assisted and conditional as stated. Neither has been reviewed by a human expert.
+\end{itemize}
+
+\section{Provenance}
+The human researcher selected the problem, the priorities and the verification requirements.
+The search code, proofs and this note were produced by Claude Opus 5.5 (\texttt{claude-opus-5-5}) in Claude Code on 8 December 2026.
+Toolchain: GAP~4.16.1 (official core release, SHA-256 verified) with GAPDoc~1.6.10, PrimGrp~4.0.3, SmallGrp~1.7.0, TransGrp~3.6.5; nauty~2.9.3 (\texttt{dreadnaut}); pynauty~2.8.8.1; Python~3.15.2; networkx~3.7.
+Compute: about 30 CPU-minutes on one laptop.
+\end{document}
