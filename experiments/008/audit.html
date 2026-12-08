@@ -9,6 +9,7 @@
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Audit</h1>
 <p>Date: 8 December 2026. Object: the claims of the note <code>note.tex</code> (called "the note" below). Aim: to find errors, not to confirm. Everything below was actually executed or read; where something was <em>not</em> done, it says so.</p>
+<p>The note has two revisions of the same day. Sections 1 and 4 to 7 describe revision 1 (Theorems 1.2 to 1.6, Sections 1 to 9 of the note) and are unchanged. Sections 2, 3 and 8 describe the Lean package and the computations in their present state (revision 2). Section 9 covers what revision 2 added: Theorem 1.7 and Section 10 of the note.</p>
 <p>Tags used below:</p>
 <table border="1" cellpadding="4">
 <tr><th>tag</th><th>meaning</th></tr>
@@ -16,9 +17,9 @@
 <tr><td><strong>C</strong></td><td>conventional mathematical proof, written out in the note, checkable by hand</td></tr>
 <tr><td><strong>X</strong></td><td>exact computation in rational arithmetic (<code>code/verify.py</code>), on examples or on finitely many cases</td></tr>
 <tr><td><strong>Q</strong></td><td>published theorem, quoted and not re-proved</td></tr>
-<tr><td><strong>H</strong></td><td>hypothesis: an open conjecture, or the announced statement, which has no public proof</td></tr>
+<tr><td><strong>H</strong></td><td>hypothesis: an open conjecture, or an announced statement, which has no public proof</td></tr>
 </table>
-<p>Who checked: (1) the main AI session, which also wrote the note; (2) the Lean kernel; (3) the program <code>code/verify.py</code>, written by the main session; (4) a separate AI instance that compared the citations with the sources; (5) two separate AI instances acting as referees (§6); (6) a further literature search by the main session after the referee passes (§5, row 35). All of them are instances of the same model (Claude Fable 5.2). <strong>No human expert has checked any of this.</strong></p>
+<p>Who checked: (1) the main AI session, which also wrote the note; (2) the Lean kernel; (3) the program <code>code/verify.py</code>, written by the main session; (4) a separate AI instance that compared the citations with the sources; (5) two separate AI instances acting as referees (§6); (6) a further literature search by the main session after the referee passes (§5, row 35); (7) for revision 2, two further AI instances acting as referees (§9). All of them are instances of the same model (Claude Fable 5.2). <strong>No human expert has checked any of this.</strong></p>
 <h2>1. The points that the handover asked to check</h2>
 <p>The material handed over to this session (see <code>timeline.html</code>) asked for a critical check of "the geometric transitions, the ramification and the exceptions". This section goes through the chain of the argument in that order.</p>
 <h3>1.1 From rational cross distances to rational points of a variety (C, F)</h3>
@@ -111,18 +112,18 @@
 <h2>2. Lean verification</h2>
 <p>Script: <code>lean/tools/offline_clean_rebuild.sh</code>. It copies the package sources into a new empty directory, clones the mirror of the announced statements and checks out the pinned commit, verifies that every dependency checkout is at the pinned revision with a clean working tree, and runs <code>lean/verify.sh</code>.</p>
 <table border="1" cellpadding="4">
-<tr><th></th><th>final run of 8 December 2026</th></tr>
-<tr><td>started (UTC)</td><td>2026-12-08T19:16:54Z</td></tr>
-<tr><td><code>lake build</code></td><td>completed, 8713 jobs; one warning, in the imported upstream file (<code>declaration uses sorry</code>, line 102 of <code>Statements/UniformBombieriLang.lean</code>)</td></tr>
-<tr><td><code>#print axioms</code>, 18 theorems of the package</td><td><code>[propext, Classical.choice, Quot.sound]</code> for 17 of them; <code>[propext, Quot.sound]</code> for <code>no_degree_two</code></td></tr>
-<tr><td><code>#print axioms UniformBombieriLang.statement</code> (upstream placeholder, for comparison)</td><td><code>[propext, sorryAx, Classical.choice, Quot.sound]</code></td></tr>
-<tr><td>scan of the six source files for <code>sorry</code>, <code>admit</code>, <code>axiom</code>, <code>native_decide</code>, <code>unsafe</code>, <code>opaque</code>, <code>macro</code>, …</td><td>none</td></tr>
-<tr><td><code>leanchecker</code> on <code>CrossDist.Instantiate</code>, <code>.DistanceVariety</code>, <code>.Counting</code>, <code>.Reduction</code></td><td>OK</td></tr>
-<tr><td>upstream statement file</td><td>sha256 <code>67d4daee…371ede4</code>, git blob <code>583bda09…35d3d5b2</code>, unmodified with respect to the pinned commit</td></tr>
+<tr><th></th><th>final run of 8 December 2026 (revision 2)</th></tr>
+<tr><td>started (UTC)</td><td>20:43:33Z</td></tr>
+<tr><td><code>lake build</code></td><td>completed, 8716 jobs; three warnings, in the imported upstream files (<code>declaration uses sorry</code>: line 102 of <code>Statements/UniformBombieriLang.lean</code>, line 192 of <code>Statements/BombieriLangHypersurface.lean</code>, line 70 of <code>Statements/MordellPlaneCurves.lean</code>)</td></tr>
+<tr><td><code>#print axioms</code>, 32 theorems of the package</td><td><code>[propext, Classical.choice, Quot.sound]</code> for 31 of them; <code>[propext, Quot.sound]</code> for <code>no_degree_two</code></td></tr>
+<tr><td><code>#print axioms</code> of the three upstream placeholders <code>UniformBombieriLang.statement</code>, <code>BombieriLangHypersurface.statement</code>, <code>MordellPlaneCurves.statement</code> (for comparison)</td><td><code>[propext, sorryAx, Classical.choice, Quot.sound]</code> for each</td></tr>
+<tr><td>scan of the seven source files for <code>sorry</code>, <code>admit</code>, <code>axiom</code>, <code>native_decide</code>, <code>unsafe</code>, <code>opaque</code>, <code>macro</code>, …</td><td>none</td></tr>
+<tr><td><code>leanchecker</code> on <code>CrossDist.Instantiate</code>, <code>.DistanceVariety</code>, <code>.Counting</code>, <code>.Reduction</code>, <code>.Effective</code></td><td>OK</td></tr>
+<tr><td>upstream statement files</td><td><code>UniformBombieriLang.lean</code>: sha256 <code>67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4</code>, git blob <code>583bda09f08cfd54bd933b2860d29beb35d3d5b2</code>; <code>BombieriLangHypersurface.lean</code>: sha256 <code>656d1e474e1d75ad4d2750290beeb145f9e67e87819948add4e20e280a4d5e2b</code>, git blob <code>fdfc967e57bb341f1f19bf530ffecdceb515ab1d</code>; <code>MordellPlaneCurves.lean</code>: sha256 <code>c13055d5ae5ec9e3734edc6b80d12c4aab876976b381642a136bb65ffc3b9b47</code>, git blob <code>a41a3e16b5174e1c6fffbb05b6242f96ade87181</code>; all unmodified with respect to the pinned commit</td></tr>
 <tr><td>exit status</td><td>0</td></tr>
-<tr><td>log</td><td><code>lean/logs/clean_rebuild_2026-12-08.log</code></td></tr>
+<tr><td>log</td><td><code>lean/logs/clean_rebuild_rev2_2026-12-08.log</code></td></tr>
 </table>
-<p>The build was run twice. The first run started at 18:10:00Z. After the referee passes one line of a comment in <code>CrossDist/Reduction.lean</code> was corrected (§5, row 24); no statement and no proof changed, and the other source files have the same checksums in both logs. The package was then rebuilt and re-checked in a new directory; the table and the published log are those of this second run.</p>
+<p>Earlier runs. For revision 1 the package (without <code>CrossDist/Effective.lean</code>; 18 theorems, one imported statement file, 8713 jobs) was built twice. The first run started at 18:10:00Z. After the referee passes one line of a comment in <code>CrossDist/Reduction.lean</code> was corrected (§5, row 24); no statement and no proof changed, and the other source files have the same checksums in both logs. The package was then rebuilt and re-checked in a new directory, started at 19:16:54Z; the log of that run is <code>lean/logs/clean_rebuild_2026-12-08.log</code>. For revision 2 the file <code>CrossDist/Effective.lean</code> and two imported statement files were added, and <code>CrossDist.lean</code>, <code>CrossDist/Audit.lean</code>, <code>lakefile.toml</code> and <code>verify.sh</code> were extended; the files <code>Instantiate.lean</code>, <code>DistanceVariety.lean</code>, <code>Counting.lean</code> and <code>Reduction.lean</code> have the same checksums in the logs of both revisions. The package of revision 2 was built and checked in a new directory twice. The first run, started at 20:11:02Z, checked the state before the referee passes on revision 2 (23 theorems; same result; its log is not in the archive). After these passes <code>CrossDist/Effective.lean</code> and <code>CrossDist/Audit.lean</code> were extended (§9); they are the only source files whose checksums differ between the two runs. The table describes the second run.</p>
 <p>Versions: Lean 4.33.1 (commit <code>819816b2e0a3bf405af45ae5c7af2491d8f5bee6</code>), Lake 5.0.0, Mathlib <code>0df444a360eaa60ab8c11dca51a86af692955474</code>, mirror of the announced statements <code>cf33598912f22fb27710f3dc09dba2623aa1c0af</code>, macOS arm64. The source hashes of the package are in the log and in <code>SHA256SUMS</code>.</p>
 <p>What the kernel checked, in one sentence each:</p>
 <ul>
@@ -139,6 +140,16 @@
 <li><code>degree_lt_three</code>, <code>degree_le_two</code>, <code>no_degree_two</code>, <code>no_curve_collinear</code>: the numerical steps of Propositions 4.5 and 5.2.
 </li>
 <li><code>bound_of_classification</code>, <code>eight_anchors</code>, <code>bound_on_curve_of_classification</code>: the announced statement and the hypothesis <code>hclass</code> imply the bounds.
+</li>
+<li><code>bounded_finite</code>, <code>sievePoly_ne_zero</code>, <code>sievePoly_vanishes</code>, <code>sievePoly_vanishes_iff</code> (revision 2): for given n and b there are only finitely many non-zero polynomials in n variables that are <code>Bounded b</code> in the sense of the announced file; their product is non-zero and vanishes at a tuple of elements of a field exactly if the tuple is <code>Exceptional b</code>.
+</li>
+<li><code>one_le_of_algOfSize</code>, <code>algOfSize_zero</code> (revision 2): the size condition <code>AlgOfSize g</code> forces g ≥ 1, and for g ≥ 1 the element 0 satisfies it.
+</li>
+<li><code>general_over_rational</code> (revision 2): the component <code>GeneralOver</code> of <code>BombieriLangHypersurface.Statement</code>, read at the base field Q with the primitive element 0 and at rational points, gives (GO) with the hypotheses and the conclusion that the note states: under the hypotheses on the variety, for a rational point x with x_b ≠ 0 some non-zero integer polynomial that is <code>Bounded (ack 19 (g + 6))</code> vanishes at the chosen coordinates of x, or the logarithmic height of x is at most <code>ack 19 (g + 7)</code>. Two variants: <code>general_over_rational_int</code> (coprime integer coordinates, the height written out) and <code>rational_point_alternative</code> (the first alternative as the vanishing of the product).
+</li>
+<li><code>mordell_rational</code>, <code>mordell_rational_explicit</code> (revision 2): <code>MordellPlaneCurves.Statement</code>, read at the field Q, with the hypothesis <code>HasLargeHeight</code> of the announced file; in the second form the heights are written out.
+</li>
+<li><code>pointHeight_smul</code>, <code>pointHeight_of_coprime</code>, <code>height_rat</code> (revision 2): three lemmas of Mathlib on the heights of rational points and rational numbers, restated.
 </li></ul>
 <p>Limits of this verification, stated plainly:</p>
 <ul>
@@ -148,16 +159,18 @@
 </li>
 <li>The reduction for a general number of anchors (the term 4·C(4)) and Theorem 1.6(c) are not formalised; the package has the two ingredients (<code>eight_anchors</code>, <code>bound_on_curve_of_classification</code>), not their combination.
 </li>
-<li>Mathlib and the other dependencies were <strong>not</strong> recompiled; their cached <code>.olean</code> files from an existing checkout at the pinned revisions were reused. The upstream statement file and the package were compiled from source.
+<li><strong>For Theorem 1.7 the package contains only the two announced statements read over Q, the product of the polynomials of bounded size and the formulas for the heights.</strong> The hypotheses of <code>general_over_rational</code> for the distance surface (a homogeneous prime ideal, the function field, the algebraic independence, the size condition, <code>IsGeneralType</code>, and that the points considered are points in the sense of the file) and the hypothesis <code>HasLargeHeight</code> of <code>mordell_rational</code> for the plane curves of Lemma 10.4 are not proved in Lean; neither are Lemma 10.1, Lemma 10.4 and the algorithm (§9).
+</li>
+<li>Mathlib and the other dependencies were <strong>not</strong> recompiled; their cached <code>.olean</code> files from an existing checkout at the pinned revisions were reused. The three upstream statement files and the package were compiled from source.
 </li>
 <li>One run, on one machine. <code>verify.sh</code> without <code>SKIP_CACHE=1</code> performs the variant with a fresh download of all dependencies; this was not run, because it needs a download of several gigabytes.
 </li>
 <li><code>leanchecker</code> replays the compiled declarations through the same kernel implementation; no second, independent checker was run.
 </li>
-<li>The announced statement is imported from a mirror. That the mirror reproduces the original announcement faithfully was not checked against the original archive; the checksum pins the file that was used.
+<li>The announced statements are imported from a mirror. That the mirror reproduces the original announcement faithfully was not checked against the original archive; the checksums pin the files that were used.
 </li></ul>
 <h2>3. Exact computations (<code>code/verify.py</code>)</h2>
-<p>31 checks, all passed; output of the final run in <code>logs/verify.log</code>. Python standard library, rational arithmetic (<code>fractions</code>), Gaussian rationals and numbers a + b√D represented exactly. Random tests use a fixed seed.</p>
+<p>35 checks, all passed; output of the final run in <code>logs/verify.log</code>. Python standard library, rational arithmetic (<code>fractions</code>), Gaussian rationals and numbers a + b√D represented exactly. Random tests use a fixed seed.</p>
 <table border="1" cellpadding="4">
 <tr><th>group</th><th>what is checked</th><th>role</th></tr>
 <tr><td>[1]</td><td>the identity (x − a)² + (y − b)² = (z − α)(w − ᾱ); the trilateration polynomials</td><td>supports Lemma 3.1 (also F)</td></tr>
@@ -167,6 +180,7 @@
 <tr><td>[5], [6]</td><td>Examples 7.4 and 7.5: the points, smoothness of the two curves of genus one, the count of rational points</td><td>examples; infinitude then follows from Mazur's theorem (Q)</td></tr>
 <tr><td>[7]</td><td>small cases of the inequalities of Propositions 4.5 and 5.2; the case distinction for (5.3) for m, c ≤ 24; the identities of Remark 5.4</td><td>the inequalities are F; the case distinction is proved by hand in the note for all m, c</td></tr>
 <tr><td>[8]</td><td>no three 4-subsets of an 8-set with pairwise intersections ≤ 1; no three 5-subsets with pairwise intersections ≤ 2</td><td>Lemma 6.1 (exhaustive)</td></tr>
+<tr><td>[9]</td><td>revision 2: the polynomial H = q²S² − (qU₁ − p)² − (qU₂ − p′)² of the proof of Proposition 10.2 for 300 random rational anchors: it is non-zero of total degree two, the absolute values of its coefficients sum to q² + (q + abs p)² + (q + abs p′)², and it expresses r² = f; the Jacobian determinant of (x, y) ↦ (z, w) is −2i</td><td>supports Proposition 10.2 (the size condition)</td></tr>
 </table>
 <p>None of these computations is a proof of a theorem of Section 1 of the note. They guard against slips in formulas and in the examples.</p>
 <h2>4. Citations</h2>
@@ -281,7 +295,115 @@
 <li>The note was compiled with Tectonic only. The compiled PDF was read page by page by the main session.
 </li></ol>
 <h2>8. Reproduction</h2>
-<p>See <code>NOTES.md</code>. In short: <code>python3 code/verify.py</code> (a few seconds, 31 checks) and <code>cd lean &amp;&amp; ./verify.sh</code> for the Lean package.</p>
+<p>See <code>NOTES.md</code>. In short: <code>python3 code/verify.py</code> (a few seconds, 35 checks) and <code>cd lean &amp;&amp; ./verify.sh</code> for the Lean package.</p>
+<h2>9. Revision 2: Theorem 1.7 and Section 10 of the note</h2>
+<p>Revision 2 was written in the same session, after revision 1 had been published. It adds Theorem 1.7, Section 10 and the Lean file <code>CrossDist/Effective.lean</code>. A comparison of the two sources shows that Sections 3 to 7 and 9 of the note (the proofs of Theorems 1.2 to 1.6, the examples and the open questions) are unchanged.</p>
+<h3>9.1 What Theorem 1.7 rests on</h3>
+<ul>
+<li><strong>Termination, and correctness of every point of the output (C).</strong> No hypothesis is used, and the classification is not used. Every list of the algorithm is finite by construction (points with bounded integer coordinates; polynomials of bounded size; rational numbers with bounded numerator and denominator; the rational singular points of a plane curve without multiple components), and every candidate is tested exactly: whether it lies on the given curve and on a line or circle of G(A), and whether its squared distances to the anchors are squares of rational numbers.
+</li>
+<li><strong>Completeness of the output (H, C).</strong> This needs (GO) and (MP); the classification, Theorem 1.2(a), in Lemma 10.4; the comparison of the classical notions with the hand-made ones of the two announced files (Lemma 10.1); and the hypotheses of (GO) for the distance surface (Proposition 10.2).
+</li>
+<li><strong>Finiteness of the set (H, Q, C).</strong> From (GO) and Theorem 1.3(b), that is, from Faltings's theorem and the classification. (MP) is not needed (Remark 10.3(2)).
+</li>
+<li>(GO) and (MP) follow from two announced statements that have no public proof. The step from the announced statement to (GO) is a Lean theorem (<code>general_over_rational</code>, F). The step to (MP) is a Lean theorem (<code>mordell_rational</code>, F) followed by Lemma 10.1(ii) (C).
+</li>
+<li>The algorithm was not run and cannot be run: its lists have lengths that are values of the Ackermann function. Theorem 1.7 is a statement about computability in principle.
+</li></ul>
+<h3>9.2 Points checked by the main session while writing</h3>
+<ul>
+<li><strong>The handed-over suggestion</strong> (<code>timeline.html</code>). The product of all exceptional polynomials of bounded size was said to give a computable cover of the points of large height by curves. As it stands this gives neither a finiteness statement nor an algorithm. The zero set of the product contains every line and circle with small integer coefficients, among them lines and circles of G(A), which can contain infinitely many points of B(A). The statement on plane curves cannot be applied to the components of this zero set: the points in question are rational points of curves on the distance surface above the components, not of the components. In the note, finiteness comes from Theorem 1.3(b) (Remark 10.3(2)), and the statement on plane curves is applied to plane models of the curves above a component (Lemma 10.4).
+</li>
+<li><strong>The hypotheses of (GO) for the distance surface (C, X).</strong> The ideal of the projective closure over Q is the kernel of a homomorphism of graded rings into a domain, hence a homogeneous prime ideal; its function field; the size condition, with the explicit polynomial H and the number g(A) (<code>verify.py</code> [9]); general type over Q: the three 2-forms are defined over Q, they are regular on a smooth projective model over C by Proposition 3.2, and regularity descends to Q.
+</li>
+<li><strong>Plane models that are not irreducible over the algebraic numbers (C).</strong> (MP) does not apply to them. A rational zero of such a polynomial is a zero of all its conjugate factors, hence a singular point of the plane curve; these finitely many points are found separately (Step C of Lemma 10.4). A case looked at by hand: for the anchor (0, 0) and the line y = x the distance r satisfies r² = 2x², a curve that is not irreducible over the algebraic numbers and whose only rational point is its singular point.
+</li>
+<li><strong>Rational anchors, not on a line.</strong> Both statements are used over Q. For rational anchors not on a line the points of B(A) have rational coordinates (Lemma 3.1(i)). For anchors on a line they need not, and Theorem 1.7 excludes them.
+</li></ul>
+<h3>9.3 Errors and imprecisions found in revision 2 before its publication</h3>
+<p>The numbering continues that of §5. Referee C and Referee D are the two referees of revision 2 (§9.4).</p>
+<table border="1" cellpadding="4">
+<tr><th>#</th><th>finding</th><th>found by</th><th>action</th></tr>
+<tr><td>36</td><td>handed-over suggestion: the zero set of the product of the exceptional polynomials was said to be a computable cover of the points of large height by curves; by itself it gives neither finiteness nor an algorithm (§9.2)</td><td>main session</td><td>Remark 10.3(2), Lemma 10.4, Remark 10.5(4)</td></tr>
+<tr><td>37</td><td>first draft of Section 10: the letter h denoted the height and also the polynomial of Lemma 10.4</td><td>main session</td><td>the polynomial is now ψ</td></tr>
+<tr><td>38</td><td>first draft of Remark 10.5(1): the list of Step 2 was said to have more than 2^Ack(19, 15) elements; since g(A) ≥ 10, it has at least 2^Ack(19, 16)</td><td>main session</td><td>corrected</td></tr>
+<tr><td>39</td><td>not an error: the first draft of Lemma 10.4 used the rational singular points of the curves on the distance surface, which needs the singular locus of a curve in a space of dimension n + 2</td><td>main session</td><td>rewritten with the rational singular points of the plane models; the case distinction is now made for the plane model, the object that (MP) is about</td></tr>
+<tr><td>40</td><td><code>verify.py</code>: one of the new checks compared a quantity with itself</td><td>main session</td><td>removed; group [9] has four checks</td></tr>
+<tr><td>41</td><td>first version of the documents of revision 2: the relation of <code>CrossDist/Effective.lean</code> to the handed-over Lean file was described imprecisely; shortened checksums in the table of §2 did not match the files</td><td>main session</td><td>the header comment of the Lean file, the statement on the use of AI and <code>timeline.html</code> name the declarations that are adapted; full checksums</td></tr>
+<tr><td>42</td><td>compilation: overfull lines in the new items of Section 8</td><td>main session (Tectonic)</td><td>sentences rephrased</td></tr>
+<tr><td>43</td><td>Method paragraph: "a plane curve that does not depend on the anchors". The curve depends on them through g(A), and for a given g only finitely many sets A have g(A) ≤ g</td><td>Referee C (A1)</td><td>reworded there and in Remark 10.3(1)</td></tr>
+<tr><td>44</td><td>abstract: "can be computed when the anchors have rational coordinates" omitted that the anchors must not lie on a line</td><td>Referee C (A2)</td><td>added</td></tr>
+<tr><td>45</td><td>(MP) was used with two hypotheses: the classical one in its wording, and <code>HasLargeHeight</code> in the paragraph after it, in Lemma 10.4 and in Section 8</td><td>Referee C (A3)</td><td>(MP) keeps the classical hypothesis; the text says that the announced statement has <code>HasLargeHeight</code> in its place and implies (MP) by Lemma 10.1(ii); the reference in Lemma 10.4 was removed; Section 8 reworded</td></tr>
+<tr><td>46</td><td>opening of Section 10: Theorems 1.5 and 1.6 were said to bound the number of points; Theorem 1.5 gives finiteness only</td><td>Referee C (A4)</td><td>reworded</td></tr>
+<tr><td>47</td><td>Lemma 10.4, Step B: that x is transcendental in the function field of each curve W_j was shown only for the components of the plane curve</td><td>Referee C (B1)</td><td>added: the projection is finite, so components are mapped onto components</td></tr>
+<tr><td>48</td><td>the algorithm compares heights with bounds that contain logarithms; that these comparisons can be decided was not addressed</td><td>Referee C (B2)</td><td>the algorithm uses the larger integer bounds N_j and 3^Ack(19, g+7); larger lists do no harm, because every candidate is tested</td></tr>
+<tr><td>49</td><td>Lemma 10.4: Theorem 1.2(a) gives the genus over C, and (MP) is about the function field over the algebraic numbers</td><td>Referee C (B3)</td><td>one sentence: the genus does not change under this extension of the constants</td></tr>
+<tr><td>50</td><td>Section 10.2: two assertions without proof (a tensor product is a domain; the ideal of the projective closure is prime)</td><td>Referee C (B4)</td><td>one line each (a ring of fractions; the kernel of a homomorphism of graded rings)</td></tr>
+<tr><td>51</td><td>Lemma 10.1(i): silent uses (a variety is integral; the stalk of the differentials at the generic point; the basis of differentials at a closed point)</td><td>Referee C (B5)</td><td>stated, with the conormal sequence</td></tr>
+<tr><td>52</td><td>Lemma 10.4: when the coordinates are exchanged, the anchors have to be reflected as well and the output reflected back</td><td>Referee C (B6)</td><td>stated</td></tr>
+<tr><td>53</td><td>Step 2 needs the factorisation of polynomials in two variables over Q, which was not in the list of tasks; the textbook cited for the algorithms was not consulted</td><td>Referee C (B7)</td><td>factorisation named (a classical algorithm, due to Kronecker); the textbook remains marked as not consulted beyond its table of contents</td></tr>
+<tr><td>54</td><td>notation: ten letters had two meanings, between Section 10 and earlier sections or inside Section 10; one height was not defined; the scope of "that lie on no line or circle" in Step 3 was ambiguous; "from (GO) alone" did not mention Theorem 1.3(b); the Method paragraph did not say that (MP) is applied only to plane models that are irreducible over the algebraic numbers; two paragraphs began with "Finally"</td><td>Referee C (minor points)</td><td>letters renamed; the other sentences reworded</td></tr>
+<tr><td>55</td><td>when Referee D read the files, the log of the build of revision 2 was not yet in <code>lean/logs/</code>, and the documents contained unfilled placeholders for it</td><td>Referee D (A1)</td><td>after the corrections the package was rebuilt in a new directory with kernel replay; that log is in the archive (§2)</td></tr>
+<tr><td>56</td><td>the Lean theorem <code>rational_point_alternative</code> kept the size condition for the primitive element as a hypothesis, which (GO) does not have; that this condition holds for the primitive element 0 was said in prose only, and it needs g ≥ 1, which the note did not say</td><td>Referee D (A2)</td><td>new Lean theorem <code>general_over_rational</code> with exactly the hypotheses and the conclusion of (GO), with <code>one_le_of_algOfSize</code> and <code>algOfSize_zero</code>; the hypothesis was removed from <code>rational_point_alternative</code>; the note explains g ≥ 1</td></tr>
+<tr><td>57</td><td>heights: the note said that the formulas for Mathlib's heights had not been proved in Lean; they are lemmas of Mathlib</td><td>Referee D (B1)</td><td>the three lemmas are restated in the package; <code>general_over_rational_int</code> and <code>mordell_rational_explicit</code> state the two theorems with the heights written out</td></tr>
+<tr><td>58</td><td>the description of the valuation rings in <code>IsGeneralType</code> ("all non-zero polynomials in z are units") could be read as a condition on the elements of k[z]</td><td>Referee D (B2)</td><td>reworded: P(z) is a unit for every non-zero polynomial P</td></tr>
+<tr><td>59</td><td>the hypothesis on the function field uses the algebra structure of the announced statement, which at k = Q is not syntactically the default one of Lean (the two are equal)</td><td>Referee D (B3)</td><td>said in the docstring of the Lean theorem; no change of the statement</td></tr>
+<tr><td>60</td><td>"alternative (1) says that the product vanishes" uses both directions; the package proved one</td><td>Referee D (B4)</td><td><code>sievePoly_vanishes_iff</code></td></tr>
+<tr><td>61</td><td>Section 8, "Not formalised": the list for Proposition 10.2 omitted the algebraic independence, the function field and the notion of a point of the file</td><td>Referee D (B7)</td><td>added</td></tr>
+<tr><td>62</td><td>introduction: the two statements (GO) and (MP) were called special cases of the announced statements; (MP) as worded follows from the announced statement only with Lemma 10.1(ii)</td><td>main session (reading of the compiled PDF after the referee passes)</td><td>"the versions for the field Q that we use"</td></tr>
+</table>
+<h3>9.4 Referee passes on revision 2</h3>
+<p>Two further AI instances (same model) read revision 2 before the corrections of rows 43 to 62. Each was given a written brief by the main session and was told not to change any file of the experiment. The briefs listed the statements and the points to check (again a list of questions written by the author of the text) and asked for errors, gaps, imprecise statements, what was checked and what was not.</p>
+<p><strong>Referee C: the mathematics of Theorem 1.7 and Section 10.</strong></p>
+<ul>
+<li>Given: the source and the PDF of the note. Told to assume Theorems 1.2 to 1.6 and Sections 2 to 7, but to check that they are used correctly, and to take (GO) and (MP) as worded.
+</li>
+<li>Verdict: no mathematical error in Lemma 10.1, Proposition 10.2, Remark 10.3, Lemma 10.4 or the proof of Theorem 1.7; four inaccurate sentences (rows 43 to 46), seven small gaps (rows 47 to 53) and minor points (row 54).
+</li>
+<li>Re-derived by hand: Lemma 10.1(i) for every valuation ring that contains the base field, and (ii); the statements of Section 10.2 on the ring, the field and the ideal; Proposition 10.2, including the three 2-forms and the descent of regularity; Remark 10.3; Lemma 10.4 in both cases, with the special cases that the brief named (the polynomial of an anchor, a point that is an anchor, anchors on the curve, components on which a distance vanishes); the proof of Theorem 1.7; the number 2^Ack(19, 16).
+</li>
+<li>Own computations (a Python script): the sum of the absolute values of the coefficients of H for all q ≤ 7 and numerators of absolute value at most 9, including zero numerators and fractions that are not reduced; an example with the anchors (0, 0), (3, 4), (5, 12) in which the rational point above an anchor is a singular point of the plane model.
+</li>
+<li>Not checked by Referee C: Sections 1 to 9 (assumed); whether (GO) and (MP) are true; the transcription from Lean; the formulas for Mathlib's heights; the Lean build; the content of the textbook cited for the algorithms; the statements on prior work.
+</li></ul>
+<p><strong>Referee D: the correspondence between the text, the two announced files and the Lean package.</strong></p>
+<ul>
+<li>Given: the source and the PDF of the note, the two announced files, <code>CrossDist/Effective.lean</code> and <code>CrossDist/Audit.lean</code> as they were then, <code>verify.sh</code>, <code>lakefile.toml</code> and the sources of Mathlib at the pinned commit. It could type-check files of its own against the built package; it was told not to rebuild the package.
+</li>
+<li>Verdict: two mismatches (rows 55 and 56), neither affecting the mathematics; (GO) and (MP) as printed are correct consequences of the announced statements over Q, and the descriptions of the notions of the two files are faithful. Five imprecise points (rows 57 to 61).
+</li>
+<li>Compared with the Lean text: every hypothesis and both alternatives of (GO) with <code>GeneralOver</code> (the variety, the notion of a point, the polynomial that witnesses the size condition and its variables, the size, the algebraic independence, the number of the indices, the constant for the field Q); how <code>GeneralOver</code> is reached from the announced statement; the notions <code>IsGeneralType</code>, <code>IsDivisorial</code>, <code>IsRegularOn</code>, <code>IndependentRatios</code>; the notions <code>HasLargeHeight</code>, <code>Place</code>, <code>Genus</code>, with the conventions of Mathlib for valuations; (MP) with the announced statement at the field Q, including the hypothesis on the heights of the coefficients.
+</li>
+<li>Checked by machine in files of its own: the axioms of the declarations of <code>CrossDist/Effective.lean</code> as it then was, and that none of them uses the upstream placeholders; a derivation of (GO) with exactly its hypotheses; the two theorems with the heights written out; the converse for the product; that the two algebra structures are equal; <code>leanchecker</code> on the module <code>CrossDist.Effective</code>; the git blobs of the two announced files against the note and the pinned commit; the scan for forbidden constructs.
+</li>
+<li>Not checked by Referee D: a build of the package; <code>leanchecker</code> on the other modules; the other Lean files beyond the axiom report; whether the announced statements are true or consistent; the mathematics of Lemma 10.1 beyond the conventions, the hypotheses of (GO) for the distance surface, Lemma 10.4 and the algorithm; the identity of the mirror with the original announcement.
+</li></ul>
+<p>What these passes do not provide:</p>
+<ul>
+<li>As in §6: the referees are instances of the model that wrote the text.
+</li>
+<li>The changes made after the reports were not read by a referee again. In the note: the rewording of rows 43 to 62, the integer bounds of row 48, the added sentences of rows 47 and 49 to 52. In the Lean package: nine new declarations (<code>sievePoly_vanishes_iff</code>, <code>one_le_of_algOfSize</code>, <code>algOfSize_zero</code>, <code>general_over_rational</code>, <code>general_over_rational_int</code>, <code>mordell_rational_explicit</code>, <code>pointHeight_smul</code>, <code>pointHeight_of_coprime</code>, <code>height_rat</code>) and the changed statement of <code>rational_point_alternative</code>. The first six were proposed by Referee D in a file of its own and were included by the main session with small changes. The proofs were checked by the Lean kernel in the final run of §2. That the statement of <code>general_over_rational</code> is (GO) was checked by the main session only, by comparing the printed statement in the log with the text of the note.
+</li>
+<li>After the corrections the main session re-read the compiled pages of Sections 1.2, 8 and 10 and of the statement on the use of AI; row 62 was found then.
+</li>
+<li>The programs and Lean files written by the referees are not part of this archive.
+</li></ul>
+<h3>9.5 Open risks of revision 2, in order of importance</h3>
+<ol>
+<li><strong>(GO) and (MP) rest on announced statements without public proofs.</strong> If one of them is false, the output of the algorithm may be incomplete; it still contains only correct points.
+</li>
+<li><strong>Completeness depends on the classification (Theorem 1.2(a)),</strong> which has only been checked by AI (§7, item 1), and on Lemma 10.4, which is new in revision 2.
+</li>
+<li><strong>The comparison of the hand-made definitions of the two announced files with the classical notions (Lemma 10.1) and the hypotheses of (GO) for the distance surface (Proposition 10.2) are conventional.</strong> A misreading of <code>IsGeneralType</code> or <code>HasLargeHeight</code> would affect the sentence "the announced statements imply the completeness of the output".
+</li>
+<li>The algorithms of computational algebra (minimal primes, elimination, factorisation over Q) are quoted, from a textbook that was not consulted beyond its table of contents and, for the factorisation, without a source.
+</li>
+<li>Nothing was computed with the algorithm; there is no example of its output.
+</li>
+<li>Only a brief search for prior work was made for Theorem 1.7 (<code>novelty.html</code>, section 6). That an explicit bound for heights gives an algorithm is a standard remark.
+</li>
+<li>The changes after the referee passes of revision 2 were checked by the main session and by the Lean kernel only (§9.4).
+</li></ol>
 <hr>
 <p><a href="index.html">Back to the experiment page</a></p>
 </body>

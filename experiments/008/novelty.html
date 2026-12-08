@@ -11,7 +11,7 @@
 <p>Experiment 008, "Rational Distances Between Two Planar Point Sets".</p>
 <p>This file records what was searched, what was found, and how each statement of the note relates to it. An unsuccessful search is not a proof of novelty, and no claim of priority is made.</p>
 <h2>1. How the search was done</h2>
-<p>All searches were carried out on 8 December 2026 by AI agents (separate instances of the model that wrote the note), in four passes:</p>
+<p>All searches were carried out on 8 December 2026 by AI agents (separate instances of the model that wrote the note) or by the main agent, in five passes:</p>
 <ol>
 <li>a search for the two-set problem and for consequences already derived from the announced Lean statements: web searches, arXiv records, GitHub repository, code, issue and pull-request searches, blogs;
 </li>
@@ -19,7 +19,9 @@
 </li>
 <li>a follow-up on the examples of Solymosi and de Zeeuw, Huff, Peeples and on Mazur's theorem;
 </li>
-<li>after the note had gone to the referees: three further web searches by the main agent, for a classification of curves of genus zero and one on the distance surfaces and on covers branched along lines, and again for two-set statements. They led to the paper of Garcia-Fritz and Urzúa (row below), which the first three passes had missed. The main agent then read the whole arXiv version of that paper.
+<li>after the note had gone to the referees: three further web searches by the main agent, for a classification of curves of genus zero and one on the distance surfaces and on covers branched along lines, and again for two-set statements. They led to the paper of Garcia-Fritz and Urzúa (row below), which the first three passes had missed. The main agent then read the whole arXiv version of that paper;
+</li>
+<li>for revision 2: a brief search for the computability statement (section 6).
 </li></ol>
 <p>Limits. Not searchable or not readable: MathSciNet, MathOverflow (crawler blocked), erdosproblems.com, X, and the paywalled final versions of several articles. Therefore theorem numbers of Ascher–Braune–Turchet, Corvaja–Turchet–Zannier and Pasten refer to the arXiv versions. The following were not read at all and are cited after the sources named in the note: Vojta (2000), Maehara (1992), Huff (1948), Peeples (1954), Lang (1986), Hindry–Silverman, Mazur (1977), the thesis of Garcia-Fritz (2015; the repository refused the automated request), and the original announcement of the Lean statements. Search queries used for the two-set problem included "two sets", bipartite, "cross distances", bichromatic or red-blue point sets, "bipartite Anning–Erdős", and complete bipartite graphs K(m,n) with rational or integral distances.</p>
 <h2>2. Closest prior work and the difference</h2>
@@ -79,6 +81,26 @@
 </li>
 <li>The subject is active, and several unreviewed items appeared within days of the announcement of the Lean statements. Overlapping work may exist or appear.
 </li></ul>
+<h2>6. Revision 2: the computability statement (Theorem 1.7)</h2>
+<p>Theorem 1.7 and Section 10 of the note were added in revision 2. For them only a brief search was made, by the main agent on 8 December 2026:</p>
+<ul>
+<li>two web searches: for effective or computable versions of results on rational distance sets (conditional on an effective form of Mordell's conjecture, on the abc conjecture or on height bounds of Vojta type), and for consequences of the announced statements <code>BombieriLangHypersurface</code> and <code>MordellPlaneCurves</code> that concern rational distances;
+</li>
+<li>a second look at the public repositories with consequences of the announced statements that are listed in section 3 (README files and lists of consequences only).
+</li></ul>
+<p>What was found:</p>
+<ul>
+<li>No statement on the computability of the set of points at rational distance from given points, conditional or not.
+</li>
+<li><a href="https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering">https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering</a> (lists of consequences of the announced statements; README and consequence files seen, not evaluated): the announced files <code>MordellPlaneCurves</code> and <code>BombieriLangHypersurface</code> are listed with one-line descriptions. For a different statement (a bound for S-unit equations) the remark is made there that an explicit height bound gives a finite search by Northcott's theorem, which is not practical. No application to distances.
+</li>
+<li><a href="https://github.com/antoine-olivier/alpoge-statements-audit">https://github.com/antoine-olivier/alpoge-statements-audit</a> (README seen, Lean files not read): Lean implications between announced statements, among them <code>BombieriLangHypersurface.Statement → BombieriLangConjecture.BombieriLang</code> and an equivalence between <code>MordellPlaneCurves.Statement</code> and a part of another announced statement. They were not used. The first one is related to Remark 10.3(2) of the note (finiteness under the first statement alone), which the note derives directly from its Proposition 10.2 and Theorem 1.3(b).
+</li>
+<li>The paper of Zannier in the table of section 2 concerns integral distances from lattice points. Its abstract was read again for this revision: it states a characterisation of the pairs of lattice points with infinitely many lattice points at integral distance from both. It is a different problem.
+</li></ul>
+<p>Assessment. Theorem 1.7 is a formal consequence of the two announced statements once the curves of genus at most one on the distance surface are known (Theorem 1.2(a)). That an explicit height bound gives an algorithm, by listing the points of bounded height, is a standard remark. Two points of the proof are not routine: the statement on plane curves has to be applied to plane models of the curves on the distance surface, not to the components of the plane curve that the first statement provides; and plane models that are not irreducible over the algebraic numbers are handled through their rational singular points, so that the statements are needed for the field Q only. The algorithm cannot be run; the theorem is a statement about computability in principle. No claim of priority is made, and with so brief a search the statement "not found" carries little weight.</p>
+<p>The suggestion to combine the two announced statements, and the product of all polynomials of bounded size (Remark 10.3), come from the material that was handed over to the session (see <code>timeline.html</code>).</p>
+<p>Not consulted: T. Becker and V. Weispfenning, Gröbner Bases (Springer, 1993), which is cited in Lemma 10.4 for the existence of the algorithms used there (minimal primes of an ideal, elimination, systems with finitely many solutions). Only its bibliographic data and its table of contents were seen, in catalogue entries. The factorisation of polynomials in two variables over Q, used in Step 2 of the algorithm, is called there a classical algorithm due to Kronecker; no source was consulted for this.</p>
 <hr>
 <p><a href="index.html">Back to the experiment page</a></p>
 </body>

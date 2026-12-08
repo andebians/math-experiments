@@ -21,6 +21,9 @@ Python standard library only (fractions).  Every check is exact; nothing is floa
       are proved in the Lean file CrossDist/Counting.lean), the case distinction in the proof
       of Proposition 5.2, and the seven collinear anchors of Remark 5.4
   [8] the incidence bound |G(A)| <= 4 for eight points (exhaustive over incidence patterns)
+  [9] Section 10 (revision 2): the polynomial H of Proposition 10.2, which certifies the size
+      condition for the coordinate r_i, and the sum of the absolute values of its coefficients;
+      the relation between the forms dz^dw and dx^dy
 """
 import itertools
 import random
@@ -679,6 +682,73 @@ def check_8():
     check("no three 5-subsets of an 8-set with pairwise intersections of size <= 2", not exists(5, 2))
 
 
+# ---------------------------------------------------------------- [9]
+def pmul(a, b):
+    """product of two polynomials given as dicts {exponent tuple: integer coefficient}"""
+    out = {}
+    for ea, ca in a.items():
+        for eb, cb in b.items():
+            e = tuple(i + j for i, j in zip(ea, eb))
+            out[e] = out.get(e, 0) + ca * cb
+    return {e: c for e, c in out.items() if c != 0}
+
+
+def padd(a, b, sign=1):
+    out = dict(a)
+    for e, c in b.items():
+        out[e] = out.get(e, 0) + sign * c
+    return {e: c for e, c in out.items() if c != 0}
+
+
+def peval(a, vals):
+    tot = Fr(0)
+    for e, c in a.items():
+        term = Fr(c)
+        for v, k in zip(vals, e):
+            term *= Fr(v) ** k
+        tot += term
+    return tot
+
+
+def check_9():
+    print("[9] Section 10: the size condition for the coordinates r_i (Proposition 10.2)")
+    rng = random.Random(20261208)
+    random.seed(9)
+    # variables (S, t1, t2); H = q^2 S^2 - (q t1 - p)^2 - (q t2 - p')^2
+    ok_sum = ok_zero = ok_deg = True
+    worst = 0
+    for _ in range(300):
+        q = rng.randint(1, 40)
+        p = rng.randint(-60, 60)
+        pp = rng.randint(-60, 60)
+        S2 = {(2, 0, 0): q * q}
+        l1 = {(0, 1, 0): q, (0, 0, 0): -p}
+        l2 = {(0, 0, 1): q, (0, 0, 0): -pp}
+        l1 = {e: c for e, c in l1.items() if c != 0}
+        l2 = {e: c for e, c in l2.items() if c != 0}
+        H = padd(padd(S2, pmul(l1, l1), -1), pmul(l2, l2), -1)
+        s_i = q * q + (q + abs(p)) ** 2 + (q + abs(pp)) ** 2
+        norm = sum(abs(c) for c in H.values())
+        ok_sum &= (norm == s_i) and len(H) > 0
+        ok_deg &= max(sum(e) for e in H) == 2
+        worst = max(worst, s_i)
+        # H vanishes at (r, x, y) whenever r^2 = (x - p/q)^2 + (y - p'/q)^2: check the identity
+        # H(S, x, y) = q^2 (S^2 - f(x, y)) at random rational arguments
+        for _ in range(5):
+            S, x, y = rnd(), rnd(), rnd()
+            f = (x - Fr(p, q)) ** 2 + (y - Fr(pp, q)) ** 2
+            ok_zero &= peval(H, (S, x, y)) == q * q * (S * S - f)
+    check("||H|| = q^2 + (q+|p|)^2 + (q+|p'|)^2 for 300 random anchors (p/q, p'/q)", ok_sum,
+          "(largest value %d)" % worst)
+    check("H is non-zero of total degree two", ok_deg)
+    check("H(S, x, y) = q^2 (S^2 - (x-p/q)^2 - (y-p'/q)^2) at random rational arguments", ok_zero)
+
+    # dz ^ dw = -2i dx ^ dy for z = x + iy, w = x - iy: the Jacobian determinant of (z, w)
+    # with respect to (x, y) is  1 * (-i) - i * 1 = -2i
+    jac = GQ(1, 0) * GQ(0, -1) - GQ(0, 1) * GQ(1, 0)
+    check("Jacobian determinant of (z, w) = (x+iy, x-iy) is -2i", jac == GQ(0, -2))
+
+
 def main():
     check_1()
     check_2()
@@ -688,6 +758,7 @@ def main():
     check_6()
     check_7()
     check_8()
+    check_9()
     print("%d checks, %d failed" % (OK + FAIL, FAIL))
     return 1 if FAIL else 0
 

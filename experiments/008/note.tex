@@ -1,6 +1,7 @@
 % Rational distances between two planar point sets
-% Research note, revision 1 (8 December 2026).  Experiment 008 of the Math Experiments archive,
+% Research note, revision 2 (8 December 2026).  Experiment 008 of the Math Experiments archive,
 % https://math-experiments.bernhard.im/experiments/008/ .  Not peer-reviewed.
+% Revision 1 (same day) did not contain Theorem 1.7 and Section 10.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -51,7 +52,7 @@ Point Sets}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and the statement on the use of AI at the end.
 \author{Math Experiments, Experiment 008}
-\date{8 December 2026 (revision 1). Published at
+\date{8 December 2026 (revision 2). Published at
 \url{https://math-experiments.bernhard.im/experiments/008/}.}
 
 \begin{abstract}
@@ -72,8 +73,10 @@ Erd\H{o}s--Ulam problem: if all distances between two sufficiently large (condit
 infinite (under Bombieri--Lang) sets $A$ and $B$ are rational, then $A$ and $B$ lie on a common
 line or circle, up to at most four, respectively three, points of each set.  No condition is
 imposed inside $A$ or inside $B$.  An example on a circle shows that the distances inside both
-sets can all be irrational.  Some of the reduction steps, but not the algebraic geometry, are
-checked in Lean~4.
+sets can all be irrational.  Under two further statements of the same announcement, which give
+explicit height bounds, the points of $B(A)$ outside these lines and circles can be computed
+when the anchors have rational coordinates and do not lie on a line.  Some of the reduction
+steps, but not the algebraic geometry, are checked in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -82,7 +85,9 @@ checked in Lean~4.
 This note was written by an AI system in an autonomous research session; see the statement at the
 end.  The proofs are conventional mathematical proofs that were written and checked by AI systems
 only.  They have not been reviewed by a human mathematician.  The results of
-Theorems~\ref{thm:BL} and~\ref{thm:UL} are conditional on unproved statements.  Section~\ref{sec:formal} says precisely
+Theorems~\ref{thm:BL}, \ref{thm:UL} and~\ref{thm:eff} are conditional on unproved statements;
+Theorem~\ref{thm:eff} and Section~\ref{sec:effective} were added in revision~2.
+Section~\ref{sec:formal} says precisely
 which steps were checked by the Lean kernel.  We searched the literature for the results stated
 here (Section~\ref{ss:prior}) and report what we found; we make no claim of priority.
 
@@ -230,6 +235,28 @@ inside $A$ and inside $B$ (between points on the circle) are rational multiples 
 Example~\ref{ex:circle} realises every squarefree $D\geq 2$ with two infinite sets; there no two
 points of the same set are at rational distance.
 
+We also consider the problem of \emph{finding} the points of $B(A)$ outside the lines and
+circles of $\cG(A)$, for anchors with rational coordinates.  The announced collection contains
+two statements with explicit height bounds.  The first one is an effective form of the
+Bombieri--Lang conjecture: on a variety of general type over a number field, the rational points
+of large height satisfy an equation of bounded degree and height (the component
+\lean{GeneralOver} of \lean{BombieriLangHypersurface.Statement}).  The second one bounds the
+heights of the rational points of a plane curve of genus at least two
+(\lean{MordellPlaneCurves.Statement}).  The versions for the field $\Q$ that we use are
+stated as \textup{(GO)} and \textup{(MP)} in Section~\ref{ss:two}.
+
+\begin{theorem}[conditional on \textup{(GO)} and \textup{(MP)}]\label{thm:eff}
+There is an algorithm with the following properties.  Its input is a finite set $A\subset\Q^2$
+of at least eight points that is not contained in a line.  For every input it terminates and
+outputs a finite set of points of $B(A)$ that lie on no line or circle of $\cG(A)$.  If
+\textup{(GO)} and \textup{(MP)} hold, then the output is the set of all such points.
+\end{theorem}
+
+So under these two statements the exceptional set of Theorem~\ref{thm:BL}(a) is computable for
+rational anchors that are not on a line.  Its finiteness follows from \textup{(GO)} and the
+unconditional Theorem~\ref{thm:uncond}(b), without \textup{(MP)} (Remark~\ref{rem:sieve}).  The algorithm is of no practical use: it lists all points up to a
+height that is a value of the Ackermann function (Remark~\ref{rem:effective}).
+
 \subsection{Prior work and what is new}\label{ss:prior}
 The following is known.  Theorem numbers of \cite{ABT,CTZ,GFU,P12} refer to the arXiv versions.
 \begin{itemize}
@@ -298,6 +325,13 @@ failure of Theorem~\ref{thm:uncond}(a) for collinear anchors (Example~\ref{ex:co
 unsuccessful search is not a proof of novelty.  The method of proof, Riemann--Hurwitz and genus
 counting on a cover branched along lines, is standard.
 
+For Theorem~\ref{thm:eff} we made only a brief search.  We found no statement on the
+computability of sets of points at rational distance from given points.  That an explicit
+height bound gives an algorithm, by listing the points of bounded height, is a standard remark;
+the theorem combines it with Theorem~\ref{thm:class}.  The suggestion to combine the two
+announced statements was part of the material handed over to this session
+(Remark~\ref{rem:effective}).
+
 \subsection{Method}
 With $z=x+iy$ and $w=x-iy$ one has $(x-x_i)^2+(y-y_i)^2=(z-a_i)(w-\bar a_i)$, where
 $a_i=x_i+iy_i$.  So $X_A$ is a $(\mathbb{Z}/2)^n$-cover of $\PP^1\times\PP^1$ branched along the
@@ -311,6 +345,14 @@ $n\ge 8$, and a count of fibres excludes degree two.  Curves of bidegree $(1,1)$
 M\"obius transformations and are handled directly.  For anchors on a line the plane is replaced
 by its quotient by the reflection, $\PP^1\times\PP^1$ by $\PP^2$, and the $2n+2$ lines by $n+1$
 tangents of a conic; the multiplicity count is replaced by a count on the dual curve.
+
+For Theorem~\ref{thm:eff}, the first of the two statements confines the points of large height
+to a plane curve that depends on the anchors only through their number and the size of their
+coordinates.  The second one is applied to plane models of the curves on the distance surface
+that lie above the components of this curve; by Theorem~\ref{thm:class} they have genus at
+least two, unless the component is a line or circle of $\cG(A)$.  It applies to those plane
+models that are irreducible over $\overline{\Q}$; on the others every rational point is a
+singular point.
 
 \section{Hypotheses}\label{sec:hyp}
 
@@ -370,6 +412,7 @@ whose proof is \lean{sorry}.  We use the file
 \hash{cf33598912f22fb27710}{f3dc09dba2623aa1c0af} (git blob
 \hash{583bda09f08cfd54bd93}{3b2860d29beb35d3d5b2}).  \emph{We do not know whether the announced
 statement is true, and nothing in this note is evidence for it.}  We only derive consequences.
+Two further files of the collection are used in Section~\ref{sec:effective} only.
 
 The proposition \lean{UniformBombieriLang.Statement} is a conjunction of three statements.  We
 use the second one, called \lean{Lang} in the file.  In our words it says the following.  Let
@@ -1250,10 +1293,10 @@ rational~\cite{Sol}, and so is the complete bipartite graph with classes $A$ and
 
 The directory \lean{lean/} of the accompanying material contains a Lean~4 package
 \lean{CrossDist} (Lean~4.33.1; Mathlib at commit
-\hash{0df444a360eaa60ab8c1}{1dca51a86af692955474}).  It imports the announced statement,
-unmodified, as a dependency pinned to the commit of the mirror~\cite{M} given in
-Section~\ref{ss:announced}; the statement occurs only as a hypothesis.  The package proves the
-following, without \lean{sorry} and without additional axioms.
+\hash{0df444a360eaa60ab8c1}{1dca51a86af692955474}).  It imports the three announced statements
+used in this note, unmodified, as a dependency pinned to the commit of the mirror~\cite{M}
+given in Section~\ref{ss:announced}; the statements occur only as hypotheses.  The package
+proves the following, without \lean{sorry} and without additional axioms.
 
 \begin{itemize}
 \item \lean{rational\_cover}: the component \lean{Lang} of the announced statement at $k=\C$,
@@ -1287,30 +1330,62 @@ contains distance vectors only of points of the lines and circles of $\cG(A)$ (r
 for a line or circle to which the anchors are not adapted: contains at most one distance
 vector).
 
+The file \lean{CrossDist/Effective.lean}, added in revision~2, proves in addition, for
+Section~\ref{sec:effective}:
+\begin{itemize}
+\item \lean{bounded\_finite}, \lean{sievePoly\_ne\_zero}, \lean{sievePoly\_vanishes\_iff}:
+for a given number of variables and a given $e$ there are only finitely many non-zero
+polynomials of size at most $e$, and their product is a non-zero polynomial that vanishes at
+a point with coordinates in a field exactly if alternative~(1) of \textup{(GO)} holds for
+this point (Remark~\ref{rem:sieve}).
+\item \lean{general\_over\_rational}: \textup{(GO)} follows from the announced statement
+\lean{BombieriLangHypersurface.Statement}, through its component \lean{GeneralOver}.  The
+hypotheses and the conclusion of this Lean theorem are those of \textup{(GO)}, in the terms
+of the announced file.  There are two variants: \lean{general\_over\_rational\_int}, for
+points with coprime integer coordinates and with the height written out, and
+\lean{rational\_point\_alternative}, with the product in alternative~(1).
+\item \lean{mordell\_rational}: \textup{(MP)}, with the hypothesis \lean{HasLargeHeight} of
+the announced file in place of the hypothesis on the genus, follows from the announced
+statement \lean{MordellPlaneCurves.Statement}; \lean{mordell\_rational\_explicit} is the
+same with the heights written out.
+\item \lean{pointHeight\_smul}, \lean{pointHeight\_of\_coprime}, \lean{height\_rat}: the
+formulas for the heights at the beginning of Section~\ref{ss:two}.  These three statements
+are lemmas of Mathlib, restated.
+\end{itemize}
+\noindent In these theorems the hypotheses of the announced statements (a projective variety
+with \lean{IsGeneralType}, a polynomial with \lean{HasLargeHeight}) remain hypotheses; they are
+not verified for the distance surface in Lean.
+
 \emph{Not formalised:} the comparison of the hand-made notions of the announced file with the
 classical ones (Lemma~\ref{lem:translation}); general type of the distance surfaces
 (Propositions~\ref{prop:gt}, \ref{prop:gtline}); the classification of curves of genus at most
 one (Theorem~\ref{thm:class}); Faltings's theorem and its use; Lemmas~\ref{lem:G}
 and~\ref{lem:witness}; the case of anchors on a line (the package assumes three anchors that are
 not collinear); the passage from eight anchors to more anchors; the two-set arguments;
-Proposition~\ref{prop:ptolemy}.  In particular none of
-Theorems~\ref{thm:class}--\ref{thm:UL} is machine-verified as stated.
+Proposition~\ref{prop:ptolemy}; in Section~\ref{sec:effective}:
+Lemma~\ref{lem:translation2}, the hypotheses of \textup{(GO)} for the variety
+$\widehat W_A$ in Proposition~\ref{prop:cover} (that $I_A$ is a homogeneous prime ideal, that
+the function field of the file is $K_A^0$, the algebraic independence of $x$ and $y$, the size
+condition, general type, and that the points considered are points in the sense of the file),
+Lemma~\ref{lem:oncurve} and the algorithm.  In particular none of
+Theorems~\ref{thm:class}--\ref{thm:eff} is machine-verified as stated.
 
 \emph{Checks performed} (logs in \lean{lean/logs/}): \lean{lake build} of the package in a
 fresh directory with the pinned dependencies (Mathlib itself was not recompiled; its cached
 build was used); \lean{\#print axioms} for every theorem listed, showing only
 \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; a replay of the compiled modules
 with \lean{leanchecker}; a scan of the sources for \lean{sorry}, \lean{axiom},
-\lean{native\_decide} and similar constructs.  The only \lean{sorry} in the build is the one
-in the imported file, in the declaration \lean{UniformBombieriLang.statement}, on which no
-theorem of the package depends.
+\lean{native\_decide} and similar constructs.  The only occurrences of \lean{sorry} in the build
+are those in the three imported files: each of them ends with a declaration \lean{statement}
+whose proof is \lean{sorry}.  No theorem of the package depends on these declarations.
 
 The program \lean{code/verify.py} (Python standard library, exact rational arithmetic) checks:
 the identity~\eqref{eq:f} and the trilateration formulas; Lemma~\ref{lem:mobius} and
 Proposition~\ref{prop:real}(ii),(iii) on random examples; the examples of
 Section~\ref{sec:examples}; small cases of the numerical inequalities, the case distinction
 for~\eqref{eq:lower}, the identities of Remark~\ref{rem:seven} and the counting in
-Lemma~\ref{lem:G}.  Its output is in
+Lemma~\ref{lem:G}; the polynomial $H$ in the proof of Proposition~\ref{prop:cover} and its
+size.  Its output is in
 \lean{logs/verify.log}.
 
 \section{Remarks and open questions}\label{sec:open}
@@ -1342,6 +1417,381 @@ question about the true number of points on the distance surfaces, to which this
 contributes nothing.
 \end{enumerate}
 
+\section{An effective statement (added in revision~2)}\label{sec:effective}
+
+By Theorems~\ref{thm:BL} and~\ref{thm:UL} only finitely many points of $B(A)$ lie outside the
+lines and circles of $\cG(A)$, and Theorem~\ref{thm:UL} bounds their number; but these
+theorems give no way of finding the points.  In this section we
+deduce Theorem~\ref{thm:eff} from two further statements of the collection~\cite{A}.  As before,
+\emph{we do not know whether these statements are true, and nothing here is evidence for them.}
+We use two files of the mirror~\cite{M} at the commit given in Section~\ref{ss:announced}:
+\begin{itemize}
+\item \lean{Statements/BombieriLangHypersurface.lean}, with git blob\\
+\hash{fdfc967e57bb341f1f19}{bf530ffecdceb515ab1d};
+\item \lean{Statements/MordellPlaneCurves.lean}, with git blob\\
+\hash{a41a3e16b5174e1c6fff}{bb05b6242f96ade87181}.
+\end{itemize}
+
+\subsection{The two statements}\label{ss:two}
+Heights are those of Mathlib.  For a point $\mathbf{x}\in\PP^M(\Q)$ with coprime integer
+coordinates $x_0,\dots,x_M$ we have $h(\mathbf{x})=\log\max_i|x_i|$, and for a rational number
+$u=p/q$ in lowest terms $h(u)=\log\max(|p|,|q|)$.  These formulas are lemmas of Mathlib; they
+are restated in the Lean package (Section~\ref{sec:formal}).  For a polynomial $F$ with integer coefficients let $\|F\|$ be the sum of the
+absolute values of its coefficients.  We say that $F$ has \emph{size at most $e$} if its total
+degree is at most $e$ and $\|F\|\le 2^e$; this is \lean{Bounded} $e$ $F$ in the first file.
+
+\smallskip\noindent\textup{(GO)}\quad
+\emph{Let $V\subseteq\PP^M$ be a projective variety over $\Q$, given by a homogeneous prime ideal
+$I$ of $\Q[X_0,\dots,X_M]$.  Let $b$ be an index with $X_b\notin I$, and let $T_1,\dots,T_d$ be
+indices such that the rational functions $t_l=X_{T_l}/X_b$ on $V$ are algebraically independent
+over $\Q$.  Let $g\ge M$ be an integer such that for every index $i$ there is a non-zero
+polynomial $H_i$ in $d+1$ variables with integer coefficients, of size at most $g$, with
+$H_i(X_i/X_b,t_1,\dots,t_d)=0$ on $V$.  Suppose that the function field $\Q(V)$ of $V$ satisfies
+\lean{IsGeneralType} $\Q$ $\Q(V)$ $d$.  Then for every point
+$\mathbf{x}=(x_0:\dots:x_M)\in V(\Q)$ with $x_b\ne0$ at least one of the following holds:
+\begin{enumerate}
+\item[\textup{(1)}] there is a non-zero polynomial $F$ in $d$ variables with integer
+coefficients, of size at most $\Ack(19,g+6)$, that vanishes at the point
+$(x_{T_1}/x_b,\dots,x_{T_d}/x_b)$ of $\Q^d$;
+\item[\textup{(2)}] $h(\mathbf{x})\le\Ack(19,g+7)$.
+\end{enumerate}}
+
+\smallskip\noindent
+In the file this is \lean{GeneralOver}, a component of the announced statement
+\lean{BombieriLangHypersurface.Statement}; we read it over the field $\Q$.  The file states it for a variety over a number field $k$, together with a
+primitive element of $k$ over $\Q$ that satisfies the same size condition as the functions
+$X_i/X_b$, and for the points of $V$ over all number fields $k'\supseteq k$, with the bound
+$\Ack(19,g+[k':\Q]+6)\cdot(1+\log|\mathrm{disc}(k')|)$ in~(2).  For $k=k'=\Q$ we take the
+primitive element $0$.  Its size condition holds with the polynomial $H=S$ in the first
+variable $S$, because $g\ge1$: a non-zero constant polynomial has no zero, so the size
+condition for any index $i$ forces $g\ge1$.  That the announced statement implies
+\textup{(GO)} in this way is the Lean theorem \lean{CrossDist.general\_over\_rational}
+(Section~\ref{sec:formal}).
+
+The notion \lean{IsGeneralType} $k$ $K$ $d$ of the file, for a field extension $K/k$, says: $K$
+has a transcendence basis of $d$ elements over $k$, and there are an integer $m\ge0$ and
+elements $\omega_0,\dots,\omega_d$ of the $m$-th tensor power, over $K$, of the space
+$\bigwedge^d_K\Omega_{K/k}$ such that $\omega_0\ne0$, $\omega_i=\chi_i\omega_0$ for
+$1\le i\le d$ with $\chi_1,\dots,\chi_d\in K$ algebraically independent over $k$, and every
+$\omega_i$ is \emph{regular on $O$} for every valuation ring $O\ne K$ of $K$ that contains
+$k$ and contains elements $z_1,\dots,z_{d-1}$ such that $P(z_1,\dots,z_{d-1})$ is a unit of
+$O$ for every non-zero polynomial $P$ in $d-1$ variables with coefficients in $k$ (so the
+residue field of $O$ has transcendence degree at least $d-1$ over $k$).  Here $\omega$ is
+regular on $O$ if it is a finite sum of terms $c\cdot\varpi_1\otimes\dots\otimes\varpi_m$
+with $c\in O$, in which every $\varpi_j$ has the form $dz_1\wedge\dots\wedge dz_d$ with
+$z_1,\dots,z_d\in O$.
+
+\smallskip\noindent\textup{(MP)}\quad
+\emph{Let $G\in\Q[X,Y]$ be a polynomial of total degree at most $D$ all of whose coefficients
+have height at most $\eta$.  Suppose that $G$ is irreducible over $\overline{\Q}$ and that the
+function field of the curve $G=0$ over $\overline{\Q}$ has genus at least two.  Then every
+$(u,v)\in\Q^2$ with $G(u,v)=0$ satisfies
+\[
+\max\bigl(h(u),h(v)\bigr)\le(15D)^{2\cdot10^{9}}(1+\eta)+(15D)^{4\cdot10^{16}}.
+\]}
+
+\smallskip\noindent
+The announced statement \lean{MordellPlaneCurves.Statement}, read over the field $\Q$ (Lean
+theorems \lean{CrossDist.mordell\_rational} and, with the heights written out,
+\lean{mordell\_rational\_explicit}), is \textup{(MP)} with a hypothesis on $G$ that is
+called \lean{HasLargeHeight} in the file, in place of the second sentence of \textup{(MP)}.  By
+Lemma~\ref{lem:translation2}(ii) below, the second sentence of \textup{(MP)} implies
+\lean{HasLargeHeight}; so the announced statement implies \textup{(MP)}.  The file states it
+for every number field in place of $\Q$, with a bound that also depends on the degree and the
+discriminant of the field.  The hypothesis \lean{HasLargeHeight} says: $G$ is irreducible over
+$\overline{\Q}$, and there are a field $\mathcal F\supseteq\overline{\Q}$ and elements $x,y$
+of $\mathcal F$ such that $x$ is transcendental over $\overline{\Q}$,
+$\mathcal F=\overline{\Q}(x,y)$, $G(x,y)=0$, and $\mathcal F$ has genus $\gamma\ge2$ in the
+following sense.  Let $\mathcal V$ be the set of surjective valuations
+$v\colon\mathcal F\to\{0\}\cup\{\exp(k):k\in\mathbb{Z}\}$ that are trivial on
+$\overline{\Q}$.  There is an integer $N$ such that for every function
+$\mathfrak d\colon\mathcal V\to\mathbb{Z}$ with finite support and
+$\sum_v\mathfrak d(v)\ge N$ the space of all $f\in\mathcal F$ with
+$v(f)\le\exp(\mathfrak d(v))$ for all $v\in\mathcal V$ has dimension
+$\sum_v\mathfrak d(v)+1-\gamma$ over $\overline{\Q}$.
+
+\begin{lemma}\label{lem:translation2}
+\begin{enumerate}
+\item[(i)] Let $\mathcal Y$ be a smooth projective variety (an integral scheme) of dimension
+$d\ge1$ over a field $k$ of characteristic zero, with function field $K$.  Suppose that there
+are an integer $m>0$ and sections $\omega_0,\dots,\omega_d$ of
+$\omega_{\mathcal Y/k}^{\otimes m}$ over $\mathcal Y$ with $\omega_0\ne0$ such that the functions
+$\omega_i/\omega_0$, $1\le i\le d$, are algebraically independent over $k$.  Then
+\lean{IsGeneralType} $k$ $K$ $d$ holds.
+\item[(ii)] Let $G\in\Q[X,Y]$ be irreducible over $\overline{\Q}$, and suppose that the function
+field of the curve $G=0$ over $\overline{\Q}$ has genus at least two.  Then $G$ satisfies the
+hypothesis \lean{HasLargeHeight} of the file.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The field $K$ has transcendence degree $d$ over $k$.  The $K$-vector space $\Omega_{K/k}$
+is the stalk of $\Omega_{\mathcal Y/k}$ at the generic point of $\mathcal Y$.  So
+$\bigwedge^d_K\Omega_{K/k}$ is the space of rational $d$-forms on $\mathcal Y$, and its $m$-th
+tensor power is the space of rational sections of $\omega_{\mathcal Y/k}^{\otimes m}$, which
+contains the sections over $\mathcal Y$; it has dimension one over $K$, so that
+$\omega_i=\chi_i\omega_0$ with $\chi_i=\omega_i/\omega_0$.  Let $O$ be a valuation ring of $K$
+containing $k$.  As in the proof of Lemma~\ref{lem:translation}(i), $O$ contains the local ring
+$\mathcal{O}_{\mathcal Y,y}$ of a closed point $y$ of $\mathcal Y$.  Let $u_1,\dots,u_d$ be a
+regular system of parameters of $\mathcal{O}_{\mathcal Y,y}$.  The stalk of
+$\Omega_{\mathcal Y/k}$ at $y$ is a free module of rank $d$, because $\mathcal Y$ is smooth, and
+$du_1,\dots,du_d$ generate it modulo the maximal ideal, by the conormal sequence of the point
+$y$, whose residue field is separable over $k$; so they form a basis of it.  Hence
+$\omega_i=a_i\,(du_1\wedge\dots\wedge du_d)^{\otimes m}$ with
+$a_i\in\mathcal{O}_{\mathcal Y,y}\subseteq O$.  This is an identity in the $m$-th tensor power
+of $\bigwedge^d_K\Omega_{K/k}$, and it is of the required form, with a single term.
+
+(ii) Let $\mathcal F$ be this function field and $x,y\in\mathcal F$ the images of $X,Y$.  Then
+$\mathcal F=\overline{\Q}(x,y)$ and $G(x,y)=0$.  If $x$ were algebraic over $\overline{\Q}$, it
+would be a constant $u_0$, the irreducible polynomial $G$ would be a multiple of $X-u_0$, and
+$\mathcal F$ would have genus zero.  The valuations in $\mathcal V$ are the maps
+$v_P=\exp(-\ord_P)$ for the points $P$ of the smooth projective curve with function field
+$\mathcal F$, and $v_P(f)\le\exp(\mathfrak d(v_P))$ means $\ord_P(f)\ge-\mathfrak d(v_P)$.  So the
+space in the definition is the Riemann--Roch space of the divisor
+$\sum_P\mathfrak d(v_P)\,P$, and the theorem of Riemann and Roch gives its dimension for
+divisors of degree at least $2\gamma-1$, where $\gamma$ is the genus.
+\end{proof}
+
+\subsection{A curve that contains the points of large height}\label{ss:cover}
+Let now $A=\{P_1,\dots,P_n\}\subset\Q^2$; in this subsection $A$ may be contained in a line.
+Then the surface $W_A$ of Section~\ref{sec:dist} is defined over $\Q$.  The ring
+$R_A^0=\Q[x,y,r_1,\dots,r_n]/(r_i^2-f_i)$ is free over $\Q[x,y]$ with the same basis as the
+coordinate ring of $W_A$ over $\C$; so it is contained in that ring and is a domain.  Let
+$K_A^0$ be its field of fractions.  The ring $K_A^0\otimes_\Q\C$ is a ring of fractions of
+$R_A^0\otimes_\Q\C$, the coordinate ring of $W_A$ over $\C$; so it is contained in $K_A$ and is
+a domain, and therefore $\Q$ is algebraically closed in $K_A^0$.  Let
+$\widehat W_A\subseteq\PP^{n+2}$ be the projective closure of $W_A$ over $\Q$: its ideal $I_A$
+is generated by the homogeneous polynomials $\Phi\in\Q[X_0,\dots,X_{n+2}]$ such that
+$\Phi(1,x,y,r_1,\dots,r_n)$ vanishes on $W_A$.  It is the kernel of the homomorphism of graded
+rings $\Q[X_0,\dots,X_{n+2}]\to R_A^0[T]$ that maps $X_0,X_1,X_2,X_{i+2}$ to $T,xT,yT,r_iT$.
+Hence $I_A$ is a homogeneous prime ideal, $X_0\notin I_A$, and the function field of
+$\widehat W_A$, which is generated by the quotients of the coordinates, is $K_A^0$, with
+$x=X_1/X_0$, $y=X_2/X_0$ and $r_i=X_{i+2}/X_0$.
+
+Write $P_i=(p_i/q_i,\,p_i'/q_i)$ with integers $p_i,p_i'$ and the least possible integer
+$q_i\ge1$, and put
+\[
+s_i=q_i^2+(q_i+|p_i|)^2+(q_i+|p_i'|)^2,\qquad
+g(A)=\max\Bigl(n+2,\ \bigl\lceil\log_2\max_i s_i\bigr\rceil\Bigr).
+\]
+
+\begin{proposition}\label{prop:cover}
+Assume \textup{(GO)}.  Let $A\subset\Q^2$ be a set of $n\ge5$ points, let $g\ge g(A)$ and
+$e=\Ack(19,g+6)$.  Then for every point $(x,y,r)$ of $W_A$ with rational coordinates at least
+one of the following holds:
+\begin{enumerate}
+\item[\textup{(1)}] $F(x,y)=0$ for some non-zero polynomial $F\in\mathbb{Z}[X,Y]$ of size at
+most $e$;
+\item[\textup{(2)}] $h(1:x:y:r_1:\dots:r_n)\le\Ack(19,g+7)$.
+\end{enumerate}
+If $A$ is not contained in a line, this applies to $(x,y,r)=(P,\delta_A(P))$ for every
+$P\in B(A)$.
+\end{proposition}
+
+\begin{proof}
+We apply \textup{(GO)} to $V=\widehat W_A$, $M=n+2$, $b=0$, $d=2$ and $t_1=x$, $t_2=y$, which
+are algebraically independent.  The size condition holds for $g\ge g(A)$.  Indeed, let
+$S,U_1,U_2$ be variables, of which $U_1,U_2$ stand for $t_1,t_2$.  The functions $1$, $x$, $y$
+are zeros in $S$ of the polynomials $S-1$, $S-U_1$, $S-U_2$, and $r_i$ is a zero of
+\[
+H=q_i^2S^2-(q_iU_1-p_i)^2-(q_iU_2-p_i')^2,
+\]
+a non-zero polynomial of degree two with
+$\|H\|=3q_i^2+2q_i(|p_i|+|p_i'|)+p_i^2+p_i'^2=s_i\le2^g$.
+
+It remains to verify \lean{IsGeneralType} $\Q$ $K_A^0$ $2$.  Let $\mathcal Y$ be a smooth
+projective surface over $\Q$ with function field $K_A^0$; it exists by resolution of
+singularities.  Since $\Q$ is algebraically closed in $K_A^0$, the surface $\mathcal Y_\C$ is
+integral with function field $K_A$; so it is a smooth projective model of $W_A$ over $\C$.
+The rational $2$-forms $\theta_\Q=dx\wedge dy/(r_1\cdots r_n)$, $x\theta_\Q$ and $y\theta_\Q$ on
+$\mathcal Y$ are, over $\C$, linear combinations of the forms $\theta$, $z\theta$, $w\theta$ of
+Proposition~\ref{prop:gt}, because $dz\wedge dw=-2i\,dx\wedge dy$, $x=(z+w)/2$ and
+$y=(z-w)/(2i)$.  So they are regular on $\mathcal Y_\C$, hence on $\mathcal Y$, since a rational
+section of a line bundle on $\mathcal Y$ that becomes regular on $\mathcal Y_\C$ is regular.
+Their ratios $x,y$ are algebraically independent, and Lemma~\ref{lem:translation2}(i) applies
+with $m=1$.
+
+A point $(x,y,r)\in W_A\cap\Q^{n+2}$ gives the point $(1:x:y:r_1:\dots:r_n)$ of
+$\widehat W_A(\Q)$, whose
+coordinate $X_0$ is not zero, and \textup{(GO)} gives (1) or (2).  If $A$ is not contained in a
+line and $P\in B(A)$, then $P$ has rational coordinates by Lemma~\ref{lem:tri}(i), because the
+polynomials $\xi,\upsilon$ have rational coefficients when the anchors are rational.
+\end{proof}
+
+\begin{remark}[One curve]\label{rem:sieve}
+(1) For given $e$ there are only finitely many non-zero polynomials in $\mathbb{Z}[X,Y]$ of
+size at most $e$.  Their product $\Pi_e$ is a non-zero polynomial, and alternative~(1) says that
+$\Pi_e(x,y)=0$.  So under \textup{(GO)} all points $P=(x,y)\in B(A)$ with
+$h(1:x:y:r_1:\dots:r_n)>\Ack(19,g+7)$, where $r=\delta_A(P)$, lie on the plane curve
+$\Pi_e=0$, $e=\Ack(19,g+6)$.  This curve depends on $A$ only through $g$: it is the same for
+all sets $A\subset\Q^2$ of at least five points, not contained in a line, with $g(A)\le g$;
+for a given $g$ these are finitely many sets.  (In Lean:
+\lean{bounded\_finite}, \lean{sievePoly\_ne\_zero}, \lean{sievePoly\_vanishes\_iff}.)
+Alternative~(1)
+holds trivially for the points one of whose coordinates is a fraction $p/q$ with
+$|p|+|q|\le 2^e$, since $qX-p$ has size at most $e$; the statement has content for the other
+points.
+
+(2) By itself the curve $\Pi_e=0$ gives no finiteness, since it contains every line and circle
+with small integer coefficients.  Together with Theorem~\ref{thm:uncond}(b) it does: if
+\textup{(GO)} holds and $A\subset\Q^2$ is a set of at least eight points that is not contained
+in a line, then all but finitely many points of $B(A)$ lie on the lines and circles of
+$\cG(A)$.  Indeed, by Proposition~\ref{prop:cover} all points of $B(A)$ outside a finite set lie
+on the zero set of $\Pi_e$, to which Theorem~\ref{thm:uncond}(b) applies.  For rational anchors
+not on a line this is the conclusion of Theorem~\ref{thm:BL}(a), with \textup{(GO)} in place of
+\textup{(BL)}.
+\end{remark}
+
+\subsection{The points on a given curve}\label{ss:oncurve}
+
+\begin{lemma}\label{lem:oncurve}
+Let $A\subset\Q^2$ be a set of $n\ge8$ points that is not contained in a line, and let
+$\psi\in\Q[X,Y]$ be irreducible over $\Q$ and not a constant multiple of an equation of a line
+or circle of $\cG(A)$.  Then the set of points $P\in B(A)$ with $\psi(P)=0$ is finite.  There is
+a procedure that, given $A$ and $\psi$, terminates and outputs a set of such points; if
+\textup{(MP)} holds, it outputs all of them.
+\end{lemma}
+
+\begin{proof}
+Let $\Psi\subset\C^2$ be the zero set of $\psi$.  The set in question is finite by
+Theorem~\ref{thm:uncond}(b): all but finitely many of its points lie on a line or circle
+$\Gamma\in\cG(A)$, and $\Gamma_\C\cap\Psi$ is finite, because $\Gamma$ has an irreducible
+equation with rational coefficients (it contains at least four points of $A$), which does not
+divide $\psi$.
+
+Exchanging the two coordinates if necessary (that is, replacing $A$ and $\psi$ by their mirror
+images in the diagonal, and reflecting the output back), we may assume that $\psi$ is not a
+polynomial in $X$ alone.  Then $x$ is not constant on any irreducible component of $\Psi$:
+such a component would be a line $X=u_0$ with $u_0\in\overline{\Q}$, and $\psi$, being
+irreducible over $\Q$, would be a constant multiple of the minimal polynomial of $u_0$ in the
+variable $X$.  In particular $\psi(u,Y)\ne0$ for every $u\in\Q$.  Let $J$ be the ideal of
+$\Q[x,y,r_1,\dots,r_n]$ generated by $\psi$ and the polynomials $r_i^2-f_i$.  Its zero set
+$\pi^{-1}(\Psi)\subset W_A$ is a curve, because $\pi$ is finite and surjective; for the same
+reason every irreducible component of $\pi^{-1}(\Psi)$ is mapped onto an irreducible component
+of $\Psi$, so that $x$ is not constant on any irreducible component of $\pi^{-1}(\Psi)$.  The
+procedure has four steps.
+
+\emph{Step A.}  Compute the minimal prime ideals $\mathfrak p_j$ of $J$.  Let $W_j$ be the zero
+set of $\mathfrak p_j$; it is a curve that is irreducible over $\Q$, and a union of irreducible
+components of $\pi^{-1}(\Psi)$.  Let $\Q(W_j)$ be its function field, the field of fractions of
+$\Q[x,y,r]/\mathfrak p_j$.  In this field $x$ is transcendental over $\Q$, because $x$ is not
+constant on the components of $W_j$.
+
+\emph{Step B.}  For each $j$ find integers $c_0,\dots,c_n$ such that $x$ and
+$\lambda_j=c_0y+c_1r_1+\dots+c_nr_n$ generate $\Q(W_j)$ over $\Q$.  Such integers exist:
+$\Q(W_j)$ is a finite separable extension of $\Q(x)$ generated by $y,r_1,\dots,r_n$; it has only
+finitely many subfields containing $\Q(x)$, and for each of them other than $\Q(W_j)$ the
+vectors $(c_0,\dots,c_n)\in\Q^{n+1}$ for which $\lambda_j$ lies in it form a proper linear
+subspace of $\Q^{n+1}$.  Compute the irreducible polynomial $G_j\in\mathbb{Z}[X,Y]$ with coprime
+coefficients such that $G_j(x,\lambda_j)=0$ in $\Q(W_j)$, its total degree $D_j$ and the largest
+absolute value $m_j$ of its coefficients.  Put $a_j=(15D_j)^{2\cdot10^{9}}$,
+$b_j=(15D_j)^{4\cdot10^{16}}$ and
+\[
+\kappa_j=a_j(1+\log m_j)+b_j,\qquad N_j=3^{a_j+b_j}\,m_j^{a_j}.
+\]
+Then $\log m_j$ is the maximum of the heights of the coefficients of $G_j$, the number
+$\kappa_j$ is the bound of \textup{(MP)} for $G_j$, and $\kappa_j\le\log N_j$.  We use the
+integer $N_j$ in order to avoid comparisons with logarithms.
+
+\emph{Step C.}  For each $j$ compute the set $S_j$ of the points of $\Q^2$ at which $G_j$,
+$\partial G_j/\partial X$ and $\partial G_j/\partial Y$ vanish.  It is finite, because $G_j$ has
+no multiple factor.
+
+\emph{Step D.}  Output the points $P=(u,v)\in\Q^2$ with $\psi(P)=0$ and $P\in B(A)$ for which
+there is an index $j$ such that $h(u)\le\log N_j$ (that is, numerator and denominator of $u$
+are at most $N_j$ in absolute value) or such that $u$ is the first coordinate of a point of
+$S_j$.
+
+Only finitely many $u\in\Q$ occur in Step~D, and for each of them $\psi(u,Y)$ has finitely
+many zeros; so the output is finite, and it consists of points $P\in B(A)$ with $\psi(P)=0$.
+Now assume \textup{(MP)} and let $P=(u,v)\in B(A)$ with $\psi(P)=0$.  The point
+$p=(P,\delta_A(P))$ of $\pi^{-1}(\Psi)$ has rational coordinates (Lemma~\ref{lem:tri}(i)) and lies
+on some $W_j$.  As $G_j(x,\lambda_j)\in\mathfrak p_j$, the point $(u,\lambda_j(p))\in\Q^2$ is a
+zero of $G_j$, where $\lambda_j(p)=c_0v+\sum_ic_i|P-P_i|$.
+
+Suppose first that $G_j$ is not irreducible over $\overline{\Q}$.  Its irreducible factors over
+$\overline{\Q}$ are pairwise not proportional, and they are permuted transitively, up to constant
+factors, by the Galois group of $\overline{\Q}$ over $\Q$.  The point $(u,\lambda_j(p))$ is a
+zero of one of them, and since it is fixed by the Galois group, of all of them.  At a common
+zero of two factors all first partial derivatives of $G_j$ vanish.  So
+$(u,\lambda_j(p))\in S_j$, and $P$ is in the output.
+
+Suppose now that $G_j$ is irreducible over $\overline{\Q}$.  Then
+$\Q(W_j)\otimes_\Q\overline{\Q}$, a ring of fractions of the domain
+$\overline{\Q}[X,Y]/(G_j)$, is a domain.  So $W_j$ is geometrically irreducible, and the
+function field of $W_j$ over $\overline{\Q}$ is the function field of the curve $G_j=0$ over
+$\overline{\Q}$.  Over $\C$, $W_j$ is an irreducible curve on $W_A$, and its image under $\pi$
+is an irreducible component $\Psi'$ of $\Psi$.  If $\Psi'$ were contained in $\Gamma_\C$ for
+some $\Gamma\in\cG(A)$, then $\Psi'=\Gamma_\C$; the equation of $\Gamma$ with rational
+coefficients would divide $\psi$, and $\psi$ would be a constant multiple of it.  This was
+excluded.  By Theorem~\ref{thm:class}(a) and Lemma~\ref{lem:tri}(ii) the curve $W_j$ has
+geometric genus at least two over $\C$.  The genus of a function field in one variable does
+not change when its algebraically closed field of constants is extended, here from
+$\overline{\Q}$ to $\C$.  So the hypothesis of \textup{(MP)} holds for $G_j$, and \textup{(MP)}
+gives $h(u)\le\kappa_j\le\log N_j$.  So $P$ is in the output.
+
+Every step is a standard task of computational algebra over $\Q$, for which algorithms are
+described, for example, in~\cite{BW}: the minimal primes of an ideal (Step~A); the degree
+$[\Q(W_j):\Q(x)]$ and the elimination of variables (Step~B, where $\lambda_j$ generates
+$\Q(W_j)$ together with $x$ exactly if the degree of $G_j$ in $Y$ equals $[\Q(W_j):\Q(x)]$,
+and the search for the integers $c_0,\dots,c_n$ ends because suitable ones exist); the
+rational solutions of a system of polynomial
+equations with finitely many solutions (Step~C); the rational zeros of a polynomial in one
+variable and the test whether a rational number is a square (Step~D).  Whether $G_j$ is
+irreducible over $\overline{\Q}$ does not have to be decided.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:eff}}
+Let $A\subset\Q^2$ be a set of $n\ge8$ points, not contained in a line.  The set $\cG(A)$ can
+be computed: its lines pass through two points of $A$ and its circles through three, and
+whether $A$ is adapted to a given line or circle is decided by rational arithmetic.  Put
+$g=g(A)$ and $e=\Ack(19,g+6)$.  The algorithm is the following.
+
+\emph{Step 1.}  List the points of $\PP^{n+2}(\Q)$ with coprime integer coordinates of absolute
+value at most $3^{\Ack(19,g+7)}$ that have the form $(1:x:y:r_1:\dots:r_n)$ with
+$(x,y,r)\in W_A$.  Among them are all points of this form of height at most $\Ack(19,g+7)$.
+This gives a finite set $C_0$ of points $(x,y)$, and $C_0\subseteq B(A)$.
+
+\emph{Step 2.}  List the non-zero polynomials $F\in\mathbb{Z}[X,Y]$ of size at most $e$.  For
+each of them compute the irreducible factors in $\Q[X,Y]$ (a classical algorithm, due to
+Kronecker), and for each irreducible factor $\psi$ that is not a constant multiple of an
+equation of a line or circle of $\cG(A)$, apply the procedure of Lemma~\ref{lem:oncurve} to
+$A$ and $\psi$.
+
+\emph{Step 3.}  Among the points of $C_0$ and the points found in Step~2, output those that
+lie on no line or circle of $\cG(A)$.
+
+The algorithm terminates, and all points of its output belong to $B(A)$ and lie on no line or
+circle of $\cG(A)$.  Now assume \textup{(GO)} and \textup{(MP)}, and let $P$ be a point of
+$B(A)$ on no line or circle of $\cG(A)$.  By Proposition~\ref{prop:cover}, applied to
+$(P,\delta_A(P))$, either the point $(1:P:\delta_A(P))$ has height at most $\Ack(19,g+7)$, and
+then $P\in C_0$, or $F(P)=0$ for a polynomial $F$ of the list.  In the
+second case $\psi(P)=0$ for an irreducible factor $\psi$ of $F$, and $\psi$ is not an equation
+of a line or circle of $\cG(A)$, because $P$ lies on none of them; so $P$ is found in
+Step~2.  \qed
+
+\begin{remark}\label{rem:effective}
+(1) The algorithm serves only to show that the set is computable.  Already the list of Step~2
+has at least $2^{\Ack(19,16)}$ elements.  We did not derive an explicit bound for the heights of
+the points of $B(A)$ outside the lines and circles of $\cG(A)$: this would need bounds for the
+degrees and heights of the polynomials $G_j$ in terms of $\psi$ and $A$.
+
+(2) Theorem~\ref{thm:eff} says nothing about the points of $B(A)$ on a line or circle of
+$\cG(A)$.  They correspond to rational points of curves of genus at most one, and to decide
+whether there are infinitely many of them is a problem of a different kind.
+
+(3) The two announced statements are formulated for number fields.  We have not examined
+anchors whose coordinates lie in a number field other than $\Q$.
+
+(4) The suggestion to combine these two statements, and the product $\Pi_e$ of
+Remark~\ref{rem:sieve}, are part of the material that was handed over to this session (see the
+statement on the use of AI).  How the statement on plane curves was to be applied was not said
+there.  It cannot be applied to the components of the curve $\Pi_e=0$ themselves, which may be
+lines, for example; in Lemma~\ref{lem:oncurve} it is applied to plane models of the curves that
+lie above these components on the distance surface, whose genus is controlled by
+Theorem~\ref{thm:class}.
+\end{remark}
+
 \subsection*{Use of AI}
 This note, the programs and the Lean files were written by Claude (Anthropic), running as an
 autonomous agent, on 8~December 2026.  The task was set by the operator of this archive, who
@@ -1356,7 +1806,23 @@ Proposition~\ref{prop:ptolemy} were added.  Literature searches and a comparison
 sources were carried out by separate AI agents; their reports are summarised in the
 accompanying files.  Before publication the note was read by two further AI instances acting
 as referees; the changes made after their reports, among them Remark~\ref{rem:seven} and the
-discussion of~\cite{GFU}, were not read by a referee again.  No human has verified the proofs.
+discussion of~\cite{GFU}, were not read by a referee again.  Revision~2, written in the same
+session on the same day, added Theorem~\ref{thm:eff} and Section~\ref{sec:effective}.  It
+follows a second suggestion of the handed-over material, to combine two further announced
+statements.  That material contained a Lean file with the product of
+Remark~\ref{rem:sieve} and with an instantiation of the first of the two statements; four
+declarations of \lean{CrossDist/Effective.lean} are adapted from it, and
+\lean{rational\_point\_alternative} is a special case of one of its theorems.  The argument
+of Section~\ref{sec:effective} was worked out in the present session.
+Revision~2 was read by two further AI instances acting as referees, one for the mathematics
+of Section~\ref{sec:effective} and one for the correspondence between the text, the two
+announced files and the Lean package.  They reported no error in a proof.  They reported
+inaccurate sentences, small gaps (among them the decidability of comparisons of heights),
+clashes of notation, and one hypothesis of the Lean theorem for \textup{(GO)} that
+\textup{(GO)} does not have.  These points were corrected, and \textup{(GO)} is now stated
+literally in Lean, by a theorem that the second referee proposed; the changes made after the
+reports were not read by a referee again.
+No human has verified the proofs.
 The operator did not contribute mathematical content and is not responsible for errors.
 
 \begin{thebibliography}{99}
@@ -1367,6 +1833,11 @@ files, December 2026.  Cited after~\cite{D} and~\cite{M}; not consulted.
 \bibitem{ABT} K.~Ascher, L.~Braune and A.~Turchet, \emph{The Erd\H{o}s--Ulam problem, Lang's
 conjecture and uniformity}, Bull. Lond. Math. Soc. \textbf{52} (2020), 1053--1063;
 arXiv:1901.02616.
+
+\bibitem{BW} T.~Becker and V.~Weispfenning, in cooperation with H.~Kredel, \emph{Gr\"obner
+Bases. A Computational Approach to Commutative Algebra}, Graduate Texts in Mathematics~141,
+Springer, 1993.  Cited as a general reference for the algorithms; not consulted beyond its
+table of contents.
 
 \bibitem{CTZ} P.~Corvaja, A.~Turchet and U.~Zannier, \emph{Rational distances from given rational
 points in the plane}, Geom. Dedicata \textbf{219} (2025), Paper No.~59; arXiv:2403.02030.

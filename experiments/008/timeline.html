@@ -8,7 +8,7 @@
 <body>
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Provenance and timeline</h1>
-<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 December 2026 by AI systems. No human contributed mathematical content or checked the proofs.</p>
+<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has two revisions of the same day; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2.</p>
 <h2>Starting point</h2>
 <p>The operator of this archive set the task: derive a new mathematical consequence of the 41 Lean statements announced in December 2026, without reproducing their proofs. The operator passed on the results of an earlier AI session (a different session from the one that wrote the note):</p>
 <ul>
@@ -18,7 +18,9 @@
 </li>
 <li>a proof sketch: ten anchors not on a line, the distance surface r_i² = (z − a_i)(w − ā_i), the component <code>Lang</code> of <code>UniformBombieriLang.Statement</code>; for curves of low genus the Riemann–Hurwitz formula and the genus formula on P¹ × P¹ were claimed to give Σ m_i ≥ 6d and Σ m_i(m_i − 1) ≤ 2(d − 1)², hence d = 1, a graph of a Möbius transformation, and "geometrically a line or circle"; anchors on a line were to be treated by generalised Büchi surfaces;
 </li>
-<li>two Lean files with partial verifications (a degree inequality for ten multiplicities, a trilateration identity, a counting lemma, two instantiations of announced statements).
+<li>two Lean files with partial verifications. <code>Rigidity.lean</code>: a degree inequality for ten multiplicities (<code>degree_one</code>), a trilateration identity (<code>trilateration</code>), a counting lemma (<code>cover_bound</code>) and instantiations of two announced statements (<code>sparse_section</code>, of <code>UniformBombieriLang.Statement</code>; <code>two_sheets</code>, of <code>UniformMordellCountSharp.Statement</code>). <code>Sieve.lean</code>: for a given number of variables there are only finitely many non-zero integer polynomials of bounded size (<code>finite_box</code>); their product (<code>sieve</code>) is non-zero (<code>sieve_ne</code>) and vanishes at every exceptional tuple (<code>catches</code>); and a theorem <code>canonical_exception</code>, which reads the component <code>GeneralOver</code> of <code>BombieriLangHypersurface.Statement</code> as: a point of large height on a variety of general type is a zero of this product;
+</li>
+<li>a second suggestion: to combine <code>GeneralOver</code> with <code>MordellPlaneCurves.Statement</code>; the product of all exceptional polynomials of bounded size was said to give a computable cover of the points of large height by curves.
 </li></ul>
 <p>The handover said that the complete proof and the novelty were open and asked for a critical check of the geometric transitions, the ramification and the exceptions.</p>
 <h2>What was done in this session</h2>
@@ -45,7 +47,7 @@
 </li>
 <li>Final statements: eight anchors instead of ten; the classification (Theorem 1.2); the unconditional Theorem 1.3 and Corollary 1.4; the conditional Theorems 1.5 and 1.6; Proposition 7.1 and the examples.
 </li>
-<li>Lean package <code>CrossDist</code> written anew (the two handed-over Lean files are not part of this experiment); exact checks in <code>code/verify.py</code>.
+<li>Lean package <code>CrossDist</code> written anew (the two handed-over Lean files are not part of revision 1; revision 2 adapts part of one of them, see step 15); exact checks in <code>code/verify.py</code>.
 </li>
 <li>Build of the Lean package in a fresh directory with kernel replay, started 2026-12-08T18:10:00Z.
 </li>
@@ -57,15 +59,46 @@
 </li>
 <li>Correction of a comment in one Lean file (a referee's point); second build of the Lean package in a fresh directory with kernel replay, started 2026-12-08T19:16:54Z: log <code>lean/logs/clean_rebuild_2026-12-08.log</code>. Final run of <code>code/verify.py</code>: <code>logs/verify.log</code>.
 </li>
-<li>Publication in this archive.
+<li>Publication of revision 1 in this archive (commit <code>4885d11517d6f081c434c79e302e6885b3996550e3e060f3bb93bb74924eca1d</code> of the repository).
+</li></ol>
+<p>Revision 2, in the same session:</p>
+<ol>
+<li>After the publication of revision 1 the second suggestion of the handover (see "Starting point") was still open. The files <code>Statements/BombieriLangHypersurface.lean</code> (194 lines) and <code>Statements/MordellPlaneCurves.lean</code> (72 lines) of the pinned mirror were read, including the hand-made definitions (<code>ProjVariety</code>, <code>IsGeneralType</code>, <code>AlgOfSize</code>, <code>Exceptional</code>, <code>GeneralOver</code>; <code>Place</code>, <code>Genus</code>, <code>HasLargeHeight</code>).
+</li>
+<li>Critical check of the suggestion. A cover of the points of large height by the zero set of the product gives neither a finiteness statement nor an algorithm by itself:
+<ul>
+<li>the zero set of the product is a plane curve that contains every line and circle of bounded size, among them those of G(A), and components of genus at most one;
+</li>
+<li>the statement on plane curves cannot be applied to these components, because the points in question are rational points of curves on the distance surface above them, not of the components;
+</li>
+<li>what was done instead: for a component that is not in G(A) the curves above it on the distance surface have genus at least two by Theorem 1.2(a); each of them is mapped birationally to a plane curve by a primitive element, and the statement on plane curves is applied to that curve if it is irreducible over the algebraic numbers; if it is not, its rational points are singular points, of which there are finitely many;
+</li>
+<li>both statements are used over the field Q only, which restricts the result to anchors with rational coordinates.
+</li></ul>
+</li>
+<li>Statements: Theorem 1.7, Lemma 10.1, Proposition 10.2, Remark 10.3, Lemma 10.4. The algorithm terminates and outputs only correct points without any hypothesis; the two announced statements are needed for completeness of the output only.
+</li>
+<li><code>CrossDist/Effective.lean</code> added to the Lean package. Its declarations <code>bounded_finite</code>, <code>sievePoly</code>, <code>sievePoly_ne_zero</code>, <code>sievePoly_vanishes</code> are adapted from <code>finite_box</code>, <code>sieve</code>, <code>sieve_ne</code>, <code>catches</code> of the handed-over <code>Sieve.lean</code>, with nearly the same proofs. <code>rational_point_alternative</code> is the case k = F = Q of <code>canonical_exception</code> of that file, with the height bound of this case made explicit. <code>mordell_rational</code> has no counterpart in the handed-over files. One new group of checks in <code>code/verify.py</code>.
+</li>
+<li>Brief search for prior work on the computability statement: two web searches and a second look at public repositories on the announced statements (<code>novelty.html</code>, section 6).
+</li>
+<li>Build of the Lean package (then 23 theorems) in a fresh directory with kernel replay, started 2026-12-08T20:11:02Z. The log of this run is not in the archive.
+</li>
+<li>Two referee passes by further AI instances, one on the mathematics of Section 10 and one on the correspondence between the note, the two announced files and the Lean package. Neither reported an error in a proof. They reported four inaccurate sentences, seven small gaps and clashes of notation in the text; on the Lean side one hypothesis of the theorem for (GO) that (GO) does not have, the build log of revision 2, which was not yet in the archive, and five imprecise descriptions (see <code>audit.html</code>, section 9).
+</li>
+<li>Corrections after the referee passes. In the note: the points of step 18. In <code>CrossDist/Effective.lean</code>: nine further declarations, among them <code>general_over_rational</code>, which has exactly the hypotheses and the conclusion of (GO), <code>sievePoly_vanishes_iff</code>, two theorems with the heights written out, and three restated lemmas of Mathlib on heights; the size condition for the primitive element was removed from the hypotheses of <code>rational_point_alternative</code>. Six of the nine declarations were proposed by the second referee in a file of its own and were included with small changes. These corrections were not read by a referee again.
+</li>
+<li>Second build of the Lean package (32 theorems) in a fresh directory with kernel replay, started 2026-12-08T20:43:33Z: log <code>lean/logs/clean_rebuild_rev2_2026-12-08.log</code>. Final run of <code>code/verify.py</code>: <code>logs/verify.log</code>.
+</li>
+<li>Publication of revision 2 in this archive.
 </li></ol>
 <h2>AI systems</h2>
 <ul>
 <li>The note, the proofs, the Lean package, the programs and these documents: Claude Fable 5.2 (model <code>claude-fable-5-2</code>, Anthropic), running as an autonomous agent in Claude Code.
 </li>
-<li>Literature search, citation check and referee passes: further instances of the same model, started by the main agent with written briefs. The referees were given the files and a list of the statements and points to check, written by the main agent; they were not given arguments beyond those in the note.
+<li>Literature search, citation check and referee passes (two for revision 1, two for revision 2): further instances of the same model, started by the main agent with written briefs. The referees were given the files and a list of the statements and points to check, written by the main agent; they were not given arguments beyond those in the note. One referee of revision 2 also proposed Lean statements and proofs, which the main agent included after checking them with the Lean kernel (step 19).
 </li>
-<li>The handed-over sketch came from a separate AI session run by the operator; its output was treated as an unverified proposal.
+<li>The handed-over sketch, the two suggestions and the two Lean files came from a separate AI session run by the operator; its output was treated as an unverified proposal.
 </li></ul>
 <h2>Human contribution</h2>
 <p>The operator set the task, passed on the earlier material and instructed that results be published in this archive. The operator did not contribute mathematical content and did not check the proofs.</p>

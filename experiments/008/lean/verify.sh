@@ -8,16 +8,17 @@
 # Success criterion: exit status 0, every `#print axioms` line of this package shows a subset of
 # [propext, Classical.choice, Quot.sound], and the kernel replay reports no error.
 #
-# The announced statement is imported from the pinned mirror (see lakefile.toml) and is used only
-# as a hypothesis.  The upstream declaration `UniformBombieriLang.statement` is `sorry`; the build
-# therefore prints one upstream warning "declaration uses `sorry`" for that file.  The axiom
-# report shows that no theorem of this package depends on it.
+# The announced statements are imported from the pinned mirror (see lakefile.toml) and are used
+# only as hypotheses.  The upstream declarations `UniformBombieriLang.statement`,
+# `BombieriLangHypersurface.statement` and `MordellPlaneCurves.statement` are `sorry`; the build
+# therefore prints three upstream warnings "declaration uses `sorry`", one for each of these
+# files.  The axiom report shows that no theorem of this package depends on them.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 cd "$HERE"
 export PATH="$HOME/.elan/bin:$PATH"
-SRC="CrossDist.lean CrossDist/Instantiate.lean CrossDist/DistanceVariety.lean CrossDist/Counting.lean CrossDist/Reduction.lean CrossDist/Audit.lean"
-STATEMENT=".lake/packages/statements_12_07/Statements/UniformBombieriLang.lean"
+SRC="CrossDist.lean CrossDist/Instantiate.lean CrossDist/DistanceVariety.lean CrossDist/Counting.lean CrossDist/Reduction.lean CrossDist/Effective.lean CrossDist/Audit.lean"
+STATEMENTS="UniformBombieriLang BombieriLangHypersurface MordellPlaneCurves"
 
 echo "== environment =="
 date -u +"%Y-%m-%dT%H:%M:%SZ"
@@ -41,11 +42,13 @@ echo "== pinned dependencies actually used =="
 for p in .lake/packages/*; do
   printf "%s %s\n" "$(basename "$p")" "$(git -C "$p" rev-parse HEAD)"
 done
-echo "upstream statement file (sha256, git blob):"
-shasum -a 256 "$STATEMENT"
-git -C .lake/packages/statements_12_07 rev-parse "HEAD:Statements/UniformBombieriLang.lean"
-test -z "$(git -C .lake/packages/statements_12_07 status --porcelain -- Statements/UniformBombieriLang.lean)" \
-  && echo "statement file unmodified with respect to the pinned commit"
+echo "upstream statement files (sha256, git blob):"
+for s in $STATEMENTS; do
+  shasum -a 256 ".lake/packages/statements_12_07/Statements/$s.lean"
+  git -C .lake/packages/statements_12_07 rev-parse "HEAD:Statements/$s.lean"
+  test -z "$(git -C .lake/packages/statements_12_07 status --porcelain -- "Statements/$s.lean")"
+done
+echo "statement files unmodified with respect to the pinned commit"
 
 echo "== build (lake build) =="
 lake build
@@ -56,7 +59,7 @@ lake env lean CrossDist/Audit.lean
 echo "== kernel replay of the compiled modules (leanchecker) =="
 if command -v leanchecker >/dev/null 2>&1; then
   lake env leanchecker CrossDist.Instantiate CrossDist.DistanceVariety CrossDist.Counting \
-    CrossDist.Reduction && echo "leanchecker: OK"
+    CrossDist.Reduction CrossDist.Effective && echo "leanchecker: OK"
 else
   echo "leanchecker not found in this toolchain; skipped"
 fi

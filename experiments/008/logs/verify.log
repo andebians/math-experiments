@@ -39,4 +39,9 @@
 [8] at most two lines through four of eight points, at most two circles through five
   ok    no three 4-subsets of an 8-set with pairwise intersections of size <= 1 
   ok    no three 5-subsets of an 8-set with pairwise intersections of size <= 2 
-31 checks, 0 failed
+[9] Section 10: the size condition for the coordinates r_i (Proposition 10.2)
+  ok    ||H|| = q^2 + (q+|p|)^2 + (q+|p'|)^2 for 300 random anchors (p/q, p'/q) (largest value 20426)
+  ok    H is non-zero of total degree two 
+  ok    H(S, x, y) = q^2 (S^2 - (x-p/q)^2 - (y-p'/q)^2) at random rational arguments 
+  ok    Jacobian determinant of (z, w) = (x+iy, x-iy) is -2i 
+35 checks, 0 failed

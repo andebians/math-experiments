@@ -14,10 +14,19 @@ is `UniformBombieriLang.Statement` (file `Statements/UniformBombieriLang.lean`),
 of the Bombieri–Lang conjecture with the explicit constant Ack(23, σ+1). It is unproved. Nothing
 here is evidence that it is true.
 
+Revision 2 (same day) uses two further statements of the collection, also unproved and also as
+hypotheses only: the component `GeneralOver` of `BombieriLangHypersurface.Statement` (an
+effective form of the Bombieri–Lang conjecture: the rational points of large height on a
+variety of general type satisfy an equation of bounded degree and height) and
+`MordellPlaneCurves.Statement` (an explicit bound for the heights of the rational points of a
+plane curve of genus at least two).
+
 The consequence studied: for a finite set A of points of the plane (the anchors), let B(A) be
 the set of points at rational distance from every point of A. No condition is imposed on the
 distances inside A or inside B(A). What does B(A) look like, and what follows for two sets A, B
 all of whose cross distances |a − b| are rational (a two-set version of the Erdős–Ulam problem)?
+Revision 2 adds the question whether the points of B(A) outside the exceptional lines and
+circles can be computed.
 
 ## Status
 
@@ -48,6 +57,16 @@ adapted; it has at most four elements if |A| ≥ 8.
     B(A) lie outside the lines and circles of G(A); in general at most E = 2C(8) + 4C(4); two
     finite sets with |A| > E + 24, |B| > E and rational cross distances are adapted to a common
     line or circle. With the announced constants, C(8) = Ack(23, 9) and E + 24 < 3 Ack(23, 9).
+  - Theorem 1.7 (added in revision 2; conditional on the two further announced statements,
+    read over Q as (GO) and (MP) in Section 10 of the note): for a set A of at least eight
+    points with rational coordinates, not on a line, there is an algorithm that always
+    terminates and outputs points of B(A) on no line or circle of G(A); under (GO) and (MP) it
+    outputs all of them. That the set of these points is finite follows from (GO) and the
+    unconditional Theorem 1.3(b), without (MP) (Remark 10.3). The
+    algorithm cannot be run in practice (it lists all points up to a height that is a value of
+    the Ackermann function). Only a brief search for prior work was made; that an explicit
+    height bound gives an algorithm is a standard remark. The suggestion to combine the two
+    statements came from the material handed over to the session.
   - Proposition 7.1: on a common circle the products |a − a'|·|b − b'| are rational; with at
     least three points in one set and two in the other there is a squarefree integer D such that
     all distances inside A and inside B lie in Q√D.
@@ -67,44 +86,73 @@ adapted; it has at most four elements if |A| ≥ 8.
   does not give the result for m = 2, the case of the distance surfaces. See `novelty.html`.
 - **Known constructions, explicit instances.** Examples 7.4 and 7.5 (Huff 1948; Solymosi and
   de Zeeuw 2010).
-- **Unresolved.** Whether the announced statement is true; the Bombieri–Lang conjecture; whether
+- **Unresolved.** Whether the announced statements are true; the Bombieri–Lang conjecture; whether
   the classification holds for fewer than eight anchors; for which adapted sets A the lines and
-  circles of G(A) contain infinitely many points of B(A); the true size of the constants.
+  circles of G(A) contain infinitely many points of B(A); the true size of the constants; an
+  explicit bound for the heights of the points in Theorem 1.7.
 
 ## Verification checklist
 
 - Lean 4.33.1, Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. The package
-  `lean/` (library `CrossDist`) imports the announced statement file unmodified, as a dependency
-  pinned to the mirror commit above (sha256 of the file:
-  `67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4`). The announced statement
-  occurs only as a hypothesis. For the 18 theorems listed in `lean/CrossDist/Audit.lean` the
-  axiom report shows `propext`, `Classical.choice`, `Quot.sound` only; there is no `sorry` in
-  the package. The single `sorry` reported by the build is the one in the
-  imported file (`UniformBombieriLang.statement`), on which no theorem of the package depends.
-  One build in a fresh directory with kernel replay by `leanchecker`:
-  `lean/logs/clean_rebuild_2026-12-08.log`. Mathlib was not recompiled (its cached build was
-  used).
+  `lean/` (library `CrossDist`) imports the three announced statement files unmodified, as a
+  dependency pinned to the mirror commit above. Their sha256 checksums:
+  `Statements/UniformBombieriLang.lean`
+  `67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4`,
+  `Statements/BombieriLangHypersurface.lean`
+  `656d1e474e1d75ad4d2750290beeb145f9e67e87819948add4e20e280a4d5e2b`,
+  `Statements/MordellPlaneCurves.lean`
+  `c13055d5ae5ec9e3734edc6b80d12c4aab876976b381642a136bb65ffc3b9b47`.
+  The announced statements occur only as hypotheses. For the 32 theorems listed in
+  `lean/CrossDist/Audit.lean` the axiom report shows `propext`, `Classical.choice`,
+  `Quot.sound` only; there is no `sorry` in the package. The three `sorry` warnings of the
+  build are those of the imported files (their declarations `statement`), on which no theorem
+  of the package depends. Builds in a fresh directory with kernel replay by `leanchecker`:
+  `lean/logs/clean_rebuild_rev2_2026-12-08.log` (revision 2, the whole package) and
+  `lean/logs/clean_rebuild_2026-12-08.log` (revision 1, the package without
+  `CrossDist/Effective.lean`). Mathlib was not recompiled (its cached build was used).
 - What Lean checks: the instantiation of the announced statement at k = C, K = Q; the equations
   of degree at most four of the distance variety for three non-collinear anchors and of its part
   over a line or circle; injectivity of the distance vector; the counting principle; the
   numerical inequalities of Propositions 4.5 and 5.2; and, for anchors of which three are not
   collinear, the implication "announced statement and classification hypothesis imply the bound"
-  (`eight_anchors`, `bound_of_classification`, `bound_on_curve_of_classification`).
+  (`eight_anchors`, `bound_of_classification`, `bound_on_curve_of_classification`). For
+  revision 2 (`CrossDist/Effective.lean`): for a given number of variables there are finitely
+  many non-zero integer polynomials of bounded size, and their product is non-zero and
+  vanishes exactly at the exceptional tuples (`sievePoly_vanishes_iff`); the announced
+  statement `BombieriLangHypersurface.Statement` implies (GO) as it is stated in the note
+  (`general_over_rational`; the hypotheses on the variety remain hypotheses); the announced
+  statement `MordellPlaneCurves.Statement` implies the bound of (MP) over Q under the
+  hypothesis `HasLargeHeight` of the announced file (`mordell_rational`); the formulas for
+  the heights that the note uses (three lemmas of Mathlib, restated).
 - What Lean does not check: the classification of curves (Theorem 1.2), general type of the
   surfaces, the comparison of the hand-made notions of the announced file with the classical
   ones (Lemma 2.3), Faltings's theorem and its use, the case of anchors on a line, the passage
   from eight to more anchors (Theorem 1.6(b)), the two-set arguments (Theorem 1.6(c)),
-  Proposition 7.1. None of Theorems 1.2–1.6 is machine-verified as stated.
-- `code/verify.py`: 31 exact checks in rational arithmetic (Python standard library): the
+  Proposition 7.1; and of Section 10 everything except the statements just named: the
+  comparison of the notions `IsGeneralType` and `HasLargeHeight` of the two further files with
+  the classical ones (Lemma 10.1), the hypotheses of (GO) for the distance surface
+  (Proposition 10.2), Lemma 10.4 and the algorithm. None of Theorems 1.2–1.7 is
+  machine-verified as stated.
+- `code/verify.py`: 35 exact checks in rational arithmetic (Python standard library): the
   identities of Section 3, the divisors of Lemma 4.6 and Proposition 4.7 on random examples, all
   numerical claims of Examples 7.2–7.5, small cases of the inequalities, the case distinction in
-  the proof of Proposition 5.2, the identities of Remark 5.4. Output of the final run:
+  the proof of Proposition 5.2, the identities of Remark 5.4, and (revision 2) the polynomial
+  that certifies the size condition in Proposition 10.2. Output of the final run:
   `logs/verify.log`.
 - Two referee passes on the note by further AI instances (one on Sections 3–5, one on the other
   sections and on the correspondence between the note, the Lean files and the announced file),
   and a check of all citations against the sources. What they found and what was changed:
   `audit.html`. The changes made after the referee passes were checked by the main AI session
   only.
+- Revision 2: two further referee passes by AI instances, one on the mathematics of Section 10
+  and one on the correspondence between the text, the two announced files and the Lean
+  package. No error in a proof was reported. Reported and corrected: four inaccurate
+  sentences, seven small gaps (among them the decidability of comparisons of heights) and
+  clashes of notation; on the Lean side one hypothesis of the theorem for (GO) that (GO) does
+  not have, a build log that did not exist yet, and five imprecise descriptions. After the
+  reports nine Lean declarations were added (among them `general_over_rational`, proposed by
+  the second referee) and the package was rebuilt. These changes were checked by the main AI
+  session and the Lean kernel only (`audit.html`, Section 9).
 - Not done: review by a human; recompilation of Mathlib; a second proof checker; formalisation
   of the geometry; reading of the sources listed as not consulted in `novelty.html`; compilation
   of the note with an engine other than Tectonic.
@@ -113,9 +161,10 @@ adapted; it has at most four elements if |A| ≥ 8.
 
 - `note.pdf`, `note.tex`: the research note.
 - `lean/`: the Lean package. `CrossDist/Instantiate.lean`, `CrossDist/DistanceVariety.lean`,
-  `CrossDist/Counting.lean`, `CrossDist/Reduction.lean`, `CrossDist/Audit.lean` (axiom report),
-  `verify.sh`, `tools/scan_forbidden.py`, `tools/offline_clean_rebuild.sh`, the pinned
-  `lake-manifest.json`, `lakefile.toml`, `lean-toolchain`, and the log of the clean build.
+  `CrossDist/Counting.lean`, `CrossDist/Reduction.lean`, `CrossDist/Effective.lean` (revision
+  2), `CrossDist/Audit.lean` (axiom report), `verify.sh`, `tools/scan_forbidden.py`,
+  `tools/offline_clean_rebuild.sh`, the pinned `lake-manifest.json`, `lakefile.toml`,
+  `lean-toolchain`, and the logs of the clean builds.
 - `code/verify.py`, `logs/verify.log`: exact checks and their output.
 - `audit.html`, `novelty.html`, `theorem-map.html`, `timeline.html`: audit, prior work,
   theorem-to-proof map, provenance.
@@ -129,18 +178,22 @@ From the directory of the experiment:
     cd lean && ./verify.sh
 
 The first command needs Python 3 only (no packages) and takes a few seconds; its last line must
-be `31 checks, 0 failed`. The second needs `elan` (Lean version manager). It downloads the
+be `35 checks, 0 failed`. The second needs `elan` (Lean version manager). It downloads the
 pinned dependencies, including the mirror of the announced statements and the Mathlib build
-cache (several gigabytes), checks the checksum of the announced statement file, builds the
-package, prints the axioms of every theorem and replays the compiled modules with `leanchecker`.
+cache (several gigabytes), prints the checksums of the three announced statement files and
+checks that they are unmodified with respect to the pinned commit, builds the package, prints
+the axioms of every theorem and replays the compiled modules with `leanchecker`.
 It succeeds if the exit status is 0, every `#print axioms` line for a theorem of the package
 shows only `propext`, `Classical.choice`, `Quot.sound`, and the output ends with the lines
-`leanchecker: OK` and `== done: all checks passed ==`. The line for `UniformBombieriLang.statement` shows `sorryAx`; this is the
-upstream placeholder and is expected.
+`leanchecker: OK` and `== done: all checks passed ==`. The lines for `UniformBombieriLang.statement`,
+`BombieriLangHypersurface.statement` and `MordellPlaneCurves.statement` show `sorryAx`; these are
+the upstream placeholders, and this is expected.
 
 To trust the formal statements it suffices to read the upstream file
 `Statements/UniformBombieriLang.lean` (104 lines) and the statements of `rational_cover`,
 `eight_anchors` and `bound_on_curve_of_classification` with the definitions `distSet`,
-`curveSet`, `distVec`, `ratDistPoints`, `onCurve`.
+`curveSet`, `distVec`, `ratDistPoints`, `onCurve`. For Section 10: the upstream files
+`Statements/BombieriLangHypersurface.lean` (194 lines) and `Statements/MordellPlaneCurves.lean`
+(72 lines) and the statements of `general_over_rational` and `mordell_rational`.
 
 The note is compiled with `tectonic note.tex`.

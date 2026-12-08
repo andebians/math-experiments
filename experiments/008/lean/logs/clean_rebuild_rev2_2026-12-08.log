@@ -1,0 +1,283 @@
+== announced statements from the mirror at the pinned commit ==
+statements_12_07 at cf33598912f22fb27710f3dc09dba2623aa1c0af, clean
+== formal-conjectures from the git object store of the existing checkout ==
+formal_conjectures at 599cfdfc8758de33186b134b3da34563305b7e9c, clean
+== dependency checkouts (revision and cleanliness verified) ==
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f clean
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 clean
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 clean
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e clean
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d clean
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118 clean
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 clean
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb clean
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 clean
+== environment ==
+2026-12-08T20:43:33Z
+Darwin arm64
+lean-toolchain: leanprover/lean4:v4.33.1
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== sources (sha256) ==
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+b5267bf6fb0960fb3d00f38cfa7a74c87c5d0846acfa3253ca891be5d2e889eb  lakefile.toml
+2360c881f082ce766d12d718b80d2429d7e4d10ddb4552a30c1602b6cfeced8d  lake-manifest.json
+36efe0293936967df285305c7f9142eb8726831faa7de1d0810604336fd7bb1b  CrossDist.lean
+6ae2d81c56fd89bd0920fdd5e71fbb74695989c745fd78db7152b062de11304c  CrossDist/Instantiate.lean
+15024158fbf2e5d342f8519f093fb60abb63004ad49f909554d351432b4b31dc  CrossDist/DistanceVariety.lean
+3f85141844fe75b6d711d5d00caa32323c7532c8d117ea349a531ecc800a998c  CrossDist/Counting.lean
+ded4c9584664f5ee2f778764d3c1f9a4590ba2f0c2741265f2ca9d05583407de  CrossDist/Reduction.lean
+bccf6a07bc5836d8a38919b2d92999540b9fd3d34197ab64a48d0d461bb9d1a0  CrossDist/Effective.lean
+5eddbb497e57bb02760525f7e8e0fb525d31d286a034ae68eae10997942e11f8  CrossDist/Audit.lean
+== scan for forbidden constructs ==
+scanned 7 file(s): no forbidden constructs
+== pinned dependencies actually used ==
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+formal_conjectures 599cfdfc8758de33186b134b3da34563305b7e9c
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+statements_12_07 cf33598912f22fb27710f3dc09dba2623aa1c0af
+upstream statement files (sha256, git blob):
+67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4  .lake/packages/statements_12_07/Statements/UniformBombieriLang.lean
+583bda09f08cfd54bd933b2860d29beb35d3d5b2
+656d1e474e1d75ad4d2750290beeb145f9e67e87819948add4e20e280a4d5e2b  .lake/packages/statements_12_07/Statements/BombieriLangHypersurface.lean
+fdfc967e57bb341f1f19bf530ffecdceb515ab1d
+c13055d5ae5ec9e3734edc6b80d12c4aab876976b381642a136bb65ffc3b9b47  .lake/packages/statements_12_07/Statements/MordellPlaneCurves.lean
+a41a3e16b5174e1c6fffbb05b6242f96ade87181
+statement files unmodified with respect to the pinned commit
+== build (lake build) ==
+⚠ [8707/8716] Built Statements.UniformBombieriLang (27s)
+warning: Statements/UniformBombieriLang.lean:102:8: declaration uses `sorry`
+⚠ [8708/8716] Built Statements.MordellPlaneCurves (27s)
+warning: Statements/MordellPlaneCurves.lean:70:8: declaration uses `sorry`
+⚠ [8709/8716] Built Statements.BombieriLangHypersurface (27s)
+warning: Statements/BombieriLangHypersurface.lean:192:8: declaration uses `sorry`
+✔ [8710/8716] Built CrossDist.Instantiate (3.5s)
+✔ [8711/8716] Built CrossDist.Effective (4.8s)
+✔ [8712/8716] Built CrossDist.DistanceVariety (3.6s)
+✔ [8713/8716] Built CrossDist.Counting (3.3s)
+✔ [8714/8716] Built CrossDist.Reduction (3.1s)
+✔ [8715/8716] Built CrossDist (2.9s)
+Build completed successfully (8716 jobs).
+== axioms and statements (CrossDist/Audit.lean) ==
+'CrossDist.rational_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distSet_cutOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.mem_distSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.curveSet_cutOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.mem_curveSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distVec_mem_ratPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distVec_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.cover_of_ratDistPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.cover_on_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.encard_biUnion_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.exceptional_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.degree_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.degree_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.no_degree_two' depends on axioms: [propext, Quot.sound]
+'CrossDist.no_curve_collinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.bound_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.bound_on_curve_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.eight_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.bounded_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.sievePoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.sievePoly_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.sievePoly_vanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.one_le_of_algOfSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.algOfSize_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.general_over_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.general_over_rational_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.rational_point_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.mordell_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.mordell_rational_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.pointHeight_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.pointHeight_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.height_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformBombieriLang.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BombieriLangHypersurface.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MordellPlaneCurves.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CrossDist.rational_cover : UniformBombieriLang.Statement →
+  ∀ {σ N : ℕ},
+    N ≤ σ →
+      1 ≤ σ →
+        ∀ (X : Set (Fin N → ℂ)),
+          UniformBombieriLang.UniformBounds.GeneralPosition.CutOutInWeight σ X →
+            ∃ 𝒵,
+              𝒵.encard ≤ ↑(ack 23 (σ + 1)) ∧
+                CrossDist.ratPoints X ⊆ ⋃₀ 𝒵 ∧
+                  ∀ Z ∈ 𝒵,
+                    UniformBombieriLang.DynamicalSetting.Irred X Z ∧
+                      UniformBombieriLang.UniformBounds.GeneralPosition.CutOutInWeight (ack 23 (σ + 1)) Z ∧
+                        ∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z
+@CrossDist.cover_of_ratDistPoints : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  UniformBombieriLang.Statement →
+    ∀ {σ : ℕ},
+      n ≤ σ →
+        4 ≤ σ →
+          ∀ (i₀ i₁ i₂ : Fin n),
+            (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 →
+              ∃ 𝒵,
+                𝒵.encard ≤ ↑(ack 23 (σ + 1)) ∧
+                  (∀ P ∈ CrossDist.ratDistPoints a b, ∃ Z ∈ 𝒵, CrossDist.distVec a b P ∈ Z) ∧
+                    ∀ Z ∈ 𝒵,
+                      UniformBombieriLang.DynamicalSetting.Irred (CrossDist.distSet (fun i => ↑(a i)) fun i => ↑(b i))
+                          Z ∧
+                        ∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z
+@CrossDist.cover_on_curve : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  UniformBombieriLang.Statement →
+    ∀ {σ : ℕ},
+      n ≤ σ →
+        4 ≤ σ →
+          ∀ (i₀ i₁ i₂ : Fin n),
+            (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 →
+              ∀ (c₀ c₁ c₂ c₃ : ℝ),
+                ∃ 𝒵,
+                  𝒵.encard ≤ ↑(ack 23 (σ + 1)) ∧
+                    (∀ P ∈ CrossDist.ratDistPoints a b ∩ CrossDist.onCurve c₀ c₁ c₂ c₃,
+                        ∃ Z ∈ 𝒵, CrossDist.distVec a b P ∈ Z) ∧
+                      ∀ Z ∈ 𝒵,
+                        UniformBombieriLang.DynamicalSetting.Irred
+                            (CrossDist.curveSet (fun i => ↑(a i)) (fun i => ↑(b i)) ↑c₀ ↑c₁ ↑c₂ ↑c₃) Z ∧
+                          ∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z
+@CrossDist.exceptional_le : ∀ {α : Type u_1} {β : Type u_2} (U : Set α) (f : α → β) (𝒵 : Set (Set β)) (L m : ℕ),
+  𝒵.encard ≤ ↑L →
+    (∀ P ∈ U, ∃ Z ∈ 𝒵, f P ∈ Z) →
+      ∀ (G : Set α), (∀ Z ∈ 𝒵, U ∩ f ⁻¹' Z ⊆ G ∨ (U ∩ f ⁻¹' Z).encard ≤ ↑m) → (U \ G).encard ≤ ↑(L * m)
+CrossDist.degree_le_two : ∀ (d : ℕ) (m : Fin 9 → ℕ),
+  5 * d ≤ ∑ i, m i → ∑ i, ↑(m i) * (↑(m i) - 1) ≤ 2 * (↑d - 1) ^ 2 → d ≤ 2
+@CrossDist.bound_of_classification : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  UniformBombieriLang.Statement →
+    ∀ {σ : ℕ},
+      n ≤ σ →
+        4 ≤ σ →
+          ∀ (i₀ i₁ i₂ : Fin n),
+            (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 →
+              ∀ (G : Set (ℝ × ℝ)),
+                (∀ (Z : Set (Fin n → ℂ)),
+                    UniformBombieriLang.DynamicalSetting.Irred (CrossDist.distSet (fun i => ↑(a i)) fun i => ↑(b i)) Z →
+                      (∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z) →
+                        ∀ P ∈ CrossDist.ratDistPoints a b,
+                          ∀ Q ∈ CrossDist.ratDistPoints a b,
+                            CrossDist.distVec a b P ∈ Z → CrossDist.distVec a b Q ∈ Z → P ≠ Q → P ∈ G) →
+                  (CrossDist.ratDistPoints a b \ G).encard ≤ ↑(ack 23 (σ + 1))
+@CrossDist.bound_on_curve_of_classification : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  UniformBombieriLang.Statement →
+    ∀ {σ : ℕ},
+      n ≤ σ →
+        4 ≤ σ →
+          ∀ (i₀ i₁ i₂ : Fin n),
+            (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 →
+              ∀ (c₀ c₁ c₂ c₃ : ℝ),
+                (∀ (Z : Set (Fin n → ℂ)),
+                    UniformBombieriLang.DynamicalSetting.Irred
+                        (CrossDist.curveSet (fun i => ↑(a i)) (fun i => ↑(b i)) ↑c₀ ↑c₁ ↑c₂ ↑c₃) Z →
+                      (∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z) →
+                        ∀ P ∈ CrossDist.ratDistPoints a b,
+                          ∀ Q ∈ CrossDist.ratDistPoints a b,
+                            CrossDist.distVec a b P ∈ Z → CrossDist.distVec a b Q ∈ Z → P = Q) →
+                  (CrossDist.ratDistPoints a b ∩ CrossDist.onCurve c₀ c₁ c₂ c₃).encard ≤ ↑(ack 23 (σ + 1))
+CrossDist.eight_anchors : UniformBombieriLang.Statement →
+  ∀ (a b : Fin 8 → ℝ) (i₀ i₁ i₂ : Fin 8),
+    (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 →
+      ∀ (G : Set (ℝ × ℝ)),
+        (∀ (Z : Set (Fin 8 → ℂ)),
+            UniformBombieriLang.DynamicalSetting.Irred (CrossDist.distSet (fun i => ↑(a i)) fun i => ↑(b i)) Z →
+              (∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z) →
+                ∀ P ∈ CrossDist.ratDistPoints a b,
+                  ∀ Q ∈ CrossDist.ratDistPoints a b,
+                    CrossDist.distVec a b P ∈ Z → CrossDist.distVec a b Q ∈ Z → P ≠ Q → P ∈ G) →
+          (CrossDist.ratDistPoints a b \ G).encard ≤ ↑(ack 23 9)
+@CrossDist.sievePoly_vanishes_iff : ∀ {F : Type} [inst : Field F] {n b : ℕ} {t : Fin n → F},
+  (MvPolynomial.aeval t) (CrossDist.sievePoly n b) = 0 ↔
+    BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Exceptional b t
+CrossDist.general_over_rational : BombieriLangHypersurface.Statement →
+  ∀ (g : ℕ) (V : BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety ℚ) (b : Fin (V.M + 1))
+    (hb : MvPolynomial.X b ∉ V.ideal) (n : ℕ) (T : Fin n → Fin (V.M + 1)),
+    V.M ≤ g →
+      (AlgebraicIndependent ℚ fun l =>
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some (T l))) →
+        (∀ (i : Fin (V.M + 1)),
+            BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize g
+              (fun l =>
+                BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb
+                  (some (T l)))
+              (BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some i))) →
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType ℚ (↥V.functionField) n →
+            ∀ (x : Fin (V.M + 1) → ℚ),
+              V.IsPoint x →
+                x b ≠ 0 →
+                  (∃ F,
+                      F ≠ 0 ∧
+                        BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Bounded (ack 19 (g + 6)) F ∧
+                          (MvPolynomial.aeval fun l => x (T l) / x b) F = 0) ∨
+                    Height.logHeight x ≤ ↑(ack 19 (g + 7))
+CrossDist.general_over_rational_int : BombieriLangHypersurface.Statement →
+  ∀ (g : ℕ) (V : BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety ℚ) (b : Fin (V.M + 1))
+    (hb : MvPolynomial.X b ∉ V.ideal) (n : ℕ) (T : Fin n → Fin (V.M + 1)),
+    V.M ≤ g →
+      (AlgebraicIndependent ℚ fun l =>
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some (T l))) →
+        (∀ (i : Fin (V.M + 1)),
+            BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize g
+              (fun l =>
+                BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb
+                  (some (T l)))
+              (BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some i))) →
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType ℚ (↥V.functionField) n →
+            ∀ (z : Fin (V.M + 1) → ℤ),
+              Finset.univ.gcd z = 1 →
+                (V.IsPoint fun i => ↑(z i)) →
+                  z b ≠ 0 →
+                    (∃ F,
+                        F ≠ 0 ∧
+                          BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Bounded (ack 19 (g + 6)) F ∧
+                            (MvPolynomial.aeval fun l => ↑(z (T l)) / ↑(z b)) F = 0) ∨
+                      Real.log ↑(⨆ i, |z i|) ≤ ↑(ack 19 (g + 7))
+CrossDist.rational_point_alternative : BombieriLangHypersurface.Statement →
+  ∀ (g : ℕ) (V : BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety ℚ) (b : Fin (V.M + 1))
+    (hb : MvPolynomial.X b ∉ V.ideal) (n : ℕ) (T : Fin n → Fin (V.M + 1)),
+    V.M ≤ g →
+      (AlgebraicIndependent ℚ fun l =>
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some (T l))) →
+        (∀ (i : Fin (V.M + 1)),
+            BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize g
+              (fun l =>
+                BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb
+                  (some (T l)))
+              (BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some i))) →
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType ℚ (↥V.functionField) n →
+            ∀ (x : Fin (V.M + 1) → ℚ),
+              V.IsPoint x →
+                x b ≠ 0 →
+                  (MvPolynomial.aeval fun l => x (T l) / x b) (CrossDist.sievePoly n (ack 19 (g + 6))) = 0 ∨
+                    Height.logHeight x ≤ ↑(ack 19 (g + 7))
+CrossDist.mordell_rational : MordellPlaneCurves.Statement →
+  ∀ (δ : ℕ) (i : ℚ →+* MordellPlaneCurves.Arithmetic.PlaneModel.AlgebraicNumbers) (G : MvPolynomial (Fin 2) ℚ) (η : ℝ),
+    G.totalDegree ≤ δ →
+      MordellPlaneCurves.Arithmetic.PlaneModel.HasLargeHeight ((MvPolynomial.map i) G) →
+        (∀ (m : Fin 2 →₀ ℕ), Height.logHeight₁ (MvPolynomial.coeff m G) ≤ η) →
+          ∀ (x y : ℚ),
+            (MvPolynomial.eval ![x, y]) G = 0 →
+              max (Height.logHeight₁ x) (Height.logHeight₁ y) ≤
+                (15 * ↑δ) ^ (2 * 10 ^ 9) * (1 + η) + (15 * ↑δ) ^ (4 * 10 ^ 16)
+CrossDist.mordell_rational_explicit : MordellPlaneCurves.Statement →
+  ∀ (δ : ℕ) (i : ℚ →+* MordellPlaneCurves.Arithmetic.PlaneModel.AlgebraicNumbers) (G : MvPolynomial (Fin 2) ℚ) (η : ℝ),
+    G.totalDegree ≤ δ →
+      MordellPlaneCurves.Arithmetic.PlaneModel.HasLargeHeight ((MvPolynomial.map i) G) →
+        (∀ (m : Fin 2 →₀ ℕ), Real.log ↑(max (MvPolynomial.coeff m G).num.natAbs (MvPolynomial.coeff m G).den) ≤ η) →
+          ∀ (x y : ℚ),
+            (MvPolynomial.eval ![x, y]) G = 0 →
+              max (Real.log ↑(max x.num.natAbs x.den)) (Real.log ↑(max y.num.natAbs y.den)) ≤
+                (15 * ↑δ) ^ (2 * 10 ^ 9) * (1 + η) + (15 * ↑δ) ^ (4 * 10 ^ 16)
+@CrossDist.pointHeight_of_coprime : ∀ {ι : Type} [inst : Fintype ι] [Nonempty ι] (z : ι → ℤ),
+  Finset.univ.gcd z = 1 → (Height.logHeight fun i => ↑(z i)) = Real.log ↑(⨆ i, |z i|)
+CrossDist.height_rat : ∀ (q : ℚ), Height.logHeight₁ q = Real.log ↑(max q.num.natAbs q.den)
+== kernel replay of the compiled modules (leanchecker) ==
+leanchecker: OK
+== done: all checks passed ==
+exit status: 0
