@@ -1,0 +1,8 @@
+2x2 L = 4 predicted #optimal = 8  DP count = 8 OK
+2x4 L = 14 predicted #optimal = 28  DP count = 28 OK
+2x6 L = 28 predicted #optimal = 896  DP count = 896 OK
+2x8 L = 46 predicted #optimal = 119232  DP count = 119232 OK
+4x4 L = 48 predicted #optimal = 124416  DP count = 124416 OK
+2x10 L = 68 predicted #optimal = 45121536  DP count = 45121536 OK
+2x12 L = 94 predicted #optimal = 38983680000  DP count = 38983680000 OK
+4x6 L = 94 predicted #optimal = 38983680000  DP count = 38983680000 OK

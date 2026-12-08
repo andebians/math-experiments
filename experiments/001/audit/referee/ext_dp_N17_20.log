@@ -1,0 +1,11 @@
+17 N=17 k=0 case(b) M=143 formula=143 #optimal=812851200 #conditions=812851200 lengths of condition-satisfying orderings: [143,143] OK
+18 N=18 k=1 case(a) M=161 formula=161 #optimal=3251404800 #conditions=3251404800 lengths of condition-satisfying orderings: [161,161] OK
+2x9 N=18 k=1 case(c) M=96 formula=96 #optimal=663552 #conditions=663552 lengths of condition-satisfying orderings: [96,96] OK
+3x6 N=18 k=1 case(a) M=77 formula=77 #optimal=10450944 #conditions=10450944 lengths of condition-satisfying orderings: [77,77] OK
+2x3x3 N=18 k=1 case(a) M=65 formula=65 #optimal=35104 #conditions=35104 lengths of condition-satisfying orderings: [65,65] OK
+19 N=19 k=0 case(b) M=179 formula=179 #optimal=58525286400 #conditions=58525286400 lengths of condition-satisfying orderings: [179,179] OK
+20 N=20 k=1 case(a) M=199 formula=199 #optimal=263363788800 #conditions=263363788800 lengths of condition-satisfying orderings: [199,199] OK
+2x10 N=20 k=2 case(a) M=117 formula=117 #optimal=45121536 #conditions=45121536 lengths of condition-satisfying orderings: [117,117] OK
+4x5 N=20 k=1 case(a) M=87 formula=87 #optimal=21233664 #conditions=21233664 lengths of condition-satisfying orderings: [87,87] OK
+2x2x5 N=20 k=2 case(a) M=85 formula=85 #optimal=4096 #conditions=4096 lengths of condition-satisfying orderings: [85,85] OK
+boxes: 10, failures: 0, time 3.1s

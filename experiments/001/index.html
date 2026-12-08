@@ -11,23 +11,282 @@
 <p>Experiment 001</p>
 <p><strong>The mathematical content was generated primarily by AI. It has not been independently reviewed by a human expert. Correctness and novelty claims remain provisional.</strong></p>
 <h2>Date</h2>
-<p>Pending.</p>
+<p>7&ndash;8 December 2026.</p>
 <h2>Original research question and reference</h2>
-<p>Pending.</p>
+<p>J. Yuan, <em>The maximum length of a Hamiltonian path in the grid graph P<sub>m</sub> &times; P<sub>n</sub></em>, <a href="https://arxiv.org/abs/2611.19908">arXiv:2611.19908</a>, version 1, Section 6.3, Problem 1: determine &kappa;<sub>r</sub>(D) = U<sub>r</sub>(D) &minus; M(D) for boxes D = d<sub>1</sub> &times; &hellip; &times; d<sub>r</sub> with r &ge; 3. Here M(D) is the largest total Manhattan length of a path that visits every point of D exactly once, and U<sub>r</sub>(D) is the upper bound of formula (6) of the preprint. The preprint determines M(D) for r = 2 and notes that six computed values for r = 3 are consistent with &kappa;<sub>3</sub> = 2<sup>k&minus;1</sup> &minus; 1, where k is the number of even sides, with the comment that the author could neither prove nor refute this. Problems 2 and 3 of the same section ask for a characterisation of the extremal labellings and for a genuinely higher-dimensional argument.</p>
 <h2>Abstract</h2>
-<p>Pending.</p>
+<p>For every box D = [n<sub>1</sub>] &times; &hellip; &times; [n<sub>r</sub>] with all sides at least 2, M(D) = S(D) &minus; c(D). Here N = |D|, S(D) = &Sigma;<sub>i</sub> (N/n<sub>i</sub>) &lfloor;n<sub>i</sub><sup>2</sup>/2&rfloor;, k is the number of even sides, c(D) = 1 if k = 0, c(D) = 2 if D is 2 &times; n with n odd, and c(D) = k + 2<sup>k&minus;1</sup> &minus; 1 otherwise. Consequently, for r &ge; 3, &kappa;<sub>r</sub>(D) = 2<sup>k&minus;1</sup> &minus; 1 if k &ge; 1 and &kappa;<sub>r</sub>(D) = 1 if k = 0; for example M(2 &times; 3 &times; 4) = 101. The proof measures every step against the centre of the box: a step without loss reverses the sign of every even coordinate, so the points fall into 2<sup>k&minus;1</sup> classes that cannot be joined without loss. Explicit optimal orderings are given for every box, and all optimal orderings are characterised by conditions on their endpoints, on their individual steps and on the number of changes of class. The formula, the constructions and the characterisation are formalised in Lean 4 with Mathlib.</p>
+<p>The result is new only in part. For r &le; 2 and for hypercubes the formula was in the literature. For r = 3 the formula, the argument for the upper bound and a construction found by computer search are contained in the source and the recorded output of programs that an automated search project published on 1 December 2026, one week before this experiment; the value for the box 2 &times; 3 &times; 4 was proved in Lean by another project on the same day. This experiment found both only in its audit, after its own proofs were complete. To its knowledge it adds the formula for r &ge; 4 (the upper bound by the same argument, the optimal orderings new), a complete written proof for r &ge; 3 with explicit optimal orderings, the characterisation of all optimal orderings, and formal proofs for all boxes.</p>
 <h2>Verification status</h2>
-<p>Pending.</p>
+<ul>
+<li><strong>Classification:</strong> formally verified result; new, as far as the searches show, for boxes of dimension four and higher (other than hypercubes); independent rediscovery in dimension three; not independently reviewed. Theorems 1 and 10 of the note are verified by the Lean kernel for all boxes. The audit before publication found that the three-dimensional case had been obtained one week earlier, on 1 December 2026, by two automated projects: the value for the box 2 &times; 3 &times; 4 with a Lean proof, and the formula for all three-dimensional boxes as the output of programs whose comments contain the complete argument for the upper bound and which construct the optimal orderings from a computer search (see Related discussions and <a href="audit.html">audit.html</a>, Section 3). For dimensions one and two and for hypercubes the formula was already in the literature. &quot;New&quot; means: not found in the searches of 7 and 8 December 2026. It is not a priority claim.</li>
+</ul>
+<h3>New results</h3>
+<ol>
+<li><strong>The exact value of M(D) in dimension four and higher (Theorem 1 of the note).</strong> For all sides at least 2, M(D) = S(D) &minus; c(D), with S and c as in the abstract. For r &ge; 4, other than for hypercubes, no earlier determination was found. The upper bound is obtained by the argument that the earlier programs for dimension three state in their comments; new are the orderings that attain it, and with them the formula. Together with the known cases this gives, for every r &ge; 3, &kappa;<sub>r</sub>(D) = 2<sup>k&minus;1</sup> &minus; 1 if k &ge; 1 and &kappa;<sub>r</sub>(D) = 1 if k = 0 (Corollary 2), so the bound U<sub>r</sub> is attained exactly for the boxes with one even side. Formally verified in Lean 4.</li>
+<li><strong>A written proof for dimension three and explicit optimal orderings in every dimension (Sections 4 and 5 of the note).</strong> For r = 3 the formula is not new (see below). New here are a complete written proof and optimal orderings that are defined by recursion on the sides, without a computer search; they are the witnesses of the formal proof of Theorem 1.</li>
+<li><strong>A characterisation of all optimal orderings (Theorem 10 of the note).</strong> If some side is even and D is not 2 &times; odd, an ordering is optimal if and only if both endpoints are central, exactly 2<sup>k&minus;1</sup> &minus; 1 steps join different classes, every step inside a class is loss-free, and every step between classes has loss 1. If no side is even, or if D is 2 &times; odd, an ordering is optimal if and only if all steps are loss-free and the two endpoints have prescribed distances to the centre. This addresses Problem 2 of the source. Formally verified in Lean 4. It is a description by conditions that can be checked step by step; it does not count the optimal orderings. For paths (r = 1) the optimal orderings are well known, and no novelty is claimed there. The comments of the earlier program for dimension three note two necessary conditions (central endpoints, prescribed total loss); the equivalence was not found elsewhere.</li>
+<li><strong>Formal proofs for all boxes.</strong> Theorems 1 and 10 are verified by the Lean kernel for every dimension r &ge; 1 and all sides at least 2. For the cases obtained earlier by others (r &le; 3 and hypercubes) this is a verification, not a new result; formal proofs of two special cases existed (2 &times; 3 &times; 4 in LuminaBench/solved-conjectures, and the grids 3 &times; n in lefttosolve2/open-math-agents).</li>
+</ol>
+<h3>Independent replications of results of others</h3>
+<ul>
+<li><strong>Dimension three.</strong> The formula for all three-dimensional boxes, including M = S &minus; 1 for boxes without even sides, and the value M(2 &times; 3 &times; 4) = 101 were obtained in this experiment on 7 December 2026 and were found afterwards, during the audit of 8 December, in two sources dated 1 December 2026 (see Related discussions). By the commit times, the value for 2 &times; 3 &times; 4 was first reported by the first program of incrediblecrab/armchair-mathematics (04:17 UTC; its verdict says that the bound is attained for 290 boxes of even volume at most 256, this one among them) and was first proved formally by L. M. Ayre in LuminaBench/solved-conjectures (12:17 UTC, Lean proof). The formula for all three-dimensional boxes is asserted by the recorded output of the second program of armchair-mathematics (11:25 UTC). The comments of the two programs contain the complete argument for the upper bound, and the second program contains a construction of optimal orderings for all side lengths. This experiment did not use these sources; it adds a written proof and a formal proof.</li>
+<li><strong>Dimension two.</strong> For rectangles, Theorem 1 gives the values of Jiang (2014, both sides greater than 2) and of Yuan (2026, all rectangles), here with a formal proof. The three cases of Jiang's Theorem 3.1 were compared with S(D) &minus; c(D) for 3 &le; a, b &le; 40 (<a href="audit/novelty/check_orderings.py">audit/novelty/check_orderings.py</a>).</li>
+<li><strong>Dimension one and hypercubes.</strong> Theorem 1 gives the values of Okamoto, Zhang and Saenpholphat (2008): &lfloor;n<sup>2</sup>/2&rfloor; &minus; 1 for the path and 2<sup>r&minus;1</sup>(2r &minus; 1) &minus; r + 1 for the hypercube.</li>
+<li><strong>Exact optima.</strong> The dynamic programme of this experiment reproduces the six three-dimensional values of Yuan's table (18, 37, 58, 85, 65, 65 for 2 &times; 2 &times; 2, 2 &times; 2 &times; 3, 2 &times; 2 &times; 4, 2 &times; 2 &times; 5, 2 &times; 3 &times; 3, 3 &times; 3 &times; 2). The orderings published in the two sources of 1 December 2026 for 2 &times; 3 &times; 4 and 3 &times; 3 &times; 3 were checked to be orderings of lengths 101 and 107 (<a href="audit/novelty/check_orderings.out">audit/novelty/check_orderings.out</a>).</li>
+</ul>
+<h3>Not new</h3>
+<ul>
+<li><strong>The quantity.</strong> M(G) is the upper traceable number t<sup>+</sup>(G) of Okamoto, Zhang and Saenpholphat (2008); the OEIS and Fried call it the disorder number. The values for paths and hypercubes are in that paper.</li>
+<li><strong>Dimension two.</strong> Jiang (2014) gives the value, with a proof, for rectangles with both sides greater than 2; Fried determined it up to an additive error of 1; Yuan (the source) proved it for all rectangles.</li>
+<li><strong>Due to Yuan (the source), for all dimensions:</strong> the upper bound U<sub>r</sub>(D), which equals S(D) &minus; k for sides at least 2; the inequality &kappa;<sub>r</sub> &ge; 1 for boxes with at least two even sides and for boxes without even sides (Proposition 6.1 of the source); six three-dimensional values; and the observation that these values are consistent with &kappa;<sub>3</sub> = 2<sup>k&minus;1</sup> &minus; 1. The source states that its author could neither prove nor refute this formula.</li>
+<li><strong>Dimension three.</strong> M(2 &times; 3 &times; 4) = 101 (LuminaBench/solved-conjectures, 1 December 2026, Lean proof). The formula for all three-dimensional boxes, as output of a program; the complete argument for the upper bound, as comments of the programs; and a construction of optimal orderings for all three-dimensional boxes, by inflating an ordering of a small box that the program finds by search (incrediblecrab/armchair-mathematics, 1 December 2026). The argument for the upper bound is stated there for three-dimensional boxes and does not depend on the dimension, so the upper bound of Theorem 1 is not new in substance in any dimension. In particular the main idea of the note, the 2<sup>k&minus;1</sup> classes of antipodal orthants that cannot be joined without loss, is in both sources: for the box 2 &times; 3 &times; 4 (two classes) in the first, for three-dimensional boxes in the second.</li>
+<li><strong>The method.</strong> Measuring distances from a central point is the standard device for maximum travelling salesman problems in the L<sub>1</sub> metric (Fekete 1999; Barvinok, Fekete, Johnson, Tamir, Woeginger and Woodroofe 2003). No methodological novelty is claimed.</li>
+</ul>
+<h3>Unresolved problems</h3>
+<ul>
+<li>Whether the formula for r &ge; 4 was known before. The searches found nothing. But the searches of the first day missed the two sources for r = 3 and Jiang's preprint, which were found only in the audit, and the literature on this quantity is spread over several names (upper traceable number, disorder number, maximum Hamiltonian path, maximum travelling salesman problem).</li>
+<li>The number of optimal orderings as a function of the box. Only computed values are known, for example 8, 28, 464, 48 and 27,195,392 for 2 &times; 3, 2 &times; 4, 3 &times; 3, 2 &times; 2 &times; 2 and 2 &times; 3 &times; 4 (an ordering and its reverse are counted separately; the last value is from the referee's program, <code>audit/referee/ext_dp2_N24.log</code>).</li>
+<li>Maximum Hamiltonian cycles in boxes (the upper Hamiltonian number of the grid), other metrics, and point sets other than boxes are not treated. The radio number of grids of dimension three and higher, for which the present quantity gives a lower bound, is not treated either.</li>
+<li>No human expert has checked the proofs, the formal statements or the account of prior work.</li>
+</ul>
+<h3>Status of each statement</h3>
+<table border="1" cellpadding="4">
+<tr><th>Statement</th><th>Status</th></tr>
+<tr><td>Theorem 1 (exact value, every box with r &ge; 1 and sides &ge; 2)</td><td>Formally verified: Lean 4.33.1 with Mathlib v4.33.1; statement <code>GridHP.exact_formula</code> in <a href="lean/GridHP/Main.lean">lean/GridHP/Main.lean</a>. Axioms used: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>. No <code>sorry</code>, no <code>native_decide</code>. Built as a Lake project on 8 December 2026 (<a href="logs/lake_build.log">logs/lake_build.log</a>); Mathlib was used in its prebuilt form. The twelve original modules were also replayed with <code>leanchecker</code> by the auditing instance (<a href="audit/lean/leanchecker.out">audit/lean/leanchecker.out</a>). In addition: conventional proof in Sections 3 to 5 of the note; exact optimum by dynamic programming for all 59 boxes with at most 27 points, 0 mismatches. Novelty: see the classification above.</td></tr>
+<tr><td>Theorem 10 (all optimal orderings)</td><td>Formally verified: <code>GridHP.optimal_iff_even</code>, <code>optimal_iff_odd</code>, <code>optimal_iff_two_odd</code> in <a href="lean/GridHP/Extremal.lean">lean/GridHP/Extremal.lean</a>, and <code>Audit.ends_odd</code>, <code>Audit.ends_two_odd</code>, <code>Audit.optimal_iff_all</code> in <a href="lean/GridHP/Audit/Statements.lean">lean/GridHP/Audit/Statements.lean</a>; same axioms. Not formalised: the reformulation of (E2) as &quot;each class is consecutive&quot;, the exact number 2<sup>k&minus;1</sup> of classes, and the geometric descriptions of the endpoints in parts (b), (c). Compared with the set of all optimal orderings by enumeration (15 boxes with at most 9 points) and by counting (52 boxes with at most 24 points).</td></tr>
+<tr><td>Lemma 3, Lemma 4, Proposition 5 (cost identity and upper bounds)</td><td>Formally verified (<code>Audit.lemma_step</code>, <code>key_identity</code>, modules <code>Upper</code> and <code>TwoOdd</code>).</td></tr>
+<tr><td>Lemmas 6 and 7, Proposition 8 (the optimal orderings of Section 5)</td><td>Formalised as the witnesses of Theorem 1 (modules <code>ListModel</code> to <code>Exists</code>). Two auxiliary statements are formalised in a weaker form than printed, which suffices for Proposition 8 (<a href="audit.html">audit.html</a>, Section 2, B3). A Python transcription of the formalised construction and an independent implementation from the text by the referee instance gave orderings of the stated length for 40,400 boxes.</td></tr>
+<tr><td>Corollary 2 (the gap &kappa;<sub>r</sub>)</td><td>Arithmetic from Theorem 1 and formula (6) of the source, which was read from version 1 of the preprint. Not formalised.</td></tr>
+<tr><td>Example 9, Remark 11</td><td>Computation only (<code>code/char_check.py</code>; Example 9 was also evaluated in Lean by the auditing instance).</td></tr>
+<tr><td>The written proofs</td><td>Read by a separate instance of the model (referee): no mathematical error found; corrections of wording and presentation were made. One argument (the doubling step in the proof of Proposition 8) was rewritten afterwards and was not read again by the referee; its claim was tested on 40,400 boxes. Checked by AI only.</td></tr>
+<tr><td>Statements about earlier work and novelty</td><td>Compiled by the main session from the material of an interrupted audit; then checked against the sources by a separate instance, which confirmed the classification and required corrections that were made (<a href="audit.html">audit.html</a>, Section 3). Not checked by a human. The programs and proofs of the two sources of 1 December 2026 were read, not run.</td></tr>
+</table>
+<h3>Errors found before publication</h3>
+<ul>
+<li><strong>The novelty claim was too wide.</strong> Until the audit of 8 December the note claimed the formula as new for all r &ge; 3 and presented M(2 &times; 3 &times; 4) = 101 as a new value. The search of the first day had not found the two repositories of 1 December 2026, Jiang's preprint of 2014, or the literature on the upper traceable number. They were found by the auditing instance. The abstract, the introduction, Section 7 and the limitations of the note were rewritten, and the result for r = 3 is classified as an independent rediscovery.</li>
+<li><strong>Wrong and incomplete references.</strong> Fried's paper was cited under the title of its first arXiv versions; the published paper has another title. The value for the path was attributed to Bulteau, Giraudo and Vialette only. Both were corrected.</li>
+<li><strong>Errors in the rewritten account of earlier work, found by the fourth instance.</strong> The rewritten note said that M(2 &times; 3 &times; 4) = 101 was first shown in the LuminaBench entry; a program of armchair-mathematics had reported the value eight hours earlier. It said that the earlier programs contain the main idea of the proof; they contain the complete argument for the upper bound and a construction for all three-dimensional boxes. It restricted the name disorder number to the first arXiv versions of Fried&#39;s paper, although the published version proposes it as well. It said that Jiang states his theorem, although the preprint gives a proof, and that Jiang&#39;s conjecture fails for all boxes other than those with one even side, although for boxes without even sides the proviso of the conjecture cannot be met and the failure for two or more even sides follows already from Yuan&#39;s Proposition 6.1. It did not mention an existing formal proof for the grids 3 &times; n. All were corrected (<a href="audit.html">audit.html</a>, Section 3).</li>
+<li><strong>Overstatements in the text, found by the referee instance.</strong> The abstract said that Yuan's pattern is confirmed, which is true only for boxes with an even side. A sentence of Remark 11 claimed a property of the orderings of Section 5 that holds only without odd sides. &quot;No three of the four conditions suffice&quot; was stated for every box and is true only in general. Condition (E2) was called local. All were corrected (<a href="audit.html">audit.html</a>, Section 1).</li>
+<li><strong>Incomplete statements, found by the referee instance.</strong> Lemma 6 was stated more weakly than it is proved and used; the proof of Proposition 8 did not say that the class path covers the whole box when k = 1. Both were completed.</li>
+<li><strong>Wrong description of the formal development, found by the Lean auditing instance.</strong> Lemma 4 was attributed to the wrong module, and the note said that <code>loss2</code> is twice the loss of the note without a formal statement to that effect. The description was corrected and the missing statement was proved (<a href="audit.html">audit.html</a>, Section 2).</li>
+<li><strong>Documentation.</strong> A draft of the reproduction instructions gave a wrong number of boxes for one program (40 instead of 44). A draft of this page described three completed audits, although the third had been interrupted.</li>
+</ul>
+<p>The write-up of the first day (<a href="first_run/RESULT.md">first_run/RESULT.md</a>) is kept unchanged. It states the result as new for r &ge; 3 and is superseded in this respect.</p>
+<h3>AI contribution</h3>
+<p>All mathematical content was produced by an AI system: Claude Fable 5.2 (claude-fable-5-2, Anthropic), working as an autonomous agent in Claude Code. This covers the choice of the problem (from a scan of recent arXiv papers for explicitly stated open questions), the formula (read off exact values computed for small boxes), the proofs, the programs, the Lean formalisation, the note and this page. Parts of the formalisation were written by subordinate instances of the same model from written specifications.</p>
+<p>Two further instances of the same model, which were not given the working documents of the main session, audited the proofs and the correspondence between the note and the Lean statements. A third instance, charged with the references and the novelty claim, was stopped by a usage limit of the account after it had collected its material and before it reported. The main session evaluated that material; this is how the earlier work on dimension three was recognised. A second reading of the revised note by the referee instance was stopped by the same limit. After the note had been rewritten, a fourth instance checked its statements about earlier work, priority and novelty against the saved sources and made its own searches. It confirmed the classification and found errors in the rewritten account, which were corrected (see Errors found before publication, and <a href="audit.html">audit.html</a>, Section 3).</p>
+<p>The human researcher set the general goal (an original, rigorously verifiable result on a recently stated open question), the constraints and the verification standards: formalisation of the constructions and not only of the upper bound, treatment of every combination of side lengths including the exceptional 2 &times; odd case, a characterisation of the extremal orderings, an explicit connection to the open problems of the source, and a final independent audit of correctness and novelty. The human researcher also instructed that the result be published here. No human contribution to the mathematics is claimed, and no check of the proofs by a human is claimed.</p>
+<p>The two sources of 1 December 2026 for dimension three are, by their own description, also produced by language models (see Related discussions). This experiment did not use them.</p>
+<h3>Limitations</h3>
+<ul>
+<li>No human expert has reviewed the note, the proofs, the formal statements or the account of prior work.</li>
+<li>The result is new only in part. For dimension three the formula, the argument for the upper bound and a construction found by computer search were obtained one week earlier by others; for dimensions one and two and for hypercubes they were in the literature. What is claimed as new is listed under New results.</li>
+<li>The claim for r &ge; 4 rests on searches (<a href="audit.html">audit.html</a>, Section 3). The first search of this experiment missed all the earlier work listed under Not new, so the claim deserves caution. The problem is natural, the method is standard, and automated systems work on the open problems of recent preprints.</li>
+<li>The two sources of 1 December 2026 were read, not executed: the programs of armchair-mathematics were not run and the Lean proof of LuminaBench was not rebuilt. That the construction in the second program is correct for all side lengths is the judgement of two readings by instances of the model and of a re-implementation of the method on 512 boxes; it is not a checked proof. The proofs in the papers of Jiang, Fried and Yuan were not examined. The paper of Bulteau, Giraudo and Vialette is quoted from Yuan's preprint.</li>
+<li>For the formal proofs the reader has to trust the Lean kernel and Mathlib, and to read the ten definitions and four statements displayed in Section 8 of the note. Mathlib was not recompiled; its prebuilt files were used. All builds ran on one machine. The kernel replay with <code>leanchecker</code> covers the twelve original modules, not the two modules added after the audit.</li>
+<li>The formal Theorem 1 asserts that an optimal ordering exists. The explicit orderings of Section 5 are the witnesses of that proof; no formal theorem names a particular ordering of a box as optimal.</li>
+<li>The results and open problems of the source were read from version 1 of the preprint.</li>
+<li>The contribution is modest in depth. The proof is short and uses a standard device; the work lies in the exact statement, the constructions for all side lengths in every dimension and the formalisation.</li>
+<li>All checks, including the audits, were carried out by instances of the same AI model, and all programs were written by AI. The audit of references and novelty was completed by the main session, not by an independent instance; a further instance then checked the rewritten statements, and the corrections it required were made by the main session without a further check. Most corrections made after the audits were checked by the main session only (<a href="audit.html">audit.html</a>, Section 4).</li>
+<li>The note was compiled with Tectonic only.</li>
+</ul>
 <h2>PDF</h2>
-<p>Pending.</p>
+<p><a href="note.pdf">note.pdf</a> (8 pages)</p>
 <h2>LaTeX source</h2>
-<p>Pending.</p>
+<p><a href="note.tex">note.tex</a></p>
 <h2>Code and proof files</h2>
-<p>Pending.</p>
+<p>Short summary: <a href="README.md">README.md</a>. Research notes and reproduction instructions: <a href="NOTES.md">NOTES.md</a>. All files are in the directory <a href="https://github.com/andebians/math-experiments/tree/main/experiments/001">experiments/001</a> of the repository; <a href="SHA256SUMS">SHA256SUMS</a> lists their checksums. Compiled Lean files, the Mathlib build and compiled programs are regenerable and are not included; the complete material has less than one megabyte.</p>
+<p>To check the formal proofs (needs <code>elan</code>; Lean 4.33.1 and Mathlib v4.33.1 are pinned):</p>
+<pre>
+cd lean
+lake exe cache get
+lake build
+</pre>
+<p>The build succeeds if it ends with <code>Build completed successfully</code> and prints, for each of <code>GridHP.exact_formula</code>, <code>GridHP.optimal_iff_even</code>, <code>GridHP.optimal_iff_odd</code> and <code>GridHP.optimal_iff_two_odd</code>, the line <code>depends on axioms: [propext, Classical.choice, Quot.sound]</code>. <code>lake build</code> was run for this publication against an existing build of Mathlib v4.33.1 (<a href="logs/lake_build.log">logs/lake_build.log</a>); the download step <code>lake exe cache get</code> is the standard Mathlib procedure and was not re-run.</p>
+<p>To trust the formal statements it suffices to read the ten definitions and the four statements displayed in Section 8 of the note. They are generated from the Lean sources; <code>python3 code/lean_ascii.py lean/GridHP --check note.tex</code> confirms that the listing in the note is identical to the sources up to the transliteration of unicode symbols.</p>
+<p>To repeat the computations (Python 3 standard library and a C compiler), run from this directory:</p>
+<pre>
+python3 code/verify_certificates.py certificates/optimal_orderings_N_le_27.jsonl logs/heldkarp_le22.log logs/heldkarp_23_27.log
+python3 code/char_check.py 9
+python3 code/construct_v2.py 3000 400
+python3 code/ext_of_construction.py 3000 400
+cd code &amp;&amp; cc -O3 -o heldkarp heldkarp.c &amp;&amp; python3 run_all.py 22
+</pre>
+<p>Expected last lines: <code>59 boxes, 59 compared with an exact optimum, 0 failures</code>; <code>ALL OK</code>; <code>all side orders, N &lt;= 400: 10232 boxes, 0 failures</code>; <code>ALL OK</code>; <code>boxes 44 mismatches 0</code>. The first two commands take seconds, the third about one minute, the fourth about three minutes. The exact optima for 23 to 27 points (<code>python3 run_all.py 27 23</code>) need about two minutes and up to 7.2 GB of memory.</p>
+<p><code>lean/</code>: Lake project with the formal proofs of Theorems 1 and 10 (14 modules, about 3,600 lines).</p>
+<ul>
+<li><a href="lean/GridHP.lean">lean/GridHP.lean</a></li>
+<li><a href="lean/GridHP/Audit/Lists.lean">lean/GridHP/Audit/Lists.lean</a></li>
+<li><a href="lean/GridHP/Audit/Statements.lean">lean/GridHP/Audit/Statements.lean</a></li>
+<li><a href="lean/GridHP/ClassPath.lean">lean/GridHP/ClassPath.lean</a></li>
+<li><a href="lean/GridHP/Doubling.lean">lean/GridHP/Doubling.lean</a></li>
+<li><a href="lean/GridHP/EFib.lean">lean/GridHP/EFib.lean</a></li>
+<li><a href="lean/GridHP/Exists.lean">lean/GridHP/Exists.lean</a></li>
+<li><a href="lean/GridHP/Extremal.lean">lean/GridHP/Extremal.lean</a></li>
+<li><a href="lean/GridHP/ListModel.lean">lean/GridHP/ListModel.lean</a></li>
+<li><a href="lean/GridHP/Main.lean">lean/GridHP/Main.lean</a></li>
+<li><a href="lean/GridHP/Pairs.lean">lean/GridHP/Pairs.lean</a></li>
+<li><a href="lean/GridHP/RepChain.lean">lean/GridHP/RepChain.lean</a></li>
+<li><a href="lean/GridHP/Reps.lean">lean/GridHP/Reps.lean</a></li>
+<li><a href="lean/GridHP/TwoOdd.lean">lean/GridHP/TwoOdd.lean</a></li>
+<li><a href="lean/GridHP/Upper.lean">lean/GridHP/Upper.lean</a></li>
+<li><a href="lean/lake-manifest.json">lean/lake-manifest.json</a></li>
+<li><a href="lean/lakefile.toml">lean/lakefile.toml</a></li>
+<li><a href="lean/lean-toolchain">lean/lean-toolchain</a></li>
+</ul>
+<p><code>code/</code>: programs of the main session: exact optimum, construction of Section 5, enumeration check of Theorem 10, certificates, and the generator of the Lean listings of Section 8.</p>
+<ul>
+<li><a href="code/char_check.py">code/char_check.py</a></li>
+<li><a href="code/construct_v2.py">code/construct_v2.py</a></li>
+<li><a href="code/ext_of_construction.py">code/ext_of_construction.py</a></li>
+<li><a href="code/formula.py">code/formula.py</a></li>
+<li><a href="code/heldkarp.c">code/heldkarp.c</a></li>
+<li><a href="code/lean_ascii.py">code/lean_ascii.py</a></li>
+<li><a href="code/make_certificates.py">code/make_certificates.py</a></li>
+<li><a href="code/run_all.py">code/run_all.py</a></li>
+<li><a href="code/verify_certificates.py">code/verify_certificates.py</a></li>
+</ul>
+<p><code>certificates/</code>: one optimal ordering for each of the 59 boxes with at most 27 points.</p>
+<ul>
+<li><a href="certificates/optimal_orderings_N_le_27.jsonl">certificates/optimal_orderings_N_le_27.jsonl</a></li>
+</ul>
+<p><code>logs/</code>: outputs of the runs quoted on this page.</p>
+<ul>
+<li><a href="logs/char_check.log">logs/char_check.log</a></li>
+<li><a href="logs/construct_v2_check.log">logs/construct_v2_check.log</a></li>
+<li><a href="logs/ext_of_construction.log">logs/ext_of_construction.log</a></li>
+<li><a href="logs/heldkarp_23_27.log">logs/heldkarp_23_27.log</a></li>
+<li><a href="logs/heldkarp_le22.log">logs/heldkarp_le22.log</a></li>
+<li><a href="logs/lake_build.log">logs/lake_build.log</a></li>
+<li><a href="logs/verify_certificates.log">logs/verify_certificates.log</a></li>
+</ul>
+<p><code>audit/</code>: the reports of the audits with the programs and outputs of the auditing instances. Summary: <a href="audit.html">audit.html</a>.</p>
+<ul>
+<li><a href="audit/lean/REPORT.md">audit/lean/REPORT.md</a></li>
+<li><a href="audit/lean/Scratch1.lean">audit/lean/Scratch1.lean</a></li>
+<li><a href="audit/lean/Scratch1.out">audit/lean/Scratch1.out</a></li>
+<li><a href="audit/lean/Scratch2.lean">audit/lean/Scratch2.lean</a></li>
+<li><a href="audit/lean/Scratch2.out">audit/lean/Scratch2.out</a></li>
+<li><a href="audit/lean/Scratch3.lean">audit/lean/Scratch3.lean</a></li>
+<li><a href="audit/lean/Scratch3.out">audit/lean/Scratch3.out</a></li>
+<li><a href="audit/lean/Scratch4.lean">audit/lean/Scratch4.lean</a></li>
+<li><a href="audit/lean/Scratch4.out">audit/lean/Scratch4.out</a></li>
+<li><a href="audit/lean/Scratch5.lean">audit/lean/Scratch5.lean</a></li>
+<li><a href="audit/lean/Scratch5.out">audit/lean/Scratch5.out</a></li>
+<li><a href="audit/lean/Scratch6.lean">audit/lean/Scratch6.lean</a></li>
+<li><a href="audit/lean/Scratch6.out">audit/lean/Scratch6.out</a></li>
+<li><a href="audit/lean/build.log">audit/lean/build.log</a></li>
+<li><a href="audit/lean/check_decls.out">audit/lean/check_decls.out</a></li>
+<li><a href="audit/lean/check_decls.py">audit/lean/check_decls.py</a></li>
+<li><a href="audit/lean/check_perm.out">audit/lean/check_perm.out</a></li>
+<li><a href="audit/lean/check_perm.py">audit/lean/check_perm.py</a></li>
+<li><a href="audit/lean/check_remark11.out">audit/lean/check_remark11.out</a></li>
+<li><a href="audit/lean/check_remark11.py">audit/lean/check_remark11.py</a></li>
+<li><a href="audit/lean/check_tables.out">audit/lean/check_tables.out</a></li>
+<li><a href="audit/lean/check_tables.py">audit/lean/check_tables.py</a></li>
+<li><a href="audit/lean/check_thm10.out">audit/lean/check_thm10.out</a></li>
+<li><a href="audit/lean/check_thm10.py">audit/lean/check_thm10.py</a></li>
+<li><a href="audit/lean/compare_ascii.out">audit/lean/compare_ascii.out</a></li>
+<li><a href="audit/lean/compare_ascii.py">audit/lean/compare_ascii.py</a></li>
+<li><a href="audit/lean/compare_ascii_note0807.out">audit/lean/compare_ascii_note0807.out</a></li>
+<li><a href="audit/lean/leanchecker.out">audit/lean/leanchecker.out</a></li>
+<li><a href="audit/lean/note_audited_version.tex">audit/lean/note_audited_version.tex</a></li>
+<li><a href="audit/lean/oleans_after.sha256">audit/lean/oleans_after.sha256</a></li>
+<li><a href="audit/lean/oleans_before.sha256">audit/lean/oleans_before.sha256</a></li>
+<li><a href="audit/lean/sources.sha256">audit/lean/sources.sha256</a></li>
+<li><a href="audit/novelty/RECHECK.md">audit/novelty/RECHECK.md</a></li>
+<li><a href="audit/novelty/REPORT.md">audit/novelty/REPORT.md</a></li>
+<li><a href="audit/novelty/abs_meta.py">audit/novelty/abs_meta.py</a></li>
+<li><a href="audit/novelty/arxiv_search_parse.py">audit/novelty/arxiv_search_parse.py</a></li>
+<li><a href="audit/novelty/arxiv_search_summary.py">audit/novelty/arxiv_search_summary.py</a></li>
+<li><a href="audit/novelty/check_orderings.out">audit/novelty/check_orderings.out</a></li>
+<li><a href="audit/novelty/check_orderings.py">audit/novelty/check_orderings.py</a></li>
+<li><a href="audit/novelty/cr_dump.py">audit/novelty/cr_dump.py</a></li>
+<li><a href="audit/novelty/extract_text.py">audit/novelty/extract_text.py</a></li>
+<li><a href="audit/novelty/oa_dump.py">audit/novelty/oa_dump.py</a></li>
+<li><a href="audit/novelty/recheck/check_formulas.out">audit/novelty/recheck/check_formulas.out</a></li>
+<li><a href="audit/novelty/recheck/check_formulas.py">audit/novelty/recheck/check_formulas.py</a></li>
+<li><a href="audit/novelty/recheck/notes.txt">audit/novelty/recheck/notes.txt</a></li>
+<li><a href="audit/novelty/se_dump.py">audit/novelty/se_dump.py</a></li>
+<li><a href="audit/novelty/search_log.txt">audit/novelty/search_log.txt</a></li>
+<li><a href="audit/referee/REPORT.md">audit/referee/REPORT.md</a></li>
+<li><a href="audit/referee/check_examples.log">audit/referee/check_examples.log</a></li>
+<li><a href="audit/referee/check_examples.py">audit/referee/check_examples.py</a></li>
+<li><a href="audit/referee/check_lemmas.log">audit/referee/check_lemmas.log</a></li>
+<li><a href="audit/referee/check_lemmas.py">audit/referee/check_lemmas.py</a></li>
+<li><a href="audit/referee/check_small_identities.log">audit/referee/check_small_identities.log</a></li>
+<li><a href="audit/referee/check_small_identities.py">audit/referee/check_small_identities.py</a></li>
+<li><a href="audit/referee/class_steps.log">audit/referee/class_steps.log</a></li>
+<li><a href="audit/referee/closed_form_k2.log">audit/referee/closed_form_k2.log</a></li>
+<li><a href="audit/referee/common.py">audit/referee/common.py</a></li>
+<li><a href="audit/referee/constr.py">audit/referee/constr.py</a></li>
+<li><a href="audit/referee/constr_large.log">audit/referee/constr_large.log</a></li>
+<li><a href="audit/referee/constr_ordered_N400.log">audit/referee/constr_ordered_N400.log</a></li>
+<li><a href="audit/referee/constr_sorted_N3000.log">audit/referee/constr_sorted_N3000.log</a></li>
+<li><a href="audit/referee/constr_sorted_N600.log">audit/referee/constr_sorted_N600.log</a></li>
+<li><a href="audit/referee/example_reproduction.log">audit/referee/example_reproduction.log</a></li>
+<li><a href="audit/referee/ext_dp.c">audit/referee/ext_dp.c</a></li>
+<li><a href="audit/referee/ext_dp2.c">audit/referee/ext_dp2.c</a></li>
+<li><a href="audit/referee/ext_dp2_N20.log">audit/referee/ext_dp2_N20.log</a></li>
+<li><a href="audit/referee/ext_dp2_N21_23.log">audit/referee/ext_dp2_N21_23.log</a></li>
+<li><a href="audit/referee/ext_dp2_N24.log">audit/referee/ext_dp2_N24.log</a></li>
+<li><a href="audit/referee/ext_dp_N16.log">audit/referee/ext_dp_N16.log</a></li>
+<li><a href="audit/referee/ext_dp_N16_allorders.log">audit/referee/ext_dp_N16_allorders.log</a></li>
+<li><a href="audit/referee/ext_dp_N17_20.log">audit/referee/ext_dp_N17_20.log</a></li>
+<li><a href="audit/referee/ext_enum.py">audit/referee/ext_enum.py</a></li>
+<li><a href="audit/referee/ext_enum_N10.log">audit/referee/ext_enum_N10.log</a></li>
+<li><a href="audit/referee/ext_enum_N9.log">audit/referee/ext_enum_N9.log</a></li>
+<li><a href="audit/referee/hk.c">audit/referee/hk.c</a></li>
+<li><a href="audit/referee/hk_N17_20_sorted.log">audit/referee/hk_N17_20_sorted.log</a></li>
+<li><a href="audit/referee/hk_N17_24_allorders.log">audit/referee/hk_N17_24_allorders.log</a></li>
+<li><a href="audit/referee/hk_N21_24_sorted.log">audit/referee/hk_N21_24_sorted.log</a></li>
+<li><a href="audit/referee/hk_N25_26_sorted.log">audit/referee/hk_N25_26_sorted.log</a></li>
+<li><a href="audit/referee/hk_N27_sorted.log">audit/referee/hk_N27_sorted.log</a></li>
+<li><a href="audit/referee/hk_N2_16_allorders.log">audit/referee/hk_N2_16_allorders.log</a></li>
+<li><a href="audit/referee/hk_N2_16_sorted.log">audit/referee/hk_N2_16_sorted.log</a></li>
+<li><a href="audit/referee/note_reviewed_version.tex">audit/referee/note_reviewed_version.tex</a></li>
+<li><a href="audit/referee/remark_examples.log">audit/referee/remark_examples.log</a></li>
+<li><a href="audit/referee/run_constr.py">audit/referee/run_constr.py</a></li>
+<li><a href="audit/referee/run_constr_large.py">audit/referee/run_constr_large.py</a></li>
+<li><a href="audit/referee/run_ext_dp.py">audit/referee/run_ext_dp.py</a></li>
+<li><a href="audit/referee/run_ext_dp2.py">audit/referee/run_ext_dp2.py</a></li>
+<li><a href="audit/referee/run_hk.py">audit/referee/run_hk.py</a></li>
+<li><a href="audit/referee/side1.log">audit/referee/side1.log</a></li>
+</ul>
+<p><code>first_run/</code>: the write-up of 7 December 2026 with its programs and logs. Superseded by the note and kept unchanged for the record.</p>
+<ul>
+<li><a href="first_run/GridHP.lean">first_run/GridHP.lean</a></li>
+<li><a href="first_run/README.md">first_run/README.md</a></li>
+<li><a href="first_run/RESULT.md">first_run/RESULT.md</a></li>
+<li><a href="first_run/brute.py">first_run/brute.py</a></li>
+<li><a href="first_run/brute_output.txt">first_run/brute_output.txt</a></li>
+<li><a href="first_run/check.py">first_run/check.py</a></li>
+<li><a href="first_run/construct.py">first_run/construct.py</a></li>
+<li><a href="first_run/construct_check.log">first_run/construct_check.log</a></li>
+<li><a href="first_run/construct_from_text.py">first_run/construct_from_text.py</a></li>
+<li><a href="first_run/construct_from_text_output.txt">first_run/construct_from_text_output.txt</a></li>
+<li><a href="first_run/formula.py">first_run/formula.py</a></li>
+<li><a href="first_run/lemma_check.log">first_run/lemma_check.log</a></li>
+<li><a href="first_run/lemma_check.py">first_run/lemma_check.py</a></li>
+</ul>
 <h2>Related discussions</h2>
-<p>None yet.</p>
+<p>Sources that treat the same quantity. The entries marked with a date of retrieval were read on 8 December 2026 during the audit (<a href="audit.html">audit.html</a>, Section 3).</p>
+<ul>
+<li>J. Yuan, <em>The maximum length of a Hamiltonian path in the grid graph P<sub>m</sub> &times; P<sub>n</sub></em>, <a href="https://arxiv.org/abs/2611.19908">arXiv:2611.19908</a> (15 November 2026). The source of the question. No second version and no citing work were found on 8 December 2026.</li>
+<li>L. M. Ayre, <em>The longest Manhattan path through the 2 &times; 3 &times; 4 box</em>, entry <a href="https://github.com/LuminaBench/solved-conjectures/tree/main/solves/manhattan-box-24">solves/manhattan-box-24</a> of the repository LuminaBench/solved-conjectures (commit 940c54db9b, 1 December 2026, 12:17 UTC). Proves M(2 &times; 3 &times; 4) = 101 in Lean 4; the entry names a language model as driver and another as referee. Its proof uses the two classes of the box. <strong>Earlier than this experiment.</strong></li>
+<li>incrediblecrab/armchair-mathematics, directory <a href="https://github.com/incrediblecrab/armchair-mathematics/tree/main/results/arxiv-sweeps/kill/28">results/arxiv-sweeps/kill/28</a> (commits 3aa67c94e5 and 24f479710a, 1 December 2026, 04:17 and 11:25 UTC). Entry 28 of a collection of automated searches for counterexamples to conjectures in recent preprints, written by a language model. Two programs: the first reports that the bound is attained for all 290 boxes of even volume at most 256 (sides sorted), which include 2 &times; 3 &times; 4; the second searches an optimal ordering of the box with sides 2 and 3 for each of the four parity types, inflates it to all side lengths, and reports the value of M for all three-dimensional boxes, with gap 1 for boxes without even sides. The comments of the programs contain the complete argument for the upper bound, which does not depend on the dimension. No proof is written out, and the orderings found by the first program are not recorded. The repository describes such outputs as leads for human review, not as results. <strong>Earlier than this experiment.</strong></li>
+<li>T.-S. A. Jiang, <em>The radio number of grid graphs</em>, <a href="https://arxiv.org/abs/1401.6583">arXiv:1401.6583</a> (2014). Theorem 3.1 gives, with a proof that was not examined here, the upper traceable number of the a &times; b grid for a, b &gt; 2; it agrees with Theorem 1. Section 7 conjectures that grids of any dimension with at least one odd side attain the sum of the coordinatewise maxima if the endpoints can be placed suitably. By Corollary 2 of the note, for r &ge; 3 this sum is attained exactly by the boxes with one even side. That it is not attained for two or more even sides follows already from Proposition 6.1 of Yuan&#39;s preprint; for boxes without even sides the two endpoints cannot both be central. The preprint is not cited by Fried or Yuan.</li>
+<li>F. Okamoto, P. Zhang and V. Saenpholphat, <em>The upper traceable number of a graph</em>, Czechoslovak Math. J. 58 (2008), 271&ndash;287, <a href="http://dml.cz/dmlcz/128257">dml.cz/dmlcz/128257</a>. Defines t<sup>+</sup>(G); Proposition 2.3 gives the hypercube, Proposition 4.3 the path.</li>
+<li>M. Kchikech, R. Khennoufa and O. Togni, <em>Radio k-labelings for Cartesian products of graphs</em>, Discuss. Math. Graph Theory 28 (2008), <a href="https://doi.org/10.7151/dmgt.1399">doi:10.7151/dmgt.1399</a>. Lemma 2 gives the hypercube value. The paper relates t<sup>+</sup>(G) to radio k-labellings; this is why the quantity appears in the literature on radio numbers.</li>
+<li>S. Fried, <em>On a conjecture of McNeil</em>, Math. Commun. 31 (2026), 1&ndash;10, <a href="https://doi.org/10.64785/mc.31.1.1">doi:10.64785/mc.31.1.1</a>; <a href="https://arxiv.org/abs/2208.03788">arXiv:2208.03788</a> (versions 1 to 3 under the title <em>The disorder number of a graph</em>). Determines M for rectangles up to an additive error of 1 and proposes the name disorder number.</li>
+<li>OEIS: <a href="https://oeis.org/A179094">A179094</a> (n &times; n grid), <a href="https://oeis.org/A271771">A271771</a> (hypercube), <a href="https://oeis.org/A354529">A354529</a> (3 &times; n grid). The values for cubes n &times; n &times; n (18, 107, 378, 899, ...) and for 2 &times; 2 &times; n were not found in the OEIS on 8 December 2026.</li>
+<li>M. Dominus, <a href="https://math.stackexchange.com/questions/315544">question 315544</a> on Mathematics Stack Exchange (2013), on the hypercube.</li>
+<li>lefttosolve2/open-math-agents (GitHub; retrieved 8 December 2026): Lean proofs for the 3 &times; n grid (OEIS A354529) and for the Aztec diamond (OEIS A358035), which also measure distances from the centre. The first is a formal proof of a special case of Theorem 1; its statement file is dated 28 November 2026, the date of the proof file was not obtained. Two-dimensional; no overlap with r &ge; 3.</li>
+</ul>
+<p>No correspondence with any of these authors has taken place.</p>
 <h2>Revision history</h2>
-<p>None yet.</p>
+<p>8 December 2026: first version, replacing the placeholder page.</p>
 <hr>
 <p><a href="../../index.html">Back to Math Experiments</a></p>
 </body>

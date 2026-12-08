@@ -1,0 +1,17 @@
+104
+3
+101
+(2, 2, 1, 3, 1, 1, 3)
+(107, 378, 53, 21, 12)
+6
+[-1, -2, -3]
+[1, 0, 1]
+(6, 2, 6)
+0
+8
+[false, false, false]
+[false, false, true]
+[false, false, true]
+'audit_box234' depends on axioms: [propext, Classical.choice, Quot.sound]
+(0, 33, 11)
+LEAN_PATH="$LP:lean/full"  2.23s user 1.59s system 108% cpu 3.535 total

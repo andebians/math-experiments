@@ -1,0 +1,5 @@
+25 N=25 DP=311 S=312 c=1 formula=311 OK
+5x5 N=25 DP=119 S=120 c=1 formula=119 OK
+26 N=26 DP=337 S=338 c=1 formula=337 OK
+2x13 N=26 DP=192 S=194 c=2 formula=192 OK
+boxes: 4, mismatches: 0, time 27.5s

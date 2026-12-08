@@ -1,0 +1,5 @@
+'Audit.optimal_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.excess_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.loss2_eq_two_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.cls_eq_iff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_PATH="$LP:lean/full"  2.54s user 1.68s system 126% cpu 3.329 total

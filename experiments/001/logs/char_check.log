@@ -1,0 +1,22 @@
+independence E1: box 2x4, ordering 11 23 12 24 13 21 14 22: conditions (False, True, True, True), length 20 < 21: ok
+independence E2: box 2x4, ordering 12 13 11 14 21 24 22 23: conditions (True, False, True, True), length 16 < 21: ok
+independence E3: box 2x4, ordering 12 11 23 24 13 14 21 22: conditions (True, True, False, True), length 13 < 21: ok
+independence E4: box 2x4, ordering 23 12 24 11 21 14 22 13: conditions (True, True, True, False), length 19 < 21: ok
+optimal ordering of Remark 11: box 2x4, ordering 23 12 24 11 14 21 13 22: conditions (True, True, True, True), length 21 = 21, its step between the classes joins two corners: ok
+       2: max=1 S-c=1 optimal orderings=2  ok
+     2x2: max=5 S-c=5 optimal orderings=8  ok
+   2x2x2: max=18 S-c=18 optimal orderings=48  ok
+     2x3: max=12 S-c=12 optimal orderings=8  ok
+     2x4: max=21 S-c=21 optimal orderings=28  ok
+       3: max=3 S-c=3 optimal orderings=4  ok
+     3x2: max=12 S-c=12 optimal orderings=8  ok
+     3x3: max=23 S-c=23 optimal orderings=464  ok
+       4: max=7 S-c=7 optimal orderings=2  ok
+     4x2: max=21 S-c=21 optimal orderings=28  ok
+       5: max=11 S-c=11 optimal orderings=8  ok
+       6: max=17 S-c=17 optimal orderings=8  ok
+       7: max=23 S-c=23 optimal orderings=48  ok
+       8: max=31 S-c=31 optimal orderings=72  ok
+       9: max=39 S-c=39 optimal orderings=576  ok
+ALL OK
+python3 experiments/review2/char_check.py 9  3.11s user 0.01s system 99% cpu 3.121 total

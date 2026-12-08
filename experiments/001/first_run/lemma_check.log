@@ -1,0 +1,11 @@
+q=1: Lemma 6.1 (i) OK  (1 pairs)
+q=2: Lemma 6.1 (i) and (ii) OK  (4 pairs)
+q=3: Lemma 6.1 (i) and (ii) OK  (13 pairs)
+q=4: Lemma 6.1 (i) and (ii) OK  (40 pairs)
+q=5: Lemma 6.1 (i) and (ii) OK  (121 pairs)
+q=6: Lemma 6.1 (i) and (ii) OK  (364 pairs)
+q=7: Lemma 6.1 (i) and (ii) OK  (1093 pairs)
+q=8: Lemma 6.1 (i) and (ii) OK  (3280 pairs)
+q=9: Lemma 6.1 (i) and (ii) OK  (9841 pairs)
+q=10: Lemma 6.1 (i) and (ii) OK  (29524 pairs)
+binary Gray order OK for n <= 16

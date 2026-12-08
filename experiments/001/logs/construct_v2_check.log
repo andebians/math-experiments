@@ -1,0 +1,3 @@
+sorted boxes, N <= 3000: 30168 boxes, 0 failures
+all side orders, N <= 400: 10232 boxes, 0 failures
+python3 construct_v2.py 3000 400  49.64s user 0.26s system 99% cpu 49.935 total

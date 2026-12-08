@@ -1,0 +1,11 @@
+17 N=17 DP=143 S=144 c=1 formula=143 OK
+18 N=18 DP=161 S=162 c=1 formula=161 OK
+2x9 N=18 DP=96 S=98 c=2 formula=96 OK
+3x6 N=18 DP=77 S=78 c=1 formula=77 OK
+2x3x3 N=18 DP=65 S=66 c=1 formula=65 OK
+19 N=19 DP=179 S=180 c=1 formula=179 OK
+20 N=20 DP=199 S=200 c=1 formula=199 OK
+2x10 N=20 DP=117 S=120 c=3 formula=117 OK
+4x5 N=20 DP=87 S=88 c=1 formula=87 OK
+2x2x5 N=20 DP=85 S=88 c=3 formula=85 OK
+boxes: 10, mismatches: 0, time 0.6s
