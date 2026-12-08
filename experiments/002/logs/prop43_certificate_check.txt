@@ -1,0 +1,3 @@
+partitions verified: 278 of 278
+coefficients verified: 1946, all positive; smallest 5.234e+21, largest 1.134e+30
+certificate VALID

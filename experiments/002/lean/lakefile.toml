@@ -1,0 +1,18 @@
+name = "boxfamily"
+version = "1.0.0"
+defaultTargets = ["BoxFamily"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# The statement being refuted and the definitions `SideTuple`, `IsAdmissible`,
+# `halfSurfaceArea`, `IsMinimizer` are taken, unmodified, from this pinned commit of
+# google-deepmind/formal-conjectures (which in turn pins Mathlib and the Lean toolchain).
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "599cfdfc8758de33186b134b3da34563305b7e9c"
+
+[[lean_lib]]
+name = "BoxFamily"

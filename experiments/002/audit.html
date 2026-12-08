@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit: Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes</title>
+</head>
+<body>
+<p><a href="index.html">Back to the experiment page</a></p>
+<h1>Hostile audit of the result</h1>
+<p>Date: 8 December 2026. Object: the claims of the note <code>note.tex</code> (called "the manuscript" below). Aim: to find errors, not to confirm. Everything below was actually executed or read; where something was <em>not</em> done, it says so.</p>
+<p>Classification used throughout:</p>
+<table border="1" cellpadding="4">
+<tr><th>tag</th><th>meaning</th></tr>
+<tr><td><strong>F</strong></td><td>proved in Lean 4 and accepted by the Lean kernel (package <code>lean/</code>)</td></tr>
+<tr><td><strong>C</strong></td><td>conventional mathematical proof, written out in the manuscript, checkable by hand</td></tr>
+<tr><td><strong>X</strong></td><td>exact finite computation that a proof relies on, recomputed by separately written programs</td></tr>
+<tr><td><strong>E</strong></td><td>computational evidence only; not used in any proof</td></tr>
+</table>
+<p>Who checked: (1) the main AI session; (2) a re-verification by a second instance of the same model that wrote its own programs from scratch, without access to the session's code (<code>code/recheck/</code>, verdicts in its <code>RESULTS.md</code>); (3) the Lean kernel; (4) two passes on the manuscript by further AI instances, one on attributions (Claude Opus 5.5) and one on the mathematics (the same model as the main session) (§5). <strong>No human expert has checked any of this.</strong></p>
+<h2>1. The items of the audit brief</h2>
+<h3>1.1 The nine linear forms are pairwise non-proportional — confirmed (C, X)</h3>
+<ul>
+<li>Method: the 36 determinants m_i·b_j − m_j·b_i are nonzero (<code>code/verify.py</code>, check [2]); also <code>claims_1_2_5.py</code> of the recheck. In the manuscript: the nine ratios m/b are listed in Section 5 and are visibly different.
+</li>
+<li>Each form is also primitive (coprime coefficients), so no form vanishes identically modulo a prime.
+</li></ul>
+<h3>1.2 Admissibility for every prime — confirmed (C)</h3>
+<ul>
+<li>Complete argument (Section 5): at (s,u) = (1,0) the nine values are 1367, 277, 87, 107, 1877, 193, 238, 61, 2273, with prime divisors {2, 3, 7, 17, 29, 61, 107, 193, 277, 1367, 1877, 2273}; at (0,1) they are 59, 1, −1, −1, 65, 1, 1, −1, 71, with prime divisors {5, 13, 59, 71}. The two sets are disjoint, so for every prime p one of the two points has no value divisible by p.
+</li>
+<li>Cross-checks: brute force over all residue classes for every prime p &lt; 3000 (<code>verify.py</code> [3]); the recheck found explicit residues for p = 2, 3, 5, 7 and used the counting argument (p−1)(p−8) &gt; 0 for p ≥ 11.
+</li>
+<li>Local density at 2: all nine forms are odd exactly for s even, u odd; β₂ = 128.
+</li></ul>
+<h3>1.3 Hypotheses of the Green–Tao–Ziegler theorem — satisfied, by our reading (C, not formalised)</h3>
+<p>The statements were read in the text of arXiv:math/0606088v2 (Green–Tao, <em>Linear equations in primes</em>), not taken from memory.</p>
+<table border="1" cellpadding="4">
+<tr><th>hypothesis</th><th>where</th><th>check</th></tr>
+<tr><td>finite complexity ⇔ no two forms affinely dependent</td><td>Lemma 1.6</td><td>§1.1; the system (d = 2, t = 9) has complexity exactly 7</td></tr>
+<tr><td>the Main Theorem is conditional on GI(s) and MN(s)</td><td>Main Theorem</td><td>MN(s): Green–Tao, Ann. of Math. 175 (2012); GI(s): Green–Tao–Ziegler, Ann. of Math. 176 (2012); needed here for s = 7</td></tr>
+<tr><td>K an open convex cone</td><td>Corollary 1.9</td><td>K = interior of the sector −4.94 &lt; u/s &lt; 0.96, s &gt; 0</td></tr>
+<tr><td>solvability at every prime p</td><td>Corollary 1.9</td><td>§1.2</td></tr>
+<tr><td>solvability at ∞: a point of K ∩ Z^d with all forms positive</td><td>Corollary 1.9</td><td>(1,0); all nine forms are positive on the whole closed sector (Lemma 4.1)</td></tr>
+<tr><td>counting version: convex body K_N ⊂ [−N,N]^d, forms of bounded size</td><td>Conjecture 1.2, eq. (1.7) (the statement the Main Theorem proves)</td><td>K_N is the triangle 0 ≤ s ≤ N/5, −4.94s ≤ u ≤ 0.96s; coefficients fixed; N an integer</td></tr>
+</table>
+<ul>
+<li>The lower bound of Theorem 2.2 is derived in the manuscript from eq. (1.7) directly: every term of the sum is at most (log 469N)⁹, and the points of K_N at which some form is a proper prime power number O(N^{3/2}). An earlier version used the prime-counting form (Conjecture 1.4, eq. (1.8)), whose deduction from Conjecture 1.2 is only sketched in the paper; this was changed after the referee pass (§5.2).
+</li>
+<li>GI(s) is proved in Green–Tao–Ziegler for s ≥ 3 (the cases s ≤ 2 are earlier). The arXiv record 1009.3998 of that paper announces an erratum of April 2024. <strong>The erratum was not examined.</strong>
+</li>
+<li>The error terms are ineffective (Section 14 of Green–Tao), hence so are the thresholds in Theorem 2.2; the manuscript says so.
+</li>
+<li>Residual risk: this is the step that rests entirely on a correct reading of a published theorem. Λ vanishes on non-positive integers in that paper, and the forms are positive on the cone, so no sign issue arises. A number theorist should confirm the application; it is the first thing a human reviewer should look at.
+</li>
+<li>Sanity check (E): the Hardy–Littlewood prediction with singular series ≈ 2727 gives about 16, 84, 221 prime points for s ≤ 6000, 20000, 40000 (and about 825, 2276 for s ≤ 10⁵, 2·10⁵ in the recheck); found: 206 for s ≤ 40000, 819 and 2219 for s ≤ 10⁵, 2·10⁵.
+</li></ul>
+<h3>1.4 Infinitely many distinct squarefree volumes, not just parameter pairs — confirmed (C; squarefreeness F)</h3>
+<ul>
+<li>On the cone the nine forms are strictly ordered, L32 &lt; L13 &lt; L21 &lt; L23 &lt; L31 &lt; L12 &lt; L11 &lt; L22 &lt; L33 (Lemma 4.1; both ends of the interval checked exactly, <code>verify.py</code> [2]). Hence at a prime point the nine primes are distinct, n is squarefree, and n determines p12 and p13 as its sixth and second smallest prime factors; then s = (p12 + p13)/364 and u = p12 − 277s. So the map (s,u) ↦ n is injective on prime points.
+</li>
+<li>Lean: <code>vals_nodup</code>, <code>vol_squarefree</code>, and the first conjunct of <code>main_theorem</code> (F). The injectivity argument is not formalised (C).
+</li></ul>
+<h3>1.5 Positivity, distinctness of the primes, the parameter cone — confirmed (X, F)</h3>
+<ul>
+<li>Cone: s ≥ 1 (integer), −494s ≤ 100u ≤ 96s. All nine forms exceed 60s there.
+</li>
+<li>The hypothesis s ≥ 1 is needed for the unbalanced case (the recheck exhibits a real point with s = 7/50 at which an unbalanced distribution wins); integer points have s ≥ 1.
+</li>
+<li>The cone is not maximal. The conclusion holds exactly on 274 − √77809 &lt; u/s &lt; 53/55 (≈ −4.942646 &lt; u/s &lt; 0.963636) according to an exact root isolation in the recheck; at prime points outside the closed sector neither row nor column box is minimal (Remark 4.4; 299 such points with s ≤ 2·10⁵ were found in the recheck, each with a unique minimal box different from both). The manuscript proves and uses only the smaller cone.
+</li></ul>
+<h3>1.6 The coefficient certificate for global minimality — confirmed (F, X)</h3>
+<p>Claim: for each of the 3⁹ = 19683 maps of the nine forms to three sides, either the map is one of the 12 labellings of rows/columns, or its half-surface polynomial exceeds that of the rows on the cone.</p>
+<table border="1" cellpadding="4">
+<tr><th>computation</th><th>method</th><th>result</th></tr>
+<tr><td>Lean kernel, <code>chk_all</code> (<code>decide +kernel</code>)</td><td>coefficients in A = 100u + 494s, B = 96s − 100u, all 19683 maps</td><td>accepted (F)</td></tr>
+<tr><td><code>verify.py</code> [5]</td><td>same method, separate Python code</td><td>12 ties, 18003 unbalanced, 1668 balanced strict, 0 failures; 1946 coefficients for the 278 partitions, min 5233763527076391552000, max 1134216210492903097855419187200</td></tr>
+<tr><td><code>verify.py</code> [6]</td><td>Sturm sequences on [−4.94, 0.96], no change of variables</td><td>278 partitions strictly positive; 36 seven-form products exceed F(rows)/s⁶</td></tr>
+<tr><td>recheck, <code>claim3_real_minimality.py</code></td><td>Sturm root counts for 3279 polynomials</td><td>0 roots in the interval</td></tr>
+<tr><td>recheck, same script</td><td>Bernstein coefficients</td><td>all positive</td></tr>
+<tr><td><code>code/prop43_certificate.py check</code></td><td>reads the 1946 coefficients from <code>certificates/prop43_coefficients.txt</code> and verifies (4.2) for each of the 278 partitions as an identity between polynomials in s and u (the file was produced by substitution, a third route to the same numbers)</td><td>278 of 278 verified, all coefficients positive, min 5.234·10²¹, max 1.134·10³⁰; a file with one altered coefficient and a file with a missing line were rejected</td></tr>
+</table>
+<ul>
+<li>The manuscript's hand proof treats unbalanced maps by a size estimate (Lemma 4.2); the Lean proof treats them inside the same kernel computation. Both were checked (<code>verify.py</code> [4], [5]).
+</li>
+<li>Attempts to break it (recheck, <code>claim3_attacks.py</code>): random and adversarial real points of the cone, boundary rays, small s; no violation with s ≥ 1.
+</li></ul>
+<h3>1.7 Exactly two minimisers, modulo permutation — confirmed (F)</h3>
+<ul>
+<li>Lean <code>main_theorem</code>: there are <code>dR ≠ dC</code> (sorted tuples in the sense of the upstream definitions), rearrangements of the row products and of the column products, such that <code>∀ d, IsMinimizer d ↔ d = dR ∨ d = dC</code>. Since upstream admissible tuples are sorted, this is "exactly two boxes".
+</li>
+<li>A gap found in the audit: row box ≠ column box does not follow from the polynomial identities, because on the ray 3u = −8s inside the cone the two boxes coincide as multisets of real numbers (L11·L13 = L22·L32 there). The proof needs unique factorisation, which the manuscript's proof and the Lean proof use; a remark was added to the manuscript and a check to <code>verify.py</code> [10].
+</li>
+<li>Brute force (E): all 3281 boxes for each of the 2219 members with s ≤ 2·10⁵ (recheck) and for the 206 members with s ≤ 40000 (<code>verify.py --members</code>): no violation.
+</li></ul>
+<h3>1.8 The higher-dimensional lifting, audited separately — correct (C, E); not formalised here; <strong>not new</strong></h3>
+<ul>
+<li>Lemma 6.1 (T prime, T ∤ n, T^k &gt; n ⇒ the minimal (k+1)-boxes of Tn are B ∪ {T}) was re-derived line by line by the main session and by the recheck. The proof only needs T^k &gt; n/m for divisors m ≥ 2.
+</li>
+<li>Exhaustive test (recheck, <code>claim8_lifting.py</code>): all boxes for k = 2 (n ≤ 30000), k = 3 (n ≤ 20000), k = 4 (n ≤ 12000), and all primes T ∤ n with T ≤ 2⌊n^{1/k}⌋ + 12; 900492 pairs (n, T) above the threshold, 0 failures; below the threshold failures occur only for T^k &lt; 0.49·n. <code>verify.py</code> [9]: 6225 small cases, 0 failures.
+</li>
+<li><strong>Novelty claim withdrawn.</strong> The draft presented the threshold T^k &gt; n as an improvement on prior work. The attribution pass (§5.1) pointed out, and the main session confirmed from the sources, that the statement follows from lemmas in Mostbauer's note and Lean files (exchange lemma for an arbitrary factor, <code>volume_ge</code>, restriction lemma); see <code>novelty.html</code> §2.6 and §6. Section 6 of the manuscript was rewritten: it now attributes the lemma, claims no novelty, and proves it in a few lines by the exchange argument of Rotgé–Tenenbaum's Lemma 2.1. The new proof was checked by hand: for the sides Tm and a₁ of a box of volume Tn, F(E) − F(E′) = (Tn/(T·m·a₁))·((Tm + a₁) − (T + m·a₁)) = (n/(m·a₁))·(m − 1)·(T − a₁).
+</li>
+<li>Corollary 6.2 is new only for k = 3; for k ≥ 4 it also follows from prior work (see <code>novelty.html</code> §2.3).
+</li></ul>
+<h3>1.9 Lean verification repeated in a clean environment — done twice, both successful</h3>
+<p>Script: <code>lean/tools/offline_clean_rebuild.sh</code>. It copies only the package sources into a new empty directory, takes the upstream repository from the git object store at the pinned commit (uncommitted changes cannot leak in), verifies that every dependency checkout is at the pinned revision with a clean working tree, and then runs <code>lean/verify.sh</code>.</p>
+<table border="1" cellpadding="4">
+<tr><th></th><th>run 1</th><th>run 2 (final sources)</th></tr>
+<tr><td>started (UTC)</td><td>2026-12-08T05:42:28Z</td><td>2026-12-08T06:11:46Z</td></tr>
+<tr><td>difference in sources</td><td>—</td><td>comment-only edits (theorem numbers in docstrings, module docstring)</td></tr>
+<tr><td><code>lake build</code></td><td>completed, 8993 jobs, 1 linter warning (missing module docstring)</td><td>completed, 8993 jobs, 0 warnings</td></tr>
+<tr><td><code>#print axioms</code>, 11 statements</td><td><code>[propext, Classical.choice, Quot.sound]</code> each</td><td>same</td></tr>
+<tr><td>scan for <code>sorry</code>, <code>native_decide</code>, <code>axiom</code>, <code>unsafe</code>, …</td><td>none</td><td>none</td></tr>
+<tr><td><code>leanchecker</code> on <code>BoxFamily.Core</code>, <code>BoxFamily.Main</code></td><td>OK</td><td>OK</td></tr>
+<tr><td>exit status, wall time</td><td>0, about 2 min 45 s</td><td>0, 162 s</td></tr>
+<tr><td>log</td><td><code>lean/logs/clean_rebuild_2026-12-08_run1_superseded.log</code></td><td><code>lean/logs/clean_rebuild_2026-12-08.log</code></td></tr>
+</table>
+<p>Versions: Lean 4.33.1 (commit <code>819816b2e0a3bf405af45ae5c7af2491d8f5bee6</code>), Mathlib <code>0df444a360eaa60ab8c11dca51a86af692955474</code>, formal-conjectures <code>599cfdfc8758de33186b134b3da34563305b7e9c</code>, upstream statement file sha256 <code>2f328778d00b9df53407d3bcd4a9143fd5b178c2799bf76f8e2195b385b40f01</code>, macOS arm64. Source hashes of the final package are in the log of run 2 and in <code>SHA256SUMS</code>.</p>
+<p>Limits of this verification, stated plainly:</p>
+<ul>
+<li>Mathlib and the other dependencies were <strong>not</strong> recompiled; their cached <code>.olean</code> files from an existing checkout at the pinned revisions were reused. The upstream file and the package were compiled from source.
+</li>
+<li>Both runs were on the same machine. <code>verify.sh</code> without <code>SKIP_CACHE=1</code> performs the fully independent variant (fresh download of all dependencies); this was not run here, because it needs a download of several gigabytes.
+</li>
+<li><code>leanchecker</code> replays the compiled declarations through the same kernel implementation; no second, independent kernel (such as an external type checker) was run.
+</li>
+<li><code>chk_all</code> is proved by <code>decide +kernel</code>, i.e. by kernel evaluation with the kernel's built-in arithmetic on natural-number literals. No <code>native_decide</code>, no compiler trust.
+</li>
+<li>The statement refuted (<code>repo_statement_false</code>) is taken from the upstream file by <code>type_of%</code>, so it cannot differ from the repository's statement.
+</li></ul>
+<h3>1.10 What is formal, what is conventional, what is computational</h3>
+<p>See <code>theorem-map.html</code> for the statement-by-statement table. In one line each:</p>
+<ul>
+<li><strong>F:</strong> Theorem 2.1 (statement <code>main_theorem</code>), including squarefreeness, and the negation of the upstream statement.
+</li>
+<li><strong>C (+X):</strong> the manuscript's own proof of Theorem 2.1 (Sections 3 and 4, computer-assisted in Proposition 4.3); Theorem 2.2 and Corollary 2.3 (deduction from Theorem 2.1 and the published theorems of Green–Tao and Green–Tao–Ziegler); Lemma 6.1 and Corollary 6.2 (known in substance, see §1.8); the numerical statements of Remark 4.4 (X, <code>verify.py</code> [10]).
+</li>
+<li><strong>E:</strong> everything in Section 8 (member counts, least member, n₁, the search to 10¹¹, the eleven-prime example) and Remark 5.2.
+</li></ul>
+<h2>2. Errors and imprecisions found by the audit, and what was done</h2>
+<table border="1" cellpadding="4">
+<tr><th>#</th><th>finding</th><th>found by</th><th>action</th></tr>
+<tr><td>1</td><td>R = C as real multisets on the ray 3u = −8s; "two different boxes" needs unique factorisation</td><td>recheck</td><td>proof was already correct; remark added (proof of Theorem 2.1), check added</td></tr>
+<tr><td>2</td><td>the cone is not the full region of validity</td><td>recheck</td><td>Remark 4.4 with the exact sector and both tie mechanisms</td></tr>
+<tr><td>3</td><td>s ≥ 1 is necessary in the real-variable statement</td><td>recheck</td><td>hypothesis is explicit in Lemma 4.2</td></tr>
+<tr><td>4</td><td>Lemma 6.1 needs only T^k &gt; n/q</td><td>recheck, main session</td><td>remark after the lemma</td></tr>
+<tr><td>5</td><td>the first draft listed Smith before pull request #8687; GitHub time stamps show the pull request was 46 minutes earlier</td><td>main session</td><td>order corrected, time stamps given</td></tr>
+<tr><td>6</td><td>the first draft did not say that the 3×3 row/column shape and the proof architecture already occur in pull request #8687</td><td>main session</td><td>stated in "What is new and what is not"</td></tr>
+<tr><td>7</td><td>wrong numbering of Yu's statements (Theorem 1(a) instead of Theorem 2(a), etc.)</td><td>main session, from the source</td><td>corrected</td></tr>
+<tr><td>8</td><td>inaccurate description of the content of Rotgé–Tenenbaum</td><td>main session, from the abstract</td><td>corrected</td></tr>
+<tr><td>9</td><td>the search to 10¹¹ and "second smallest exceptional volume" were stated as results in the first report</td><td>main session</td><td>downgraded to computational observations; not stated as theorems</td></tr>
+<tr><td>10</td><td>the AI statement said the family search was undertaken in response to Yu's question; the logs show the system first pursued another open question of that note</td><td>main session, from the session log</td><td>statement corrected</td></tr>
+<tr><td>11</td><td>Table 1 and the Lean statement were too wide for the text block</td><td>main session (no TeX engine available)</td><td>table transposed, statement re-wrapped; identity with the Lean source is checked by <code>verify.py</code> [11]</td></tr>
+<tr><td>12</td><td>Mostbauer's lift was described as "independent" without evidence</td><td>main session</td><td>wording removed</td></tr>
+<tr><td>13</td><td><strong>the threshold T^k &gt; n of Lemma 6.1 was claimed as new; it is implicit in Mostbauer's note and Lean files</strong></td><td>attribution pass; confirmed by the main session from the sources</td><td>claim withdrawn in abstract, introduction, Section 6, <code>novelty.html</code>; Section 6 rewritten with attribution and a shorter proof</td></tr>
+<tr><td>14</td><td>abstract said Yu's volumes are "all of the form t³n₀"; true only in dimension 3</td><td>attribution pass</td><td>wording corrected</td></tr>
+<tr><td>15</td><td>Smith's "at least four distinct prime factors" was presented as a search result; it is a Lean proof</td><td>attribution pass; README re-read</td><td>corrected</td></tr>
+<tr><td>16</td><td>Mostbauer's contribution was described too narrowly ("formalised a lift for q &gt; n") and the sentence "according to that note, n₀ is the only example known in dimension 3" had no exact source in the note</td><td>attribution pass; note and Lean files re-read</td><td>bullet rewritten: exact criterion, what is formalised, what the note says for k = 3, and the source comment in <code>Lift.lean</code></td></tr>
+<tr><td>17</td><td>"carried out three times independently" although all three programs were written by the same AI system</td><td>attribution pass</td><td>wording corrected, authorship of the programs stated</td></tr>
+<tr><td>18</td><td>bibliography: wrong title for Mostbauer's note; Yu's record without version</td><td>attribution pass; sources re-read</td><td>corrected</td></tr>
+<tr><td>19</td><td>AI statement: "has not independently checked every step" suggests a partial check by the operator; auxiliary models were not mentioned</td><td>attribution pass</td><td>now "has not checked the proofs" (<strong>to be confirmed by the operator</strong>); Claude Haiku 5.5 and Claude Opus 5.5 named</td></tr>
+<tr><td>20</td><td>Yu's fourth question concerns every dimension; the manuscript said "this is the fourth question"</td><td>attribution pass</td><td>now "the case k = 3 of the fourth question"</td></tr>
+<tr><td>21</td><td>Remark 4.4 mentioned an exact root isolation that is not part of the manuscript or of <code>verify.py</code></td><td>main session</td><td>sentence deleted (the computation remains in the recheck directory)</td></tr>
+<tr><td>22</td><td>"two counterexamples were made public less than an hour apart" asserts more than the time stamps show (creation of a repository is not publication)</td><td>main session</td><td>now only the two time stamps are given</td></tr>
+<tr><td>23</td><td><strong>the second question of Section 8 said that on the ray u/s = 53/55 "three boxes of the family tie". False:</strong> the third partition has the same three sides as the column box, because L12·L32 = L13·L23 there</td><td>referee pass; confirmed by hand and by a new check in <code>verify.py</code> [10] at (s,u) = (55,53): three partitions, two boxes</td><td>sentence replaced by the correct statement; check added. No theorem used the false sentence</td></tr>
+<tr><td>24</td><td>Theorem 5.1(b) was stated in the prime-counting form (Green–Tao, Conjecture 1.4), whose deduction from Conjecture 1.2 is only sketched in that paper</td><td>referee pass; confirmed in the text of the paper</td><td>(b) restated as eq. (1.7); the lower bound for the number of prime points is now derived from it in the manuscript</td></tr>
+<tr><td>25</td><td>"GI(s) for all s in Green–Tao–Ziegler": that paper proves it for s ≥ 3; an erratum of April 2024 is announced in its arXiv record</td><td>referee pass; confirmed from the arXiv record</td><td>corrected; the erratum is mentioned and said not to have been examined</td></tr>
+<tr><td>26</td><td>in the counting step N was treated as a real number; the manuscript did not say that the bounds of Theorem 2.2 are ineffective</td><td>referee pass; ineffectivity confirmed in Section 14 of Green–Tao</td><td>integers N and floor functions; sentence after Theorem 2.2 and in the references to Theorem 5.1</td></tr>
+<tr><td>27</td><td>Remark 5.2: the integral of the heuristic was not well defined near the apex of the cone</td><td>referee pass</td><td>domain 1 ≤ s ≤ 40000 stated (value 221 unchanged according to the referee's quadrature)</td></tr>
+<tr><td>28</td><td>"primitive" and "exceptional" were used without definition</td><td>referee pass</td><td>both defined in Section 1; abstract reworded</td></tr>
+<tr><td>29</td><td>"carried out three times, by different programs" although two of the computations are functions of the same script; heading "An independent verifier"</td><td>referee pass</td><td>wording corrected; heading now "A stand-alone verifier"; the recheck is called "separately written"</td></tr>
+<tr><td>30</td><td>the lifting conditions of Yu and of Mostbauer were called "exact criteria"; both sources state them as sufficient conditions</td><td>referee pass; Yu's source re-read</td><td>now "explicit sufficient condition(s)"</td></tr>
+<tr><td>31</td><td>Green–Tao, Lemma 1.6 bounds the complexity by t − dim; the bound "t − 2" needs t ≥ 2</td><td>referee pass; text re-read</td><td>"t ≥ 2" added</td></tr>
+<tr><td>32</td><td><code>verify.py</code> named Lemma 3.1 among its checks but did not test identity (3.2) in general</td><td>referee pass</td><td>added: the two identities behind (3.2) as identities between polynomials in the nine entries, and (3.2) for 200 random rational matrices</td></tr>
+<tr><td>33</td><td>style: <code>\ref</code> in section titles; "exceed" for differences of either sign; "paper" and "note" mixed; an untested claim about TeX engines in the header; no checksum of the package in the manuscript</td><td>referee pass</td><td>fixed; the SHA-256 checksums of the two Lean proof files are printed in Section 7 and compared with the files by <code>verify.py</code> [11]</td></tr>
+<tr><td>34</td><td>notational clashes: d, e, s, B, N, X, t, k, m, b are each used in two roles</td><td>referee pass</td><td>only the complexity was renamed (σ in Section 5); the other clashes are local to their sections and were left</td></tr>
+<tr><td>35</td><td>first compilation of the manuscript: six overfull displays or lines; bibliography with stretched lines</td><td>main session (Tectonic 0.17.0)</td><td>displays split, long numbers displayed, bibliography set ragged-right; author line set to the convention of the archive ("Math Experiments, Experiment 002")</td></tr>
+</table>
+<h2>3. Open risks, in order of importance</h2>
+<ol>
+<li><strong>The application of Green–Tao–Ziegler (Theorem 2.2) has only been checked by AI.</strong> It is a routine application, but it is the one step that no machine has verified.
+</li>
+<li><strong>Novelty rests on a search</strong> (see <code>novelty.html</code>), in a subject where several groups posted results within days.
+</li>
+<li><strong>The erratum of April 2024 to the Green–Tao–Ziegler paper was not examined.</strong> Theorem 2.2 depends on the inverse theorem GI(7) of that paper.
+</li>
+<li>The Lean statement and the manuscript's theorem agree by inspection (and the printed statement is compared with the source by <code>verify.py</code> [11]); a reviewer should still read the three upstream definitions <code>SideTuple</code>, <code>IsAdmissible</code>, <code>IsMinimizer</code>.
+</li>
+<li>All sub-checks were carried out by instances of AI models; the recheck and the referee pass used the same model as the main session.
+</li>
+<li>The Lean developments of the prior works (pull request #8687, Smith, Mostbauer) were read, not built. What the manuscript says about them is taken from their sources.
+</li>
+<li>The manuscript was compiled only with Tectonic 0.17.0 (XeTeX engine); pdflatex and lualatex were not tested. The compiled PDF was proofread page by page by the main session.
+</li></ol>
+<h2>4. Reproduction</h2>
+<p>See <code>NOTES.md</code>. In short: <code>python3 code/verify.py</code> (about one second, 48 checks; 49 with <code>--members data/family_members_s_le_40000.txt</code>), <code>python3 code/prop43_certificate.py check</code> for the certificate of Proposition 4.3, <code>lean/verify.sh</code> for the Lean package, and <code>python3 make_results.py</code> in <code>code/recheck/</code> for the recheck (about 80 s).</p>
+<h2>5. Referee passes on the manuscript</h2>
+<p>Both passes were made by AI systems. Every finding was checked by the main session against the sources or by computation before the manuscript was changed.</p>
+<h3>5.1 Attribution pass (Claude Opus 5.5)</h3>
+<ul>
+<li>Task: compare every statement of the manuscript about prior work with the sources, and look for claims of novelty that the sources do not support.
+</li>
+<li>Findings: rows 13 to 20 of the table in §2. The important one is row 13: the threshold T^k &gt; n of the dimension lift had been presented as new and is implicit in Mostbauer's note. The claim was withdrawn (<code>novelty.html</code> §6).
+</li></ul>
+<h3>5.2 Mathematical referee pass (Claude Fable 5.2, a separate instance)</h3>
+<ul>
+<li>Task: referee the complete manuscript with the aim of finding errors: re-derive the proofs, recompute every number with programs of its own, compare the statements about the cited papers with their texts, and check the LaTeX statically.
+</li>
+<li>Version reviewed: the manuscript of 8 December 2026, 06:51 UTC (SHA-256 <code>c503dac5…0c0a075</code>), that is, before the corrections of rows 23 to 35.
+</li>
+<li>Verdict: no fatal error. Theorems 2.1 and 2.2, Corollary 2.3, Lemma 6.1 and Corollary 6.2 were re-derived and confirmed by brute force.
+</li>
+<li>Findings: one false statement outside the proofs (row 23) and the imprecisions of rows 24 to 34.
+</li>
+<li>Confirmed by the referee's own programs or by reading, among other things: Example 2.4 (all 3281 boxes; least volume in the family); Lemma 3.1 and Proposition 3.2 symbolically; Table 1, Lemma 4.1, all constants of Lemma 4.2 and a direct check of all 46 sets of at most two forms; the counts 19683, 3281, 280, 278; all 1946 coefficients of Proposition 4.3 and an Sturm check of its own; the proof of Theorem 2.1 including the ray 3u = −8s; Remark 4.4; Theorem 2.1 by enumeration at all 2219 prime points with s ≤ 200000; the statement of Theorem 5.1 against the text of arXiv:math/0606088v2 (Definition 1.1, Conjectures 1.2 and 1.4, Lemmas 1.3 and 1.6, Main Theorem, Corollary 1.9); complexity exactly 7; the local conditions (also by brute force for p &lt; 3000); injectivity; the constants of the counting step; the singular series (2727.17 for p ≤ 20000) and the prediction 221.2; Lemma 6.1 line by line and on 900492 pairs; the statements on n₀ and 1009·n₀; Corollary 6.2; the Lean statement against the source, the absence of <code>sorry</code>, <code>native_decide</code>, <code>axiom</code> and <code>unsafe</code>, the checksums in the build log; <code>verify.py</code> (run without changes: all checks passed); the data on the prior works and the bibliography.
+</li>
+<li>Not checked by the referee: compilation of the manuscript; a rebuild of the Lean package; the soundness of Lean and Mathlib; the exhaustive search to 10¹¹ and Smith's search to 10¹⁰; the account of the discovery in Remark 3.3; the proofs inside the cited papers; the Lean sources of the prior works; the timeline in the statement on the use of AI. Pages of GitHub and Zenodo were read through a summarising fetch tool, so those comparisons are second-hand.
+</li>
+<li>The referee's programs and logs are kept with the local records of the run. They are not part of the published material.
+</li></ul>
+<h3>5.3 After the passes</h3>
+<ul>
+<li>The manuscript was corrected (rows 23 to 35), compiled, and proofread in the compiled form.
+</li>
+<li><code>verify.py</code> was extended (rows 23, 32, 33) and rerun: 48 checks, 0 failed (49 with the list of members).
+</li>
+<li>The search for prior work was repeated on 8 December 2026, 07:10 to 07:12 UTC (<code>novelty.html</code> §2.7): no new item.
+</li>
+<li>The Lean sources were not changed after the second clean build (§1.9); their checksums are those in the log of that build.
+</li>
+<li>For publication the files were arranged as in the other experiments of the archive (programs under <code>code/</code>); no program was changed by this. The coefficients of Proposition 4.3 were written to <code>certificates/prop43_coefficients.txt</code> and checked by <code>code/prop43_certificate.py</code> (§1.6). The outputs of the final runs are in <code>logs/</code>. The recheck was run once more from its new place; all its verdicts are unchanged.
+</li>
+<li>The corrections of rows 23 to 35 and the final text were not seen by the referee pass. They were checked by the main session only.
+</li></ul>
+<hr>
+<p><a href="index.html">Back to the experiment page</a></p>
+</body>
+</html>

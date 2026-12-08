@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novelty assessment: Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes</title>
+</head>
+<body>
+<p><a href="index.html">Back to the experiment page</a></p>
+<h1>Novelty assessment</h1>
+<p>Status: 8 December 2026, 07:15 UTC. Scope: the note <code>note.tex</code> ("Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes"), called "the manuscript" below.</p>
+<h2>1. Summary</h2>
+<ul>
+<li><strong>Not new:</strong> that the minimal box can fail to be unique; a squarefree counterexample; the shape "nine primes in a 3×3 matrix, rows and columns are the two minimal boxes" (one instance) and the proof architecture for it; infinitely many exceptional volumes in every dimension k ≥ 3; infinitely many <em>squarefree</em> exceptional volumes in every dimension k ≥ 4 (a direct consequence of two prior works, see §2.3); the dimension lift under the condition T^k &gt; n (implicit in §2.6, see there).
+</li>
+<li><strong>Not found in any source:</strong> infinitely many squarefree (or, in Yu's sense, primitive) volumes with two minimal 3-boxes; any infinite family in dimension 3 other than t³·n₀; any use of Green–Tao-type results for this problem.
+</li>
+<li>This is a statement about what a search on 7 and 8 December 2026 found. <strong>It is not a proof of priority, and the manuscript does not claim priority.</strong> The limits of the search are listed in §4.
+</li>
+<li>One novelty claim of an earlier draft was withdrawn during the audit (§6).
+</li></ul>
+<h2>2. Prior contributions and the exact difference to each</h2>
+<p>Times are UTC as recorded by the GitHub API or Zenodo. "Verified" means read from the primary source on 8 December 2026 (by the main session unless a different checker is named).</p>
+<h3>2.1 Rotgé and Tenenbaum — the question</h3>
+<p>J. Rotgé, G. Tenenbaum, <em>On integral boxes of minimal surface</em>, arXiv:2602.02349v1 (2 February 2026); J. Number Theory 289 (2026), 85–95, doi:10.1016/j.jnt.2026.05.006.</p>
+<ul>
+<li>Source of the question: Section 1, the paragraph directly after display (1.1). Paraphrase: for k = 2 the optimal pair is unique; in general the uniqueness of the solution of (P_{n,k}) is not guaranteed; the authors leave the question open for the time being and report numerical tests indicating uniqueness for k ∈ {3, 4, 5} and n ≤ 10⁸. Verified in the arXiv v1 PDF and in the author's PDF (text extraction).
+</li>
+<li>Lemma 2.1 of that paper is the exchange lemma (moving the least prime factor of a side to a smaller side). The proof of the manuscript's Lemma 6.1 is this argument with an arbitrary factor in place of the least prime factor.
+</li>
+<li>Difference: the paper poses the question; it contains no counterexample.
+</li></ul>
+<h3>2.2 Formal Conjectures: issue #8171 and pull request #8172 — the formal statement</h3>
+<p><code>google-deepmind/formal-conjectures</code>, issue #8171 (opened 2026-11-21T22:44:03Z) and pull request</p>
+<p>#8172 by <code>derekste</code> (opened 2026-11-21T22:44:14Z, merged 2026-11-29T13:17:07Z). They add <code>FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean</code> with the statement <code>minimum_surface_box_unique</code> tagged <code>research open</code>. Verified via the GitHub API.</p>
+<ul>
+<li>Difference: a formal statement of the question; no mathematics beyond sanity checks.
+</li></ul>
+<h3>2.3 Formal Conjectures pull request #8687 — squarefree counterexample</h3>
+<p>Title "feat(Arxiv/2602.02349): disprove minimum_surface_box_unique", account <code>wiseguy325</code>, opened <strong>2026-11-29T17:24:43Z</strong>, head commit <code>6a0b90ddf975b5293955875b43f5c149cc1b8de9</code>; on 8 December 2026 it is open and unmerged (last update 2026-12-01T21:47:13Z), with one approving review (<code>bocowgill</code>, 2026-11-30T06:48:24Z). Verified via the GitHub API. Its time stamp is the earliest of the counterexamples we found; we have not built its Lean code.</p>
+<ul>
+<li>Content: the squarefree volume N = 443·631·1103·1601·2309·2707·3499·5171·6299 = 351643186705871067273690732127 has the two minimal boxes (6178894597, 7534038409, 7553767099) and (6363445069, 6894260689, 8015344747), half-surface 150136331390474545767; Lean proof by (1) reduction to assignments of the nine primes, (2) a size argument M²·S &lt; n for assignments with a side of at most two primes, (3) a kernel check of the balanced assignments.
+</li>
+<li>Our own observation (not stated in the pull request): the two boxes are the row box and the column box of the matrix [[1601, 1103, 3499], [631, 2309, 5171], [6299, 2707, 443]]. In the notation of Lemma 3.1 of the manuscript its ζ-vector is (72, −120, 2352), so N is not a member of our family nor of the parametrisation of Proposition 3.2.
+</li>
+<li>The pull request does not say how the example was found and makes no statement about further examples or a family.
+</li>
+<li><strong>Exact difference:</strong> one instance versus a two-parameter polynomial family with one certificate valid on a whole cone, plus the proof that the family has infinitely many prime points. The proof architecture (1)–(3) is the same; the manuscript says so.
+</li>
+<li>Consequence already implied by prior work: by the dimension lift of §2.5/§2.6, T·N for primes T &gt; N gives infinitely many squarefree volumes with two minimal 4-boxes, and so on for k ≥ 4. Hence the manuscript's Corollary 6.2 is new only for k = 3, and the manuscript says so.
+</li></ul>
+<h3>2.4 R. Smith — the smallest counterexample in dimension 3</h3>
+<p>Repository <code>robertbsmith/integral-box-uniqueness</code>, created <strong>2026-11-29T18:10:49Z</strong>, cited at commit <code>cd46b1f1f74798360c37f30d2eee985f9af66460</code>. README verified; we have not built its Lean code. The README states that the work was done with an AI coding assistant.</p>
+<ul>
+<li>Content: n₀ = 3232819590 = 2·3·5·7³·11·13⁴ with the minimal boxes {1183, 1617, 1690} and {1274, 1365, 1859} (minimality proved in Lean); an exhaustive computer search showing that n₀ is the only volume ≤ 10¹⁰ with more than one minimal 3-box; a Lean proof (file <code>ThreePrimes.lean</code>; not a search result) that a volume with more than one minimal 3-box has at least four distinct prime factors.
+</li>
+<li>Registry entry: PALOMAR-2026-11-29-000138 (registered 2026-11-29T23:06:35Z) in the Palomar registry, whose layout the repository follows. A query of that registry's public API on 8 December returned this entry as the only one on the problem; it does not mention squarefree volumes, an infinite family or Green–Tao.
+</li>
+<li>Difference: a sporadic, non-squarefree example and a search; no family.
+</li>
+<li>State of knowledge recorded there: in issue #4 of that repository (J. Mostbauer, 2026-12-07T11:41:53Z, with a correction at 12:10:17Z) it is stated that in dimension 3 Smith's volume was still the only known example, after an earlier claim of infinitely many examples in dimension 3 had been withdrawn. (That thread does not mention §2.3 or §2.5.)
+</li></ul>
+<h3>2.5 Y. Yu — infinitely many exceptional volumes, and the open question</h3>
+<p>Y. Yu, <em>Integral boxes of minimal surface are non-unique in every dimension k ≥ 3, for infinitely many volumes</em>, Zenodo, doi:10.5281/zenodo.24889582 (version v2, published 2026-12-06; the paper is dated 5 December 2026). The LaTeX source of v2 was read completely. The note states that it was prepared with the assistance of an AI system.</p>
+<ul>
+<li>Content: Proposition 1 (a proof for n₀ that can be checked by hand; the note reports that its author found n₀ independently and that priority belongs to Smith); Theorem 2: (a) dimension lift for primes T &gt; n, (b) scaling by t for primes t ∤ n with t ≥ s_k*(n), and the conclusion that for every k ≥ 3 infinitely many volumes have exactly two minimal k-boxes (for k = 3: the volumes t³·n₀ with t &gt; 6644911 prime); Corollary 3; Lemma 5 and Remark 6 (see below); Section 6 with four open questions.
+</li>
+<li><strong>The open question</strong> (Section 6 "Discussion", question 1, "Primitive examples"; in the LaTeX source of v2 this is line 265): after noting that all volumes of Theorem 2 descend from n₀, the author gives a heuristic and writes that one expects infinitely many volumes with two minimal 3-boxes that are "not of the form t³n with n smaller of the same kind" (Yu, Section 6), and that this is not proved there.
+</li>
+<li><strong>Exact difference:</strong> every volume of Yu's infinite family in dimension 3 is t³·n₀. The manuscript proves that there are infinitely many squarefree volumes with exactly two minimal 3-boxes. A squarefree number is not of the form t³m with t &gt; 1 at all, so these volumes are primitive under any reading of the question. Corollary 2.3 of the manuscript therefore proves what question 1 formulates as an expectation.
+</li>
+<li>Dimension lift: Lemma 5 of the note ("smaller volumes cost more") compares a minimal box {y₁, …, y_k} of volume n/x with the box {x·y₁, y₂, …, y_k} and obtains the gap bound x·s_k*(n/x) − s_k*(n) ≥ x − 1. Remark 6 says that T &gt; n is far from necessary, states that a prime T ∤ n works as soon as T·(x·s_k*(n/x) − s_k*(n)) &gt; n − n/x for all divisors x &gt; 1 (a sufficient condition), and says that no better general threshold is proved there (heuristically a constant multiple of n^{1/k} should do). Taking y₁ to be the smallest side in the proof of Lemma 5 gives the gap bound (x − 1)(n/x)^{(k−1)/k} and with it the threshold T^k &gt; n/x. This one-line sharpening is not in the note, but the resulting lift is implicit in §2.6. <strong>The manuscript does not claim it as new</strong>, and it does not state the gap bound.
+</li>
+<li>Other questions of Section 6: question 3 (can a volume with four or five distinct prime factors have two minimal 3-boxes?) and question 4 (three or more minimal boxes, in any dimension) are <strong>not</strong> answered by the manuscript; our searches on question 3 found nothing (<code>data/few_prime_search_summary.txt</code>).
+</li></ul>
+<h3>2.6 J. Mostbauer — dimension 4, and the lemmas behind the lift</h3>
+<p>Repository <code>Julian-Mostbauer/integral-box-uniqueness-4d</code>, created 2026-12-07T11:41:28Z, cited at commit <code>11096db37970516dd454959688fb46d07be59861</code>. The note <code>paper/note.tex</code> ("Integral boxes of minimal surface in dimension four: the smallest counterexample to uniqueness") and the Lean files <code>Lift.lean</code> and <code>Pruning.lean</code> were read completely at that commit; we have not built the Lean code. The note states that the work was done with an AI coding agent. Its bibliography contains only §2.1 and §2.4; it mentions neither §2.3 nor §2.5.</p>
+<ul>
+<li>Content of the note: a lifting theorem (Section 3) under an explicit sufficient condition, namely 1/(qm) + μ_{k−1}(N/m) &gt; 1/q + μ_{k−1}(N) for all divisors m ≥ 2 of N, which holds for every prime q &gt; N; 1009·n₀ = 3261914966310 has exactly two minimal 4-boxes, as has q·n₀ for every prime q ≥ 1000 (by an AM–GM estimate); by direct computation no multiplier below 1009 gives a tie; a computer-assisted proof, relying on Smith's search, that 1009·n₀ is the least volume with two minimal 4-boxes. For k = 3 the note says that its construction gives only n₀, and a comment in <code>Lift.lean</code> records that in dimension 3 only Smith's volume is known.
+</li>
+<li>Lean: <code>lift</code> proves that q ::ₘ b is minimal for a minimal box b and a prime q &gt; N (one direction of the lifting theorem); <code>isMinimizer_iff</code> is the statement on 1009·n₀ in the Formal Conjectures definitions.
+</li>
+<li><strong>Lemmas relevant to the manuscript's Lemma 6.1:</strong> the restriction lemma (Section 2: removing sides from a minimal box leaves a minimal box; Lean <code>isMinBox_of_cons</code>); the exchange lemma for an arbitrary factor m ≥ 2 (Lean <code>exchange</code>, <code>others_ge</code>: if a minimal box has a side P·m with m ≥ 2, every other side is at least P; <code>volume_ge</code>: hence P·m·P^{k−1} ≤ n, for boxes of every dimension k); the first pruning lemma (Section 4; Lean <code>edge_eq_of_lt_pow</code>): if a prime P divides n and P⁴ &gt; n, every side of a minimal 4-box divisible by P equals P.
+</li>
+<li><strong>Consequence:</strong> applied to the volume T·n in dimension k + 1, <code>volume_ge</code> shows that a side T·m with m ≥ 2 forces m·T^k ≤ n; so for T^k &gt; n the side divisible by T is T itself, and by the restriction lemma the other sides form a minimal k-box of volume n. This is the manuscript's Lemma 6.1. For k = 3 it is the combination of the note's pruning lemma and restriction lemma, which the note uses in this way in the proof of its skip rule. <strong>Lemma 6.1 is therefore implicit in this work and is not claimed as new.</strong>
+</li>
+<li>Difference to the main result: dimension 4 and higher, everything derived from n₀; nothing new in dimension 3.
+</li></ul>
+<h3>2.7 Other items checked</h3>
+<ul>
+<li>Further Zenodo records by Y. Yu (10.5281/zenodo.24752193, .24750417, .24712777, .24762556): uniqueness results for volumes with two prime factors; no overlap. (Read by the literature sub-agent. In the main session's Zenodo queries of 8 December, 06:39 UTC, the first three reappeared; the fourth was not among the results and was not re-read.)
+</li>
+<li>MathWorld, "Minimum-Surface Integral Box": lists uniqueness for k ≥ 3 as open (as fetched on 7–8 December 2026).
+</li>
+<li>OEIS A075777 and A400004: no remark on non-uniqueness (literature sub-agent).
+</li>
+<li>arXiv API, queries <code>all:"integral boxes" AND all:"minimal surface"</code> and <code>all:"integral box" AND all:uniqueness</code> (8 December): only arXiv:2602.02349 itself.
+</li>
+<li>Zenodo API (8 December, 06:39 UTC), queries <code>"integral box"</code>, <code>"integral boxes"</code>, <code>"minimal surface" AND box AND squarefree</code> and a title query: besides unrelated records only the records of Y. Yu named above and in §2.5.
+</li>
+<li>Palomar registry (public API, 8 December): only the entry of §2.4.
+</li>
+<li>GitHub: pull requests and issues of <code>google-deepmind/formal-conjectures</code> matching the arXiv number, the file name or the theorem name (only #8171, #8172, #8687); repository search for "integral box" (only §2.4 and §2.6 relevant); issues and pull requests of Smith's repository.
+</li>
+<li>General web search (two queries on 8 December, several on 7 December): no source mentioning squarefree or primitive exceptional volumes, a family in dimension 3, or Green–Tao.
+</li>
+<li>The volumes 31675202790, 271460668059909618443346 and 436562491500608696898589560250102453026438043 were not found by any search.
+</li>
+<li><strong>Repetition immediately before publication</strong> (8 December 2026, 07:10 to 07:12 UTC): GitHub API (issues and pull requests of Formal Conjectures matching the arXiv number, the file name or the theorem name; state of pull request #8687; commits and issues of the repositories of §2.4 and §2.6; repository search for "integral box"; code search for the theorem name); Zenodo API (four queries); arXiv API (three queries). Result: no new item. Pull request #8687 and both repositories were unchanged; Zenodo returned only the four records of Y. Yu named above and unrelated records; arXiv returned only arXiv:2602.02349.
+</li></ul>
+<h2>3. Side results and their status</h2>
+<table border="1" cellpadding="4">
+<tr><th>item</th><th>status with respect to prior work</th></tr>
+<tr><td>n₁ = 31675202790 = 2·3·5·7³·11·23⁴ has exactly two minimal 3-boxes</td><td>not found in any source; beyond the range 10¹⁰ of Smith's search; a finite check</td></tr>
+<tr><td>no further volume ≤ 10¹¹</td><td>our C program, not independently verified; stated in the manuscript as a computation, not as a theorem</td></tr>
+<tr><td>squarefree volume ≈ 2.7·10²³ with eleven prime factors</td><td>not found in any source; smaller than the volume N of §2.3; a finite check</td></tr>
+<tr><td>dimension lift under T^k &gt; n (Lemma 6.1)</td><td><strong>not new</strong>: implicit in §2.6; the proof is the exchange argument of §2.1</td></tr>
+</table>
+<h2>4. Limits of the search</h2>
+<ul>
+<li>Not reachable: Google Scholar, Semantic Scholar (rate-limited), ScienceDirect (access denied). MathOverflow, Reddit, Zulip and X were covered only through general web search.
+</li>
+<li>Zenodo full-text search results were read only in part; unpublished work, private communication, and anything posted after 8 December 2026 cannot be excluded.
+</li>
+<li>None of the Lean developments of §2.3, §2.4 and §2.6 was built by us; what they prove is taken from their sources and READMEs.
+</li>
+<li>The subject became active on 29 November 2026 and several groups, most of them working with AI systems, posted results within days. An overlapping result may exist or appear at any time. The check of §2.7 was repeated immediately before publication, with no new item. It should be repeated before any further use of the result, in particular the open pull requests of Formal Conjectures, Zenodo, arXiv and Smith's issue tracker.
+</li></ul>
+<h2>5. Assessment</h2>
+<ul>
+<li><strong>New (as far as the search shows):</strong> Theorem 2.1 as a statement about an explicit infinite family; Theorem 2.2 and Corollary 2.3 (infinitely many squarefree volumes with exactly two minimal 3-boxes, with a lower bound for their number).
+</li>
+<li><strong>Not new:</strong> everything in Section 6 of the manuscript (higher dimensions).
+</li>
+<li><strong>Depth:</strong> modest. The construction is a search result plus a finite certificate, and the infinitude is a direct application of the Green–Tao–Ziegler theorem as a black box. The nine-prime row/column shape and the proof architecture already appear in §2.3. The result answers a question that is a few days old in its sharp form (§2.5), on a problem posed in a refereed paper (§2.1).
+</li>
+<li><strong>Suitable form:</strong> a short note. It should be presented as a complement to §2.3–§2.5, not as a disproof of the uniqueness conjecture.
+</li>
+<li><strong>Dependence on review:</strong> the classification above is the result of a search by an AI system. It has not been checked by a human expert.
+</li></ul>
+<h2>6. Correction made during the audit</h2>
+<p>The first version of this assessment, the manuscript draft of 8 December (about 06:00 UTC) and the report of the literature sub-agent classified "the threshold T^k &gt; n in the dimension lift" as new, on the ground that Yu's Remark 6 says no better general threshold is proved there. An attribution audit by a separate model instance (Claude Opus 5.5) pointed out that the statement follows from lemmas in Mostbauer's note. The main session then read the note and the Lean files <code>Lift.lean</code> and <code>Pruning.lean</code> completely and confirmed this (§2.6). The claim was withdrawn from the abstract, the introduction and Section 6 of the manuscript; Section 6 now attributes the lemma to the prior work and gives the proof by the exchange argument. The lesson for any further check: a search for the <em>statement</em> is not enough; the lemmas of the neighbouring works must be read, including their formal developments.</p>
+<hr>
+<p><a href="index.html">Back to the experiment page</a></p>
+</body>
+</html>

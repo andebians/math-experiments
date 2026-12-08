@@ -1,0 +1,1919 @@
+# Few-prime search (smooth3.c): every volume n = prod p_i^e_i with all e_i >= 1 on the given prime set and n < 2^maxbits
+# one line per prime set; lines starting with TIE list volumes with >= 2 minimal 3-boxes
+primes: 11 13 17 19 23 maxbits=64: 3708 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 19 29 maxbits=64: 3397 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 19 31 maxbits=64: 3311 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 19 maxbits=80: 5078 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 23 29 maxbits=64: 3149 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 23 31 maxbits=64: 3076 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 23 maxbits=80: 4733 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 29 31 maxbits=64: 2819 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 29 maxbits=80: 4364 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 31 maxbits=80: 4270 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 37 maxbits=80: 4030 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 41 maxbits=80: 3899 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 43 maxbits=80: 3843 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 17 47 maxbits=80: 3740 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 19 23 29 maxbits=64: 3007 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 19 23 31 maxbits=64: 2939 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 19 23 maxbits=80: 4537 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 19 29 31 maxbits=64: 2688 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 19 29 maxbits=80: 4181 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 19 31 maxbits=80: 4090 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 19 37 maxbits=80: 3860 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 19 41 maxbits=80: 3738 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 19 43 maxbits=80: 3679 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 19 47 maxbits=80: 3582 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 23 29 31 maxbits=64: 2490 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 23 29 maxbits=80: 3894 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 23 31 maxbits=80: 3809 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 23 37 maxbits=80: 3595 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 23 41 maxbits=80: 3481 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 23 43 maxbits=80: 3427 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 23 47 maxbits=80: 3339 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 29 31 maxbits=80: 3514 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 29 37 maxbits=80: 3317 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 29 41 maxbits=80: 3209 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 29 43 maxbits=80: 3161 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 29 47 maxbits=80: 3076 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 31 37 maxbits=80: 3245 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 31 41 maxbits=80: 3137 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 31 43 maxbits=80: 3090 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 31 47 maxbits=80: 3007 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 37 41 maxbits=80: 2959 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 37 43 maxbits=80: 2914 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 37 47 maxbits=80: 2838 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 41 43 maxbits=80: 2824 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 41 47 maxbits=80: 2747 volumes examined, 0 with >=2 minimal boxes
+primes: 11 13 43 47 maxbits=80: 2706 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 19 23 29 maxbits=64: 2670 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 19 23 31 maxbits=64: 2607 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 19 23 maxbits=80: 4062 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 19 29 31 maxbits=64: 2389 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 19 29 maxbits=80: 3743 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 19 31 maxbits=80: 3663 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 19 37 maxbits=80: 3457 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 19 41 maxbits=80: 3346 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 19 43 maxbits=80: 3299 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 19 47 maxbits=80: 3211 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 23 29 31 maxbits=64: 2212 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 23 29 maxbits=80: 3488 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 23 31 maxbits=80: 3412 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 23 37 maxbits=80: 3218 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 23 41 maxbits=80: 3114 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 23 43 maxbits=80: 3069 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 23 47 maxbits=80: 2987 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 29 31 maxbits=80: 3145 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 29 37 maxbits=80: 2969 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 29 41 maxbits=80: 2871 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 29 43 maxbits=80: 2832 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 29 47 maxbits=80: 2748 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 31 37 maxbits=80: 2901 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 31 41 maxbits=80: 2808 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 31 43 maxbits=80: 2769 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 31 47 maxbits=80: 2695 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 37 41 maxbits=80: 2651 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 37 43 maxbits=80: 2613 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 37 47 maxbits=80: 2544 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 41 43 maxbits=80: 2524 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 41 47 maxbits=80: 2463 volumes examined, 0 with >=2 minimal boxes
+primes: 11 17 43 47 maxbits=80: 2426 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 23 29 31 maxbits=64: 2112 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 23 29 maxbits=80: 3339 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 23 31 maxbits=80: 3266 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 23 37 maxbits=80: 3086 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 23 41 maxbits=80: 2983 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 23 43 maxbits=80: 2942 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 23 47 maxbits=80: 2862 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 29 31 maxbits=80: 3008 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 29 37 maxbits=80: 2844 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 29 41 maxbits=80: 2751 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 29 43 maxbits=80: 2711 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 29 47 maxbits=80: 2641 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 31 37 maxbits=80: 2777 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 31 41 maxbits=80: 2689 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 31 43 maxbits=80: 2654 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 31 47 maxbits=80: 2578 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 37 41 maxbits=80: 2541 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 37 43 maxbits=80: 2504 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 37 47 maxbits=80: 2438 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 41 43 maxbits=80: 2422 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 41 47 maxbits=80: 2358 volumes examined, 0 with >=2 minimal boxes
+primes: 11 19 43 47 maxbits=80: 2326 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 29 31 maxbits=80: 2805 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 29 37 maxbits=80: 2647 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 29 41 maxbits=80: 2563 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 29 43 maxbits=80: 2526 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 29 47 maxbits=80: 2454 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 31 37 maxbits=80: 2588 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 31 41 maxbits=80: 2504 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 31 43 maxbits=80: 2470 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 31 47 maxbits=80: 2406 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 37 41 maxbits=80: 2365 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 37 43 maxbits=80: 2333 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 37 47 maxbits=80: 2271 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 41 43 maxbits=80: 2258 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 41 47 maxbits=80: 2198 volumes examined, 0 with >=2 minimal boxes
+primes: 11 23 43 47 maxbits=80: 2167 volumes examined, 0 with >=2 minimal boxes
+primes: 11 29 31 37 maxbits=80: 2390 volumes examined, 0 with >=2 minimal boxes
+primes: 11 29 31 41 maxbits=80: 2311 volumes examined, 0 with >=2 minimal boxes
+primes: 11 29 31 43 maxbits=80: 2279 volumes examined, 0 with >=2 minimal boxes
+primes: 11 29 31 47 maxbits=80: 2223 volumes examined, 0 with >=2 minimal boxes
+primes: 11 29 37 41 maxbits=80: 2183 volumes examined, 0 with >=2 minimal boxes
+primes: 11 29 37 43 maxbits=80: 2150 volumes examined, 0 with >=2 minimal boxes
+primes: 11 29 37 47 maxbits=80: 2086 volumes examined, 0 with >=2 minimal boxes
+primes: 11 29 41 43 maxbits=80: 2080 volumes examined, 0 with >=2 minimal boxes
+primes: 11 29 41 47 maxbits=80: 2023 volumes examined, 0 with >=2 minimal boxes
+primes: 11 29 43 47 maxbits=80: 1995 volumes examined, 0 with >=2 minimal boxes
+primes: 11 31 37 41 maxbits=80: 2133 volumes examined, 0 with >=2 minimal boxes
+primes: 11 31 37 43 maxbits=80: 2105 volumes examined, 0 with >=2 minimal boxes
+primes: 11 31 37 47 maxbits=80: 2047 volumes examined, 0 with >=2 minimal boxes
+primes: 11 31 41 43 maxbits=80: 2040 volumes examined, 0 with >=2 minimal boxes
+primes: 11 31 41 47 maxbits=80: 1982 volumes examined, 0 with >=2 minimal boxes
+primes: 11 31 43 47 maxbits=80: 1955 volumes examined, 0 with >=2 minimal boxes
+primes: 11 37 41 43 maxbits=80: 1923 volumes examined, 0 with >=2 minimal boxes
+primes: 11 37 41 47 maxbits=80: 1878 volumes examined, 0 with >=2 minimal boxes
+primes: 11 37 43 47 maxbits=80: 1849 volumes examined, 0 with >=2 minimal boxes
+primes: 11 41 43 47 maxbits=80: 1792 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 19 23 29 maxbits=64: 2468 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 19 23 31 maxbits=64: 2413 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 19 23 maxbits=80: 3772 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 19 29 31 maxbits=64: 2206 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 19 29 maxbits=80: 3479 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 19 31 maxbits=80: 3402 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 19 37 maxbits=80: 3206 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 19 41 maxbits=80: 3105 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 19 43 maxbits=80: 3060 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 19 47 maxbits=80: 2980 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 23 29 31 maxbits=64: 2043 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 23 29 maxbits=80: 3237 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 23 31 maxbits=80: 3164 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 23 37 maxbits=80: 2988 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 23 41 maxbits=80: 2886 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 23 43 maxbits=80: 2851 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 23 47 maxbits=80: 2777 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 29 31 maxbits=80: 2918 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 29 37 maxbits=80: 2757 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 29 41 maxbits=80: 2665 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 29 43 maxbits=80: 2627 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 29 47 maxbits=80: 2559 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 31 37 maxbits=80: 2693 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 31 41 maxbits=80: 2609 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 31 43 maxbits=80: 2570 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 31 47 maxbits=80: 2500 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 37 41 maxbits=80: 2464 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 37 43 maxbits=80: 2423 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 37 47 maxbits=80: 2356 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 41 43 maxbits=80: 2346 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 41 47 maxbits=80: 2291 volumes examined, 0 with >=2 minimal boxes
+primes: 13 17 43 47 maxbits=80: 2260 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 23 29 31 maxbits=64: 1952 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 23 29 maxbits=80: 3100 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 23 31 maxbits=80: 3032 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 23 37 maxbits=80: 2857 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 23 41 maxbits=80: 2771 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 23 43 maxbits=80: 2729 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 23 47 maxbits=80: 2660 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 29 31 maxbits=80: 2797 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 29 37 maxbits=80: 2637 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 29 41 maxbits=80: 2554 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 29 43 maxbits=80: 2513 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 29 47 maxbits=80: 2454 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 31 37 maxbits=80: 2580 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 31 41 maxbits=80: 2499 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 31 43 maxbits=80: 2460 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 31 47 maxbits=80: 2392 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 37 41 maxbits=80: 2358 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 37 43 maxbits=80: 2322 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 37 47 maxbits=80: 2265 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 41 43 maxbits=80: 2248 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 41 47 maxbits=80: 2189 volumes examined, 0 with >=2 minimal boxes
+primes: 13 19 43 47 maxbits=80: 2161 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 29 31 maxbits=80: 2603 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 29 37 maxbits=80: 2458 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 29 41 maxbits=80: 2378 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 29 43 maxbits=80: 2341 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 29 47 maxbits=80: 2284 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 31 37 maxbits=80: 2403 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 31 41 maxbits=80: 2338 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 31 43 maxbits=80: 2290 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 31 47 maxbits=80: 2229 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 37 41 maxbits=80: 2197 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 37 43 maxbits=80: 2163 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 37 47 maxbits=80: 2108 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 41 43 maxbits=80: 2096 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 41 47 maxbits=80: 2033 volumes examined, 0 with >=2 minimal boxes
+primes: 13 23 43 47 maxbits=80: 2009 volumes examined, 0 with >=2 minimal boxes
+primes: 13 29 31 37 maxbits=80: 2217 volumes examined, 0 with >=2 minimal boxes
+primes: 13 29 31 41 maxbits=80: 2147 volumes examined, 0 with >=2 minimal boxes
+primes: 13 29 31 43 maxbits=80: 2116 volumes examined, 0 with >=2 minimal boxes
+primes: 13 29 31 47 maxbits=80: 2055 volumes examined, 0 with >=2 minimal boxes
+primes: 13 29 37 41 maxbits=80: 2024 volumes examined, 0 with >=2 minimal boxes
+primes: 13 29 37 43 maxbits=80: 1991 volumes examined, 0 with >=2 minimal boxes
+primes: 13 29 37 47 maxbits=80: 1942 volumes examined, 0 with >=2 minimal boxes
+primes: 13 29 41 43 maxbits=80: 1930 volumes examined, 0 with >=2 minimal boxes
+primes: 13 29 41 47 maxbits=80: 1884 volumes examined, 0 with >=2 minimal boxes
+primes: 13 29 43 47 maxbits=80: 1857 volumes examined, 0 with >=2 minimal boxes
+primes: 13 31 37 41 maxbits=80: 1975 volumes examined, 0 with >=2 minimal boxes
+primes: 13 31 37 43 maxbits=80: 1945 volumes examined, 0 with >=2 minimal boxes
+primes: 13 31 37 47 maxbits=80: 1897 volumes examined, 0 with >=2 minimal boxes
+primes: 13 31 41 43 maxbits=80: 1886 volumes examined, 0 with >=2 minimal boxes
+primes: 13 31 41 47 maxbits=80: 1836 volumes examined, 0 with >=2 minimal boxes
+primes: 13 31 43 47 maxbits=80: 1812 volumes examined, 0 with >=2 minimal boxes
+primes: 13 37 41 43 maxbits=80: 1790 volumes examined, 0 with >=2 minimal boxes
+primes: 13 37 41 47 maxbits=80: 1742 volumes examined, 0 with >=2 minimal boxes
+primes: 13 37 43 47 maxbits=80: 1715 volumes examined, 0 with >=2 minimal boxes
+primes: 13 41 43 47 maxbits=80: 1654 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 23 29 31 maxbits=64: 1735 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 23 29 maxbits=80: 2774 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 23 31 maxbits=80: 2714 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 23 37 maxbits=80: 2561 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 23 41 maxbits=80: 2478 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 23 43 maxbits=80: 2445 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 23 47 maxbits=80: 2377 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 29 31 maxbits=80: 2501 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 29 37 maxbits=80: 2362 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 29 41 maxbits=80: 2286 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 29 43 maxbits=80: 2253 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 29 47 maxbits=80: 2193 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 31 37 maxbits=80: 2311 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 31 41 maxbits=80: 2236 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 31 43 maxbits=80: 2203 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 31 47 maxbits=80: 2144 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 37 41 maxbits=80: 2110 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 37 43 maxbits=80: 2078 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 37 47 maxbits=80: 2021 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 41 43 maxbits=80: 2006 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 41 47 maxbits=80: 1959 volumes examined, 0 with >=2 minimal boxes
+primes: 17 19 43 47 maxbits=80: 1936 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 29 31 maxbits=80: 2329 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 29 37 maxbits=80: 2200 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 29 41 maxbits=80: 2130 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 29 43 maxbits=80: 2098 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 29 47 maxbits=80: 2042 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 31 37 maxbits=80: 2156 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 31 41 maxbits=80: 2085 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 31 43 maxbits=80: 2048 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 31 47 maxbits=80: 1999 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 37 41 maxbits=80: 1964 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 37 43 maxbits=80: 1939 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 37 47 maxbits=80: 1886 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 41 43 maxbits=80: 1874 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 41 47 maxbits=80: 1829 volumes examined, 0 with >=2 minimal boxes
+primes: 17 23 43 47 maxbits=80: 1802 volumes examined, 0 with >=2 minimal boxes
+primes: 17 29 31 37 maxbits=80: 1993 volumes examined, 0 with >=2 minimal boxes
+primes: 17 29 31 41 maxbits=80: 1923 volumes examined, 0 with >=2 minimal boxes
+primes: 17 29 31 43 maxbits=80: 1897 volumes examined, 0 with >=2 minimal boxes
+primes: 17 29 31 47 maxbits=80: 1846 volumes examined, 0 with >=2 minimal boxes
+primes: 17 29 37 41 maxbits=80: 1809 volumes examined, 0 with >=2 minimal boxes
+primes: 17 29 37 43 maxbits=80: 1782 volumes examined, 0 with >=2 minimal boxes
+primes: 17 29 37 47 maxbits=80: 1740 volumes examined, 0 with >=2 minimal boxes
+primes: 17 29 41 43 maxbits=80: 1728 volumes examined, 0 with >=2 minimal boxes
+primes: 17 29 41 47 maxbits=80: 1684 volumes examined, 0 with >=2 minimal boxes
+primes: 17 29 43 47 maxbits=80: 1661 volumes examined, 0 with >=2 minimal boxes
+primes: 17 31 37 41 maxbits=80: 1765 volumes examined, 0 with >=2 minimal boxes
+primes: 17 31 37 43 maxbits=80: 1740 volumes examined, 0 with >=2 minimal boxes
+primes: 17 31 37 47 maxbits=80: 1699 volumes examined, 0 with >=2 minimal boxes
+primes: 17 31 41 43 maxbits=80: 1691 volumes examined, 0 with >=2 minimal boxes
+primes: 17 31 41 47 maxbits=80: 1646 volumes examined, 0 with >=2 minimal boxes
+primes: 17 31 43 47 maxbits=80: 1624 volumes examined, 0 with >=2 minimal boxes
+primes: 17 37 41 43 maxbits=80: 1611 volumes examined, 0 with >=2 minimal boxes
+primes: 17 37 41 47 maxbits=80: 1565 volumes examined, 0 with >=2 minimal boxes
+primes: 17 37 43 47 maxbits=80: 1538 volumes examined, 0 with >=2 minimal boxes
+primes: 17 41 43 47 maxbits=80: 1478 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 29 31 maxbits=80: 2228 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 29 37 maxbits=80: 2106 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 29 41 maxbits=80: 2039 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 29 43 maxbits=80: 2008 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 29 47 maxbits=80: 1956 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 31 37 maxbits=80: 2064 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 31 41 maxbits=80: 1994 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 31 43 maxbits=80: 1963 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 31 47 maxbits=80: 1913 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 37 41 maxbits=80: 1881 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 37 43 maxbits=80: 1854 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 37 47 maxbits=80: 1806 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 41 43 maxbits=80: 1796 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 41 47 maxbits=80: 1749 volumes examined, 0 with >=2 minimal boxes
+primes: 19 23 43 47 maxbits=80: 1725 volumes examined, 0 with >=2 minimal boxes
+primes: 19 29 31 37 maxbits=80: 1910 volumes examined, 0 with >=2 minimal boxes
+primes: 19 29 31 41 maxbits=80: 1845 volumes examined, 0 with >=2 minimal boxes
+primes: 19 29 31 43 maxbits=80: 1814 volumes examined, 0 with >=2 minimal boxes
+primes: 19 29 31 47 maxbits=80: 1768 volumes examined, 0 with >=2 minimal boxes
+primes: 19 29 37 41 maxbits=80: 1731 volumes examined, 0 with >=2 minimal boxes
+primes: 19 29 37 43 maxbits=80: 1707 volumes examined, 0 with >=2 minimal boxes
+primes: 19 29 37 47 maxbits=80: 1666 volumes examined, 0 with >=2 minimal boxes
+primes: 19 29 41 43 maxbits=80: 1660 volumes examined, 0 with >=2 minimal boxes
+primes: 19 29 41 47 maxbits=80: 1615 volumes examined, 0 with >=2 minimal boxes
+primes: 19 29 43 47 maxbits=80: 1590 volumes examined, 0 with >=2 minimal boxes
+primes: 19 31 37 41 maxbits=80: 1690 volumes examined, 0 with >=2 minimal boxes
+primes: 19 31 37 43 maxbits=80: 1661 volumes examined, 0 with >=2 minimal boxes
+primes: 19 31 37 47 maxbits=80: 1624 volumes examined, 0 with >=2 minimal boxes
+primes: 19 31 41 43 maxbits=80: 1620 volumes examined, 0 with >=2 minimal boxes
+primes: 19 31 41 47 maxbits=80: 1579 volumes examined, 0 with >=2 minimal boxes
+primes: 19 31 43 47 maxbits=80: 1554 volumes examined, 0 with >=2 minimal boxes
+primes: 19 37 41 43 maxbits=80: 1544 volumes examined, 0 with >=2 minimal boxes
+primes: 19 37 41 47 maxbits=80: 1500 volumes examined, 0 with >=2 minimal boxes
+primes: 19 37 43 47 maxbits=80: 1475 volumes examined, 0 with >=2 minimal boxes
+primes: 19 41 43 47 maxbits=80: 1422 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 17 19 23 maxbits=56: 11643 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 17 19 maxbits=64: 19865 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 17 23 maxbits=64: 18412 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 17 29 maxbits=64: 16869 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 17 31 maxbits=64: 16469 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 17 maxbits=80: 23624 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 19 23 maxbits=64: 17582 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 19 29 maxbits=64: 16113 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 19 31 maxbits=64: 15723 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 19 maxbits=80: 22627 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 23 29 maxbits=64: 14930 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 23 31 maxbits=64: 14570 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 23 maxbits=80: 21088 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 29 31 maxbits=64: 13347 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 29 maxbits=80: 19454 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 31 maxbits=80: 19028 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 37 maxbits=80: 17963 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 41 maxbits=80: 17393 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 43 maxbits=80: 17137 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 13 47 maxbits=80: 16680 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 19 23 maxbits=64: 15622 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 19 29 maxbits=64: 14315 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 19 31 maxbits=64: 13977 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 19 maxbits=80: 20268 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 23 29 maxbits=64: 13267 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 23 31 maxbits=64: 12951 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 23 maxbits=80: 18887 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 29 31 maxbits=64: 11864 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 29 maxbits=80: 17422 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 31 maxbits=80: 17036 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 37 maxbits=80: 16086 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 41 maxbits=80: 15576 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 43 maxbits=80: 15347 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 17 47 maxbits=80: 14939 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 19 23 29 maxbits=64: 12667 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 19 23 31 maxbits=64: 12363 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 19 23 maxbits=80: 18094 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 19 29 31 maxbits=64: 11326 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 19 29 maxbits=80: 16687 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 19 31 maxbits=80: 16314 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 19 37 maxbits=80: 15405 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 19 41 maxbits=80: 14916 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 19 43 maxbits=80: 14702 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 19 47 maxbits=80: 14309 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 23 29 31 maxbits=64: 10500 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 23 29 maxbits=80: 15554 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 23 31 maxbits=80: 15212 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 23 37 maxbits=80: 14354 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 23 41 maxbits=80: 13901 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 23 43 maxbits=80: 13700 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 23 47 maxbits=80: 13330 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 29 31 maxbits=80: 14024 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 29 37 maxbits=80: 13244 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 29 41 maxbits=80: 12824 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 29 43 maxbits=80: 12632 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 29 47 maxbits=80: 12293 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 31 37 maxbits=80: 12943 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 31 41 maxbits=80: 12534 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 31 43 maxbits=80: 12341 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 31 47 maxbits=80: 12027 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 37 41 maxbits=80: 11840 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 37 43 maxbits=80: 11668 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 37 47 maxbits=80: 11352 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 41 43 maxbits=80: 11296 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 41 47 maxbits=80: 10993 volumes examined, 0 with >=2 minimal boxes
+primes: 2 11 43 47 maxbits=80: 10833 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 19 23 maxbits=64: 14439 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 19 29 maxbits=64: 13230 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 19 31 maxbits=64: 12914 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 19 maxbits=80: 18821 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 23 29 maxbits=64: 12259 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 23 31 maxbits=64: 11966 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 23 maxbits=80: 17537 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 29 31 maxbits=64: 10960 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 29 maxbits=80: 16171 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 31 maxbits=80: 15817 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 37 maxbits=80: 14932 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 41 maxbits=80: 14465 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 43 maxbits=80: 14249 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 17 47 maxbits=80: 13869 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 19 23 29 maxbits=64: 11708 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 19 23 31 maxbits=64: 11427 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 19 23 maxbits=80: 16800 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 19 29 31 maxbits=64: 10467 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 19 29 maxbits=80: 15492 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 19 31 maxbits=80: 15152 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 19 37 maxbits=80: 14305 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 19 41 maxbits=80: 13851 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 19 43 maxbits=80: 13647 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 19 47 maxbits=80: 13287 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 23 29 31 maxbits=64: 9702 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 23 29 maxbits=80: 14438 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 23 31 maxbits=80: 14123 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 23 37 maxbits=80: 13332 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 23 41 maxbits=80: 12907 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 23 43 maxbits=80: 12714 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 23 47 maxbits=80: 12381 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 29 31 maxbits=80: 13029 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 29 37 maxbits=80: 12296 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 29 41 maxbits=80: 11907 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 29 43 maxbits=80: 11738 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 29 47 maxbits=80: 11418 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 31 37 maxbits=80: 12020 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 31 41 maxbits=80: 11639 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 31 43 maxbits=80: 11473 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 31 47 maxbits=80: 11165 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 37 41 maxbits=80: 10992 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 37 43 maxbits=80: 10828 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 37 47 maxbits=80: 10539 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 41 43 maxbits=80: 10483 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 41 47 maxbits=80: 10205 volumes examined, 0 with >=2 minimal boxes
+primes: 2 13 43 47 maxbits=80: 10056 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 19 23 29 maxbits=64: 10407 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 19 23 31 maxbits=64: 10157 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 19 23 maxbits=80: 15043 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 19 29 31 maxbits=64: 9300 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 19 29 maxbits=80: 13876 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 19 31 maxbits=80: 13567 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 19 37 maxbits=80: 12809 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 19 41 maxbits=80: 12404 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 19 43 maxbits=80: 12220 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 19 47 maxbits=80: 11901 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 23 29 31 maxbits=64: 8623 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 23 29 maxbits=80: 12932 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 23 31 maxbits=80: 12643 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 23 37 maxbits=80: 11934 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 23 41 maxbits=80: 11558 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 23 43 maxbits=80: 11388 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 23 47 maxbits=80: 11081 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 29 31 maxbits=80: 11668 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 29 37 maxbits=80: 11007 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 29 41 maxbits=80: 10660 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 29 43 maxbits=80: 10501 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 29 47 maxbits=80: 10220 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 31 37 maxbits=80: 10762 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 31 41 maxbits=80: 10422 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 31 43 maxbits=80: 10270 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 31 47 maxbits=80: 9992 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 37 41 maxbits=80: 9842 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 37 43 maxbits=80: 9698 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 37 47 maxbits=80: 9436 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 41 43 maxbits=80: 9383 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 41 47 maxbits=80: 9138 volumes examined, 0 with >=2 minimal boxes
+primes: 2 17 43 47 maxbits=80: 9000 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 23 29 31 maxbits=64: 8231 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 23 29 maxbits=80: 12384 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 23 31 maxbits=80: 12115 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 23 37 maxbits=80: 11435 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 23 41 maxbits=80: 11070 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 23 43 maxbits=80: 10909 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 23 47 maxbits=80: 10616 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 29 31 maxbits=80: 11176 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 29 37 maxbits=80: 10543 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 29 41 maxbits=80: 10210 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 29 43 maxbits=80: 10061 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 29 47 maxbits=80: 9790 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 31 37 maxbits=80: 10310 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 31 41 maxbits=80: 9982 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 31 43 maxbits=80: 9834 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 31 47 maxbits=80: 9576 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 37 41 maxbits=80: 9426 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 37 43 maxbits=80: 9289 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 37 47 maxbits=80: 9035 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 41 43 maxbits=80: 8988 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 41 47 maxbits=80: 8750 volumes examined, 0 with >=2 minimal boxes
+primes: 2 19 43 47 maxbits=80: 8622 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 29 31 maxbits=80: 10407 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 29 37 maxbits=80: 9823 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 29 41 maxbits=80: 9505 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 29 43 maxbits=80: 9378 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 29 47 maxbits=80: 9120 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 31 37 maxbits=80: 9606 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 31 41 maxbits=80: 9301 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 31 43 maxbits=80: 9167 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 31 47 maxbits=80: 8920 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 37 41 maxbits=80: 8781 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 37 43 maxbits=80: 8654 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 37 47 maxbits=80: 8419 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 41 43 maxbits=80: 8375 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 41 47 maxbits=80: 8151 volumes examined, 0 with >=2 minimal boxes
+primes: 2 23 43 47 maxbits=80: 8029 volumes examined, 0 with >=2 minimal boxes
+primes: 2 29 31 37 maxbits=80: 8851 volumes examined, 0 with >=2 minimal boxes
+primes: 2 29 31 41 maxbits=80: 8576 volumes examined, 0 with >=2 minimal boxes
+primes: 2 29 31 43 maxbits=80: 8449 volumes examined, 0 with >=2 minimal boxes
+primes: 2 29 31 47 maxbits=80: 8223 volumes examined, 0 with >=2 minimal boxes
+primes: 2 29 37 41 maxbits=80: 8104 volumes examined, 0 with >=2 minimal boxes
+primes: 2 29 37 43 maxbits=80: 7983 volumes examined, 0 with >=2 minimal boxes
+primes: 2 29 37 47 maxbits=80: 7762 volumes examined, 0 with >=2 minimal boxes
+primes: 2 29 41 43 maxbits=80: 7722 volumes examined, 0 with >=2 minimal boxes
+primes: 2 29 41 47 maxbits=80: 7519 volumes examined, 0 with >=2 minimal boxes
+primes: 2 29 43 47 maxbits=80: 7414 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 13 17 19 maxbits=56: 40757 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 13 17 23 maxbits=56: 37544 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 13 17 maxbits=70: 99429 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 13 19 23 maxbits=56: 35728 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 13 19 maxbits=64: 57487 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 13 23 maxbits=64: 53299 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 13 29 maxbits=64: 48863 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 13 31 maxbits=64: 47700 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 13 maxbits=96: 141368 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 17 19 23 maxbits=56: 31474 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 17 19 maxbits=64: 51137 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 17 23 maxbits=64: 47396 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 17 29 maxbits=64: 43445 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 17 31 maxbits=64: 42415 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 17 maxbits=80: 58444 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 19 23 maxbits=64: 45273 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 19 29 maxbits=64: 41499 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 19 31 maxbits=64: 40506 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 19 maxbits=80: 55991 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 23 29 maxbits=64: 38471 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 23 31 maxbits=64: 37545 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 23 maxbits=80: 52183 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 29 31 maxbits=64: 34412 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 29 maxbits=80: 48145 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 31 maxbits=80: 47085 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 37 maxbits=80: 44464 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 41 maxbits=80: 43051 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 43 maxbits=80: 42429 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 11 47 maxbits=80: 41294 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 17 19 23 maxbits=56: 28938 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 17 19 maxbits=64: 47269 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 17 23 maxbits=64: 43814 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 17 29 maxbits=64: 40166 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 17 31 maxbits=64: 39206 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 17 maxbits=80: 54282 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 19 23 maxbits=64: 41839 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 19 29 maxbits=64: 38354 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 19 31 maxbits=64: 37435 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 19 maxbits=80: 52006 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 23 29 maxbits=64: 35559 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 23 31 maxbits=64: 34714 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 23 maxbits=80: 48458 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 29 31 maxbits=64: 31808 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 29 maxbits=80: 44711 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 31 maxbits=80: 43726 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 37 maxbits=80: 41289 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 41 maxbits=80: 39980 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 43 maxbits=80: 39401 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 13 47 maxbits=80: 38350 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 19 23 maxbits=64: 37217 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 19 29 maxbits=64: 34114 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 19 31 maxbits=64: 33296 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 19 maxbits=80: 46571 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 23 29 maxbits=64: 31608 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 23 31 maxbits=64: 30856 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 23 maxbits=80: 43404 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 29 31 maxbits=64: 28275 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 29 maxbits=80: 40043 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 31 maxbits=80: 39159 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 37 maxbits=80: 36976 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 41 maxbits=80: 35806 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 43 maxbits=80: 35288 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 17 47 maxbits=80: 34344 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 19 23 29 maxbits=64: 30190 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 19 23 31 maxbits=64: 29467 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 19 23 maxbits=80: 41586 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 19 29 31 maxbits=64: 26999 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 19 29 maxbits=80: 38360 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 19 31 maxbits=80: 37516 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 19 37 maxbits=80: 35425 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 19 41 maxbits=80: 34299 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 19 43 maxbits=80: 33800 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 19 47 maxbits=80: 32902 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 23 29 31 maxbits=64: 25026 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 23 29 maxbits=80: 35750 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 23 31 maxbits=80: 34960 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 23 37 maxbits=80: 33009 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 23 41 maxbits=80: 31962 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 23 43 maxbits=80: 31497 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 23 47 maxbits=80: 30657 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 29 31 maxbits=80: 32252 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 29 37 maxbits=80: 30452 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 29 41 maxbits=80: 29485 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 29 43 maxbits=80: 29045 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 29 47 maxbits=80: 28281 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 31 37 maxbits=80: 29780 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 31 41 maxbits=80: 28845 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 31 43 maxbits=80: 28418 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 31 47 maxbits=80: 27668 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 37 41 maxbits=80: 27225 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 37 43 maxbits=80: 26832 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 37 47 maxbits=80: 26113 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 41 43 maxbits=80: 25976 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 41 47 maxbits=80: 25291 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 43 47 maxbits=80: 24914 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 13 17 maxbits=56: 84943 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 13 19 maxbits=56: 80851 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 13 23 maxbits=56: 74510 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 13 maxbits=70: 188102 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 17 19 maxbits=56: 71294 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 17 23 maxbits=56: 65697 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 17 maxbits=70: 167624 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 19 23 maxbits=56: 62523 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 19 maxbits=64: 97528 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 23 maxbits=64: 90441 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 29 maxbits=64: 82924 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 31 maxbits=64: 80953 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 11 maxbits=96: 232311 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 13 17 19 maxbits=56: 65572 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 13 17 23 maxbits=56: 60422 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 13 17 maxbits=70: 155169 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 13 19 23 maxbits=56: 57511 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 13 19 maxbits=64: 90179 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 13 23 maxbits=64: 83626 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 13 29 maxbits=64: 76676 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 13 31 maxbits=64: 74853 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 13 maxbits=96: 216019 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 17 19 23 maxbits=56: 50683 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 17 19 maxbits=64: 80219 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 17 23 maxbits=64: 74381 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 17 29 maxbits=64: 68193 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 17 31 maxbits=64: 66573 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 17 maxbits=80: 89812 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 19 23 maxbits=64: 71039 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 19 29 maxbits=64: 65134 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 19 31 maxbits=64: 63578 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 19 maxbits=80: 86047 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 23 29 maxbits=64: 60384 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 23 31 maxbits=64: 58941 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 23 maxbits=80: 80194 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 29 31 maxbits=64: 54031 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 29 maxbits=80: 73993 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 31 maxbits=80: 72362 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 37 maxbits=80: 68334 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 41 maxbits=80: 66169 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 43 maxbits=80: 65208 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 47 maxbits=80: 63472 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 11 13 maxbits=56: 134661 volumes examined, 3 with >=2 minimal boxes
+primes: 2 3 5 7 11 17 maxbits=56: 118806 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 11 19 maxbits=56: 113097 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 11 23 maxbits=56: 104241 volumes examined, 2 with >=2 minimal boxes
+primes: 2 3 5 7 11 maxbits=70: 257041 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 13 17 maxbits=56: 109300 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 13 19 maxbits=56: 104050 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 13 23 maxbits=56: 95890 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 13 maxbits=70: 237973 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 17 19 maxbits=56: 91776 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 17 23 maxbits=56: 84574 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 17 maxbits=70: 212089 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 19 23 maxbits=56: 80499 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 19 maxbits=64: 123754 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 23 maxbits=64: 114763 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 29 maxbits=64: 105248 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 31 maxbits=64: 102739 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 5 7 maxbits=96: 290436 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 13 17 maxbits=56: 68034 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 13 19 maxbits=56: 64755 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 13 23 maxbits=56: 59656 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 13 maxbits=70: 152560 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 17 19 maxbits=56: 57094 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 17 23 maxbits=56: 52604 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 17 maxbits=70: 135946 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 19 23 maxbits=56: 50057 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 19 maxbits=64: 78920 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 23 maxbits=64: 73183 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 29 maxbits=64: 67101 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 31 maxbits=64: 65506 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 11 maxbits=96: 190086 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 13 17 19 maxbits=56: 52501 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 13 17 23 maxbits=56: 48372 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 13 17 maxbits=70: 125838 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 13 19 23 maxbits=56: 46035 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 13 19 maxbits=64: 72971 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 13 23 maxbits=64: 67669 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 13 29 maxbits=64: 62041 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 13 31 maxbits=64: 60562 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 13 maxbits=96: 176752 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 17 19 23 maxbits=56: 40561 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 17 19 maxbits=64: 64911 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 17 23 maxbits=64: 60182 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 17 29 maxbits=64: 55171 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 17 31 maxbits=64: 53854 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 17 maxbits=80: 73313 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 19 23 maxbits=64: 57480 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 19 29 maxbits=64: 52697 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 19 31 maxbits=64: 51438 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 19 maxbits=80: 70240 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 23 29 maxbits=64: 48848 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 23 31 maxbits=64: 47683 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 23 maxbits=80: 65459 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 29 31 maxbits=64: 43713 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 29 maxbits=80: 60395 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 31 maxbits=80: 59068 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 37 maxbits=80: 55769 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 41 maxbits=80: 54008 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 43 maxbits=80: 53226 volumes examined, 0 with >=2 minimal boxes
+primes: 2 3 7 47 maxbits=80: 51808 volumes examined, 0 with >=2 minimal boxes
+primes: 2 31 37 41 maxbits=80: 7924 volumes examined, 0 with >=2 minimal boxes
+primes: 2 31 37 43 maxbits=80: 7803 volumes examined, 0 with >=2 minimal boxes
+primes: 2 31 37 47 maxbits=80: 7595 volumes examined, 0 with >=2 minimal boxes
+primes: 2 31 41 43 maxbits=80: 7546 volumes examined, 0 with >=2 minimal boxes
+primes: 2 31 41 47 maxbits=80: 7354 volumes examined, 0 with >=2 minimal boxes
+primes: 2 31 43 47 maxbits=80: 7247 volumes examined, 0 with >=2 minimal boxes
+primes: 2 37 41 43 maxbits=80: 7118 volumes examined, 0 with >=2 minimal boxes
+primes: 2 37 41 47 maxbits=80: 6935 volumes examined, 0 with >=2 minimal boxes
+primes: 2 37 43 47 maxbits=80: 6838 volumes examined, 0 with >=2 minimal boxes
+primes: 2 41 43 47 maxbits=80: 6635 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 13 17 19 maxbits=56: 26484 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 13 17 23 maxbits=56: 24384 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 13 17 maxbits=70: 65861 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 13 19 23 maxbits=56: 23201 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 13 19 maxbits=64: 37957 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 13 23 maxbits=64: 35186 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 13 29 maxbits=64: 32256 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 13 31 maxbits=64: 31492 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 13 maxbits=96: 94929 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 17 19 23 maxbits=56: 20436 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 17 19 maxbits=64: 33751 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 17 23 maxbits=64: 31288 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 17 29 maxbits=64: 28673 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 17 31 maxbits=64: 27990 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 17 maxbits=80: 39104 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 19 23 maxbits=64: 29880 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 19 29 maxbits=64: 27386 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 19 31 maxbits=64: 26728 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 19 maxbits=80: 37462 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 23 29 maxbits=64: 25380 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 23 31 maxbits=64: 24774 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 23 maxbits=80: 34908 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 29 31 maxbits=64: 22702 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 29 maxbits=80: 32211 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 31 maxbits=80: 31498 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 37 maxbits=80: 29739 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 41 maxbits=80: 28799 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 43 maxbits=80: 28383 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 11 47 maxbits=80: 27622 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 17 19 23 maxbits=56: 18784 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 17 19 maxbits=64: 31199 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 17 23 maxbits=64: 28922 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 17 29 maxbits=64: 26507 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 17 31 maxbits=64: 25875 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 17 maxbits=80: 36316 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 19 23 maxbits=64: 27616 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 19 29 maxbits=64: 25314 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 19 31 maxbits=64: 24706 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 19 maxbits=80: 34790 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 23 29 maxbits=64: 23462 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 23 31 maxbits=64: 22900 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 23 maxbits=80: 32424 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 29 31 maxbits=64: 20980 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 29 maxbits=80: 29912 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 31 maxbits=80: 29253 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 37 maxbits=80: 27624 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 41 maxbits=80: 26745 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 43 maxbits=80: 26354 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 13 47 maxbits=80: 25657 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 19 23 maxbits=64: 24557 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 19 29 maxbits=64: 22500 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 19 31 maxbits=64: 21963 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 19 maxbits=80: 31165 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 23 29 maxbits=64: 20864 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 23 31 maxbits=64: 20356 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 23 maxbits=80: 29039 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 29 31 maxbits=64: 18656 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 29 maxbits=80: 26791 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 31 maxbits=80: 26199 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 37 maxbits=80: 24737 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 41 maxbits=80: 23954 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 43 maxbits=80: 23604 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 17 47 maxbits=80: 22972 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 19 23 29 maxbits=64: 19915 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 19 23 31 maxbits=64: 19435 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 19 23 maxbits=80: 27819 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 19 29 31 maxbits=64: 17814 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 19 29 maxbits=80: 25661 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 19 31 maxbits=80: 25096 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 19 37 maxbits=80: 23695 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 19 41 maxbits=80: 22942 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 19 43 maxbits=80: 22614 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 19 47 maxbits=80: 22009 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 23 29 31 maxbits=64: 16510 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 23 29 maxbits=80: 23917 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 23 31 maxbits=80: 23387 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 23 37 maxbits=80: 22081 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 23 41 maxbits=80: 21383 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 23 43 maxbits=80: 21068 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 23 47 maxbits=80: 20502 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 29 31 maxbits=80: 21576 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 29 37 maxbits=80: 20366 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 29 41 maxbits=80: 19715 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 29 43 maxbits=80: 19430 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 29 47 maxbits=80: 18919 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 31 37 maxbits=80: 19918 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 31 41 maxbits=80: 19287 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 31 43 maxbits=80: 19005 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 31 47 maxbits=80: 18497 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 37 41 maxbits=80: 18210 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 37 43 maxbits=80: 17946 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 37 47 maxbits=80: 17462 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 41 43 maxbits=80: 17375 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 41 47 maxbits=80: 16911 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 43 47 maxbits=80: 16660 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 13 17 maxbits=56: 44234 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 13 19 maxbits=56: 42096 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 13 23 maxbits=56: 38783 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 13 maxbits=70: 101095 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 17 19 maxbits=56: 37106 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 17 23 maxbits=56: 34182 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 17 maxbits=70: 90071 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 19 23 maxbits=56: 32527 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 19 maxbits=64: 52123 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 23 maxbits=64: 48327 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 29 maxbits=64: 44301 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 31 maxbits=64: 43253 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 11 maxbits=96: 127653 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 13 17 19 maxbits=56: 34125 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 13 17 23 maxbits=56: 31432 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 13 17 maxbits=70: 83369 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 13 19 23 maxbits=56: 29908 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 13 19 maxbits=64: 48193 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 13 23 maxbits=64: 44681 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 13 29 maxbits=64: 40958 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 13 31 maxbits=64: 39977 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 13 maxbits=96: 118700 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 17 19 23 maxbits=56: 26352 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 17 19 maxbits=64: 42858 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 17 23 maxbits=64: 39730 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 17 29 maxbits=64: 36417 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 17 31 maxbits=64: 35555 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 17 maxbits=80: 49061 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 19 23 maxbits=64: 37947 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 19 29 maxbits=64: 34783 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 19 31 maxbits=64: 33948 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 19 maxbits=80: 46998 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 23 29 maxbits=64: 32238 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 23 31 maxbits=64: 31469 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 23 maxbits=80: 43801 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 29 31 maxbits=64: 28847 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 29 maxbits=80: 40414 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 31 maxbits=80: 39518 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 37 maxbits=80: 37315 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 41 maxbits=80: 36135 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 43 maxbits=80: 35610 volumes examined, 0 with >=2 minimal boxes
+primes: 2 5 7 47 maxbits=80: 34661 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 13 17 19 maxbits=56: 21183 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 13 17 23 maxbits=56: 19506 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 13 17 maxbits=70: 53393 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 13 19 23 maxbits=56: 18559 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 13 19 maxbits=64: 30705 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 13 23 maxbits=64: 28460 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 13 29 maxbits=64: 26084 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 13 31 maxbits=64: 25465 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 13 maxbits=96: 77665 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 17 19 23 maxbits=56: 16346 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 17 19 maxbits=64: 27296 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 17 23 maxbits=64: 25304 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 17 29 maxbits=64: 23190 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 17 31 maxbits=64: 22636 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 17 maxbits=80: 31920 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 19 23 maxbits=64: 24165 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 19 29 maxbits=64: 22148 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 19 31 maxbits=64: 21613 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 19 maxbits=80: 30576 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 23 29 maxbits=64: 20526 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 23 31 maxbits=64: 20036 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 23 maxbits=80: 28495 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 29 31 maxbits=64: 18360 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 29 maxbits=80: 26287 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 31 maxbits=80: 25704 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 37 maxbits=80: 24274 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 41 maxbits=80: 23503 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 43 maxbits=80: 23163 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 11 47 maxbits=80: 22544 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 17 19 23 maxbits=56: 15024 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 17 19 maxbits=64: 25234 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 17 23 maxbits=64: 23389 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 17 29 maxbits=64: 21435 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 17 31 maxbits=64: 20920 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 17 maxbits=80: 29646 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 19 23 maxbits=64: 22336 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 19 29 maxbits=64: 20471 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 19 31 maxbits=64: 19978 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 19 maxbits=80: 28395 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 23 29 maxbits=64: 18972 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 23 31 maxbits=64: 18517 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 23 maxbits=80: 26460 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 29 31 maxbits=64: 16968 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 29 maxbits=80: 24410 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 31 maxbits=80: 23871 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 37 maxbits=80: 22536 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 41 maxbits=80: 21828 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 43 maxbits=80: 21509 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 13 47 maxbits=80: 20929 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 19 23 maxbits=64: 19856 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 19 29 maxbits=64: 18198 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 19 31 maxbits=64: 17759 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 19 maxbits=80: 25435 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 23 29 maxbits=64: 16864 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 23 31 maxbits=64: 16457 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 23 maxbits=80: 23700 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 29 31 maxbits=64: 15079 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 29 maxbits=80: 21865 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 31 maxbits=80: 21382 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 37 maxbits=80: 20186 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 41 maxbits=80: 19539 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 43 maxbits=80: 19259 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 17 47 maxbits=80: 18747 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 19 23 29 maxbits=64: 16098 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 19 23 31 maxbits=64: 15706 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 19 23 maxbits=80: 22701 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 19 29 31 maxbits=64: 14396 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 19 29 maxbits=80: 20942 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 19 31 maxbits=80: 20473 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 19 37 maxbits=80: 19339 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 19 41 maxbits=80: 18723 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 19 43 maxbits=80: 18452 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 19 47 maxbits=80: 17959 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 23 29 31 maxbits=64: 13343 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 23 29 maxbits=80: 19521 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 23 31 maxbits=80: 19084 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 23 37 maxbits=80: 18017 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 23 41 maxbits=80: 17447 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 23 43 maxbits=80: 17188 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 23 47 maxbits=80: 16732 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 29 31 maxbits=80: 17599 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 29 37 maxbits=80: 16617 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 29 41 maxbits=80: 16089 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 29 43 maxbits=80: 15859 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 29 47 maxbits=80: 15434 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 31 37 maxbits=80: 16249 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 31 41 maxbits=80: 15738 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 31 43 maxbits=80: 15510 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 31 47 maxbits=80: 15094 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 37 41 maxbits=80: 14854 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 37 43 maxbits=80: 14647 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 37 47 maxbits=80: 14246 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 41 43 maxbits=80: 14173 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 41 47 maxbits=80: 13796 volumes examined, 0 with >=2 minimal boxes
+primes: 2 7 43 47 maxbits=80: 13593 volumes examined, 0 with >=2 minimal boxes
+primes: 23 29 31 37 maxbits=80: 1788 volumes examined, 0 with >=2 minimal boxes
+primes: 23 29 31 41 maxbits=80: 1724 volumes examined, 0 with >=2 minimal boxes
+primes: 23 29 31 43 maxbits=80: 1698 volumes examined, 0 with >=2 minimal boxes
+primes: 23 29 31 47 maxbits=80: 1653 volumes examined, 0 with >=2 minimal boxes
+primes: 23 29 37 41 maxbits=80: 1610 volumes examined, 0 with >=2 minimal boxes
+primes: 23 29 37 43 maxbits=80: 1589 volumes examined, 0 with >=2 minimal boxes
+primes: 23 29 37 47 maxbits=80: 1556 volumes examined, 0 with >=2 minimal boxes
+primes: 23 29 41 43 maxbits=80: 1548 volumes examined, 0 with >=2 minimal boxes
+primes: 23 29 41 47 maxbits=80: 1505 volumes examined, 0 with >=2 minimal boxes
+primes: 23 29 43 47 maxbits=80: 1482 volumes examined, 0 with >=2 minimal boxes
+primes: 23 31 37 41 maxbits=80: 1567 volumes examined, 0 with >=2 minimal boxes
+primes: 23 31 37 43 maxbits=80: 1548 volumes examined, 0 with >=2 minimal boxes
+primes: 23 31 37 47 maxbits=80: 1510 volumes examined, 0 with >=2 minimal boxes
+primes: 23 31 41 43 maxbits=80: 1511 volumes examined, 0 with >=2 minimal boxes
+primes: 23 31 41 47 maxbits=80: 1470 volumes examined, 0 with >=2 minimal boxes
+primes: 23 31 43 47 maxbits=80: 1449 volumes examined, 0 with >=2 minimal boxes
+primes: 23 37 41 43 maxbits=80: 1448 volumes examined, 0 with >=2 minimal boxes
+primes: 23 37 41 47 maxbits=80: 1400 volumes examined, 0 with >=2 minimal boxes
+primes: 23 37 43 47 maxbits=80: 1374 volumes examined, 0 with >=2 minimal boxes
+primes: 23 41 43 47 maxbits=80: 1320 volumes examined, 0 with >=2 minimal boxes
+primes: 29 31 37 41 maxbits=80: 1419 volumes examined, 0 with >=2 minimal boxes
+primes: 29 31 37 43 maxbits=80: 1410 volumes examined, 0 with >=2 minimal boxes
+primes: 29 31 37 47 maxbits=80: 1381 volumes examined, 0 with >=2 minimal boxes
+primes: 29 31 41 43 maxbits=80: 1388 volumes examined, 0 with >=2 minimal boxes
+primes: 29 31 41 47 maxbits=80: 1350 volumes examined, 0 with >=2 minimal boxes
+primes: 29 31 43 47 maxbits=80: 1333 volumes examined, 0 with >=2 minimal boxes
+primes: 29 37 41 43 maxbits=80: 1356 volumes examined, 0 with >=2 minimal boxes
+primes: 29 37 41 47 maxbits=80: 1302 volumes examined, 0 with >=2 minimal boxes
+primes: 29 37 43 47 maxbits=80: 1272 volumes examined, 0 with >=2 minimal boxes
+primes: 29 41 43 47 maxbits=80: 1207 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 17 19 23 maxbits=56: 7053 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 17 19 maxbits=64: 12201 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 17 23 maxbits=64: 11305 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 17 29 maxbits=64: 10358 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 17 31 maxbits=64: 10109 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 17 maxbits=80: 14668 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 19 23 maxbits=64: 10808 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 19 29 maxbits=64: 9896 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 19 31 maxbits=64: 9655 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 19 maxbits=80: 14050 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 23 29 maxbits=64: 9165 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 23 31 maxbits=64: 8948 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 23 maxbits=80: 13098 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 29 31 maxbits=64: 8192 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 29 maxbits=80: 12077 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 31 maxbits=80: 11808 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 37 maxbits=80: 11156 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 41 maxbits=80: 10801 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 43 maxbits=80: 10640 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 13 47 maxbits=80: 10359 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 19 23 maxbits=64: 9595 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 19 29 maxbits=64: 8789 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 19 31 maxbits=64: 8580 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 19 maxbits=80: 12584 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 23 29 maxbits=64: 8144 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 23 31 maxbits=64: 7951 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 23 maxbits=80: 11723 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 29 31 maxbits=64: 7284 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 29 maxbits=80: 10815 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 31 maxbits=80: 10577 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 37 maxbits=80: 9984 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 41 maxbits=80: 9666 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 43 maxbits=80: 9529 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 17 47 maxbits=80: 9273 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 19 23 29 maxbits=64: 7777 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 19 23 31 maxbits=64: 7594 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 19 23 maxbits=80: 11234 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 19 29 31 maxbits=64: 6954 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 19 29 maxbits=80: 10356 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 19 31 maxbits=80: 10129 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 19 37 maxbits=80: 9563 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 19 41 maxbits=80: 9262 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 19 43 maxbits=80: 9124 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 19 47 maxbits=80: 8882 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 23 29 31 maxbits=64: 6443 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 23 29 maxbits=80: 9651 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 23 31 maxbits=80: 9441 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 23 37 maxbits=80: 8914 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 23 41 maxbits=80: 8628 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 23 43 maxbits=80: 8505 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 23 47 maxbits=80: 8276 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 29 31 maxbits=80: 8706 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 29 37 maxbits=80: 8217 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 29 41 maxbits=80: 7960 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 29 43 maxbits=80: 7843 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 29 47 maxbits=80: 7635 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 31 37 maxbits=80: 8034 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 31 41 maxbits=80: 7784 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 31 43 maxbits=80: 7667 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 31 47 maxbits=80: 7463 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 37 41 maxbits=80: 7357 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 37 43 maxbits=80: 7247 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 37 47 maxbits=80: 7046 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 41 43 maxbits=80: 7009 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 41 47 maxbits=80: 6820 volumes examined, 0 with >=2 minimal boxes
+primes: 3 11 43 47 maxbits=80: 6720 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 19 23 maxbits=64: 8860 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 19 29 maxbits=64: 8121 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 19 31 maxbits=64: 7924 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 19 maxbits=80: 11684 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 23 29 maxbits=64: 7526 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 23 31 maxbits=64: 7346 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 23 maxbits=80: 10888 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 29 31 maxbits=64: 6732 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 29 maxbits=80: 10041 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 31 maxbits=80: 9822 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 37 maxbits=80: 9273 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 41 maxbits=80: 8982 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 43 maxbits=80: 8846 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 17 47 maxbits=80: 8612 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 19 23 29 maxbits=64: 7188 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 19 23 31 maxbits=64: 7014 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 19 23 maxbits=80: 10428 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 19 29 31 maxbits=64: 6427 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 19 29 maxbits=80: 9608 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 19 31 maxbits=80: 9398 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 19 37 maxbits=80: 8884 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 19 41 maxbits=80: 8589 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 19 43 maxbits=80: 8465 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 19 47 maxbits=80: 8253 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 23 29 31 maxbits=64: 5955 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 23 29 maxbits=80: 8963 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 23 31 maxbits=80: 8762 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 23 37 maxbits=80: 8274 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 23 41 maxbits=80: 8011 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 23 43 maxbits=80: 7895 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 23 47 maxbits=80: 7690 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 29 31 maxbits=80: 8082 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 29 37 maxbits=80: 7632 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 29 41 maxbits=80: 7389 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 29 43 maxbits=80: 7279 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 29 47 maxbits=80: 7089 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 31 37 maxbits=80: 7465 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 31 41 maxbits=80: 7223 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 31 43 maxbits=80: 7117 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 31 47 maxbits=80: 6924 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 37 41 maxbits=80: 6819 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 37 43 maxbits=80: 6722 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 37 47 maxbits=80: 6541 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 41 43 maxbits=80: 6507 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 41 47 maxbits=80: 6333 volumes examined, 0 with >=2 minimal boxes
+primes: 3 13 43 47 maxbits=80: 6241 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 19 23 29 maxbits=64: 6389 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 19 23 31 maxbits=64: 6237 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 19 23 maxbits=80: 9335 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 19 29 31 maxbits=64: 5711 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 19 29 maxbits=80: 8613 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 19 31 maxbits=80: 8425 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 19 37 maxbits=80: 7953 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 19 41 maxbits=80: 7699 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 19 43 maxbits=80: 7590 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 19 47 maxbits=80: 7384 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 23 29 31 maxbits=64: 5292 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 23 29 maxbits=80: 8026 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 23 31 maxbits=80: 7848 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 23 37 maxbits=80: 7418 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 23 41 maxbits=80: 7173 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 23 43 maxbits=80: 7077 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 23 47 maxbits=80: 6879 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 29 31 maxbits=80: 7240 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 29 37 maxbits=80: 6834 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 29 41 maxbits=80: 6616 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 29 43 maxbits=80: 6520 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 29 47 maxbits=80: 6350 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 31 37 maxbits=80: 6683 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 31 41 maxbits=80: 6471 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 31 43 maxbits=80: 6375 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 31 47 maxbits=80: 6205 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 37 41 maxbits=80: 6109 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 37 43 maxbits=80: 6026 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 37 47 maxbits=80: 5857 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 41 43 maxbits=80: 5821 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 41 47 maxbits=80: 5669 volumes examined, 0 with >=2 minimal boxes
+primes: 3 17 43 47 maxbits=80: 5588 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 23 29 31 maxbits=64: 5054 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 23 29 maxbits=80: 7687 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 23 31 maxbits=80: 7518 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 23 37 maxbits=80: 7093 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 23 41 maxbits=80: 6871 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 23 43 maxbits=80: 6768 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 23 47 maxbits=80: 6589 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 29 31 maxbits=80: 6934 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 29 37 maxbits=80: 6546 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 29 41 maxbits=80: 6340 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 29 43 maxbits=80: 6245 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 29 47 maxbits=80: 6078 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 31 37 maxbits=80: 6398 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 31 41 maxbits=80: 6198 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 31 43 maxbits=80: 6106 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 31 47 maxbits=80: 5941 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 37 41 maxbits=80: 5850 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 37 43 maxbits=80: 5762 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 37 47 maxbits=80: 5607 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 41 43 maxbits=80: 5579 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 41 47 maxbits=80: 5430 volumes examined, 0 with >=2 minimal boxes
+primes: 3 19 43 47 maxbits=80: 5351 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 29 31 maxbits=80: 6464 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 29 37 maxbits=80: 6098 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 29 41 maxbits=80: 5905 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 29 43 maxbits=80: 5819 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 29 47 maxbits=80: 5660 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 31 37 maxbits=80: 5956 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 31 41 maxbits=80: 5770 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 31 43 maxbits=80: 5683 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 31 47 maxbits=80: 5534 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 37 41 maxbits=80: 5450 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 37 43 maxbits=80: 5368 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 37 47 maxbits=80: 5222 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 41 43 maxbits=80: 5196 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 41 47 maxbits=80: 5057 volumes examined, 0 with >=2 minimal boxes
+primes: 3 23 43 47 maxbits=80: 4983 volumes examined, 0 with >=2 minimal boxes
+primes: 3 29 31 37 maxbits=80: 5491 volumes examined, 0 with >=2 minimal boxes
+primes: 3 29 31 41 maxbits=80: 5323 volumes examined, 0 with >=2 minimal boxes
+primes: 3 29 31 43 maxbits=80: 5242 volumes examined, 0 with >=2 minimal boxes
+primes: 3 29 31 47 maxbits=80: 5108 volumes examined, 0 with >=2 minimal boxes
+primes: 3 29 37 41 maxbits=80: 5028 volumes examined, 0 with >=2 minimal boxes
+primes: 3 29 37 43 maxbits=80: 4952 volumes examined, 0 with >=2 minimal boxes
+primes: 3 29 37 47 maxbits=80: 4818 volumes examined, 0 with >=2 minimal boxes
+primes: 3 29 41 43 maxbits=80: 4789 volumes examined, 0 with >=2 minimal boxes
+primes: 3 29 41 47 maxbits=80: 4660 volumes examined, 0 with >=2 minimal boxes
+primes: 3 29 43 47 maxbits=80: 4597 volumes examined, 0 with >=2 minimal boxes
+primes: 3 31 37 41 maxbits=80: 4919 volumes examined, 0 with >=2 minimal boxes
+primes: 3 31 37 43 maxbits=80: 4839 volumes examined, 0 with >=2 minimal boxes
+primes: 3 31 37 47 maxbits=80: 4715 volumes examined, 0 with >=2 minimal boxes
+primes: 3 31 41 43 maxbits=80: 4684 volumes examined, 0 with >=2 minimal boxes
+primes: 3 31 41 47 maxbits=80: 4562 volumes examined, 0 with >=2 minimal boxes
+primes: 3 31 43 47 maxbits=80: 4496 volumes examined, 0 with >=2 minimal boxes
+primes: 3 37 41 43 maxbits=80: 4418 volumes examined, 0 with >=2 minimal boxes
+primes: 3 37 41 47 maxbits=80: 4306 volumes examined, 0 with >=2 minimal boxes
+primes: 3 37 43 47 maxbits=80: 4244 volumes examined, 0 with >=2 minimal boxes
+primes: 3 41 43 47 maxbits=80: 4116 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 13 17 19 maxbits=56: 16066 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 13 17 23 maxbits=56: 14793 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 13 17 maxbits=70: 40578 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 13 19 23 maxbits=56: 14076 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 13 19 maxbits=64: 23321 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 13 23 maxbits=64: 21619 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 13 29 maxbits=64: 19818 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 13 31 maxbits=64: 19339 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 13 maxbits=96: 59121 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 17 19 23 maxbits=56: 12388 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 17 19 maxbits=64: 20735 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 17 23 maxbits=64: 19222 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 17 29 maxbits=64: 17617 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 17 31 maxbits=64: 17196 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 17 maxbits=80: 24286 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 19 23 maxbits=64: 18360 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 19 29 maxbits=64: 16825 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 19 31 maxbits=64: 16416 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 19 maxbits=80: 23266 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 23 29 maxbits=64: 15586 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 23 31 maxbits=64: 15216 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 23 maxbits=80: 21682 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 29 31 maxbits=64: 13941 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 29 maxbits=80: 19999 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 31 maxbits=80: 19561 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 37 maxbits=80: 18463 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 41 maxbits=80: 17878 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 43 maxbits=80: 17622 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 11 47 maxbits=80: 17149 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 17 19 23 maxbits=56: 11393 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 17 19 maxbits=64: 19165 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 17 23 maxbits=64: 17764 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 17 29 maxbits=64: 16288 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 17 31 maxbits=64: 15892 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 17 maxbits=80: 22552 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 19 23 maxbits=64: 16965 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 19 29 maxbits=64: 15552 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 19 31 maxbits=64: 15174 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 19 maxbits=80: 21598 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 23 29 maxbits=64: 14420 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 23 31 maxbits=64: 14069 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 23 maxbits=80: 20131 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 29 31 maxbits=64: 12894 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 29 maxbits=80: 18584 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 31 maxbits=80: 18160 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 37 maxbits=80: 17150 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 41 maxbits=80: 16604 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 43 maxbits=80: 16365 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 13 47 maxbits=80: 15929 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 19 23 maxbits=64: 15083 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 19 29 maxbits=64: 13823 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 19 31 maxbits=64: 13492 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 19 maxbits=80: 19351 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 23 29 maxbits=64: 12806 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 23 31 maxbits=64: 12505 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 23 maxbits=80: 18031 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 29 31 maxbits=64: 11452 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 29 maxbits=80: 16632 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 31 maxbits=80: 16268 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 37 maxbits=80: 15355 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 41 maxbits=80: 14871 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 43 maxbits=80: 14650 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 17 47 maxbits=80: 14258 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 19 23 29 maxbits=64: 12230 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 19 23 31 maxbits=64: 11938 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 19 23 maxbits=80: 17274 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 19 29 31 maxbits=64: 10936 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 19 29 maxbits=80: 15935 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 19 31 maxbits=80: 15582 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 19 37 maxbits=80: 14701 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 19 41 maxbits=80: 14246 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 19 43 maxbits=80: 14040 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 19 47 maxbits=80: 13660 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 23 29 31 maxbits=64: 10132 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 23 29 maxbits=80: 14845 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 23 31 maxbits=80: 14519 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 23 37 maxbits=80: 13714 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 23 41 maxbits=80: 13273 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 23 43 maxbits=80: 13085 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 23 47 maxbits=80: 12730 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 29 31 maxbits=80: 13389 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 29 37 maxbits=80: 12648 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 29 41 maxbits=80: 12241 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 29 43 maxbits=80: 12063 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 29 47 maxbits=80: 11735 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 31 37 maxbits=80: 12361 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 31 41 maxbits=80: 11968 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 31 43 maxbits=80: 11797 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 31 47 maxbits=80: 11478 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 37 41 maxbits=80: 11306 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 37 43 maxbits=80: 11141 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 37 47 maxbits=80: 10836 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 41 43 maxbits=80: 10793 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 41 47 maxbits=80: 10492 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 43 47 maxbits=80: 10338 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 13 17 maxbits=56: 26852 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 13 19 maxbits=56: 25551 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 13 23 maxbits=56: 23538 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 13 maxbits=70: 62298 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 17 19 maxbits=56: 22517 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 17 23 maxbits=56: 20742 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 17 maxbits=70: 55505 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 19 23 maxbits=56: 19735 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 19 maxbits=64: 32042 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 23 maxbits=64: 29693 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 29 maxbits=64: 27228 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 31 maxbits=64: 26575 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 11 maxbits=96: 79509 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 13 17 19 maxbits=56: 20707 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 13 17 23 maxbits=56: 19068 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 13 17 maxbits=70: 51369 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 13 19 23 maxbits=56: 18149 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 13 19 maxbits=64: 29619 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 13 23 maxbits=64: 27453 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 13 29 maxbits=64: 25174 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 13 31 maxbits=64: 24570 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 13 maxbits=96: 73924 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 17 19 23 maxbits=56: 15985 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 17 19 maxbits=64: 26336 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 17 23 maxbits=64: 24412 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 17 29 maxbits=64: 22377 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 17 31 maxbits=64: 21842 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 17 maxbits=80: 30469 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 19 23 maxbits=64: 23321 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 19 29 maxbits=64: 21371 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 19 31 maxbits=64: 20860 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 19 maxbits=80: 29186 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 23 29 maxbits=64: 19810 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 23 31 maxbits=64: 19333 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 23 maxbits=80: 27201 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 29 31 maxbits=64: 17719 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 29 maxbits=80: 25092 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 31 maxbits=80: 24539 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 37 maxbits=80: 23171 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 41 maxbits=80: 22436 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 43 maxbits=80: 22109 volumes examined, 0 with >=2 minimal boxes
+primes: 3 5 7 47 maxbits=80: 21516 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 13 17 19 maxbits=56: 12849 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 13 17 23 maxbits=56: 11827 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 13 17 maxbits=70: 32891 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 13 19 23 maxbits=56: 11253 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 13 19 maxbits=64: 18868 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 13 23 maxbits=64: 17488 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 13 29 maxbits=64: 16023 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 13 31 maxbits=64: 15639 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 13 maxbits=96: 48364 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 17 19 23 maxbits=56: 9914 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 17 19 maxbits=64: 16768 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 17 23 maxbits=64: 15546 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 17 29 maxbits=64: 14247 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 17 31 maxbits=64: 13906 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 17 maxbits=80: 19822 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 19 23 maxbits=64: 14846 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 19 29 maxbits=64: 13609 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 19 31 maxbits=64: 13271 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 19 maxbits=80: 18977 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 23 29 maxbits=64: 12607 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 23 31 maxbits=64: 12309 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 23 maxbits=80: 17694 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 29 31 maxbits=64: 11267 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 29 maxbits=80: 16320 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 31 maxbits=80: 15958 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 37 maxbits=80: 15073 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 41 maxbits=80: 14593 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 43 maxbits=80: 14380 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 11 47 maxbits=80: 13993 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 17 19 23 maxbits=56: 9108 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 17 19 maxbits=64: 15495 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 17 23 maxbits=64: 14368 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 17 29 maxbits=64: 13160 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 17 31 maxbits=64: 12852 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 17 maxbits=80: 18409 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 19 23 maxbits=64: 13716 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 19 29 maxbits=64: 12576 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 19 31 maxbits=64: 12271 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 19 maxbits=80: 17622 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 23 29 maxbits=64: 11649 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 23 31 maxbits=64: 11366 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 23 maxbits=80: 16431 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 29 31 maxbits=64: 10421 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 29 maxbits=80: 15153 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 31 maxbits=80: 14824 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 37 maxbits=80: 13995 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 41 maxbits=80: 13547 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 43 maxbits=80: 13349 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 13 47 maxbits=80: 12993 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 19 23 maxbits=64: 12195 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 19 29 maxbits=64: 11172 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 19 31 maxbits=64: 10903 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 19 maxbits=80: 15786 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 23 29 maxbits=64: 10357 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 23 31 maxbits=64: 10106 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 23 maxbits=80: 14714 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 29 31 maxbits=64: 9260 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 29 maxbits=80: 13570 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 31 maxbits=80: 13272 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 37 maxbits=80: 12532 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 41 maxbits=80: 12136 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 43 maxbits=80: 11957 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 17 47 maxbits=80: 11644 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 19 23 29 maxbits=64: 9891 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 19 23 31 maxbits=64: 9650 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 19 23 maxbits=80: 14097 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 19 29 31 maxbits=64: 8839 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 19 29 maxbits=80: 13001 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 19 31 maxbits=80: 12712 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 19 37 maxbits=80: 12003 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 19 41 maxbits=80: 11620 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 19 43 maxbits=80: 11450 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 19 47 maxbits=80: 11134 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 23 29 31 maxbits=64: 8189 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 23 29 maxbits=80: 12116 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 23 31 maxbits=80: 11844 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 23 37 maxbits=80: 11183 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 23 41 maxbits=80: 10829 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 23 43 maxbits=80: 10673 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 23 47 maxbits=80: 10384 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 29 31 maxbits=80: 10928 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 29 37 maxbits=80: 10316 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 29 41 maxbits=80: 9988 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 29 43 maxbits=80: 9844 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 29 47 maxbits=80: 9580 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 31 37 maxbits=80: 10089 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 31 41 maxbits=80: 9771 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 31 43 maxbits=80: 9625 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 31 47 maxbits=80: 9371 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 37 41 maxbits=80: 9223 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 37 43 maxbits=80: 9089 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 37 47 maxbits=80: 8847 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 41 43 maxbits=80: 8796 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 41 47 maxbits=80: 8568 volumes examined, 0 with >=2 minimal boxes
+primes: 3 7 43 47 maxbits=80: 8441 volumes examined, 0 with >=2 minimal boxes
+primes: 31 37 41 43 maxbits=80: 1342 volumes examined, 0 with >=2 minimal boxes
+primes: 31 37 41 47 maxbits=80: 1282 volumes examined, 0 with >=2 minimal boxes
+primes: 31 37 43 47 maxbits=80: 1248 volumes examined, 0 with >=2 minimal boxes
+primes: 31 41 43 47 maxbits=80: 1175 volumes examined, 0 with >=2 minimal boxes
+primes: 37 41 43 47 maxbits=80: 1051 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 17 19 23 maxbits=56: 4572 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 17 19 maxbits=64: 8048 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 17 23 maxbits=64: 7452 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 17 29 maxbits=64: 6835 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 17 31 maxbits=64: 6670 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 17 maxbits=80: 9812 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 19 23 maxbits=64: 7116 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 19 29 maxbits=64: 6524 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 19 31 maxbits=64: 6366 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 19 maxbits=80: 9397 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 23 29 maxbits=64: 6046 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 23 31 maxbits=64: 5898 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 23 maxbits=80: 8760 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 29 31 maxbits=64: 5402 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 29 maxbits=80: 8072 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 31 maxbits=80: 7900 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 37 maxbits=80: 7455 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 41 maxbits=80: 7219 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 43 maxbits=80: 7115 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 13 47 maxbits=80: 6926 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 19 23 maxbits=64: 6326 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 19 29 maxbits=64: 5792 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 19 31 maxbits=64: 5652 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 19 maxbits=80: 8415 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 23 29 maxbits=64: 5370 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 23 31 maxbits=64: 5243 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 23 maxbits=80: 7840 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 29 31 maxbits=64: 4804 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 29 maxbits=80: 7235 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 31 maxbits=80: 7071 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 37 maxbits=80: 6676 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 41 maxbits=80: 6464 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 43 maxbits=80: 6370 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 17 47 maxbits=80: 6200 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 19 23 29 maxbits=64: 5124 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 19 23 31 maxbits=64: 5003 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 19 23 maxbits=80: 7507 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 19 29 31 maxbits=64: 4583 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 19 29 maxbits=80: 6924 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 19 31 maxbits=80: 6774 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 19 37 maxbits=80: 6391 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 19 41 maxbits=80: 6191 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 19 43 maxbits=80: 6102 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 19 47 maxbits=80: 5934 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 23 29 31 maxbits=64: 4247 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 23 29 maxbits=80: 6455 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 23 31 maxbits=80: 6312 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 23 37 maxbits=80: 5954 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 23 41 maxbits=80: 5767 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 23 43 maxbits=80: 5684 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 23 47 maxbits=80: 5529 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 29 31 maxbits=80: 5825 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 29 37 maxbits=80: 5495 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 29 41 maxbits=80: 5321 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 29 43 maxbits=80: 5247 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 29 47 maxbits=80: 5100 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 31 37 maxbits=80: 5371 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 31 41 maxbits=80: 5204 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 31 43 maxbits=80: 5130 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 31 47 maxbits=80: 4988 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 37 41 maxbits=80: 4911 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 37 43 maxbits=80: 4839 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 37 47 maxbits=80: 4708 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 41 43 maxbits=80: 4687 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 41 47 maxbits=80: 4559 volumes examined, 0 with >=2 minimal boxes
+primes: 5 11 43 47 maxbits=80: 4493 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 19 23 maxbits=64: 5841 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 19 29 maxbits=64: 5353 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 19 31 maxbits=64: 5225 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 19 maxbits=80: 7815 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 23 29 maxbits=64: 4959 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 23 31 maxbits=64: 4844 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 23 maxbits=80: 7281 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 29 31 maxbits=64: 4435 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 29 maxbits=80: 6718 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 31 maxbits=80: 6567 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 37 maxbits=80: 6202 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 41 maxbits=80: 6005 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 43 maxbits=80: 5915 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 17 47 maxbits=80: 5758 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 19 23 29 maxbits=64: 4738 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 19 23 31 maxbits=64: 4618 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 19 23 maxbits=80: 6972 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 19 29 31 maxbits=64: 4234 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 19 29 maxbits=80: 6432 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 19 31 maxbits=80: 6289 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 19 37 maxbits=80: 5935 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 19 41 maxbits=80: 5748 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 19 43 maxbits=80: 5669 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 19 47 maxbits=80: 5520 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 23 29 31 maxbits=64: 3923 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 23 29 maxbits=80: 5993 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 23 31 maxbits=80: 5859 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 23 37 maxbits=80: 5530 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 23 41 maxbits=80: 5354 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 23 43 maxbits=80: 5279 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 23 47 maxbits=80: 5140 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 29 31 maxbits=80: 5411 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 29 37 maxbits=80: 5104 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 29 41 maxbits=80: 4942 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 29 43 maxbits=80: 4868 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 29 47 maxbits=80: 4741 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 31 37 maxbits=80: 4988 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 31 41 maxbits=80: 4830 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 31 43 maxbits=80: 4756 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 31 47 maxbits=80: 4634 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 37 41 maxbits=80: 4561 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 37 43 maxbits=80: 4495 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 37 47 maxbits=80: 4379 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 41 43 maxbits=80: 4347 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 41 47 maxbits=80: 4239 volumes examined, 0 with >=2 minimal boxes
+primes: 5 13 43 47 maxbits=80: 4179 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 19 23 29 maxbits=64: 4211 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 19 23 31 maxbits=64: 4110 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 19 23 maxbits=80: 6245 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 19 29 31 maxbits=64: 3765 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 19 29 maxbits=80: 5760 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 19 31 maxbits=80: 5632 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 19 37 maxbits=80: 5322 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 19 41 maxbits=80: 5148 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 19 43 maxbits=80: 5074 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 19 47 maxbits=80: 4938 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 23 29 31 maxbits=64: 3484 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 23 29 maxbits=80: 5368 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 23 31 maxbits=80: 5246 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 23 37 maxbits=80: 4955 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 23 41 maxbits=80: 4796 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 23 43 maxbits=80: 4728 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 23 47 maxbits=80: 4599 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 29 31 maxbits=80: 4844 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 29 37 maxbits=80: 4571 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 29 41 maxbits=80: 4422 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 29 43 maxbits=80: 4357 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 29 47 maxbits=80: 4242 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 31 37 maxbits=80: 4465 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 31 41 maxbits=80: 4324 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 31 43 maxbits=80: 4261 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 31 47 maxbits=80: 4152 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 37 41 maxbits=80: 4085 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 37 43 maxbits=80: 4025 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 37 47 maxbits=80: 3918 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 41 43 maxbits=80: 3895 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 41 47 maxbits=80: 3788 volumes examined, 0 with >=2 minimal boxes
+primes: 5 17 43 47 maxbits=80: 3733 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 23 29 31 maxbits=64: 3331 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 23 29 maxbits=80: 5139 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 23 31 maxbits=80: 5025 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 23 37 maxbits=80: 4740 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 23 41 maxbits=80: 4592 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 23 43 maxbits=80: 4527 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 23 47 maxbits=80: 4403 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 29 31 maxbits=80: 4640 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 29 37 maxbits=80: 4375 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 29 41 maxbits=80: 4238 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 29 43 maxbits=80: 4179 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 29 47 maxbits=80: 4061 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 31 37 maxbits=80: 4278 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 31 41 maxbits=80: 4142 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 31 43 maxbits=80: 4084 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 31 47 maxbits=80: 3970 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 37 41 maxbits=80: 3909 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 37 43 maxbits=80: 3854 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 37 47 maxbits=80: 3748 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 41 43 maxbits=80: 3731 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 41 47 maxbits=80: 3628 volumes examined, 0 with >=2 minimal boxes
+primes: 5 19 43 47 maxbits=80: 3578 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 29 31 maxbits=80: 4326 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 29 37 maxbits=80: 4076 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 29 41 maxbits=80: 3947 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 29 43 maxbits=80: 3890 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 29 47 maxbits=80: 3785 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 31 37 maxbits=80: 3984 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 31 41 maxbits=80: 3859 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 31 43 maxbits=80: 3803 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 31 47 maxbits=80: 3702 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 37 41 maxbits=80: 3642 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 37 43 maxbits=80: 3590 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 37 47 maxbits=80: 3491 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 41 43 maxbits=80: 3473 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 41 47 maxbits=80: 3383 volumes examined, 0 with >=2 minimal boxes
+primes: 5 23 43 47 maxbits=80: 3336 volumes examined, 0 with >=2 minimal boxes
+primes: 5 29 31 37 maxbits=80: 3671 volumes examined, 0 with >=2 minimal boxes
+primes: 5 29 31 41 maxbits=80: 3557 volumes examined, 0 with >=2 minimal boxes
+primes: 5 29 31 43 maxbits=80: 3505 volumes examined, 0 with >=2 minimal boxes
+primes: 5 29 31 47 maxbits=80: 3411 volumes examined, 0 with >=2 minimal boxes
+primes: 5 29 37 41 maxbits=80: 3358 volumes examined, 0 with >=2 minimal boxes
+primes: 5 29 37 43 maxbits=80: 3310 volumes examined, 0 with >=2 minimal boxes
+primes: 5 29 37 47 maxbits=80: 3219 volumes examined, 0 with >=2 minimal boxes
+primes: 5 29 41 43 maxbits=80: 3204 volumes examined, 0 with >=2 minimal boxes
+primes: 5 29 41 47 maxbits=80: 3120 volumes examined, 0 with >=2 minimal boxes
+primes: 5 29 43 47 maxbits=80: 3074 volumes examined, 0 with >=2 minimal boxes
+primes: 5 31 37 41 maxbits=80: 3283 volumes examined, 0 with >=2 minimal boxes
+primes: 5 31 37 43 maxbits=80: 3236 volumes examined, 0 with >=2 minimal boxes
+primes: 5 31 37 47 maxbits=80: 3148 volumes examined, 0 with >=2 minimal boxes
+primes: 5 31 41 43 maxbits=80: 3134 volumes examined, 0 with >=2 minimal boxes
+primes: 5 31 41 47 maxbits=80: 3047 volumes examined, 0 with >=2 minimal boxes
+primes: 5 31 43 47 maxbits=80: 3005 volumes examined, 0 with >=2 minimal boxes
+primes: 5 37 41 43 maxbits=80: 2961 volumes examined, 0 with >=2 minimal boxes
+primes: 5 37 41 47 maxbits=80: 2882 volumes examined, 0 with >=2 minimal boxes
+primes: 5 37 43 47 maxbits=80: 2841 volumes examined, 0 with >=2 minimal boxes
+primes: 5 41 43 47 maxbits=80: 2753 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 13 17 19 maxbits=56: 8337 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 13 17 23 maxbits=56: 7670 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 13 17 maxbits=70: 21771 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 13 19 23 maxbits=56: 7303 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 13 19 maxbits=64: 12446 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 13 23 maxbits=64: 11530 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 13 29 maxbits=64: 10574 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 13 31 maxbits=64: 10319 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 13 maxbits=96: 32474 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 17 19 23 maxbits=56: 6427 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 17 19 maxbits=64: 11064 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 17 23 maxbits=64: 10251 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 17 29 maxbits=64: 9398 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 17 31 maxbits=64: 9172 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 17 maxbits=80: 13258 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 19 23 maxbits=64: 9788 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 19 29 maxbits=64: 8973 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 19 31 maxbits=64: 8753 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 19 maxbits=80: 12700 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 23 29 maxbits=64: 8308 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 23 31 maxbits=64: 8113 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 23 maxbits=80: 11833 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 29 31 maxbits=64: 7435 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 29 maxbits=80: 10915 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 31 maxbits=80: 10674 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 37 maxbits=80: 10077 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 41 maxbits=80: 9757 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 43 maxbits=80: 9617 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 11 47 maxbits=80: 9356 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 17 19 23 maxbits=56: 5906 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 17 19 maxbits=64: 10227 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 17 23 maxbits=64: 9474 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 17 29 maxbits=64: 8680 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 17 31 maxbits=64: 8478 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 17 maxbits=80: 12311 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 19 23 maxbits=64: 9048 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 19 29 maxbits=64: 8289 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 19 31 maxbits=64: 8090 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 19 maxbits=80: 11796 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 23 29 maxbits=64: 7681 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 23 31 maxbits=64: 7498 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 23 maxbits=80: 10990 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 29 31 maxbits=64: 6871 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 29 maxbits=80: 10138 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 31 maxbits=80: 9908 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 37 maxbits=80: 9358 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 41 maxbits=80: 9059 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 43 maxbits=80: 8930 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 13 47 maxbits=80: 8695 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 19 23 maxbits=64: 8042 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 19 29 maxbits=64: 7365 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 19 31 maxbits=64: 7187 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 19 maxbits=80: 10566 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 23 29 maxbits=64: 6826 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 23 31 maxbits=64: 6663 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 23 maxbits=80: 9842 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 29 31 maxbits=64: 6105 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 29 maxbits=80: 9075 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 31 maxbits=80: 8876 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 37 maxbits=80: 8385 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 41 maxbits=80: 8118 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 43 maxbits=80: 7994 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 17 47 maxbits=80: 7781 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 19 23 29 maxbits=64: 6515 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 19 23 31 maxbits=64: 6359 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 19 23 maxbits=80: 9427 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 19 29 31 maxbits=64: 5829 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 19 29 maxbits=80: 8695 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 19 31 maxbits=80: 8498 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 19 37 maxbits=80: 8028 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 19 41 maxbits=80: 7771 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 19 43 maxbits=80: 7660 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 19 47 maxbits=80: 7457 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 23 29 31 maxbits=64: 5403 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 23 29 maxbits=80: 8105 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 23 31 maxbits=80: 7922 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 23 37 maxbits=80: 7478 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 23 41 maxbits=80: 7243 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 23 43 maxbits=80: 7136 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 23 47 maxbits=80: 6948 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 29 31 maxbits=80: 7307 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 29 37 maxbits=80: 6895 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 29 41 maxbits=80: 6681 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 29 43 maxbits=80: 6582 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 29 47 maxbits=80: 6408 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 31 37 maxbits=80: 6745 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 31 41 maxbits=80: 6531 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 31 43 maxbits=80: 6435 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 31 47 maxbits=80: 6265 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 37 41 maxbits=80: 6168 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 37 43 maxbits=80: 6075 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 37 47 maxbits=80: 5918 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 41 43 maxbits=80: 5874 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 41 47 maxbits=80: 5730 volumes examined, 0 with >=2 minimal boxes
+primes: 5 7 43 47 maxbits=80: 5652 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 17 19 23 maxbits=56: 3654 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 17 19 maxbits=64: 6504 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 17 23 maxbits=64: 6026 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 17 29 maxbits=64: 5518 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 17 31 maxbits=64: 5391 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 17 maxbits=80: 8008 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 19 23 maxbits=64: 5756 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 19 29 maxbits=64: 5272 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 19 31 maxbits=64: 5141 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 19 maxbits=80: 7667 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 23 29 maxbits=64: 4883 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 23 31 maxbits=64: 4770 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 23 maxbits=80: 7147 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 29 31 maxbits=64: 4365 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 29 maxbits=80: 6588 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 31 maxbits=80: 6447 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 37 maxbits=80: 6086 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 41 maxbits=80: 5887 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 43 maxbits=80: 5801 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 13 47 maxbits=80: 5645 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 19 23 maxbits=64: 5109 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 19 29 maxbits=64: 4682 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 19 31 maxbits=64: 4575 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 19 maxbits=80: 6864 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 23 29 maxbits=64: 4341 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 23 31 maxbits=64: 4222 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 23 maxbits=80: 6397 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 29 31 maxbits=64: 3881 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 29 maxbits=80: 5901 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 31 maxbits=80: 5769 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 37 maxbits=80: 5449 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 41 maxbits=80: 5272 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 43 maxbits=80: 5198 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 17 47 maxbits=80: 5058 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 19 23 29 maxbits=64: 4142 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 19 23 31 maxbits=64: 4043 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 19 23 maxbits=80: 6130 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 19 29 31 maxbits=64: 3712 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 19 29 maxbits=80: 5651 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 19 31 maxbits=80: 5522 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 19 37 maxbits=80: 5218 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 19 41 maxbits=80: 5050 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 19 43 maxbits=80: 4977 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 19 47 maxbits=80: 4841 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 23 29 31 maxbits=64: 3433 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 23 29 maxbits=80: 5267 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 23 31 maxbits=80: 5146 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 23 37 maxbits=80: 4863 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 23 41 maxbits=80: 4706 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 23 43 maxbits=80: 4638 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 23 47 maxbits=80: 4513 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 29 31 maxbits=80: 4746 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 29 37 maxbits=80: 4483 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 29 41 maxbits=80: 4339 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 29 43 maxbits=80: 4278 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 29 47 maxbits=80: 4175 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 31 37 maxbits=80: 4384 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 31 41 maxbits=80: 4245 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 31 43 maxbits=80: 4188 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 31 47 maxbits=80: 4067 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 37 41 maxbits=80: 4008 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 37 43 maxbits=80: 3950 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 37 47 maxbits=80: 3843 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 41 43 maxbits=80: 3822 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 41 47 maxbits=80: 3716 volumes examined, 0 with >=2 minimal boxes
+primes: 7 11 43 47 maxbits=80: 3662 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 19 23 maxbits=64: 4719 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 19 29 maxbits=64: 4324 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 19 31 maxbits=64: 4219 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 19 maxbits=80: 6376 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 23 29 maxbits=64: 4005 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 23 31 maxbits=64: 3906 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 23 maxbits=80: 5943 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 29 31 maxbits=64: 3584 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 29 maxbits=80: 5478 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 31 maxbits=80: 5358 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 37 maxbits=80: 5056 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 41 maxbits=80: 4884 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 43 maxbits=80: 4826 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 17 47 maxbits=80: 4694 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 19 23 29 maxbits=64: 3831 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 19 23 31 maxbits=64: 3733 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 19 23 maxbits=80: 5687 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 19 29 31 maxbits=64: 3422 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 19 29 maxbits=80: 5247 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 19 31 maxbits=80: 5129 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 19 37 maxbits=80: 4841 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 19 41 maxbits=80: 4690 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 19 43 maxbits=80: 4622 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 19 47 maxbits=80: 4499 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 23 29 31 maxbits=64: 3173 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 23 29 maxbits=80: 4889 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 23 31 maxbits=80: 4779 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 23 37 maxbits=80: 4514 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 23 41 maxbits=80: 4369 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 23 43 maxbits=80: 4304 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 23 47 maxbits=80: 4191 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 29 31 maxbits=80: 4407 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 29 37 maxbits=80: 4162 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 29 41 maxbits=80: 4023 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 29 43 maxbits=80: 3971 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 29 47 maxbits=80: 3862 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 31 37 maxbits=80: 4068 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 31 41 maxbits=80: 3942 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 31 43 maxbits=80: 3883 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 31 47 maxbits=80: 3772 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 37 41 maxbits=80: 3722 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 37 43 maxbits=80: 3665 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 37 47 maxbits=80: 3567 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 41 43 maxbits=80: 3544 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 41 47 maxbits=80: 3450 volumes examined, 0 with >=2 minimal boxes
+primes: 7 13 43 47 maxbits=80: 3403 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 19 23 29 maxbits=64: 3399 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 19 23 31 maxbits=64: 3318 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 19 23 maxbits=80: 5093 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 19 29 31 maxbits=64: 3043 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 19 29 maxbits=80: 4697 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 19 31 maxbits=80: 4592 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 19 37 maxbits=80: 4340 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 19 41 maxbits=80: 4201 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 19 43 maxbits=80: 4145 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 19 47 maxbits=80: 4039 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 23 29 31 maxbits=64: 2817 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 23 29 maxbits=80: 4376 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 23 31 maxbits=80: 4287 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 23 37 maxbits=80: 4042 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 23 41 maxbits=80: 3910 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 23 43 maxbits=80: 3857 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 23 47 maxbits=80: 3753 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 29 31 maxbits=80: 3948 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 29 37 maxbits=80: 3724 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 29 41 maxbits=80: 3620 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 29 43 maxbits=80: 3551 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 29 47 maxbits=80: 3461 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 31 37 maxbits=80: 3645 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 31 41 maxbits=80: 3527 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 31 43 maxbits=80: 3475 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 31 47 maxbits=80: 3384 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 37 41 maxbits=80: 3331 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 37 43 maxbits=80: 3278 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 37 47 maxbits=80: 3194 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 41 43 maxbits=80: 3164 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 41 47 maxbits=80: 3089 volumes examined, 0 with >=2 minimal boxes
+primes: 7 17 43 47 maxbits=80: 3055 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 23 29 31 maxbits=64: 2690 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 23 29 maxbits=80: 4191 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 23 31 maxbits=80: 4095 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 23 37 maxbits=80: 3869 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 23 41 maxbits=80: 3748 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 23 43 maxbits=80: 3690 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 23 47 maxbits=80: 3588 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 29 31 maxbits=80: 3778 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 29 37 maxbits=80: 3569 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 29 41 maxbits=80: 3455 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 29 43 maxbits=80: 3403 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 29 47 maxbits=80: 3308 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 31 37 maxbits=80: 3488 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 31 41 maxbits=80: 3376 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 31 43 maxbits=80: 3326 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 31 47 maxbits=80: 3237 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 37 41 maxbits=80: 3190 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 37 43 maxbits=80: 3142 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 37 47 maxbits=80: 3060 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 41 43 maxbits=80: 3040 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 41 47 maxbits=80: 2967 volumes examined, 0 with >=2 minimal boxes
+primes: 7 19 43 47 maxbits=80: 2931 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 29 31 maxbits=80: 3522 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 29 37 maxbits=80: 3324 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 29 41 maxbits=80: 3218 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 29 43 maxbits=80: 3171 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 29 47 maxbits=80: 3088 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 31 37 maxbits=80: 3248 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 31 41 maxbits=80: 3148 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 31 43 maxbits=80: 3098 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 31 47 maxbits=80: 3019 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 37 41 maxbits=80: 2971 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 37 43 maxbits=80: 2926 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 37 47 maxbits=80: 2853 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 41 43 maxbits=80: 2831 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 41 47 maxbits=80: 2762 volumes examined, 0 with >=2 minimal boxes
+primes: 7 23 43 47 maxbits=80: 2723 volumes examined, 0 with >=2 minimal boxes
+primes: 7 29 31 37 maxbits=80: 2998 volumes examined, 0 with >=2 minimal boxes
+primes: 7 29 31 41 maxbits=80: 2902 volumes examined, 0 with >=2 minimal boxes
+primes: 7 29 31 43 maxbits=80: 2859 volumes examined, 0 with >=2 minimal boxes
+primes: 7 29 31 47 maxbits=80: 2783 volumes examined, 0 with >=2 minimal boxes
+primes: 7 29 37 41 maxbits=80: 2738 volumes examined, 0 with >=2 minimal boxes
+primes: 7 29 37 43 maxbits=80: 2696 volumes examined, 0 with >=2 minimal boxes
+primes: 7 29 37 47 maxbits=80: 2633 volumes examined, 0 with >=2 minimal boxes
+primes: 7 29 41 43 maxbits=80: 2607 volumes examined, 0 with >=2 minimal boxes
+primes: 7 29 41 47 maxbits=80: 2548 volumes examined, 0 with >=2 minimal boxes
+primes: 7 29 43 47 maxbits=80: 2519 volumes examined, 0 with >=2 minimal boxes
+primes: 7 31 37 41 maxbits=80: 2679 volumes examined, 0 with >=2 minimal boxes
+primes: 7 31 37 43 maxbits=80: 2638 volumes examined, 0 with >=2 minimal boxes
+primes: 7 31 37 47 maxbits=80: 2570 volumes examined, 0 with >=2 minimal boxes
+primes: 7 31 41 43 maxbits=80: 2546 volumes examined, 0 with >=2 minimal boxes
+primes: 7 31 41 47 maxbits=80: 2494 volumes examined, 0 with >=2 minimal boxes
+primes: 7 31 43 47 maxbits=80: 2464 volumes examined, 0 with >=2 minimal boxes
+primes: 7 37 41 43 maxbits=80: 2399 volumes examined, 0 with >=2 minimal boxes
+primes: 7 37 41 47 maxbits=80: 2359 volumes examined, 0 with >=2 minimal boxes
+primes: 7 37 43 47 maxbits=80: 2337 volumes examined, 0 with >=2 minimal boxes
+primes: 7 41 43 47 maxbits=80: 2284 volumes examined, 0 with >=2 minimal boxes
+# ---- ties found
+TIE n=15604202692388310 = 2^1 3^1 5^1 7^3 11^1 13^10 F=189785303071 #min=2: (215306,230685,314171) (199927,273273,285610)
+TIE n=31675202790 = 2^1 3^1 5^1 7^3 11^1 23^4 F=30286837 #min=2: (2695,3174,3703) (2645,3381,3542)
+TIE n=3232819590 = 2^1 3^1 5^1 7^3 11^1 13^4 F=6644911 #min=2: (1274,1365,1859) (1183,1617,1690)
+TIE n=385392192345930 = 2^1 3^1 5^1 7^3 11^1 23^7 F=16021736773 #min=2: (61985,73002,85169) (60835,77763,81466)
+TIE n=7102504639230 = 2^1 3^1 5^1 7^3 11^1 13^7 F=1122989959 #min=2: (16562,17745,24167) (15379,21021,21970)

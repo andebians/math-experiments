@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provenance and timeline: Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes</title>
+</head>
+<body>
+<p><a href="index.html">Back to the experiment page</a></p>
+<h1>Provenance and discovery timeline</h1>
+<p>This file records how and when the result was obtained. It is derived from the raw session transcripts in <code>session-logs/</code> (timestamps as recorded by the client, UTC) and from file modification times. These are local records, not third-party timestamps.</p>
+<h2>Who did what</h2>
+<ul>
+<li><strong>AI system.</strong> All mathematics, code, Lean proofs and texts were produced by Claude Fable 5.2 (Anthropic; model identifier <code>claude-fable-5-2</code>), running as an autonomous agent in Claude Code (desktop app, Claude Agent SDK) at effort level "max". Every assistant record of the discovery session (<code>8b3c5603…</code>) carries this model identifier (checked with <code>tools/extract_timeline.py</code>).
+</li>
+<li><strong>Human operator.</strong> Supplied the task brief ("Mathematical Arbitrage — Autonomous Discovery Experiment": find a problem in google-deepmind/formal-conjectures whose actual difficulty is lower than its apparent difficulty and produce one verifiable original result), one status question, and on 2026-12-08 the brief for the audit and publication preparation and the instruction to publish the result in the Math Experiments archive. The operator contributed no mathematical input and did not check proofs.
+</li>
+<li><strong>Sub-agents.</strong> Thirteen helper instances were started by the main session (model identifiers read from their transcripts): nine instances of Claude Haiku 5.5 (<code>claude-haiku-5-5</code>) for fetching and summarising web pages; three instances of Claude Fable 5.2 for a separately written re-verification, a literature sweep and a mathematical referee pass on the manuscript; one instance of Claude Opus 5.5 (<code>claude-opus-5-5</code>) for an audit of the attributions in the manuscript. Their reports were treated as data and checked against primary sources before use.
+</li></ul>
+<h2>Fixed versions</h2>
+<table border="1" cellpadding="4">
+<tr><th>item</th><th>value</th></tr>
+<tr><td>target repository</td><td><code>google-deepmind/formal-conjectures</code></td></tr>
+<tr><td>commit</td><td><code>599cfdfc8758de33186b134b3da34563305b7e9c</code> (committed 2026-12-07T10:15:12Z)</td></tr>
+<tr><td>statement file</td><td><code>FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean</code>, sha256 <code>2f328778d00b9df53407d3bcd4a9143fd5b178c2799bf76f8e2195b385b40f01</code></td></tr>
+<tr><td>Lean toolchain</td><td><code>leanprover/lean4:v4.33.1</code></td></tr>
+<tr><td>Mathlib</td><td><code>0df444a360eaa60ab8c11dca51a86af692955474</code> (tag <code>v4.33.1</code>)</td></tr>
+<tr><td>machine</td><td>macOS 27.2.1, arm64</td></tr>
+</table>
+<h2>Timeline (UTC)</h2>
+<p>2026-12-07</p>
+<table border="1" cellpadding="4">
+<tr><th>time</th><th>event</th></tr>
+<tr><td>20:55:42</td><td>Session starts with the task brief.</td></tr>
+<tr><td>21:02:58</td><td><code>minimum_surface_box_unique</code> (arXiv:2602.02349) first appears in the list of candidate open statements.</td></tr>
+<tr><td>22:05:36</td><td>First own counterexamples from a search in exact tie families (among them the squarefree volume 271460668059909618443346).</td></tr>
+<tr><td>22:09:22</td><td>Web search finds Yu's Zenodo note and Smith's repository: the uniqueness question had already been refuted on 2026-11-29.</td></tr>
+<tr><td>22:10:47</td><td>formal-conjectures PR #8687 found (squarefree nine-prime counterexample by another author). From here on the disproof itself is treated as a rediscovery.</td></tr>
+<tr><td>22:17</td><td>Having read Yu's note, the system first pursues its third open question (volumes with four or five distinct prime factors); no example found.</td></tr>
+<tr><td>22:30</td><td>Start of the search for squarefree examples built from 3×3 matrices of primes.</td></tr>
+<tr><td>22:36:50</td><td>Script for rational lines on the tie hypersurface (<code>linefam.py</code>); 22:38:17 <code>findlines.py</code>. Stated aim: a line without local obstructions, so that Green–Tao–Ziegler applies.</td></tr>
+<tr><td>22:39:23</td><td>The line <code>M0 = [[1367,277,87],[107,1877,193],[238,61,2273]]</code>, <code>B = [[59,1,-1],[-1,65,1],[1,-1,71]]</code> appears in the search output (one of 40 obstruction-free lines). This is the family of the note.</td></tr>
+<tr><td>22:42:27</td><td>Search for prime points on the line (<code>primepts.c</code>).</td></tr>
+<tr><td>22:42:39</td><td>Smallest member <code>(s,u) = (282,-275)</code> verified by brute force (volume 436562491500608696898589560250102453026438043).</td></tr>
+<tr><td>22:43:17</td><td>Targeted novelty search for an infinite squarefree/primitive family (nothing found).</td></tr>
+<tr><td>22:43:24</td><td>Mostbauer's repository on dimension 4 found.</td></tr>
+<tr><td>22:47:20</td><td>Sturm-sequence certificate for global minimality on a cone (<code>certify_line.py</code>).</td></tr>
+<tr><td>22:53:30</td><td>Second small exceptional volume n1 = 31675202790 found.</td></tr>
+<tr><td>22:55:18</td><td>Exhaustive search program (<code>exhaustive3.c</code>); completed at 23:34:18 for all n ≤ 10^11 (400 chunks, 2 ties).</td></tr>
+<tr><td>23:13:01</td><td>Lean core file (<code>BoxFamilyCore.lean</code>, kernel computation <code>chk_all</code>).</td></tr>
+<tr><td>23:20:49</td><td>Lean bridge to the repository definitions (<code>exactly_two</code>); 23:24:55 <code>repo_statement_false</code>.</td></tr>
+<tr><td>23:27:47</td><td>Brute-force test of the lifting lemma (10352 cases); coefficient-sign certificate script copied to <code>code/</code>.</td></tr>
+<tr><td>23:36–23:38</td><td>German report <code>REPORT.md</code>; final Lean check run (<code>lean/check_output.txt</code>).</td></tr>
+</table>
+<p>2026-12-08</p>
+<table border="1" cellpadding="4">
+<tr><th>time</th><th>event</th></tr>
+<tr><td>05:18:59</td><td>Operator requests audit and publication preparation.</td></tr>
+<tr><td>05:28 ff.</td><td>Snapshot of the discovery state (this directory), hostile audit, stand-alone Python verifier, self-contained Lean package with strengthened statement <code>main_theorem</code>, literature sweep, manuscript.</td></tr>
+<tr><td>05:42:28</td><td>First clean rebuild of the Lean package (successful; one linter warning).</td></tr>
+<tr><td>06:11:46</td><td>Second clean rebuild on the final sources (successful, no warnings; comment-only changes in between).</td></tr>
+<tr><td>06:19</td><td>Attribution audit (Claude Opus 5.5) and mathematical referee pass (Claude Fable 5.2) on the manuscript started.</td></tr>
+<tr><td>about 06:35</td><td>The attribution audit shows that the dimension lift under T^k &gt; n, claimed as new in the draft, is implicit in Mostbauer's note. Confirmed from the sources; claim withdrawn, Section 6 rewritten.</td></tr>
+<tr><td>06:44:01</td><td>The TeX engine Tectonic 0.17.0 is installed on the machine with Homebrew (time from the Homebrew installation record). It was not installed by this session; until then no TeX engine was available and the manuscript had not been compiled.</td></tr>
+<tr><td>about 06:45</td><td>The operator instructs that the result be published in the Math Experiments archive (repository <code>andebians/math-experiments</code>).</td></tr>
+<tr><td>about 06:59</td><td>First compilation of the note with Tectonic.</td></tr>
+<tr><td>07:01:35</td><td>Report of the referee pass received: no fatal error; one false side remark in Section 8, imprecise references and statements in Section 5 and elsewhere (list in <code>audit.html</code>, Sections 2 and 5.2).</td></tr>
+<tr><td>07:01–07:09</td><td>Corrections to the note; the verifier is extended (48 checks; 49 with the list of members).</td></tr>
+<tr><td>07:10–07:12</td><td>Prior-art search repeated (GitHub, Zenodo, arXiv): no new item.</td></tr>
+<tr><td>07:17–07:28</td><td>Last corrections of the layout of the note; files arranged as in the other experiments of the archive (programs under <code>code/</code>); the coefficients of Proposition 4.3 written to a certificate file and checked; final compilation of the note (17 pages); the recheck and two of the search programs run once more, with unchanged results.</td></tr>
+<tr><td>about 07:30</td><td>Publication as experiment 002 of the Math Experiments archive.</td></tr>
+</table>
+<p>Other sessions of 2026-12-07 on the same project folder (<code>6232eff4…</code>, model <code>claude-opus-5-5</code>; <code>6835f674…</code>, model <code>claude-fable-5-2</code>) dealt with different targets; their transcripts are kept in <code>session-logs/</code> only because they are part of the same research log.</p>
+<h2>Snapshot contents</h2>
+<table border="1" cellpadding="4">
+<tr><th>file</th><th>content</th><th>sha256</th></tr>
+<tr><td><code>discovery-state-2026-12-08.tar.gz</code></td><td>the first report, <code>code/</code>, <code>data/</code>, <code>lean/</code> exactly as they were before the audit (local record, not published)</td><td><code>08d8e63a0e708e76b6d8a52c429cc1ad93148b1dbffb7510bb995e19f42fa9bd</code></td></tr>
+<tr><td><code>scratchpad-working-files-2026-12-08.tar.gz</code></td><td>raw working files of the session (search outputs, intermediate scripts; local record, not published)</td><td><code>96511314e99b8489a39d133a288a637cdd2333c686c1232208b369b7b12d13af</code></td></tr>
+<tr><td><code>session-logs/*.jsonl.gz</code></td><td>raw transcripts as of 2026-12-08 05:28 UTC (<strong>private</strong>, see below)</td><td>kept with the local record</td></tr>
+<tr><td><code>tools/extract_timeline.py</code></td><td>script that extracts the first occurrence of key strings from the transcripts</td><td>—</td></tr>
+</table>
+<p><strong>Privacy.</strong> <code>session-logs/</code> contains raw transcripts with account metadata and personal data of the operator. It is part of the local record only and is not included in any public release. The two archives are likewise kept locally; the published material contains the search programs and their outputs as separate files.</p>
+<hr>
+<p><a href="index.html">Back to the experiment page</a></p>
+</body>
+</html>

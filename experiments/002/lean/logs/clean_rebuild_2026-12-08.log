@@ -1,0 +1,449 @@
+== upstream sources from the git object store of <PROJECT>/formal-conjectures ==
+formal_conjectures at 599cfdfc8758de33186b134b3da34563305b7e9c, clean
+== dependency checkouts (revision and cleanliness verified) ==
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f clean
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 clean
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 clean
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e clean
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d clean
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118 clean
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 clean
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb clean
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 clean
+== environment ==
+2026-12-08T06:11:46Z
+Darwin arm64
+lean-toolchain: leanprover/lean4:v4.33.1
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== sources (sha256) ==
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+2e6ac8f0eaf90cf5125a106f755877fb468a6ae77b02e3f5a985ee7ff1c1534c  lakefile.toml
+19933ecd6d38febd473508804f473ff00689136a3f6200b9a564b0b70d12e8be  lake-manifest.json
+4a095520cbc2624d34df3f0d9a351e9e7ce540f9ddb490baaeaf97b1a53598b3  BoxFamily.lean
+ee9394d3ccaf0aeb02c5556c6b8437de531226a9df7e972ad2976ed5dac49a00  BoxFamily/Core.lean
+c2cf47b135f8679e4c286f539e8449ad8f07ab9beb6dec9d9ae0680fda2b0cd0  BoxFamily/Main.lean
+11f96afba5b6e6e4492882ce8518d5ba22e190055ab5152c449843bfe63dea96  BoxFamily/Audit.lean
+== scan for forbidden constructs ==
+scanned 4 file(s): no forbidden constructs
+== pinned dependencies actually used ==
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+formal_conjectures 599cfdfc8758de33186b134b3da34563305b7e9c
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+upstream statement file sha256:
+2f328778d00b9df53407d3bcd4a9143fd5b178c2799bf76f8e2195b385b40f01  .lake/packages/formal_conjectures/FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean
+== build (lake build) ==
+✔ [8706/8725] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (4.6s)
+✔ [8707/8725] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (4.5s)
+✔ [8708/8728] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (5.2s)
+✔ [8709/8728] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (5.2s)
+✔ [8710/8728] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (5.2s)
+✔ [8711/8728] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (5.2s)
+✔ [8712/8729] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (5.4s)
+✔ [8713/8730] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (5.6s)
+✔ [8714/8730] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (5.5s)
+✔ [8715/8736] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (5.7s)
+✔ [8716/8736] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (5.6s)
+✔ [8717/8736] Built FormalConjecturesForMathlib.Algebra.Powerfree (5.1s)
+✔ [8718/8737] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (6.0s)
+✔ [8719/8738] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (1.6s)
+✔ [8720/8738] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (2.4s)
+✔ [8721/8741] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (7.0s)
+✔ [8722/8742] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (2.8s)
+✔ [8723/8743] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (4.0s)
+✔ [8724/8744] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (5.1s)
+✔ [8725/8745] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (5.1s)
+✔ [8726/8747] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (4.6s)
+✔ [8727/8747] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (4.5s)
+✔ [8728/8748] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (5.2s)
+✔ [8729/8749] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (2.9s)
+✔ [8730/8749] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (5.3s)
+✔ [8731/8749] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (2.9s)
+✔ [8732/8749] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (5.4s)
+✔ [8733/8752] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (5.9s)
+✔ [8734/8752] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (5.7s)
+✔ [8735/8753] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (4.1s)
+✔ [8736/8754] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (1.0s)
+✔ [8737/8755] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (2.0s)
+✔ [8738/8756] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (3.9s)
+✔ [8739/8756] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (3.8s)
+✔ [8740/8759] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (3.7s)
+✔ [8741/8759] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (4.3s)
+✔ [8742/8762] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (4.6s)
+✔ [8743/8762] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (3.9s)
+✔ [8744/8762] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (1.0s)
+✔ [8745/8763] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (1.4s)
+✔ [8746/8767] Built FormalConjecturesForMathlib.Analysis.HasGaps (4.9s)
+✔ [8747/8767] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (5.4s)
+✔ [8748/8768] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (5.3s)
+✔ [8749/8769] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (5.1s)
+✔ [8750/8770] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (5.6s)
+✔ [8751/8772] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (2.2s)
+✔ [8752/8773] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (1.6s)
+✔ [8753/8774] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (2.3s)
+✔ [8754/8774] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (2.1s)
+✔ [8755/8777] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (2.3s)
+✔ [8756/8780] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (2.5s)
+✔ [8757/8780] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (2.4s)
+✔ [8758/8781] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (2.7s)
+✔ [8759/8782] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (2.0s)
+✔ [8760/8782] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (2.8s)
+✔ [8761/8783] Built FormalConjecturesForMathlib.Combinatorics.Roommates (2.5s)
+✔ [8762/8783] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (2.4s)
+✔ [8763/8784] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (3.5s)
+✔ [8764/8785] Built FormalConjecturesForMathlib.Data.Set.Triplewise (2.5s)
+✔ [8765/8785] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (1.9s)
+✔ [8766/8786] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (3.0s)
+✔ [8767/8787] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (1.7s)
+✔ [8768/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (1.4s)
+✔ [8769/8789] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (4.7s)
+✔ [8770/8790] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (2.5s)
+✔ [8771/8791] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (1.7s)
+✔ [8772/8791] Built FormalConjecturesForMathlib.Combinatorics.Basic (5.6s)
+✔ [8773/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (1.8s)
+✔ [8774/8791] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.9s)
+✔ [8775/8792] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (2.0s)
+✔ [8776/8794] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (2.4s)
+✔ [8777/8795] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (10s)
+✔ [8778/8795] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (2.5s)
+✔ [8779/8795] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (2.6s)
+✔ [8780/8797] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (2.5s)
+✔ [8781/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (2.5s)
+✔ [8782/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (2.9s)
+✔ [8783/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (2.8s)
+✔ [8784/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (2.9s)
+✔ [8785/8802] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (3.5s)
+✔ [8786/8803] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (2.2s)
+✔ [8787/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (2.0s)
+✔ [8788/8806] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (1.8s)
+✔ [8789/8806] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (1.7s)
+✔ [8790/8806] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (2.6s)
+✔ [8791/8808] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (1.8s)
+✔ [8792/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (1.9s)
+✔ [8793/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (2.5s)
+✔ [8794/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (2.1s)
+✔ [8795/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (2.3s)
+✔ [8796/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (2.7s)
+✔ [8797/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (2.6s)
+✔ [8798/8817] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (3.3s)
+✔ [8799/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (3.8s)
+✔ [8800/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (3.2s)
+✔ [8801/8819] Built FormalConjecturesForMathlib.Data.Finset.Card (3.1s)
+✔ [8802/8820] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (3.6s)
+✔ [8803/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (4.1s)
+✔ [8804/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (3.8s)
+✔ [8805/8823] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (3.8s)
+✔ [8806/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (2.3s)
+✔ [8807/8825] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (3.1s)
+✔ [8808/8825] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (2.8s)
+✔ [8809/8825] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (2.4s)
+✔ [8810/8826] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (1.7s)
+✔ [8811/8826] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (1.7s)
+✔ [8812/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (1.8s)
+✔ [8813/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (4.1s)
+✔ [8814/8831] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (1.0s)
+✔ [8815/8832] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (2.5s)
+✔ [8816/8835] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (2.2s)
+✔ [8817/8835] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (2.2s)
+✔ [8818/8836] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (2.6s)
+✔ [8819/8838] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (2.5s)
+✔ [8820/8838] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (2.5s)
+✔ [8821/8842] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (3.0s)
+✔ [8822/8844] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (2.0s)
+✔ [8823/8844] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (2.5s)
+✔ [8824/8845] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (3.2s)
+✔ [8825/8846] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (2.4s)
+✔ [8826/8847] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (1.0s)
+✔ [8827/8848] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (2.0s)
+✔ [8828/8849] Built FormalConjecturesForMathlib.Geometry.Euclidean (3.4s)
+✔ [8829/8850] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (3.0s)
+✔ [8830/8850] Built FormalConjecturesForMathlib.Data.Bool.Basic (1.2s)
+✔ [8831/8852] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (2.2s)
+✔ [8832/8852] Built FormalConjecturesForMathlib.Computability.DFA (1.9s)
+✔ [8833/8852] Built FormalConjecturesForMathlib.Computability.Primrec (1.8s)
+✔ [8834/8853] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (1.3s)
+✔ [8835/8856] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (3.5s)
+✔ [8836/8856] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (2.1s)
+✔ [8837/8856] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (1.3s)
+✔ [8838/8856] Built FormalConjecturesForMathlib.Data.Finset.Powerset (2.1s)
+✔ [8839/8857] Built FormalConjecturesForMathlib.Data.Finset.Prod (2.2s)
+✔ [8840/8857] Built FormalConjecturesForMathlib.Data.Nat.Init (1.2s)
+✔ [8841/8858] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (2.2s)
+✔ [8842/8860] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (2.2s)
+✔ [8843/8860] Built FormalConjecturesForMathlib.Data.Nat.Full (2.3s)
+✔ [8844/8861] Built FormalConjecturesForMathlib.Computability.Complexity (2.3s)
+✔ [8845/8861] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (2.2s)
+✔ [8846/8863] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (2.9s)
+✔ [8847/8866] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (2.4s)
+✔ [8848/8866] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (2.3s)
+✔ [8849/8867] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (2.5s)
+✔ [8850/8868] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (2.5s)
+✔ [8851/8869] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (2.9s)
+✔ [8852/8870] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (2.9s)
+✔ [8853/8870] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (4.0s)
+✔ [8854/8871] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (2.5s)
+✔ [8855/8873] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (3.9s)
+✔ [8856/8873] Built FormalConjecturesForMathlib.Data.Real.NearestInt (2.7s)
+✔ [8857/8877] Built FormalConjecturesForMathlib.Data.Set.Interval (2.3s)
+✔ [8858/8879] Built FormalConjecturesForMathlib.Data.Real.Constants (3.5s)
+✔ [8859/8879] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (2.2s)
+✔ [8860/8881] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (2.4s)
+✔ [8861/8881] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (2.4s)
+✔ [8862/8882] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (1.8s)
+✔ [8863/8883] Built FormalConjecturesForMathlib.Data.ZMod.Fp (1.0s)
+✔ [8864/8884] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (3.8s)
+✔ [8865/8885] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (2.4s)
+✔ [8866/8886] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (2.2s)
+✔ [8867/8887] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (2.2s)
+✔ [8868/8888] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (2.5s)
+✔ [8869/8888] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (2.8s)
+✔ [8870/8889] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (3.1s)
+✔ [8871/8889] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (2.0s)
+✔ [8872/8890] Built FormalConjecturesForMathlib.Geometry.Metric (3.6s)
+✔ [8873/8890] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (3.0s)
+✔ [8874/8891] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (2.7s)
+✔ [8875/8891] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (2.6s)
+✔ [8876/8893] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (2.5s)
+✔ [8877/8896] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (4.4s)
+✔ [8878/8896] Built FormalConjecturesForMathlib.Geometry.«3d» (4.1s)
+✔ [8879/8896] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (2.3s)
+✔ [8880/8898] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (2.5s)
+✔ [8881/8898] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (2.3s)
+✔ [8882/8901] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (685ms)
+✔ [8883/8903] Built FormalConjecturesForMathlib.Data.Set.Density (5.2s)
+✔ [8884/8904] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (2.3s)
+✔ [8885/8905] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (2.1s)
+✔ [8886/8905] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (2.0s)
+✔ [8887/8906] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (2.0s)
+✔ [8888/8907] Built FormalConjecturesForMathlib.GroupTheory.Torsion (2.2s)
+✔ [8889/8908] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (2.2s)
+✔ [8890/8908] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (1.6s)
+✔ [8891/8910] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (2.0s)
+✔ [8892/8912] Built FormalConjecturesForMathlib.ModelTheory.Encoding (2.4s)
+✔ [8893/8912] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (2.7s)
+✔ [8894/8912] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (2.8s)
+✔ [8895/8914] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (3.5s)
+✔ [8896/8915] Built FormalConjecturesForMathlib.Geometry.«2d» (4.2s)
+✔ [8897/8916] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (2.3s)
+✔ [8898/8917] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (2.1s)
+✔ [8899/8918] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (2.5s)
+✔ [8900/8919] Built FormalConjecturesForMathlib.NumberTheory.Amicable (2.0s)
+✔ [8901/8920] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (2.2s)
+✔ [8902/8920] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (9.2s)
+✔ [8903/8923] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (1.0s)
+✔ [8904/8923] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (2.4s)
+✔ [8905/8924] Built FormalConjecturesForMathlib.ModelTheory.Decidability (2.3s)
+✔ [8906/8924] Built FormalConjecturesForMathlib.ModelTheory.Real (2.5s)
+✔ [8907/8926] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (2.8s)
+✔ [8908/8926] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (2.6s)
+✔ [8909/8927] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (2.7s)
+✔ [8910/8928] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (2.7s)
+✔ [8911/8930] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (3.1s)
+✔ [8912/8930] Built FormalConjecturesForMathlib.NumberTheory.Divisors (2.7s)
+✔ [8913/8931] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (2.8s)
+✔ [8914/8932] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (2.6s)
+✔ [8915/8933] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (2.9s)
+✔ [8916/8934] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (3.6s)
+✔ [8917/8935] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (5.2s)
+✔ [8918/8936] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (2.4s)
+✔ [8919/8937] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (2.0s)
+✔ [8920/8938] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (2.0s)
+✔ [8921/8939] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (1.2s)
+✔ [8922/8940] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (2.7s)
+✔ [8923/8942] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (2.1s)
+✔ [8924/8942] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (2.1s)
+✔ [8925/8943] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (6.9s)
+✔ [8926/8944] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (1.8s)
+✔ [8927/8945] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (6.8s)
+✔ [8928/8945] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (3.0s)
+✔ [8929/8948] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (2.3s)
+✔ [8930/8948] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (2.3s)
+✔ [8931/8948] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (1.8s)
+✔ [8932/8950] Built FormalConjecturesForMathlib.NumberTheory.Primitive (2.3s)
+✔ [8933/8950] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (1.9s)
+✔ [8934/8952] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (2.2s)
+✔ [8935/8955] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (2.4s)
+✔ [8936/8957] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (3.0s)
+✔ [8937/8958] Built FormalConjecturesForMathlib.Order.Bounds.Basic (2.3s)
+✔ [8938/8960] Built FormalConjecturesForMathlib.Order.Nat (2.2s)
+✔ [8939/8962] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (3.9s)
+✔ [8940/8962] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (2.7s)
+✔ [8941/8963] Built FormalConjecturesForMathlib.Order.Unimodular (2.6s)
+✔ [8942/8964] Built FormalConjecturesForMathlib.Probability.FiniteMethod (2.7s)
+✔ [8943/8965] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (3.8s)
+✔ [8944/8965] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (1.0s)
+✔ [8945/8966] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (3.1s)
+✔ [8946/8966] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (3.2s)
+✔ [8947/8967] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (3.3s)
+✔ [8948/8968] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (2.6s)
+✔ [8949/8968] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (2.0s)
+✔ [8950/8968] Built FormalConjecturesForMathlib.Tactic.Linter.Term (879ms)
+✔ [8951/8970] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (2.5s)
+✔ [8952/8971] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (2.2s)
+✔ [8953/8972] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (2.1s)
+✔ [8954/8974] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (2.1s)
+✔ [8955/8974] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (1.9s)
+✔ [8956/8974] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (2.1s)
+✔ [8957/8974] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (3.1s)
+✔ [8958/8977] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (1.7s)
+✔ [8959/8981] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (3.0s)
+✔ [8960/8984] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (2.6s)
+✔ [8961/8984] Built FormalConjecturesForMathlib.Topology.Discrete (2.7s)
+✔ [8962/8985] Built FormalConjecturesUtil.Linters.CopyrightLinter (543ms)
+✔ [8963/8986] Built FormalConjecturesForMathlib.Topology.GDelta (2.7s)
+✔ [8965/8993] Built FormalConjecturesForMathlib.Topology.Homogeneous (2.7s)
+✔ [8966/8993] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (3.2s)
+✔ [8967/8993] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (2.8s)
+✔ [8968/8993] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (656ms)
+✔ [8969/8993] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (3.6s)
+✔ [8970/8993] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (2.8s)
+✔ [8971/8993] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (2.9s)
+✔ [8972/8993] Built FormalConjecturesUtil.Attributes.AMS (2.5s)
+✔ [8973/8993] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (2.7s)
+✔ [8974/8993] Built FormalConjecturesUtil.Linters.ImportLinter (916ms)
+✔ [8975/8993] Built FormalConjecturesUtil.Linters.NamespaceLinter (654ms)
+✔ [8976/8993] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (1.0s)
+✔ [8977/8993] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (955ms)
+✔ [8978/8993] Built FormalConjecturesUtil.Linters.StubLinter (597ms)
+✔ [8979/8993] Built BoxFamily.Core (58s)
+✔ [8980/8993] Built FormalConjecturesUtil.Attributes.Basic (1.6s)
+✔ [8981/8993] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (10s)
+✔ [8982/8993] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (1.3s)
+✔ [8983/8993] Built FormalConjecturesUtil.Linters.AMSLinter (1.5s)
+✔ [8984/8993] Built FormalConjecturesUtil.Linters.CategoryLinter (1.5s)
+✔ [8985/8993] Built FormalConjecturesUtil.Linters.FormalProofLinter (1.5s)
+✔ [8986/8993] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (2.8s)
+✔ [8987/8993] Built FormalConjecturesForMathlib (2.5s)
+✔ [8988/8993] Built FormalConjecturesUtil (2.6s)
+✔ [8989/8993] Built FormalConjectures.Arxiv.«2602.02349».IntegralBoxUniqueness (3.1s)
+✔ [8990/8993] Built BoxFamily.Main (18s)
+ℹ [8991/8993] Built BoxFamily.Audit (3.8s)
+info: BoxFamily/Audit.lean:12:0: 'BoxFamily.chk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:13:0: 'BoxFamily.minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:14:0: 'BoxFamily.special_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:15:0: 'BoxFamily.exactly_two_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:16:0: 'BoxFamily.exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:17:0: 'BoxFamily.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:18:0: 'BoxFamily.not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:19:0: 'BoxFamily.vol_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:20:0: 'BoxFamily.not_unique_282' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:21:0: 'BoxFamily.minimum_surface_box_unique_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:22:0: 'BoxFamily.repo_statement_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:25:0: @BoxFamily.main_theorem : ∀ {s u : ℤ},
+  1 ≤ s →
+    -494 * s ≤ 100 * u →
+      100 * u ≤ 96 * s →
+        ∀ {p11 p12 p13 p21 p22 p23 p31 p32 p33 : ℕ},
+          ↑p11 = 1367 * s + 59 * u →
+            ↑p12 = 277 * s + u →
+              ↑p13 = 87 * s - u →
+                ↑p21 = 107 * s - u →
+                  ↑p22 = 1877 * s + 65 * u →
+                    ↑p23 = 193 * s + u →
+                      ↑p31 = 238 * s + u →
+                        ↑p32 = 61 * s - u →
+                          ↑p33 = 2273 * s + 71 * u →
+                            Nat.Prime p11 →
+                              Nat.Prime p12 →
+                                Nat.Prime p13 →
+                                  Nat.Prime p21 →
+                                    Nat.Prime p22 →
+                                      Nat.Prime p23 →
+                                        Nat.Prime p31 →
+                                          Nat.Prime p32 →
+                                            Nat.Prime p33 →
+                                              Squarefree (p11 * p12 * p13 * p21 * p22 * p23 * p31 * p32 * p33) ∧
+                                                ∃ dR dC,
+                                                  dR ≠ dC ∧
+                                                    BoxFamily.Perm3 (↑(dR 0)) (↑(dR 1)) (↑(dR 2)) (p11 * p12 * p13)
+                                                        (p21 * p22 * p23) (p31 * p32 * p33) ∧
+                                                      BoxFamily.Perm3 (↑(dC 0)) (↑(dC 1)) (↑(dC 2)) (p11 * p21 * p31)
+                                                          (p12 * p22 * p32) (p13 * p23 * p33) ∧
+                                                        ∀
+                                                          (d :
+                                                            Arxiv.«2602.02349».SideTuple
+                                                              (p11 * p12 * p13 * p21 * p22 * p23 * p31 * p32 * p33) 3),
+                                                          Arxiv.«2602.02349».IsMinimizer d ↔ d = dR ∨ d = dC
+info: BoxFamily/Audit.lean:26:0: @BoxFamily.exactly_two : ∀ {s u : ℤ},
+  1 ≤ s →
+    -494 * s ≤ 100 * u →
+      100 * u ≤ 96 * s →
+        (∀ p ∈ BoxFamily.vals s u BoxFamily.forms, Nat.Prime p) →
+          ∃ dR dC,
+            dR ≠ dC ∧
+              ∀ (d : Arxiv.«2602.02349».SideTuple (BoxFamily.vol s u) 3),
+                Arxiv.«2602.02349».IsMinimizer d ↔ d = dR ∨ d = dC
+info: BoxFamily/Audit.lean:27:0: BoxFamily.repo_statement_false : ¬∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), 2 ≤ k → ∃! d, Arxiv.«2602.02349».IsMinimizer d
+✔ [8992/8993] Built BoxFamily (3.6s)
+Build completed successfully (8993 jobs).
+== axioms and statements (rebuild of BoxFamily.Audit to show its output) ==
+'BoxFamily.chk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.special_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.exactly_two_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.vol_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.not_unique_282' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.minimum_surface_box_unique_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.repo_statement_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BoxFamily.main_theorem : ∀ {s u : ℤ},
+  1 ≤ s →
+    -494 * s ≤ 100 * u →
+      100 * u ≤ 96 * s →
+        ∀ {p11 p12 p13 p21 p22 p23 p31 p32 p33 : ℕ},
+          ↑p11 = 1367 * s + 59 * u →
+            ↑p12 = 277 * s + u →
+              ↑p13 = 87 * s - u →
+                ↑p21 = 107 * s - u →
+                  ↑p22 = 1877 * s + 65 * u →
+                    ↑p23 = 193 * s + u →
+                      ↑p31 = 238 * s + u →
+                        ↑p32 = 61 * s - u →
+                          ↑p33 = 2273 * s + 71 * u →
+                            Nat.Prime p11 →
+                              Nat.Prime p12 →
+                                Nat.Prime p13 →
+                                  Nat.Prime p21 →
+                                    Nat.Prime p22 →
+                                      Nat.Prime p23 →
+                                        Nat.Prime p31 →
+                                          Nat.Prime p32 →
+                                            Nat.Prime p33 →
+                                              Squarefree (p11 * p12 * p13 * p21 * p22 * p23 * p31 * p32 * p33) ∧
+                                                ∃ dR dC,
+                                                  dR ≠ dC ∧
+                                                    BoxFamily.Perm3 (↑(dR 0)) (↑(dR 1)) (↑(dR 2)) (p11 * p12 * p13)
+                                                        (p21 * p22 * p23) (p31 * p32 * p33) ∧
+                                                      BoxFamily.Perm3 (↑(dC 0)) (↑(dC 1)) (↑(dC 2)) (p11 * p21 * p31)
+                                                          (p12 * p22 * p32) (p13 * p23 * p33) ∧
+                                                        ∀
+                                                          (d :
+                                                            Arxiv.«2602.02349».SideTuple
+                                                              (p11 * p12 * p13 * p21 * p22 * p23 * p31 * p32 * p33) 3),
+                                                          Arxiv.«2602.02349».IsMinimizer d ↔ d = dR ∨ d = dC
+@BoxFamily.exactly_two : ∀ {s u : ℤ},
+  1 ≤ s →
+    -494 * s ≤ 100 * u →
+      100 * u ≤ 96 * s →
+        (∀ p ∈ BoxFamily.vals s u BoxFamily.forms, Nat.Prime p) →
+          ∃ dR dC,
+            dR ≠ dC ∧
+              ∀ (d : Arxiv.«2602.02349».SideTuple (BoxFamily.vol s u) 3),
+                Arxiv.«2602.02349».IsMinimizer d ↔ d = dR ∨ d = dC
+BoxFamily.repo_statement_false : ¬∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), 2 ≤ k → ∃! d, Arxiv.«2602.02349».IsMinimizer d
+== kernel replay of the compiled modules (leanchecker) ==
+leanchecker: OK
+== done: all checks passed ==
+real 162.47
+user 375.11
+sys 455.91
+exit=0

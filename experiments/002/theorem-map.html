@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem-to-proof map: Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes</title>
+</head>
+<body>
+<p><a href="index.html">Back to the experiment page</a></p>
+<h1>Theorem-to-proof map</h1>
+<p>For every statement of the note <code>note.tex</code> (called "the manuscript" below): what kind of support it has and where to find it.</p>
+<table border="1" cellpadding="4">
+<tr><th>tag</th><th>meaning</th></tr>
+<tr><td><strong>F</strong></td><td>proved in Lean 4 and accepted by the Lean kernel (package <code>lean/</code>, built on 8 December 2026)</td></tr>
+<tr><td><strong>C</strong></td><td>conventional proof written out in the manuscript, checkable by hand</td></tr>
+<tr><td><strong>X</strong></td><td>exact finite computation that a proof relies on; recomputed by <code>code/verify.py</code> (check label in brackets) and by the separately written recheck in <code>code/recheck/</code></td></tr>
+<tr><td><strong>P</strong></td><td>published theorem, used as a black box</td></tr>
+<tr><td><strong>E</strong></td><td>computational evidence or observation; not used in any proof</td></tr>
+</table>
+<p>Lean names are in the namespace <code>BoxFamily</code>. "Core" is <code>lean/BoxFamily/Core.lean</code>, "Main" is <code>lean/BoxFamily/Main.lean</code>. The upstream definitions <code>SideTuple</code>, <code>halfSurfaceArea</code>, <code>IsAdmissible</code>, <code>IsMinimizer</code> come from <code>FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean</code> of <code>google-deepmind/formal-conjectures</code> at commit <code>599cfdfc8758de33186b134b3da34563305b7e9c</code>.</p>
+<h2>Main results</h2>
+<table border="1" cellpadding="4">
+<tr><th>statement</th><th>support</th><th>where</th></tr>
+<tr><td><strong>Theorem 2.1</strong> (nine prime values on the cone ⇒ squarefree volume with exactly two minimal 3-boxes, the row box and the column box)</td><td><strong>F</strong></td><td><code>main_theorem</code> (Main, line 467). The statement printed in Section 7 of the manuscript is compared with the source by <code>verify.py</code> [11]. Variants: <code>exactly_two</code>, <code>exactly_two_perm</code>, <code>not_unique</code>, <code>vol_squarefree</code>.</td></tr>
+<tr><td></td><td><strong>C + X</strong></td><td>Sections 3 and 4 of the manuscript: Proposition 3.2 (tie), Lemma 4.1 (order), Lemma 4.2 (unbalanced), Proposition 4.3 (balanced; computer-assisted).</td></tr>
+<tr><td><strong>Theorem 2.2</strong> (infinitely many prime points; distinct points give distinct volumes; counting bounds)</td><td><strong>C</strong> from Theorem 2.1 and <strong>P</strong></td><td>Section 5. Not formalised. Uses Theorem 5.1 with d = 2, t = 9. Hypotheses: pairwise non-proportional (<code>verify.py</code> [2]), local conditions (<code>verify.py</code> [3]), cone and positivity (Lemma 4.1), injectivity via L12 + L13 = 364 s (<code>verify.py</code> [2]). Counting: lower bound derived from Theorem 5.1(b) in the text (points with a proper prime power value number O(N^{3/2})); constants in <code>verify.py</code> [11]. The bounds are ineffective.</td></tr>
+<tr><td><strong>Corollary 2.3</strong> (infinitely many volumes not of the form t³m)</td><td><strong>C</strong></td><td>one line from Theorem 2.2 (a squarefree number is not of the form t³m, t &gt; 1)</td></tr>
+<tr><td><strong>Example 2.4</strong> ((s,u) = (282, −275))</td><td><strong>F</strong> for the nine values, their primality, the volume and non-uniqueness</td><td><code>vals_282</code>, <code>primes_282</code>, <code>vol_282</code>, <code>not_unique_282</code> (Main); with <code>main_theorem</code> this gives "exactly two"</td></tr>
+<tr><td></td><td><strong>X</strong></td><td><code>verify.py</code> [7]: enumeration of all triples of divisors; the two half-surface values; second smallest half-surface</td></tr>
+<tr><td>"least volume in the family" (last sentence of Example 2.4)</td><td><strong>E</strong> (+ C)</td><td><code>verify.py</code> [7]: (282, −275) is the only prime point with s ≤ 320; for s ≥ 321 the volume is larger by Lemma 4.1</td></tr>
+<tr><td>Checksums of the two Lean proof files printed in Section 7</td><td><strong>X</strong></td><td><code>verify.py</code> [11] compares them with the files; the same values are in the build log</td></tr>
+<tr><td>Negation of the statement in Formal Conjectures</td><td><strong>F</strong></td><td><code>minimum_surface_box_unique_false</code>, <code>repo_statement_false</code> (Main); the proposition is taken from the repository by <code>type_of%</code></td></tr>
+</table>
+<h2>Section 3 (construction)</h2>
+<table border="1" cellpadding="4">
+<tr><th>statement</th><th>support</th><th>where</th></tr>
+<tr><td>Lemma 3.1 (tie criterion)</td><td><strong>C</strong>, <strong>X</strong></td><td>proof in the text; <code>verify.py</code> [1]: the identities e_i − d_i = ζ_i·x_ii² and d_i·e_i·c_i = x_ii²·Ω as identities between polynomials in the nine entries, and (3.2) for 200 random rational matrices</td></tr>
+<tr><td>Proposition 3.2 (parametrised ties; identities (3.4)–(3.7))</td><td><strong>C</strong>, <strong>X</strong></td><td>proof in the text; <code>verify.py</code> [1] (polynomial identities, also for random rational parameters). Not formalised in general.</td></tr>
+<tr><td>Identities (3.8) and the tie F(rows) = F(columns) for the matrix (2.1)</td><td><strong>F</strong></td><td><code>special_tie</code> (Core): all twelve labellings of rows and columns have the half-surface of the rows</td></tr>
+<tr><td></td><td><strong>X</strong></td><td><code>verify.py</code> [1]</td></tr>
+<tr><td>Formula (3.9)</td><td><strong>C</strong>, <strong>X</strong></td><td><code>verify.py</code> [1]</td></tr>
+<tr><td>Remark 3.3 (origin of the family)</td><td>description of the search</td><td><code>code/search/</code> (<code>linefam.py</code>, <code>findlines.py</code>), <code>data/obstruction_free_lines.txt</code></td></tr>
+</table>
+<h2>Section 4 (global minimality)</h2>
+<table border="1" cellpadding="4">
+<tr><th>statement</th><th>support</th><th>where</th></tr>
+<tr><td>Table 1, Lemma 4.1 (order and size of the nine forms on the cone)</td><td><strong>C</strong>, <strong>X</strong></td><td><code>verify.py</code> [2]. In Lean only what is needed: positivity (<code>lin_pos</code>, <code>posForms_forms</code>, Core) and pairwise distinctness (<code>vals_nodup</code>, Main).</td></tr>
+<tr><td>"3⁹ = 19683 maps, 3281 boxes, 280 balanced partitions"</td><td><strong>X</strong></td><td><code>verify.py</code> [5]</td></tr>
+<tr><td>Lemma 4.2 (a side with at most two primes)</td><td><strong>C</strong>, <strong>X</strong></td><td>proof in the text, constants in <code>verify.py</code> [4]. The Lean proof does not use this lemma: it treats these maps inside <code>chk_all</code>.</td></tr>
+<tr><td>Proposition 4.3 (the 278 sextics are positive on the cone)</td><td><strong>X</strong>, <strong>F</strong></td><td>certificate A (coefficient signs after the change of variables (4.1)): <code>verify.py</code> [5] and Lean <code>chk_all</code> (Core, <code>decide +kernel</code>) with its soundness proof <code>sound</code>; the 1946 coefficients are listed in <code>certificates/prop43_coefficients.txt</code> and checked line by line by <code>code/prop43_certificate.py</code>; certificate B (Sturm sequences, no change of variables): <code>verify.py</code> [6]; recheck: Sturm and Bernstein (<code>claim3_real_minimality.py</code>)</td></tr>
+<tr><td>Combination: every map is a row/column labelling or strictly worse</td><td><strong>F</strong></td><td><code>minimality</code> (Core)</td></tr>
+<tr><td>Proof of Theorem 2.1: reduction of factorisations n = abc to maps; row box ≠ column box</td><td><strong>F</strong>, <strong>C</strong></td><td><code>exists_distribution</code>, <code>surface_of_distribution</code>, <code>exactly_two_perm</code> (Main); the remark on the ray 3u = −8s: <code>verify.py</code> [10]</td></tr>
+<tr><td>Remark 4.4 (the cone is nearly as large as possible)</td><td><strong>C</strong>, <strong>X</strong></td><td>the two factorisations and the numerical gaps: <code>verify.py</code> [10]. Not used in any proof.</td></tr>
+</table>
+<h2>Section 5 (prime values)</h2>
+<table border="1" cellpadding="4">
+<tr><th>statement</th><th>support</th><th>where</th></tr>
+<tr><td>Theorem 5.1 (Green–Tao, Green–Tao–Ziegler)</td><td><strong>P</strong></td><td>Green–Tao, Ann. of Math. 171 (2010): Main Theorem, Conjecture 1.2 with eq. (1.7) (part (b)), Corollary 1.9 (part (a)), Lemmas 1.3 and 1.6 (numbering of arXiv:math/0606088v2); hypotheses MN(s): Green–Tao, Ann. of Math. 175 (2012); GI(s) for s ≥ 3: Green–Tao–Ziegler, Ann. of Math. 176 (2012). The statements were read in the arXiv text. An erratum of April 2024 to the last paper, announced in its arXiv record, was not examined.</td></tr>
+<tr><td>No two forms proportional</td><td><strong>C</strong>, <strong>X</strong></td><td><code>verify.py</code> [2]</td></tr>
+<tr><td>Local conditions at every prime</td><td><strong>C</strong>, <strong>X</strong></td><td>complete argument in the text (values at (1,0) and (0,1)); <code>verify.py</code> [3]</td></tr>
+<tr><td>Distinct points give distinct volumes</td><td><strong>C</strong>, <strong>X</strong></td><td>Lemma 4.1 and L12 + L13 = 364 s (<code>verify.py</code> [2])</td></tr>
+<tr><td>Counting (area 0.118 N², 2342/5 &lt; 469; proper prime powers contribute O(N^{3/2}) points)</td><td><strong>C</strong>, <strong>X</strong></td><td>argument in the text; constants: <code>verify.py</code> [11]</td></tr>
+<tr><td>Remark 5.2 (β₂ = 128, singular series ≈ 2727, prediction ≈ 221 against 206 found)</td><td><strong>E</strong></td><td>β₂: <code>verify.py</code> [3]; the other numbers: <code>code/search/hl_predict.py</code>, recheck <code>heuristic_density.py</code></td></tr>
+</table>
+<h2>Section 6 (higher dimensions) — no novelty claimed</h2>
+<table border="1" cellpadding="4">
+<tr><th>statement</th><th>support</th><th>where</th></tr>
+<tr><td>Lemma 6.1 (dimension lift for T^k &gt; n)</td><td><strong>C</strong>; known in substance</td><td>proof in the text (exchange argument of Rotgé–Tenenbaum, Lemma 2.1). Implicit in Mostbauer's note and Lean files, see <code>novelty.html</code> §2.6. Not formalised here. Tests: <code>verify.py</code> [9] (6225 small cases), recheck <code>claim8_lifting.py</code> (900492 pairs); constants 1181 and 1481: <code>verify.py</code> [11].</td></tr>
+<tr><td>Corollary 6.2</td><td><strong>C</strong></td><td>induction with Lemma 6.1; new only for k = 3, where it is Theorem 2.2</td></tr>
+</table>
+<h2>Section 8 (computational observations) — all <strong>E</strong></h2>
+<table border="1" cellpadding="4">
+<tr><th>statement</th><th>where</th></tr>
+<tr><td>206 prime points with s ≤ 40000, 2219 with s ≤ 200000; the first four</td><td><code>data/family_members_s_le_40000.txt</code>, <code>data/family_members_verified.txt</code>; brute force of all members: <code>verify.py --members …</code> (206) and recheck <code>family_survey.py</code> (2219)</td></tr>
+<tr><td>n₁ = 31675202790 has exactly two minimal 3-boxes</td><td><code>verify.py</code> [8] (a finite check, could be called X; it is not used anywhere)</td></tr>
+<tr><td>exhaustive search to 10¹¹ finds only n₀ and n₁</td><td><code>code/search/exhaustive3.c</code>, <code>data/exhaustive_search_1e11.txt</code>; <strong>not independently verified</strong>, stated as an observation only</td></tr>
+<tr><td>eleven-prime squarefree volume 271460668059909618443346; the volume N of pull request #8687</td><td><code>verify.py</code> [8]</td></tr>
+<tr><td>the three questions</td><td>open</td></tr>
+<tr><td>remark in the second question (on the boundary rays of the sector of Remark 4.4 a third partition ties but gives the column box, respectively the row box, again)</td><td><strong>C</strong>; for the ray u/s = 53/55 also <code>verify.py</code> [10] at (s,u) = (55,53)</td></tr>
+</table>
+<h2>What a reviewer needs to trust</h2>
+<ol>
+<li>For Theorem 2.1: the Lean kernel, the three upstream definitions, and the reading of <code>main_theorem</code> (Section 7 of the manuscript explains it). Alternatively the hand proof plus the exact computation of Proposition 4.3, which <code>verify.py</code> repeats in about one second.
+</li>
+<li>For Theorem 2.2: Theorem 2.1 and the published theorem 5.1; the verification of its hypotheses takes half a page (Section 5).
+</li>
+<li>Nothing in Sections 6 and 8 is needed for Theorems 2.1 and 2.2.
+</li></ol>
+<hr>
+<p><a href="index.html">Back to the experiment page</a></p>
+</body>
+</html>

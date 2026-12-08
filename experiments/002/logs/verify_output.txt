@@ -1,0 +1,51 @@
+PASS  [1] Lemma 3.1: e_i - d_i = zeta_i x_ii^2 and d_i e_i c_i = x_ii^2 Omega as identities in the nine entries (together they give (3.2))
+PASS  [1] Lemma 3.1: identity (3.2) for 200 random positive rational matrices
+PASS  [1] (I1) L21*L31 - L12*L13 = s*L11
+PASS  [1] (I2) L21*L23 - L12*L32 = 2s*L22
+PASS  [1] (I3) L13*L23 - L31*L32 = s*L33
+PASS  [1] (I4) L12*L21 + L23*L32 = 2*L13*L31
+PASS  [1] F(rows) = F(columns) identically in (s,u)
+PASS  [1] e_i - d_i = (1,-2,1)_i * s * L_ii^2
+PASS  [1] Proposition 3.2: (a,..,f) = (277,87,107,193,238,61) satisfies (3.3) and gives the matrix (2.1)
+PASS  [1] Proposition 3.2 and Remark 3.3 for 200 random rational parameter sets (identities (3.4)-(3.7) and the tie, as polynomial identities)
+PASS  [2] every form has coprime coefficients
+PASS  [2] the nine forms are pairwise non-proportional (36 determinants nonzero)
+PASS  [2] all forms positive on the closed cone   [min over cone of L_j/s = 1501/25]
+PASS  [2] the nine forms are pairwise distinct on the closed cone (36 pairs)
+PASS  [2] Table 1 as printed; both rows strictly increasing; all entries in (60, 2342)
+PASS  [2] L12 + L13 = 364 s and L12 - 277 s = u (injectivity of (s,u) -> n, Section 5)
+PASS  [2] the nine ratios m/b as printed in Section 5 are pairwise different
+PASS  [3] primes dividing some m_j and primes dividing some b_j are disjoint   [pm=[2, 3, 7, 17, 29, 61, 107, 193, 277, 1367, 1877, 2273] pb=[5, 13, 59, 71]]
+PASS  [3] an admissible residue class exists for every prime p < 3000 (brute force)
+PASS  [3] the two sets of primes are as printed in Section 5
+PASS  [3] mod 2 the forms are all odd exactly for s even, u odd; beta_2 = 128 (Remark 5.2)
+PASS  [4] Lemma 4.2: (product of the other two sides) / F(rows) >= c*s with c > 1   [c = 2.018228, two largest sup-values 1939.4, 2341.16]
+PASS  [4] Lemma 4.2: the rounded constants printed in the proof (2.51e7, 3.10e7, 2.68e7; 1.1e-7; 4.55e6; 2e-7)
+PASS  [5] 59000*L_j = P_j*A + Q_j*B (as identities) and all P_j, Q_j > 0
+PASS  [5] certificate A: all 19683 assignments pass   [special(ties)=12, unbalanced=18003, balanced strict=1668, failures=0; least relative gap on the boundary rays = 1.509e-06]
+PASS  [5] counts: 12 special, 18003 unbalanced, 1668 balanced non-special
+PASS  [5] size of the coefficients c_m(pi) as stated after Proposition 4.3   [min 5233763527076391552000, max 1134216210492903097855419187200]
+PASS  [6] certificate B: 280 balanced partitions, 2 identical ties, 278 strictly larger on [-4.94, 0.96] (Sturm)
+PASS  [6] certificate B: each of the 36 seven-form products exceeds F(rows)/s^6 on [-4.94, 0.96] (Sturm)
+PASS  [7] integer points of the cone with s <= 320 and nine prime values: each has exactly the two minimal boxes rows/columns (brute force over all divisor triples)   [members: [(282, -275)]]
+PASS  [7] the member (282,-275): volume, the two minimal boxes, minimum and runner-up as stated in the note   [values: [369269, 77839, 24809, 30449, 511439, 54151, 66841, 17477, 621461]]
+PASS  [7] (282,-275) has the least volume in the whole family (n >= c*s^9 > n(282,-275) for s >= 321)   [c*321^9 = 7.6034e+44 > 4.3656e+44]
+PASS  [7] every point listed in data/family_members_s_le_40000.txt is a member with exactly two minimal boxes   [206 points]
+PASS  [8] n0 = 3232819590 (Smith): two minimal boxes (1183,1617,1690), (1274,1365,1859)   [runner-up 6670937]
+PASS  [8] n1 = 31675202790: two minimal boxes (2645,3381,3542), (2695,3174,3703)
+PASS  [8] N = 443*631*...*6299 (formal-conjectures PR #8687): exactly the two minimal boxes stated there   [runner-up 151298165698710602831]
+PASS  [8] these are the row box and the column box of the matrix of primes given in the note
+PASS  [8] n = 271460668059909618443346: squarefree, two minimal boxes   [11 prime factors, F = 12604275001196291]
+PASS  [9] lifting lemma: no violation in 6225 cases with T^k > n (k=2,3; n<=240; T<60)   [for comparison, the conclusion fails in 106 cases with T^k <= n]
+PASS  [10] L12*L32 - L13*L23 = s*(106 s - 110 u)   (zero at u/s = 53/55)
+PASS  [10] L11*L12 - L22*L23 = -6*(u^2 - 548 s u - 2733 s^2)   (roots 274 +- sqrt(77809))
+PASS  [10] the two exchange identities of Remark 4.4
+PASS  [10] L11*L13 - L22*L32 = 2*(3u + 8s)*L12   (row box = column box as real multisets exactly on the ray 3u = -8s)
+PASS  [10] relative gaps at the ends of the cone: about 1.5e-6 and 2.0e-6 for the two critical partitions; > 7e-3 on the whole cone for the other 276 (Sturm)   [gaps 1.509e-06, 1.980e-06]
+PASS  [10] at (s,u) = (55,53), on the ray u/s = 53/55: L12*L32 = L13*L23, three partitions of the nine values attain the least half-surface, and they form only two different boxes, the row box and the column box (second question of Section 8)   [3 partitions, 2 boxes]
+PASS  [11] Section 5: area of K_N is 2.95 (N/5)^2 = 0.118 N^2, K_N lies in [-N,N]^2, and 2342/5 < 469
+PASS  [11] Section 6: for n0 the condition T^3 > n0/2 holds exactly for the primes T >= 1181 (and T^3 > n0 for the primes T >= 1481); no such prime divides n0
+PASS  [11] the Lean statement printed in Section 7 of the note equals the statement of `main_theorem` in BoxFamily/Main.lean (white space removed)   [686 non-blank characters]
+PASS  [11] the SHA-256 checksums of BoxFamily/Core.lean and BoxFamily/Main.lean printed in Section 7 of the note are those of the files of the package   [ee9394d3ccaf..., c2cf47b135f8...]
+
+49 checks, 0 failed
