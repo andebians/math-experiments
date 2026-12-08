@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit: Rational Distances Between Two Planar Point Sets</title>
+</head>
+<body>
+<p><a href="index.html">Back to the experiment page</a></p>
+<h1>Audit</h1>
+<p>Date: 8 December 2026. Object: the claims of the note <code>note.tex</code> (called "the note" below). Aim: to find errors, not to confirm. Everything below was actually executed or read; where something was <em>not</em> done, it says so.</p>
+<p>Tags used below:</p>
+<table border="1" cellpadding="4">
+<tr><th>tag</th><th>meaning</th></tr>
+<tr><td><strong>F</strong></td><td>proved in Lean 4 and accepted by the Lean kernel (package <code>lean/</code>)</td></tr>
+<tr><td><strong>C</strong></td><td>conventional mathematical proof, written out in the note, checkable by hand</td></tr>
+<tr><td><strong>X</strong></td><td>exact computation in rational arithmetic (<code>code/verify.py</code>), on examples or on finitely many cases</td></tr>
+<tr><td><strong>Q</strong></td><td>published theorem, quoted and not re-proved</td></tr>
+<tr><td><strong>H</strong></td><td>hypothesis: an open conjecture, or the announced statement, which has no public proof</td></tr>
+</table>
+<p>Who checked: (1) the main AI session, which also wrote the note; (2) the Lean kernel; (3) the program <code>code/verify.py</code>, written by the main session; (4) a separate AI instance that compared the citations with the sources; (5) two separate AI instances acting as referees (§6); (6) a further literature search by the main session after the referee passes (§5, row 35). All of them are instances of the same model (Claude Fable 5.2). <strong>No human expert has checked any of this.</strong></p>
+<h2>1. The points that the handover asked to check</h2>
+<p>The material handed over to this session (see <code>timeline.html</code>) asked for a critical check of "the geometric transitions, the ramification and the exceptions". This section goes through the chain of the argument in that order.</p>
+<h3>1.1 From rational cross distances to rational points of a variety (C, F)</h3>
+<ul>
+<li>Claim: P lies in B(A) exactly if its distance vector δ_A(P) is a point of X_A with rational coordinates; for anchors not on a line, X_A is the zero set of n polynomials of degree at most four in n variables, and δ_A is injective (Lemma 3.1).
+</li>
+<li>Lean: <code>mem_distSet_iff</code>, <code>distSet_cutOut</code>, <code>distVec_mem_ratPoints</code>, <code>distVec_injective</code>, for any number of anchors of which three are not collinear (F). <code>verify.py</code> [1] tests the trilateration formulas on random points (X).
+</li>
+<li>Transition that the handed-over sketch did not treat: <strong>anchors on a line.</strong> There the distance vector does not separate a point from its mirror image, X_A is a different surface (the zero set of n − 2 quadrics, Section 5), and δ_A is two-to-one. This costs a factor 2 in Theorem 1.6(b). The equations for anchors on a line are a conventional computation (C); <strong>the Lean package covers only anchors of which three are not collinear.</strong>
+</li>
+<li>The anchors are arbitrary real points. Rationality enters only through the points of X_A: the Zariski closure of a set of rational points is defined over Q (Lemma 2.1), whatever the anchors are. This is what allows Faltings's theorem and (BL) to be applied without assuming rational anchors.
+</li></ul>
+<h3>1.2 The notions of the announced file and the classical notions (C; the specialisation F)</h3>
+<ul>
+<li>Read: the file <code>Statements/UniformBombieriLang.lean</code> of the mirror at the pinned commit (104 lines), in particular the hand-made definitions <code>Closed</code>, <code>Irred</code>, <code>Regular</code>, <code>GeneralType</code>, <code>CutOutInWeight</code>, <code>Dominates</code>, <code>Uniformly</code>, <code>Lang</code>.
+</li>
+<li>The specialisation of the component <code>Lang</code> to k = C, the empty set of transcendentals and K = Q is the Lean theorem <code>rational_cover</code> (F). So the formal statement that is used is not a paraphrase.
+</li>
+<li>What remains conventional is the translation: a set Z with <code>¬ Dominates e Z</code> for all e does not admit a dominant rational map onto a positive-dimensional variety of general type (Lemma 2.3). Points checked:
+<ul>
+<li><code>Regular</code> quantifies over <strong>all</strong> discrete valuation rings of the function field that contain k, not only over those of prime divisors of one model. The proof of Lemma 2.3(i) covers them: on a projective model every valuation ring has a centre, and a regular pluricanonical form is a multiple of (du₁ ∧ … ∧ du_d)^m at a closed point of the centre.
+</li>
+<li><code>Dominates</code> requires the subfield W to be different from k. This is needed, because <code>GeneralType k k</code> holds trivially (empty transcendence basis); so the classical counterpart is "of general type and of positive dimension", as in the hypothesis UL(C).
+</li>
+<li>The definition asks for a transcendence basis z with derivations dual to it and for the regularity of g and of all g·zᵢ; for the surfaces of the note these are the explicit forms θ, zθ, wθ (Proposition 3.2) and θ₀, xθ₀, uθ₀ (Proposition 5.1), with m = 1.
+</li></ul>
+</li>
+<li>Residual risk: a misreading of the hand-made definitions would affect the sentence "the announced statement implies UL(C)" (Proposition 2.4) and nothing else: Theorem 1.6 is stated and proved under UL(C).
+</li></ul>
+<h3>1.3 The cover and its branch locus (C)</h3>
+<ul>
+<li>In the coordinates z = x + iy, w = x − iy the squared distances are (z − aᵢ)(w − āᵢ) (<code>verify.py</code> [1], X). The distance surface is a cover of P¹ × P¹ with group (Z/2)ⁿ.
+</li>
+<li>Corrected with respect to the handed-over sketch: the cover is branched along 2n + 2 lines, not 2n. The functions have odd order along the two lines at infinity as well, and the points (aᵢ, ∞), (∞, āᵢ), (∞, ∞) have to be treated. In the note the index set is I = {1, …, n, ∞} throughout, and the divisor of the 2-form θ is (n − 3)(R∞ + R′∞) (Proposition 3.2).
+</li>
+<li>The singular points of the normalised cover are ordinary double points over the n + 1 points (aᵢ, āᵢ), (∞, ∞); the local analysis (exponent vectors modulo 2) was redone by hand at each type of crossing point.
+</li></ul>
+<h3>1.4 Ramification (C)</h3>
+<ul>
+<li>For a curve Z over C the function field extension is a Kummer extension with group (Z/2)^k, ramified exactly over the set Σ of points of the normalisation of C at which some fᵢ has odd order, with index two. Hence 2g_Z − 2 = 2^k(2g_C − 2) + 2^(k−1)|Σ|, and g_Z ≤ 1 exactly if 4g_C + |Σ| ≤ 4 (Lemma 4.1). The handed-over sketch had no counterpart of Σ.
+</li>
+<li>Checked on examples where the genus is known independently: a circle through all anchors (k = 1, |Σ| = 2, genus 0); Example 7.3 (k = 3, |Σ| = 6, genus 5, and the quotient curve of genus 1); Examples 7.4 and 7.5 (|Σ| = 4, genus 1).
+</li>
+<li>Parity (Lemma 4.2) and the ramification count (Lemma 4.3) were re-derived case by case, including the points with z = ∞ or w = ∞. The count uses n + 1 fibres of each projection.
+</li>
+<li>Fibres z = c and w = c are treated separately (Lemma 4.1(ii)); they have genus at least two for five or more anchors.
+</li></ul>
+<h3>1.5 Multiplicities and the numerical step (C, F, X)</h3>
+<ul>
+<li>A branch through pᵢ = (aᵢ, āᵢ) with α = 1 is counted in uᵢ; the multiplicity of C at pᵢ is at least the number of branches; the genus formula on P¹ × P¹ gives Σ μᵢ(μᵢ − 1) ≤ 2(d_z − 1)(d_w − 1) − 2g_C (Lemma 4.4).
+</li>
+<li>Corrected with respect to the sketch: the two degrees d_z, d_w are different in general. The note works with d = max(d_z, d_w). For eight anchors (nine points pᵢ) the inequalities give 7d² − 9d − 18 ≤ 0, that is d ≤ 2. <strong>Degree two is not excluded by these inequalities</strong> (for example the multiplicities (1, 1, 1, 1, 1, 1, 1, 1, 2) satisfy both, <code>verify.py</code> [7]); it is excluded by a count of the nine fibres of a map of degree two.
+</li>
+<li>Lean: <code>degree_lt_three</code>, <code>degree_le_two</code> (the inequality for nine real, respectively natural, numbers) and <code>no_degree_two</code> (the fibre count) (F). The geometric inequalities that feed these numerical statements are conventional (C).
+</li>
+<li>With seven anchors (eight points pᵢ) the same two inequalities reduce to 0 ≤ 2 and bound nothing. The note claims nothing for seven anchors except for curves of bidegree (1,1) (Section 9).
+</li></ul>
+<h3>1.6 From graphs of Möbius transformations to real lines and circles (C, X)</h3>
+<ul>
+<li>A curve of bidegree (1,1) is the graph of a Möbius transformation M. The sketch concluded "geometrically a line or circle". This needs an argument, because M is a complex object: the graph is the complexification of a real line or circle only if M maps three real points (a, ā) to each other.
+</li>
+<li>Lemma 4.6: div(fᵢ) = [aᵢ] + [bᵢ] − [∞] − [e] on the graph; if |Σ| ≤ 4 and n ≥ 7, then M(aᵢ) = āᵢ for at least three anchors, so M is the transformation M_Γ of the line or circle Γ through them. Both cases (e = ∞ and e ≠ ∞) were re-derived by hand.
+</li>
+<li>Proposition 4.7: for the graph of M_Γ the set Σ is {aᵢ, σ(aᵢ) : aᵢ ∉ Γ} for a line and {∞, c} ∪ {aᵢ, σ(aᵢ) : aᵢ ∉ Γ ∪ {c}} for a circle with centre c. <code>verify.py</code> [2] computes the divisors exactly for 198 random configurations on lines and 200 on circles (X).
+</li></ul>
+<h3>1.7 The exceptions (C, X, Q)</h3>
+<ul>
+<li>"Adapted": |Σ| ≤ 4 allows two pairs of mirror images off a line, and the centre together with one pair of inverse points off a circle. These are the numbers four and three of the theorems of Solymosi and de Zeeuw.
+</li>
+<li>The exceptions cannot be removed: Example 7.4 (a line and two pairs of mirror images) and Example 7.5 (a circle, its centre and a pair of inverse points) have infinitely many points of B(A) on Γ. The constructions are known (Huff; Solymosi and de Zeeuw); the note adds explicit instances, checked exactly (<code>verify.py</code> [5], [6]), and infinitude by Mazur's theorem (Q): the two curves of genus one have 24, respectively 38, visible rational points, more than the 16 that a torsion group allows.
+</li>
+<li>Lines and circles that are in G(A′) for the eight chosen anchors A′ but not in G(A): they carry at most C(4) points each (Lemmas 6.2 and 6.3); this is the term 4·C(4) in Theorem 1.6(b).
+</li>
+<li><strong>Anchors on a line are a genuine exception to the unconditional statement.</strong> Example 7.3: the anchors (0,1), (0,5), (0,7) are not adapted to the x-axis, and the x-axis contains infinitely many points at rational distance from all three (<code>verify.py</code> [4]: the duplication identity, seven steps of the orbit, the 2-adic valuations, the step that restores a real point when one member of the orbit has none, the first new point). The note therefore states Theorem 1.3(a) for anchors not on a line only. For eight or more anchors on a line the classification is the theorem of Vojta and Pasten (Theorem 1.2(b)).
+</li>
+<li>Eight anchors are needed on a line (Remark 5.4): for the seven anchors 0, 1, 36, 2, 18, 3, 12 on the x-axis the curves over the circle x² + y² = 36 have genus one, because the distances to two points inverse in a circle have a constant ratio on the circle. The example was pointed out by a referee (§6), re-derived by hand and added to <code>verify.py</code> [7].
+</li>
+<li>Thresholds in Theorem 1.6(c): the proof needs |A|, |B| ≥ 8; this follows from the hypothesis itself (UL(C) forces C(σ) ≥ σ, hence E ≥ 32), which was missing in the first draft (§5, row 12).
+</li></ul>
+<h3>1.8 Published theorems that are used (Q)</h3>
+<ul>
+<li>Faltings's theorem, through Lemma 2.1, in Theorem 1.3, Corollary 1.4 and Lemma 6.3.
+</li>
+<li>Mazur's theorem on rational torsion, in Examples 7.4 and 7.5 only.
+</li>
+<li>General type of the distance surfaces is known (Ascher, Braune and Turchet); the note proves what it needs (Propositions 3.2 and 5.1) and does not depend on that paper.
+</li>
+<li>Theorem 1.2(b) is known (Pasten 2012). The note gives its own proof (Proposition 5.2) and does not depend on that paper either.
+</li></ul>
+<h2>2. Lean verification</h2>
+<p>Script: <code>lean/tools/offline_clean_rebuild.sh</code>. It copies the package sources into a new empty directory, clones the mirror of the announced statements and checks out the pinned commit, verifies that every dependency checkout is at the pinned revision with a clean working tree, and runs <code>lean/verify.sh</code>.</p>
+<table border="1" cellpadding="4">
+<tr><th></th><th>final run of 8 December 2026</th></tr>
+<tr><td>started (UTC)</td><td>2026-12-08T19:16:54Z</td></tr>
+<tr><td><code>lake build</code></td><td>completed, 8713 jobs; one warning, in the imported upstream file (<code>declaration uses sorry</code>, line 102 of <code>Statements/UniformBombieriLang.lean</code>)</td></tr>
+<tr><td><code>#print axioms</code>, 18 theorems of the package</td><td><code>[propext, Classical.choice, Quot.sound]</code> for 17 of them; <code>[propext, Quot.sound]</code> for <code>no_degree_two</code></td></tr>
+<tr><td><code>#print axioms UniformBombieriLang.statement</code> (upstream placeholder, for comparison)</td><td><code>[propext, sorryAx, Classical.choice, Quot.sound]</code></td></tr>
+<tr><td>scan of the six source files for <code>sorry</code>, <code>admit</code>, <code>axiom</code>, <code>native_decide</code>, <code>unsafe</code>, <code>opaque</code>, <code>macro</code>, …</td><td>none</td></tr>
+<tr><td><code>leanchecker</code> on <code>CrossDist.Instantiate</code>, <code>.DistanceVariety</code>, <code>.Counting</code>, <code>.Reduction</code></td><td>OK</td></tr>
+<tr><td>upstream statement file</td><td>sha256 <code>67d4daee…371ede4</code>, git blob <code>583bda09…35d3d5b2</code>, unmodified with respect to the pinned commit</td></tr>
+<tr><td>exit status</td><td>0</td></tr>
+<tr><td>log</td><td><code>lean/logs/clean_rebuild_2026-12-08.log</code></td></tr>
+</table>
+<p>The build was run twice. The first run started at 18:10:00Z. After the referee passes one line of a comment in <code>CrossDist/Reduction.lean</code> was corrected (§5, row 24); no statement and no proof changed, and the other source files have the same checksums in both logs. The package was then rebuilt and re-checked in a new directory; the table and the published log are those of this second run.</p>
+<p>Versions: Lean 4.33.1 (commit <code>819816b2e0a3bf405af45ae5c7af2491d8f5bee6</code>), Lake 5.0.0, Mathlib <code>0df444a360eaa60ab8c11dca51a86af692955474</code>, mirror of the announced statements <code>cf33598912f22fb27710f3dc09dba2623aa1c0af</code>, macOS arm64. The source hashes of the package are in the log and in <code>SHA256SUMS</code>.</p>
+<p>What the kernel checked, in one sentence each:</p>
+<ul>
+<li><code>rational_cover</code>: the component <code>Lang</code> of the announced statement, read at k = C and K = Q.
+</li>
+<li><code>mem_distSet_iff</code>, <code>distSet_cutOut</code>, <code>mem_curveSet_iff</code>, <code>curveSet_cutOut</code>: the distance set of n anchors, three of them not collinear, and its part over a line or circle, are zero sets of explicit polynomials of total degree at most four.
+</li>
+<li><code>distVec_mem_ratPoints</code>, <code>distVec_injective</code>: distance vectors of points of B(A) are rational points, and the distance vector determines the point.
+</li>
+<li><code>cover_of_ratDistPoints</code>, <code>cover_on_curve</code>: under the announced statement these rational points are covered by at most <code>ack 23 (σ + 1)</code> sets Z with <code>Irred</code> and <code>¬ Dominates e Z</code>.
+</li>
+<li><code>encard_biUnion_le</code>, <code>exceptional_le</code>: the counting principle.
+</li>
+<li><code>degree_lt_three</code>, <code>degree_le_two</code>, <code>no_degree_two</code>, <code>no_curve_collinear</code>: the numerical steps of Propositions 4.5 and 5.2.
+</li>
+<li><code>bound_of_classification</code>, <code>eight_anchors</code>, <code>bound_on_curve_of_classification</code>: the announced statement and the hypothesis <code>hclass</code> imply the bounds.
+</li></ul>
+<p>Limits of this verification, stated plainly:</p>
+<ul>
+<li><strong>The classification is not proved in Lean.</strong> It enters as the hypothesis <code>hclass</code>, which contains the whole geometric content: Lemma 2.3, Propositions 3.2 and 4.7 and Theorem 1.2. The Lean package therefore verifies the bookkeeping around the announced statement, not the theorems of the note.
+</li>
+<li>The package treats anchors of which three are not collinear. The case of anchors on a line (the bound 2·C(8) of Theorem 1.6(b)) has no formal counterpart.
+</li>
+<li>The reduction for a general number of anchors (the term 4·C(4)) and Theorem 1.6(c) are not formalised; the package has the two ingredients (<code>eight_anchors</code>, <code>bound_on_curve_of_classification</code>), not their combination.
+</li>
+<li>Mathlib and the other dependencies were <strong>not</strong> recompiled; their cached <code>.olean</code> files from an existing checkout at the pinned revisions were reused. The upstream statement file and the package were compiled from source.
+</li>
+<li>One run, on one machine. <code>verify.sh</code> without <code>SKIP_CACHE=1</code> performs the variant with a fresh download of all dependencies; this was not run, because it needs a download of several gigabytes.
+</li>
+<li><code>leanchecker</code> replays the compiled declarations through the same kernel implementation; no second, independent checker was run.
+</li>
+<li>The announced statement is imported from a mirror. That the mirror reproduces the original announcement faithfully was not checked against the original archive; the checksum pins the file that was used.
+</li></ul>
+<h2>3. Exact computations (<code>code/verify.py</code>)</h2>
+<p>31 checks, all passed; output of the final run in <code>logs/verify.log</code>. Python standard library, rational arithmetic (<code>fractions</code>), Gaussian rationals and numbers a + b√D represented exactly. Random tests use a fixed seed.</p>
+<table border="1" cellpadding="4">
+<tr><th>group</th><th>what is checked</th><th>role</th></tr>
+<tr><td>[1]</td><td>the identity (x − a)² + (y − b)² = (z − α)(w − ᾱ); the trilateration polynomials</td><td>supports Lemma 3.1 (also F)</td></tr>
+<tr><td>[2]</td><td>divisors of the fᵢ on graphs of M_Γ for random lines and circles</td><td>supports Lemma 4.6, Proposition 4.7 (examples, not a proof)</td></tr>
+<tr><td>[3]</td><td>Example 7.2 for D = 2, 3, 5, 6, 7; the product rule of Proposition 7.1(ii); the displayed pair</td><td>examples</td></tr>
+<tr><td>[4]</td><td>Example 7.3: the identity behind the duplication map, seven steps, valuations, the step from a solution with s between −1 and 1 to the next one, the first new point</td><td>the identity is checked on a grid large enough to imply the polynomial identity</td></tr>
+<tr><td>[5], [6]</td><td>Examples 7.4 and 7.5: the points, smoothness of the two curves of genus one, the count of rational points</td><td>examples; infinitude then follows from Mazur's theorem (Q)</td></tr>
+<tr><td>[7]</td><td>small cases of the inequalities of Propositions 4.5 and 5.2; the case distinction for (5.3) for m, c ≤ 24; the identities of Remark 5.4</td><td>the inequalities are F; the case distinction is proved by hand in the note for all m, c</td></tr>
+<tr><td>[8]</td><td>no three 4-subsets of an 8-set with pairwise intersections ≤ 1; no three 5-subsets with pairwise intersections ≤ 2</td><td>Lemma 6.1 (exhaustive)</td></tr>
+</table>
+<p>None of these computations is a proof of a theorem of Section 1 of the note. They guard against slips in formulas and in the examples.</p>
+<h2>4. Citations</h2>
+<p>A separate AI instance compared the statements of the note about other work with the sources that could be reached on 8 December 2026, and the bibliographic data with zbMATH Open, Crossref and arXiv. What it changed is in §5, rows 7 to 11.</p>
+<ul>
+<li>Read in the text (arXiv versions or open-access texts): Solymosi and de Zeeuw (published text and arXiv v2); Ascher, Braune and Turchet (arXiv v2); Corvaja, Turchet and Zannier (arXiv v2 and the published open-access text; the numbering differs); Pasten 2012 (arXiv v1 and the version on the author's page; the numbering differs); Solymosi 2024 (arXiv v1); Lorenzini's manuscript; the description of the 41 files; the README of the mirror; the repository <code>crx-erdos-782</code>. Theorem numbers in the note refer to the arXiv versions.
+</li>
+<li>Read in part or known from abstracts and records only: Tao's blog post; Shaffaf (introduction of the arXiv version); Pasten 2017; Zannier; Greenfeld, Iliopoulou and Peluse.
+</li>
+<li><strong>Not read; cited second-hand, and marked so in the bibliography:</strong> Vojta (2000), cited after Pasten; Maehara (1992), cited after Solymosi; Huff (1948) and Peeples (1954), cited after Solymosi and de Zeeuw; the original announcement of the 41 statements, cited after the mirror and the description.
+</li>
+<li>Bibliographic data only; the statements used are standard: Faltings (1983), Mazur (1977), Lang (1986), Hindry and Silverman (2000).
+</li>
+<li>Pages were read through a fetch tool that returns extracted text, so the comparison is with that text.
+</li>
+<li>Added after the referee passes: Garcia-Fritz and Urzúa, arXiv:1804.07671v1 (22 pages), read in full by the main session from the PDF; bibliographic data of the published version (Math. Z. 296 (2020), 573–593) from Crossref. The thesis of Garcia-Fritz (2015) could not be reached (the repository refused the automated request); it is cited after Garcia-Fritz and Urzúa and marked as not consulted.
+</li></ul>
+<h2>5. Errors and imprecisions found before publication, and what was done</h2>
+<table border="1" cellpadding="4">
+<tr><th>#</th><th>finding</th><th>found by</th><th>action</th></tr>
+<tr><td>1</td><td>handed-over sketch: the branch locus omitted the two lines at infinity and the points (aᵢ, ∞), (∞, āᵢ)</td><td>main session</td><td>index set I = {1, …, n, ∞}; Proposition 3.2, Lemmas 4.2 and 4.3 written for all 2n + 2 lines</td></tr>
+<tr><td>2</td><td>sketch: no control of the ramification of the cover over the curve; "low genus" was not turned into a condition on C</td><td>main session</td><td>the set Σ and the criterion 4·g_C + #Σ ≤ 4 (Lemma 4.1)</td></tr>
+<tr><td>3</td><td>sketch: the inequalities Σmᵢ ≥ 6d, Σmᵢ(mᵢ − 1) ≤ 2(d − 1)² were stated for one degree d and ten anchors, and "hence d = 1"</td><td>main session</td><td>bidegree (d_z, d_w); for eight anchors the inequalities give only d ≤ 2; degree two excluded by a separate fibre count</td></tr>
+<tr><td>4</td><td>sketch: "a Möbius graph, hence geometrically a line or circle"</td><td>main session</td><td>Lemma 4.6 (three anchors with M(a) = ā)</td></tr>
+<tr><td>5</td><td>sketch: the exceptional anchors were not described</td><td>main session</td><td>Definition 1.1 (adapted sets), Proposition 4.7</td></tr>
+<tr><td>6</td><td>sketch: anchors on a line "by generalised Büchi surfaces", without noticing that the unconditional statement is false there</td><td>main session</td><td>Section 5; Example 7.3; Theorem 1.3(a) restricted to anchors not on a line; factor 2 in Theorem 1.6(b)</td></tr>
+<tr><td>7</td><td>draft: Pasten's theorem was attributed to a paper in J. Number Theory (2013)</td><td>citation check</td><td>corrected to Trans. Amer. Math. Soc. 364 (2012), arXiv:1003.1969, Theorems 5.9 and 2.3</td></tr>
+<tr><td>8</td><td>draft: Proposition 7.1 of Corvaja, Turchet and Zannier was quoted for r ≥ 4 points</td><td>citation check</td><td>it concerns four points and is credited there to Tao; corrected</td></tr>
+<tr><td>9</td><td>draft: "Conjecture F.5.2.1" of Hindry and Silverman could not be confirmed</td><td>citation check</td><td>now "Section F.5.2"</td></tr>
+<tr><td>10</td><td>draft: Vojta and Maehara were cited as if read</td><td>citation check</td><td>marked "not consulted; cited after …"</td></tr>
+<tr><td>11</td><td>draft: Examples 7.4 and 7.5 were presented without attribution; they are instances of Huff's construction and of the inversion used by Solymosi and de Zeeuw</td><td>citation check</td><td>attribution added; the examples are listed as known constructions</td></tr>
+<tr><td>12</td><td>the proof of Theorem 1.6(c) used that B has at least eight points, without justification</td><td>main session (second reading)</td><td>first step of the proof: UL(C) forces C(σ) ≥ σ, so E ≥ 32</td></tr>
+<tr><td>13</td><td>Lemma 2.3 was stated only for the surfaces of the note, which does not justify "the announced statement implies UL(C)"</td><td>main session (second reading)</td><td>Lemma 2.3 restated in general form (i)–(iii)</td></tr>
+<tr><td>14</td><td>the inequality E + 24 &lt; 3·Ack(23, 9) was asserted without proof</td><td>main session (second reading)</td><td>two lines on the Ackermann function added</td></tr>
+<tr><td>15</td><td>Section 9 said that the surface is of general type for 5 ≤ n ≤ 7 anchors, without excluding anchors on a line (for which five anchors give a K3 surface)</td><td>main session (second reading)</td><td>restricted to anchors not on a line</td></tr>
+<tr><td>16</td><td>Section 9 said that the examples show that "every" exceptional configuration occurs</td><td>main session (second reading)</td><td>Examples 7.4 and 7.5 extended to infinitely many points; the sentence now says what the examples show</td></tr>
+<tr><td>17</td><td>first compilation: five overfull lines (a display, two long identifiers, a table, a URL)</td><td>main session (Tectonic)</td><td>display shortened, sentences rephrased, table replaced by a list</td></tr>
+<tr><td>18</td><td>prior work: Lorenzini's remark was called a special case of Lemma 6.3 "for rational data"; Lemma 6.3 needs anchors that are not collinear and not adapted to the line</td><td>main session (third reading)</td><td>now: for three points that are not collinear, no two of them mirror images in the line, Lemma 6.3 contains the finiteness; for collinear points the restriction to rational points of the line cannot be dropped (Example 7.3)</td></tr>
+<tr><td>19</td><td>abstract and Section 8 suggested that all reduction steps are checked in Lean; the package covers only anchors of which three are not collinear, and neither the passage from eight to more anchors nor Theorem 1.6(c)</td><td>main session (third reading); Referee B (4)</td><td>abstract: "some of the reduction steps"; the items of Section 8 reworded; the list of what is not formalised extended</td></tr>
+<tr><td>20</td><td>"Use of AI" spoke of one referee</td><td>main session</td><td>corrected; it now also says that later changes were not refereed again</td></tr>
+<tr><td>21</td><td>Example 7.2: the two sets were used as disjoint (complete bipartite graph) without saying why</td><td>Referee B (2)</td><td>one sentence added</td></tr>
+<tr><td>22</td><td>Examples 7.4 and 7.5: "infinitely many rational points on the curve, hence infinitely many points of B(A)" needs that only finitely many points of the curve give the same point of the plane</td><td>Referee B (3)</td><td>stated: at most four, respectively at most two values of the parameter</td></tr>
+<tr><td>23</td><td>Section 8 described the Lean theorem <code>exceptional_le</code> as "at most one point outside the set per piece"; the theorem allows m points per piece</td><td>Referee B (5)</td><td>reworded</td></tr>
+<tr><td>24</td><td>header comment of <code>CrossDist/Reduction.lean</code>: the hypothesis <code>hclass</code> was said to be proved in Sections 3 to 5 of the note; it also needs Lemma 2.3 (Section 2)</td><td>Referee B (6)</td><td>comment corrected; package rebuilt and re-checked (§2)</td></tr>
+<tr><td>25</td><td>Section 9(2) cited Example 7.2 for exceptional anchors; that example has none</td><td>Referee B (7)</td><td>reference removed</td></tr>
+<tr><td>26</td><td>prior work: Pasten's conditional theorem for K = Q was said to be Theorem 1.5(a) for eight rational anchors on a line; it is stronger (it includes polynomials that belong to no real point)</td><td>Referee B (8)</td><td>"contains"</td></tr>
+<tr><td>27</td><td>Section 9(4) said that both sets must be larger than Ack(23, 9); the thresholds are E + 24 and E, and E is larger than 2·Ack(23, 9)</td><td>Referee B (9)</td><td>corrected</td></tr>
+<tr><td>28</td><td>proof of Theorem 1.3(a) went through Lemma 6.2 without need; two facts were used silently (the equation of the curve does not vanish identically on the surface; the complex curve of a line or circle is irreducible)</td><td>Referee B (10)</td><td>proof shortened; both facts stated</td></tr>
+<tr><td>29</td><td><code>verify.py</code> [4] tested that s is at least 1 in absolute value for five duplications only; after the sixth it is smaller than 1, so the last step of the argument of Example 7.3 is needed, and it was not tested</td><td>Referee B (11)</td><td>the check now runs seven duplications and tests that such a solution is followed by one with s larger than 1151/70 in absolute value</td></tr>
+<tr><td>30</td><td>Proposition 5.2, Step 5: the multiplicity of the dual curve at the point of a tangent line, and the fact that the map to the dual curve is birational, were used without proof or reference</td><td>Referee A (1)</td><td>local computation added (the dual branch is g × g′ divided by a power of the parameter)</td></tr>
+<tr><td>31</td><td>Section 5: irreducibility and the degree of the function field were justified for the variety of all (x, u, r), not for X_A; that two anchors are needed was not said</td><td>Referee A (2)</td><td>the isomorphism r ↦ (τ(r), r) and n ≥ 2 stated</td></tr>
+<tr><td>32</td><td>silent hypotheses: Lemma 4.6 ("any other index" needs n ≥ 3); Lemma 4.1(i) for k = 0; proof of Theorem 1.2(a): the anchors have to be renumbered so that the first three are not collinear</td><td>Referee A (3)</td><td>stated</td></tr>
+<tr><td>33</td><td>notation: u, d, Σ, Lᵢ have different meanings in Sections 4 and 5; one letter was used for a local coordinate and for a radius</td><td>Referee A (4)</td><td>warning at the start of Section 5; the local coordinate removed</td></tr>
+<tr><td>34</td><td>not an error: the number eight in Proposition 5.2 cannot be lowered (seven anchors 0, 1, 36, 2, 18, 3, 12 on a line)</td><td>Referee A (5)</td><td>re-derived by hand; added as Remark 5.4, in Section 9(1) and as a check in <code>verify.py</code> [7]</td></tr>
+<tr><td>35</td><td>prior work: three further web searches made after the referee passes found the paper of Garcia-Fritz and Urzúa (Math. Z. 2020, arXiv:1804.07671) on curves of genus at most one on towers of cyclic covers of P¹ × P¹ branched along fibres; the earlier searches, the note and the novelty assessment had missed it</td><td>main session (late search)</td><td>paper read in full; it treats covers of degree m &gt; 2 and says that its method does not give the result for m = 2, the case of the distance surfaces; added to Section 1.3 of the note and to <code>novelty.html</code> as the closest related work on such covers</td></tr>
+</table>
+<h2>6. Referee passes on the note</h2>
+<p>Two further AI instances (same model) read the note after it had been written and before the corrections of §5, rows 18 to 35. Each was given the source and the PDF of the note and a written brief by the main session; Referee B was also given the Lean package, the announced statement file, the build log and <code>verify.py</code>. The briefs listed the statements and the points to be checked (they are a list of questions, written by the author of the note), said that nothing was to be assumed, and asked the referee to re-derive the statements before comparing with the proofs, to test them on examples with programs of its own, and to report errors, gaps and overstatements with a verdict per statement. Neither referee edited any file of the experiment.</p>
+<p><strong>Referee A: Sections 3 to 5 (the geometry).</strong></p>
+<ul>
+<li>Verdict: no error and no substantive gap; every statement from Proposition 3.2 to the proof of Theorem 1.2(b) "correct as written", except Proposition 5.2 ("correct but gap", minor: row 30). Five minor points (rows 30 to 34).
+</li>
+<li>Re-derived by hand: the independence of the fᵢ modulo squares, the local structure of the cover at all types of crossing points, the divisor of θ, Lemmas 4.1 to 4.4 in all cases (including the points at infinity), Proposition 4.5 (including degree two with bidegrees (2,1) and (2,2)), Lemma 4.6, Proposition 4.7, Section 5 including the class formula and the dual multiplicity.
+</li>
+<li>Own exact computations (Python, rational arithmetic):
+<ul>
+<li>Proposition 4.7(ii) to (iv) on 367 random lines and circles, with adaptedness tested literally from Definition 1.1;
+</li>
+<li>for nine configurations of eight anchors, all 42336 Möbius transformations M with three coincidences M(s) = t among the relevant points: those with at most four points of odd order are exactly the M_Γ with Γ in G(A);
+</li>
+<li>269 rational curves of bidegree (1,1) to (4,4) for 8 to 10 anchors (conics with anchors as foci, nodal and cuspidal cubics, graphs of maps of degree two, curves through four or five of the points pᵢ): parity lemma, fibre estimate, Lemmas 4.3 and 4.4 hold; outside bidegree (1,1) the smallest number of points of odd order was 12;
+</li>
+<li>for anchors on a line: 386 rational plane curves of degree 2 to 4 with prescribed tangents, flexes and cusps on the lines Lᵢ: (5.1), the class formula, the dual multiplicity, Bézout, (5.2), (5.3) and the final inequality hold; the example of Remark 5.4.
+</li></ul>
+</li>
+<li>Not checked by Referee A: the Lean proofs (only the statements of <code>degree_le_two</code>, <code>no_degree_two</code>, <code>no_curve_collinear</code> were compared with the text); the attributions; curves C of genus one were checked by derivation only, not numerically.
+</li></ul>
+<p><strong>Referee B: Sections 1, 2, 6 to 9, the Lean package, the examples.</strong></p>
+<ul>
+<li>Verdict: no fatal error and no substantive gap; eleven minor issues (rows 19 and 21 to 29; one further issue, two leftover source markers in Examples 7.4 and 7.5, coincided with row 11).
+</li>
+<li>Compared line by line: the paraphrase of the announced file in Section 2.4 with <code>Statements/UniformBombieriLang.lean</code> (lines 19 to 100), including the quantification over all discrete valuation rings in <code>Regular</code>, the condition <code>W ≠ ⊥</code> in <code>Dominates</code>, the rank condition in <code>Uniformly</code>; the instantiation of Proposition 2.4 with the Lean theorem <code>rational_cover</code>; the fourteen Lean names of Section 8 with the package; the checksums of the Lean sources and of the announced file with the build log.
+</li>
+<li>Re-derived by hand: Lemmas 2.1 to 2.3, Proposition 2.4, Lemmas 6.1 to 6.3, the proofs of Theorems 1.3, 1.5, 1.6 and of Corollary 1.4 including all constants and the inequality for the Ackermann function, Proposition 7.1, the examples, Remarks 7.6 and 7.7.
+</li>
+<li>Own computations: 38 exact checks (Example 7.2 for nine values of D including disjointness, nine duplications in Example 7.3, the 24 and 38 points of Examples 7.4 and 7.5, the ten-point set, the identity of Proposition 7.1(iii), Ptolemy, the Ackermann recurrences); 6000 random configurations for Definition 1.1, Lemma 6.1 and Lemma 6.2; a consistency check of numbering, citations and labels of the source; a rerun of <code>code/verify.py</code> reproducing the log.
+</li>
+<li>Not checked by Referee B: the attributions and theorem numbers of the cited papers (no web access); Faltings's and Mazur's theorems (quoted); the Lean build was not rerun (log only); Sections 3 to 5 were taken as given.
+</li></ul>
+<p>What these passes do not provide:</p>
+<ul>
+<li>The referees are instances of the model that wrote the note. Agreement between them and the author is weaker evidence than agreement between independent people.
+</li>
+<li>The changes made after the reports were not read by a referee again: the rewording listed in §5, the local computation in Step 5 of Proposition 5.2, Remark 5.4, and the paragraph on Garcia-Fritz and Urzúa in Section 1.3. They were re-read in the compiled PDF by the main session only; Remark 5.4 was derived independently by Referee A and by the main session.
+</li>
+<li>The programs written by the referees are not part of this archive; their results are reported here as the referees stated them.
+</li></ul>
+<h2>7. Open risks, in order of importance</h2>
+<ol>
+<li><strong>The classification of curves (Theorem 1.2(a)) has only been checked by AI.</strong> All results depend on it. It is a proof of about four pages (Lemmas 4.1 to 4.6, Propositions 4.5 and 4.7). The steps most worth a human check: the local structure of the cover at the crossing points (Proposition 3.2); the parity lemma at points with z = ∞ or w = ∞; the fibre count that excludes degree two.
+</li>
+<li><strong>The announced statement has no public proof.</strong> Theorem 1.6 is conditional on it (through UL(C)). Its constants are of Ackermann type and say nothing about the true number of points.
+</li>
+<li><strong>Novelty rests on a search</strong> (<code>novelty.html</code>), in a week in which many AI-generated consequences of the announced statements appeared. Several older sources were not available. The closest related paper on curves of low genus on covers of this kind was found only in a search made after the referee passes (§5, row 35); other related work may have been missed in the same way.
+</li>
+<li>The comparison of the hand-made definitions of the announced file with the classical notions (Lemma 2.3) is conventional.
+</li>
+<li>The proof of Theorem 1.2(b) by the dual curve is new as a proof; the statement is known. An error in it would not affect the statement, which is Pasten's theorem.
+</li>
+<li>All checks were made by instances of the same AI model, and all programs were written by it. The changes made after the referee passes were checked by the main session only (§6).
+</li>
+<li>The note was compiled with Tectonic only. The compiled PDF was read page by page by the main session.
+</li></ol>
+<h2>8. Reproduction</h2>
+<p>See <code>NOTES.md</code>. In short: <code>python3 code/verify.py</code> (a few seconds, 31 checks) and <code>cd lean &amp;&amp; ./verify.sh</code> for the Lean package.</p>
+<hr>
+<p><a href="index.html">Back to the experiment page</a></p>
+</body>
+</html>

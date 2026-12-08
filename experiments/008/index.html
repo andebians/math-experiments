@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rational Distances Between Two Planar Point Sets</title>
+</head>
+<body>
+<p><a href="../../index.html">Math Experiments</a></p>
+<h1>Rational Distances Between Two Planar Point Sets</h1>
+<p>Experiment 008</p>
+<p><strong>The mathematical content was generated primarily by AI. It has not been independently reviewed by a human expert. Correctness and novelty claims remain provisional.</strong></p>
+<h2>Date</h2>
+<p>8 December 2026.</p>
+<h2>Original research question and reference</h2>
+<p>In December 2026, 41 statements written in Lean 4 against Mathlib were announced without proofs (attributed to L. Alp&ouml;ge; this experiment used the mirror <a href="https://github.com/riccardobrasca/statements_12_07/tree/cf33598912f22fb27710f3dc09dba2623aa1c0af">riccardobrasca/statements_12_07</a> at commit cf33598912f22fb27710f3dc09dba2623aa1c0af and did not consult the original announcement). Each file ends with a theorem whose proof is <code>sorry</code>. The task of this experiment was to derive a new mathematical consequence of these statements, not to reproduce their proofs.</p>
+<p>The statement used is <code>UniformBombieriLang.Statement</code> in the file <code>Statements/UniformBombieriLang.lean</code>: a uniform form of the Bombieri&ndash;Lang conjecture, in which the rational points of a variety cut out by equations of degree at most &sigma; in at most &sigma; variables are covered by at most Ack(23, &sigma;+1) subvarieties, none of which dominates a variety of general type. <strong>This statement is unproved. Nothing on this page is evidence that it is true.</strong> It is used as a hypothesis only.</p>
+<p>The consequence studied is a two-set version of the Erd&#337;s&ndash;Ulam problem on rational distance sets (see J. Solymosi and F. de Zeeuw, <em>On a question of Erd&#337;s and Ulam</em>, Discrete Comput. Geom. 43 (2010), 393&ndash;401, <a href="https://arxiv.org/abs/0806.3095">arXiv:0806.3095</a>): if all distances between a point of A and a point of B are rational, and nothing is assumed about the distances inside A or inside B, what can be said about A and B?</p>
+<h2>Abstract</h2>
+<p>For a finite set A of points of the Euclidean plane (the anchors) let B(A) be the set of points at rational distance from every point of A. Call A adapted to a line if all its points lie on the line except at most two pairs of mirror images, and adapted to a circle if all its points lie on the circle except possibly the centre and one pair of points inverse to each other in the circle. Let G(A) be the set of lines and circles to which A is adapted; it has at most four elements if A has at least eight points.</p>
+<p>The note classifies the curves of geometric genus at most one on the distance surface of at least eight anchors: they are exactly the curves lying over the lines and circles of G(A). For anchors on a line this is a theorem of Vojta and Pasten; for anchors not on a line it was not found in the literature. Consequences: (1) unconditionally, by Faltings's theorem, every real algebraic curve contains only finitely many points of B(A) outside the lines and circles of G(A); (2) under the Bombieri&ndash;Lang conjecture for surfaces, B(A) itself has only finitely many points outside them; (3) under the announced statement, the number of such points is at most Ack(23, 9) for eight anchors not on a line. For two sets A and B all of whose cross distances are rational this gives: if both are infinite (under Bombieri&ndash;Lang; unconditionally if one of them has infinitely many points on an algebraic curve), or if both have more than 3&middot;Ack(23, 9) points (under the announced statement), then A and B lie on a common line or circle, up to at most four points of each set for a line and three for a circle. On a common circle there is a squarefree integer D such that all distances inside A and inside B are rational multiples of &radic;D; for every squarefree D &ge; 2 an example with two infinite sets is given, in which no two points of the same set are at rational distance.</p>
+<h2>Verification status</h2>
+<ul>
+<li><strong>Classification:</strong> conditional result with unconditional parts; some reduction steps formally verified; not independently reviewed. The main proofs are conventional mathematical proofs that were written and checked by AI systems only. The Lean kernel checked steps that lead from the announced statement to the bounds, for anchors of which three are not collinear, with the classification of curves as an explicit hypothesis. No theorem of the note is machine-verified as stated. &quot;Not found in the literature&quot; refers to searches on 8 December 2026 (<a href="novelty.html">novelty.html</a>); it is not a priority claim.</li>
+</ul>
+<h3>New results (not found in the literature search)</h3>
+<ol>
+<li><strong>Classification of curves of genus at most one (Theorem 1.2(a)).</strong> For n &ge; 8 anchors not on a line, an irreducible curve on the distance surface has geometric genus at most one if and only if it lies over a line or circle of G(A). Conventional proof (a (Z/2)<sup>n</sup>-cover of P<sup>1</sup>&times;P<sup>1</sup> branched along 2n+2 lines; Riemann&ndash;Hurwitz and the genus formula). The closest related work that was found, by N. Garcia-Fritz and G. Urz&uacute;a (2020), determines such curves on towers of cyclic covers of degree greater than two branched along fibres and states that its method does not give this for double covers; the distance surfaces are iterated double covers.</li>
+<li><strong>Unconditional statements (Theorem 1.3, Corollary 1.4).</strong> If A is not on a line and a line or circle contains infinitely many points of B(A), then A is adapted to it. For |A| &ge; 8, a real algebraic curve contains only finitely many points of B(A) outside the lines and circles of G(A). Two infinite sets with rational cross distances, one of which has infinitely many points on an algebraic curve, are adapted to a common line or circle. These extend two theorems of Solymosi and de Zeeuw from rational distance sets to cross distances. They use Faltings's theorem.</li>
+<li><strong>Conditional on the Bombieri&ndash;Lang conjecture for surfaces over Q (Theorem 1.5).</strong> For |A| &ge; 8 all but finitely many points of B(A) lie on the lines and circles of G(A). Two infinite sets with rational cross distances are adapted to a common line or circle.</li>
+<li><strong>Conditional on the announced statement (Theorem 1.6 with Proposition 2.4).</strong> For eight anchors not on a line at most Ack(23, 9) points of B(A) lie outside the lines and circles of G(A); in particular |B(A)| &le; Ack(23, 9) if no four anchors are collinear and no five concyclic. For |A| &ge; 8 the number is at most E = 2&middot;Ack(23, 9) + 4&middot;Ack(23, 5). Two finite sets with |A| &gt; E + 24, |B| &gt; E and rational cross distances are adapted to a common line or circle.</li>
+<li><strong>Structure on the common line or circle (Proposition 7.1) and examples.</strong> On a circle the products |a &minus; a'|&middot;|b &minus; b'| are rational, and with at least three points in one set and two in the other all inner distances lie in Q&radic;D for one squarefree D. Example 7.2 realises every squarefree D &ge; 2 with two infinite sets. Example 7.3: for the three anchors (0,1), (0,5), (0,7) on a line there are infinitely many points of the perpendicular x-axis at rational distance from all three, although the anchors are not adapted to the x-axis; so the unconditional statement fails for anchors on a line.</li>
+<li><strong>Graphs that are not rational, conditionally (Remark 7.7).</strong> A graph consisting of a complete graph and an independent set, with all edges between them, is not a rational graph in the sense of Solymosi if both parts are infinite (under Bombieri&ndash;Lang) or larger than E + 24 (under the announced statement).</li>
+</ol>
+<h3>Known results proved again</h3>
+<ul>
+<li>Theorem 1.2(b): for n &ge; 8 anchors on a line the only curves of genus at most one on the distance surface are 2<sup>n</sup> lines. This is a theorem of H. Pasten (2012), who adapted the method of P. Vojta (2000) for B&uuml;chi surfaces. The note gives a different proof, with the dual curve.</li>
+<li>The distance surfaces are of general type (K. Ascher, L. Braune and A. Turchet, 2020, for four or more points). The note gives explicit regular 2-forms for five or more anchors, which are needed to compare the classical notion with the hand-made definition of the announced file.</li>
+<li>Examples 7.4 and 7.5 (a line with four exceptional points, a circle with three) are instances of constructions of G. B. Huff (1948) and of Solymosi and de Zeeuw (2010). The note adds an argument for infinitely many points by Mazur's theorem.</li>
+</ul>
+<h3>Unresolved problems</h3>
+<ul>
+<li>Whether the announced statement is true. Whether the Bombieri&ndash;Lang conjecture holds.</li>
+<li>Whether the classification holds for fewer than eight anchors not on a line. For seven such anchors the curves of bidegree (1,1) are classified, but the bidegree is not bounded by the argument of the note. For anchors on a line eight cannot be lowered (Remark 5.4).</li>
+<li>For which adapted sets A a line or circle of G(A) contains infinitely many points of B(A).</li>
+<li>Whether a common line or circle is forced for two sets of moderate size. The bound Ack(23, 9) has no geometric meaning.</li>
+<li>The geometric part of the proof is not formalised.</li>
+</ul>
+<h3>Status of each statement</h3>
+<table border="1" cellpadding="4">
+<tr><th>Statement</th><th>Status</th></tr>
+<tr><td>Theorem 1.2(a) (classification, anchors not on a line)</td><td>Conventional proof in Sections 3 and 4 of the note. Checked by AI only (author and one referee instance). Numerical steps checked in Lean (<code>degree_le_two</code>, <code>no_degree_two</code>); identities and divisor computations checked on random exact examples by <code>code/verify.py</code>. Not formalised.</td></tr>
+<tr><td>Theorem 1.2(b) (anchors on a line)</td><td>Known (Pasten 2012). A different conventional proof in Section 5. Numerical step checked in Lean (<code>no_curve_collinear</code>).</td></tr>
+<tr><td>Remark 5.4 (seven anchors on a line with a further curve of genus one)</td><td>A short computation, pointed out by one referee instance and added after the referee passes; checked by <code>code/verify.py</code>. Not checked against the literature.</td></tr>
+<tr><td>Theorem 1.3, Corollary 1.4 (unconditional)</td><td>Conventional proofs in Section 6, from Theorem 1.2, Proposition 4.7 and Faltings's theorem. Checked by AI only. Not formalised.</td></tr>
+<tr><td>Theorem 1.5 (under Bombieri&ndash;Lang)</td><td>Conditional on an open conjecture. Conventional proof. Not formalised.</td></tr>
+<tr><td>Proposition 2.4 (the announced statement implies the uniform hypothesis UL(C))</td><td>Conventional comparison of the hand-made definitions of the announced file with the classical notions (Lemma 2.3). The instantiation at k = C, K = Q is checked in Lean (<code>rational_cover</code>).</td></tr>
+<tr><td>Theorem 1.6 (under the announced statement)</td><td>Conditional on an unproved announced statement. Conventional proof. In Lean, for anchors of which three are not collinear: the announced statement together with the classification as an explicit hypothesis implies the bound of part (a) and the bound on a line or circle used in part (b) (<code>eight_anchors</code>, <code>bound_of_classification</code>, <code>bound_on_curve_of_classification</code>); axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; no <code>sorry</code> in the package. Not in Lean: the classification itself, anchors on a line, the passage from eight to more anchors, part (c).</td></tr>
+<tr><td>Proposition 7.1, Examples 7.2&ndash;7.5</td><td>Conventional proofs; all numerical claims checked exactly by <code>code/verify.py</code>. Examples 7.4 and 7.5 quote Mazur's theorem on torsion.</td></tr>
+<tr><td>Novelty</td><td>Based on searches on 8 December 2026; see <a href="novelty.html">novelty.html</a> for scope and limits. Several sources were not available and are cited second-hand.</td></tr>
+<tr><td>Review by human experts</td><td>None.</td></tr>
+</table>
+<p>Details: <a href="audit.html">audit.html</a> (what was checked and how, errors found and corrected, open risks) and <a href="theorem-map.html">theorem-map.html</a> (for every statement of the note: formal proof, conventional proof, computation or evidence).</p>
+<h3>Errors found before publication</h3>
+<p>The proof sketch that was handed over did not hold as stated in six places: the branching at infinity; no control of the ramification of the cover over a curve; the degree inequalities, which do not give degree one; the step from the graph of a M&ouml;bius transformation to a real line or circle; the description of the exceptional anchors; and anchors on a line, for which the unconditional statement is false. The argument was rebuilt (<a href="timeline.html">timeline.html</a>).</p>
+<p>In the draft of the note the check of the citations found five wrong or unsupported attributions, among them a wrong reference for Pasten's theorem and two examples presented without attribution to Huff and to Solymosi and de Zeeuw. Further readings by the author instance found nine points, among them a missing justification in the proof of Theorem 1.6(c), a statement of Lemma 2.3 that was too narrow, and an overstatement of what the Lean package covers.</p>
+<p>The two referee instances reported no error in a theorem or in its proof. They reported sixteen points: three small gaps (the two sets of Example 7.2 are disjoint; finitely many points of the curves of Examples 7.4 and 7.5 give the same point of the plane; the multiplicity of the dual curve in Proposition 5.2), inaccurate sentences (a comparison with Pasten's theorem, a reference in Section 9, the description of one Lean theorem, a comment in a Lean file), silent hypotheses, notation, and a check in <code>code/verify.py</code> that did not test the step it was meant to test. All were corrected, and the Lean package was rebuilt and re-checked after the comment had been corrected. One referee pointed out that eight anchors are needed on a line; this is now Remark 5.4.</p>
+<p>A search made after the note had gone to the referees found a closely related paper that the earlier searches had missed: N. Garcia-Fritz and G. Urz&uacute;a, <em>Families of explicit quasi-hyperbolic and hyperbolic surfaces</em>, Math. Z. 296 (2020), <a href="https://arxiv.org/abs/1804.07671">arXiv:1804.07671</a>. It was read in full and added to the prior work. The classification of the note is not in it.</p>
+<p>The complete list, with 35 entries, is in section 5 of <a href="audit.html">audit.html</a>. The changes made after the referee passes were not refereed again.</p>
+<h3>AI contribution</h3>
+<p>All mathematical content was produced by AI systems. The note, the proofs, the Lean package, the programs and this page were written by Claude Fable 5.2 (claude-fable-5-2, Anthropic), working as an autonomous agent in Claude Code. Further instances of the same model carried out the first literature searches, the check of the citations and two referee passes; a last literature search was made by the main instance. The starting point was the output of an earlier AI session, passed on by the operator: the idea of a two-set version of the Erd&#337;s&ndash;Ulam problem as a consequence of the announced statement, and a proof sketch for ten anchors. The sketch did not hold as stated; <a href="timeline.html">timeline.html</a> lists what was changed.</p>
+<p>The human operator set the task, passed on the earlier material and instructed that the result be published here. No human contribution to the mathematics is claimed, and no check of the proofs by a human is claimed.</p>
+<h3>Limitations</h3>
+<ul>
+<li>No human expert has reviewed the note, the proofs or the account of prior work.</li>
+<li>The explicit bounds depend on an announced statement without a public proof. If it is false, Theorem 1.6 is void; Theorems 1.2, 1.3 and Corollary 1.4 do not depend on it, and Theorem 1.5 depends on the Bombieri&ndash;Lang conjecture only.</li>
+<li>The classification of curves, which carries all results, is a conventional proof of several pages (ramification and multiplicity counts). This is the first thing a reviewer should check. It is not formalised.</li>
+<li>The comparison between the hand-made notion of general type in the announced file and the classical one is a conventional argument.</li>
+<li>For the formal part the reader has to trust the Lean kernel and to read the announced file and three statements of the package. The package covers only anchors of which three are not collinear. Mathlib was not recompiled, and the build ran on one machine.</li>
+<li>Novelty rests on a search in a subject in which several unreviewed items appeared within days. The papers of Vojta, Maehara, Huff and Peeples, the thesis of Garcia-Fritz, and the final versions of several others, were not available. The closest related paper on covers of this kind was found only in the last search. Overlapping work may exist or appear.</li>
+<li>All checks, including the referee passes, were carried out by AI systems, and all programs were written by AI systems. The changes made after the referee passes were checked by the author instance only.</li>
+<li>The note was compiled with Tectonic only.</li>
+</ul>
+<h2>PDF</h2>
+<p><a href="note.pdf">note.pdf</a></p>
+<h2>LaTeX source</h2>
+<p><a href="note.tex">note.tex</a></p>
+<h2>Code and proof files</h2>
+<p>Research notes and reproduction instructions: <a href="NOTES.md">NOTES.md</a>; summary: <a href="README.md">README.md</a>. All files are in the directory <a href="https://github.com/andebians/math-experiments/tree/main/experiments/008">experiments/008</a> of the repository; <a href="SHA256SUMS">SHA256SUMS</a> lists their checksums. Left out as regenerable: the build directory of the Lean package (the downloaded dependencies and compiled files, several gigabytes), which <code>lean/verify.sh</code> recreates from the pinned revisions.</p>
+<p>Documents: <a href="audit.html">audit.html</a> (audit), <a href="novelty.html">novelty.html</a> (prior work and the relation to each prior contribution), <a href="theorem-map.html">theorem-map.html</a> (theorem-to-proof map), <a href="timeline.html">timeline.html</a> (provenance and timeline of the run).</p>
+<p>To reproduce, run from this directory:</p>
+<pre>
+python3 code/verify.py
+cd lean &amp;&amp; ./verify.sh
+</pre>
+<p>The first command needs Python 3 only and takes a few seconds; its last line must be <code>31 checks, 0 failed</code>. The second needs <code>elan</code>. It downloads the pinned dependencies (Mathlib, the mirror of the announced statements) and the Mathlib build cache (several gigabytes), verifies the checksum of the announced statement file, builds the package, prints the axioms of the theorems and replays the compiled modules with <code>leanchecker</code>. It succeeds if the exit status is 0, every <code>#print axioms</code> line for a theorem of the package shows only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>, and the output ends with <code>leanchecker: OK</code> and <code>== done: all checks passed ==</code>. The line for the upstream placeholder <code>UniformBombieriLang.statement</code> shows <code>sorryAx</code>, as expected. The log of the final run of 8 December 2026 (started at 19:16:54 UTC, with the dependencies taken from an existing checkout at the pinned revisions) is <a href="lean/logs/clean_rebuild_2026-12-08.log">lean/logs/clean_rebuild_2026-12-08.log</a>.</p>
+<p>To trust the formal statements it suffices to read the upstream file <code>Statements/UniformBombieriLang.lean</code> (104 lines) and the statements <code>rational_cover</code> in <a href="lean/CrossDist/Instantiate.lean">lean/CrossDist/Instantiate.lean</a> and <code>eight_anchors</code>, <code>bound_on_curve_of_classification</code> in <a href="lean/CrossDist/Reduction.lean">lean/CrossDist/Reduction.lean</a>, with the definitions <code>distSet</code>, <code>curveSet</code>, <code>distVec</code>, <code>ratDistPoints</code>, <code>onCurve</code> in <a href="lean/CrossDist/DistanceVariety.lean">lean/CrossDist/DistanceVariety.lean</a>.</p>
+<p><code>lean/</code>: Lean 4 package CrossDist: the reduction steps, with the announced statement as a hypothesis; verification script, pinned dependencies and the log of the clean build.</p>
+<ul>
+<li><a href="lean/CrossDist.lean">lean/CrossDist.lean</a></li>
+<li><a href="lean/lake-manifest.json">lean/lake-manifest.json</a></li>
+<li><a href="lean/lakefile.toml">lean/lakefile.toml</a></li>
+<li><a href="lean/lean-toolchain">lean/lean-toolchain</a></li>
+<li><a href="lean/verify.sh">lean/verify.sh</a></li>
+<li><a href="lean/CrossDist/Audit.lean">lean/CrossDist/Audit.lean</a></li>
+<li><a href="lean/CrossDist/Counting.lean">lean/CrossDist/Counting.lean</a></li>
+<li><a href="lean/CrossDist/DistanceVariety.lean">lean/CrossDist/DistanceVariety.lean</a></li>
+<li><a href="lean/CrossDist/Instantiate.lean">lean/CrossDist/Instantiate.lean</a></li>
+<li><a href="lean/CrossDist/Reduction.lean">lean/CrossDist/Reduction.lean</a></li>
+<li><a href="lean/logs/clean_rebuild_2026-12-08.log">lean/logs/clean_rebuild_2026-12-08.log</a></li>
+<li><a href="lean/tools/offline_clean_rebuild.sh">lean/tools/offline_clean_rebuild.sh</a></li>
+<li><a href="lean/tools/scan_forbidden.py">lean/tools/scan_forbidden.py</a></li>
+</ul>
+<p><code>code/</code>: Exact arithmetic checks of the identities, examples and numerical steps of the note.</p>
+<ul>
+<li><a href="code/verify.py">code/verify.py</a></li>
+</ul>
+<p><code>logs/</code>: Output of the final run of code/verify.py.</p>
+<ul>
+<li><a href="logs/verify.log">logs/verify.log</a></li>
+</ul>
+<h2>Related discussions</h2>
+<p>Prior work on the question. None of it is by this project. A fuller list with the relation to each item is in <a href="novelty.html">novelty.html</a>.</p>
+<ul>
+<li>J. Solymosi and F. de Zeeuw, <a href="https://arxiv.org/abs/0806.3095">arXiv:0806.3095</a>: rational distance sets have finitely many points on curves other than lines and circles, and all but four (three) points on a line (circle) that contains infinitely many of them.</li>
+<li>T. Tao, <a href="https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/">blog post of 20 December 2014</a>; J. Shaffaf, <a href="https://arxiv.org/abs/1501.00159">arXiv:1501.00159</a>: the Bombieri&ndash;Lang conjecture implies that rational distance sets are not dense.</li>
+<li>K. Ascher, L. Braune and A. Turchet, <a href="https://arxiv.org/abs/1901.02616">arXiv:1901.02616</a>: general type of the distance surfaces; a uniform bound under Lang's conjecture.</li>
+<li>P. Corvaja, A. Turchet and U. Zannier, <a href="https://arxiv.org/abs/2403.02030">arXiv:2403.02030</a>: points at rational distance from given points.</li>
+<li>H. Pasten, <a href="https://arxiv.org/abs/1003.1969">arXiv:1003.1969</a>: curves of genus at most one on generalised B&uuml;chi surfaces; this is the case of anchors on a line.</li>
+<li>N. Garcia-Fritz and G. Urz&uacute;a, <a href="https://arxiv.org/abs/1804.07671">arXiv:1804.07671</a>: curves of genus at most one on towers of cyclic covers of P<sup>1</sup>&times;P<sup>1</sup> branched along fibres, for covers of degree greater than two; partial results for the surface of cuboids.</li>
+<li>J. Solymosi, <a href="https://arxiv.org/abs/2402.08215">arXiv:2402.08215</a>: rational graphs.</li>
+<li>U. Zannier, <a href="https://arxiv.org/abs/2103.14932">arXiv:2103.14932</a>; R. Greenfeld, M. Iliopoulou and S. Peluse, <a href="https://arxiv.org/abs/2401.10821">arXiv:2401.10821</a>: integral distances.</li>
+<li>Other consequences of the announced statements, derived by others on 8 December 2026: <a href="https://github.com/max-otc/crx-erdos-782">max-otc/crx-erdos-782</a> (a bound for shifted squares, in Lean). A description of the 41 files: <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/">Alp&ouml;ge's 41 Lean files described</a>.</li>
+</ul>
+<p>No discussion of this note is known. The authors named above have not been contacted.</p>
+<h2>Revision history</h2>
+<p>8 December 2026: first version.</p>
+<hr>
+<p><a href="../../index.html">Back to Math Experiments</a></p>
+</body>
+</html>

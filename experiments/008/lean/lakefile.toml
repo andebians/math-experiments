@@ -1,0 +1,18 @@
+name = "crossdist"
+version = "1.0.0"
+defaultTargets = ["CrossDist"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# The announced statement `UniformBombieriLang.Statement` is imported, unmodified, from the
+# public mirror of the 41 statement files at the pinned commit below.  The mirror pins the
+# Lean toolchain (v4.33.1) and Mathlib (0df444a360eaa60ab8c11dca51a86af692955474).
+[[require]]
+name = "statements_12_07"
+git = "https://github.com/riccardobrasca/statements_12_07"
+rev = "cf33598912f22fb27710f3dc09dba2623aa1c0af"
+
+[[lean_lib]]
+name = "CrossDist"

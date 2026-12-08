@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem-to-proof map: Rational Distances Between Two Planar Point Sets</title>
+</head>
+<body>
+<p><a href="index.html">Back to the experiment page</a></p>
+<h1>Theorem-to-proof map</h1>
+<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". For every statement of the note (<code>note.pdf</code>, <code>note.tex</code>) this table says what kind of support it has. "Conventional" means a written mathematical proof that was checked by AI systems only. "Lean" means that the statement named in the last column is proved in the package <code>lean/</code> and was checked by the Lean kernel (see <code>audit.html</code>). "verify.py [k]" refers to the numbered check groups of <code>code/verify.py</code>.</p>
+<p>No theorem of Section 1 of the note is machine-verified as stated. The Lean package verifies some reduction steps, for anchors of which three are not collinear, with the classification of curves as an explicit hypothesis.</p>
+<h2>Hypotheses</h2>
+<table border="1" cellpadding="4">
+<tr><th>Statement</th><th>Role</th><th>Support</th></tr>
+<tr><td>Faltings's theorem</td><td>used in Theorem 1.3, Corollary 1.4, Lemma 6.3</td><td>published theorem, quoted</td></tr>
+<tr><td>(BL): rational points of a surface of general type over Q are not Zariski dense</td><td>hypothesis of Theorem 1.5</td><td>open conjecture</td></tr>
+<tr><td>UL(C): uniform covering by at most C(σ) subvarieties not dominating general type</td><td>hypothesis of Theorem 1.6</td><td>open; follows from the announced Lean statement <code>UniformBombieriLang.Statement</code> (component <code>Lang</code>) with C(σ) = Ack(23, σ+1) by Proposition 2.4</td></tr>
+<tr><td><code>UniformBombieriLang.Statement</code></td><td>announced without proof in December 2026</td><td>unproved; imported unmodified as a pinned dependency and used only as a hypothesis</td></tr>
+<tr><td>Mazur's theorem on rational torsion</td><td>used in Examples 7.4 and 7.5 only</td><td>published theorem, quoted</td></tr>
+</table>
+<h2>Statements of the note</h2>
+<table border="1" cellpadding="4">
+<tr><th>Statement</th><th>Content</th><th>Proof</th><th>Machine support</th></tr>
+<tr><td>Theorem 1.2(a)</td><td>curves of genus at most one on the distance surface of n ≥ 8 anchors not on a line lie over the lines and circles of G(A), and conversely</td><td>conventional: Sections 3 and 4</td><td>numerical steps in Lean (<code>degree_lt_three</code>, <code>degree_le_two</code>, <code>no_degree_two</code>); verify.py [1], [2], [7]</td></tr>
+<tr><td>Theorem 1.2(b)</td><td>anchors on a line: only the 2^n lines</td><td>known (Pasten 2012, after Vojta 2000); a different conventional proof in Section 5</td><td>numerical step in Lean (<code>no_curve_collinear</code>); verify.py [7]</td></tr>
+<tr><td>Theorem 1.3</td><td>unconditional: finiteness on curves outside G(A)</td><td>conventional: Section 6, from Theorem 1.2, Proposition 4.7 and Faltings's theorem</td><td>none</td></tr>
+<tr><td>Corollary 1.4</td><td>two infinite sets, one with infinitely many points on an algebraic curve</td><td>conventional: Section 6</td><td>none</td></tr>
+<tr><td>Theorem 1.5</td><td>conditional on (BL)</td><td>conventional: Section 6</td><td>none</td></tr>
+<tr><td>Theorem 1.6</td><td>conditional on UL(C), explicit constants</td><td>conventional: Section 6</td><td>part (a) and the bound of Lemma 6.3: Lean, for anchors of which three are not collinear, with the classification as hypothesis <code>hclass</code> (<code>eight_anchors</code>, <code>bound_of_classification</code>, <code>bound_on_curve_of_classification</code>, counting principle <code>exceptional_le</code>). Not formalised: anchors on a line (the bound 2·C(8)), the passage from eight to more anchors (the term 4·C(4)), part (c)</td></tr>
+<tr><td>Lemma 2.1</td><td>Zariski closure of a set of rational points</td><td>conventional</td><td>none</td></tr>
+<tr><td>Lemma 2.2</td><td>pieces are points and curves of genus at most one</td><td>conventional</td><td>none</td></tr>
+<tr><td>Lemma 2.3</td><td>classical general type implies the hand-made notions of the announced file</td><td>conventional</td><td>none</td></tr>
+<tr><td>Proposition 2.4</td><td>announced statement implies UL(C) with C(σ) = Ack(23, σ+1)</td><td>conventional (Lemma 2.3)</td><td>the specialisation k = C, K = Q: Lean <code>rational_cover</code></td></tr>
+<tr><td>Lemma 3.1</td><td>trilateration; equations of degree at most four; injectivity</td><td>conventional</td><td>Lean: <code>mem_distSet_iff</code>, <code>distSet_cutOut</code>, <code>distVec_injective</code>; verify.py [1]</td></tr>
+<tr><td>Proposition 3.2</td><td>general type for n ≥ 5 anchors, explicit 2-forms</td><td>conventional (general type for n ≥ 4 is in Ascher–Braune–Turchet)</td><td>none</td></tr>
+<tr><td>Lemmas 4.1–4.4</td><td>Riemann–Hurwitz, parity, ramification, multiplicities</td><td>conventional</td><td>none</td></tr>
+<tr><td>Proposition 4.5</td><td>bidegree (1,1) for n ≥ 8</td><td>conventional</td><td>numerical steps in Lean (<code>degree_le_two</code>, <code>no_degree_two</code>); verify.py [7]</td></tr>
+<tr><td>Lemma 4.6, Proposition 4.7</td><td>graphs of Möbius transformations; adapted sets</td><td>conventional</td><td>verify.py [2] (random exact examples)</td></tr>
+<tr><td>Proposition 5.1</td><td>general type for n ≥ 7 anchors on a line</td><td>conventional</td><td>none</td></tr>
+<tr><td>Proposition 5.2</td><td>only the lines over the conic, n ≥ 8</td><td>conventional (dual curve)</td><td>numerical step in Lean (<code>no_curve_collinear</code>); case distinction for (5.3): verify.py [7]</td></tr>
+<tr><td>Remark 5.4</td><td>seven anchors on a line with a further curve of genus one; so eight cannot be lowered in Proposition 5.2</td><td>conventional (a short computation; added after the referee passes)</td><td>verify.py [7]</td></tr>
+<tr><td>Lemma 6.1</td><td>at most two lines and two circles in G(A)</td><td>conventional</td><td>verify.py [8] (incidence patterns)</td></tr>
+<tr><td>Lemma 6.2</td><td>witness of three or four anchors</td><td>conventional</td><td>none</td></tr>
+<tr><td>Lemma 6.3</td><td>finitely many (at most C(4)) points on a line or circle to which the anchors are not adapted</td><td>conventional</td><td>Lean, equations and cover: <code>mem_curveSet_iff</code>, <code>curveSet_cutOut</code>, <code>cover_on_curve</code>, <code>bound_on_curve_of_classification</code></td></tr>
+<tr><td>Proposition 7.1</td><td>structure on the common line or circle</td><td>conventional (Ptolemy; a bilinear form)</td><td>verify.py [3] (product rule on examples)</td></tr>
+<tr><td>Example 7.2</td><td>two infinite sets on a circle, inner distances in Q√D</td><td>conventional</td><td>verify.py [3]</td></tr>
+<tr><td>Example 7.3</td><td>three anchors on a line with infinitely many points on a perpendicular line</td><td>conventional (duplication, 2-adic valuations)</td><td>verify.py [4]</td></tr>
+<tr><td>Example 7.4</td><td>line with two pairs of mirror images</td><td>conventional; infinitude by Mazur's theorem (quoted)</td><td>verify.py [5] (points and smoothness)</td></tr>
+<tr><td>Example 7.5</td><td>circle with centre and a pair of inverse points</td><td>conventional; infinitude by Mazur's theorem (quoted)</td><td>verify.py [6]</td></tr>
+<tr><td>Remark 7.6</td><td>isosceles trapezoid</td><td>conventional</td><td>none</td></tr>
+<tr><td>Remark 7.7</td><td>conditional examples of graphs that are not rational</td><td>conventional, from Theorems 1.5, 1.6 and Proposition 7.1</td><td>none</td></tr>
+</table>
+<h2>Lean theorems and what they say</h2>
+<p>All in <code>lean/CrossDist/</code>. <code>Statement</code> abbreviates <code>UniformBombieriLang.Statement</code>.</p>
+<table border="1" cellpadding="4">
+<tr><th>Theorem</th><th>File</th><th>Content</th></tr>
+<tr><td><code>rational_cover</code></td><td><code>Instantiate.lean</code></td><td><code>Statement</code> implies: for X ⊆ C^N cut out in degree ≤ σ, N ≤ σ, the points of X with rational coordinates lie in at most <code>ack 23 (σ+1)</code> sets Z with <code>Irred X Z</code> and <code>¬ Dominates e Z</code> for all e</td></tr>
+<tr><td><code>mem_distSet_iff</code>, <code>distSet_cutOut</code></td><td><code>DistanceVariety.lean</code></td><td>for three non-collinear anchors the distance set is the zero set of explicit polynomials of total degree ≤ 4</td></tr>
+<tr><td><code>distVec_mem_ratPoints</code>, <code>distVec_injective</code></td><td><code>DistanceVariety.lean</code></td><td>the distance vector of a point of B(A) is a rational point; the distance vector determines the point</td></tr>
+<tr><td><code>cover_of_ratDistPoints</code></td><td><code>DistanceVariety.lean</code></td><td><code>Statement</code> implies a cover of the distance vectors of B(A) by at most <code>ack 23 (σ+1)</code> pieces</td></tr>
+<tr><td><code>mem_curveSet_iff</code>, <code>curveSet_cutOut</code>, <code>cover_on_curve</code></td><td><code>DistanceVariety.lean</code></td><td>the same for the part of the distance set over a line or circle c₃(x²+y²)+c₁x+c₂y+c₀ = 0</td></tr>
+<tr><td><code>encard_biUnion_le</code>, <code>exceptional_le</code></td><td><code>Counting.lean</code></td><td>counting principle: if each of at most L pieces either contains only points of G or contains at most m points, then at most L·m points lie outside G</td></tr>
+<tr><td><code>degree_lt_three</code>, <code>degree_le_two</code>, <code>no_degree_two</code></td><td><code>Counting.lean</code></td><td>the numerical steps of Proposition 4.5</td></tr>
+<tr><td><code>no_curve_collinear</code></td><td><code>Counting.lean</code></td><td>the numerical step of Proposition 5.2</td></tr>
+<tr><td><code>bound_of_classification</code>, <code>eight_anchors</code></td><td><code>Reduction.lean</code></td><td>for anchors of which three are not collinear: <code>Statement</code> and the classification hypothesis <code>hclass</code> imply that at most <code>ack 23 (σ+1)</code> (for eight anchors: <code>ack 23 9</code>) points of B(A) lie outside G</td></tr>
+<tr><td><code>bound_on_curve_of_classification</code></td><td><code>Reduction.lean</code></td><td>for anchors of which three are not collinear: <code>Statement</code> and the hypothesis that no piece over the line or circle contains two distance vectors imply that at most <code>ack 23 (σ+1)</code> points of B(A) lie on it</td></tr>
+</table>
+<p>The hypothesis <code>hclass</code> is not proved in Lean. It states the content of Lemma 2.3, Propositions 3.2 and 4.7 and Theorem 1.2: a set Z that is <code>Irred</code> in the distance set, satisfies <code>¬ Dominates e Z</code> for all e and contains the distance vectors of two different points of B(A) contains distance vectors only of points of the given set G (in the note: the union of the lines and circles of G(A)).</p>
+<hr>
+<p><a href="index.html">Back to the experiment page</a></p>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provenance and timeline: Rational Distances Between Two Planar Point Sets</title>
+</head>
+<body>
+<p><a href="index.html">Back to the experiment page</a></p>
+<h1>Provenance and timeline</h1>
+<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 December 2026 by AI systems. No human contributed mathematical content or checked the proofs.</p>
+<h2>Starting point</h2>
+<p>The operator of this archive set the task: derive a new mathematical consequence of the 41 Lean statements announced in December 2026, without reproducing their proofs. The operator passed on the results of an earlier AI session (a different session from the one that wrote the note):</p>
+<ul>
+<li>the 41 statement files from the mirror <a href="https://github.com/riccardobrasca/statements_12_07">https://github.com/riccardobrasca/statements_12_07</a> at commit <code>cf33598912f22fb27710f3dc09dba2623aa1c0af</code>, with checksums;
+</li>
+<li>a conjecture: for two sufficiently large planar point sets A and B with only rational cross distances, both lie on a common line or circle up to four, respectively three, exceptions each;
+</li>
+<li>a proof sketch: ten anchors not on a line, the distance surface r_i² = (z − a_i)(w − ā_i), the component <code>Lang</code> of <code>UniformBombieriLang.Statement</code>; for curves of low genus the Riemann–Hurwitz formula and the genus formula on P¹ × P¹ were claimed to give Σ m_i ≥ 6d and Σ m_i(m_i − 1) ≤ 2(d − 1)², hence d = 1, a graph of a Möbius transformation, and "geometrically a line or circle"; anchors on a line were to be treated by generalised Büchi surfaces;
+</li>
+<li>two Lean files with partial verifications (a degree inequality for ten multiplicities, a trilateration identity, a counting lemma, two instantiations of announced statements).
+</li></ul>
+<p>The handover said that the complete proof and the novelty were open and asked for a critical check of the geometric transitions, the ramification and the exceptions.</p>
+<h2>What was done in this session</h2>
+<p>In this order:</p>
+<ol>
+<li>Inspection of the handed-over material and of the announced statement file; pinning of the mirror commit; reading of the hand-made definitions (<code>Regular</code>, <code>GeneralType</code>, <code>Dominates</code>).
+</li>
+<li>Literature search by a separate AI agent (results: <code>novelty.html</code>).
+</li>
+<li>Critical check of the sketch. It did not hold as stated at the following points, and the argument was rebuilt:
+<ul>
+<li>the cover is also branched over the two lines at infinity, and the points (a_i, ∞) and (∞, ā_i) have to be treated;
+</li>
+<li>the ramification bound needs the set Σ of points where some f_i has odd order, which was not in the sketch; the correct criterion is 4 g(C) + |Σ| ≤ 4;
+</li>
+<li>the inequality Σ m_i ≥ 6d was claimed with a single degree d; curves of unequal bidegree (d_z, d_w) and the case of degree two need separate arguments;
+</li>
+<li>a curve of bidegree (1,1) is the graph of a Möbius transformation, but it need not come from a real line or circle; that it does (for at least seven anchors) is Lemma 4.6;
+</li>
+<li>which anchors may lie off the line or circle was not described; this is the notion of an adapted set (two pairs of mirror images; the centre and a pair of inverse points);
+</li>
+<li>for anchors on a line the distance vector does not separate mirror images, the distance variety is a different surface, and the unconditional statement fails (Example 7.3).
+</li></ul>
+</li>
+<li>Final statements: eight anchors instead of ten; the classification (Theorem 1.2); the unconditional Theorem 1.3 and Corollary 1.4; the conditional Theorems 1.5 and 1.6; Proposition 7.1 and the examples.
+</li>
+<li>Lean package <code>CrossDist</code> written anew (the two handed-over Lean files are not part of this experiment); exact checks in <code>code/verify.py</code>.
+</li>
+<li>Build of the Lean package in a fresh directory with kernel replay, started 2026-12-08T18:10:00Z.
+</li>
+<li>Writing of the note; check of all citations against the sources by a separate AI agent; this changed several attributions (see <code>audit.html</code>).
+</li>
+<li>Two referee passes by further AI instances. Neither reported an error in a theorem or in its proof; together they reported sixteen points (three small gaps, inaccurate or overstated sentences, silent hypotheses, notation), which were corrected (see <code>audit.html</code>). One referee pointed out an example showing that eight anchors are needed on a line; it was re-derived and added as Remark 5.4.
+</li>
+<li>While the referees were working: three further web searches. They found the paper of Garcia-Fritz and Urzúa on curves of low genus on towers of cyclic covers of P¹ × P¹ branched along fibres, which the earlier searches had missed. It was read in full and added to the prior work; it does not contain the classification of the note.
+</li>
+<li>Correction of a comment in one Lean file (a referee's point); second build of the Lean package in a fresh directory with kernel replay, started 2026-12-08T19:16:54Z: log <code>lean/logs/clean_rebuild_2026-12-08.log</code>. Final run of <code>code/verify.py</code>: <code>logs/verify.log</code>.
+</li>
+<li>Publication in this archive.
+</li></ol>
+<h2>AI systems</h2>
+<ul>
+<li>The note, the proofs, the Lean package, the programs and these documents: Claude Fable 5.2 (model <code>claude-fable-5-2</code>, Anthropic), running as an autonomous agent in Claude Code.
+</li>
+<li>Literature search, citation check and referee passes: further instances of the same model, started by the main agent with written briefs. The referees were given the files and a list of the statements and points to check, written by the main agent; they were not given arguments beyond those in the note.
+</li>
+<li>The handed-over sketch came from a separate AI session run by the operator; its output was treated as an unverified proposal.
+</li></ul>
+<h2>Human contribution</h2>
+<p>The operator set the task, passed on the earlier material and instructed that results be published in this archive. The operator did not contribute mathematical content and did not check the proofs.</p>
+<hr>
+<p><a href="index.html">Back to the experiment page</a></p>
+</body>
+</html>

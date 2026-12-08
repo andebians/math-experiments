@@ -1,0 +1,42 @@
+[1] isotropic coordinates and trilateration
+  ok    (x-a)^2+(y-b)^2 = (z-alpha)(w-conj alpha), 200 random complex points 
+  ok    trilateration formulas recover the point (the polynomials polX, polY of the Lean file) 
+[2] divisors of the functions f_i on lines and circles
+  ok    M(z) = conj(z) on the curve and M^{-1}(conj a) = mirror image of a 
+  ok    odd points on a line = off-line anchors and their mirror images (198 random cases)
+  ok    odd points on a circle = {inf, centre} and the off-circle anchors other than the centre with their inverses (200 random cases)
+[3] Example 7.2 (two sets on the circle of radius 1/2) and Proposition 7.1
+  ok    D = 2: 40 + 40 distinct points on the circle; all 1600 cross distances rational (= |y p - D x q|); all distances inside A and inside B in Q*sqrt(D), irrational; products |aa'||bb'| rational 
+  ok    D = 3: 12 + 12 distinct points on the circle; all 144 cross distances rational (= |y p - D x q|); all distances inside A and inside B in Q*sqrt(D), irrational; products |aa'||bb'| rational 
+  ok    D = 5: 12 + 12 distinct points on the circle; all 144 cross distances rational (= |y p - D x q|); all distances inside A and inside B in Q*sqrt(D), irrational; products |aa'||bb'| rational 
+  ok    D = 6: 12 + 12 distinct points on the circle; all 144 cross distances rational (= |y p - D x q|); all distances inside A and inside B in Q*sqrt(D), irrational; products |aa'||bb'| rational 
+  ok    D = 7: 12 + 12 distinct points on the circle; all 144 cross distances rational (= |y p - D x q|); all distances inside A and inside B in Q*sqrt(D), irrational; products |aa'||bb'| rational 
+  ok    the pair displayed in the note: a = (7/18, 2 sqrt2/9), b = (-7/18, 2 sqrt2/9), |ab| = 7/9 
+[4] Example 7.3 (three collinear anchors, points on a perpendicular line)
+  ok    (x^4+N^2)^2 +- 4N x^2 (x^4-N^2) = (x^4 +- 2N x^2 - N^2)^2 on a 13 x 7 grid (hence identically) 
+  ok    seven duplications starting from (s, x, t) = (1, 5, 7) give solutions of x^2 - s^2 = 24 = t^2 - x^2 
+  ok    first duplication: (s, x, t) = (1151/70, 1201/70, 1249/70) 
+  ok    2-adic valuations of x along the orbit: [0, -1, -2, -3, -4, -5, -6, -7] (strictly decreasing, so the solutions are pairwise different) 
+  ok    |s| < 1 occurs in the orbit (after 6 duplications) and is followed by |s'| > 1151/70, as claimed in the note 
+  ok    bound used in the note: (2*24^2 - 1)/(2*5*7) = 1151/70 > 1 
+  ok    xi^2 = 1319901/4900 is positive and not a rational square; the distances from (xi, 0) to (0,1), (0,5), (0,7) are 1151/70, 1201/70, 1249/70 
+[5] Example 7.4 (a line with four exceptional points)
+        (p, q) = (7, 24): abscissae 693/20, 160/33
+  ok    a rational distance set with 4 points on the line y = 0 and the 4 points (0, +-7), (0, +-24) off it 
+  ok    the curve s^2 = xi^2 + 49, t^2 = xi^2 + 576: four distinct singular members of the pencil (smooth, genus one), and 24 rational points with xi in {0, inf, +-693/20, +-160/33}; 24 > 16 
+[6] Example 7.5 (a circle with its centre and two inverse points)
+        t = 7/2: tan(theta/4) = 1, 2, 5, 1/2, 1/5, 33/7, 52/25
+  ok    a rational distance set with 7 points on the unit circle and the 3 points 0, 7/2, 2/7 off it 
+  ok    (1+tau^2)^2 |e^{i theta} - 7/2|^2 = (25 tau^4 + 274 tau^2 + 25)/4 for theta = 4 arctan(tau), 200 random rational tau 
+  ok    Y^2 = 25 tau^4 + 274 tau^2 + 25 is squarefree (genus one) and has 38 affine rational points with tau in +-{1, 2, 5, 1/2, 1/5, 33/7, 7/33, 52/25, 25/52} and tau = 0; 38 > 16 
+[7] numerical inequalities of Sections 4 and 5 (small cases; proved in Lean in general)
+  ok    nine multiplicities with sum >= 5d and sum m(m-1) <= 2(d-1)^2 exist only for d <= 2 (exhaustive, d <= 6, m_i <= d) 
+  ok    the crude bound alone does not exclude d = 2 (e.g. multiplicities (1, 1, 1, 1, 1, 1, 1, 1, 2)) 
+  ok    fibre count for degree two: (2+2g) + s + (1-g) < 9 whenever 4g + s <= 4 
+  ok    collinear anchors: (n+1)d/2 - s <= 4d - 4 + 4g has no solution with n >= 8, d >= 1, 4g+s <= 4 
+  ok    weights in the proof of Proposition 5.2: w >= (sum iota)/2 for even intersection numbers and w >= (sum iota)/2 - 1 always (m, c <= 24) 
+  ok    Remark 5.4: on the line u = 36 the functions of the anchors 36, 18, 12 are (6/alpha)^2 times those of 1, 2, 3, that of 0 is 36; three distinct zeros ['37/2', '10', '15/2']; genus one 
+[8] at most two lines through four of eight points, at most two circles through five
+  ok    no three 4-subsets of an 8-set with pairwise intersections of size <= 1 
+  ok    no three 5-subsets of an 8-set with pairwise intersections of size <= 2 
+31 checks, 0 failed
