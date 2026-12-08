@@ -1,0 +1,7 @@
+# Independent Domination versus Minimum Maximal Matching in Cubic Graphs
+
+- **Research question.** Does the independent domination number of a regular graph always be at most the minimum size of a maximal matching? What is the smallest cubic counterexample? [TxGraffiti Conjecture 3](https://github.com/google-deepmind/formal-conjectures).
+- **Result and novelty.** The experiment reconfirmed prior cubic counterexamples on 48 and 50 vertices, each with values 16 and 15, respectively. It links the remaining order-46 case to an unsatisfiable formula with clauses of size at most three, at most two occurrences per literal and exactly one 2-clause.
+- **Verification and limitations.** Exact MILP and C branch-and-bound cross-checked the domination numbers. Exhaustive searches covered connected cubic graphs through order 20 and 4-regular graphs through order 14. The formula reduction lacks independent review, the order-46 search was partial, and the minimum counterexample order remains open.
+- **Reproduce.** From this directory with Python 3, SciPy and NetworkX, run `python3 code/ilp.py code/p48.g6` and `python3 code/ilp.py code/pitchford50.g6`. Cross-check domination with `cc -O2 -o dom code/dom.c` and `./dom < code/p48.g6` (repeat for `code/pitchford50.g6`).
+- **Artifacts.** [Experiment page](index.html), [research notes](NOTES.md), [48-vertex graph](code/p48.g6), [50-vertex graph](code/pitchford50.g6), [exhaustive checker](code/txg.c).
