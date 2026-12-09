@@ -21,3 +21,11 @@
   ```
 
 - **Artifacts.** [Experiment page](index.html), [notes](NOTES.md), [PDF](note.pdf), [LaTeX](note.tex), [certificates](data/certificates.json), [adjacency lists](data/adjacency_lists.txt).
+
+## Author confirmation — December 9, 2026
+
+The original authors, Xuanyu Cao and Chunxiang Wang, confirmed via private correspondence that their original analysis included the complete classifications on eight and ten vertices, although these details were omitted from their paper for conciseness.
+
+They confirmed that our independent computations reached the same conclusions.
+
+This experiment is therefore classified as an author-confirmed independent replication, with no claim of mathematical novelty.
