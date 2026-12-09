@@ -8,7 +8,7 @@
 <body>
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Provenance and timeline</h1>
-<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 and 9 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has four revisions; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2 (both of 8 December), steps 22 to 47 revision 3 and steps 48 to 54 revision 4 (9 December).</p>
+<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 and 9 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has five revisions; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2 (both of 8 December), steps 22 to 47 revision 3, steps 48 to 54 revision 4 and steps 55 to 61 revision 5 (9 December).</p>
 <h2>Starting point</h2>
 <p>The operator of this archive set the task: derive a new mathematical consequence of the 41 Lean statements announced in December 2026, without reproducing their proofs. The operator passed on the results of an earlier AI session (a different session from the one that wrote the note):</p>
 <ul>
@@ -162,6 +162,22 @@
 </li>
 <li>The documents were brought up to date and revision 4 was published in this archive.
 </li></ol>
+<p>Revision 5 (9 December 2026, from 12:23 UTC; a further continuation with Claude Opus 5.5):</p>
+<ol>
+<li>12:23: the operator set the first task of revision 5: to decide the type of Subsection 4.2 exactly, by an exclusion or a construction, starting from (N1) written as a real linear system in (η_1, η_0, Re κ, Im κ) for fixed E_1, E_2; to check every division for lost solutions and to use the result for (N2); to run no random-start search; and otherwise to secure the strongest proved intermediate result and to name the first open equation.
+</li>
+<li>About 12:25 to 13:20: the main agent wrote (N1) as a linear system, analysed its rank and its compatibility condition, derived the evaluated forms of (N2), and checked the polynomial identities by exact computation in Python (working programs, not published; the published programs of step 59 replace them).
+</li>
+<li>13:20 to about 13:45: a reviewer with a separate context (R10, an instance of Claude Opus 5.5) read the drafts in two passes and found two false side statements, two gaps in the converse of the corollary and a missing hypothesis (E_2 ≠ i); all were corrected (<code>audit.html</code>, §12.4). The type was not decided, and nothing was published.
+</li>
+<li>14:48: the operator set the second task: to prepare the lemmas as a short addendum for revision 5; to have the corrected version checked on two points (why E_2 = i is excluded for every geometrically admissible solution, and from what κ ≠ 0 follows); then to check the converse of the corollary with all non-degeneracy conditions; to publish only if this holds; to call the result an algebraic reduction and the type (4, 4) open; and to name any exceptional case and restrict the corollary accordingly.
+</li>
+<li>About 14:50 to 15:02: the main agent wrote Subsection 4.3, with the new Lemma 4.16 on the two points, wrote the three programs in <code>code/reduction/</code>, which recompute everything without stored intermediate results, and checked the converse of Corollary 4.19 (<code>audit.html</code>, §12.3).
+</li>
+<li>From 15:02: a further reviewer with a separate context (R11, an instance of Claude Opus 5.5) checked the addendum on the points of step 58 (<code>audit.html</code>, §12.4). It found no error and no gap and six minor points (report at about 15:17); five were taken into account, one optional suggestion was not. The main agent re-checked one numerical observation of R11 exactly. From 15:22 R11 checked the corrections (second pass) and found no error and no gap; its three small points were taken into account, and these last changes were checked by the main agent only.
+</li>
+<li>Final run of the three programs (<code>logs/reduction_checks.log</code>), build of the note, update of the documents; revision 5 was published in this archive. The Lean package was not changed.
+</li></ol>
 <h2>AI systems</h2>
 <ul>
 <li>The note, the proofs, the Lean package, the programs and these documents up to step 36: Claude Fable 5.2 (model <code>claude-fable-5-2</code>, Anthropic), running as an autonomous agent in Claude Code.
@@ -174,12 +190,14 @@
 </li>
 <li>Revision 4 (steps 48 to 54): Claude Opus 5.5 as the main agent and one reviewer instance of the same model (R9), which reviewed the draft and then, twice, the corrected version. Subsection 4.2, the module <code>FourFour</code> and the program <code>code/four_four_search.py</code> come from the main agent; the converse in Proposition 4.14(b) was added after the reviewer had remarked that it should hold.
 </li>
+<li>Revision 5 (steps 55 to 61): Claude Opus 5.5 as the main agent and two reviewer instances of the same model with separate contexts (R10 for the drafts, in two passes; R11 for the addendum, on the points named in step 58). Subsection 4.3 and the programs in <code>code/reduction/</code> come from the main agent.
+</li>
 <li>A reviewer that is an instance of the model that wrote the text shares its blind spots. Agreement among such reviewers is weaker evidence than agreement among independent people.
 </li>
 <li>The handed-over sketch, the two suggestions and the two Lean files came from a separate AI session run by the operator; its output was treated as an unverified proposal.
 </li></ul>
 <h2>Human contribution</h2>
-<p>The operator set the task, passed on the earlier material and instructed that results be published in this archive. For revision 3 the operator set the task of an adversarial audit: to reconstruct the proofs, to search for counterexamples and for prior work, to formalise the classification theorem as far as possible, to have the result reviewed by at least three independent AI reviewers, and to lower every claim that does not hold. For the continuation of 9 December 2026 the operator switched the model and set the task of step 37, including the suggestion to examine bidegree (3, 3) first and the conjectured numerical shape of that case, which the main agent then derived. For revision 4 the operator set the task of step 48, which named the case, the reality argument to be checked and the proposed edge structure as an approach to be proved. The operator did not contribute mathematical content beyond these task descriptions and did not check the proofs.</p>
+<p>The operator set the task, passed on the earlier material and instructed that results be published in this archive. For revision 3 the operator set the task of an adversarial audit: to reconstruct the proofs, to search for counterexamples and for prior work, to formalise the classification theorem as far as possible, to have the result reviewed by at least three independent AI reviewers, and to lower every claim that does not hold. For the continuation of 9 December 2026 the operator switched the model and set the task of step 37, including the suggestion to examine bidegree (3, 3) first and the conjectured numerical shape of that case, which the main agent then derived. For revision 4 the operator set the task of step 48, which named the case, the reality argument to be checked and the proposed edge structure as an approach to be proved. For revision 5 the operator set the tasks of steps 55 and 58, which proposed to write (N1) as a real linear system for fixed E_1, E_2, to check every division for lost solutions, to use the result for (N2), and later to have two points checked (why E_2 = i is excluded and where κ ≠ 0 comes from) and the converse of the corollary. The operator did not contribute mathematical content beyond these task descriptions and did not check the proofs.</p>
 <hr>
 <p><a href="index.html">Back to the experiment page</a></p>
 </body>

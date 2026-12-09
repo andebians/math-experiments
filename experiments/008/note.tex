@@ -1,10 +1,11 @@
 % Rational distances between two planar point sets
-% Research note, revision 4 (9 December 2026).  Experiment 008 of the Math Experiments archive,
+% Research note, revision 5 (9 December 2026).  Experiment 008 of the Math Experiments archive,
 % https://math-experiments.bernhard.im/experiments/008/ .  Not peer-reviewed.
 % Revision 1 (8 December 2026) did not contain Theorem 1.7 and Section 10; revision 2 is of the
 % same day.  Revision 3 is the result of an adversarial audit of revision 2, see Section 1.5.
 % Revision 4, of the same day, adds Subsection 4.2 (seven anchors, bidegree (4,4)), see
-% Section 1.6.
+% Section 1.6.  Revision 5, of the same day, adds Subsection 4.3 (an algebraic reduction of
+% the system of Proposition 4.14; the case remains open), see Section 1.7.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -56,7 +57,7 @@ Point Sets}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and the statement on the use of AI at the end.
 \author{Math Experiments, Experiment 008}
-\date{9 December 2026 (revision 4; revision 3 of the same day; revisions 1 and 2:
+\date{9 December 2026 (revision 5; revisions 3 and 4 of the same day; revisions 1 and 2:
 8 December 2026). Published at
 \url{https://math-experiments.bernhard.im/experiments/008/}.}
 
@@ -114,7 +115,9 @@ arguments were completed, one lemma was sharpened, a height bound was added
 on seven anchors, was added afterwards, in a continuation of the session with another AI model;
 it was reviewed by one AI reviewer only.  Revision~4 adds Subsection~\ref{ss:fourfour}, a
 reduction of one open case for seven anchors, which is not a new theorem about $B(A)$
-(Section~\ref{ss:rev4}).
+(Section~\ref{ss:rev4}).  Revision~5 adds Subsection~\ref{ss:fourreduce}, an algebraic
+reduction of the system of polynomial equations to which that case was reduced; the case
+remains open (Section~\ref{ss:rev5}).
 Section~\ref{sec:formal} says precisely
 which steps were checked by the Lean kernel.  We searched the literature for the results stated
 here (Section~\ref{ss:prior}) and report what we found; we make no claim of priority.
@@ -197,7 +200,8 @@ complex conjugation (Proposition~\ref{prop:threethree}).  For $d=4$ there are th
 types; for one of them Subsection~\ref{ss:fourfour} (added in revision~4) determines the
 structure of the curve and shows that such a curve exists if and only if a system of real
 polynomial equations has a solution with some further properties; we have not decided whether
-it has one.
+it has one.  Subsection~\ref{ss:fourreduce} (added in revision~5) reduces this system further
+by elementary algebra; the case remains open.
 
 The following consequences do not depend on any conjecture.  They use Faltings's
 theorem~\cite{F}.
@@ -527,6 +531,9 @@ and~\ref{prop:fournormal} (added in revision~4): Lemma~\ref{lem:inversive} is an
 statement about M\"obius transformations and is presumably known in some form.  The two
 propositions are steps in an open case of the question of this note; we did not search the
 literature for them.
+\item Lemmas~\ref{lem:n1lin}--\ref{lem:n2red} and Corollary~\ref{cor:fourreduced} (added in
+revision~5): elementary algebra applied to the system of Proposition~\ref{prop:fournormal}; we
+did not search the literature for them.
 \item Theorem~\ref{thm:uncond}(a): known in substance for rational distance sets.  For a line
 and for points of the line with rational coordinates, the finiteness is contained in the
 proof of \cite[Theorem~2.2]{SdZ}, in \cite[Lemmas~3.2 and~3.3]{ABT} and
@@ -735,6 +742,36 @@ Proposition~\ref{prop:fourstruct} is formalised as a deduction from stated hypot
 the identities behind Lemma~\ref{lem:inversive} without hypotheses
 (Table~\ref{tab:coverage44}).  The other two types of bidegree $(4,4)$ and all
 bidegrees $(d,d)$ with $d\ge5$ remain open.  One AI reviewer with a separate context, which was not told the conclusions of the main agent and was asked to find errors, read Subsection~\ref{ss:fourfour}, the module \lean{FourFour} and the search program; it found no mathematical error, and gaps in the presentation, clashes of notation and a cited program that did not yet exist, which were corrected.  It then checked the corrected version: it found no error, two further gaps in justifications and further points of notation, which were corrected as well.  A third check of these corrections found no new error or gap and three points of wording; the changes made for them were checked by the main agent only.
+
+\subsection{Revision 5}\label{ss:rev5}
+Revision~5 (9~December 2026) adds Subsection~\ref{ss:fourreduce}, an algebraic reduction of
+the system (N1), (N2) of Proposition~\ref{prop:fournormal}.  It contains no new theorem about
+$B(A)$, and the type of Subsection~\ref{ss:fourfour} remains open: it is neither excluded nor
+shown to occur.  What is proved: for fixed non-real $E_1,E_2$ outside a few coincidences,
+condition (N1) is a system of five real
+linear equations in $\eta_1,\eta_0,\re\kappa,\im\kappa$; it has a solution if and only if
+a polynomial $\Phi_8$ of degree eight in the real and imaginary parts of $E_1$ and $E_2$
+vanishes and a rank condition holds, and the solution is then unique
+(Lemma~\ref{lem:n1lin}).  The condition $\kappa\ne0$ follows from (N1), and the coincidences
+of points that the lemmas exclude, among them $E_2=\mathrm i$, do not occur for the solutions
+that correspond to curves (Lemma~\ref{lem:nondeg}).  Condition (N2) at a point $R$ is
+equivalent to two explicit polynomial equations (Lemma~\ref{lem:n2eval}), and, given (N1), to
+an equation for $z(R)$ together with an equation $Q(R)=0$ that does not involve
+$\eta_1,\eta_0,\kappa$ (Lemma~\ref{lem:n2red}).  So a curve of this type exists for seven
+anchors not on a line if and only if $21$ real polynomial equations in $14$ real unknowns, in
+which the five ramification points are unknowns instead of the roots of the Wronskian, have a
+solution with some further
+properties (Corollary~\ref{cor:fourreduced}).  Whether they have one is open, already for two
+of the five ramification points (Remark~\ref{rem:fouropen}).  The polynomial identities used
+in the proofs were verified by exact computation over $\Q$ (programs in
+\lean{code/reduction/}); nothing in Subsection~\ref{ss:fourreduce} is formalised in Lean, and
+the Lean package is that of revision~4.  The drafts were read in two passes by an AI reviewer with a separate context, which found two
+false side statements, two gaps and a missing hypothesis; all were corrected.  The addendum was
+then checked by a second AI reviewer with a separate context on the two points named by the
+operator (why $E_2=\mathrm i$ is excluded, and from what $\kappa\ne0$ follows) and on the converse
+of Corollary~\ref{cor:fourreduced}; it found no error and no gap, and six minor points, of which
+five were taken into account; a check of the corrections by the same reviewer found no error
+and no gap, and three small points, which were taken into account.
 
 \section{Hypotheses}\label{sec:hyp}
 
@@ -1853,7 +1890,8 @@ $z(R^{(1)}),\dots,z(R^{(5)})$ do
 not lie on a line.  Counted naively, (N1) and (N2) are fifteen real equations (two for each
 $R^{(j)}$
 in (N2)) for eight real unknowns.  We have not decided whether such a solution exists; this is the
-open question to which the case is reduced.  Condition (N1) says that the fibre of $z$ over $0$
+open question to which the case is reduced; Subsection~\ref{ss:fourreduce} (added in revision~5) reduces it
+further.  Condition (N1) says that the fibre of $z$ over $0$
 consists of $E_1$ and three further points that form a $\tau$-invariant set.  Condition (N2) says
 that for each ramification point $R\ne\mathrm i$ of $z$ the two further points $X$, $Y$ of the
 fibre $z^{-1}(z(R))$ form a $\tau$-invariant set; then $w(X)=w(Y)=\overline{z(R)}$, so that
@@ -1905,6 +1943,360 @@ consequences; the singularities of $C$ and the reality argument in
 Proposition~\ref{prop:fourstruct}(a), (b); the divisors in~(d), the absence of further
 ramification and the statements on the points $R$; part~(e); and
 Proposition~\ref{prop:fournormal}, including the converse~(b).
+
+\subsection{An algebraic reduction of the system (N1), (N2) (added in
+revision~5)}\label{ss:fourreduce}
+
+This subsection continues Subsection~\ref{ss:fourfour}.  It reduces the system (N1), (N2) of
+Proposition~\ref{prop:fournormal} by elementary algebra.  It does not decide whether a curve of
+the type of Proposition~\ref{prop:fourstruct} exists; that question remains open.  We keep the
+notation of Proposition~\ref{prop:fournormal} and write
+\[
+P=F_{D^*}=t^2+\eta_1t+\eta_0,\qquad L=(t-E_2)(t-\mathrm i)^2,
+\]
+and $E_1=p+\mathrm iq$, $E_2=r+\mathrm is$ with $p,q,r,s\in\R$, so that
+$F_\infty=P\,(t-\overline{E_1})(t-\overline{E_2})$,
+$F_0=F_\infty+\kappa L$ and $\mathrm{Wr}=F_0'F_\infty-F_0F_\infty'=\kappa\,(L'F_\infty-LF_\infty')$.
+For $F\in\C[t]$ let $\bar F$ be the polynomial with the conjugate coefficients and
+$\im F=(F-\bar F)/(2\mathrm i)\in\R[t]$.  We call a solution
+$(\eta_0,\eta_1,\kappa,E_1,E_2)\in\R^2\times\C^\times\times(\C\setminus\R)^2$ of (N1) and (N2)
+\emph{admissible} if it satisfies the further conditions in Proposition~\ref{prop:fournormal}(b):
+$F_0$ and $F_\infty$ are coprime, the seven numbers $0$, $1$, $z(R^{(1)}),\dots,z(R^{(5)})$ are
+distinct, and $\nu$ is birational onto its image.  (By Lemma~\ref{lem:nondeg}(a) below, the
+condition $\kappa\ne0$ already follows from (N1).)  The polynomial identities used in the proofs below were
+verified by exact computation over $\Q$ with the programs in \lean{code/reduction/}, whose output
+is in \lean{logs/reduction\_checks.log}.  Nothing in this subsection is formalised in Lean.  The
+polynomials $M$, $D(R)$, $N$, $Q(R)$ and the determinant $\Phi$ defined below are not related to
+the maps $M$ and $\Phi$ of Lemma~\ref{lem:inversive}, the index set $D$ or the point $Q_S$.
+
+\begin{lemma}[(N1) as a linear system]\label{lem:n1lin}
+Let $q\ne0\ne s$, $E_1\ne E_2$, $E_1\ne\mathrm i$ and $E_2\ne-\mathrm i$, and put
+\begin{align*}
+d&:=\im\bigl[(t-\overline{E_1})^2(t-\overline{E_2})\bigr]\\
+&\phantom{:}=(2q+s)t^2-2(pq+ps+qr)t+(p^2-q^2)s+2pqr,\\
+M&:=(t-\overline{E_1})(t-E_2)(t-\mathrm i)^2=M_R+\mathrm iM_I
+\end{align*}
+with $M_R,M_I\in\R[t]$.  Let $\eta_1,\eta_0\in\R$ and $\kappa=\kappa_1+\mathrm i\kappa_2\in\C$.
+\begin{enumerate}
+\item[(a)] (N1) holds if and only if $P\,d+\kappa_1M_I+\kappa_2M_R=0$.  The coefficients of
+$t^4,\dots,t^0$ give five real linear equations $\mathsf K\,x+c=0$ in
+$x=(\eta_1,\eta_0,\kappa_1,\kappa_2)^{\mathsf T}$, where, with $d=d_2t^2+d_1t+d_0$,
+\[
+(\mathsf K\mid c)=
+\begin{pmatrix}
+0&0&0&1&d_2\\
+d_2&0&q-s-2&-(p+r)&d_1\\
+d_1&d_2&ps-qr+2p+2r&pr+qs+2q-2s-1&d_0\\
+d_0&d_1&s-q-2pr-2qs&2ps-2qr+p+r&0\\
+0&d_0&qr-ps&-(pr+qs)&0
+\end{pmatrix}.
+\]
+\item[(b)] Every solution has $\kappa_2=-(2q+s)$ and $\kappa\ne0$.
+\item[(c)] The matrix $\mathsf K$ has rank $4$ if and only if $M_I$ is not of the form $h\,d$ with
+$h\in\R[t]$ of degree at most one.  If a solution exists, the rank is $4$; so there is at most
+one solution.
+\item[(d)] Let $\Phi=\det(\mathsf K\mid c)$.  Then $\Phi=qs\,\Phi_8$ with
+$\Phi_8\in\mathbb Z[p,q,r,s]$ of degree $8$ (with $97$ terms), and, as polynomials,
+\[
+\Phi=\sum_{a+b\le3}B_{ab}\,\bigl(2(pq+ps+qr)\bigr)^a\bigl((p^2-q^2)s+2pqr\bigr)^b\,(2q+s)^{3-a-b},
+\]
+where $\frac{M(x)\bar M(y)-\bar M(x)M(y)}{2\mathrm i\,(x-y)}=\sum_{a+b\le3}B_{ab}(x+y)^a(xy)^b$.  So
+if $2q+s\ne0$ and the roots $\theta,\theta'$ of $d$ are distinct, then $\Phi=0$ if and only if
+$M(\theta)\bar M(\theta')=\bar M(\theta)M(\theta')$; if $\theta=\theta'$ (then $\theta\in\R$), then
+$\Phi=(2q+s)^3\im\bigl(M'(\theta)\overline{M(\theta)}\bigr)$.
+\item[(e)] (N1) has a solution if and only if $\Phi_8(p,q,r,s)=0$ and $M_I\ne h\,d$ for all
+$h\in\R[t]$ of degree at most one; the solution is then unique.
+\end{enumerate}
+Parts (a) and (b) and the first assertion of (c) hold if only $q\ne0$ is assumed.
+\end{lemma}
+
+\begin{proof}
+(a) As $P$ is real, the polynomial $F_0(t)(t-\overline{E_1})=P\,(t-\overline{E_1})^2(t-\overline{E_2})
++\kappa M$ has the imaginary part $P\,d+\im(\kappa M)$, and $\im(\kappa M)=\kappa_1M_I+\kappa_2M_R$.
+(N1) says that this imaginary part is $0$.  Both $P\,d$ and $\im(\kappa M)$ have degree at most
+four.
+
+(b) $M$ is monic of degree four, so $M_I$ has degree at most three and the coefficient of $t^4$
+in $\im(\kappa M)$ is $\kappa_2$; in $P\,d$ it is $d_2=2q+s$.  So $\kappa_2=-(2q+s)$.  If
+$\kappa=0$, then $P\,d=0$, so $d=0$ as $P$ is monic.  But $d\ne0$: if $d_2=0$, then $s=-2q$ and
+$d_1=-2q(r-p)$; if moreover $d_1=0$, then $r=p$, as $q\ne0$, and then $d_0=2q^3\ne0$.
+
+(c) The columns of $\mathsf K$ are the coefficient vectors of $t\,d$, $d$, $M_I$, $M_R$.  A relation
+$(at+b)\,d+c_1M_I+c_2M_R=0$ has $c_2=0$ (coefficient of $t^4$), and then $c_1\ne0$ unless
+$a=b=c_1=0$, because $d\ne0$; so a non-trivial relation exists if and only if $M_I=h\,d$ with
+$h=-(at+b)/c_1$.  Suppose $M_I=h\,d$ and that $(\eta_1,\eta_0,\kappa)$ is a solution, so
+$(P+\kappa_1h)\,d=-\kappa_2M_R$.  If $d_2\ne0$, then $\kappa_2=-d_2\ne0$, so $d$ divides $M_R$ and
+$M_I$, hence $M$ in $\C[t]$.  The real quadratic $d$ has no real root in common with $M$ (whose
+roots $\overline{E_1},E_2,\mathrm i$ are not real), so its roots are $x\ne\bar x$, both roots of
+$M$: $\{x,\bar x\}$ is $\{\overline{E_1},E_2\}$, $\{\overline{E_1},\mathrm i\}$ or
+$\{E_2,\mathrm i\}$, that is $E_1=E_2$, $E_1=\mathrm i$ or $E_2=-\mathrm i$, which are excluded.
+If $d_2=0$, then $\kappa_2=0$ and $P=-\kappa_1h$ has degree at most one, which is absurd.  So
+if a solution exists the rank is $4$, and the solution is unique.
+
+(d) The identities were verified by exact computation (program
+\lean{code/reduction/check\_n1.py}).  The polynomial $\Phi_8$ is not used beyond its vanishing.
+
+(e) If a solution exists, the augmented matrix has rank $4$, so $\Phi=0$, and $\Phi_8=0$ because
+$qs\ne0$; the condition on $M_I$ holds by~(c).  Conversely, if $\Phi_8=0$ and the condition holds,
+the matrix $\mathsf K$ has rank $4$ and the augmented matrix rank at most $4$, so the system is
+solvable.
+
+The proofs of (a), (b) and of the first assertion of (c) use only $q\ne0$.
+\end{proof}
+
+The next lemma answers two questions that the hypotheses of the lemmas of this subsection raise:
+why $\kappa\ne0$, and why the coincidences excluded there, among them $E_2=\mathrm i$, do not occur
+for an admissible solution.
+
+\begin{lemma}[Excluded coincidences]\label{lem:nondeg}
+Let $(\eta_0,\eta_1,\kappa,E_1,E_2)\in\R^2\times\C\times(\C\setminus\R)^2$ satisfy (N1).
+\begin{enumerate}
+\item[(a)] $\kappa\ne0$ and $F_0(E_1)=0$.
+\item[(b)] If $F_0$ and $F_\infty$ are coprime, then $E_1\ne E_2$, $E_2\ne\overline{E_1}$,
+$E_1\notin\{\mathrm i,-\mathrm i\}$, $E_2\ne-\mathrm i$ and $F_\infty(\mathrm i)\ne0$.
+\item[(c)] If (N2) holds, then $E_2\ne\mathrm i$.
+\end{enumerate}
+In particular, an admissible solution satisfies the hypotheses of Lemma~\ref{lem:n1lin}, and
+$E_2\ne\mathrm i$ and $\kappa\ne0$.
+\end{lemma}
+
+\begin{proof}
+(a) As $q\ne0$, part~(b) of Lemma~\ref{lem:n1lin} applies (see its last sentence); so $\kappa\ne0$.
+As in the proof of Proposition~\ref{prop:fournormal}(b), (N1) gives $F_0(E_1)=0$.
+
+(b) The polynomial $F_\infty$ vanishes at $\overline{E_1}$ and $\overline{E_2}$, $F_0$ vanishes at
+$E_1$, and $F_0-F_\infty=\kappa L$ vanishes at $E_2$ and at $\mathrm i$.  If $E_1=E_2$ or
+$E_1=\mathrm i$, then $F_\infty(E_1)=F_0(E_1)-\kappa L(E_1)=0$.  If $E_2=\overline{E_1}$, then
+$F_0(E_2)=F_\infty(E_2)+\kappa L(E_2)=0$.  If $E_1=-\mathrm i$ or $E_2=-\mathrm i$, then
+$\mathrm i\in\{\overline{E_1},\overline{E_2}\}$, so $F_\infty(\mathrm i)=0$ and
+$F_0(\mathrm i)=F_\infty(\mathrm i)+\kappa L(\mathrm i)=0$.  In each case $F_0$ and $F_\infty$ have a
+common root.  Finally, $F_0(\mathrm i)=F_\infty(\mathrm i)$, so $F_\infty(\mathrm i)\ne0$.
+
+(c) Suppose that $E_2=\mathrm i$.  Then $L=(t-\mathrm i)^3$ and
+$\mathrm{Wr}=\kappa\,(t-\mathrm i)^2\bigl(3F_\infty-(t-\mathrm i)F_\infty'\bigr)$, so $\mathrm i$ is a
+root of $\mathrm{Wr}/(t-\mathrm i)$, say $\mathrm i=R^{(j)}$.  By (N2), $F_\infty(\mathrm i)\ne0$;
+then $z(\mathrm i)=1$, and the polynomial of (N2) at $R^{(j)}$ is
+$\bigl(F_0-z(\mathrm i)F_\infty\bigr)/(t-\mathrm i)^2=\kappa\,(t-\mathrm i)$.  As $\kappa\ne0$
+by~(a), it has degree one, not two, and it is not a complex multiple of a real polynomial,
+because a real polynomial of degree one has a real root.  So (N2) fails at $R^{(j)}$, a
+contradiction.
+\end{proof}
+
+For an admissible solution, $E_2=\mathrm i$ is also excluded by the distinctness of the seven
+numbers, as $z(R^{(j)})=z(\mathrm i)=1$ in the proof of~(c); and for a curve of the type it
+follows from Proposition~\ref{prop:fourstruct}(c) and~(d): $E_2\in\Sigma$, so $w(E_2)$ is one of
+the values $\bar a_j$, while $w(R_S)$ is not, and $R_S=\mathrm i$ in the normal form.  The
+condition $\kappa\ne0$ is part of the hypotheses of Proposition~\ref{prop:fournormal}(b), but by
+Lemma~\ref{lem:nondeg}(a) it already follows from (N1).
+
+\begin{lemma}[(N2) in evaluated form]\label{lem:n2eval}
+Let $\eta_1,\eta_0\in\R$, $\kappa\in\C^\times$ and $E_1,E_2\in\C$ with
+$E_2\notin\R\cup\{\mathrm i,-\mathrm i\}$, and let $R\in\C\setminus\R$ with
+$R\notin\{E_2,\overline{E_2},\mathrm i,-\mathrm i\}$ and $F_\infty(R)\ne0$.  Put
+$\lambda=-F_\infty(R)/L(R)$.  The following are equivalent.
+\begin{enumerate}
+\item[(i)] $\mathrm{Wr}(R)=0$, and $\bigl(F_0-z(R)F_\infty\bigr)/(t-R)^2$ is a complex multiple of a
+real polynomial (the condition (N2) at $R$).
+\item[(ii)] $(t-\bar R)^2\,(F_\infty+\lambda L)$ has real coefficients.
+\item[(iii)] $P\,d_R+\im\bigl(\lambda(t-\bar R)^2L\bigr)=0$, where
+$d_R=\im\bigl[(t-\bar R)^2(t-\overline{E_1})(t-\overline{E_2})\bigr]$; this is a
+system of six real equations, linear in $(\eta_1,\eta_0)$ and in $\lambda$, whose equation for
+$t^5$ is $\im\lambda=-(2\im R+\im E_1+\im E_2)$.
+\item[(iv)] $\mathcal A(R)=0$ and $\mathcal B(R)=0$, where
+\begin{align*}
+\mathcal A(R)={}&(E_2-\bar R)(E_2-\overline{E_1})(\bar R-\overline{E_2})(\bar R+\mathrm i)^2P(E_2)\\
+&-(E_2-R)^2(E_2+\mathrm i)^2(\bar R-E_1)P(\bar R),\\
+\mathcal B(R)={}&(\mathrm i-\bar R)^2(\mathrm i-\overline{E_1})(\mathrm i-\overline{E_2})(\bar R-\overline{E_2})
+(\bar R+\mathrm i)^2P(\mathrm i)\\
+&-(\mathrm i-R)^2(\mathrm i-E_1)(\mathrm i-E_2)(\bar R-\overline{E_2})(\bar R+\mathrm i)^2P(\mathrm i)\\
+&-4(\mathrm i-R)^2(\mathrm i-\overline{E_2})(\bar R-E_1)(\bar R-E_2)P(\bar R).
+\end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+As $\kappa\ne0$ and $R\notin\{E_2,\mathrm i\}$, $L(R)\ne0$ and $z(R)\ne1$, since the finite zeros of
+$z-1=\kappa L/F_\infty$ are among $E_2$ and $\mathrm i$; with $h=z(R)$ one has
+$F_0-hF_\infty=(1-h)(F_\infty+\lambda L)$, because $\kappa/(1-h)=-F_\infty(R)/L(R)=\lambda$.
+
+(i)$\Rightarrow$(ii): $\mathrm{Wr}(R)=0$ and $F_\infty(R)\ne0$ make $R$ a double root of
+$F_0-hF_\infty$, so $F_\infty+\lambda L=(t-R)^2G$ with $G$ monic of degree two, and $G$ is real by
+the hypothesis.  Then $(t-\bar R)^2(F_\infty+\lambda L)=\bigl((t-R)(t-\bar R)\bigr)^2G$ is real.
+
+(ii)$\Rightarrow$(i): the roots of a real polynomial, with multiplicities, are invariant under
+conjugation; $\bar R\ne R$ is a root of multiplicity at least two, so $R$ is a root of
+$F_\infty+\lambda L$ of multiplicity at least two, $F_\infty+\lambda L=(t-R)^2G$, and
+$G=(t-\bar R)^2(F_\infty+\lambda L)/\bigl((t-R)(t-\bar R)\bigr)^2$ is real.  So
+$F_0-hF_\infty=(1-h)(t-R)^2G$, and $\mathrm{Wr}=(F_0-hF_\infty)'F_\infty-(F_0-hF_\infty)F_\infty'$
+vanishes at $R$.
+
+(ii)$\Leftrightarrow$(iii): $P$ is real, so the imaginary part of $(t-\bar R)^2(F_\infty+\lambda L)$
+is $P\,d_R+\im(\lambda(t-\bar R)^2L)$, of degree at most five; $(t-\bar R)^2L$ is monic of degree
+five, and the coefficient of $t^3$ in $d_R$ is $2\im R+\im E_1+\im E_2$.
+
+(ii)$\Leftrightarrow$(iv): $H:=\im[(t-\bar R)^2(F_\infty+\lambda L)]$ is real of degree at most
+five, so it vanishes if and only if it vanishes at the six distinct points $R,\bar R,E_2,
+\overline{E_2},\mathrm i,-\mathrm i$, that is, if and only if $H(R)=H(E_2)=H(\mathrm i)=0$
+($H(\bar x)=\overline{H(x)}$).  Now $2\mathrm iH=(t-\bar R)^2(F_\infty+\lambda L)-(t-R)^2(\overline
+{F_\infty}+\bar\lambda\bar L)$, so $2\mathrm iH(R)=(R-\bar R)^2(F_\infty(R)+\lambda L(R))=0$ by
+the choice of $\lambda$.  Using $L(E_2)=\overline{F_\infty}(E_2)=0$, $L(\mathrm i)=0$,
+$\bar L(\mathrm i)=-4(\mathrm i-\overline{E_2})$ and $\bar\lambda\bar L(\bar R)=-\overline{F_\infty}
+(\bar R)$, exact computation (program \lean{code/reduction/check\_n2eval.py}) gives
+\[
+\bar L(\bar R)\,2\mathrm iH(E_2)=(E_2-\overline{E_2})(E_2-\bar R)\,\mathcal A(R),\qquad
+\bar L(\bar R)\,2\mathrm iH(\mathrm i)=\mathcal B(R),
+\]
+and $\bar L(\bar R)\ne0$, $E_2\ne\overline{E_2}$, $E_2\ne\bar R$.
+\end{proof}
+
+\begin{lemma}[(N2) under (N1)]\label{lem:n2red}
+Assume the hypotheses of Lemma~\ref{lem:n1lin} and $E_2\ne\mathrm i$, let $(\eta_1,\eta_0,\kappa)$
+satisfy (N1), and let $R\in\C\setminus\R$ with $R\notin\{E_2,\overline{E_2},\mathrm i,-\mathrm i\}$
+and $F_\infty(R)\ne0$.  Put
+\begin{align*}
+N&=(\mathrm i-E_1)^2(\mathrm i-E_2)-(\mathrm i-\overline{E_1})^2(\mathrm i-\overline{E_2}),\\
+D(R)&=(\mathrm i-\bar R)^2(\mathrm i-\overline{E_1})(\mathrm i-\overline{E_2})
+-(\mathrm i-R)^2(\mathrm i-E_1)(\mathrm i-E_2),\\
+Q(R)&=(E_2-\overline{E_1})(\mathrm i-E_1)(E_2-R)^2D(R)\\
+&\quad+(E_2-E_1)\,N\,(E_2-\bar R)^2(\mathrm i-R)^2.
+\end{align*}
+Then $E_2\ne\overline{E_1}$, $P(\mathrm i)\ne0$ and $N\ne0$, and the following are equivalent.
+\begin{enumerate}
+\item[(i)] (N2) holds at $R$.
+\item[(ii)] $1-\overline{z(R)}=\dfrac{E_2-\overline{E_1}}{E_2-E_1}\Bigl(\dfrac{E_2-R}{E_2-\bar R}\Bigr)^2$
+and $\bigl(1-\overline{z(R)}\bigr)(\mathrm i-E_1)\,D(R)=-N(\mathrm i-R)^2$.
+\item[(iii)] $1-\overline{z(R)}=\dfrac{E_2-\overline{E_1}}{E_2-E_1}\Bigl(\dfrac{E_2-R}{E_2-\bar R}\Bigr)^2$
+and $Q(R)=0$.
+\end{enumerate}
+The polynomial $Q$ depends on $E_1$, $E_2$, $R$ and $\bar R$ only, not on $P$ or $\kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $\Xi(t)=F_0(t)(t-\overline{E_1})-\overline{F_0}(t)(t-E_1)$; (N1) says $\Xi=0$.  Put
+\begin{align*}
+N_{E_2}&=(E_2-\overline{E_1})^2P(E_2)-(E_2-E_1)\,\bar\kappa\,(E_2+\mathrm i)^2,\\
+N_{\mathrm i}&=-P(\mathrm i)\,N+4\bar\kappa(\mathrm i-E_1)(\mathrm i-\overline{E_2}).
+\end{align*}
+Then $\Xi(E_2)=(E_2-\overline{E_2})N_{E_2}$ and $\Xi(\mathrm i)=N_{\mathrm i}$, so
+$N_{E_2}=N_{\mathrm i}=0$.  As $\kappa\ne0$ (Lemma~\ref{lem:n1lin}(b)), $E_1\ne\mathrm i$ and
+$E_2\ne-\mathrm i$, the equation $N_{\mathrm i}=0$ gives $P(\mathrm i)N\ne0$, and $N_{E_2}=0$ gives
+$E_2\ne\overline{E_1}$ (otherwise $(E_2-E_1)\bar\kappa(E_2+\mathrm i)^2=0$).
+
+Write $\tilde F=\overline{F_\infty}(\bar R)=\overline{F_\infty(R)}\ne0$, $\tilde L=\overline L(\bar R)=
+(\bar R-\overline{E_2})(\bar R+\mathrm i)^2\ne0$ and $U=1-\overline{z(R)}$.  From
+$\overline{F_0}=\overline{F_\infty}+\bar\kappa\overline L$ we get $U\tilde F=-\bar\kappa\tilde L$.  Put
+\begin{align*}
+Z_{\mathcal A}&=-(E_2-E_1)(E_2-\bar R)^2\bar\kappa\tilde L-(E_2-\overline{E_1})(E_2-R)^2\tilde F\\
+&=\tilde F\,\bigl[(E_2-E_1)(E_2-\bar R)^2U-(E_2-\overline{E_1})(E_2-R)^2\bigr],\\
+Z_{\mathcal B}&=N(\mathrm i-R)^2\tilde F-\bar\kappa\tilde L(\mathrm i-E_1)D(R)
+=\tilde F\,\bigl[N(\mathrm i-R)^2+U(\mathrm i-E_1)D(R)\bigr].
+\end{align*}
+With $\mathcal A=\mathcal A(R)$ and $\mathcal B=\mathcal B(R)$ from Lemma~\ref{lem:n2eval}, the
+identities
+\begin{align*}
+(\bar R-E_2)(E_2-\overline{E_1})\,\mathcal A&=(\bar R-E_2)(E_2-\bar R)\tilde L\,N_{E_2}
++(E_2+\mathrm i)^2Z_{\mathcal A},\\
+N\,\mathcal B&=-\tilde L\,D(R)\,N_{\mathrm i}-4(\mathrm i-\overline{E_2})Z_{\mathcal B},\\
+(E_2-E_1)(E_2-\bar R)^2Z_{\mathcal B}&=(\mathrm i-E_1)D(R)\,Z_{\mathcal A}+\tilde F\,Q(R)
+\end{align*}
+hold as polynomial identities in the real and imaginary parts of $E_1,E_2,R,\kappa$ and in
+$\eta_1,\eta_0$ (program \lean{code/reduction/check\_n2red.py}).  Since $N_{E_2}=N_{\mathrm i}=0$,
+and since $\bar R\ne E_2$, $E_2\ne\overline{E_1}$, $E_2\ne-\mathrm i$ (that is,
+$\mathrm i\ne\overline{E_2}$) and $N\ne0$, the first two identities give
+$\mathcal A=0\Leftrightarrow Z_{\mathcal A}=0$ and $\mathcal B=0\Leftrightarrow Z_{\mathcal B}=0$.  As $\tilde F\ne0$, $E_2\ne E_1$ and $E_2\ne\bar R$, $Z_{\mathcal A}=0$ and
+$Z_{\mathcal B}=0$ are the two equations of~(ii).  The hypotheses of Lemma~\ref{lem:n2eval} hold ($\kappa\ne0$
+by Lemma~\ref{lem:n1lin}(b), and $E_2\notin\R\cup\{\mathrm i,-\mathrm i\}$), so
+(i)$\Leftrightarrow$(ii) by Lemma~\ref{lem:n2eval}.  If $Z_{\mathcal A}=0$, the third identity gives
+$(E_2-E_1)(E_2-\bar R)^2Z_{\mathcal B}=\tilde F\,Q(R)$ with nonzero factors $(E_2-E_1)(E_2-\bar R)^2$ and
+$\tilde F$, so $Z_{\mathcal B}=0\Leftrightarrow Q(R)=0$; this is (ii)$\Leftrightarrow$(iii).
+\end{proof}
+
+The proof uses the hypothesis $E_2\ne\mathrm i$ through Lemma~\ref{lem:n2eval}, whose proof
+evaluates at six points of which two pairs coincide if $E_2=\mathrm i$.  For $E_2=\mathrm i$ the
+polynomial $Q$ vanishes identically (program \lean{code/reduction/check\_n2red.py}), so that
+condition (iii) would reduce to its first equation; we have not examined whether the equivalence
+then fails.  The case does not matter here: by Lemma~\ref{lem:nondeg}(c) it does not occur for an
+admissible solution, so no admissible solution is lost by the hypothesis.
+
+\begin{corollary}\label{cor:fourreduced}
+There is a curve of the type of Proposition~\ref{prop:fourstruct} for seven anchors not on a line
+if and only if there are $E_1=p+\mathrm iq$ and $E_2=r+\mathrm is$ in $\C\setminus\R$ and
+$R_1,\dots,R_5\in\C$ with the following properties.  In (iii) and (iv), which make sense only
+once (i) and (ii) hold, $(\eta_1,\eta_0,\kappa)$ is the unique solution of (N1) given by
+Lemma~\ref{lem:n1lin}(e), and $P$, $F_\infty$, $F_0$, $z$, $\nu$ are formed with it.
+\begin{enumerate}
+\item[(i)] $E_1\ne E_2$, $E_1\ne\mathrm i$ and $E_2\notin\{\mathrm i,-\mathrm i\}$.
+\item[(ii)] $\Phi_8(p,q,r,s)=0$, and $M_I\ne h\,d$ for every $h\in\R[t]$ of degree at most one.
+\item[(iii)] $R_1,\dots,R_5$ are distinct and not real, none of them lies in
+$\{E_2,\overline{E_2},\mathrm i,-\mathrm i\}$, and $F_\infty(R_j)\ne0$ and
+$\mathcal A(R_j)=\mathcal B(R_j)=0$ for $j=1,\dots,5$.
+\item[(iv)] $F_0$ and $F_\infty$ are coprime, $\nu$ is birational onto its image, and the seven
+numbers $0$, $1$, $z(R_1),\dots,z(R_5)$ are distinct.
+\end{enumerate}
+These seven numbers then do not lie on a line.  The equations in (ii) and (iii) are $1+5\cdot4=21$
+real equations in the $4+10=14$ real unknowns $p,q,r,s,\re R_j,\im R_j$.  By
+Lemma~\ref{lem:n2red}, the equations $\mathcal A(R_j)=\mathcal B(R_j)=0$ in (iii) may be replaced
+by
+\begin{equation}\label{eq:onez}
+Q(R_j)=0\quad\text{and}\quad
+1-z(R_j)=\frac{\overline{E_2}-E_1}{\overline{E_2}-\overline{E_1}}
+\Bigl(\frac{\overline{E_2}-\bar R_j}{\overline{E_2}-R_j}\Bigr)^2 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Suppose that there is such a curve.  By Proposition~\ref{prop:fournormal}(a) and the paragraph
+after Proposition~\ref{prop:fournormal}, after a M\"obius transformation of the anchors there is a
+solution of (N1) and (N2) that satisfies the conditions in Proposition~\ref{prop:fournormal}(b),
+and $0$, $1$, $z(R^{(1)}),\dots,z(R^{(5)})$ are the anchors.  It is admissible, so (i) and the
+hypotheses of Lemma~\ref{lem:n1lin} hold by Lemma~\ref{lem:nondeg}, and Lemma~\ref{lem:n1lin}(e)
+gives~(ii) and shows that $(\eta_1,\eta_0,\kappa)$ is the solution named there.  Put
+$R_j=R^{(j)}$; by Proposition~\ref{prop:fournormal}(a) these are the five points $R_k$ of
+Proposition~\ref{prop:fourstruct}(d), which are distinct and not real.  By (N2), $F_\infty(R_j)\ne0$,
+so $z(R_j)\ne\infty$, and $z(R_j)\ne1$ by the distinctness of the seven numbers.  As
+$F_0-F_\infty$ vanishes at $E_2$ and $\mathrm i$, $F_\infty$ vanishes at $\overline{E_2}$, and $F_0$ and
+$F_\infty$ have no common root, we have $z(E_2)=z(\mathrm i)=1$ and $z(\overline{E_2})=\infty$; so
+$R_j\notin\{E_2,\overline{E_2},\mathrm i\}$.
+And $R_j\ne-\mathrm i$: by Proposition~\ref{prop:fourstruct}(d), applied to $R_S=\mathrm i$, the
+value $w(\mathrm i)=\overline{z(-\mathrm i)}$ is not one of the values $\bar a_k$.  So
+Lemma~\ref{lem:n2eval} applies, with its hypotheses on $\kappa$ and $E_2$ given by
+Lemma~\ref{lem:nondeg} and those on $R_j$ by what was just shown, and gives
+$\mathcal A(R_j)=\mathcal B(R_j)=0$.  Condition (iv) is part of the conditions in
+Proposition~\ref{prop:fournormal}(b).
+
+Conversely, assume (i)--(iv).  By (i) and (ii), Lemma~\ref{lem:n1lin}(e) gives the solution
+$(\eta_1,\eta_0,\kappa)\in\R^2\times\C$ of (N1), and $\kappa\ne0$ by Lemma~\ref{lem:n1lin}(b).  The
+polynomial $\mathrm{Wr}=\kappa(L'F_\infty-LF_\infty')$ has degree six, as its leading coefficient is
+$(3-4)\kappa=-\kappa$, and it is divisible by $t-\mathrm i$, because $(t-\mathrm i)^2$ divides $L$, so
+that $t-\mathrm i$ divides $L$ and $L'$.  By Lemma~\ref{lem:n2eval}, whose hypotheses hold by (i)
+and (iii), each $R_j$ is a root of $\mathrm{Wr}$ at which (N2) holds, and as $R_j\ne\mathrm i$ it is
+a root of $\mathrm{Wr}/(t-\mathrm i)$, which has degree five.  So $R_1,\dots,R_5$ are all the roots
+of $\mathrm{Wr}/(t-\mathrm i)$, each of multiplicity one; after renumbering $R^{(j)}=R_j$, and (N2)
+holds.  With (iv), $(\eta_0,\eta_1,\kappa,E_1,E_2)\in\R^2\times\C^\times\times(\C\setminus\R)^2$
+satisfies all conditions in Proposition~\ref{prop:fournormal}(b).  So $C=\nu(\PP^1)$ is an
+irreducible curve of bidegree $(4,4)$ with the multiplicities $3$ at $(0,0)$, $1$ at $(1,1)$ and
+$2$ at the other six marked points, and over $C$ there is an irreducible curve $Z\subset W_A$ with
+$g_Z=1$, where $A$ is the set of the seven points of the plane with the complex coordinates $0$,
+$1$, $z(R_1),\dots,z(R_5)$.  It remains to show that $A$ does not lie on a line.  The diagonal
+$\{z=w\}$ is an irreducible curve of bidegree $(1,1)$, different from $C$, so its intersection
+number with $C$ is $8$; it contains a marked point $(a,\bar a)$ if and only if
+$a\in\R\cup\{\infty\}$, and at a common point the intersection multiplicity is at least the
+multiplicity of $C$.  If $m$ of
+the numbers $z(R_j)$ are real, the marked points $(0,0)$, $(1,1)$, $(\infty,\infty)$ and these $m$
+give $8\ge3+1+2+2m$, so $m\le1$.  The only line through $0$ and $1$ is the real axis, and it
+contains at most one of the five numbers $z(R_j)$; so $A$ does not lie on a line.
+\end{proof}
+
+\begin{remark}\label{rem:fouropen}
+The first equation in~\eqref{eq:onez} does not involve $(\eta_1,\eta_0,\kappa)$: for fixed $E_1,E_2$
+it is one complex polynomial equation for $R_j$ and $\bar R_j$.  The second involves them through
+$z$.  We have not decided whether the conditions of Corollary~\ref{cor:fourreduced} can be
+satisfied, and the type of Subsection~\ref{ss:fourfour} remains open.  Already the conditions for
+two of the five points are open: whether there are $E_1,E_2$ with (i) and (ii) and two distinct
+points $R_1,R_2$ as in~(iii) that satisfy~\eqref{eq:onez}.  These are nine real equations in eight
+real unknowns.  The count suggests that there is no solution, but proves nothing, since the
+equations need not be independent.
+\end{remark}
 
 \section{Curves of genus at most one: anchors on a line}\label{sec:line}
 
@@ -2860,8 +3252,9 @@ the function field of the file is $K_A^0$, the algebraic independence of $x$ and
 condition, general type, and that the points considered are points in the sense of the file),
 Lemma~\ref{lem:oncurve} and the algorithm, and the proof of Proposition~\ref{prop:special}
 beyond the passage from \lean{Special} to \textup{(SP)}; in Section~\ref{ss:seven}, the steps
-marked N in Table~\ref{tab:coverage7}, and in Subsection~\ref{ss:fourfour} those marked N in
-Table~\ref{tab:coverage44}.  A first target for a complete formal proof would
+marked N in Table~\ref{tab:coverage7}, in Subsection~\ref{ss:fourfour} those marked N in
+Table~\ref{tab:coverage44}, and Subsection~\ref{ss:fourreduce} (added in revision~5), whose
+polynomial identities are checked by exact computation outside Lean.  A first target for a complete formal proof would
 be the case of rational curves, which can be stated without the genus: if $z,w\in\C(t)$ are
 not both constant and all $(z-a_i)(w-\bar a_i)$, $1\le i\le n$, $n\ge8$, are squares in
 $\C(t)$, then $w=M_\Gamma(z)$ for a line or circle $\Gamma$ to which $\{a_i\}$ is adapted.
@@ -2926,7 +3319,10 @@ $d_z,d_w\le12$ and the example after Lemma~\ref{lem:cubic}; its output is in
 \lean{logs/seven\_anchors.log}.  The program \lean{code/four\_four\_search.py} (added in
 revision~4; floating-point arithmetic) is the numerical search described at the end of
 Subsection~\ref{ss:fourfour}; its output is in \lean{logs/four\_four\_search.log}.  It proves
-nothing.
+nothing.  The programs \lean{check\_n1.py}, \lean{check\_n2eval.py} and \lean{check\_n2red.py}
+in \lean{code/reduction/} (added in revision~5; Python standard library, exact arithmetic over
+$\Q$) check the polynomial identities used in Subsection~\ref{ss:fourreduce}, each with negative
+controls; their output is in \lean{logs/reduction\_checks.log}.
 
 \section{Remarks and open questions}\label{sec:open}
 
@@ -2944,7 +3340,9 @@ open by Theorem~\ref{thm:class}(a).  For the type with multiplicities $3,1,2,\do
 Subsection~\ref{ss:fourfour} (revision~4) reduces it to whether the system (N1), (N2) of
 Proposition~\ref{prop:fournormal} on a rational function of degree four has a solution with
 the further properties stated in Proposition~\ref{prop:fournormal}(b) and in the paragraph
-after it; we have not decided this.  We have not examined $n\le6$.
+after it; we have not decided this.  Subsection~\ref{ss:fourreduce} (revision~5) reduces it to
+the conditions of Corollary~\ref{cor:fourreduced}; already the conditions for two of the five
+ramification points are open (Remark~\ref{rem:fouropen}).  We have not examined $n\le6$.
 Theorem~\ref{thm:uncond}(a) holds for every number of anchors.  For anchors on a line the number
 eight in Theorem~\ref{thm:class}(b) cannot be lowered (Remark~\ref{rem:seven}).
 \item \emph{Is $\cG(A)$ the right exceptional set?}  A line or circle of $\cG(A)$ carries
@@ -3585,6 +3983,29 @@ Proposition~\ref{prop:fourstruct}(d), the normal form of Proposition~\ref{prop:f
 the module \lean{FourFour} and the numerical search were worked out by the main agent; the
 converse, Proposition~\ref{prop:fournormal}(b), was added by the main agent after the reviewer
 mentioned below had remarked that the conditions (N1) and (N2) should be complete.  One new AI instance with a separate context, which was not told the conclusions of the main agent and was asked to find errors, read Subsection~\ref{ss:fourfour}, the module \lean{FourFour} and the search program; it found no mathematical error, and gaps in the presentation, clashes of notation and a cited program that did not yet exist, which were corrected.  It then checked the corrected version: it found no error, two further gaps in justifications and further points of notation, which were corrected as well.  A third check of these corrections found no new error or gap and three points of wording; the changes made for them were checked by the main agent only.
+Revision~5 (9~December 2026) was written by Claude Opus~5.5 in a further continuation of the
+session.  Its first task, set by the operator, was to decide the type of
+Subsection~\ref{ss:fourfour} by an exclusion or an explicit example, starting from (N1)
+written as a real linear system for fixed $E_1,E_2$, with every division checked for lost
+solutions, and otherwise to secure the strongest proved intermediate result and to name the
+first open equation; the second asked to prepare the lemmas as an addendum, to have two
+points checked (why $E_2=\mathrm i$ is excluded and where $\kappa\ne0$ comes from) and to
+check the converse of Corollary~\ref{cor:fourreduced}.  The lemmas of
+Subsection~\ref{ss:fourreduce}, their proofs and the programs were worked out by the main
+agent.  One new AI instance with a separate context, which was given the drafts and the programs but not
+the conclusions of the main agent, read the drafts in two passes; it confirmed the main
+mathematics, found two false side statements, two gaps in the converse of the corollary and the
+missing hypothesis $E_2\ne\mathrm i$ in Lemma~\ref{lem:n2red}, and tested the claims with
+numerical computations of its own; all of this was corrected, and the corrections were checked
+by the main agent only.  A second new AI instance with a separate context checked the addendum on
+the two points named by the operator, on the converse of Corollary~\ref{cor:fourreduced} with all
+non-degeneracy conditions, and on the programs.  It found no error and no gap, re-checked the
+polynomial identities numerically with a program of its own, and reported six minor points,
+among them a remark after Lemma~\ref{lem:n2red} that asserted more than was shown, now
+withdrawn, and clashes of notation; five were taken into account, and one optional suggestion was not adopted.  The same instance
+then checked the corrections and found no error and no gap; the three small points it raised
+(two leftovers of the renaming, one in the subsection and one in a program, and one point of
+wording) were taken into account, and these last changes were checked by the main agent only.
 No human has verified the proofs.
 The operator did not contribute mathematical content beyond the task descriptions and is not
 responsible for errors.

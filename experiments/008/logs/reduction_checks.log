@@ -1,0 +1,59 @@
+Exact checks of Subsection 4.3 (revision 5), run on 2026-12-09 15:25 UTC
+Interpreter: Python 3.15.2
+
+== python3 code/reduction/check_n1.py
+[1] Lemma 4.15(a): (N1) as a linear system
+PASS Im[(t - conj E1) F0] = P d + Im(kappa M)
+PASS Im(kappa M) = k1 M_I + k2 M_R
+PASS d = (2q+s) t^2 - 2(pq+ps+qr) t + (p^2-q^2) s + 2pqr
+PASS P d + k1 M_I + k2 M_R has degree <= 4 in t, and its coefficients of t^4..t^0 are K x + c with the printed matrix (K | c)
+[2] Lemma 4.15(b): kappa_2 = -(2q+s), and d is not 0 when q is not 0
+PASS M is monic of degree 4 (t^4-coefficient of M_R is 1, M_I has degree <= 3)
+PASS the t^4-coefficient of P d + k1 M_I + k2 M_R is k2 + 2q + s
+PASS with s = -2q: d_1 = -2q (r - p)
+PASS with s = -2q and r = p: d_0 = 2 q^3
+[3] Lemma 4.15(d): the determinant Phi = det(K|c) and its Bezoutian form
+PASS Phi = q s Phi_8 with Phi_8 in Z[p,q,r,s] of total degree 8 with 97 terms
+PASS M(x) conj(M)(y) - conj(M)(x) M(y) = 2i (x - y) sum_{a+b<=3} B_ab (x+y)^a (xy)^b, B_ab in Q[p,q,r,s]
+PASS Phi = sum B_ab (2(pq+ps+qr))^a ((p^2-q^2)s+2pqr)^b (2q+s)^(3-a-b)
+[4] Lemma 4.16(c) and Corollary 4.19: the polynomial Wr = F0' F_oo - F0 F_oo'
+PASS Wr = kappa (L' F_oo - L F_oo')
+PASS L' F_oo - L F_oo' has degree 6 in t with leading coefficient -1
+PASS L' F_oo - L F_oo' vanishes at t = i (so t - i divides Wr)
+PASS for E2 = i: L = (t - i)^3 and L' F_oo - L F_oo' = (t - i)^2 (3 F_oo - (t - i) F_oo')
+[5] negative controls (each must fail to match)
+PASS a perturbed matrix entry, and the Bezoutian form with d_1 in place of -d_1, are rejected
+all checks passed (16/16)
+exit status 0
+
+== python3 code/reduction/check_n2eval.py
+[1] Lemma 4.17(iii): the linear system in (eta_1, eta_0, lambda)
+PASS Im[(t - conj R)^2 (F_oo + lambda L)] = P d_R + Im(lambda (t - conj R)^2 L)
+PASS (t - conj R)^2 L is monic of degree 5; d_R has degree 3 with t^3-coefficient 2 sig + q + s
+PASS the system has degree <= 5 in t, and its t^5-equation is Im(lambda) + 2 sig + q + s = 0
+[2] Lemma 4.17(iv): the values of 2i H at E2 and at i
+PASS L(R) conj(L)(conj R) 2i H(E2) = L(R) (E2 - conj E2)(E2 - conj R) A(R)
+PASS L(R) conj(L)(conj R) 2i H(i) = L(R) B(R)
+PASS 2i H(R) = 0 for lambda = -F_oo(R)/L(R) (in the form G(R) conj(L)(conj R) - conj(G)(R) L(R) = 0)
+[3] negative control (must fail to match)
+PASS A(R) with (conj R - conj E1) in place of (conj R - E1) is rejected
+all checks passed (7/7)
+exit status 0
+
+== python3 code/reduction/check_n2red.py
+[1] (N1) evaluated at E2 and at i
+PASS Xi(E2) = (E2 - conj E2) N_E2
+PASS Xi(i) = N_i = -P(i) N + 4 conj(kappa)(i - E1)(i - conj E2)
+[2] A(R) and B(R) of Lemma 4.17 under (N1)
+PASS B = P(i) conj(L)(conj R) D(R) - 4 (i - R)^2 (i - conj E2) conj(F_oo)(conj R)
+PASS conj(F_oo)(conj R) - conj(F0)(conj R) = -conj(kappa) conj(L)(conj R)
+PASS (conj R - E2)(E2 - conj E1) A = (conj R - E2)(E2 - conj R) L~ N_E2 + (E2 + i)^2 Z_A
+PASS N B = -L~ D(R) N_i - 4 (i - conj E2) Z_B
+PASS (E2 - E1)(E2 - conj R)^2 Z_B = (i - E1) D(R) Z_A + conj(F_oo)(conj R) Q(R)
+PASS Q involves only p, q, r, s, rho, sig (not P or kappa)
+[3] the excluded case E2 = i (r = 0, s = 1)
+PASS for E2 = i the polynomial Q vanishes identically
+[4] negative controls (each must fail to match)
+PASS perturbed A and perturbed Q are rejected, and Q does not vanish identically for E2 = 1 + i
+all checks passed (10/10)
+exit status 0
