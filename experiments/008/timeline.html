@@ -8,7 +8,7 @@
 <body>
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Provenance and timeline</h1>
-<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 and 9 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has six revisions; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2 (both of 8 December), steps 22 to 47 revision 3, steps 48 to 54 revision 4, steps 55 to 61 revision 5 and steps 62 to 67 revision 6 (9 December).</p>
+<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 and 9 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has six revisions; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2 (both of 8 December), steps 22 to 47 revision 3, steps 48 to 54 revision 4, steps 55 to 61 revision 5 and steps 62 to 68 revision 6 (9 December).</p>
 <h2>Starting point</h2>
 <p>The operator of this archive set the task: derive a new mathematical consequence of the 41 Lean statements announced in December 2026, without reproducing their proofs. The operator passed on the results of an earlier AI session (a different session from the one that wrote the note):</p>
 <ul>
@@ -191,6 +191,8 @@
 <li>17:00 to 17:03: last corrections of wording, final run of the check program (<code>logs/pair_cubic_check.log</code>), build of the note, update of the documents; at 17:03 revision 6 was published in this archive, about 65 minutes after the task was set (the review and the publication took the work past the hour). The Lean package was not changed.
 </li>
 <li>After publication the main agent found that the first published version of this timeline and of §13.1 of <code>audit.html</code> gave the time of its first command (16:11) as the time at which the task was set (15:58), and approximate times for the review; both were corrected from the session transcript in a second commit, which changed nothing else.
+</li>
+<li>In a third commit, four passages of the documents and of the page that said that the proofs of Subsection 4.4 use no computer calculation were made precise, as the note already was: this holds for Lemma 4.21, Theorem 4.22 and Corollary 4.23(a), while Corollary 4.23(b) uses the computer-checked identities of Lemma 4.17 through the proof of Corollary 4.19. Nothing else changed.
 </li></ol>
 <h2>AI systems</h2>
 <ul>
@@ -206,7 +208,7 @@
 </li>
 <li>Revision 5 (steps 55 to 61): Claude Opus 5.5 as the main agent and two reviewer instances of the same model with separate contexts (R10 for the drafts, in two passes; R11 for the addendum, on the points named in step 58). Subsection 4.3 and the programs in <code>code/reduction/</code> come from the main agent.
 </li>
-<li>Revision 6 (steps 62 to 67): Claude Opus 5.5 as the main agent and one reviewer instance of the same model with a separate context (R12). Subsection 4.4 and the program in <code>code/exclusion/</code> come from the main agent.
+<li>Revision 6 (steps 62 to 68): Claude Opus 5.5 as the main agent and one reviewer instance of the same model with a separate context (R12). Subsection 4.4 and the program in <code>code/exclusion/</code> come from the main agent.
 </li>
 <li>A reviewer that is an instance of the model that wrote the text shares its blind spots. Agreement among such reviewers is weaker evidence than agreement among independent people.
 </li>
