@@ -1,5 +1,5 @@
 /-
-Axiom report for the unconditional part of the package (revision 3), in readable form.
+Axiom report for the unconditional part of the package (revision 4), in readable form.
 
 The modules imported here import Mathlib only.  The announced statements of the mirror are not in
 the environment of this file: the `#check_failure` commands below succeed only because the names
@@ -23,6 +23,7 @@ import CrossDist.Counting
 import CrossDist.CurveCombinatorics
 import CrossDist.SevenAnchors
 import CrossDist.CubicLemma
+import CrossDist.FourFour
 import CrossDist.CircleExample
 import CrossDist.CollinearExample
 import CrossDist.Roadmap
@@ -175,6 +176,35 @@ import CrossDist.Roadmap
 #print axioms CrossDist.Cubic.expand_cubic
 #print axioms CrossDist.Cubic.real_third_points
 #print axioms CrossDist.Cubic.cubic_lemma
+
+-- FourFour.lean (revision 4)
+#print axioms CrossDist.FibreData.sum_over_fibres
+#print axioms CrossDist.FibreData.weight
+#print axioms CrossDist.FibreData.two_le_weight'
+#print axioms CrossDist.FibreData.cZ
+#print axioms CrossDist.FibreData.cW
+#print axioms CrossDist.FibreData.swap_cZ
+#print axioms CrossDist.FibreData.sum_cZ_eq
+#print axioms CrossDist.FibreData.RealStr
+#print axioms CrossDist.FibreData.RealStr.mem_oddPts_iff
+#print axioms CrossDist.FibreData.RealStr.cW_eq_cZ
+#print axioms CrossDist.FibreData.IsType312
+#print axioms CrossDist.FibreData.four_four_genus
+#print axioms CrossDist.FibreData.four_four_weight
+#print axioms CrossDist.FibreData.four_four_fibre
+#print axioms CrossDist.FibreData.four_four_fibre_w
+#print axioms CrossDist.FibreData.four_four_oddPts_w
+#print axioms CrossDist.FibreData.four_four_edges
+#print axioms CrossDist.FibreData.fourFourExample
+#print axioms CrossDist.FibreData.fourFourExampleReal
+#print axioms CrossDist.FibreData.fourFourExample_oddPts
+#print axioms CrossDist.FibreData.fourFourExample_hyp
+#print axioms CrossDist.Inversive.moebius_sub
+#print axioms CrossDist.Inversive.moebius_sub_infty
+#print axioms CrossDist.Inversive.moebius_ratio
+#print axioms CrossDist.Inversive.moebius_pole
+#print axioms CrossDist.Inversive.moebius_affine
+#print axioms CrossDist.Inversive.moebius_conj
 
 -- CircleExample.lean
 #print axioms CrossDist.circleSetA

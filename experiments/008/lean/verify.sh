@@ -30,7 +30,7 @@ export PATH="$HOME/.elan/bin:$PATH"
 SRC=$(ls CrossDist.lean CrossDist/*.lean)
 TOOLS=$(ls tools/*)
 STATEMENTS="UniformBombieriLang BombieriLangHypersurface MordellPlaneCurves BombieriLangHeights"
-MODULES="CrossDist.Basic CrossDist.Multiquadratic CrossDist.SqDistIndep CrossDist.DistanceIdeal CrossDist.Moebius CrossDist.RealCircles CrossDist.MoebiusCount CrossDist.AdaptedCount CrossDist.AdaptedWitness CrossDist.Links CrossDist.Counting CrossDist.CurveCombinatorics CrossDist.SevenAnchors CrossDist.CubicLemma CrossDist.CircleExample CrossDist.CollinearExample CrossDist.Roadmap CrossDist.Instantiate CrossDist.DistanceVariety CrossDist.Reduction CrossDist.Effective CrossDist.SpecialSet"
+MODULES="CrossDist.Basic CrossDist.Multiquadratic CrossDist.SqDistIndep CrossDist.DistanceIdeal CrossDist.Moebius CrossDist.RealCircles CrossDist.MoebiusCount CrossDist.AdaptedCount CrossDist.AdaptedWitness CrossDist.Links CrossDist.Counting CrossDist.CurveCombinatorics CrossDist.SevenAnchors CrossDist.CubicLemma CrossDist.FourFour CrossDist.CircleExample CrossDist.CollinearExample CrossDist.Roadmap CrossDist.Instantiate CrossDist.DistanceVariety CrossDist.Reduction CrossDist.Effective CrossDist.SpecialSet"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 

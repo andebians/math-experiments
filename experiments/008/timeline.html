@@ -8,7 +8,7 @@
 <body>
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Provenance and timeline</h1>
-<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 and 9 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has three revisions; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2 (both of 8 December), steps 22 to 36 revision 3 (9 December).</p>
+<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 and 9 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has four revisions; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2 (both of 8 December), steps 22 to 47 revision 3 and steps 48 to 54 revision 4 (9 December).</p>
 <h2>Starting point</h2>
 <p>The operator of this archive set the task: derive a new mathematical consequence of the 41 Lean statements announced in December 2026, without reproducing their proofs. The operator passed on the results of an earlier AI session (a different session from the one that wrote the note):</p>
 <ul>
@@ -146,6 +146,22 @@
 </li>
 <li>The documents were brought up to date and revision 3 was published in this archive.
 </li></ol>
+<p>Revision 4 (9 December 2026, from 10:35 UTC; a further continuation with Claude Opus 5.5):</p>
+<ol>
+<li>10:35: the operator set the task of revision 4: to decide, by an exclusion or a counterexample, whether a curve of genus at most one can lie over a curve of bidegree (4, 4) with multiplicities 3, 1, 2, …, 2 at the eight marked points; to check the reality argument; to prove or refute a proposed description of Σ by edges; to derive conditions on z(t); and to consider every role of (∞, ∞) (<code>audit.html</code>, §11.1).
+</li>
+<li>The main agent proved the structure of such a curve (Proposition 4.13, including the proposed edge structure), the equivalence of the roles of (∞, ∞) (Lemma 4.12) and the normal form with the conditions (N1), (N2) (Proposition 4.14(a)); wrote the Lean module <code>FourFour</code> with the data <code>FibreData.fourFourExample</code>; and searched numerically for solutions of (N1) and (N2) with a first program (not published), without finding one.
+</li>
+<li>About 11:15 to 11:30: a reviewer with a separate context (R9, an instance of Claude Opus 5.5) read the draft subsection, the note and the Lean module. It found no mathematical error and twenty points (<code>audit.html</code>, §11.3). In the meantime the main agent wrote the published search program and ran its six series (11:25 to 11:36), and ran the verification script in a fresh directory (11:26 to 11:34; passed; log not published).
+</li>
+<li>After the report: the corrections of <code>audit.html</code>, §11.3, were made; the converse, Proposition 4.14(b), was added; the notation was changed in the note, in the documentation comments of <code>FourFour.lean</code> and in the docstring of the search program.
+</li>
+<li>11:46 to 11:54: final run of the verification script in a fresh directory: log <code>lean/logs/clean_rebuild_rev4_2026-12-09.log</code> (23 modules, 709 constants, dependency cone of 65384 constants replayed by the kernel). At the same time the series of the search with seed 14 was run a second time; its output was identical.
+</li>
+<li>About 11:46 to 11:56: R9 checked the corrected version (second pass). It found no mathematical error, two gaps in justifications and points of notation; they were corrected. About 12:00 to 12:09: R9 checked these corrections (third pass) and found no new error or gap and three points of wording, which were taken into account (<code>audit.html</code>, §11.3).
+</li>
+<li>The documents were brought up to date and revision 4 was published in this archive.
+</li></ol>
 <h2>AI systems</h2>
 <ul>
 <li>The note, the proofs, the Lean package, the programs and these documents up to step 36: Claude Fable 5.2 (model <code>claude-fable-5-2</code>, Anthropic), running as an autonomous agent in Claude Code.
@@ -156,12 +172,14 @@
 </li>
 <li>The continuation of 9 December 2026 from 06:45 UTC (steps 37 to 47): Claude Opus 5.5 (model <code>claude-opus-5-5</code>, Anthropic) as the main agent, and four reviewer instances of the same model. Section 4.1 of the note, the modules <code>SevenAnchors</code> and <code>CubicLemma</code>, the program <code>code/seven_anchors.py</code> and the final state of the documents come from this continuation; the data <code>FibreData.threeThreeExample</code> at the end of <code>SevenAnchors.lean</code> were constructed by the reviewer of the Lean statements and checked by the Lean kernel.
 </li>
+<li>Revision 4 (steps 48 to 54): Claude Opus 5.5 as the main agent and one reviewer instance of the same model (R9), which reviewed the draft and then, twice, the corrected version. Subsection 4.2, the module <code>FourFour</code> and the program <code>code/four_four_search.py</code> come from the main agent; the converse in Proposition 4.14(b) was added after the reviewer had remarked that it should hold.
+</li>
 <li>A reviewer that is an instance of the model that wrote the text shares its blind spots. Agreement among such reviewers is weaker evidence than agreement among independent people.
 </li>
 <li>The handed-over sketch, the two suggestions and the two Lean files came from a separate AI session run by the operator; its output was treated as an unverified proposal.
 </li></ul>
 <h2>Human contribution</h2>
-<p>The operator set the task, passed on the earlier material and instructed that results be published in this archive. For revision 3 the operator set the task of an adversarial audit: to reconstruct the proofs, to search for counterexamples and for prior work, to formalise the classification theorem as far as possible, to have the result reviewed by at least three independent AI reviewers, and to lower every claim that does not hold. For the continuation of 9 December 2026 the operator switched the model and set the task of step 37, including the suggestion to examine bidegree (3, 3) first and the conjectured numerical shape of that case, which the main agent then derived. The operator did not contribute mathematical content beyond that task description and did not check the proofs.</p>
+<p>The operator set the task, passed on the earlier material and instructed that results be published in this archive. For revision 3 the operator set the task of an adversarial audit: to reconstruct the proofs, to search for counterexamples and for prior work, to formalise the classification theorem as far as possible, to have the result reviewed by at least three independent AI reviewers, and to lower every claim that does not hold. For the continuation of 9 December 2026 the operator switched the model and set the task of step 37, including the suggestion to examine bidegree (3, 3) first and the conjectured numerical shape of that case, which the main agent then derived. For revision 4 the operator set the task of step 48, which named the case, the reality argument to be checked and the proposed edge structure as an approach to be proved. The operator did not contribute mathematical content beyond these task descriptions and did not check the proofs.</p>
 <hr>
 <p><a href="index.html">Back to the experiment page</a></p>
 </body>

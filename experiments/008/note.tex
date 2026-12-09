@@ -1,8 +1,10 @@
 % Rational distances between two planar point sets
-% Research note, revision 3 (9 December 2026).  Experiment 008 of the Math Experiments archive,
+% Research note, revision 4 (9 December 2026).  Experiment 008 of the Math Experiments archive,
 % https://math-experiments.bernhard.im/experiments/008/ .  Not peer-reviewed.
 % Revision 1 (8 December 2026) did not contain Theorem 1.7 and Section 10; revision 2 is of the
 % same day.  Revision 3 is the result of an adversarial audit of revision 2, see Section 1.5.
+% Revision 4, of the same day, adds Subsection 4.2 (seven anchors, bidegree (4,4)), see
+% Section 1.6.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -54,7 +56,8 @@ Point Sets}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and the statement on the use of AI at the end.
 \author{Math Experiments, Experiment 008}
-\date{9 December 2026 (revision 3; revisions 1 and 2: 8 December 2026). Published at
+\date{9 December 2026 (revision 4; revision 3 of the same day; revisions 1 and 2:
+8 December 2026). Published at
 \url{https://math-experiments.bernhard.im/experiments/008/}.}
 
 \begin{abstract}
@@ -109,7 +112,9 @@ Section~\ref{ss:rev3}: the account of prior work was corrected in two essential 
 arguments were completed, one lemma was sharpened, a height bound was added
 (Proposition~\ref{prop:special}), and the Lean package was extended.  Section~\ref{ss:seven},
 on seven anchors, was added afterwards, in a continuation of the session with another AI model;
-it was reviewed by one AI reviewer only.
+it was reviewed by one AI reviewer only.  Revision~4 adds Subsection~\ref{ss:fourfour}, a
+reduction of one open case for seven anchors, which is not a new theorem about $B(A)$
+(Section~\ref{ss:rev4}).
 Section~\ref{sec:formal} says precisely
 which steps were checked by the Lean kernel.  We searched the literature for the results stated
 here (Section~\ref{ss:prior}) and report what we found; we make no claim of priority.
@@ -188,7 +193,11 @@ For seven anchors not on a line we do not know whether part~(a) holds.  Theorem~
 a line or circle of $\cG(A)$, or lies over a curve of bidegree $(d,d)$ with $d\ge4$ in
 $\PP^1\times\PP^1$, in the coordinates $z=x+iy$, $w=x-iy$, with the multiplicities listed in
 Proposition~\ref{prop:seven}.  The bidegree $(3,3)$ is excluded by an argument that uses
-complex conjugation (Proposition~\ref{prop:threethree}).
+complex conjugation (Proposition~\ref{prop:threethree}).  For $d=4$ there are three numerical
+types; for one of them Subsection~\ref{ss:fourfour} (added in revision~4) determines the
+structure of the curve and shows that such a curve exists if and only if a system of real
+polynomial equations has a solution with some further properties; we have not decided whether
+it has one.
 
 The following consequences do not depend on any conjecture.  They use Faltings's
 theorem~\cite{F}.
@@ -513,6 +522,11 @@ least $47$, respectively eight, anchors, and the preprint~\cite{Hex} contains no
 the curves of genus at most one for a fixed set of anchors.  Lemma~\ref{lem:cubic} is an
 elementary statement on rational functions of degree three.  We did not search for it
 specifically, and it may well be known.
+\item Lemma~\ref{lem:inversive} and Propositions~\ref{prop:fourstruct}
+and~\ref{prop:fournormal} (added in revision~4): Lemma~\ref{lem:inversive} is an elementary
+statement about M\"obius transformations and is presumably known in some form.  The two
+propositions are steps in an open case of the question of this note; we did not search the
+literature for them.
 \item Theorem~\ref{thm:uncond}(a): known in substance for rational distance sets.  For a line
 and for points of the line with rational coordinates, the finiteness is contained in the
 proof of \cite[Theorem~2.2]{SdZ}, in \cite[Lemmas~3.2 and~3.3]{ABT} and
@@ -697,6 +711,30 @@ components of these statements that are used.  The verification script of revisi
 and~2 did not stop when one of its steps failed; a reviewer found this, a run confirmed it,
 and the script was rewritten.
 \end{itemize}
+
+\subsection{Revision 4}\label{ss:rev4}
+Revision~4 (9~December 2026) adds Subsection~\ref{ss:fourfour}.  It concerns the second of
+the three numerical types of bidegree $(4,4)$ that Theorem~\ref{thm:seven} leaves open for
+seven anchors: $g_C=0$, $|\Sigma|=4$, and multiplicities $3$, $1$ and six times $2$.  It
+contains no new theorem about $B(A)$: the type is neither excluded nor shown to occur.  What
+is proved: any of the eight marked points may be moved to $(\infty,\infty)$
+(Lemma~\ref{lem:inversive}); a curve $C$ of this type is invariant under $\iota$, it has an
+ordinary triple point, six ordinary nodes and no other singularity, the four points of
+$\Sigma$ form two pairs of conjugate ``edges'' which join one node to the triple point and
+to the simple point, the fibres of $z$ over the eight marked values are determined, and
+$g_Z=1$ (Proposition~\ref{prop:fourstruct}); and, in a normal form, a curve of this type
+exists for seven anchors not on a line if and only if a system of real polynomial equations,
+fifteen equations in eight unknowns when counted naively, has a solution with some further
+properties (Proposition~\ref{prop:fournormal}).  Whether it has one is open: the system
+consists of a reality condition (N1) on the fibre of $z$ over the triple point and of reality
+conditions (N2) at the five ramification points of $z$ outside the fibre of the simple point,
+and we have not decided whether they have a common solution.  A numerical search found no
+solution; it proves nothing.  Revision~4 also corrects one sentence after
+Theorem~\ref{thm:seven}, which suggested more than was shown.  The counting part of
+Proposition~\ref{prop:fourstruct} is formalised as a deduction from stated hypotheses, and
+the identities behind Lemma~\ref{lem:inversive} without hypotheses
+(Table~\ref{tab:coverage44}).  The other two types of bidegree $(4,4)$ and all
+bidegrees $(d,d)$ with $d\ge5$ remain open.  One AI reviewer with a separate context, which was not told the conclusions of the main agent and was asked to find errors, read Subsection~\ref{ss:fourfour}, the module \lean{FourFour} and the search program; it found no mathematical error, and gaps in the presentation, clashes of notation and a cited program that did not yet exist, which were corrected.  It then checked the corrected version: it found no error, two further gaps in justifications and further points of notation, which were corrected as well.  A third check of these corrections found no new error or gap and three points of wording; the changes made for them were checked by the main agent only.
 
 \section{Hypotheses}\label{sec:hyp}
 
@@ -1449,7 +1487,8 @@ Proposition~\ref{prop:seven}(iii) shows that each of the eight fibres $z^{-1}(a_
 exactly one ramification point of $z$, which is a different situation from the one used in
 Proposition~\ref{prop:threethree}.  The reality argument works whenever
 $\sum_i\mu_i^2>2d^2$, that is for odd $d$ and for the second even type; for the types with all
-$\mu_i=d/2$ the curve $C$ need not be invariant under $\iota$.
+$\mu_i=d/2$ it does not show that $C$ is invariant under $\iota$.  Subsection~\ref{ss:fourfour}
+treats the second type for $d=4$.
 
 In the Lean package (module \lean{SevenAnchors}) the following parts of
 Proposition~\ref{prop:seven} are proved from the fields of \lean{FibreData} for $n=7$ and the
@@ -1484,6 +1523,388 @@ and $\varphi'(t)=0$ into these polynomials, the remark on distinctness, the redu
 normal form, the last step of the proof of Lemma~\ref{lem:cubic} ($N\ne N'$, $N,N'\ne\bar R$, and
 the invariance of $\{N,N'\}$ under conjugation), Proposition~\ref{prop:threethree} and
 Theorem~\ref{thm:seven}.
+
+\subsection{Bidegree \texorpdfstring{$(4,4)$}{(4,4)} with multiplicities
+\texorpdfstring{$3,1,2,\dots,2$}{3,1,2,...,2} (added in revision~4)}\label{ss:fourfour}
+
+We keep $n=7$ and the notation of Section~\ref{ss:seven}.  This subsection concerns the second
+of the three numerical types of bidegree $(4,4)$ listed after Theorem~\ref{thm:seven}: $g_C=0$,
+$|\Sigma|=4$, and multiplicities $3$, $1$ and six times $2$.  We neither exclude this type nor
+find an example of it.  We determine its structure (Proposition~\ref{prop:fourstruct}) and show
+that a curve of this type exists, for some seven anchors not on a line, if and only if a system
+of real polynomial equations has a solution that satisfies some further conditions
+(Proposition~\ref{prop:fournormal}).  First we show that the marked point $(\infty,\infty)$
+plays no special role.
+
+\begin{lemma}[Inversive transformations]\label{lem:inversive}
+Let $n\ge1$, let $M(z)=(m_1z+m_2)/(m_3z+m_4)$ with $m_1m_4-m_2m_3\ne0$, let
+$\bar M(w)=(\bar m_1w+\bar m_2)/(\bar m_3w+\bar m_4)$, and let $\Phi=(M,\bar M)$, an
+automorphism of $\PP^1\times\PP^1$.  Suppose that $M$ maps the set $\{a_1,\dots,a_n,\infty\}$
+onto a set $\{a_1',\dots,a_n',\infty\}$ with $a_1',\dots,a_n'\in\C$.  Let $\sigma\colon I\to I$
+be the bijection with $M(a_i)=a'_{\sigma(i)}$, where $a_\infty=a'_\infty=\infty$; let $A'$ be the
+set of points of the plane with complex coordinates $a'_1,\dots,a'_n$, $p'_j=(a'_j,\bar a'_j)$,
+$f'_j=(z-a'_j)(w-\bar a'_j)$ for $j\le n$ and $f'_\infty=1$.  Then:
+\begin{enumerate}
+\item[(i)] $\Phi\circ\iota=\iota\circ\Phi$ and $\Phi(p_i)=p'_{\sigma(i)}$ for $i\in I$;
+\item[(ii)] for every $i\le n$ there is a real number $c_i>0$ with
+$f_i=c_i\cdot(f'_{\sigma(i)}/f'_{\sigma(\infty)})\circ\Phi$;
+\item[(iii)] $\Phi^*\colon\C(z,w)\to\C(z,w)$ extends to an isomorphism $K_{A'}\to K_A$;
+\item[(iv)] $A'$ is contained in a line if and only if $A$ is.
+\end{enumerate}
+Consequently, let $Z\subset W_A$ be an irreducible curve in case~\textup{(G)}, $C$ the closure of
+its projection, and $C'=\Phi(C)$.  Then there is an irreducible curve $Z'\subset W_{A'}$ whose
+projection has closure $C'$; every such $Z'$ is in case~\textup{(G)}, with $g_{Z'}=g_Z$ and
+$[\C(Z'):\C(C')]=[\C(Z):\C(C)]$.  The curves $C$ and $C'$ have the same bidegree, and $C'$ has
+multiplicity $\mu_i$ at $p'_{\sigma(i)}$.  The isomorphism $\widetilde\Phi\colon\widetilde
+C\to\widetilde{C'}$ induced by $\Phi$ maps $\Sigma$ onto the set $\Sigma'$ defined by the
+$f'_j$, maps the fibre of $z$ over $a_i$ onto the fibre of $z$ over $a'_{\sigma(i)}$ and that of
+$w$ over $\bar a_i$ onto that over $\bar a'_{\sigma(i)}$, and preserves the orders $\alpha(P)$
+and $\beta(P)$ of Section~\ref{sec:curves}.  If $\iota(C)=C$, then $\iota(C')=C'$ and
+$\widetilde\Phi\circ\tau=\tau'\circ\widetilde\Phi$, where $\tau$ and $\tau'$ are the
+antiholomorphic involutions of $\widetilde C$ and $\widetilde{C'}$ induced by $\iota$.
+\end{lemma}
+
+\begin{proof}
+(i) Since $\overline{\bar M(w)}=M(\bar w)$, we get
+$\iota(\Phi(z,w))=(\overline{\bar M(w)},\overline{M(z)})=(M(\bar w),\bar M(\bar
+z))=\Phi(\iota(z,w))$;
+and $\Phi(a_i,\bar a_i)=(M(a_i),\overline{M(a_i)})$.
+
+(ii) Put $\Delta=m_1m_4-m_2m_3$ and $z'=M(z)$, and fix $i\le n$.  For $u,v\in\C$ with
+$m_3u+m_4\ne0\ne m_3v+m_4$ we have $M(u)-M(v)=\Delta(u-v)/((m_3u+m_4)(m_3v+m_4))$.  If $m_3=0$,
+then $\sigma(\infty)=\infty$ and $z-a_i=(m_4/m_1)(z'-a'_{\sigma(i)})$.  If $m_3\ne0$, then
+$a'_{\sigma(\infty)}=m_1/m_3$ and $z'-m_1/m_3=-\Delta/(m_3(m_3z+m_4))$; dividing, we get
+$z-a_i=-m_3^{-1}(m_3a_i+m_4)\,(z'-a'_{\sigma(i)})/(z'-a'_{\sigma(\infty)})$ if $m_3a_i+m_4\ne0$,
+and $z-a_i=-\Delta m_3^{-2}/(z'-a'_{\sigma(\infty)})$ if $m_3a_i+m_4=0$, that is, if
+$a'_{\sigma(i)}=\infty$.  In every case $z-a_i=\lambda_i\,\psi_i(z')$ with $\lambda_i\in\C^\times$,
+where $\psi_i(z')$ is the quotient $(z'-a'_{\sigma(i)})/(z'-a'_{\sigma(\infty)})$ with the factors
+involving $\infty$ omitted.  Conjugating all coefficients gives
+$w-\bar a_i=\bar\lambda_i\,\bar\psi_i(\bar M(w))$, and the product of the two identities is (ii)
+with $c_i=|\lambda_i|^2$.
+
+(iii) By (ii), $\Phi^*$ maps the field generated over $\C(z,w)$ by square roots of
+$f'_{\sigma(i)}/f'_{\sigma(\infty)}$, $i\le n$, onto $K_A$.  As $\sigma$ is a bijection, these
+are the functions $f'_j/f'_k$ with $j\in I\setminus\{k\}$, where $k=\sigma(\infty)$.  If
+$k=\infty$ they are $f'_1,\dots,f'_n$.  Otherwise they are $1/f'_k$ and $f'_j/f'_k$ for $j\le n$,
+$j\ne k$, and the square roots of these generate the same field as
+$\sqrt{f'_1},\dots,\sqrt{f'_n}$.
+
+(iv) A circle does not pass through $\infty$, so $A\cup\{\infty\}$ lies on a line or circle of
+the Riemann sphere if and only if $A$ is contained in a line; M\"obius transformations map lines
+and circles to lines and circles, and $M$ maps $A\cup\{\infty\}$ onto $A'\cup\{\infty\}$.
+
+For the consequences, note that $C'$ is irreducible, that $z$ and $w$ are not constant on it,
+and that $\C(Z)$ is generated over $\C(C)$ by square roots of the restrictions of
+$f_1,\dots,f_n$.  By (ii) and the argument of (iii), $\Phi^*$ identifies $\C(C')$ with $\C(C)$
+and the extension of $\C(C')$ generated by square roots of the restrictions of
+$f'_1,\dots,f'_n$ with $\C(Z)$.  This extension is the function field of every irreducible curve
+$Z'\subset W_{A'}$ whose projection is dense in $C'$, and such curves exist because the
+projection $W_{A'}\to\C^2$ is finite and surjective; so $g_{Z'}=g_Z$, and the degrees agree.
+The set $\Sigma$ is the set of points of $\widetilde C$ at which some element of the group
+generated by $f_1,\dots,f_n$ has odd order, and by (ii) and (iii) the two groups correspond up
+to squares and constants.  The assertions on bidegrees, multiplicities and fibres hold because
+$\Phi$ is an automorphism of the form $(M,\bar M)$ with $\Phi(p_i)=p'_{\sigma(i)}$.  The orders
+are preserved because $M(z)-M(a_i)$ and $z-a_i$ have the same order at every point of
+$z^{-1}(a_i)$, where $1/z$ replaces $z-a_i$ if $a_i=\infty$ and $1/M(z)$ replaces
+$M(z)-M(a_i)$ if $M(a_i)=\infty$, and similarly for $w$.  Finally, if $\iota(C)=C$, then
+$\iota(C')=\iota(\Phi(C))=\Phi(\iota(C))=C'$ by (i), and the two antiholomorphic maps
+$\widetilde\Phi\circ\tau$ and $\tau'\circ\widetilde\Phi$ from $\widetilde C$ to $\widetilde{C'}$
+lift $\Phi\circ\iota=\iota\circ\Phi$, so they agree on a dense open set and hence everywhere.
+\end{proof}
+
+Given $i_0\in I$, a M\"obius transformation $M$ with $M(a_{i_0})=\infty$ satisfies the hypothesis
+of Lemma~\ref{lem:inversive}.  So any one of the eight marked points may be moved to
+$(\infty,\infty)$, without changing the bidegree, the multiplicities, $g_C$, $|\Sigma|$, $g_Z$ and
+$[\C(Z):\C(C)]$, and $A'$ is contained in a line if and only if $A$ is.  (The proofs of
+Propositions~\ref{prop:seven} and~\ref{prop:threethree} treat all $i\in I$ alike in any case.)
+
+\begin{proposition}\label{prop:fourstruct}
+Let $n=7$, $g_Z\le1$, $d_z=d_w=4$, and suppose that $\mu_T=3$, $\mu_S=1$ and $\mu_i=2$ for the
+six indices $i$ in $D=I\setminus\{T,S\}$ (here $T,S\in I$ are indices and $D\subset I$; they are
+not the sets $S$ and $D$ of Proposition~\ref{prop:seven}(iii)).  For $i\in I$ let $s_i$ and
+$s_i'$ be the numbers of points of $\Sigma$ in $z^{-1}(a_i)$ and in $w^{-1}(\bar a_i)$.
+\begin{enumerate}
+\item[(a)] $g_C=0$ and $|\Sigma|=4$.  The curve $C$ is smooth outside the points $p_i$, has an
+ordinary triple point at $p_T$, an ordinary node at $p_i$ for $i\in D$, and is smooth at
+$p_S$; every point of $\widetilde C$ over a point $p_i$ lies outside $\Sigma$ and has
+$\alpha=\beta=1$.
+\item[(b)] $\iota(C)=C$, and there is a coordinate $t$ on $\widetilde C\cong\PP^1$ in which the
+involution $\tau$ induced by $\iota$ is $t\mapsto\bar t$; then $w(t)=\overline{z(\bar t)}$.  We
+call a point of $\widetilde C$ real if it is fixed by $\tau$.  The point $Q_S$ over $p_S$ is
+real.
+\item[(c)] For every $P\in\Sigma$ there are $i\ne j$ in $I$ with $z(P)=a_i$ and $w(P)=\bar a_j$;
+we call $P$ an edge $i\to j$.  The involution $\tau$ maps $\Sigma$ to itself, an edge $i\to j$ to
+an edge $j\to i$, and has no fixed point on $\Sigma$.  There is $D^*\in D$ such that
+$\Sigma=\{E_1,\tau E_1,E_2,\tau E_2\}$ with edges $E_1\colon T\to D^*$ and $E_2\colon S\to D^*$.
+So $s_T=s_S=1$, $s_{D^*}=2$, and $s_i=0$ for the other five indices; the same holds for the
+$s_i'$.
+\item[(d)] Let $T_1,T_2,T_3$ be the points over $p_T$, $D_1^*,D_2^*$ those over $p_{D^*}$, and
+$X_k,Y_k$ those over $p_k$ for the five indices $k\in D\setminus\{D^*\}$.  Then, as divisors,
+\begin{gather*}
+z^*(a_T)=T_1+T_2+T_3+E_1,\qquad z^*(a_{D^*})=D_1^*+D_2^*+\tau E_1+\tau E_2,\\
+z^*(a_S)=Q_S+E_2+2R_S,\qquad z^*(a_k)=X_k+Y_k+2R_k\quad(k\in D\setminus\{D^*\}),
+\end{gather*}
+and $z$ is unramified outside these six points $R_S$, $R_k$.  None of them is real, and for each
+of them $w(R)$ is not one of the values $\bar a_j$, $j\in I$.  The fibres of $w$ over the
+values $\bar a_i$ are the images of these divisors under $\tau$.
+\item[(e)] $g_Z=1$, and $\C(Z)$ has degree $4$ over $\C(C)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Proposition~\ref{prop:seven}(ii), $\varepsilon=0$, $s=16$ and $u_i=u_i'=\mu_i$.  As
+$\sum_i\mu_i(\mu_i-1)=6+12=18=2(d_z-1)(d_w-1)$, Lemma~\ref{lem:mult} gives $g_C=0$, and then
+$|\Sigma|=4-4g_C-\varepsilon=4$.  The rest follows as in the proof of
+Proposition~\ref{prop:seven}(iii): equality in Lemma~\ref{lem:mult} means that $C$ is smooth
+outside the $p_i$ and that $\delta_{p_i}(C)=\mu_i(\mu_i-1)/2$; the branches of $C$ at $p_i$ are at
+least $u_i=\mu_i$ and at most $\mu_i$ in number, so there are exactly $\mu_i$ of them, each
+smooth and counted by $u_i$ and by $u_i'$; and $\delta_{p_i}(C)$, the sum of the intersection
+multiplicities of pairs of these smooth branches, equals the number of pairs only if every pair
+is transversal.
+
+(b) The map $\iota$ fixes every $p_i$ and exchanges the two rulings, so $\iota(C)$ is an
+irreducible curve of bidegree $(4,4)$ with multiplicity $\mu_i$ at $p_i$.  If $\iota(C)\ne C$,
+then $32=C\cdot\iota(C)\ge\sum_i\mu_i^2=9+1+6\cdot4=34$, which is absurd.  So $\iota(C)=C$, and
+$\iota$ induces an antiholomorphic involution $\tau$ of $\widetilde C\cong\PP^1$ with
+$\nu\circ\tau=\iota\circ\nu$, that is, $z\circ\tau=\bar w$ and $w\circ\tau=\bar z$.  By (a),
+$Q_S$ is the only point over $p_S=\iota(p_S)$, so $\tau(Q_S)=Q_S$, and an antiholomorphic
+involution of $\PP^1$ with a fixed point is complex conjugation in a suitable coordinate.
+
+(c) The proof of Lemma~\ref{lem:ram} for $z$ shows that the fibre $z^{-1}(a_i)$ contributes at
+least $\frac12(4-u_i-s_i)$ to the ramification of $z$, with equality exactly if every point of
+$\Sigma$ in it has $\alpha=1$ and every point of it that is not counted by $u_i$ and not in
+$\Sigma$ has $\alpha=2$, and that
+$6=2d_z-2+2g_C\ge\frac12\bigl(32-\sum_iu_i-\sum_is_i\bigr)\ge\frac12(32-16-4)=6$.  So
+$\sum_is_i=4=|\Sigma|$, $z$ is unramified outside the eight fibres, and $4-\mu_i-s_i$ is even
+and non-negative for every $i$; in the same way, for $w$, $\sum_is_i'=4$ and $4-\mu_i-s_i'$ is
+even and non-negative.  As the eight fibres of $z$ are disjoint, and so are those of $w$, every
+$P\in\Sigma$ lies in exactly one fibre $z^{-1}(a_i)$ and in exactly one fibre $w^{-1}(\bar
+a_j)$.  If $i=j$, then $P$ lies over $p_i$, which is excluded by (a).  From $z\circ\tau=\bar w$
+and $w\circ\tau=\bar z$ we get $f_k\circ\tau=\overline{f_k}$ for every $k$, so
+$\tau(\Sigma)=\Sigma$, and $\tau$ maps an edge $i\to j$ to an edge $j\to i$; a fixed point would
+be an edge $i\to i$.  So the four points of $\Sigma$ form two orbits $\{P,\tau P\}$; the orbit of
+an edge $i\to j$ determines the pair $\{i,j\}$ of distinct indices, and it contains exactly one
+edge starting at $i$ and one starting at $j$.  Hence $s_i$ is the number of the two orbits whose
+pair contains $i$, and $s_i'=s_i$.  Now $s_T\le4-3$ with $4-3-s_T$ even gives $s_T=1$;
+similarly $s_S\in\{1,3\}$ and $s_i\in\{0,2\}$ for $i\in D$.  As there are only two orbits,
+$s_S\le2$, so $s_S=1$, and then $\sum_{i\in D}s_i=2$, so $s_{D^*}=2$ for exactly one $D^*\in D$
+and $s_i=0$ for the other $i\in D$.  So the pairs of the two orbits contain $T$ once, $S$ once,
+$D^*$ twice and no other index; as each pair consists of two distinct indices, they are
+$\{T,D^*\}$ and $\{S,D^*\}$, since $\{T,S\}$ would leave $\{D^*,D^*\}$.
+
+(d) The equality conditions of (c) and $u_i=\mu_i$ give the fibres: over $a_T$ the three points
+over $p_T$ and the edge $E_1$; over $a_{D^*}$ the two points over $p_{D^*}$ and the edges $\tau
+E_1$, $\tau E_2$; over $a_S$ the point $Q_S$, the edge $E_2$ and, as $4-1-1=2$, one point $R_S$
+with $\alpha(R_S)=2$ that is neither in $\Sigma$ nor over $p_S$; over $a_k$, $k\in
+D\setminus\{D^*\}$, the two points over $p_k$ and one point $R_k$ with $\alpha(R_k)=2$, neither
+in $\Sigma$ nor over $p_k$.  These are $6=2d_z-2$ simple ramification points, so there are no
+others.  Let $R$ be one of them, with $z(R)=a_i$.  If $R$ were real, then
+$w(R)=\overline{z(R)}=\bar a_i$ and $R$ would lie over $p_i$.  If $w(R)=\bar a_j$ for some $j\in
+I$, then $j\ne i$, so by Lemma~\ref{lem:parity} (for $w$) $\beta(R)$ is even; then
+$\alpha(R)\ge2$ and $\beta(R)\ge2$, so the branch of $C$ at $R$ is singular, at the point
+$(a_i,\bar a_j)$, which is not a marked point, contrary to (a).  The statement for $w$ follows
+from $w\circ\tau=\bar z$.
+
+(e) By Lemma~\ref{lem:RH}(i) with $g_C=0$ and $|\Sigma|=4$,
+$2g_Z-2=2^k(-2)+2^{k-1}\cdot4=0$, where $k\ge1$ because $\Sigma\ne\emptyset$.  By
+Lemma~\ref{lem:inversive} and the remark after it, which preserve $[\C(Z):\C(C)]$ and the data
+in (a)--(d), we may assume that $a_{D^*}=\infty$; then $p_{D^*}=(\infty,\infty)$, and we put
+$f_{D^*}=1$, as
+for $f'_\infty$ in Lemma~\ref{lem:inversive}.  As $\tau$ permutes the
+points over each $p_i$, the divisors in (d) give, for instance,
+\begin{align*}
+\divi(f_T)&=\divi(z-a_T)+\tau\bigl(\divi(z-a_T)\bigr)\\
+&=2\,(T_1+T_2+T_3)-2\,(D_1^*+D_2^*)-E_2-\tau E_2 ,
+\end{align*}
+and in the same way $\divi(f_S)\equiv E_1+\tau E_1$ and $\divi(f_k)\equiv E_1+\tau E_1+E_2+\tau
+E_2$ modulo $2$, for $k\in D\setminus\{D^*\}$.  Since $g_C=0$, a rational function on $\widetilde
+C$ all of whose orders are even is a constant times a square.  So the group generated by the
+$f_j$ modulo constants and squares is isomorphic to the group generated by these three divisors
+modulo $2$, which has order $4$, and by Kummer theory $[\C(Z):\C(C)]=4$.
+\end{proof}
+
+\begin{proposition}\label{prop:fournormal}
+\begin{enumerate}
+\item[(a)] Under the hypotheses of Proposition~\ref{prop:fourstruct}, after replacing the
+anchors by their images under a suitable M\"obius transformation (Lemma~\ref{lem:inversive}) and
+changing the coordinate $t$ of Proposition~\ref{prop:fourstruct}(b) by an element of
+$\mathrm{PGL}_2(\R)$, we have $a_T=0$, $a_S=1$, $a_{D^*}=\infty$, $Q_S=\infty$ and $R_S=\mathrm
+i$, where $\mathrm i=\sqrt{-1}$, and
+\begin{gather*}
+z=\frac{F_0}{F_\infty},\qquad F_0=F_T\,(t-E_1),\qquad
+F_\infty=F_{D^*}\,(t-\overline{E_1})(t-\overline{E_2}),\\
+F_0-F_\infty=\kappa\,(t-E_2)(t-\mathrm i)^2,
+\end{gather*}
+where $F_T\in\R[t]$ is monic of degree three with the roots $T_1,T_2,T_3$,
+$F_{D^*}=t^2+\eta_1t+\eta_0\in\R[t]$ has the roots $D^*_1,D^*_2$, the points $E_1,E_2$ of
+Proposition~\ref{prop:fourstruct}(c) are in $\C\setminus\R$ (and $\tau E_j=\overline{E_j}$), and
+$\kappa\in\C^\times$.  (The polynomials $F_0$ and $F_\infty$ are named after the values $0=a_T$ and
+$\infty=a_{D^*}$ of $z$, whose fibres are their roots; $F_T$, $F_{D^*}$ and, below, $F_k$ are named
+after indices.)  The polynomial $\mathrm{Wr}=F_0'F_\infty-F_0F_\infty'$ has degree six, its roots
+are $\mathrm i$ and the five points $R_k$, and for each of them
+\[
+F_0-z(R_k)\,F_\infty=\bigl(1-z(R_k)\bigr)\,(t-R_k)^2\,F_k\qquad\text{with}\quad F_k\in\R[t]
+\]
+monic of degree two with the roots $X_k,Y_k$.  In particular
+$(\eta_0,\eta_1,\kappa,E_1,E_2)\in\R^2\times\C^\times\times\C^2$ satisfies the following system, in
+which $F_\infty:=(t^2+\eta_1t+\eta_0)(t-\overline{E_1})(t-\overline{E_2})$,
+$F_0:=F_\infty+\kappa(t-E_2)(t-\mathrm i)^2$, $\mathrm{Wr}:=F_0'F_\infty-F_0F_\infty'$,
+$z:=F_0/F_\infty$,
+and $R^{(1)},\dots,R^{(5)}$ are the roots of $\mathrm{Wr}/(t-\mathrm i)$, counted with multiplicity:
+\begin{enumerate}
+\item[(N1)] the polynomial $F_0(t)\,(t-\overline{E_1})$ has real coefficients (five real
+equations);
+\item[(N2)] for $j=1,\dots,5$, $F_\infty(R^{(j)})\ne0$, and the quadratic polynomial
+$\bigl(F_0-z(R^{(j)})F_\infty\bigr)/(t-R^{(j)})^2$ is a complex multiple of a real polynomial (ten
+real equations).
+\end{enumerate}
+\item[(b)] Conversely, let $(\eta_0,\eta_1,\kappa,E_1,E_2)\in\R^2\times\C^\times\times(\C\setminus
+\R)^2$ satisfy (N1) and (N2).  Suppose that $F_0$ and $F_\infty$ are coprime, that the seven
+numbers $0$, $1$, $z(R^{(1)}),\dots,z(R^{(5)})$ are distinct, and that
+the map $\nu=(z,w)\colon\PP^1\to\PP^1\times\PP^1$, where $w(t)=\overline{z(\bar t)}$, is
+birational onto its image $C$.  Let $A$ be the set of the seven points of the plane with these
+complex coordinates.  Then $C$ is an irreducible curve of bidegree $(4,4)$, there is an
+irreducible curve $Z\subset W_A$ whose projection is dense in $C$, and every such $Z$ has
+$g_Z=1$.  The multiplicities of $C$ at the eight marked points are $3$ at $(0,0)$, $1$ at
+$(1,1)$ and $2$ at the other six.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The points $a_T$, $a_S$, $a_{D^*}$ are distinct, so a M\"obius transformation $M$ maps them
+to $0$, $1$, $\infty$.  By Lemma~\ref{lem:inversive} and the remark after it, the new anchors,
+which lie on a line if and only if the old ones do, carry the curve $C'=\Phi(C)$ with the same
+data, the indices $\sigma(T)$, $\sigma(S)$, $\sigma(D^*)$ taking the roles of $T$, $S$, $D^*$; by
+the last assertion of Lemma~\ref{lem:inversive}, the coordinate $t$ of
+Proposition~\ref{prop:fourstruct}(b), transported to $\widetilde{C'}$ by $\widetilde\Phi$, has the
+same property for $C'$, and in it the new function $z$ is $M\circ z$.  So we may assume
+$a_T=0$, $a_S=1$ and $a_{D^*}=\infty$.  The point $Q_S$ is real; an element of
+$\mathrm{PGL}_2(\R)$ moves it to $\infty$, and a real affine map $t\mapsto ut+v$ ($u\in\R^\times$,
+$v\in\R$) then moves the non-real point $R_S$ to $\mathrm i$.  These maps commute with
+$t\mapsto\bar t$.  As $z(\infty)=z(Q_S)=1$, the fibres of $z$ over $0$ and $\infty$ do not
+contain $t=\infty$; so $z=F_0/F_\infty$ with coprime polynomials $F_0$, $F_\infty$ of degree four
+whose roots are these fibres, and we may take both monic, as $z(\infty)=1$.  The roots of $F_0$
+are $T_1,T_2,T_3$ and $E_1$, those of $F_\infty$ are $D^*_1,D^*_2,\tau E_1=\overline{E_1}$ and
+$\tau E_2=\overline{E_2}$ (Proposition~\ref{prop:fourstruct}(d)); the sets $\{T_1,T_2,T_3\}$ and
+$\{D^*_1,D^*_2\}$ are invariant under $\tau$, so $F_T=F_0/(t-E_1)$ and
+$F_{D^*}=F_\infty/((t-\overline{E_1})(t-\overline{E_2}))$ have real coefficients, and $E_1,E_2$ are
+not real because $\tau$ has no fixed point on $\Sigma$.  The zeros of $z-1=(F_0-F_\infty)/F_\infty$
+in $\C$ are the zeros of $F_0-F_\infty$, a polynomial of degree at most three, and they are $E_2$
+and $\mathrm i$ (twice), as $Q_S=\infty$ is the remaining point of $z^{-1}(1)$; so
+$F_0-F_\infty=\kappa(t-E_2)(t-\mathrm i)^2$ with $\kappa\ne0$.  The finite ramification points of
+$z$ are the roots of $\mathrm{Wr}$, which has degree at most six and does not vanish at the simple
+roots of
+$F_\infty$; by Proposition~\ref{prop:fourstruct}(d) its roots are the six simple ramification
+points, $\mathrm i$ and the $R_k$, and none of them is at $\infty$.  Finally $z(R_k)=a_k\notin
+\{1,\infty\}$, so $F_0-a_kF_\infty$ has degree four with the roots $X_k,Y_k,R_k,R_k$, and
+$\{X_k,Y_k\}$ is invariant under $\tau$ and does not contain $\infty$, so that
+$F_k=(t-X_k)(t-Y_k)$ is real.  (N1) holds because $F_0(t)(t-\overline{E_1})=F_T(t)\,(t-E_1)
+(t-\overline{E_1})$, and (N2) is the identity for $F_k$.
+
+(b) As $F_\infty$ is monic of degree four and $F_0-F_\infty=\kappa(t-E_2)(t-\mathrm i)^2$ has
+degree three, $F_0$ is monic of degree four.  As $F_0$ and $F_\infty$ are coprime, $z$ and $w$
+have degree four, and as $\nu$ is birational onto $C$, the curve $C$ is irreducible of bidegree
+$(4,4)$ and $\PP^1$, with the coordinate $t$, is its normalisation; $z$ and $w$ are not constant,
+so case~\textup{(G)} holds.  The projection $W_A\to\C^2$ is finite and surjective, so the
+preimage of the curve $C\cap\C^2$ contains an irreducible curve $Z$ whose projection is dense in
+$C$.  By (N1), $F_0(E_1)(E_1-\overline{E_1})$ is the complex conjugate of
+$F_0(\overline{E_1})(\overline{E_1}-\overline{E_1})=0$, so $F_0(E_1)=0$, and
+$F_T:=F_0/(t-E_1)=F_0(t)(t-\overline{E_1})/((t-E_1)(t-\overline{E_1}))$ is real.  Let
+$\tau(t)=\bar t$; then $w=\overline{z\circ\tau}$, so $\divi(w-\bar c)=\tau(\divi(z-c))$ for
+$c\in\C$.  For a polynomial $F$ let $(F)$ be the divisor of its zeros in $\C$; for real $F$ it is
+invariant under $\tau$.  Let $h_j=z(R^{(j)})$, which is finite by (N2) and different from $1$ by
+hypothesis; as $\mathrm{Wr}(R^{(j)})=0$ and $F_\infty(R^{(j)})\ne0$, the polynomial
+$F_0-h_jF_\infty$, of degree four with leading coefficient $1-h_j$, equals
+$(1-h_j)(t-R^{(j)})^2F^{(j)}$ with $F^{(j)}$ monic of degree two (the superscript $(j)$ is an
+index, not a derivative), and $F^{(j)}$ is real by (N2).  Since $F_0-F_\infty$ has degree three, $z-1$ has a simple zero at
+$t=\infty$, and $z$ and $z-h_j$ have neither a zero nor a pole there.  So
+\begin{align*}
+\divi(z)&=(F_T)+E_1-(F_{D^*})-\overline{E_1}-\overline{E_2},\\
+\divi(z-1)&=E_2+2\,[\mathrm i]+[\infty]-(F_{D^*})-\overline{E_1}-\overline{E_2},\\
+\divi(z-h_j)&=2R^{(j)}+(F^{(j)})-(F_{D^*})-\overline{E_1}-\overline{E_2}.
+\end{align*}
+Hence $zw$, $(z-1)(w-1)$ and $(z-h_j)(w-\bar h_j)$, the functions $f_i$ for the anchors $0$, $1$
+and $h_j$, have divisors congruent modulo $2$ to $E_2+\overline{E_2}$, to $E_1+\overline{E_1}$ and
+to $E_1+\overline{E_1}+E_2+\overline{E_2}$; the eighth marked value is $\infty$, and we put
+$f_\infty=1$ as in Lemma~\ref{lem:inversive}.
+The four points $E_1,\overline{E_1},E_2,\overline{E_2}$ are distinct: $E_1,E_2\notin\R$,
+$z(E_1)=0$, $z(E_2)=1$ (as $F_0(E_2)=F_\infty(E_2)$, which is not $0$ because $F_0$ and
+$F_\infty$ are coprime), and $z(\overline{E_1})=z(\overline{E_2})=\infty$.  So
+$\Sigma=\{E_1,\overline{E_1},E_2,\overline{E_2}\}$, and Lemma~\ref{lem:RH}(i) with $g_C=0$ gives
+$2g_Z-2=2^k(-2)+2^{k-1}\cdot4=0$ for every such $Z$.  Finally, a multiple root of $F_T$ would be a
+root of $\mathrm{Wr}$ other than $\mathrm i$ (as $z(\mathrm i)=1\ne0$), hence one of the $R^{(j)}$,
+with
+$z(R^{(j)})=0$, contrary to the hypothesis; so $F_T$ has three distinct roots, which are real or
+come
+in conjugate pairs, and at which therefore $z$ and $w$ vanish.  So $C$ has multiplicity at least
+$3$ at $(0,0)$, and by Proposition~\ref{prop:seven}(ii), applied to $Z$, the multiplicities are
+$3$ at $(0,0)$, $1$ at one further marked point and $2$ at the other six.  The only point of
+$\PP^1$ over $(1,1)$ is $t=\infty$: the other zeros of $z-1$ are $E_2$, where $w=\infty$, and
+$\mathrm i$, where $w(\mathrm i)=\overline{z(-\mathrm i)}\ne1$, because $-\mathrm i\ne E_2$
+(otherwise $\overline{E_2}=\mathrm i$ would be a common root of $F_0$ and $F_\infty$) and
+$-\mathrm i\ne\mathrm i$.  As $z-1$ has a simple zero at $t=\infty$, the curve $C$ has a single
+smooth branch at $(1,1)$, so its multiplicity there is $1$.
+\end{proof}
+
+By (a), the solution given by a curve of this type satisfies the conditions in (b).  So there is
+such a curve for seven anchors not on a line if and only if (N1) and (N2) have a solution that
+satisfies the conditions in (b) and for which the seven numbers $0$, $1$,
+$z(R^{(1)}),\dots,z(R^{(5)})$ do
+not lie on a line.  Counted naively, (N1) and (N2) are fifteen real equations (two for each
+$R^{(j)}$
+in (N2)) for eight real unknowns.  We have not decided whether such a solution exists; this is the
+open question to which the case is reduced.  Condition (N1) says that the fibre of $z$ over $0$
+consists of $E_1$ and three further points that form a $\tau$-invariant set.  Condition (N2) says
+that for each ramification point $R\ne\mathrm i$ of $z$ the two further points $X$, $Y$ of the
+fibre $z^{-1}(z(R))$ form a $\tau$-invariant set; then $w(X)=w(Y)=\overline{z(R)}$, so that
+$\nu(X)=\nu(Y)=\bigl(z(R),\overline{z(R)}\bigr)$.  Under the conditions in (b), $X\ne Y$, since
+otherwise $\mathrm{Wr}/(t-\mathrm i)$ would have a further root, counted with multiplicity, with the
+value $z(R)$, whereas the five values $z(R^{(j)})$ are distinct; so this point is a double point
+of $C$, and these five points are the nodes $p_k$,
+$k\in D\setminus\{D^*\}$.
+
+A numerical search, which proves nothing, found no solution.  The program
+\lean{code/four\_four\_search.py} minimises the sum of the squares of the residuals of (N1) and
+(N2) (the latter normalised) by the Levenberg--Marquardt method from random starting points.  Of
+$420$ runs (six series of $70$, with the seeds $11$ to $16$; none was aborted), $78$ ended with a
+sum of squares below $10^{-4}$, and each of these ended near a degenerate configuration in the
+sense of the program: $E_1$ or $E_2$ close to the real line, $E_1$ close to $E_2$, $\kappa$
+close to $0$ or two roots of $\mathrm{Wr}$ close together (the smallest of these distances below
+$10^{-2}$), or a parameter of absolute value above $20$.  The two smallest values of the sum of
+squares, $4.8\cdot10^{-7}$ and $5.1\cdot10^{-7}$, occurred where $|\eta_1|$ is large (about $77$
+and $94$), $E_1$ and $E_2$ lie within about $10^{-3}$ of the real line and $|\kappa|<0.1$.  No run
+ended with a sum of squares below $10^{-20}$.  A search of this kind can miss solutions.
+
+The other two types of bidegree $(4,4)$, with all $\mu_i=2$, are untouched by this subsection:
+there $\sum_i\mu_i^2=32=C\cdot\iota(C)$, and the argument of
+Proposition~\ref{prop:fourstruct}(b) does not show that $C$ is invariant under $\iota$.
+
+In the Lean package (module \lean{FourFour}) the following parts are proved from the fields of
+\lean{FibreData}~$7$ and the inequality $4g_C+|\Sigma|\le4$ of Lemma~\ref{lem:RH}, which are not
+derived in Lean, for
+$d_z=d_w=4$ and the multiplicities $3,1,2,\dots,2$ (Table~\ref{tab:coverage44}): $g_C=0$ and
+$|\Sigma|=4$ (\lean{FibreData.four\_four\_genus}); the equality cases for $z$ in the proof of
+Proposition~\ref{prop:fourstruct}(c), the fact that every point of $\Sigma$ lies in one of the
+eight fibres of $z$ and in one of the eight fibres of $w$, and the fact that $4-\mu_i-s_i$ and
+$4-\mu_i-s_i'$ are even and non-negative (\lean{FibreData.four\_four\_weight},
+\lean{FibreData.four\_four\_fibre}, \lean{FibreData.four\_four\_fibre\_w},
+\lean{FibreData.four\_four\_oddPts\_w}); and, with an involution of the points that exchanges the
+values and the orders of $z$ and $w$ as a further hypothesis (\lean{FibreData.RealStr}), the
+edges of Proposition~\ref{prop:fourstruct}(c), the index $D^*$ and the numbers $s_i$
+(\lean{FibreData.four\_four\_edges}).  Data of type \lean{FibreData}~$7$ with $d_z=d_w=4$, $g=0$,
+these multiplicities and such an involution satisfy all these hypotheses
+(\lean{FibreData.fourFourExample}, \lean{FibreData.fourFourExampleReal},
+\lean{FibreData.fourFourExample\_hyp}).  So the fields of \lean{FibreData} together with the
+involution do not exclude this type: an exclusion needs more than these combinatorial data, for
+instance the conditions (N1) and (N2).  The algebraic identities in the proofs of
+Lemma~\ref{lem:inversive}(i) and~(ii) are the theorems \lean{moebius\_conj},
+\lean{moebius\_sub}, \lean{moebius\_sub\_infty}, \lean{moebius\_ratio}, \lean{moebius\_pole} and
+\lean{moebius\_affine} of the namespace \lean{Inversive}, in which the coefficients
+$m_1,m_2,m_3,m_4$ are called \lean{a}, \lean{b}, \lean{c}, \lean{d}.  Not formalised: the rest of Lemma~\ref{lem:inversive} and its
+consequences; the singularities of $C$ and the reality argument in
+Proposition~\ref{prop:fourstruct}(a), (b); the divisors in~(d), the absence of further
+ramification and the statements on the points $R$; part~(e); and
+Proposition~\ref{prop:fournormal}, including the converse~(b).
 
 \section{Curves of genus at most one: anchors on a line}\label{sec:line}
 
@@ -2228,13 +2649,49 @@ numbers on $\PP^1\times\PP^1$, the normalisation, antiholomorphic involutions)\\
 \end{tabular}
 \end{table}
 
+\begin{table}[!htbp]
+\caption{Formalisation coverage of Subsection~\ref{ss:fourfour} (bidegree $(4,4)$, added in
+revision~4).  The letters are those of Table~\ref{tab:coverage}.}
+\label{tab:coverage44}
+\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.04\textwidth}p{0.54\textwidth}@{}}
+\hline
+Step of the proof & & Lean declarations, or what is missing\\
+\hline
+1. Lemma~\ref{lem:inversive}: the algebraic identities in the proofs of (i) and~(ii) & K &
+\lean{Inversive.moebius\_conj}, \lean{Inversive.moebius\_sub},
+\lean{Inversive.moebius\_sub\_infty}, \lean{Inversive.moebius\_ratio},
+\lean{Inversive.moebius\_pole}, \lean{Inversive.moebius\_affine}\\
+2. Lemma~\ref{lem:inversive}: the rest of (ii), (iii), (iv) and the consequences & N & not
+formalised (function fields, the set $\Sigma$ of a curve, the genus)\\
+3. Proposition~\ref{prop:fourstruct}(a): $g_C=0$ and $|\Sigma|=4$ & C &
+\lean{FibreData.four\_four\_genus}, from the fields of \lean{FibreData}~$7$ and the
+inequality $4g+|\Sigma|\le4$ of Lemma~\ref{lem:RH}; so are steps 5 and~6\\
+4. Proposition~\ref{prop:fourstruct}(a): the singularities of $C$; (b): $\iota(C)=C$ and the
+coordinate $t$ & N & not formalised (intersection numbers, $\delta$-invariants,
+antiholomorphic involutions)\\
+5. Proposition~\ref{prop:fourstruct}(c): the equality cases of the proof of
+Lemma~\ref{lem:ram} for $z$; that every point of $\Sigma$ lies in one of the eight fibres of
+$z$ and in one of those of $w$; $4-\mu_i-s_i$ and $4-\mu_i-s_i'$ in $2\mathbb{Z}_{\ge0}$ & C & \lean{FibreData.four\_four\_weight}, \lean{FibreData.four\_four\_fibre},
+\lean{FibreData.four\_four\_fibre\_w}, \lean{FibreData.four\_four\_oddPts\_w}\\
+6. Proposition~\ref{prop:fourstruct}(c): the edges, the index $D^*$ and the numbers $s_i$ &
+C & \lean{FibreData.four\_four\_edges}, with an involution of the points as a further
+hypothesis (\lean{FibreData.RealStr}); the involution is provided by part~(b), which is not
+formalised\\
+7. Proposition~\ref{prop:fourstruct}(d), (e); Proposition~\ref{prop:fournormal} & N & not
+formalised\\
+\hline
+\end{tabular}
+\end{table}
+
 \subsection*{Proved without hypotheses}
 The following modules import Mathlib only.  This is checked in three ways: a script checks
 the import graph; an audit file that imports only these modules fails to compile if any of
 the four announced statements is visible in it; and a program computes all constants on
-which the $531$ constants of the modules of this group depend ($58169$ constants) and verifies
+which the $636$ constants of the modules of this group depend ($58290$ constants) and verifies
 that none of them belongs to the announced files or to the modules of the second group.  (The
-group also contains \lean{CurveCombinatorics} and \lean{SevenAnchors}, whose theorems have the
+group also contains \lean{CurveCombinatorics}, \lean{SevenAnchors} and \lean{FourFour}, whose
+theorems have the
 hypotheses described in the next subsection, and \lean{Roadmap}.)  All their
 theorems depend only on the axioms \lean{propext}, \lean{Classical.choice}
 and \lean{Quot.sound}.
@@ -2326,8 +2783,18 @@ from the same fields and the same inequality $4g+|\Sigma|\le4$, for $n=7$, the p
 Proposition~\ref{prop:seven} marked C in Table~\ref{tab:coverage7}.  Their hypotheses can be
 satisfied with $d_z=d_w=3$ (\lean{FibreData.threeThreeExample}, with
 \lean{FibreData.threeThreeExample\_hyp}; constructed by a reviewer instance), so these theorems
-are not vacuous for $d=3$, and the fields alone do not exclude bidegree $(3,3)$.  Whether they
-can be satisfied with $d_z=d_w\ge4$ is not examined in Lean.
+are not vacuous for $d=3$, and the fields alone do not exclude bidegree $(3,3)$.  The data \lean{FibreData.fourFourExample} described next satisfy them with
+$d_z=d_w=4$; whether they can be satisfied with $d_z=d_w\ge5$ is not examined in Lean.  For
+the type of
+Subsection~\ref{ss:fourfour} (\lean{FourFour}, added in revision~4) the package proves, from
+the same fields and the same inequality, the parts marked C in Table~\ref{tab:coverage44};
+the last of them assumes in addition an involution of the points that exchanges the values and
+the orders of $z$ and $w$ (\lean{FibreData.RealStr}).  For a curve the involution comes from
+Proposition~\ref{prop:fourstruct}(b), which is not formalised.  These hypotheses can be
+satisfied with $d_z=d_w=4$ (\lean{FibreData.fourFourExample},
+\lean{FibreData.fourFourExampleReal}, \lean{FibreData.fourFourExample\_hyp}), so these
+theorems are not vacuous, and the fields together with the involution do not exclude the
+type.
 \item \emph{The announced statements} (\lean{Instantiate}, \lean{DistanceVariety},
 \lean{Reduction}, \lean{Effective}, \lean{SpecialSet}).  These modules import four of the
 announced files, unmodified, as a dependency pinned to the commit of the mirror~\cite{M}
@@ -2393,7 +2860,8 @@ the function field of the file is $K_A^0$, the algebraic independence of $x$ and
 condition, general type, and that the points considered are points in the sense of the file),
 Lemma~\ref{lem:oncurve} and the algorithm, and the proof of Proposition~\ref{prop:special}
 beyond the passage from \lean{Special} to \textup{(SP)}; in Section~\ref{ss:seven}, the steps
-marked N in Table~\ref{tab:coverage7}.  A first target for a complete formal proof would
+marked N in Table~\ref{tab:coverage7}, and in Subsection~\ref{ss:fourfour} those marked N in
+Table~\ref{tab:coverage44}.  A first target for a complete formal proof would
 be the case of rational curves, which can be stated without the genus: if $z,w\in\C(t)$ are
 not both constant and all $(z-a_i)(w-\bar a_i)$, $1\le i\le n$, $n\ge8$, are squares in
 $\C(t)$, then $w=M_\Gamma(z)$ for a line or circle $\Gamma$ to which $\{a_i\}$ is adapted.
@@ -2404,7 +2872,7 @@ nothing in the package depends on it.
 
 \subsection*{Checks performed}
 The script \lean{lean/verify.sh} performs the following checks and stops with an error if one
-of them fails; its output for revision~3 is in \lean{lean/logs/}.
+of them fails; its output for revision~4 is in \lean{lean/logs/}.
 \begin{enumerate}
 \item The sources are scanned for \lean{sorry}, \lean{axiom}, \lean{native\_decide},
 \lean{unsafe}, \lean{implemented\_by}, \lean{opaque}, macros, syntax extensions and similar
@@ -2414,18 +2882,18 @@ listed lines.  This is a search in the text and proves nothing by itself.
 other only.
 \item Every dependency is compared with the revision recorded in \lean{lake-manifest.json},
 and the four announced files with the git objects of the pinned commit.
-\item \lean{lake build} compiles the four announced files and the $22$ modules of the
+\item \lean{lake build} compiles the four announced files and the $23$ modules of the
 package.  Mathlib and the other libraries are \emph{not} recompiled: their compiled files
 are those of an existing checkout at the pinned revisions, which were obtained there from
 the Mathlib cache.
 \item \lean{\#print axioms} is run for the public declarations, in two files whose output can
 be read, and the output is checked by a program.
-\item A program enumerates all $604$ constants declared in the modules of the package ($480$
-theorems, $115$ definitions, $9$ others) and computes everything on which they depend
-($65265$ constants).  It verifies that the only axioms in this set are \lean{propext},
+\item A program enumerates all $709$ constants declared in the modules of the package ($558$
+theorems, $139$ definitions, $12$ others) and computes everything on which they depend
+($65384$ constants).  It verifies that the only axioms in this set are \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}, that \lean{sorryAx} does not occur, and that
 none of the four declarations \lean{statement} occurs.
-\item All $65265$ constants are checked again by the kernel, starting from an empty
+\item All $65384$ constants are checked again by the kernel, starting from an empty
 environment (\lean{Lean.Environment.replay}).  This covers the declarations of Mathlib that
 the package uses, whose compiled files were not rebuilt.
 \item Each compiled module of the package is replayed with \lean{leanchecker}, one process
@@ -2455,7 +2923,10 @@ the proof of Proposition~\ref{prop:cover} and its size.  Its output is in
 \lean{logs/verify.log}.  The program \lean{code/seven\_anchors.py} (added in revision~3; exact
 arithmetic) checks the numerical part of Proposition~\ref{prop:seven}(i),(ii) for
 $d_z,d_w\le12$ and the example after Lemma~\ref{lem:cubic}; its output is in
-\lean{logs/seven\_anchors.log}.
+\lean{logs/seven\_anchors.log}.  The program \lean{code/four\_four\_search.py} (added in
+revision~4; floating-point arithmetic) is the numerical search described at the end of
+Subsection~\ref{ss:fourfour}; its output is in \lean{logs/four\_four\_search.log}.  It proves
+nothing.
 
 \section{Remarks and open questions}\label{sec:open}
 
@@ -2469,7 +2940,11 @@ neither an example of such a curve nor a proof that there is none.  The first op
 $d=4$, with the three numerical types listed after the proof of Theorem~\ref{thm:seven}; for
 the types in which all $\mu_i$ equal $d/2$ the reality argument of
 Proposition~\ref{prop:threethree} is not available.  This is the most natural question left
-open by Theorem~\ref{thm:class}(a).  We have not examined $n\le6$.
+open by Theorem~\ref{thm:class}(a).  For the type with multiplicities $3,1,2,\dots,2$,
+Subsection~\ref{ss:fourfour} (revision~4) reduces it to whether the system (N1), (N2) of
+Proposition~\ref{prop:fournormal} on a rational function of degree four has a solution with
+the further properties stated in Proposition~\ref{prop:fournormal}(b) and in the paragraph
+after it; we have not decided this.  We have not examined $n\le6$.
 Theorem~\ref{thm:uncond}(a) holds for every number of anchors.  For anchors on a line the number
 eight in Theorem~\ref{thm:class}(b) cannot be lowered (Remark~\ref{rem:seven}).
 \item \emph{Is $\cG(A)$ the right exceptional set?}  A line or circle of $\cG(A)$ carries
@@ -3097,7 +3572,20 @@ Opus~5.5.
 The task of the continuation, set by the operator, asked to examine bidegree $(3,3)$ first and
 suggested its expected numerical shape (genus zero, four marked points of multiplicity two, four
 of multiplicity one, four branch points of the multiquadratic cover), which
-Proposition~\ref{prop:seven}(iii) confirms.  No human has verified the proofs.
+Proposition~\ref{prop:seven}(iii) confirms.
+Revision~4 (9~December 2026) was written by Claude Opus~5.5 in a further continuation of the
+session.  Its task, set by the operator, named the type of Subsection~\ref{ss:fourfour},
+asked to check the reality argument and the choice of the coordinate $t$, and proposed, as an
+approach to be proved, to represent every point of $\Sigma$ as an edge $i\to j$ with image
+$(a_i,\bar a_j)$, which would exclude $s_S=3$ and leave two conjugate pairs of edges joining
+one node to the triple point and to the simple point, and asked to derive from the remaining
+fibres conditions on the rational function $z$ of degree four.  Proposition~\ref{prop:fourstruct}(c)
+proves the proposed approach.  Lemma~\ref{lem:inversive}, the divisors in
+Proposition~\ref{prop:fourstruct}(d), the normal form of Proposition~\ref{prop:fournormal},
+the module \lean{FourFour} and the numerical search were worked out by the main agent; the
+converse, Proposition~\ref{prop:fournormal}(b), was added by the main agent after the reviewer
+mentioned below had remarked that the conditions (N1) and (N2) should be complete.  One new AI instance with a separate context, which was not told the conclusions of the main agent and was asked to find errors, read Subsection~\ref{ss:fourfour}, the module \lean{FourFour} and the search program; it found no mathematical error, and gaps in the presentation, clashes of notation and a cited program that did not yet exist, which were corrected.  It then checked the corrected version: it found no error, two further gaps in justifications and further points of notation, which were corrected as well.  A third check of these corrections found no new error or gap and three points of wording; the changes made for them were checked by the main agent only.
+No human has verified the proofs.
 The operator did not contribute mathematical content beyond the task descriptions and is not
 responsible for errors.
 

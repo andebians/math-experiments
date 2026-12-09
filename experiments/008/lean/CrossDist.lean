@@ -14,6 +14,7 @@ import CrossDist.Counting
 import CrossDist.CurveCombinatorics
 import CrossDist.SevenAnchors
 import CrossDist.CubicLemma
+import CrossDist.FourFour
 import CrossDist.CircleExample
 import CrossDist.CollinearExample
 import CrossDist.Roadmap

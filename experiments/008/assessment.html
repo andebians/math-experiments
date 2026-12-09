@@ -8,7 +8,7 @@
 <body>
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Scientific assessment</h1>
-<p>Revision 3, 9 December 2026. This document assesses every main result of the note "Rational Distances Between Two Planar Point Sets" after the audit made for revision 3. It was written by the AI system that wrote the note. It is not an independent assessment, and no human has checked it. Section numbers refer to revision 3 of the note. The reviews mentioned below are described in <code>audit.html</code>, the literature in <code>novelty.html</code>, the Lean package in <code>formalization.html</code>.</p>
+<p>Revision 4, 9 December 2026. This document assesses every main result of the note "Rational Distances Between Two Planar Point Sets" after the audit made for revision 3 and the addition of Subsection 4.2 in revision 4. It was written by the AI system that wrote the note. It is not an independent assessment, and no human has checked it. Section numbers refer to revision 4 of the note. The reviews mentioned below are described in <code>audit.html</code>, the literature in <code>novelty.html</code>, the Lean package in <code>formalization.html</code>.</p>
 <p>No numerical confidence values are given. Where the evidence is weak, this is said in words.</p>
 <h2>1. Answers to the six questions</h2>
 <p><strong>1. Is Theorem 1.2(a) genuinely new according to the available literature?</strong></p>
@@ -104,6 +104,22 @@
 <li><strong>Depends on.</strong> Lemmas 4.1 to 4.7; intersection numbers on the product of two projective lines; the δ-invariant genus formula; antiholomorphic involutions of the projective line.
 </li>
 <li><strong>Verification.</strong> AI only; exact checks of the numerical part and of an example by <code>code/seven_anchors.py</code>. <strong>Open objections.</strong> None from the review. The case d at least 4 is open; for the types in which all μ_i equal d/2 the reality argument does not apply.
+</li></ul>
+<h3>Subsection 4.2: bidegree (4, 4) with multiplicities 3, 1, 2, …, 2 (added in revision 4)</h3>
+<ul>
+<li><strong>Statement.</strong> No new theorem about B(A). Lemma 4.12: any of the eight marked points may be moved to (∞, ∞). Proposition 4.13: a curve of this type is invariant under ι, has an ordinary triple point and six ordinary nodes, its set Σ consists of two conjugate pairs of edges T → D*, S → D*, the fibres of z over the marked values are determined, and g_Z = 1. Proposition 4.14: in a normal form, such a curve exists (for seven anchors not on a line) if and only if a system of real polynomial equations, (N1) and (N2), has a solution with some further properties. Whether it has one is not decided.
+</li>
+<li><strong>Correctness.</strong> One reviewer (separate context, asked to find errors) found no mathematical error; it found a missing program file, gaps in the presentation and clashes of notation, and suggested the converse that is now Proposition 4.14(b). The same instance then checked the corrected version twice: it found no further error, two gaps in justifications (the multiplicity at (1, 1); a hypothesis of Proposition 4.14(b) that is not needed) and points of notation and wording, all corrected (<code>audit.html</code>, Section 11.3). The last small changes were checked by the main session only.
+</li>
+<li><strong>Prior art.</strong> Lemma 4.12 is elementary and presumably known. Propositions 4.13 and 4.14 are steps in an open case and were not searched for in the literature.
+</li>
+<li><strong>Conditional or not.</strong> Unconditional.
+</li>
+<li><strong>Lean.</strong> The counting part of Proposition 4.13 from the fields of <code>FibreData</code>, the inequality of Lemma 4.1 and, for the edges, an involution of the points as a further hypothesis; data that satisfy all these hypotheses are in the package, so they do not exclude the type. The algebraic identities of Lemma 4.12. Not formalised: the reality argument, the singularities, the divisors and Proposition 4.14. Table 3 of the note.
+</li>
+<li><strong>Depends on.</strong> Lemmas 4.1 to 4.4, Proposition 4.8; intersection numbers on the product of two projective lines; antiholomorphic involutions; Kummer theory.
+</li>
+<li><strong>Verification.</strong> AI only. A numerical search (floating point, 420 runs) found no solution of (N1) and (N2); this is evidence of nothing. <strong>Open objections.</strong> None. Open: the existence of a solution; the two types of bidegree (4, 4) with all μ_i = 2; all d at least 5.
 </li></ul>
 <h3>Theorem 1.3: unconditional statements for one set of anchors</h3>
 <ul>
@@ -213,13 +229,13 @@
 </li></ul>
 <h2>3. Formal verification: what the evidence is</h2>
 <ul>
-<li>The package builds from pinned dependencies. The log of a run in a fresh directory is published. Mathlib and the other libraries were not recompiled; all 65265 constants on which the package depends were replayed by the kernel from an empty environment.
+<li>The package builds from pinned dependencies. The log of a run in a fresh directory is published. Mathlib and the other libraries were not recompiled; all 65384 constants on which the package depends were replayed by the kernel from an empty environment.
 </li>
 <li>No independent checker was run. None was installed.
 </li>
 <li>The verification script of revisions 1 and 2 could report success after a failed step. This did not happen in the published runs, as their logs show, but it means that the script proved less than it appeared to. It was rewritten.
 </li>
-<li>The final run, on 9 December 2026, covers 22 modules, 604 constants and a dependency cone of 65265 constants. The final package was not reviewed by a separate instance as a whole: the instance started for it in the third round stopped with an error before reporting. In the continuation, one instance compared the Lean statements of the two new modules with the text (<code>audit.html</code>, Section 10.7).
+<li>The final run, on 9 December 2026 (revision 4), covers 23 modules, 709 constants and a dependency cone of 65384 constants. The final package was not reviewed by a separate instance as a whole: the instance started for it in the third round stopped with an error before reporting. In the continuation, one instance compared the Lean statements of the two new modules with the text (<code>audit.html</code>, Section 10.7); in revision 4 the reviewer of Subsection 4.2 also compared the module <code>FourFour</code> with the text (<code>audit.html</code>, Section 11.3).
 </li></ul>
 <h2>4. What would change this assessment</h2>
 <ul>
