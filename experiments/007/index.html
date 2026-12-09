@@ -1,8 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Conditional Effective Decoding of Rational Polynomial Injections</title></head>
-<body><p><a href="../../index.html">Math Experiments</a></p>
-<h1>Conditional Effective Decoding of Rational Polynomial Injections</h1><p>Experiment 007, 8 December 2026.</p>
-<p><strong>Conditional result; Lean draft unchecked; novelty not established.</strong> Assuming the announced explicit rational abc inequality, a uniform inverse-height bound yields finite decoding, large-exponent image stabilization, and a theoretical polynomial-time high-exponent regime. Separately announced injectivity yields uniqueness. The upstream proofs have not been verified.</p>
-<ul><li><a href="https://github.com/andebians/math-experiments/blob/main/experiments/007/README.md">Research note and proof</a></li><li><a href="https://github.com/andebians/math-experiments/blob/main/experiments/007/audit.md">Statement audit and opportunities</a></li><li><a href="code/check.py">Arithmetic tests</a></li><li><a href="code/Domino.lean">Unchecked Lean draft</a></li></ul>
-</body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Conditional Height Bound for Preimages of (x, y) ↦ x^n + 3y^n</title>
+</head>
+<body>
+<p><a href="../../index.html">Math Experiments</a></p>
+<h1>A Conditional Height Bound for Preimages of (x, y) ↦ x<sup>n</sup> + 3y<sup>n</sup></h1>
+<p>Experiment 007</p>
+<p><strong>The mathematical content was generated primarily by AI. It has not been independently reviewed by a human expert. Correctness and novelty claims remain provisional.</strong></p>
+<h2>Date</h2>
+<p>9 December 2026 (revision 2; revision 1 is dated 8 December 2026 and had the title "Conditional Effective Decoding of Rational Polynomial Injections"; see the revision history at the end of this page).</p>
+<h2>Original research question and reference</h2>
+<p>On 7 December 2026, 41 statements written in Lean 4 against Mathlib were announced without proofs (attributed to L. Alpöge; <a href="https://x.com/__alpoge__/status/2130080183470411888">announcement</a>, <a href="https://alpo.ge/statements_only.tar.gz">archive</a>, <a href="https://github.com/riccardobrasca/statements_12_07/tree/cf33598912f22fb27710f3dc09dba2623aa1c0af">public mirror at commit cf33598912f22fb27710f3dc09dba2623aa1c0af</a>). Two of them are used here, and only as hypotheses. Let T<sub>0</sub>(t) = t and T<sub>j+1</sub>(t) = 2<sup>T<sub>j</sub>(t)</sup>. Statement A (<code>AbcInequalityRationals.Statement</code>): for every natural number j and all natural numbers a, b, c with a &gt; 0, b &gt; 0, gcd(a, b) = 1 and a + b = c, we have c ≤ T<sub>3</sub>(12j + 90) · rad(abc)<sup>1 + 1/(j+1)</sup>. Statement I (<code>FueterPolyaExplicit.Statement</code>): for every odd natural number n ≥ T<sub>6</sub>(421), the map (x, y) ↦ x<sup>n</sup> + 3y<sup>n</sup> is injective on ℚ × ℚ. These statements are unproved. Nothing on this page is evidence that they are true.</p>
+<p>If I holds, a pair of rational numbers is stored in the single rational number z = x<sup>n</sup> + 3y<sup>n</sup>. Statement I does not say how the pair is recovered from z, and it does not say which numbers z are values. Question: what do A and I imply about these two points?</p>
+<h2>Abstract</h2>
+<p>Assume A. Write x = a/q and y = b/q with integers a, b, q, q &gt; 0, gcd(a, b, q) = 1, and put M = max(|a|, |b|, q), z = x<sup>n</sup> + 3y<sup>n</sup> and H = max(|numerator of z|, denominator of z). Then M<sup>n(j+1)</sup> ≤ 3<sup>j+2</sup> · T<sub>3</sub>(12j + 90)<sup>j+1</sup> · H<sup>j+2</sup> · M<sup>3j+6</sup> for all n ≥ 2 and j ≥ 0. In particular M<sup>n−6</sup> ≤ 9 · T<sub>3</sub>(90) · H<sup>2</sup> for n ≥ 6, and M<sup>4n−15</sup> ≤ 243 · T<sub>3</sub>(126)<sup>4</sup> · H<sup>5</sup> for n ≥ 4. The inequalities have content only from n = 4 on. Consequences, each proved as a formal statement: for n ≥ 4 a number z is a value of the polynomial if and only if an explicit finite box of integer triples contains a preimage; under A and I, for odd n ≥ T<sub>6</sub>(421), that preimage is unique; and for every natural number L and every n ≥ 10 + T<sub>2</sub>(90) + 2L, a number z of height less than 2<sup>L</sup> is a value if and only if it is one of the integers −4, …, 4 (n odd) or one of 0, 1, 3, 4 (n even). For odd n the preimage of such a z is unique under A alone, so that I is needed for uniqueness only when the height of z is at least about 2<sup>n/2</sup>. The image itself is infinite for every n; the last statement concerns the values of bounded height. The proof is the routine abc computation for a three-term equation, and no new idea is claimed. The constants are astronomically large: no algorithm that can be run, no complexity statement and no cryptographic application follows. Revision 1 stated M<sup>n−6</sup> ≤ 27 · T<sub>3</sub>(90) · H<sup>6</sup> for n ≥ 7, which is correct and weaker; its Lean draft did not compile.</p>
+<h2>Verification status</h2>
+<ul>
+<li><strong>Classification:</strong> conditional result, formally verified relative to its hypotheses; novelty low. The main theorems assume the announced abc statement A; the uniqueness statement for general z (<code>preimage_unique</code>, <code>decode</code>) assumes the announced injectivity statement I. Neither statement has a published proof; both are explicit hypotheses of the Lean theorems, not axioms. All 67 theorems of the package, with these hypotheses written into their statements, are checked by the Lean 4 kernel, without <code>sorry</code>, and depend only on the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The height bound is the routine three-term abc computation. Read by an AI referee instance before publication; not reviewed by a human expert.</li>
+<li>Height bounds (section 3 of the note; hypothesis A only): <code>sharp_height_bound_all_rat</code>, <code>height_bound_nine_rat</code>, <code>height_bound_ge_four_rat</code>, <code>sharp_height_bound_rat</code> for rational data; <code>sharp_height_bound</code>, <code>sharp_height_bound_all</code>, <code>sharp_height_bound_cancelled</code>, <code>sharp_height_bound_cancelled_rat</code>, <code>height_bound_nine</code>, <code>height_bound_ge_four</code> for integer data; <code>sharp_height_bound_real</code>, <code>sharp_height_bound_real_rat</code> with real exponents; <code>sharp_bound_ne_zero</code>, <code>sharp_bound_all</code>, <code>sharp_bound_cancelled</code>, <code>nine_generic</code>, <code>four_generic</code> with an arbitrary constant in place of the announced one; <code>height_bound_rat</code>, <code>height_bound_of_abc</code>, <code>height_bound_int</code> for the bound of revision 1. Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>. The note contains the full proof by hand (section 4).</li>
+<li>Finite boxes (section 5; hypothesis A only): <code>exists_primitive_rep</code> (no hypothesis), <code>preimage_in_box</code>, <code>image_iff_box</code> (n ≥ 7), <code>preimage_in_box_ge_four</code>, <code>image_iff_box_ge_four</code> (n ≥ 4). Axioms: the same three. The numbers <code>searchBound</code> and <code>searchBound4</code> are bounds, not procedures.</li>
+<li>Uniqueness for general z (section 5): <code>preimage_unique</code> (hypothesis I only; it is an instance of I) and <code>decode</code> (hypotheses A and I). Axioms: the same three. Hypothesis I is needed only when the height of z is at least about 2<sup>n/2</sup> (Remark 5.6 of the note).</li>
+<li>Values of bounded height for large exponents (section 6; hypothesis A only): <code>small_preimage</code>, <code>image_iff_small</code>, <code>image_odd_tail</code>, <code>image_even_tail</code>, <code>searchBound_lt</code> (no hypothesis), <code>image_odd_tail_explicit</code>, <code>image_even_tail_explicit</code>, <code>preimage_unique_tail</code>, <code>preimage_unique_tail_explicit</code>, <code>preimage_lt_two_pow</code>. Axioms: the same three.</li>
+<li>Checks made (9 December 2026, 00:34 to 00:37 UTC, one machine, macOS arm64): clean rebuild in a fresh directory with Lean 4.33.1 and the Mathlib revision pinned by the mirror, the two statement files taken unmodified from the mirror at the pinned commit, Mathlib in prebuilt form; <code>#print axioms</code> for each of the 67 theorems, checked by a script (61 show exactly the three axioms, six auxiliary lemmas a subset); kernel replay of the five modules with <code>leanchecker</code>; scan of the sources for <code>sorry</code>, <code>axiom</code>, <code>native_decide</code> and similar words. Logs: <a href="lean/logs/clean_rebuild_rev2_2026-12-09.log">lean/logs/clean_rebuild_rev2_2026-12-09.log</a>, <a href="lean/logs/axioms_rev2_2026-12-09.log">lean/logs/axioms_rev2_2026-12-09.log</a>.</li>
+<li>Not in Lean; checked by hand, tested on small cases, or stated from general knowledge: the unconditional restricted case (Proposition 7.1 of the note); the trivial bound in the other direction and the example for n = 2 (Remark 3.10); the statement for even n in Remark 6.8; the remark that for n ≥ 4 finiteness is unconditional by Faltings's theorem (section 10). No algorithm and no statement on running times is formalised or claimed.</li>
+<li>Numerical tests: <a href="code/check_sharp.py">code/check_sharp.py</a> tests the exact inequalities and every step of the hand proof on 47,915 tuples with 2 ≤ n ≤ 8 and |a|, |b|, q ≤ 7. The tests cannot test A, and they say nothing about its constants.</li>
+<li>Hypotheses: as far as our checks show, neither A nor I has a published proof, and neither has been withdrawn or corrected. The last checks were made on 9 December 2026 between 00:02 and 00:26 UTC (section 9 of the note; times of all checks in <a href="NOTES.md">NOTES.md</a>). Whether the announced Lean statements express the classical statements after which their files are named was not examined.</li>
+<li>Limitations: not reviewed by a human expert. Everything is conditional on unproved announced statements. The constants are of the size 2^2^2^90, so that the boxes and thresholds are mathematical statements and not algorithms that can be run. No complexity statement is made; revision 1 used the words "polynomial time" for one consequence, and they are withdrawn. No cryptographic relevance. "Sharp" in file and theorem names means sharpened with respect to revision 1; no optimality is claimed. Mathlib was used in prebuilt form, on one platform; the download path of <code>lean/verify.sh</code> was not run; no independent checker was used. The checks of the literature and of the announcement rest partly on reports of AI research sub-agents; one cited paper (Hirvensalo 2026) could not be read. The inventory in <a href="audit.md">audit.md</a> was not audited again for revision 2.</li>
+<li>Model: revision 2 was produced by Claude Fable 5.2 (claude-fable-5-2) in Claude Code. The README of revision 1 does not name the model that produced revision 1. The human researcher selected the problem, priorities, budgets and verification requirements; the AI derived the statements, wrote the Lean package, the programs and the texts, and ran the checks. Lean 4.33.1, Mathlib at revision 0df444a360eaa60ab8c11dca51a86af692955474, Python 3.15.2, Tectonic 0.17.0.</li>
+</ul>
+<h2>PDF</h2>
+<p><a href="note.pdf">note.pdf</a></p>
+<h2>LaTeX source</h2>
+<p><a href="note.tex">note.tex</a></p>
+<h2>Code and proof files</h2>
+<p>Research log and reproduction instructions: <a href="NOTES.md">NOTES.md</a>. Summary: <a href="README.md">README.md</a>. To check the Lean package with elan and a network connection, run <code>(cd lean &amp;&amp; ./verify.sh)</code>; exit status 0 means that the build, the axiom check and the kernel replay passed. This download path was not run by us; the run recorded in the logs used <code>lean/tools/offline_clean_rebuild.sh</code> with a local checkout of the dependencies. The numerical tests need Python 3 only: <code>python3 code/check_sharp.py</code>, <code>python3 code/check_improved.py</code>, <code>python3 code/check.py</code>; the expected output is in <code>logs/</code>. Checksums of all files: <a href="SHA256SUMS">SHA256SUMS</a>.</p>
+<p>Lean package (namespace <code>Decode007</code>):</p>
+<ul>
+<li><a href="lean/lakefile.toml">lean/lakefile.toml</a></li>
+<li><a href="lean/lean-toolchain">lean/lean-toolchain</a></li>
+<li><a href="lean/lake-manifest.json">lean/lake-manifest.json</a></li>
+<li><a href="lean/Decode.lean">lean/Decode.lean</a></li>
+<li><a href="lean/Decode/Height.lean">lean/Decode/Height.lean</a> (the bound of revision 1; auxiliary lemmas)</li>
+<li><a href="lean/Decode/Sharp.lean">lean/Decode/Sharp.lean</a> (height bounds)</li>
+<li><a href="lean/Decode/SharpReal.lean">lean/Decode/SharpReal.lean</a> (real exponents)</li>
+<li><a href="lean/Decode/Decoding.lean">lean/Decode/Decoding.lean</a> (finite boxes, uniqueness under I)</li>
+<li><a href="lean/Decode/Tail.lean">lean/Decode/Tail.lean</a> (values of bounded height for large exponents)</li>
+<li><a href="lean/Decode/Audit.lean">lean/Decode/Audit.lean</a> (generated: axioms of every theorem)</li>
+<li><a href="lean/verify.sh">lean/verify.sh</a></li>
+<li><a href="lean/tools/offline_clean_rebuild.sh">lean/tools/offline_clean_rebuild.sh</a></li>
+<li><a href="lean/tools/gen_audit.py">lean/tools/gen_audit.py</a></li>
+<li><a href="lean/tools/check_axioms.py">lean/tools/check_axioms.py</a></li>
+<li><a href="lean/tools/scan_forbidden.py">lean/tools/scan_forbidden.py</a></li>
+<li><a href="lean/logs/clean_rebuild_rev2_2026-12-09.log">lean/logs/clean_rebuild_rev2_2026-12-09.log</a></li>
+<li><a href="lean/logs/axioms_rev2_2026-12-09.log">lean/logs/axioms_rev2_2026-12-09.log</a></li>
+</ul>
+<p>Programs and their output:</p>
+<ul>
+<li><a href="code/check_sharp.py">code/check_sharp.py</a></li>
+<li><a href="code/check_improved.py">code/check_improved.py</a></li>
+<li><a href="code/check.py">code/check.py</a> (program of revision 1, unchanged)</li>
+<li><a href="logs/check_sharp_output.txt">logs/check_sharp_output.txt</a></li>
+<li><a href="logs/check_improved_output.txt">logs/check_improved_output.txt</a></li>
+<li><a href="logs/check_output.txt">logs/check_output.txt</a></li>
+</ul>
+<p>Record of revision 1:</p>
+<ul>
+<li><a href="code/Domino.lean">code/Domino.lean</a> (the Lean draft of revision 1, unchanged; it does not compile and is kept only as the record of revision 1)</li>
+<li><a href="logs/domino_compile.log">logs/domino_compile.log</a> (compiler output for that draft)</li>
+<li><a href="audit.md">audit.md</a> (inventory of the 41 announced statements, written for revision 1 and not audited again; at its top, a note on revision 2 and the record of the referee's report)</li>
+</ul>
+<p>Other files:</p>
+<ul>
+<li><a href="README.md">README.md</a></li>
+<li><a href="NOTES.md">NOTES.md</a></li>
+<li><a href="note.tex">note.tex</a></li>
+<li><a href="note.pdf">note.pdf</a></li>
+<li><a href="SHA256SUMS">SHA256SUMS</a></li>
+</ul>
+<h2>Related discussions</h2>
+<ul>
+<li><a href="https://x.com/__alpoge__/status/2130080183470411888">Announcement</a> of 7 December 2026 (23:21 UTC). It says that proofs will follow and gives no date. Checked: its text, through a third-party interface, by a research sub-agent on 8 December 2026. Not checked: the post was not opened directly, and the replies were not read.</li>
+<li><a href="https://alpo.ge/statements_only.tar.gz">Archive</a> linked in the announcement. Checked: downloaded on 9 December 2026 at 00:02 UTC (69,913 bytes, SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796); its 41 files are identical to the files in <code>Statements/</code> of the mirror at the pinned commit. Not checked: whether the archive has changed since then.</li>
+<li><a href="https://github.com/riccardobrasca/statements_12_07/tree/cf33598912f22fb27710f3dc09dba2623aa1c0af">Public mirror</a> of the 41 files, used as the pinned source. Checked: its head was still at the pinned commit on 9 December 2026 at 00:22 UTC; it had no issue and no pull request; the two statement files used here were read in full, and the Lean package imports them unmodified. Not checked: the other 39 files were not read again for this revision.</li>
+<li><a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/">Description of the 41 files</a> ("Alpöge's 41 Lean files described", Draft 0.5 of 7 December 2026; its author line names three AI systems). Checked: read on 9 December 2026 (the first 100,000 of 107,062 characters by a page reader, then single sentences in the page source). It says that the archive contains no proofs, reports no statement that is evidently false or evidently vacuous, and says that the statement used here as I is not the conjecture of Fueter and Pólya. Not checked: its descriptions were not compared with the 41 files by us.</li>
+<li>Third-party repository <a href="https://github.com/cghart/alpoge-statements-audit/tree/56cbe4c897d6823a2f079928dbbe43e31e00bd84">cghart/alpoge-statements-audit at commit 56cbe4c8</a>. Checked: its README, the files that contain derivations of I, and text searches over its 77 Lean files. It derives I from another announced statement. We found in it no bound for the height of preimages and no statement on membership in the image. Not checked: it was not built, so its own claim to be free of <code>sorry</code> is not confirmed here.</li>
+<li>Third-party repository <a href="https://github.com/antoine-olivier/alpoge-statements-audit/tree/b97ae5f5fcf3f70b278a3c9c53ccc676523cff36">antoine-olivier/alpoge-statements-audit at commit b97ae5f5</a>, an audit of the 41 files. Checked: its README, the passages of its reports on the two statements used here, its Lean file on variants of I, and a text search over its 20 Lean files. It reports that all 41 files compile with one <code>sorry</code> each, and it states that I becomes false without the lower bound on n. We found in it no bound for preimages. Not checked: it was not built.</li>
+<li><a href="https://mathoverflow.net/questions/518514">MathOverflow question 518514</a> on the abc statement of the archive. Checked: the question, its one answer and the comments displayed by default, on 9 December 2026 at 00:26 UTC. The answer applies the announced abc statement to the Fermat equation; this is the same routine computation without coefficients. We found no claim that the statement is false or mis-stated. Not checked: twelve further comments.</li>
+<li>A thread on the Lean Zulip chat about the announcement. Checked: by a research sub-agent on 8 December 2026 (57 messages; no report that a file is false, vacuous or mis-stated). Not checked: it was not opened by the main system, and no link was recorded.</li>
+<li><a href="../008/index.html">Experiment 008</a> of this archive treats other statements of the same announcement.</li>
+<li>Prior work (section 10 of the note): Granville and Tucker, "It's as easy as abc" (2002); Cornelissen, "Stockage diophantien et hypothèse abc généralisée" (1999); Poonen, "Multivariable polynomial injections on rational numbers" (<a href="https://arxiv.org/abs/0902.3961">arXiv:0902.3961</a>); Faltings (1983); Elkies (1991, not read); Hirvensalo (2026, full text not read).</li>
+</ul>
+<h2>Revision history</h2>
+<p>8 December 2026: first version (revision 1). It is preserved in the repository at commit <a href="https://github.com/andebians/math-experiments/tree/0c4226e6439f604c2d66ca36dfd556528cfd8abdd6cbc114f9bdab043a20f7bf/experiments/007">0c4226e6</a>.</p>
+<p>9 December 2026, revision 2: the title was changed from "Conditional Effective Decoding of Rational Polynomial Injections" to the present one, because the note contains no algorithm and most of its results do not use the injectivity hypothesis. The height bound was sharpened from M<sup>n−6</sup> ≤ 27 · T<sub>3</sub>(90) · H<sup>6</sup> for n ≥ 7 to M<sup>n−6</sup> ≤ 9 · T<sub>3</sub>(90) · H<sup>2</sup> for n ≥ 6, with a general form for every level of hypothesis A and a bound for every n ≥ 4. The statements on finite boxes, on uniqueness and on the values of bounded height for large exponents are now theorems. A Lean package with 67 theorems, a clean-rebuild log, an axiom report and a kernel replay replaces the Lean draft of revision 1, which does not compile and is kept only as a record. Eleven corrections to revision 1 are listed in section 12 of the note: among them, the words "polynomial time" are withdrawn, the description of prior work is corrected, and the link to the announcement is corrected. A research note (note.pdf, note.tex), a research log (NOTES.md) and checksums were added; README.md was rewritten; audit.md received a note at its top and is otherwise unchanged. Before publication revision 2 was read by an AI referee instance. It reported no error in the theorems, two gaps in the prose and eight minor points. All were addressed, two theorems were added in response, and the Lean checks were repeated; the record is at the top of audit.md. The referee did not read the final text of the note.</p>
+<hr>
+<p><a href="../../index.html">Back to Math Experiments</a></p>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Compiler output for code/Domino.lean, the Lean draft of revision 1 of experiment 007.
+# The file is kept unchanged as the record of revision 1.  It does not compile.
+# Command, run in lean/ after the package and its pinned dependencies had been built:
+#     lake env lean ../code/Domino.lean
+# Lean 4.33.1, statements mirror at commit cf33598912f22fb27710f3dc09dba2623aa1c0af,
+# run of 2026-12-09T00:00Z.  The lines starting with '#' and the last line were added;
+# everything in between is the unmodified output of the command.
+../code/Domino.lean:15:2: error: 'change' tactic failed, pattern
+  ↑c ≤ K * ↑(naturalRadical (a * b * c)) ^ (1 + 1 / (0 + 1))
+is not definitionally equal to target
+  ↑c ≤ ↑(tower 3 (12 * 0 + 90)) * ↑(naturalRadical (a * b * c)) ^ (1 + 1 / (↑0 + 1))
+../code/Domino.lean:35:42: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  mul_le_mul_right ?m.89
+of type
+  ∀ (a : ?m.75), a * ?m.79 ≤ a * ?m.80
+../code/Domino.lean:35:26: error: Application type mismatch: The argument
+  pow_pos hM 6
+has type
+  0 < M ^ 6
+but is expected to have type
+  ?m.79 ≤ ?m.80
+in the application
+  mul_le_mul_right (pow_pos hM 6)
+'Domino.normalized_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Domino.cancel_six' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Domino.unique_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit status: 1
