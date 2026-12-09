@@ -49,9 +49,11 @@ literature search on 7 and 8 December 2026 (`novelty.html`). It is not a priorit
   `599cfdfc8758de33186b134b3da34563305b7e9c`). Statement `BoxFamily.main_theorem` in
   `lean/BoxFamily/Main.lean`, expressed with the upstream definitions `SideTuple`, `IsAdmissible`,
   `IsMinimizer`. Axioms: `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, no
-  `native_decide`. Two builds from a clean directory, kernel replay with `leanchecker`
-  (`lean/logs/`). Mathlib was not recompiled (its cached build was reused); no second proof
-  checker was used. In the comments of the Lean files, "the paper" means `note.tex`.
+  `native_decide`. Two builds from a clean directory on 8 December 2026 and a run of the
+  corrected `lean/verify.sh` from a fresh checkout with downloaded dependencies on 9 December
+  2026, each with kernel replay by `leanchecker` (`lean/logs/`). Mathlib was not recompiled (its
+  cached build was reused); no second proof checker was used. In the comments of the Lean files,
+  "the paper" means `note.tex`.
 - `code/verify.py`: 48 exact checks (49 with the list of members), about one second. It recomputes
   every finite computation the note relies on, and compares the Lean statement and the checksums
   printed in the note with the Lean files. Output of the final run: `logs/verify_output.txt`.
@@ -98,18 +100,53 @@ All commands are run from this directory.
 
 The Lean proof needs `elan`. Toolchain and dependencies are pinned in `lean/lean-toolchain` and
 `lean/lake-manifest.json`. The script downloads the pinned dependencies and the Mathlib build
-cache (several gigabytes), builds the package, prints the axioms and replays the compiled modules
-with `leanchecker`.
+cache (several gigabytes), checks the dependencies, builds the package, prints and checks the
+axioms, and replays the compiled modules with `leanchecker`.
 
     cd lean && ./verify.sh
 
-Success: exit status 0, every `#print axioms` line shows exactly
-`[propext, Classical.choice, Quot.sound]`, and the output ends with `leanchecker: OK` and
-`== done: all checks passed ==`. With an existing checkout of formal-conjectures whose
-dependencies are fetched, the build can be repeated offline in a new directory; this is the
-variant that was run for this publication:
+Success: exit status 0 and the last line `== done: all checks passed ==`. Since the correction of
+9 December 2026 the script prints that line only if every check succeeded: outside `lean/.lake`,
+no symbolic link, only names of ASCII letters, digits, `_`, `.` and `-`, and no name ending in
+`.lean` with capitals; every Lean file is `BoxFamily.lean` or lies under `BoxFamily/`, and none
+contains a forbidden construct; each dependency at its pinned revision with a clean working tree,
+and the SHA-256 of the upstream statement file (checked by `lean/tools/check_deps.py`); the
+build, after the package's own build directory `lean/.lake/build` has been removed, with no
+compiled module outside the library, and with no module of the library and no program `lean` or
+`leanchecker` in a build directory of a dependency; each of the 11 statements named in
+`verify.sh` (those listed in `lean/BoxFamily/Audit.lean`) depending on exactly
+`[propext, Classical.choice, Quot.sound]` (printed with a file that the script writes itself, and
+checked by `lean/tools/check_axioms.py`); and the kernel replay of all modules of the library
+`BoxFamily` (`leanchecker: OK`). If a check fails, or if the toolchain has no `leanchecker`, it
+stops with a non-zero exit status. The last line is conclusive only for a run in a fresh clone of
+the published repository, in an account in which no code run before has changed the Lean
+toolchain or the Mathlib cache directory. For any other copy, compare all of it with the
+published files before the run (every file, and no file more), and run a copy that differs only
+in an account or container of its own, which protects later runs but does not make the last line
+of its run conclusive. Lean code in a changed package runs during the build and could change the
+checks themselves, and files placed in `lean/.lake/packages` before a run are used as they are
+(limits in `AUDIT.md`, §6, and in the header of `verify.sh`). The version of 8 December 2026
+would have printed the last line also after a failed replay or without `leanchecker`, and it left
+the comparison of the axioms, the revisions and the hash to the reader (`AUDIT.md`, §6). With an
+existing checkout of formal-conjectures whose dependencies are fetched, the build can be repeated
+offline in a new directory (a path that does not exist yet); this is the variant that was run on
+8 December 2026:
 
-    lean/tools/offline_clean_rebuild.sh /path/to/formal-conjectures /path/to/new-empty-directory
+    lean/tools/offline_clean_rebuild.sh /path/to/formal-conjectures /path/to/new-directory
+
+On 9 December 2026 the corrected script was run from a fresh checkout in the download variant,
+with an empty Mathlib cache directory (`lean/logs/verify_fresh_checkout_2026-12-09.log`). It was
+also tested in six cases with `lean/tools/test_verify_cases.sh`, which runs a given version of
+the script in copies of the built package and gives a verdict for each case:
+`lean/logs/test_verify_cases_2026-12-09.log` for the corrected version, and
+`lean/logs/test_verify_cases_previous_2026-12-09.log` for the version of 8 December 2026, which
+is in the git history of the repository. The commands, with new directories as the last
+arguments (the `git show` needs a clone of the repository):
+
+    (cd lean && MATHLIB_CACHE_DIR="$(mktemp -d)" ./verify.sh)
+    (cd lean && tools/test_verify_cases.sh ./verify.sh /path/to/new-directory)
+    git show eca36a2:experiments/002/lean/verify.sh > /path/to/verify_2026-12-08.sh
+    (cd lean && tools/test_verify_cases.sh /path/to/verify_2026-12-08.sh /path/to/new-directory-2)
 
 To trust the formal statement it suffices to read the upstream file
 `FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean` and the statements `main_theorem`

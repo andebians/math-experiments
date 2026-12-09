@@ -3,7 +3,7 @@
 
 Comments (nested /- -/ blocks, -- lines) and string literals are stripped first, so that prose such
 as "stated there with `sorry`" does not trigger.  Exit status 1 if a forbidden token is found.
-The authoritative checks remain `#print axioms` (BoxFamily/Audit.lean) and the kernel replay.
+The authoritative checks remain those of `#print axioms` and the kernel replay (verify.sh).
 """
 import re
 import sys

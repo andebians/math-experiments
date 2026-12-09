@@ -1,0 +1,13 @@
+clone at 3ea45f8390accd93e08547c21d1b5785012bb4fc0b32f351b4a0188f01b8a37b 2026-12-09T18:07:28+01:00
+ M experiments/002/lean/tools/offline_clean_rebuild.sh
+ M experiments/002/lean/tools/scan_forbidden.py
+ M experiments/002/lean/verify.sh
+?? experiments/002/lean/tools/check_axioms.py
+?? experiments/002/lean/tools/check_deps.py
+?? experiments/002/lean/tools/test_verify_cases.sh
+bda3e9a9415efc9787edd391aaa83c67ce0c0bedecf83d53d321f7548604426c  verify.sh
+038dbaac90b8feecae40a7ebe92aa441a249f4dc5e488124e3d5b9b536cbe042  tools/check_axioms.py
+79b87a563cc5ab0c893ac96ce1e5cc803aaa43349c7faa75c41f0dfa7ff08778  tools/check_deps.py
+423f8fc24547d0eb9f5c2dc0ba4cd8dd26fac725e0b69a351768f906af710ed3  tools/scan_forbidden.py
+fa64c92147112ab9fd9775ade7ef6c62ae8e6b745316eedca5e8c0aeafd663b2  tools/test_verify_cases.sh
+b6d8555310def7336d7b33e19a52f01ae2a8930d58361b1f3413974a3a0e6dd5  tools/offline_clean_rebuild.sh

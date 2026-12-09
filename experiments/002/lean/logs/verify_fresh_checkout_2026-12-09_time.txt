@@ -1,0 +1,4 @@
+real 202.75
+user 403.85
+sys 661.89
+exit status of verify.sh: 0

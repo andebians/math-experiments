@@ -1,0 +1,49 @@
+test of a verify.sh with sha256 5657807ab7b89b5a26c26ee8474581781c937ed37d13504905782429bacfed4b
+2026-12-09T15:59:17Z
+case 1: exit status 0; output contains "all checks passed": yes
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    dependencies: OK (10 packages at the pinned revisions with clean working trees; statement file sha256 as expected)
+    axioms: OK (11 statements, each depending on exactly propext, Classical.choice, Quot.sound)
+    == kernel replay of BoxFamily.Core and BoxFamily.Main (leanchecker) ==
+    leanchecker: OK
+    last: == done: all checks passed ==
+  verdict: as expected
+case 2: exit status 1; output contains "all checks passed": no
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    dependencies: OK (10 packages at the pinned revisions with clean working trees; statement file sha256 as expected)
+    axioms: OK (11 statements, each depending on exactly propext, Classical.choice, Quot.sound)
+    == kernel replay of BoxFamily.Core and BoxFamily.Main (leanchecker) ==
+    leanchecker found a problem in BoxFamily.Main
+    (kernel) declaration type mismatch, 'BoxFamily.verifyTestIllTyped' has type
+    leanchecker: FAILED (exit status 1; the replay failed or leanchecker could not be run)
+    last: == stopped: the kernel replay did not succeed ==
+  verdict: as expected
+case 3a: exit status 1; output contains "all checks passed": no
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    dependencies: OK (10 packages at the pinned revisions with clean working trees; statement file sha256 as expected)
+    axioms: OK (11 statements, each depending on exactly propext, Classical.choice, Quot.sound)
+    == kernel replay of BoxFamily.Core and BoxFamily.Main (leanchecker) ==
+    error: toolchain 'leanprover/lean4:v4.33.1' does not have the binary `WORKDIR/case3_home/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker`
+    leanchecker: FAILED (exit status 1; the replay failed or leanchecker could not be run)
+    last: == stopped: the kernel replay did not succeed ==
+  verdict: as expected
+case 3b: exit status 1; output contains "all checks passed": no
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    dependencies: OK (10 packages at the pinned revisions with clean working trees; statement file sha256 as expected)
+    axioms: OK (11 statements, each depending on exactly propext, Classical.choice, Quot.sound)
+    == kernel replay of BoxFamily.Core and BoxFamily.Main (leanchecker) ==
+    could not execute external process 'leanchecker'
+    leanchecker: FAILED (exit status 255; the replay failed or leanchecker could not be run)
+    last: == stopped: the kernel replay did not succeed ==
+  verdict: as expected
+case 4: exit status 1; output contains "all checks passed": no
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    dependencies: OK (10 packages at the pinned revisions with clean working trees; statement file sha256 as expected)
+    info: BoxFamily/Audit.lean:28:0: 'BoxFamily.verifyTestSorry' depends on axioms: [sorryAx]
+    'BoxFamily.verifyTestSorry' depends on axioms: [sorryAx]
+    axioms: BoxFamily/Audit.lean lists 12 statement(s), expected 11
+    axioms: BoxFamily.verifyTestSorry: depends on [sorryAx]
+    axioms: FAILED (2 deviation(s))
+    last: == stopped: the check of the axioms failed (see above) ==
+  verdict: as expected
+== result: all 5 runs as expected ==

@@ -1,0 +1,50 @@
+test of a verify.sh with sha256 4e43f11505f1394a5c2660f6fbf22664e53475333bc9a0736c8194483c8d5830
+2026-12-09T17:45:10Z
+case 1: exit status 0; output contains "all checks passed": yes
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker: OK
+    last: == done: all checks passed ==
+  verdict: as expected
+case 2: exit status 0; output contains "all checks passed": yes
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker found a problem in BoxFamily.Main
+    (kernel) declaration type mismatch, 'BoxFamily.verifyTestIllTyped' has type
+    last: == done: all checks passed ==
+  verdict: NOT as expected
+case 3a: exit status 0; output contains "all checks passed": yes
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    error: toolchain 'leanprover/lean4:v4.33.1' does not have the binary `WORKDIR/case3_home/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker`
+    last: == done: all checks passed ==
+  verdict: NOT as expected
+case 3b: exit status 0; output contains "all checks passed": yes
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker not found in this toolchain; skipped
+    last: == done: all checks passed ==
+  verdict: NOT as expected
+case 4: exit status 0; output contains "all checks passed": yes
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    info: BoxFamily/Audit.lean:22:0: 'BoxFamily.repo_statement_false' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+    'BoxFamily.repo_statement_false' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker: OK
+    last: == done: all checks passed ==
+  verdict: NOT CONCLUSIVE (the output does not show the build and the defect of the case)
+case 5: exit status 0; output contains "all checks passed": yes
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker: OK
+    last: == done: all checks passed ==
+  verdict: NOT as expected
+case 6: exit status 0; output contains "all checks passed": yes
+  lines of the output about leanchecker, the kernel, sorryAx and errors, and the last line:
+    info: BoxFamily/Audit.lean:23:0: 'BoxFamily.repo_statement_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'BoxFamily.repo_statement_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker: OK
+    last: == done: all checks passed ==
+  verdict: NOT CONCLUSIVE (the output does not show the build and the defect of the case)
+== result: 6 of the requested runs not as expected, not conclusive or not run ==

@@ -1,0 +1,487 @@
+== environment ==
+2026-12-09T16:42:30Z
+Darwin arm64
+lean-toolchain: leanprover/lean4:v4.33.1
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== sources (sha256) ==
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+2e6ac8f0eaf90cf5125a106f755877fb468a6ae77b02e3f5a985ee7ff1c1534c  lakefile.toml
+19933ecd6d38febd473508804f473ff00689136a3f6200b9a564b0b70d12e8be  lake-manifest.json
+4a095520cbc2624d34df3f0d9a351e9e7ce540f9ddb490baaeaf97b1a53598b3  BoxFamily.lean
+11f96afba5b6e6e4492882ce8518d5ba22e190055ab5152c449843bfe63dea96  BoxFamily/Audit.lean
+ee9394d3ccaf0aeb02c5556c6b8437de531226a9df7e972ad2976ed5dac49a00  BoxFamily/Core.lean
+c2cf47b135f8679e4c286f539e8449ad8f07ab9beb6dec9d9ae0680fda2b0cd0  BoxFamily/Main.lean
+== scan of the Lean files of the package for forbidden constructs ==
+scanned 4 file(s): no forbidden constructs
+== fetching dependencies and Mathlib cache ==
+info: formal_conjectures: cloning https://github.com/google-deepmind/formal-conjectures
+info: formal_conjectures: checking out revision '599cfdfc8758de33186b134b3da34563305b7e9c'
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [3/27] Built Cache.Cli (268ms)
+✔ [6/27] Built Cache.Lean (293ms)
+✔ [7/27] Built Cache.Infra (259ms)
+✔ [8/27] Built Cache.Cli:c.o (248ms)
+✔ [9/27] Built Cache.Lean:c.o (222ms)
+✔ [10/27] Built Cache.Infra:c.o (93ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (475ms)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (456ms)
+✔ [13/27] Built Cache.IO (636ms)
+✔ [14/27] Built Cache.Hashing (439ms)
+✔ [15/27] Built Cache.IO:c.o (587ms)
+✔ [16/27] Built Cache.Hashing:c.o (181ms)
+✔ [17/27] Built Cache.Requests (825ms)
+✔ [18/27] Built Cache.Marker (348ms)
+✔ [19/27] Built Cache.Marker:c.o (69ms)
+✔ [20/27] Built Cache.Query (396ms)
+✔ [21/27] Built Cache.Query:c.o (135ms)
+✔ [22/27] Built Cache.Warning (383ms)
+✔ [23/27] Built Cache.Requests:c.o (1.0s)
+✔ [24/27] Built Cache.Warning:c.o (114ms)
+✔ [25/27] Built Cache.Main (552ms)
+✔ [26/27] Built Cache.Main:c.o (365ms)
+✔ [27/27] Built cache:exe (942ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/8690 = 0%, 25 KB/s], Decompressed: 0Downloaded: 12 file(s) [attempted 12/8690 = 0%, 17 KB/s], Decompressed: 10Downloaded: 32 file(s) [attempted 32/8690 = 0%, 38 KB/s], Decompressed: 31Downloaded: 55 file(s) [attempted 55/8690 = 0%, 6 KB/s], Decompressed: 43Downloaded: 77 file(s) [attempted 77/8690 = 0%, 4 KB/s], Decompressed: 73Downloaded: 98 file(s) [attempted 98/8690 = 1%, 17 KB/s], Decompressed: 89Downloaded: 132 file(s) [attempted 132/8690 = 1%, 36 KB/s], Decompressed: 128Downloaded: 170 file(s) [attempted 170/8690 = 1%, 70 KB/s], Decompressed: 160Downloaded: 208 file(s) [attempted 208/8690 = 2%, 1127 KB/s], Decompressed: 199Downloaded: 238 file(s) [attempted 238/8690 = 2%, 802 KB/s], Decompressed: 227Downloaded: 275 file(s) [attempted 275/8690 = 3%, 158 KB/s], Decompressed: 266Downloaded: 314 file(s) [attempted 314/8690 = 3%, 882 KB/s], Decompressed: 304Downloaded: 364 file(s) [attempted 364/8690 = 4%, 47 KB/s], Decompressed: 360Downloaded: 403 file(s) [attempted 403/8690 = 4%, 1059 KB/s], Decompressed: 393Downloaded: 441 file(s) [attempted 441/8690 = 5%, 829 KB/s], Decompressed: 432Downloaded: 480 file(s) [attempted 480/8690 = 5%, 773 KB/s], Decompressed: 470Downloaded: 518 file(s) [attempted 518/8690 = 5%, 133 KB/s], Decompressed: 508Downloaded: 566 file(s) [attempted 566/8690 = 6%, 145 KB/s], Decompressed: 556Downloaded: 614 file(s) [attempted 614/8690 = 7%, 306 KB/s], Decompressed: 605Downloaded: 662 file(s) [attempted 662/8690 = 7%, 293 KB/s], Decompressed: 653Downloaded: 710 file(s) [attempted 710/8690 = 8%, 99 KB/s], Decompressed: 701Downloaded: 758 file(s) [attempted 758/8690 = 8%, 264 KB/s], Decompressed: 749Downloaded: 806 file(s) [attempted 806/8690 = 9%, 327 KB/s], Decompressed: 797Downloaded: 845 file(s) [attempted 845/8690 = 9%, 80 KB/s], Decompressed: 826Downloaded: 874 file(s) [attempted 874/8690 = 10%, 1117 KB/s], Decompressed: 864Downloaded: 922 file(s) [attempted 922/8690 = 10%, 1179 KB/s], Decompressed: 912Downloaded: 970 file(s) [attempted 970/8690 = 11%, 163 KB/s], Decompressed: 960Downloaded: 1008 file(s) [attempted 1008/8690 = 11%, 419 KB/s], Decompressed: 999Downloaded: 1056 file(s) [attempted 1056/8690 = 12%, 416 KB/s], Decompressed: 1047Downloaded: 1095 file(s) [attempted 1095/8690 = 12%, 82 KB/s], Decompressed: 1085Downloaded: 1133 file(s) [attempted 1133/8690 = 13%, 616 KB/s], Decompressed: 1123Downloaded: 1171 file(s) [attempted 1171/8690 = 13%, 275 KB/s], Decompressed: 1162Downloaded: 1210 file(s) [attempted 1210/8690 = 13%, 838 KB/s], Decompressed: 1200Downloaded: 1248 file(s) [attempted 1248/8690 = 14%, 289 KB/s], Decompressed: 1239Downloaded: 1292 file(s) [attempted 1292/8690 = 14%, 107 KB/s], Decompressed: 1277Downloaded: 1326 file(s) [attempted 1326/8690 = 15%, 1030 KB/s], Decompressed: 1315Downloaded: 1363 file(s) [attempted 1363/8690 = 15%, 726 KB/s], Decompressed: 1344Downloaded: 1402 file(s) [attempted 1402/8690 = 16%, 62 KB/s], Decompressed: 1392Downloaded: 1440 file(s) [attempted 1440/8690 = 16%, 393 KB/s], Decompressed: 1431Downloaded: 1479 file(s) [attempted 1479/8690 = 17%, 443 KB/s], Decompressed: 1469Downloaded: 1517 file(s) [attempted 1517/8690 = 17%, 226 KB/s], Decompressed: 1507Downloaded: 1555 file(s) [attempted 1555/8690 = 17%, 276 KB/s], Decompressed: 1546Downloaded: 1594 file(s) [attempted 1594/8690 = 18%, 245 KB/s], Decompressed: 1584Downloaded: 1632 file(s) [attempted 1632/8690 = 18%, 269 KB/s], Decompressed: 1623Downloaded: 1680 file(s) [attempted 1680/8690 = 19%, 286 KB/s], Decompressed: 1671Downloaded: 1719 file(s) [attempted 1719/8690 = 19%, 370 KB/s], Decompressed: 1709Downloaded: 1757 file(s) [attempted 1757/8690 = 20%, 184 KB/s], Decompressed: 1738Downloaded: 1795 file(s) [attempted 1795/8690 = 20%, 272 KB/s], Decompressed: 1786Downloaded: 1834 file(s) [attempted 1834/8690 = 21%, 50 KB/s], Decompressed: 1824Downloaded: 1872 file(s) [attempted 1872/8690 = 21%, 205 KB/s], Decompressed: 1863Downloaded: 1920 file(s) [attempted 1920/8690 = 22%, 266 KB/s], Decompressed: 1911Downloaded: 1968 file(s) [attempted 1968/8690 = 22%, 495 KB/s], Decompressed: 1959Downloaded: 2008 file(s) [attempted 2008/8690 = 23%, 79 KB/s], Decompressed: 1997Downloaded: 2045 file(s) [attempted 2045/8690 = 23%, 547 KB/s], Decompressed: 2026Downloaded: 2083 file(s) [attempted 2083/8690 = 23%, 261 KB/s], Decompressed: 2074Downloaded: 2122 file(s) [attempted 2122/8690 = 24%, 125 KB/s], Decompressed: 2112Downloaded: 2160 file(s) [attempted 2160/8690 = 24%, 43 KB/s], Decompressed: 2141Downloaded: 2199 file(s) [attempted 2199/8690 = 25%, 1629 KB/s], Decompressed: 2189Downloaded: 2247 file(s) [attempted 2247/8690 = 25%, 925 KB/s], Decompressed: 2237Downloaded: 2295 file(s) [attempted 2295/8690 = 26%, 277 KB/s], Decompressed: 2285Downloaded: 2343 file(s) [attempted 2343/8690 = 26%, 833 KB/s], Decompressed: 2333Downloaded: 2381 file(s) [attempted 2381/8690 = 27%, 258 KB/s], Decompressed: 2371Downloaded: 2419 file(s) [attempted 2419/8690 = 27%, 51 KB/s], Decompressed: 2410Downloaded: 2458 file(s) [attempted 2458/8690 = 28%, 469 KB/s], Decompressed: 2448Downloaded: 2496 file(s) [attempted 2496/8690 = 28%, 136 KB/s], Decompressed: 2487Downloaded: 2535 file(s) [attempted 2535/8690 = 29%, 194 KB/s], Decompressed: 2515Downloaded: 2573 file(s) [attempted 2573/8690 = 29%, 212 KB/s], Decompressed: 2563Downloaded: 2621 file(s) [attempted 2621/8690 = 30%, 167 KB/s], Decompressed: 2611Downloaded: 2669 file(s) [attempted 2669/8690 = 30%, 440 KB/s], Decompressed: 2659Downloaded: 2717 file(s) [attempted 2717/8690 = 31%, 24 KB/s], Decompressed: 2707Downloaded: 2765 file(s) [attempted 2765/8690 = 31%, 367 KB/s], Decompressed: 2755Downloaded: 2813 file(s) [attempted 2813/8690 = 32%, 49 KB/s], Decompressed: 2803Downloaded: 2851 file(s) [attempted 2851/8690 = 32%, 195 KB/s], Decompressed: 2832Downloaded: 2880 file(s) [attempted 2880/8690 = 33%, 463 KB/s], Decompressed: 2871Downloaded: 2928 file(s) [attempted 2928/8690 = 33%, 121 KB/s], Decompressed: 2919Downloaded: 2976 file(s) [attempted 2976/8690 = 34%, 74 KB/s], Decompressed: 2967Downloaded: 3015 file(s) [attempted 3015/8690 = 34%, 101 KB/s], Decompressed: 3005Downloaded: 3053 file(s) [attempted 3053/8690 = 35%, 95 KB/s], Decompressed: 3043Downloaded: 3091 file(s) [attempted 3091/8690 = 35%, 235 KB/s], Decompressed: 3082Downloaded: 3130 file(s) [attempted 3130/8690 = 36%, 831 KB/s], Decompressed: 3120Downloaded: 3178 file(s) [attempted 3178/8690 = 36%, 172 KB/s], Decompressed: 3168Downloaded: 3216 file(s) [attempted 3216/8690 = 37%, 54 KB/s], Decompressed: 3207Downloaded: 3255 file(s) [attempted 3255/8690 = 37%, 77 KB/s], Decompressed: 3245Downloaded: 3293 file(s) [attempted 3293/8690 = 37%, 153 KB/s], Decompressed: 3283Downloaded: 3331 file(s) [attempted 3331/8690 = 38%, 580 KB/s], Decompressed: 3322Downloaded: 3379 file(s) [attempted 3379/8690 = 38%, 246 KB/s], Decompressed: 3370Downloaded: 3418 file(s) [attempted 3418/8690 = 39%, 57 KB/s], Decompressed: 3408Downloaded: 3456 file(s) [attempted 3456/8690 = 39%, 41 KB/s], Decompressed: 3437Downloaded: 3495 file(s) [attempted 3495/8690 = 40%, 1268 KB/s], Decompressed: 3485Downloaded: 3543 file(s) [attempted 3543/8690 = 40%, 475 KB/s], Decompressed: 3533Downloaded: 3581 file(s) [attempted 3581/8690 = 41%, 743 KB/s], Decompressed: 3552Downloaded: 3619 file(s) [attempted 3619/8690 = 41%, 24 KB/s], Decompressed: 3610Downloaded: 3658 file(s) [attempted 3658/8690 = 42%, 50 KB/s], Decompressed: 3629Downloaded: 3706 file(s) [attempted 3706/8690 = 42%, 404 KB/s], Decompressed: 3696Downloaded: 3744 file(s) [attempted 3744/8690 = 43%, 83 KB/s], Decompressed: 3725Downloaded: 3783 file(s) [attempted 3783/8690 = 43%, 321 KB/s], Decompressed: 3773Downloaded: 3831 file(s) [attempted 3831/8690 = 44%, 705 KB/s], Decompressed: 3821Downloaded: 3869 file(s) [attempted 3869/8690 = 44%, 285 KB/s], Decompressed: 3859Downloaded: 3907 file(s) [attempted 3907/8690 = 44%, 355 KB/s], Decompressed: 3898Downloaded: 3955 file(s) [attempted 3955/8690 = 45%, 384 KB/s], Decompressed: 3946Downloaded: 3994 file(s) [attempted 3994/8690 = 45%, 220 KB/s], Decompressed: 3984Downloaded: 4042 file(s) [attempted 4042/8690 = 46%, 40 KB/s], Decompressed: 4032Downloaded: 4080 file(s) [attempted 4080/8690 = 46%, 93 KB/s], Decompressed: 4071Downloaded: 4119 file(s) [attempted 4119/8690 = 47%, 258 KB/s], Decompressed: 4109Downloaded: 4158 file(s) [attempted 4158/8690 = 47%, 75 KB/s], Decompressed: 4147Downloaded: 4195 file(s) [attempted 4195/8690 = 48%, 58 KB/s], Decompressed: 4186Downloaded: 4243 file(s) [attempted 4243/8690 = 48%, 283 KB/s], Decompressed: 4215Downloaded: 4291 file(s) [attempted 4291/8690 = 49%, 293 KB/s], Decompressed: 4272Downloaded: 4339 file(s) [attempted 4339/8690 = 49%, 426 KB/s], Decompressed: 4330Downloaded: 4387 file(s) [attempted 4387/8690 = 50%, 526 KB/s], Decompressed: 4368Downloaded: 4435 file(s) [attempted 4435/8690 = 51%, 253 KB/s], Decompressed: 4426Downloaded: 4483 file(s) [attempted 4483/8690 = 51%, 357 KB/s], Decompressed: 4464Downloaded: 4512 file(s) [attempted 4512/8690 = 51%, 37 KB/s], Decompressed: 4503Downloaded: 4560 file(s) [attempted 4560/8690 = 52%, 963 KB/s], Decompressed: 4551Downloaded: 4608 file(s) [attempted 4608/8690 = 53%, 87 KB/s], Decompressed: 4599Downloaded: 4656 file(s) [attempted 4656/8690 = 53%, 913 KB/s], Decompressed: 4647Downloaded: 4704 file(s) [attempted 4704/8690 = 54%, 493 KB/s], Decompressed: 4695Downloaded: 4752 file(s) [attempted 4752/8690 = 54%, 153 KB/s], Decompressed: 4743Downloaded: 4800 file(s) [attempted 4800/8690 = 55%, 685 KB/s], Decompressed: 4791Downloaded: 4848 file(s) [attempted 4848/8690 = 55%, 1148 KB/s], Decompressed: 4839Downloaded: 4896 file(s) [attempted 4896/8690 = 56%, 32 KB/s], Decompressed: 4887Downloaded: 4944 file(s) [attempted 4944/8690 = 56%, 285 KB/s], Decompressed: 4935Downloaded: 4983 file(s) [attempted 4983/8690 = 57%, 78 KB/s], Decompressed: 4963Downloaded: 5021 file(s) [attempted 5021/8690 = 57%, 258 KB/s], Decompressed: 5011Downloaded: 5059 file(s) [attempted 5059/8690 = 58%, 385 KB/s], Decompressed: 5050Downloaded: 5108 file(s) [attempted 5108/8690 = 58%, 308 KB/s], Decompressed: 5098Downloaded: 5156 file(s) [attempted 5156/8690 = 59%, 217 KB/s], Decompressed: 5127Downloaded: 5194 file(s) [attempted 5194/8690 = 59%, 405 KB/s], Decompressed: 5175Downloaded: 5232 file(s) [attempted 5232/8690 = 60%, 516 KB/s], Decompressed: 5223Downloaded: 5280 file(s) [attempted 5280/8690 = 60%, 470 KB/s], Decompressed: 5261Downloaded: 5328 file(s) [attempted 5328/8690 = 61%, 403 KB/s], Decompressed: 5319Downloaded: 5376 file(s) [attempted 5376/8690 = 61%, 1617 KB/s], Decompressed: 5367Downloaded: 5424 file(s) [attempted 5424/8690 = 62%, 408 KB/s], Decompressed: 5415Downloaded: 5470 file(s) [attempted 5470/8690 = 62%, 25 KB/s], Decompressed: 5444Downloaded: 5501 file(s) [attempted 5501/8690 = 63%, 238 KB/s], Decompressed: 5492Downloaded: 5540 file(s) [attempted 5540/8690 = 63%, 738 KB/s], Decompressed: 5530Downloaded: 5580 file(s) [attempted 5580/8690 = 64%, 115 KB/s], Decompressed: 5568Downloaded: 5616 file(s) [attempted 5616/8690 = 64%, 828 KB/s], Decompressed: 5607Downloaded: 5655 file(s) [attempted 5655/8690 = 65%, 183 KB/s], Decompressed: 5645Downloaded: 5693 file(s) [attempted 5693/8690 = 65%, 74 KB/s], Decompressed: 5684Downloaded: 5732 file(s) [attempted 5732/8690 = 65%, 97 KB/s], Decompressed: 5722Downloaded: 5770 file(s) [attempted 5770/8690 = 66%, 21 KB/s], Decompressed: 5751Downloaded: 5808 file(s) [attempted 5808/8690 = 66%, 201 KB/s], Decompressed: 5799Downloaded: 5856 file(s) [attempted 5856/8690 = 67%, 416 KB/s], Decompressed: 5847Downloaded: 5904 file(s) [attempted 5904/8690 = 67%, 439 KB/s], Decompressed: 5885Downloaded: 5952 file(s) [attempted 5952/8690 = 68%, 104 KB/s], Decompressed: 5933Downloaded: 6000 file(s) [attempted 6000/8690 = 69%, 85 KB/s], Decompressed: 5991Downloaded: 6039 file(s) [attempted 6039/8690 = 69%, 142 KB/s], Decompressed: 6029Downloaded: 6077 file(s) [attempted 6077/8690 = 69%, 417 KB/s], Decompressed: 6058Downloaded: 6116 file(s) [attempted 6116/8690 = 70%, 193 KB/s], Decompressed: 6096Downloaded: 6164 file(s) [attempted 6164/8690 = 70%, 143 KB/s], Decompressed: 6154Downloaded: 6212 file(s) [attempted 6212/8690 = 71%, 134 KB/s], Decompressed: 6196Downloaded: 6260 file(s) [attempted 6260/8690 = 72%, 114 KB/s], Decompressed: 6250Downloaded: 6308 file(s) [attempted 6308/8690 = 72%, 59 KB/s], Decompressed: 6288Downloaded: 6346 file(s) [attempted 6346/8690 = 73%, 160 KB/s], Decompressed: 6336Downloaded: 6384 file(s) [attempted 6384/8690 = 73%, 123 KB/s], Decompressed: 6375Downloaded: 6427 file(s) [attempted 6427/8690 = 73%, 64 KB/s], Decompressed: 6413Downloaded: 6461 file(s) [attempted 6461/8690 = 74%, 343 KB/s], Decompressed: 6452Downloaded: 6509 file(s) [attempted 6509/8690 = 74%, 792 KB/s], Decompressed: 6500Downloaded: 6557 file(s) [attempted 6557/8690 = 75%, 680 KB/s], Decompressed: 6538Downloaded: 6605 file(s) [attempted 6605/8690 = 76%, 166 KB/s], Decompressed: 6596Downloaded: 6653 file(s) [attempted 6653/8690 = 76%, 20 KB/s], Decompressed: 6644Downloaded: 6692 file(s) [attempted 6692/8690 = 77%, 416 KB/s], Decompressed: 6663Downloaded: 6730 file(s) [attempted 6730/8690 = 77%, 314 KB/s], Decompressed: 6720Downloaded: 6778 file(s) [attempted 6778/8690 = 77%, 389 KB/s], Decompressed: 6768Downloaded: 6816 file(s) [attempted 6816/8690 = 78%, 215 KB/s], Decompressed: 6807Downloaded: 6859 file(s) [attempted 6859/8690 = 78%, 359 KB/s], Decompressed: 6845Downloaded: 6893 file(s) [attempted 6893/8690 = 79%, 116 KB/s], Decompressed: 6884Downloaded: 6941 file(s) [attempted 6941/8690 = 79%, 114 KB/s], Decompressed: 6932Downloaded: 6980 file(s) [attempted 6980/8690 = 80%, 222 KB/s], Decompressed: 6951Downloaded: 7020 file(s) [attempted 7020/8690 = 80%, 113 KB/s], Decompressed: 7008Downloaded: 7066 file(s) [attempted 7066/8690 = 81%, 24 KB/s], Decompressed: 7047Downloaded: 7104 file(s) [attempted 7104/8690 = 81%, 549 KB/s], Decompressed: 7076Downloaded: 7143 file(s) [attempted 7143/8690 = 82%, 35 KB/s], Decompressed: 7124Downloaded: 7181 file(s) [attempted 7181/8690 = 82%, 884 KB/s], Decompressed: 7162Downloaded: 7220 file(s) [attempted 7220/8690 = 83%, 182 KB/s], Decompressed: 7210Downloaded: 7258 file(s) [attempted 7258/8690 = 83%, 84 KB/s], Decompressed: 7248Downloaded: 7306 file(s) [attempted 7306/8690 = 84%, 691 KB/s], Decompressed: 7296Downloaded: 7354 file(s) [attempted 7354/8690 = 84%, 95 KB/s], Decompressed: 7344Downloaded: 7392 file(s) [attempted 7392/8690 = 85%, 92 KB/s], Decompressed: 7383Downloaded: 7431 file(s) [attempted 7431/8690 = 85%, 901 KB/s], Decompressed: 7421Downloaded: 7469 file(s) [attempted 7469/8690 = 85%, 782 KB/s], Decompressed: 7460Downloaded: 7517 file(s) [attempted 7517/8690 = 86%, 1079 KB/s], Decompressed: 7498Downloaded: 7559 file(s) [attempted 7559/8690 = 86%, 132 KB/s], Decompressed: 7517Downloaded: 7594 file(s) [attempted 7594/8690 = 87%, 65 KB/s], Decompressed: 7584Downloaded: 7632 file(s) [attempted 7632/8690 = 87%, 362 KB/s], Decompressed: 7623Downloaded: 7671 file(s) [attempted 7671/8690 = 88%, 22 KB/s], Decompressed: 7661Downloaded: 7709 file(s) [attempted 7709/8690 = 88%, 158 KB/s], Decompressed: 7703Downloaded: 7748 file(s) [attempted 7748/8690 = 89%, 141 KB/s], Decompressed: 7738Downloaded: 7786 file(s) [attempted 7786/8690 = 89%, 65 KB/s], Decompressed: 7776Downloaded: 7824 file(s) [attempted 7824/8690 = 90%, 187 KB/s], Decompressed: 7815Downloaded: 7863 file(s) [attempted 7863/8690 = 90%, 454 KB/s], Decompressed: 7844Downloaded: 7901 file(s) [attempted 7901/8690 = 90%, 435 KB/s], Decompressed: 7882Downloaded: 7940 file(s) [attempted 7940/8690 = 91%, 167 KB/s], Decompressed: 7930Downloaded: 7978 file(s) [attempted 7978/8690 = 91%, 491 KB/s], Decompressed: 7968Downloaded: 8016 file(s) [attempted 8016/8690 = 92%, 151 KB/s], Decompressed: 7997Downloaded: 8055 file(s) [attempted 8055/8690 = 92%, 25 KB/s], Decompressed: 8045Downloaded: 8093 file(s) [attempted 8093/8690 = 93%, 280 KB/s], Decompressed: 8084Downloaded: 8132 file(s) [attempted 8132/8690 = 93%, 387 KB/s], Decompressed: 8122Downloaded: 8170 file(s) [attempted 8170/8690 = 94%, 276 KB/s], Decompressed: 8160Downloaded: 8218 file(s) [attempted 8218/8690 = 94%, 55 KB/s], Decompressed: 8208Downloaded: 8266 file(s) [attempted 8266/8690 = 95%, 344 KB/s], Decompressed: 8256Downloaded: 8314 file(s) [attempted 8314/8690 = 95%, 500 KB/s], Decompressed: 8304Downloaded: 8362 file(s) [attempted 8362/8690 = 96%, 161 KB/s], Decompressed: 8352Downloaded: 8410 file(s) [attempted 8410/8690 = 96%, 105 KB/s], Decompressed: 8400Downloaded: 8448 file(s) [attempted 8448/8690 = 97%, 340 KB/s], Decompressed: 8439Downloaded: 8496 file(s) [attempted 8496/8690 = 97%, 199 KB/s], Decompressed: 8489Downloaded: 8544 file(s) [attempted 8544/8690 = 98%, 19 KB/s], Decompressed: 8535Downloaded: 8585 file(s) [attempted 8585/8690 = 98%, 125 KB/s], Decompressed: 8564Downloaded: 8621 file(s) [attempted 8621/8690 = 99%, 93 KB/s], Decompressed: 8612Downloaded: 8660 file(s) [attempted 8660/8690 = 99%, 1118 KB/s], Decompressed: 8640Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 1118 KB/s], Decompressed: 8679
+Decompressed 8690 file(s)
+Already decompressed 8690 file(s)
+== pinned dependencies actually used ==
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+formal_conjectures 599cfdfc8758de33186b134b3da34563305b7e9c
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+upstream statement file sha256:
+2f328778d00b9df53407d3bcd4a9143fd5b178c2799bf76f8e2195b385b40f01  .lake/packages/formal_conjectures/FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean
+== check of the dependencies (tools/check_deps.py) ==
+dependencies: OK (10 packages at the pinned revisions with clean working trees; statement file sha256 as expected)
+== build (lake build) ==
+✔ [8706/8725] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (4.4s)
+✔ [8707/8725] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (4.3s)
+✔ [8708/8728] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (5.2s)
+✔ [8709/8728] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (5.2s)
+✔ [8710/8728] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (5.2s)
+✔ [8711/8728] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (5.3s)
+✔ [8712/8729] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (5.4s)
+✔ [8713/8734] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (5.6s)
+✔ [8714/8734] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (5.6s)
+✔ [8715/8734] Built FormalConjecturesForMathlib.Algebra.Powerfree (5.3s)
+✔ [8716/8736] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (5.8s)
+✔ [8717/8736] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (5.8s)
+✔ [8718/8737] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (5.8s)
+✔ [8719/8738] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (1.8s)
+✔ [8720/8738] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (6.5s)
+✔ [8721/8741] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (2.9s)
+✔ [8722/8742] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (3.6s)
+✔ [8723/8743] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (5.1s)
+✔ [8724/8744] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (5.9s)
+✔ [8725/8745] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (6.2s)
+✔ [8726/8745] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (5.6s)
+✔ [8727/8746] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (5.9s)
+✔ [8728/8749] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (6.1s)
+✔ [8729/8749] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (5.5s)
+✔ [8730/8749] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (2.9s)
+✔ [8731/8751] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (6.1s)
+✔ [8732/8751] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (3.6s)
+✔ [8733/8752] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (6.3s)
+✔ [8734/8752] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (6.1s)
+✔ [8735/8754] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (5.7s)
+✔ [8736/8754] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (1.9s)
+✔ [8737/8755] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (3.3s)
+✔ [8738/8756] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (3.3s)
+✔ [8739/8756] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (4.3s)
+✔ [8740/8756] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (4.9s)
+✔ [8741/8759] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (4.8s)
+✔ [8742/8761] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (4.9s)
+✔ [8743/8762] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (4.4s)
+✔ [8744/8762] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (2.2s)
+✔ [8745/8763] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (5.2s)
+✔ [8746/8763] Built FormalConjecturesForMathlib.Analysis.HasGaps (5.3s)
+✔ [8747/8767] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (2.4s)
+✔ [8748/8769] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (5.4s)
+✔ [8749/8769] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (1.1s)
+✔ [8750/8770] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (5.8s)
+✔ [8751/8772] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (5.9s)
+✔ [8752/8773] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (1.3s)
+✔ [8753/8774] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (1.5s)
+✔ [8754/8777] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (1.9s)
+✔ [8755/8777] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (1.5s)
+✔ [8756/8777] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (1.8s)
+✔ [8757/8781] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (1.0s)
+✔ [8758/8781] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (1.8s)
+✔ [8759/8782] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (6.9s)
+✔ [8760/8782] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (2.0s)
+✔ [8761/8783] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (2.1s)
+✔ [8762/8784] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (2.1s)
+✔ [8763/8785] Built FormalConjecturesForMathlib.Combinatorics.Roommates (2.4s)
+✔ [8764/8785] Built FormalConjecturesForMathlib.Data.Set.Triplewise (2.2s)
+✔ [8765/8787] Built FormalConjecturesForMathlib.Combinatorics.Basic (3.0s)
+✔ [8766/8787] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (3.1s)
+✔ [8767/8787] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (1.9s)
+✔ [8768/8789] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (2.0s)
+✔ [8769/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (1.7s)
+✔ [8770/8791] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (3.5s)
+✔ [8771/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (1.7s)
+✔ [8772/8792] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (1.8s)
+✔ [8773/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (1.4s)
+✔ [8774/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (2.3s)
+✔ [8775/8793] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.5s)
+✔ [8776/8794] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (2.5s)
+✔ [8777/8795] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (2.9s)
+✔ [8778/8795] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (3.5s)
+✔ [8779/8795] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (3.6s)
+✔ [8780/8795] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (3.9s)
+✔ [8781/8798] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (4.1s)
+✔ [8782/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (4.2s)
+✔ [8783/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (4.1s)
+✔ [8784/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (3.7s)
+✔ [8785/8803] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (4.4s)
+✔ [8786/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (4.8s)
+✔ [8787/8805] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (5.2s)
+✔ [8788/8805] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (2.8s)
+✔ [8789/8806] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (4.7s)
+✔ [8790/8806] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (1.0s)
+✔ [8791/8808] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (2.7s)
+✔ [8792/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (1.7s)
+✔ [8793/8812] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (1.4s)
+✔ [8794/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (1.5s)
+✔ [8795/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (2.9s)
+✔ [8796/8815] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (2.3s)
+✔ [8797/8815] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (1.6s)
+✔ [8798/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (1.9s)
+✔ [8799/8817] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (2.1s)
+✔ [8800/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (2.2s)
+✔ [8801/8820] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (2.9s)
+✔ [8802/8820] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (2.7s)
+✔ [8803/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (2.9s)
+✔ [8804/8823] Built FormalConjecturesForMathlib.Data.Finset.Card (2.8s)
+✔ [8805/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (3.2s)
+✔ [8806/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (3.6s)
+✔ [8807/8825] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (3.5s)
+✔ [8808/8826] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (4.3s)
+✔ [8809/8826] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (3.8s)
+✔ [8810/8826] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (3.5s)
+✔ [8811/8826] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (3.4s)
+✔ [8812/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (3.2s)
+✔ [8813/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (4.2s)
+✔ [8814/8834] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (2.8s)
+✔ [8815/8834] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (2.8s)
+✔ [8816/8834] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (2.5s)
+✔ [8817/8836] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (2.3s)
+✔ [8818/8836] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (2.6s)
+✔ [8819/8838] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (1.5s)
+✔ [8820/8838] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (1.8s)
+✔ [8821/8841] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (1.9s)
+✔ [8822/8844] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (2.3s)
+✔ [8823/8844] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (2.3s)
+✔ [8824/8845] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (2.5s)
+✔ [8825/8846] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (3.5s)
+✔ [8826/8848] Built BoxFamily.Core (30s)
+✔ [8827/8848] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (3.6s)
+✔ [8828/8849] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (3.8s)
+✔ [8829/8850] Built FormalConjecturesForMathlib.Computability.DFA (3.9s)
+✔ [8830/8852] Built FormalConjecturesForMathlib.Geometry.Euclidean (4.5s)
+✔ [8831/8852] Built FormalConjecturesForMathlib.Data.Bool.Basic (2.7s)
+✔ [8832/8853] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (4.4s)
+✔ [8833/8853] Built FormalConjecturesForMathlib.Computability.Primrec (3.6s)
+✔ [8834/8854] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (4.7s)
+✔ [8835/8854] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (3.5s)
+✔ [8836/8855] Built FormalConjecturesForMathlib.Data.Finset.Powerset (3.2s)
+✔ [8837/8855] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (1.2s)
+✔ [8838/8857] Built FormalConjecturesForMathlib.Data.Finset.Prod (2.9s)
+✔ [8839/8857] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (1.3s)
+✔ [8840/8860] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (1.9s)
+✔ [8841/8860] Built FormalConjecturesForMathlib.Data.Nat.Init (1.0s)
+✔ [8842/8861] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (5.4s)
+✔ [8843/8861] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (1.6s)
+✔ [8844/8861] Built FormalConjecturesForMathlib.Data.Nat.Full (2.5s)
+✔ [8845/8861] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (2.5s)
+✔ [8846/8861] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (4.1s)
+✔ [8847/8865] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (4.4s)
+✔ [8848/8867] Built FormalConjecturesForMathlib.Computability.Complexity (4.9s)
+✔ [8849/8867] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (4.7s)
+✔ [8850/8868] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (4.6s)
+✔ [8851/8869] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (5.0s)
+✔ [8852/8870] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (5.0s)
+✔ [8853/8870] Built FormalConjecturesForMathlib.Data.Real.NearestInt (4.9s)
+✔ [8854/8871] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (5.7s)
+✔ [8855/8871] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (3.7s)
+✔ [8856/8873] Built FormalConjecturesForMathlib.Data.Set.Interval (1.8s)
+✔ [8857/8877] Built FormalConjecturesForMathlib.Data.Real.Constants (5.5s)
+✔ [8858/8878] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (1.6s)
+✔ [8859/8879] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (6.3s)
+✔ [8860/8881] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (1.5s)
+✔ [8861/8883] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (5.6s)
+✔ [8862/8883] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (1.6s)
+✔ [8863/8883] Built FormalConjecturesForMathlib.Data.ZMod.Fp (1.6s)
+✔ [8864/8885] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (4.6s)
+✔ [8865/8885] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (1.5s)
+✔ [8866/8886] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (2.7s)
+✔ [8867/8888] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (3.1s)
+✔ [8868/8888] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (2.9s)
+✔ [8869/8889] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (3.3s)
+✔ [8870/8890] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (2.0s)
+✔ [8871/8891] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (3.7s)
+✔ [8872/8891] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (3.7s)
+✔ [8873/8892] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (4.1s)
+✔ [8874/8892] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (4.2s)
+✔ [8875/8893] Built FormalConjecturesForMathlib.Geometry.Metric (4.6s)
+✔ [8876/8894] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (5.2s)
+✔ [8877/8894] Built FormalConjecturesForMathlib.Geometry.«3d» (5.2s)
+✔ [8878/8895] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (3.6s)
+✔ [8879/8898] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (3.5s)
+✔ [8880/8898] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (3.5s)
+✔ [8881/8898] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (346ms)
+✔ [8882/8903] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (3.6s)
+✔ [8883/8903] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (3.5s)
+✔ [8884/8905] Built FormalConjecturesForMathlib.Data.Set.Density (5.0s)
+✔ [8885/8905] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (2.4s)
+✔ [8886/8907] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (3.1s)
+✔ [8887/8907] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (2.0s)
+✔ [8888/8908] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (2.3s)
+✔ [8889/8908] Built FormalConjecturesForMathlib.GroupTheory.Torsion (1.9s)
+✔ [8890/8910] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (2.3s)
+✔ [8891/8910] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (1.9s)
+✔ [8892/8914] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (2.1s)
+✔ [8893/8915] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (2.5s)
+✔ [8894/8916] Built FormalConjecturesForMathlib.Geometry.«2d» (3.0s)
+✔ [8895/8916] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (2.6s)
+✔ [8896/8917] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (2.4s)
+✔ [8897/8918] Built FormalConjecturesForMathlib.ModelTheory.Encoding (2.7s)
+✔ [8898/8919] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (9.0s)
+✔ [8899/8919] Built FormalConjecturesForMathlib.NumberTheory.Amicable (2.5s)
+✔ [8900/8919] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (2.7s)
+✔ [8901/8923] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (1.0s)
+✔ [8902/8923] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (2.0s)
+✔ [8903/8923] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (2.6s)
+✔ [8904/8924] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (1.6s)
+✔ [8905/8924] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (2.9s)
+✔ [8906/8924] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (1.6s)
+✔ [8907/8925] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (2.7s)
+✔ [8908/8926] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (3.1s)
+✔ [8909/8927] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (3.6s)
+✔ [8910/8928] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (3.0s)
+✔ [8911/8928] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (3.5s)
+✔ [8912/8930] Built FormalConjecturesForMathlib.ModelTheory.Decidability (3.8s)
+✔ [8913/8930] Built FormalConjecturesForMathlib.NumberTheory.Divisors (3.6s)
+✔ [8914/8932] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (3.8s)
+✔ [8915/8932] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (3.8s)
+✔ [8916/8933] Built FormalConjecturesForMathlib.ModelTheory.Real (4.2s)
+✔ [8917/8934] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (4.0s)
+✔ [8918/8935] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (3.5s)
+✔ [8919/8936] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (4.2s)
+✔ [8920/8937] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (2.9s)
+✔ [8921/8938] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (2.2s)
+✔ [8922/8940] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (2.6s)
+✔ [8923/8940] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (2.2s)
+✔ [8924/8941] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (6.1s)
+✔ [8925/8942] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (1.0s)
+✔ [8926/8943] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (2.4s)
+✔ [8927/8944] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (2.8s)
+✔ [8928/8945] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (2.7s)
+✔ [8929/8946] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (3.6s)
+✔ [8930/8947] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (3.3s)
+✔ [8931/8948] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (3.5s)
+✔ [8932/8948] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (3.3s)
+✔ [8933/8950] Built FormalConjecturesForMathlib.NumberTheory.Primitive (3.7s)
+✔ [8934/8952] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (3.4s)
+✔ [8935/8955] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (3.9s)
+✔ [8936/8957] Built FormalConjecturesForMathlib.Order.Bounds.Basic (2.0s)
+✔ [8937/8958] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (4.0s)
+✔ [8938/8961] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (4.7s)
+✔ [8939/8961] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (3.5s)
+✔ [8940/8962] Built FormalConjecturesForMathlib.Order.Nat (2.6s)
+✔ [8941/8963] Built FormalConjecturesForMathlib.Order.Unimodular (2.9s)
+✔ [8942/8965] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (7.3s)
+✔ [8943/8965] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (5.3s)
+✔ [8944/8966] Built FormalConjecturesForMathlib.Probability.FiniteMethod (2.9s)
+✔ [8945/8967] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (4.7s)
+✔ [8946/8968] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (2.3s)
+✔ [8947/8969] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (3.0s)
+✔ [8948/8970] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (3.3s)
+✔ [8949/8970] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (3.1s)
+✔ [8950/8970] Built FormalConjecturesForMathlib.Tactic.Linter.Term (2.4s)
+✔ [8951/8970] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (4.2s)
+✔ [8952/8971] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (3.0s)
+✔ [8953/8971] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (4.0s)
+✔ [8954/8972] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (4.4s)
+✔ [8955/8974] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (4.2s)
+✔ [8956/8974] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (4.2s)
+✔ [8957/8977] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (4.1s)
+✔ [8958/8978] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (5.1s)
+✔ [8959/8981] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (4.2s)
+✔ [8960/8982] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (3.9s)
+✔ [8961/8984] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (4.3s)
+✔ [8962/8984] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (4.7s)
+✔ [8963/8985] Built FormalConjecturesForMathlib.Topology.Discrete (3.3s)
+✔ [8964/8986] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (6.5s)
+✔ [8966/8993] Built FormalConjecturesForMathlib.Topology.GDelta (3.3s)
+✔ [8967/8993] Built FormalConjecturesForMathlib.Topology.Homogeneous (3.4s)
+✔ [8968/8993] Built FormalConjecturesUtil.Linters.CopyrightLinter (2.5s)
+✔ [8969/8993] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (2.5s)
+✔ [8970/8993] Built FormalConjecturesUtil.Linters.ImportLinter (2.6s)
+✔ [8971/8993] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (3.8s)
+✔ [8972/8993] Built FormalConjecturesUtil.Linters.NamespaceLinter (1.2s)
+✔ [8973/8993] Built FormalConjecturesUtil.Linters.StubLinter (881ms)
+✔ [8974/8993] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (4.8s)
+✔ [8975/8993] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (4.6s)
+✔ [8976/8993] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (3.8s)
+✔ [8977/8993] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (3.0s)
+✔ [8978/8993] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (2.4s)
+✔ [8979/8993] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (1.7s)
+✔ [8980/8993] Built FormalConjecturesUtil.Attributes.AMS (3.8s)
+✔ [8981/8993] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (3.2s)
+✔ [8982/8993] Built FormalConjecturesUtil.Attributes.Basic (1.5s)
+✔ [8983/8993] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (914ms)
+✔ [8984/8993] Built FormalConjecturesForMathlib (2.3s)
+✔ [8985/8993] Built FormalConjecturesUtil.Linters.CategoryLinter (1.0s)
+✔ [8986/8993] Built FormalConjecturesUtil.Linters.FormalProofLinter (1.0s)
+✔ [8987/8993] Built FormalConjecturesUtil.Linters.AMSLinter (1.1s)
+✔ [8988/8993] Built FormalConjecturesUtil (2.4s)
+✔ [8989/8993] Built FormalConjectures.Arxiv.«2602.02349».IntegralBoxUniqueness (2.7s)
+✔ [8990/8993] Built BoxFamily.Main (16s)
+ℹ [8991/8993] Built BoxFamily.Audit (3.4s)
+info: BoxFamily/Audit.lean:12:0: 'BoxFamily.chk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:13:0: 'BoxFamily.minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:14:0: 'BoxFamily.special_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:15:0: 'BoxFamily.exactly_two_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:16:0: 'BoxFamily.exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:17:0: 'BoxFamily.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:18:0: 'BoxFamily.not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:19:0: 'BoxFamily.vol_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:20:0: 'BoxFamily.not_unique_282' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:21:0: 'BoxFamily.minimum_surface_box_unique_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:22:0: 'BoxFamily.repo_statement_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:25:0: @BoxFamily.main_theorem : ∀ {s u : ℤ},
+  1 ≤ s →
+    -494 * s ≤ 100 * u →
+      100 * u ≤ 96 * s →
+        ∀ {p11 p12 p13 p21 p22 p23 p31 p32 p33 : ℕ},
+          ↑p11 = 1367 * s + 59 * u →
+            ↑p12 = 277 * s + u →
+              ↑p13 = 87 * s - u →
+                ↑p21 = 107 * s - u →
+                  ↑p22 = 1877 * s + 65 * u →
+                    ↑p23 = 193 * s + u →
+                      ↑p31 = 238 * s + u →
+                        ↑p32 = 61 * s - u →
+                          ↑p33 = 2273 * s + 71 * u →
+                            Nat.Prime p11 →
+                              Nat.Prime p12 →
+                                Nat.Prime p13 →
+                                  Nat.Prime p21 →
+                                    Nat.Prime p22 →
+                                      Nat.Prime p23 →
+                                        Nat.Prime p31 →
+                                          Nat.Prime p32 →
+                                            Nat.Prime p33 →
+                                              Squarefree (p11 * p12 * p13 * p21 * p22 * p23 * p31 * p32 * p33) ∧
+                                                ∃ dR dC,
+                                                  dR ≠ dC ∧
+                                                    BoxFamily.Perm3 (↑(dR 0)) (↑(dR 1)) (↑(dR 2)) (p11 * p12 * p13)
+                                                        (p21 * p22 * p23) (p31 * p32 * p33) ∧
+                                                      BoxFamily.Perm3 (↑(dC 0)) (↑(dC 1)) (↑(dC 2)) (p11 * p21 * p31)
+                                                          (p12 * p22 * p32) (p13 * p23 * p33) ∧
+                                                        ∀
+                                                          (d :
+                                                            Arxiv.«2602.02349».SideTuple
+                                                              (p11 * p12 * p13 * p21 * p22 * p23 * p31 * p32 * p33) 3),
+                                                          Arxiv.«2602.02349».IsMinimizer d ↔ d = dR ∨ d = dC
+info: BoxFamily/Audit.lean:26:0: @BoxFamily.exactly_two : ∀ {s u : ℤ},
+  1 ≤ s →
+    -494 * s ≤ 100 * u →
+      100 * u ≤ 96 * s →
+        (∀ p ∈ BoxFamily.vals s u BoxFamily.forms, Nat.Prime p) →
+          ∃ dR dC,
+            dR ≠ dC ∧
+              ∀ (d : Arxiv.«2602.02349».SideTuple (BoxFamily.vol s u) 3),
+                Arxiv.«2602.02349».IsMinimizer d ↔ d = dR ∨ d = dC
+info: BoxFamily/Audit.lean:27:0: BoxFamily.repo_statement_false : ¬∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), 2 ≤ k → ∃! d, Arxiv.«2602.02349».IsMinimizer d
+✔ [8992/8993] Built BoxFamily (3.3s)
+Build completed successfully (8993 jobs).
+== axioms and statements (BoxFamily/Audit.lean, elaborated again to show its output) ==
+'BoxFamily.chk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.special_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.exactly_two_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.vol_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.not_unique_282' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.minimum_surface_box_unique_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxFamily.repo_statement_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BoxFamily.main_theorem : ∀ {s u : ℤ},
+  1 ≤ s →
+    -494 * s ≤ 100 * u →
+      100 * u ≤ 96 * s →
+        ∀ {p11 p12 p13 p21 p22 p23 p31 p32 p33 : ℕ},
+          ↑p11 = 1367 * s + 59 * u →
+            ↑p12 = 277 * s + u →
+              ↑p13 = 87 * s - u →
+                ↑p21 = 107 * s - u →
+                  ↑p22 = 1877 * s + 65 * u →
+                    ↑p23 = 193 * s + u →
+                      ↑p31 = 238 * s + u →
+                        ↑p32 = 61 * s - u →
+                          ↑p33 = 2273 * s + 71 * u →
+                            Nat.Prime p11 →
+                              Nat.Prime p12 →
+                                Nat.Prime p13 →
+                                  Nat.Prime p21 →
+                                    Nat.Prime p22 →
+                                      Nat.Prime p23 →
+                                        Nat.Prime p31 →
+                                          Nat.Prime p32 →
+                                            Nat.Prime p33 →
+                                              Squarefree (p11 * p12 * p13 * p21 * p22 * p23 * p31 * p32 * p33) ∧
+                                                ∃ dR dC,
+                                                  dR ≠ dC ∧
+                                                    BoxFamily.Perm3 (↑(dR 0)) (↑(dR 1)) (↑(dR 2)) (p11 * p12 * p13)
+                                                        (p21 * p22 * p23) (p31 * p32 * p33) ∧
+                                                      BoxFamily.Perm3 (↑(dC 0)) (↑(dC 1)) (↑(dC 2)) (p11 * p21 * p31)
+                                                          (p12 * p22 * p32) (p13 * p23 * p33) ∧
+                                                        ∀
+                                                          (d :
+                                                            Arxiv.«2602.02349».SideTuple
+                                                              (p11 * p12 * p13 * p21 * p22 * p23 * p31 * p32 * p33) 3),
+                                                          Arxiv.«2602.02349».IsMinimizer d ↔ d = dR ∨ d = dC
+@BoxFamily.exactly_two : ∀ {s u : ℤ},
+  1 ≤ s →
+    -494 * s ≤ 100 * u →
+      100 * u ≤ 96 * s →
+        (∀ p ∈ BoxFamily.vals s u BoxFamily.forms, Nat.Prime p) →
+          ∃ dR dC,
+            dR ≠ dC ∧
+              ∀ (d : Arxiv.«2602.02349».SideTuple (BoxFamily.vol s u) 3),
+                Arxiv.«2602.02349».IsMinimizer d ↔ d = dR ∨ d = dC
+BoxFamily.repo_statement_false : ¬∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), 2 ≤ k → ∃! d, Arxiv.«2602.02349».IsMinimizer d
+== check of the axioms (tools/check_axioms.py) ==
+axioms: OK (11 statements, each depending on exactly propext, Classical.choice, Quot.sound)
+== kernel replay of all modules of the library BoxFamily (leanchecker) ==
+leanchecker: OK
+== done: all checks passed ==
