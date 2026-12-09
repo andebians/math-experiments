@@ -1,0 +1,5 @@
+clone at 1788386ae2054e8b25382da89896deba1103f94f71392cdace6df96b405e52db 2026-12-09T20:32:04+01:00
+ M experiments/007/lean/verify.sh
+?? experiments/007/lean/tools/test_verify_cases.sh
+12c9c453339b138aedb951f3981520708ac5b3f4c68106a9f06c3fa43c7b90ff  verify.sh
+9d6dc1687a5665f58987f871aa1a99fa6912d352b592f844e1300d9fda7fd89a  tools/test_verify_cases.sh

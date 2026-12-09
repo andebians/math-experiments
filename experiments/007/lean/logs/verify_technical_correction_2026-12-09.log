@@ -1,0 +1,525 @@
+== environment ==
+2026-12-09T21:58:20Z
+Darwin arm64
+lean-toolchain: leanprover/lean4:v4.33.1
+LEAN_NUM_THREADS=4
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== sources (sha256) ==
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+c858ee68c45daa0de542bd92b409d645e330b1dfa9adbac9aa4253be1d7687a5  lakefile.toml
+52aac6fa3833c812814448e8dd6d33f9bdbf2c951e64ec4d28b8b3ad85ef93bc  lake-manifest.json
+3cc56fa9c2df77d712fda30dd40bc9abcb2c0bc94f3ee1835281b2e10d94c0ba  Decode.lean
+17228e783d3ad83d0afecee1b094d2b9bdd523b72a733e2097947d06ae9e876b  Decode/Height.lean
+21d2615ec30274f2d311284d1964fbb944a92e9d8087e357939df1c82c3add98  Decode/Sharp.lean
+74a83f53ac21b22608c9f1f90b78f577845b3751446475b3c7f9fd4fa76d6ad6  Decode/SharpReal.lean
+55a5067f4febeb24bc002c4ace6980f7d1e06ee1e7b097d2a6e400e0a190d359  Decode/Decoding.lean
+28ed3d3e3f54cdaaa00e551c723309550ac3d07e973ab72e62df72dd712dbf8f  Decode/Tail.lean
+37d832c45e4160cb9c7923ba41f04b4a523ee4519dd0734eb3c547ad6635d602  Decode/Audit.lean
+12c9c453339b138aedb951f3981520708ac5b3f4c68106a9f06c3fa43c7b90ff  verify.sh
+b5f064482f3c03bba0dc2dfe25c1109f75ad5576bea3466a0a5129530b03039b  tools/check_axioms.py
+13f4e3c9dab213e975c1a7c0f299ddfa32b0482a29f409d0b2469fafd4df5122  tools/gen_audit.py
+bc1155aa873842ff30e06a0b1bb5107c1fc5a1f92a293d5af578bba222d1a66f  tools/scan_forbidden.py
+740ee5091fd2411caa0c8b4a53e85cad05c53cce346ac0da33874c16f17287ee  tools/offline_clean_rebuild.sh
+9d6dc1687a5665f58987f871aa1a99fa6912d352b592f844e1300d9fda7fd89a  tools/test_verify_cases.sh
+== scan for forbidden constructs ==
+scanned 7 file(s): no forbidden constructs
+== the axiom report covers every theorem (Decode/Audit.lean is up to date) ==
+Decode/Audit.lean is identical to the output of tools/gen_audit.py
+== fetching dependencies and Mathlib cache ==
+info: statements_12_07: cloning https://github.com/riccardobrasca/statements_12_07
+info: statements_12_07: checking out revision 'cf33598912f22fb27710f3dc09dba2623aa1c0af'
+info: formal_conjectures: cloning https://github.com/google-deepmind/formal-conjectures
+info: formal_conjectures: checking out revision '599cfdfc8758de33186b134b3da34563305b7e9c'
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [3/27] Built Cache.Cli (283ms)
+✔ [4/27] Built Cache.Lean (310ms)
+✔ [7/27] Built Cache.Infra (272ms)
+✔ [8/27] Built Cache.Cli:c.o (240ms)
+✔ [9/27] Built Cache.Lean:c.o (214ms)
+✔ [10/27] Built Cache.Infra:c.o (97ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (510ms)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (493ms)
+✔ [13/27] Built Cache.IO (704ms)
+✔ [14/27] Built Cache.Hashing (493ms)
+✔ [15/27] Built Cache.IO:c.o (640ms)
+✔ [16/27] Built Cache.Hashing:c.o (192ms)
+✔ [17/27] Built Cache.Requests (937ms)
+✔ [18/27] Built Cache.Marker (384ms)
+✔ [19/27] Built Cache.Marker:c.o (70ms)
+✔ [20/27] Built Cache.Query (437ms)
+✔ [21/27] Built Cache.Query:c.o (138ms)
+✔ [22/27] Built Cache.Requests:c.o (1.1s)
+✔ [23/27] Built Cache.Warning (423ms)
+✔ [24/27] Built Cache.Warning:c.o (128ms)
+✔ [25/27] Built Cache.Main (673ms)
+✔ [26/27] Built Cache.Main:c.o (416ms)
+✔ [27/27] Built cache:exe (988ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/8690 = 0%, 24 KB/s], Decompressed: 0Downloaded: 16 file(s) [attempted 16/8690 = 0%, 16 KB/s], Decompressed: 15Downloaded: 35 file(s) [attempted 35/8690 = 0%, 23 KB/s], Decompressed: 29Downloaded: 62 file(s) [attempted 62/8690 = 0%, 67 KB/s], Decompressed: 61Downloaded: 83 file(s) [attempted 83/8690 = 0%, 106 KB/s], Decompressed: 78Downloaded: 109 file(s) [attempted 109/8690 = 1%, 207 KB/s], Decompressed: 102Downloaded: 142 file(s) [attempted 142/8690 = 1%, 408 KB/s], Decompressed: 133Downloaded: 190 file(s) [attempted 190/8690 = 2%, 47 KB/s], Decompressed: 181Downloaded: 229 file(s) [attempted 229/8690 = 2%, 204 KB/s], Decompressed: 219Downloaded: 267 file(s) [attempted 267/8690 = 3%, 37 KB/s], Decompressed: 252Downloaded: 305 file(s) [attempted 305/8690 = 3%, 668 KB/s], Decompressed: 286Downloaded: 334 file(s) [attempted 334/8690 = 3%, 757 KB/s], Decompressed: 324Downloaded: 372 file(s) [attempted 372/8690 = 4%, 204 KB/s], Decompressed: 363Downloaded: 420 file(s) [attempted 420/8690 = 4%, 145 KB/s], Decompressed: 410Downloaded: 458 file(s) [attempted 458/8690 = 5%, 363 KB/s], Decompressed: 449Downloaded: 496 file(s) [attempted 496/8690 = 5%, 245 KB/s], Decompressed: 487Downloaded: 535 file(s) [attempted 535/8690 = 6%, 135 KB/s], Decompressed: 516Downloaded: 573 file(s) [attempted 573/8690 = 6%, 228 KB/s], Decompressed: 563Downloaded: 621 file(s) [attempted 621/8690 = 7%, 339 KB/s], Decompressed: 611Downloaded: 659 file(s) [attempted 659/8690 = 7%, 126 KB/s], Decompressed: 640Downloaded: 697 file(s) [attempted 697/8690 = 8%, 52 KB/s], Decompressed: 688Downloaded: 745 file(s) [attempted 745/8690 = 8%, 69 KB/s], Decompressed: 736Downloaded: 793 file(s) [attempted 793/8690 = 9%, 244 KB/s], Decompressed: 783Downloaded: 841 file(s) [attempted 841/8690 = 9%, 1160 KB/s], Decompressed: 831Downloaded: 889 file(s) [attempted 889/8690 = 10%, 516 KB/s], Decompressed: 879Downloaded: 929 file(s) [attempted 929/8690 = 10%, 204 KB/s], Decompressed: 908Downloaded: 965 file(s) [attempted 965/8690 = 11%, 70 KB/s], Decompressed: 956Downloaded: 1003 file(s) [attempted 1003/8690 = 11%, 95 KB/s], Decompressed: 994Downloaded: 1043 file(s) [attempted 1043/8690 = 12%, 125 KB/s], Decompressed: 1032Downloaded: 1080 file(s) [attempted 1080/8690 = 12%, 570 KB/s], Decompressed: 1070Downloaded: 1118 file(s) [attempted 1118/8690 = 12%, 83 KB/s], Decompressed: 1109Downloaded: 1156 file(s) [attempted 1156/8690 = 13%, 164 KB/s], Decompressed: 1150Downloaded: 1204 file(s) [attempted 1204/8690 = 13%, 276 KB/s], Decompressed: 1185Downloaded: 1242 file(s) [attempted 1242/8690 = 14%, 34 KB/s], Decompressed: 1223Downloaded: 1281 file(s) [attempted 1281/8690 = 14%, 33 KB/s], Decompressed: 1271Downloaded: 1328 file(s) [attempted 1328/8690 = 15%, 226 KB/s], Decompressed: 1319Downloaded: 1376 file(s) [attempted 1376/8690 = 15%, 48 KB/s], Decompressed: 1367Downloaded: 1424 file(s) [attempted 1424/8690 = 16%, 772 KB/s], Decompressed: 1414Downloaded: 1462 file(s) [attempted 1462/8690 = 16%, 747 KB/s], Decompressed: 1453Downloaded: 1500 file(s) [attempted 1500/8690 = 17%, 662 KB/s], Decompressed: 1491Downloaded: 1539 file(s) [attempted 1539/8690 = 17%, 163 KB/s], Decompressed: 1529Downloaded: 1577 file(s) [attempted 1577/8690 = 18%, 84 KB/s], Decompressed: 1567Downloaded: 1615 file(s) [attempted 1615/8690 = 18%, 71 KB/s], Decompressed: 1586Downloaded: 1653 file(s) [attempted 1653/8690 = 19%, 85 KB/s], Decompressed: 1644Downloaded: 1701 file(s) [attempted 1701/8690 = 19%, 211 KB/s], Decompressed: 1691Downloaded: 1749 file(s) [attempted 1749/8690 = 20%, 69 KB/s], Decompressed: 1739Downloaded: 1787 file(s) [attempted 1787/8690 = 20%, 895 KB/s], Decompressed: 1777Downloaded: 1825 file(s) [attempted 1825/8690 = 21%, 554 KB/s], Decompressed: 1816Downloaded: 1863 file(s) [attempted 1863/8690 = 21%, 84 KB/s], Decompressed: 1854Downloaded: 1902 file(s) [attempted 1902/8690 = 21%, 130 KB/s], Decompressed: 1883Downloaded: 1940 file(s) [attempted 1940/8690 = 22%, 774 KB/s], Decompressed: 1930Downloaded: 1988 file(s) [attempted 1988/8690 = 22%, 42 KB/s], Decompressed: 1978Downloaded: 2026 file(s) [attempted 2026/8690 = 23%, 40 KB/s], Decompressed: 2016Downloaded: 2074 file(s) [attempted 2074/8690 = 23%, 58 KB/s], Decompressed: 2045Downloaded: 2121 file(s) [attempted 2121/8690 = 24%, 55 KB/s], Decompressed: 2102Downloaded: 2160 file(s) [attempted 2160/8690 = 24%, 1529 KB/s], Decompressed: 2150Downloaded: 2198 file(s) [attempted 2198/8690 = 25%, 621 KB/s], Decompressed: 2188Downloaded: 2236 file(s) [attempted 2236/8690 = 25%, 80 KB/s], Decompressed: 2227Downloaded: 2274 file(s) [attempted 2274/8690 = 26%, 68 KB/s], Decompressed: 2265Downloaded: 2321 file(s) [attempted 2321/8690 = 26%, 144 KB/s], Decompressed: 2303Downloaded: 2360 file(s) [attempted 2360/8690 = 27%, 917 KB/s], Decompressed: 2351Downloaded: 2399 file(s) [attempted 2399/8690 = 27%, 284 KB/s], Decompressed: 2379Downloaded: 2437 file(s) [attempted 2437/8690 = 28%, 132 KB/s], Decompressed: 2427Downloaded: 2475 file(s) [attempted 2475/8690 = 28%, 874 KB/s], Decompressed: 2465Downloaded: 2522 file(s) [attempted 2522/8690 = 29%, 79 KB/s], Decompressed: 2504Downloaded: 2561 file(s) [attempted 2561/8690 = 29%, 77 KB/s], Decompressed: 2551Downloaded: 2609 file(s) [attempted 2609/8690 = 30%, 555 KB/s], Decompressed: 2599Downloaded: 2657 file(s) [attempted 2657/8690 = 30%, 322 KB/s], Decompressed: 2647Downloaded: 2704 file(s) [attempted 2704/8690 = 31%, 66 KB/s], Decompressed: 2695Downloaded: 2743 file(s) [attempted 2743/8690 = 31%, 358 KB/s], Decompressed: 2733Downloaded: 2781 file(s) [attempted 2781/8690 = 32%, 112 KB/s], Decompressed: 2771Downloaded: 2819 file(s) [attempted 2819/8690 = 32%, 96 KB/s], Decompressed: 2809Downloaded: 2858 file(s) [attempted 2858/8690 = 32%, 1285 KB/s], Decompressed: 2848Downloaded: 2896 file(s) [attempted 2896/8690 = 33%, 727 KB/s], Decompressed: 2886Downloaded: 2943 file(s) [attempted 2943/8690 = 33%, 256 KB/s], Decompressed: 2934Downloaded: 2991 file(s) [attempted 2991/8690 = 34%, 273 KB/s], Decompressed: 2972Downloaded: 3029 file(s) [attempted 3029/8690 = 34%, 625 KB/s], Decompressed: 3020Downloaded: 3067 file(s) [attempted 3067/8690 = 35%, 208 KB/s], Decompressed: 3058Downloaded: 3115 file(s) [attempted 3115/8690 = 35%, 225 KB/s], Decompressed: 3096Downloaded: 3153 file(s) [attempted 3153/8690 = 36%, 193 KB/s], Decompressed: 3144Downloaded: 3201 file(s) [attempted 3201/8690 = 36%, 36 KB/s], Decompressed: 3182Downloaded: 3249 file(s) [attempted 3249/8690 = 37%, 60 KB/s], Decompressed: 3239Downloaded: 3297 file(s) [attempted 3297/8690 = 37%, 204 KB/s], Decompressed: 3287Downloaded: 3345 file(s) [attempted 3345/8690 = 38%, 551 KB/s], Decompressed: 3335Downloaded: 3392 file(s) [attempted 3392/8690 = 39%, 160 KB/s], Decompressed: 3383Downloaded: 3438 file(s) [attempted 3438/8690 = 39%, 65 KB/s], Decompressed: 3421Downloaded: 3469 file(s) [attempted 3469/8690 = 39%, 86 KB/s], Decompressed: 3459Downloaded: 3507 file(s) [attempted 3507/8690 = 40%, 212 KB/s], Decompressed: 3488Downloaded: 3545 file(s) [attempted 3545/8690 = 40%, 378 KB/s], Decompressed: 3536Downloaded: 3593 file(s) [attempted 3593/8690 = 41%, 530 KB/s], Decompressed: 3583Downloaded: 3631 file(s) [attempted 3631/8690 = 41%, 175 KB/s], Decompressed: 3622Downloaded: 3669 file(s) [attempted 3669/8690 = 42%, 112 KB/s], Decompressed: 3660Downloaded: 3717 file(s) [attempted 3717/8690 = 42%, 409 KB/s], Decompressed: 3708Downloaded: 3765 file(s) [attempted 3765/8690 = 43%, 371 KB/s], Decompressed: 3746Downloaded: 3813 file(s) [attempted 3813/8690 = 43%, 344 KB/s], Decompressed: 3803Downloaded: 3851 file(s) [attempted 3851/8690 = 44%, 362 KB/s], Decompressed: 3832Downloaded: 3889 file(s) [attempted 3889/8690 = 44%, 449 KB/s], Decompressed: 3880Downloaded: 3937 file(s) [attempted 3937/8690 = 45%, 119 KB/s], Decompressed: 3927Downloaded: 3981 file(s) [attempted 3981/8690 = 45%, 237 KB/s], Decompressed: 3956Downloaded: 4013 file(s) [attempted 4013/8690 = 46%, 113 KB/s], Decompressed: 4004Downloaded: 4052 file(s) [attempted 4052/8690 = 46%, 254 KB/s], Decompressed: 4042Downloaded: 4090 file(s) [attempted 4090/8690 = 47%, 69 KB/s], Decompressed: 4080Downloaded: 4128 file(s) [attempted 4128/8690 = 47%, 398 KB/s], Decompressed: 4119Downloaded: 4166 file(s) [attempted 4166/8690 = 47%, 609 KB/s], Decompressed: 4157Downloaded: 4205 file(s) [attempted 4205/8690 = 48%, 36 KB/s], Decompressed: 4185Downloaded: 4252 file(s) [attempted 4252/8690 = 48%, 155 KB/s], Decompressed: 4247Downloaded: 4291 file(s) [attempted 4291/8690 = 49%, 507 KB/s], Decompressed: 4281Downloaded: 4338 file(s) [attempted 4338/8690 = 49%, 669 KB/s], Decompressed: 4329Downloaded: 4386 file(s) [attempted 4386/8690 = 50%, 45 KB/s], Decompressed: 4377Downloaded: 4424 file(s) [attempted 4424/8690 = 50%, 210 KB/s], Decompressed: 4415Downloaded: 4472 file(s) [attempted 4472/8690 = 51%, 154 KB/s], Decompressed: 4471Downloaded: 4520 file(s) [attempted 4520/8690 = 52%, 604 KB/s], Decompressed: 4510Downloaded: 4558 file(s) [attempted 4558/8690 = 52%, 682 KB/s], Decompressed: 4529Downloaded: 4596 file(s) [attempted 4596/8690 = 52%, 400 KB/s], Decompressed: 4587Downloaded: 4635 file(s) [attempted 4635/8690 = 53%, 108 KB/s], Decompressed: 4625Downloaded: 4682 file(s) [attempted 4682/8690 = 53%, 938 KB/s], Decompressed: 4673Downloaded: 4730 file(s) [attempted 4730/8690 = 54%, 742 KB/s], Decompressed: 4721Downloaded: 4768 file(s) [attempted 4768/8690 = 54%, 62 KB/s], Decompressed: 4749Downloaded: 4807 file(s) [attempted 4807/8690 = 55%, 437 KB/s], Decompressed: 4797Downloaded: 4845 file(s) [attempted 4845/8690 = 55%, 307 KB/s], Decompressed: 4826Downloaded: 4893 file(s) [attempted 4893/8690 = 56%, 544 KB/s], Decompressed: 4885Downloaded: 4932 file(s) [attempted 4932/8690 = 56%, 100 KB/s], Decompressed: 4921Downloaded: 4969 file(s) [attempted 4969/8690 = 57%, 393 KB/s], Decompressed: 4959Downloaded: 5017 file(s) [attempted 5017/8690 = 57%, 132 KB/s], Decompressed: 5007Downloaded: 5065 file(s) [attempted 5065/8690 = 58%, 2145 KB/s], Decompressed: 5055Downloaded: 5112 file(s) [attempted 5112/8690 = 58%, 102 KB/s], Decompressed: 5103Downloaded: 5160 file(s) [attempted 5160/8690 = 59%, 1412 KB/s], Decompressed: 5151Downloaded: 5198 file(s) [attempted 5198/8690 = 59%, 208 KB/s], Decompressed: 5179Downloaded: 5227 file(s) [attempted 5227/8690 = 60%, 109 KB/s], Decompressed: 5217Downloaded: 5275 file(s) [attempted 5275/8690 = 60%, 484 KB/s], Decompressed: 5265Downloaded: 5323 file(s) [attempted 5323/8690 = 61%, 360 KB/s], Decompressed: 5313Downloaded: 5370 file(s) [attempted 5370/8690 = 61%, 87 KB/s], Decompressed: 5367Downloaded: 5418 file(s) [attempted 5418/8690 = 62%, 80 KB/s], Decompressed: 5409Downloaded: 5466 file(s) [attempted 5466/8690 = 62%, 683 KB/s], Decompressed: 5456Downloaded: 5504 file(s) [attempted 5504/8690 = 63%, 249 KB/s], Decompressed: 5495Downloaded: 5542 file(s) [attempted 5542/8690 = 63%, 952 KB/s], Decompressed: 5533Downloaded: 5581 file(s) [attempted 5581/8690 = 64%, 139 KB/s], Decompressed: 5571Downloaded: 5628 file(s) [attempted 5628/8690 = 64%, 57 KB/s], Decompressed: 5619Downloaded: 5676 file(s) [attempted 5676/8690 = 65%, 96 KB/s], Decompressed: 5667Downloaded: 5724 file(s) [attempted 5724/8690 = 65%, 78 KB/s], Decompressed: 5714Downloaded: 5772 file(s) [attempted 5772/8690 = 66%, 253 KB/s], Decompressed: 5762Downloaded: 5819 file(s) [attempted 5819/8690 = 66%, 1318 KB/s], Decompressed: 5810Downloaded: 5858 file(s) [attempted 5858/8690 = 67%, 258 KB/s], Decompressed: 5848Downloaded: 5896 file(s) [attempted 5896/8690 = 67%, 556 KB/s], Decompressed: 5877Downloaded: 5934 file(s) [attempted 5934/8690 = 68%, 434 KB/s], Decompressed: 5925Downloaded: 5972 file(s) [attempted 5972/8690 = 68%, 408 KB/s], Decompressed: 5963Downloaded: 6011 file(s) [attempted 6011/8690 = 69%, 115 KB/s], Decompressed: 6001Downloaded: 6049 file(s) [attempted 6049/8690 = 69%, 46 KB/s], Decompressed: 6020Downloaded: 6087 file(s) [attempted 6087/8690 = 70%, 111 KB/s], Decompressed: 6077Downloaded: 6135 file(s) [attempted 6135/8690 = 70%, 625 KB/s], Decompressed: 6125Downloaded: 6173 file(s) [attempted 6173/8690 = 71%, 490 KB/s], Decompressed: 6144Downloaded: 6211 file(s) [attempted 6211/8690 = 71%, 980 KB/s], Decompressed: 6192Downloaded: 6249 file(s) [attempted 6249/8690 = 71%, 278 KB/s], Decompressed: 6221Downloaded: 6288 file(s) [attempted 6288/8690 = 72%, 305 KB/s], Decompressed: 6278Downloaded: 6333 file(s) [attempted 6333/8690 = 72%, 38 KB/s], Decompressed: 6307Downloaded: 6364 file(s) [attempted 6364/8690 = 73%, 450 KB/s], Decompressed: 6355Downloaded: 6409 file(s) [attempted 6409/8690 = 73%, 642 KB/s], Decompressed: 6393Downloaded: 6441 file(s) [attempted 6441/8690 = 74%, 349 KB/s], Decompressed: 6431Downloaded: 6480 file(s) [attempted 6480/8690 = 74%, 502 KB/s], Decompressed: 6469Downloaded: 6517 file(s) [attempted 6517/8690 = 74%, 757 KB/s], Decompressed: 6488Downloaded: 6555 file(s) [attempted 6555/8690 = 75%, 695 KB/s], Decompressed: 6527Downloaded: 6593 file(s) [attempted 6593/8690 = 75%, 213 KB/s], Decompressed: 6584Downloaded: 6632 file(s) [attempted 6632/8690 = 76%, 231 KB/s], Decompressed: 6622Downloaded: 6679 file(s) [attempted 6679/8690 = 76%, 672 KB/s], Decompressed: 6670Downloaded: 6718 file(s) [attempted 6718/8690 = 77%, 46 KB/s], Decompressed: 6699Downloaded: 6756 file(s) [attempted 6756/8690 = 77%, 133 KB/s], Decompressed: 6746Downloaded: 6794 file(s) [attempted 6794/8690 = 78%, 516 KB/s], Decompressed: 6785Downloaded: 6842 file(s) [attempted 6842/8690 = 78%, 426 KB/s], Decompressed: 6832Downloaded: 6890 file(s) [attempted 6890/8690 = 79%, 335 KB/s], Decompressed: 6880Downloaded: 6937 file(s) [attempted 6937/8690 = 79%, 58 KB/s], Decompressed: 6928Downloaded: 6976 file(s) [attempted 6976/8690 = 80%, 528 KB/s], Decompressed: 6966Downloaded: 7015 file(s) [attempted 7015/8690 = 80%, 120 KB/s], Decompressed: 7004Downloaded: 7052 file(s) [attempted 7052/8690 = 81%, 397 KB/s], Decompressed: 7043Downloaded: 7100 file(s) [attempted 7100/8690 = 81%, 103 KB/s], Decompressed: 7090Downloaded: 7138 file(s) [attempted 7138/8690 = 82%, 422 KB/s], Decompressed: 7129Downloaded: 7176 file(s) [attempted 7176/8690 = 82%, 633 KB/s], Decompressed: 7167Downloaded: 7224 file(s) [attempted 7224/8690 = 83%, 1050 KB/s], Decompressed: 7215Downloaded: 7272 file(s) [attempted 7272/8690 = 83%, 63 KB/s], Decompressed: 7253Downloaded: 7320 file(s) [attempted 7320/8690 = 84%, 452 KB/s], Decompressed: 7310Downloaded: 7367 file(s) [attempted 7367/8690 = 84%, 675 KB/s], Decompressed: 7358Downloaded: 7402 file(s) [attempted 7402/8690 = 85%, 198 KB/s], Decompressed: 7387Downloaded: 7434 file(s) [attempted 7434/8690 = 85%, 91 KB/s], Decompressed: 7425Downloaded: 7474 file(s) [attempted 7474/8690 = 86%, 528 KB/s], Decompressed: 7463Downloaded: 7520 file(s) [attempted 7520/8690 = 86%, 173 KB/s], Decompressed: 7511Downloaded: 7559 file(s) [attempted 7559/8690 = 86%, 124 KB/s], Decompressed: 7549Downloaded: 7597 file(s) [attempted 7597/8690 = 87%, 255 KB/s], Decompressed: 7587Downloaded: 7645 file(s) [attempted 7645/8690 = 87%, 119 KB/s], Decompressed: 7635Downloaded: 7692 file(s) [attempted 7692/8690 = 88%, 470 KB/s], Decompressed: 7673Downloaded: 7740 file(s) [attempted 7740/8690 = 89%, 528 KB/s], Decompressed: 7731Downloaded: 7788 file(s) [attempted 7788/8690 = 89%, 966 KB/s], Decompressed: 7778Downloaded: 7826 file(s) [attempted 7826/8690 = 90%, 152 KB/s], Decompressed: 7816Downloaded: 7864 file(s) [attempted 7864/8690 = 90%, 112 KB/s], Decompressed: 7845Downloaded: 7902 file(s) [attempted 7902/8690 = 90%, 866 KB/s], Decompressed: 7893Downloaded: 7941 file(s) [attempted 7941/8690 = 91%, 67 KB/s], Decompressed: 7922Downloaded: 7980 file(s) [attempted 7980/8690 = 91%, 332 KB/s], Decompressed: 7969Downloaded: 8027 file(s) [attempted 8027/8690 = 92%, 22 KB/s], Decompressed: 8008Downloaded: 8074 file(s) [attempted 8074/8690 = 92%, 439 KB/s], Decompressed: 8055Downloaded: 8122 file(s) [attempted 8122/8690 = 93%, 217 KB/s], Decompressed: 8113Downloaded: 8167 file(s) [attempted 8167/8690 = 93%, 645 KB/s], Decompressed: 8132Downloaded: 8199 file(s) [attempted 8199/8690 = 94%, 450 KB/s], Decompressed: 8189Downloaded: 8237 file(s) [attempted 8237/8690 = 94%, 236 KB/s], Decompressed: 8228Downloaded: 8275 file(s) [attempted 8275/8690 = 95%, 165 KB/s], Decompressed: 8256Downloaded: 8323 file(s) [attempted 8323/8690 = 95%, 570 KB/s], Decompressed: 8313Downloaded: 8371 file(s) [attempted 8371/8690 = 96%, 584 KB/s], Decompressed: 8361Downloaded: 8409 file(s) [attempted 8409/8690 = 96%, 250 KB/s], Decompressed: 8380Downloaded: 8447 file(s) [attempted 8447/8690 = 97%, 660 KB/s], Decompressed: 8428Downloaded: 8485 file(s) [attempted 8485/8690 = 97%, 445 KB/s], Decompressed: 8476Downloaded: 8533 file(s) [attempted 8533/8690 = 98%, 567 KB/s], Decompressed: 8524Downloaded: 8581 file(s) [attempted 8581/8690 = 98%, 256 KB/s], Decompressed: 8562Downloaded: 8619 file(s) [attempted 8619/8690 = 99%, 86 KB/s], Decompressed: 8610Downloaded: 8667 file(s) [attempted 8667/8690 = 99%, 336 KB/s], Decompressed: 8666Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 336 KB/s], Decompressed: 8676
+Decompressed 8690 file(s)
+Already decompressed 8690 file(s)
+== pinned dependencies actually used ==
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+formal_conjectures 599cfdfc8758de33186b134b3da34563305b7e9c
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+statements_12_07 cf33598912f22fb27710f3dc09dba2623aa1c0af
+upstream statement files (sha256, git blob):
+3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af  .lake/packages/statements_12_07/Statements/AbcInequalityRationals.lean
+d8cda33add567d0deb86d966a8572eb39fe2c4db
+86a32ddbafe5c734f6c135d3c512ee8f8b90f5101b6bbc52ee867118e7df6849  .lake/packages/statements_12_07/Statements/FueterPolyaExplicit.lean
+96b2a1b36c424131716ec4b043b78e5b6735cccc
+statement files unmodified with respect to the pinned commit
+== build (lake build) ==
+⚠ [8707/8715] Built Statements.AbcInequalityRationals (6.4s)
+warning: Statements/AbcInequalityRationals.lean:49:8: declaration uses `sorry`
+⚠ [8708/8715] Built Statements.FueterPolyaExplicit (6.5s)
+warning: Statements/FueterPolyaExplicit.lean:19:8: declaration uses `sorry`
+✔ [8709/8715] Built Decode.Height (5.5s)
+✔ [8710/8715] Built Decode.Sharp (4.7s)
+✔ [8711/8715] Built Decode.SharpReal (4.2s)
+✔ [8712/8715] Built Decode.Decoding (4.5s)
+✔ [8713/8715] Built Decode.Tail (3.8s)
+✔ [8714/8715] Built Decode (3.2s)
+Build completed successfully (8715 jobs).
+== axioms and statements (Decode/Audit.lean) ==
+'Decode007.naturalRadical_dvd_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.naturalRadical_le_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.abc2_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.one_le_tower_succ' depends on axioms: [propext]
+'Decode007.one_le_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.abc_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.gcd3_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.no_pow_eq_three_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.prod_dvd_pow' depends on axioms: [propext, Quot.sound]
+'Decode007.main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.abcPow_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.one_le_tower3' depends on axioms: [propext]
+'Decode007.abcPow_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.prodA' depends on axioms: [propext, Quot.sound]
+'Decode007.prodB' depends on axioms: [propext, Quot.sound]
+'Decode007.sharp_nat_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.degenerate_Mn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.deg_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_bound_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.nine_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.four_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.rat_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_all_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_nine_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_ge_four_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_cancelled_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.rpow_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.real_form_of_nat_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_real_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.exists_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.exists_primitive_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_iff_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.lt_two_pow'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.le_iterate_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.seven_le_of_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_in_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_iff_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.small_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_iff_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.odd_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.even_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_odd_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_even_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.tower_succ'' depends on axioms: [propext]
+'Decode007.searchBound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_odd_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_even_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_unique_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_unique_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbcInequalityRationals.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FueterPolyaExplicit.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+def AbcInequalityRationals.Statement : Prop :=
+AbcInequalityRationals.AbcStatement.AbcInequality
+def AbcInequalityRationals.AbcStatement.AbcInequality : Prop :=
+∀ (n : ℕ),
+  AbcInequalityRationals.AbcStatement.NaturalInequalityAt (1 / (↑n + 1))
+    ↑(AbcInequalityRationals.AbcStatement.tower 3 (12 * n + 90))
+def AbcInequalityRationals.AbcStatement.NaturalInequalityAt : ℝ → ℝ → Prop :=
+fun ε K =>
+  ∀ (a b c : ℕ),
+    0 < a →
+      0 < b →
+        a.Coprime b → a + b = c → ↑c ≤ K * ↑(AbcInequalityRationals.AbcStatement.naturalRadical (a * b * c)) ^ (1 + ε)
+def AbcInequalityRationals.AbcStatement.naturalRadical : ℕ → ℕ :=
+fun m => ∏ p ∈ m.primeFactors, p
+def AbcInequalityRationals.AbcStatement.tower : ℕ → ℕ → ℕ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → ℕ) x AbcInequalityRationals.AbcStatement.tower._f x_1
+def FueterPolyaExplicit.Statement : Prop :=
+FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom 421
+def FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom : ℕ → Prop :=
+fun z => ∀ (n : ℕ), Odd n → (fun x => 2 ^ x)^[6] z ≤ n → Function.Injective fun p => p.1 ^ n + 3 * p.2 ^ n
+def Decode007.Abc2 : ℝ → Prop :=
+fun K =>
+  ∀ (a b c : ℕ),
+    0 < a →
+      0 < b → a.Coprime b → a + b = c → ↑c ≤ K * ↑(AbcInequalityRationals.AbcStatement.naturalRadical (a * b * c)) ^ 2
+def Decode007.AbcPow : ℕ → ℕ → Prop :=
+fun j K =>
+  ∀ (a b c : ℕ),
+    0 < a →
+      0 < b →
+        a.Coprime b →
+          a + b = c →
+            c ^ (j + 1) ≤ K ^ (j + 1) * AbcInequalityRationals.AbcStatement.naturalRadical (a * b * c) ^ (j + 2)
+def Decode007.searchBound : ℚ → ℕ :=
+fun z => 9 * AbcInequalityRationals.AbcStatement.tower 3 90 * max z.num.natAbs z.den ^ 2
+def Decode007.searchBound4 : ℚ → ℕ :=
+fun z => 243 * AbcInequalityRationals.AbcStatement.tower 3 126 ^ 4 * max z.num.natAbs z.den ^ 5
+Decode007.height_bound_rat : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                      27 * ↑(AbcInequalityRationals.AbcStatement.tower 3 90) * ↑(max z.num.natAbs z.den) ^ 6
+Decode007.height_bound_of_abc : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                  27 * ↑(AbcInequalityRationals.AbcStatement.tower 3 90) * ↑(max u.natAbs v.natAbs) ^ 6
+@Decode007.height_bound_int : ∀ {K : ℝ},
+  Decode007.Abc2 K →
+    1 ≤ K →
+      ∀ {n : ℕ},
+        6 ≤ n →
+          ∀ {a b q u v : ℤ},
+            0 < q →
+              0 < v →
+                (↑(a.gcd b)).gcd q = 1 →
+                  v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤ 27 * K * ↑(max u.natAbs v.natAbs) ^ 6
+Decode007.abcPow_of_statement : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ), Decode007.AbcPow j (AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90))
+Decode007.sharp_height_bound : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                    3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                        (u.natAbs * max u.natAbs v.natAbs ^ (j + 1)) *
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.sharp_height_bound_all : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                  3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                      max u.natAbs v.natAbs ^ (j + 2) *
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.sharp_height_bound_cancelled : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                  3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                    max u.natAbs v.natAbs ^ (j + 2)
+Decode007.height_bound_nine : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                  9 * AbcInequalityRationals.AbcStatement.tower 3 90 * max u.natAbs v.natAbs ^ 2
+Decode007.height_bound_ge_four : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                  243 * AbcInequalityRationals.AbcStatement.tower 3 126 ^ 4 * max u.natAbs v.natAbs ^ 5
+Decode007.sharp_height_bound_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                        3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                            (z.num.natAbs * max z.num.natAbs z.den ^ (j + 1)) *
+                          max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.sharp_height_bound_all_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                      3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                          max z.num.natAbs z.den ^ (j + 2) *
+                        max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.sharp_height_bound_cancelled_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                      3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                        max z.num.natAbs z.den ^ (j + 2)
+Decode007.height_bound_nine_rat : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                      9 * AbcInequalityRationals.AbcStatement.tower 3 90 * max z.num.natAbs z.den ^ 2
+Decode007.height_bound_ge_four_rat : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                      243 * AbcInequalityRationals.AbcStatement.tower 3 126 ^ 4 * max z.num.natAbs z.den ^ 5
+Decode007.sharp_height_bound_real : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                    3 ^ (1 + 1 / (↑j + 1)) * ↑(AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90)) *
+                          ↑u.natAbs ^ (1 / (↑j + 1)) *
+                        ↑(max u.natAbs v.natAbs) *
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+Decode007.sharp_height_bound_real_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                        3 ^ (1 + 1 / (↑j + 1)) * ↑(AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90)) *
+                              ↑z.num.natAbs ^ (1 / (↑j + 1)) *
+                            ↑(max z.num.natAbs z.den) *
+                          ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+Decode007.exists_primitive_rep : ∀ (x y : ℚ), ∃ a b q, 0 < q ∧ x = ↑a / ↑q ∧ y = ↑b / ↑q ∧ (↑(a.gcd b)).gcd q = 1
+Decode007.preimage_in_box : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧ max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤ Decode007.searchBound z
+Decode007.image_iff_box : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+Decode007.preimage_unique : FueterPolyaExplicit.Statement →
+  ∀ {n : ℕ},
+    Odd n →
+      (fun x => 2 ^ x)^[6] 421 ≤ n →
+        ∀ {z x y x' y' : ℚ}, x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+Decode007.decode : AbcInequalityRationals.Statement →
+  FueterPolyaExplicit.Statement →
+    ∀ {n : ℕ},
+      Odd n →
+        (fun x => 2 ^ x)^[6] 421 ≤ n →
+          ∀ (z : ℚ),
+            (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+              ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                  ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                    (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z ∧
+                      ∀ (x y : ℚ), x ^ n + 3 * y ^ n = z → x = ↑a / ↑q ∧ y = ↑b / ↑q
+Decode007.preimage_in_box_ge_four : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤ Decode007.searchBound4 z
+Decode007.image_iff_box_ge_four : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+Decode007.small_preimage : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∃ s t, (s = -1 ∨ s = 0 ∨ s = 1) ∧ (t = -1 ∨ t = 0 ∨ t = 1) ∧ x = ↑s ∧ y = ↑t
+Decode007.image_odd_tail : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+Decode007.image_even_tail : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Even n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+Decode007.image_odd_tail_explicit : AbcInequalityRationals.Statement →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ n →
+            ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+Decode007.image_even_tail_explicit : AbcInequalityRationals.Statement →
+  ∀ {n L : ℕ},
+    Even n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ n →
+            ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+Decode007.preimage_unique_tail : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+Decode007.preimage_unique_tail_explicit : AbcInequalityRationals.Statement →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ n →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+Decode007.preimage_lt_two_pow : AbcInequalityRationals.Statement →
+  ∀ {n L lam : ℕ} (x y z : ℚ),
+    x ^ n + 3 * y ^ n = z →
+      max z.num.natAbs z.den < 2 ^ L →
+        4 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ (n - 6) * lam →
+          ∀ (a b q : ℤ),
+            0 < q → x = ↑a / ↑q → y = ↑b / ↑q → (↑(a.gcd b)).gcd q = 1 → max a.natAbs (max b.natAbs q.natAbs) < 2 ^ lam
+axiom check: 67 theorem(s) in the sources, 67 in the report, all within [propext, Classical.choice, Quot.sound]
+== kernel replay of the compiled modules (leanchecker) ==
+replaying Decode.Tail
+replaying Decode.Decoding
+replaying Decode.SharpReal
+replaying Decode.Sharp
+replaying Decode.Height
+leanchecker: OK
+2026-12-09T22:00:48Z
+== done: all checks passed ==

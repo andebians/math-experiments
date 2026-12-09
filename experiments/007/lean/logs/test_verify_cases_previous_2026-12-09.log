@@ -1,0 +1,28 @@
+test of a verify.sh with sha256 76fd3aa9cd5c846ef29af864af517f3e25c428d22a360e3e09c59ceab6833db9
+2026-12-09T22:00:48Z
+case 1: exit status 0; success line ("leanchecker: OK" or "all checks passed"): yes
+  lines of the output about leanchecker, the kernel and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker: OK
+    last: == done: all checks passed ==
+  verdict: as expected
+case 2: exit status 1; success line ("leanchecker: OK" or "all checks passed"): no
+  lines of the output about leanchecker, the kernel and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker found a problem in Decode.Tail
+    (kernel) declaration type mismatch, 'Decode007.verifyTestIllTyped' has type
+    last:   False
+  verdict: as expected
+case 3a: exit status 1; success line ("leanchecker: OK" or "all checks passed"): no
+  lines of the output about leanchecker, the kernel and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    error: toolchain 'leanprover/lean4:v4.33.1' does not have the binary `WORKDIR/case3_home/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker`
+    last: error: toolchain 'leanprover/lean4:v4.33.1' does not have the binary `WORKDIR/case3_home/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker`
+  verdict: as expected
+case 3b: exit status 0; success line ("leanchecker: OK" or "all checks passed"): yes
+  lines of the output about leanchecker, the kernel and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker not found in this toolchain; skipped
+    last: == done: all checks passed ==
+  verdict: NOT as expected
+== result: 1 of the runs not as expected, not conclusive or not run ==

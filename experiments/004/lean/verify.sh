@@ -12,10 +12,11 @@
 #              Papers/arxiv_2609_20516/Defs.lean of google-deepmind/formal-papers-2026
 #              (comparison of the copied definitions skipped if absent).
 #
-# Success criterion: exit status 0; every `#print axioms` line shows a subset of
-# [propext, Classical.choice, Quot.sound]; the kernel replay reports no error and the line
-# `leanchecker: OK` is printed (if leanchecker is not in the toolchain, the replay is skipped
-# with a message, and the exit status alone does not show that it ran).
+# Success criterion: exit status 0 and the last line `== done: all checks passed ==`; every
+# `#print axioms` line shows a subset of [propext, Classical.choice, Quot.sound]; the kernel
+# replay reports no error and the line `leanchecker: OK` is printed. If leanchecker cannot be
+# run (for instance because the toolchain has none) or reports an error, the script stops with
+# exit status 1 (since 9 December 2026; before, a missing leanchecker was skipped).
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 cd "$HERE"
@@ -67,11 +68,11 @@ cat logs/audit_output.txt
 python3 tools/check_axioms.py logs/audit_output.txt 31
 
 echo "== kernel replay of the compiled modules (leanchecker) =="
-if command -v leanchecker >/dev/null 2>&1; then
-  lake env leanchecker $MODULES
+if lake env leanchecker $MODULES; then
   echo "leanchecker: OK"
 else
-  echo "leanchecker not found in this toolchain; skipped"
+  echo "== stopped: the kernel replay did not succeed =="
+  exit 1
 fi
 
 echo "== cross-check of the Lean definitions against the Python reference =="

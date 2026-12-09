@@ -8,7 +8,9 @@
 # Success criterion: exit status 0.  This means: the forbidden-construct scan is clean, the
 # generated axiom report is up to date and covers every theorem of the package, every
 # `#print axioms` line of this package shows a subset of [propext, Classical.choice, Quot.sound],
-# and the kernel replay (leanchecker) reports no error.
+# and the kernel replay (leanchecker) reports no error.  If leanchecker cannot be run (for
+# instance because the toolchain has none) or reports an error, the script stops with exit
+# status 1 (since 9 December 2026; before, a missing leanchecker was skipped).
 #
 # The announced statements are imported from the pinned mirror (see lakefile.toml) and are used
 # only as hypotheses.  The upstream declarations `AbcInequalityRationals.statement` and
@@ -75,11 +77,12 @@ echo "== kernel replay of the compiled modules (leanchecker) =="
 # environment given by their imports (the imports themselves, i.e. Mathlib and the statement
 # files, are loaded and not replayed).  It prints one line per module with -v and exits with a
 # non-zero status on any problem.
-if command -v leanchecker >/dev/null 2>&1; then
-  lake env leanchecker -v Decode.Height Decode.Sharp Decode.SharpReal Decode.Decoding Decode.Tail
+if lake env leanchecker -v Decode.Height Decode.Sharp Decode.SharpReal Decode.Decoding Decode.Tail
+then
   echo "leanchecker: OK"
 else
-  echo "leanchecker not found in this toolchain; skipped"
+  echo "== stopped: the kernel replay did not succeed =="
+  exit 1
 fi
 date -u +"%Y-%m-%dT%H:%M:%SZ"
 echo "== done: all checks passed =="

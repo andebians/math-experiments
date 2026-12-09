@@ -224,7 +224,8 @@ checkout and with modules that were already compiled (`lean/logs/verify_after_fi
 `leanchecker: OK`, an axiom report identical to `lean/logs/audit_output.txt`, 319,712 cross-check values with 0
 mismatches, and all eight copied declarations identical to the upstream file. If `leanchecker` is not in the
 toolchain, the script still skips the replay with a message and exits with status 0; so the line `leanchecker: OK`
-remains the criterion.
+remains the criterion. [Technical correction of 9 December 2026: since then the script stops with exit status 1
+when `leanchecker` is missing or fails; see the revision history of the experiment page.]
 
 ## 6. Reproduction from a fresh checkout
 

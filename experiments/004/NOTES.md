@@ -34,7 +34,8 @@ Software used: GAP 4.16.1 with SmallGrp 1.7.0, Python 3.15.2 (standard library o
 
 | Command (from this directory) | Checks | Expected output |
 |---|---|---|
-| `(cd lean && ./verify.sh)` | Lean build, scan for forbidden constructs, axiom report, kernel replay | the lines `leanchecker: OK` and `== done: all checks passed ==` (the exit status is also 0 when `leanchecker` is missing); logs in `lean/logs/`. The comparison with the upstream `Defs.lean` runs only if `UPSTREAM_DEFS` names a copy of that file |
+| `(cd lean && ./verify.sh)` | Lean build, scan for forbidden constructs, axiom report, kernel replay | the lines `leanchecker: OK` and `== done: all checks passed ==` (the exit status is also 0 when `leanchecker` is missing [technical correction of 9 December 2026: no longer; the script now stops with exit status 1 when `leanchecker` is missing or fails]); logs in `lean/logs/`. The comparison with the upstream `Defs.lean` runs only if `UPSTREAM_DEFS` names a copy of that file |
+| `(cd lean && tools/test_verify_cases.sh ./verify.sh <new directory>)`, after `./verify.sh` [technical correction of 9 December 2026] | `lean/verify.sh` in three cases: package unchanged, a theorem added without the kernel check, toolchain without `leanchecker` (with and without the elan proxy) | `== result: all 4 runs as expected ==`; log `lean/logs/test_verify_cases_2026-12-09.log` |
 | `(cd minimality && gap -q -A -b verify_minimality.g \| tail -1)` | Theorem 5 | `FINAL RESULT: PASS`; full log `minimality/logs/verify.log` |
 | `(cd minimality && GAP=gap python3 test_verifier.py)` | the verifier rejects 15 damaged certificates | `minimality/logs/mutation_tests.log` |
 | `python3 code/family_a.py 3 5 7 9` | Theorem 1 for B = Z/m | `logs/family_a.log` |

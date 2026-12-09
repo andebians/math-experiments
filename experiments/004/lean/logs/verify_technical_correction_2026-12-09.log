@@ -1,0 +1,399 @@
+== environment ==
+2026-12-09T21:46:38Z
+Darwin arm64
+lean-toolchain: leanprover/lean4:v4.33.1
+LEAN_NUM_THREADS=4
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== sources (sha256) ==
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+3c7e184b9eed41a4f3f0eb78c84a76ca804a6a53751e35a5f841ea6110d046a9  lakefile.toml
+5a6f7d5aed235d69913ea0605f3b148a5fa9efcab6eeabfbf9c6fe298b87ac1b  lake-manifest.json
+5d2f3a8a27382f99ec85dfeecdbd97a636c79cae148509c3a0462374089e0f5c  PowerMaps.lean
+00602d1bdb2f3acce8d7ae11c7fb187f929e97a574076a7d0fdcda725ce72d7d  PowerMaps/Defs.lean
+2efdd28757ddd366e07ac883679bebd389506e939295a23f1905dcf4301dae6a  PowerMaps/Q32.lean
+14a69d041815cdde5e679340e28629f56f5b299d026b98c14931050e5b79653d  PowerMaps/Family.lean
+47ff8feb05ab5f569c3e788c136648fc5372dae999f4e1ed437513798eab17eb  PowerMaps/Presentation.lean
+6d2a0250021d7672685aa66daba822bdc97a6a0a30bfafba82dffb417d5c3ccf  PowerMaps/NotRelTwo.lean
+40c2604227a471b7bc6cd0a3147437dc2cf8b656c92747efe86532e0e2652382  PowerMaps/RelFive.lean
+4cd1cfd30dc839ac7ecfde00572f74bee660496277bed3296070d1bf26f512ef  PowerMaps/Main.lean
+93a1b3bd2f2cbe1669c81eceff38737260279ca355a8918fdb4144eee64442e5  PowerMaps/Audit.lean
+fbe569c7300023a3ef4504ebae8d82d477ac60917304d9317b7d68f5216c7c39  tools/scan_forbidden.py
+14aa01567bf7609fdaaf0e05c2b31918ad5ceb1a970c1ec0ca919b0270d981f7  tools/check_axioms.py
+852670c3b610294f70148a6d308ffab0185c394ccb7a6c5259fa1080bd133b6b  tools/compare_defs.py
+faf51ca6f4c7a16cf892b34294d09c0cd1dccbe4812ffdbd3afbf3d17d5f5716  tools/CrossCheck.lean
+a45490fe38c671434a8cea418f0b125806b3d33477584c48b5b3b617fc5a02bd  tools/crosscheck.py
+aef38b7c83786692b18071e50a600b53ab187cd43ee17ee70832c8e51e116682  tools/offline_clean_rebuild.sh
+ea471f1189cc6b81c659290d27cbde52c1abfeef94a333292fec4ea590fe9722  verify.sh
+== scan for forbidden constructs ==
+scanned 10 file(s): no forbidden constructs
+== fetching dependencies and Mathlib cache ==
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [3/27] Built Cache.Cli (297ms)
+✔ [4/27] Built Cache.Lean (327ms)
+✔ [7/27] Built Cache.Infra (289ms)
+✔ [8/27] Built Cache.Cli:c.o (251ms)
+✔ [9/27] Built Cache.Lean:c.o (221ms)
+✔ [10/27] Built Cache.Infra:c.o (101ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (533ms)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (502ms)
+✔ [13/27] Built Cache.IO (707ms)
+✔ [14/27] Built Cache.Hashing (477ms)
+✔ [15/27] Built Cache.IO:c.o (631ms)
+✔ [16/27] Built Cache.Hashing:c.o (191ms)
+✔ [17/27] Built Cache.Requests (926ms)
+✔ [18/27] Built Cache.Marker (407ms)
+✔ [19/27] Built Cache.Marker:c.o (71ms)
+✔ [20/27] Built Cache.Query (441ms)
+✔ [21/27] Built Cache.Query:c.o (148ms)
+✔ [22/27] Built Cache.Requests:c.o (1.2s)
+✔ [23/27] Built Cache.Warning (431ms)
+✔ [24/27] Built Cache.Warning:c.o (129ms)
+✔ [25/27] Built Cache.Main (649ms)
+✔ [26/27] Built Cache.Main:c.o (407ms)
+✔ [27/27] Built cache:exe (1000ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/8690 = 0%, 26 KB/s], Decompressed: 0Downloaded: 14 file(s) [attempted 14/8690 = 0%, 7 KB/s], Decompressed: 11Downloaded: 35 file(s) [attempted 35/8690 = 0%, 22 KB/s], Decompressed: 30Downloaded: 61 file(s) [attempted 61/8690 = 0%, 79 KB/s], Decompressed: 57Downloaded: 98 file(s) [attempted 98/8690 = 1%, 236 KB/s], Decompressed: 89Downloaded: 137 file(s) [attempted 137/8690 = 1%, 90 KB/s], Decompressed: 127Downloaded: 181 file(s) [attempted 181/8690 = 2%, 633 KB/s], Decompressed: 171Downloaded: 229 file(s) [attempted 229/8690 = 2%, 100 KB/s], Decompressed: 219Downloaded: 276 file(s) [attempted 276/8690 = 3%, 287 KB/s], Decompressed: 257Downloaded: 324 file(s) [attempted 324/8690 = 3%, 74 KB/s], Decompressed: 315Downloaded: 372 file(s) [attempted 372/8690 = 4%, 403 KB/s], Decompressed: 353Downloaded: 420 file(s) [attempted 420/8690 = 4%, 148 KB/s], Decompressed: 410Downloaded: 468 file(s) [attempted 468/8690 = 5%, 77 KB/s], Decompressed: 458Downloaded: 516 file(s) [attempted 516/8690 = 5%, 192 KB/s], Decompressed: 506Downloaded: 563 file(s) [attempted 563/8690 = 6%, 64 KB/s], Decompressed: 554Downloaded: 611 file(s) [attempted 611/8690 = 7%, 783 KB/s], Decompressed: 602Downloaded: 659 file(s) [attempted 659/8690 = 7%, 197 KB/s], Decompressed: 650Downloaded: 697 file(s) [attempted 697/8690 = 8%, 52 KB/s], Decompressed: 688Downloaded: 736 file(s) [attempted 736/8690 = 8%, 428 KB/s], Decompressed: 726Downloaded: 774 file(s) [attempted 774/8690 = 8%, 1409 KB/s], Decompressed: 764Downloaded: 812 file(s) [attempted 812/8690 = 9%, 60 KB/s], Decompressed: 803Downloaded: 850 file(s) [attempted 850/8690 = 9%, 595 KB/s], Decompressed: 841Downloaded: 889 file(s) [attempted 889/8690 = 10%, 140 KB/s], Decompressed: 879Downloaded: 927 file(s) [attempted 927/8690 = 10%, 174 KB/s], Decompressed: 917Downloaded: 975 file(s) [attempted 975/8690 = 11%, 319 KB/s], Decompressed: 965Downloaded: 1013 file(s) [attempted 1013/8690 = 11%, 583 KB/s], Decompressed: 1003Downloaded: 1051 file(s) [attempted 1051/8690 = 12%, 810 KB/s], Decompressed: 1042Downloaded: 1089 file(s) [attempted 1089/8690 = 12%, 232 KB/s], Decompressed: 1080Downloaded: 1128 file(s) [attempted 1128/8690 = 12%, 67 KB/s], Decompressed: 1118Downloaded: 1175 file(s) [attempted 1175/8690 = 13%, 120 KB/s], Decompressed: 1166Downloaded: 1223 file(s) [attempted 1223/8690 = 14%, 110 KB/s], Decompressed: 1204Downloaded: 1271 file(s) [attempted 1271/8690 = 14%, 385 KB/s], Decompressed: 1261Downloaded: 1319 file(s) [attempted 1319/8690 = 15%, 89 KB/s], Decompressed: 1309Downloaded: 1367 file(s) [attempted 1367/8690 = 15%, 86 KB/s], Decompressed: 1357Downloaded: 1414 file(s) [attempted 1414/8690 = 16%, 1098 KB/s], Decompressed: 1405Downloaded: 1453 file(s) [attempted 1453/8690 = 16%, 582 KB/s], Decompressed: 1443Downloaded: 1491 file(s) [attempted 1491/8690 = 17%, 237 KB/s], Decompressed: 1481Downloaded: 1529 file(s) [attempted 1529/8690 = 17%, 631 KB/s], Decompressed: 1519Downloaded: 1567 file(s) [attempted 1567/8690 = 18%, 198 KB/s], Decompressed: 1558Downloaded: 1615 file(s) [attempted 1615/8690 = 18%, 309 KB/s], Decompressed: 1605Downloaded: 1663 file(s) [attempted 1663/8690 = 19%, 546 KB/s], Decompressed: 1653Downloaded: 1707 file(s) [attempted 1707/8690 = 19%, 305 KB/s], Decompressed: 1682Downloaded: 1739 file(s) [attempted 1739/8690 = 20%, 445 KB/s], Decompressed: 1730Downloaded: 1777 file(s) [attempted 1777/8690 = 20%, 280 KB/s], Decompressed: 1768Downloaded: 1816 file(s) [attempted 1816/8690 = 20%, 726 KB/s], Decompressed: 1806Downloaded: 1856 file(s) [attempted 1856/8690 = 21%, 223 KB/s], Decompressed: 1844Downloaded: 1893 file(s) [attempted 1893/8690 = 21%, 518 KB/s], Decompressed: 1883Downloaded: 1930 file(s) [attempted 1930/8690 = 22%, 171 KB/s], Decompressed: 1921Downloaded: 1969 file(s) [attempted 1969/8690 = 22%, 96 KB/s], Decompressed: 1959Downloaded: 2007 file(s) [attempted 2007/8690 = 23%, 330 KB/s], Decompressed: 1997Downloaded: 2054 file(s) [attempted 2054/8690 = 23%, 129 KB/s], Decompressed: 2035Downloaded: 2083 file(s) [attempted 2083/8690 = 23%, 273 KB/s], Decompressed: 2064Downloaded: 2121 file(s) [attempted 2121/8690 = 24%, 124 KB/s], Decompressed: 2112Downloaded: 2160 file(s) [attempted 2160/8690 = 24%, 328 KB/s], Decompressed: 2150Downloaded: 2207 file(s) [attempted 2207/8690 = 25%, 123 KB/s], Decompressed: 2198Downloaded: 2255 file(s) [attempted 2255/8690 = 25%, 389 KB/s], Decompressed: 2246Downloaded: 2303 file(s) [attempted 2303/8690 = 26%, 191 KB/s], Decompressed: 2293Downloaded: 2351 file(s) [attempted 2351/8690 = 27%, 130 KB/s], Decompressed: 2341Downloaded: 2389 file(s) [attempted 2389/8690 = 27%, 291 KB/s], Decompressed: 2379Downloaded: 2427 file(s) [attempted 2427/8690 = 27%, 277 KB/s], Decompressed: 2418Downloaded: 2466 file(s) [attempted 2466/8690 = 28%, 37 KB/s], Decompressed: 2456Downloaded: 2504 file(s) [attempted 2504/8690 = 28%, 184 KB/s], Decompressed: 2494Downloaded: 2542 file(s) [attempted 2542/8690 = 29%, 100 KB/s], Decompressed: 2523Downloaded: 2580 file(s) [attempted 2580/8690 = 29%, 142 KB/s], Decompressed: 2561Downloaded: 2626 file(s) [attempted 2626/8690 = 30%, 98 KB/s], Decompressed: 2609Downloaded: 2666 file(s) [attempted 2666/8690 = 30%, 336 KB/s], Decompressed: 2657Downloaded: 2714 file(s) [attempted 2714/8690 = 31%, 35 KB/s], Decompressed: 2704Downloaded: 2762 file(s) [attempted 2762/8690 = 31%, 130 KB/s], Decompressed: 2752Downloaded: 2809 file(s) [attempted 2809/8690 = 32%, 40 KB/s], Decompressed: 2800Downloaded: 2857 file(s) [attempted 2857/8690 = 32%, 143 KB/s], Decompressed: 2848Downloaded: 2905 file(s) [attempted 2905/8690 = 33%, 32 KB/s], Decompressed: 2895Downloaded: 2953 file(s) [attempted 2953/8690 = 33%, 559 KB/s], Decompressed: 2943Downloaded: 2991 file(s) [attempted 2991/8690 = 34%, 217 KB/s], Decompressed: 2981Downloaded: 3029 file(s) [attempted 3029/8690 = 34%, 245 KB/s], Decompressed: 3020Downloaded: 3070 file(s) [attempted 3070/8690 = 35%, 246 KB/s], Decompressed: 3048Downloaded: 3106 file(s) [attempted 3106/8690 = 35%, 79 KB/s], Decompressed: 3096Downloaded: 3146 file(s) [attempted 3146/8690 = 36%, 141 KB/s], Decompressed: 3134Downloaded: 3182 file(s) [attempted 3182/8690 = 36%, 219 KB/s], Decompressed: 3163Downloaded: 3211 file(s) [attempted 3211/8690 = 36%, 54 KB/s], Decompressed: 3201Downloaded: 3259 file(s) [attempted 3259/8690 = 37%, 74 KB/s], Decompressed: 3249Downloaded: 3306 file(s) [attempted 3306/8690 = 38%, 25 KB/s], Decompressed: 3297Downloaded: 3345 file(s) [attempted 3345/8690 = 38%, 282 KB/s], Decompressed: 3335Downloaded: 3392 file(s) [attempted 3392/8690 = 39%, 253 KB/s], Decompressed: 3383Downloaded: 3431 file(s) [attempted 3431/8690 = 39%, 48 KB/s], Decompressed: 3411Downloaded: 3469 file(s) [attempted 3469/8690 = 39%, 592 KB/s], Decompressed: 3459Downloaded: 3507 file(s) [attempted 3507/8690 = 40%, 720 KB/s], Decompressed: 3497Downloaded: 3550 file(s) [attempted 3550/8690 = 40%, 46 KB/s], Decompressed: 3526Downloaded: 3583 file(s) [attempted 3583/8690 = 41%, 282 KB/s], Decompressed: 3574Downloaded: 3622 file(s) [attempted 3622/8690 = 41%, 237 KB/s], Decompressed: 3612Downloaded: 3669 file(s) [attempted 3669/8690 = 42%, 119 KB/s], Decompressed: 3660Downloaded: 3717 file(s) [attempted 3717/8690 = 42%, 361 KB/s], Decompressed: 3708Downloaded: 3765 file(s) [attempted 3765/8690 = 43%, 1307 KB/s], Decompressed: 3755Downloaded: 3813 file(s) [attempted 3813/8690 = 43%, 352 KB/s], Decompressed: 3803Downloaded: 3851 file(s) [attempted 3851/8690 = 44%, 78 KB/s], Decompressed: 3841Downloaded: 3889 file(s) [attempted 3889/8690 = 44%, 449 KB/s], Decompressed: 3880Downloaded: 3927 file(s) [attempted 3927/8690 = 45%, 390 KB/s], Decompressed: 3918Downloaded: 3966 file(s) [attempted 3966/8690 = 45%, 419 KB/s], Decompressed: 3956Downloaded: 4004 file(s) [attempted 4004/8690 = 46%, 200 KB/s], Decompressed: 3994Downloaded: 4052 file(s) [attempted 4052/8690 = 46%, 271 KB/s], Decompressed: 4042Downloaded: 4099 file(s) [attempted 4099/8690 = 47%, 24 KB/s], Decompressed: 4090Downloaded: 4138 file(s) [attempted 4138/8690 = 47%, 699 KB/s], Decompressed: 4128Downloaded: 4176 file(s) [attempted 4176/8690 = 48%, 270 KB/s], Decompressed: 4166Downloaded: 4214 file(s) [attempted 4214/8690 = 48%, 40 KB/s], Decompressed: 4205Downloaded: 4252 file(s) [attempted 4252/8690 = 48%, 54 KB/s], Decompressed: 4224Downloaded: 4300 file(s) [attempted 4300/8690 = 49%, 278 KB/s], Decompressed: 4291Downloaded: 4338 file(s) [attempted 4338/8690 = 49%, 341 KB/s], Decompressed: 4329Downloaded: 4386 file(s) [attempted 4386/8690 = 50%, 339 KB/s], Decompressed: 4367Downloaded: 4434 file(s) [attempted 4434/8690 = 51%, 451 KB/s], Decompressed: 4424Downloaded: 4482 file(s) [attempted 4482/8690 = 51%, 122 KB/s], Decompressed: 4472Downloaded: 4529 file(s) [attempted 4529/8690 = 52%, 427 KB/s], Decompressed: 4520Downloaded: 4577 file(s) [attempted 4577/8690 = 52%, 206 KB/s], Decompressed: 4568Downloaded: 4615 file(s) [attempted 4615/8690 = 53%, 81 KB/s], Decompressed: 4596Downloaded: 4663 file(s) [attempted 4663/8690 = 53%, 40 KB/s], Decompressed: 4654Downloaded: 4711 file(s) [attempted 4711/8690 = 54%, 151 KB/s], Decompressed: 4701Downloaded: 4749 file(s) [attempted 4749/8690 = 54%, 684 KB/s], Decompressed: 4730Downloaded: 4787 file(s) [attempted 4787/8690 = 55%, 55 KB/s], Decompressed: 4778Downloaded: 4835 file(s) [attempted 4835/8690 = 55%, 197 KB/s], Decompressed: 4816Downloaded: 4883 file(s) [attempted 4883/8690 = 56%, 82 KB/s], Decompressed: 4864Downloaded: 4931 file(s) [attempted 4931/8690 = 56%, 951 KB/s], Decompressed: 4927Downloaded: 4967 file(s) [attempted 4967/8690 = 57%, 49 KB/s], Decompressed: 4940Downloaded: 4998 file(s) [attempted 4998/8690 = 57%, 66 KB/s], Decompressed: 4988Downloaded: 5045 file(s) [attempted 5045/8690 = 58%, 233 KB/s], Decompressed: 5036Downloaded: 5093 file(s) [attempted 5093/8690 = 58%, 378 KB/s], Decompressed: 5074Downloaded: 5141 file(s) [attempted 5141/8690 = 59%, 257 KB/s], Decompressed: 5131Downloaded: 5189 file(s) [attempted 5189/8690 = 59%, 57 KB/s], Decompressed: 5179Downloaded: 5227 file(s) [attempted 5227/8690 = 60%, 106 KB/s], Decompressed: 5217Downloaded: 5275 file(s) [attempted 5275/8690 = 60%, 1881 KB/s], Decompressed: 5256Downloaded: 5316 file(s) [attempted 5316/8690 = 61%, 1420 KB/s], Decompressed: 5294Downloaded: 5351 file(s) [attempted 5351/8690 = 61%, 168 KB/s], Decompressed: 5342Downloaded: 5399 file(s) [attempted 5399/8690 = 62%, 76 KB/s], Decompressed: 5389Downloaded: 5437 file(s) [attempted 5437/8690 = 62%, 355 KB/s], Decompressed: 5428Downloaded: 5485 file(s) [attempted 5485/8690 = 63%, 1029 KB/s], Decompressed: 5475Downloaded: 5533 file(s) [attempted 5533/8690 = 63%, 331 KB/s], Decompressed: 5523Downloaded: 5571 file(s) [attempted 5571/8690 = 64%, 715 KB/s], Decompressed: 5561Downloaded: 5609 file(s) [attempted 5609/8690 = 64%, 139 KB/s], Decompressed: 5600Downloaded: 5657 file(s) [attempted 5657/8690 = 65%, 203 KB/s], Decompressed: 5647Downloaded: 5695 file(s) [attempted 5695/8690 = 65%, 74 KB/s], Decompressed: 5686Downloaded: 5733 file(s) [attempted 5733/8690 = 65%, 74 KB/s], Decompressed: 5714Downloaded: 5768 file(s) [attempted 5768/8690 = 66%, 1107 KB/s], Decompressed: 5753Downloaded: 5810 file(s) [attempted 5810/8690 = 66%, 595 KB/s], Decompressed: 5800Downloaded: 5857 file(s) [attempted 5857/8690 = 67%, 202 KB/s], Decompressed: 5819Downloaded: 5886 file(s) [attempted 5886/8690 = 67%, 209 KB/s], Decompressed: 5867Downloaded: 5915 file(s) [attempted 5915/8690 = 68%, 847 KB/s], Decompressed: 5905Downloaded: 5963 file(s) [attempted 5963/8690 = 68%, 459 KB/s], Decompressed: 5953Downloaded: 6001 file(s) [attempted 6001/8690 = 69%, 1384 KB/s], Decompressed: 5991Downloaded: 6039 file(s) [attempted 6039/8690 = 69%, 187 KB/s], Decompressed: 6020Downloaded: 6077 file(s) [attempted 6077/8690 = 69%, 67 KB/s], Decompressed: 6068Downloaded: 6116 file(s) [attempted 6116/8690 = 70%, 89 KB/s], Decompressed: 6106Downloaded: 6154 file(s) [attempted 6154/8690 = 70%, 60 KB/s], Decompressed: 6144Downloaded: 6202 file(s) [attempted 6202/8690 = 71%, 89 KB/s], Decompressed: 6192Downloaded: 6249 file(s) [attempted 6249/8690 = 71%, 106 KB/s], Decompressed: 6240Downloaded: 6289 file(s) [attempted 6289/8690 = 72%, 300 KB/s], Decompressed: 6278Downloaded: 6326 file(s) [attempted 6326/8690 = 72%, 1173 KB/s], Decompressed: 6316Downloaded: 6364 file(s) [attempted 6364/8690 = 73%, 212 KB/s], Decompressed: 6355Downloaded: 6402 file(s) [attempted 6402/8690 = 73%, 82 KB/s], Decompressed: 6393Downloaded: 6441 file(s) [attempted 6441/8690 = 74%, 81 KB/s], Decompressed: 6431Downloaded: 6480 file(s) [attempted 6480/8690 = 74%, 640 KB/s], Decompressed: 6460Downloaded: 6517 file(s) [attempted 6517/8690 = 74%, 739 KB/s], Decompressed: 6507Downloaded: 6555 file(s) [attempted 6555/8690 = 75%, 207 KB/s], Decompressed: 6536Downloaded: 6603 file(s) [attempted 6603/8690 = 75%, 85 KB/s], Decompressed: 6574Downloaded: 6632 file(s) [attempted 6632/8690 = 76%, 230 KB/s], Decompressed: 6622Downloaded: 6679 file(s) [attempted 6679/8690 = 76%, 410 KB/s], Decompressed: 6670Downloaded: 6718 file(s) [attempted 6718/8690 = 77%, 83 KB/s], Decompressed: 6708Downloaded: 6765 file(s) [attempted 6765/8690 = 77%, 101 KB/s], Decompressed: 6756Downloaded: 6813 file(s) [attempted 6813/8690 = 78%, 759 KB/s], Decompressed: 6794Downloaded: 6861 file(s) [attempted 6861/8690 = 78%, 657 KB/s], Decompressed: 6851Downloaded: 6909 file(s) [attempted 6909/8690 = 79%, 250 KB/s], Decompressed: 6899Downloaded: 6947 file(s) [attempted 6947/8690 = 79%, 761 KB/s], Decompressed: 6937Downloaded: 6993 file(s) [attempted 6993/8690 = 80%, 141 KB/s], Decompressed: 6966Downloaded: 7023 file(s) [attempted 7023/8690 = 80%, 85 KB/s], Decompressed: 7014Downloaded: 7062 file(s) [attempted 7062/8690 = 81%, 25 KB/s], Decompressed: 7043Downloaded: 7101 file(s) [attempted 7101/8690 = 81%, 305 KB/s], Decompressed: 7090Downloaded: 7138 file(s) [attempted 7138/8690 = 82%, 1127 KB/s], Decompressed: 7129Downloaded: 7176 file(s) [attempted 7176/8690 = 82%, 594 KB/s], Decompressed: 7167Downloaded: 7216 file(s) [attempted 7216/8690 = 83%, 117 KB/s], Decompressed: 7195Downloaded: 7253 file(s) [attempted 7253/8690 = 83%, 33 KB/s], Decompressed: 7234Downloaded: 7291 file(s) [attempted 7291/8690 = 83%, 193 KB/s], Decompressed: 7272Downloaded: 7329 file(s) [attempted 7329/8690 = 84%, 140 KB/s], Decompressed: 7320Downloaded: 7368 file(s) [attempted 7368/8690 = 84%, 650 KB/s], Decompressed: 7348Downloaded: 7415 file(s) [attempted 7415/8690 = 85%, 21 KB/s], Decompressed: 7399Downloaded: 7453 file(s) [attempted 7453/8690 = 85%, 60 KB/s], Decompressed: 7444Downloaded: 7492 file(s) [attempted 7492/8690 = 86%, 395 KB/s], Decompressed: 7473Downloaded: 7530 file(s) [attempted 7530/8690 = 86%, 458 KB/s], Decompressed: 7520Downloaded: 7569 file(s) [attempted 7569/8690 = 87%, 127 KB/s], Decompressed: 7549Downloaded: 7607 file(s) [attempted 7607/8690 = 87%, 42 KB/s], Decompressed: 7587Downloaded: 7645 file(s) [attempted 7645/8690 = 87%, 120 KB/s], Decompressed: 7625Downloaded: 7684 file(s) [attempted 7684/8690 = 88%, 568 KB/s], Decompressed: 7645Downloaded: 7721 file(s) [attempted 7721/8690 = 88%, 194 KB/s], Decompressed: 7711Downloaded: 7769 file(s) [attempted 7769/8690 = 89%, 256 KB/s], Decompressed: 7750Downloaded: 7807 file(s) [attempted 7807/8690 = 89%, 145 KB/s], Decompressed: 7788Downloaded: 7845 file(s) [attempted 7845/8690 = 90%, 1138 KB/s], Decompressed: 7826Downloaded: 7883 file(s) [attempted 7883/8690 = 90%, 1207 KB/s], Decompressed: 7874Downloaded: 7922 file(s) [attempted 7922/8690 = 91%, 155 KB/s], Decompressed: 7912Downloaded: 7969 file(s) [attempted 7969/8690 = 91%, 211 KB/s], Decompressed: 7966Downloaded: 8017 file(s) [attempted 8017/8690 = 92%, 620 KB/s], Decompressed: 8008Downloaded: 8065 file(s) [attempted 8065/8690 = 92%, 132 KB/s], Decompressed: 8055Downloaded: 8103 file(s) [attempted 8103/8690 = 93%, 646 KB/s], Decompressed: 8094Downloaded: 8151 file(s) [attempted 8151/8690 = 93%, 336 KB/s], Decompressed: 8149Downloaded: 8189 file(s) [attempted 8189/8690 = 94%, 154 KB/s], Decompressed: 8170Downloaded: 8237 file(s) [attempted 8237/8690 = 94%, 165 KB/s], Decompressed: 8227Downloaded: 8285 file(s) [attempted 8285/8690 = 95%, 209 KB/s], Decompressed: 8275Downloaded: 8332 file(s) [attempted 8332/8690 = 95%, 207 KB/s], Decompressed: 8313Downloaded: 8380 file(s) [attempted 8380/8690 = 96%, 763 KB/s], Decompressed: 8373Downloaded: 8428 file(s) [attempted 8428/8690 = 96%, 382 KB/s], Decompressed: 8418Downloaded: 8476 file(s) [attempted 8476/8690 = 97%, 323 KB/s], Decompressed: 8450Downloaded: 8514 file(s) [attempted 8514/8690 = 97%, 117 KB/s], Decompressed: 8495Downloaded: 8552 file(s) [attempted 8552/8690 = 98%, 318 KB/s], Decompressed: 8533Downloaded: 8590 file(s) [attempted 8590/8690 = 98%, 828 KB/s], Decompressed: 8571Downloaded: 8638 file(s) [attempted 8638/8690 = 99%, 108 KB/s], Decompressed: 8619Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 476 KB/s], Decompressed: 8667Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 476 KB/s], Decompressed: 8667
+Decompressed 8690 file(s)
+Already decompressed 8690 file(s)
+== pinned dependencies actually used (revision in .lake/packages vs lake-manifest.json) ==
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f ok
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 ok
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 ok
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e ok
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d ok
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118 ok
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 ok
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb ok
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 ok
+== build (lake build) ==
+✔ [1217/1226] Built PowerMaps.Defs (3.3s)
+✔ [1218/1226] Built PowerMaps.Q32 (43s)
+✔ [1219/1226] Built PowerMaps.Family (1.3s)
+✔ [1220/1226] Built PowerMaps.Presentation (1.4s)
+✔ [1221/1226] Built PowerMaps.NotRelTwo (1.5s)
+✔ [1222/1226] Built PowerMaps.RelFive (2.1s)
+✔ [1223/1226] Built PowerMaps.Main (1.1s)
+ℹ [1224/1226] Built PowerMaps.Audit (1.1s)
+info: PowerMaps/Audit.lean:16:0: @[reducible] def Digraph.Iso.{u_1, u_2} : {V : Type u_1} →
+  {W : Type u_2} → Digraph V → Digraph W → Type (max u_2 u_1) :=
+fun {V} {W} D E => D.Adj ≃r E.Adj
+info: PowerMaps/Audit.lean:17:0: def PowerMaps.powerMapDigraph.{u_1} : (G : Type u_1) → [Group G] → ℤ → Digraph G :=
+fun G [Group G] t => { Adj := fun g h => h = g ^ t }
+info: PowerMaps/Audit.lean:18:0: def PowerMaps.Rel₂.{u_1, u_2} : (G : Type u_1) → (H : Type u_2) → [Group G] → [Group H] → Prop :=
+fun G H [Group G] [Group H] => ∃ φ, ∀ (g : G) (t : ℤ), φ (g ^ t) = φ g ^ t
+info: PowerMaps/Audit.lean:19:0: def PowerMaps.Rel₅.{u_1, u_2} : (G : Type u_1) → (H : Type u_2) → [Group G] → [Group H] → Prop :=
+fun G H [Group G] [Group H] => ∀ (t : ℤ), Nonempty ((powerMapDigraph G t).Iso (powerMapDigraph H t))
+info: PowerMaps/Audit.lean:20:0: inductive PowerMaps.Variant : Type
+number of parameters: 0
+constructors:
+PowerMaps.Variant.G : Variant
+PowerMaps.Variant.H : Variant
+info: PowerMaps/Audit.lean:21:0: structure PowerMaps.Q32 (v : Variant) : Type
+number of parameters: 1
+fields:
+  PowerMaps.Q32.i : Fin 4
+  PowerMaps.Q32.j1 : Fin 2
+  PowerMaps.Q32.j2 : Fin 2
+  PowerMaps.Q32.e : Fin 2
+constructor:
+  PowerMaps.Q32.mk {v : Variant} (i : Fin 4) (j1 j2 e : Fin 2) : Q32 v
+info: PowerMaps/Audit.lean:22:0: def PowerMaps.Q32.tw : Variant → Fin 4 × Fin 2 × Fin 2 → Fin 4 × Fin 2 × Fin 2 :=
+fun x x_1 =>
+  match x, x_1 with
+  | Variant.G, (i, j1, j2) => (i + Q32.dbl j2, j1 + Q32.par i, j2)
+  | Variant.H, (i, j1, j2) => (i, j1 + j2, j2)
+info: PowerMaps/Audit.lean:23:0: def PowerMaps.Q32.twPow : Variant → Fin 2 → Fin 4 × Fin 2 × Fin 2 → Fin 4 × Fin 2 × Fin 2 :=
+fun v e k => if e = 0 then k else Q32.tw v k
+info: PowerMaps/Audit.lean:24:0: protected def PowerMaps.Q32.mul : {v : Variant} → Q32 v → Q32 v → Q32 v :=
+fun {v} q r =>
+  have k := Q32.twPow v q.e (r.i, r.j1, r.j2);
+  { i := q.i + k.1, j1 := q.j1 + k.2.1, j2 := q.j2 + k.2.2, e := q.e + r.e }
+info: PowerMaps/Audit.lean:25:0: def PowerMaps.Q32.neg₁ : {v : Variant} → Q32 v → Bool :=
+fun {v} q => ↑q.i % 2 == 1
+info: PowerMaps/Audit.lean:26:0: def PowerMaps.Q32.neg₂ : {v : Variant} → Q32 v → Bool :=
+fun {v} q => (↑q.i + ↑q.e) % 2 == 1
+info: PowerMaps/Audit.lean:27:0: def PowerMaps.act : {m : ℕ} → Bool → ZMod m → ZMod m :=
+fun {m} b x => if b = true then -x else x
+info: PowerMaps/Audit.lean:28:0: structure PowerMaps.Grp (v : Variant) (m : ℕ) : Type
+number of parameters: 2
+fields:
+  PowerMaps.Grp.x1 : ZMod m
+  PowerMaps.Grp.x2 : ZMod m
+  PowerMaps.Grp.q : Q32 v
+constructor:
+  PowerMaps.Grp.mk {v : Variant} {m : ℕ} (x1 x2 : ZMod m) (q : Q32 v) : Grp v m
+info: PowerMaps/Audit.lean:29:0: @[reducible] def PowerMaps.G : ℕ → Type :=
+fun m => Grp Variant.G m
+info: PowerMaps/Audit.lean:30:0: @[reducible] def PowerMaps.H : ℕ → Type :=
+fun m => Grp Variant.H m
+info: PowerMaps/Audit.lean:31:0: def PowerMaps.Grp.Nc : Bool → ℕ → ℕ :=
+fun b n => if b = true then n % 2 else n
+info: PowerMaps/Audit.lean:32:0: def PowerMaps.Psi.{u_3} : ℕ → (K : Type u_3) → [Group K] → Prop :=
+fun m K [Group K] =>
+  ∃ u a j b v,
+    u ^ 4 = 1 ∧
+      u ^ 2 ≠ 1 ∧
+        a ≠ 1 ∧
+          a ^ m = 1 ∧
+            Commute u a ∧
+              j ≠ 1 ∧
+                j ^ 2 = 1 ∧
+                  Commute j a ∧ b ^ m = 1 ∧ ¬Commute j b ∧ v ^ 2 = u ^ 2 ∧ ∀ (d : K), d ^ m = 1 → Commute v d → d = 1
+info: PowerMaps/Audit.lean:36:0: @nonempty_powerMapDigraph_iso_iff : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H] (t : ℤ),
+  Nonempty ((powerMapDigraph G t).Iso (powerMapDigraph H t)) ↔ ∃ f, ∀ (g : G), f (g ^ t) = f g ^ t
+info: PowerMaps/Audit.lean:37:0: @rel₅_iff_forall_equiv_zpow : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H],
+  Rel₅ G H ↔ ∀ (t : ℤ), ∃ f, ∀ (g : G), f (g ^ t) = f g ^ t
+info: PowerMaps/Audit.lean:38:0: @rel₂_imp_rel₅ : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H], Rel₂ G H → Rel₅ G H
+info: PowerMaps/Audit.lean:39:0: @Grp.mul_def : ∀ {v : Variant} {m : ℕ} (x y : Grp v m),
+  x * y = { x1 := x.x1 + (-1) ^ ↑x.q.i * y.x1, x2 := x.x2 + (-1) ^ (↑x.q.i + ↑x.q.e) * y.x2, q := x.q * y.q }
+info: PowerMaps/Audit.lean:40:0: @Grp.pow_eq : ∀ {v : Variant} {m : ℕ} (x : Grp v m) (n : ℕ),
+  x ^ n = { x1 := ↑(Grp.Nc x.q.neg₁ n) * x.x1, x2 := ↑(Grp.Nc x.q.neg₂ n) * x.x2, q := x.q ^ n }
+info: PowerMaps/Audit.lean:41:0: @Q32.pow_four : ∀ {v : Variant} (q : Q32 v), q ^ 4 = 1
+info: PowerMaps/Audit.lean:42:0: @Grp.pow_four_mul : ∀ {v : Variant} {m : ℕ} (x : Grp v m), x ^ (4 * m) = 1
+info: PowerMaps/Audit.lean:43:0: card_G : ∀ (m : ℕ) [inst : NeZero m], Fintype.card (G m) = 32 * m ^ 2
+info: PowerMaps/Audit.lean:44:0: card_H : ∀ (m : ℕ) [inst : NeZero m], Fintype.card (H m) = 32 * m ^ 2
+info: PowerMaps/Audit.lean:45:0: natCard_G : ∀ (m : ℕ), Nat.card (G m) = 32 * m ^ 2
+info: PowerMaps/Audit.lean:46:0: natCard_H : ∀ (m : ℕ), Nat.card (H m) = 32 * m ^ 2
+info: PowerMaps/Audit.lean:47:0: @Q32.eq_prod : ∀ {v : Variant} (q : Q32 v), q = Q32.c ^ ↑q.i * Q32.k1 ^ ↑q.j1 * Q32.k2 ^ ↑q.j2 * Q32.τ ^ ↑q.e
+info: PowerMaps/Audit.lean:48:0: @Q32.gens : ∀ {v : Variant},
+  Q32.c ^ 4 = 1 ∧
+    Q32.c ^ 2 ≠ 1 ∧
+      Q32.k1 ^ 2 = 1 ∧
+        Q32.k2 ^ 2 = 1 ∧
+          Q32.τ ^ 2 = 1 ∧
+            Q32.c * Q32.k1 = Q32.k1 * Q32.c ∧ Q32.c * Q32.k2 = Q32.k2 * Q32.c ∧ Q32.k1 * Q32.k2 = Q32.k2 * Q32.k1
+info: PowerMaps/Audit.lean:49:0: Q32.relations_G : Q32.τ * Q32.c * Q32.τ = Q32.c * Q32.k1 ∧
+  Q32.τ * Q32.k1 * Q32.τ = Q32.k1 ∧ Q32.τ * Q32.k2 * Q32.τ = Q32.k2 * Q32.c ^ 2
+info: PowerMaps/Audit.lean:50:0: Q32.relations_H : Q32.τ * Q32.c * Q32.τ = Q32.c ∧
+  Q32.τ * Q32.k1 * Q32.τ = Q32.k1 ∧ Q32.τ * Q32.k2 * Q32.τ = Q32.k2 * Q32.k1
+info: PowerMaps/Audit.lean:51:0: @Grp.ofA_mul : ∀ {v : Variant} {m : ℕ} (a1 a2 b1 b2 : ZMod m),
+  { x1 := a1, x2 := a2, q := 1 } * { x1 := b1, x2 := b2, q := 1 } = { x1 := a1 + b1, x2 := a2 + b2, q := 1 }
+info: PowerMaps/Audit.lean:52:0: @Grp.ofQ_mul : ∀ {v : Variant} {m : ℕ} (q r : Q32 v),
+  { x1 := 0, x2 := 0, q := q } * { x1 := 0, x2 := 0, q := r } = { x1 := 0, x2 := 0, q := q * r }
+info: PowerMaps/Audit.lean:53:0: @Grp.eq_ofA_mul_ofQ : ∀ {v : Variant} {m : ℕ} (x : Grp v m),
+  x = { x1 := x.x1, x2 := x.x2, q := 1 } * { x1 := 0, x2 := 0, q := x.q }
+info: PowerMaps/Audit.lean:54:0: @Grp.conj_A : ∀ {v : Variant} {m : ℕ} (q : Q32 v) (a1 a2 : ZMod m),
+  { x1 := 0, x2 := 0, q := q } * { x1 := a1, x2 := a2, q := 1 } * { x1 := 0, x2 := 0, q := q }⁻¹ =
+    { x1 := (-1) ^ ↑q.i * a1, x2 := (-1) ^ (↑q.i + ↑q.e) * a2, q := 1 }
+info: PowerMaps/Audit.lean:55:0: @Psi.of_rel₂ : ∀ {K : Type u_1} {L : Type u_2} [inst : Group K] [inst_1 : Group L] {m : ℕ},
+  Odd m → Rel₂ K L → Psi m K → Psi m L
+info: PowerMaps/Audit.lean:56:0: @psi_G : ∀ {m : ℕ}, Odd m → 3 ≤ m → Psi m (G m)
+info: PowerMaps/Audit.lean:57:0: @not_psi_H : ∀ {m : ℕ}, Odd m → 3 ≤ m → ¬Psi m (H m)
+info: PowerMaps/Audit.lean:58:0: @not_rel₂ : ∀ {m : ℕ}, Odd m → 3 ≤ m → ¬Rel₂ (G m) (H m)
+info: PowerMaps/Audit.lean:59:0: exists_equiv_pow : ∀ (m n : ℕ), ∃ f, ∀ (g : G m), f (g ^ n) = f g ^ n
+info: PowerMaps/Audit.lean:60:0: @rel₅_of_ne_zero : ∀ {m : ℕ}, m ≠ 0 → Rel₅ (G m) (H m)
+info: PowerMaps/Audit.lean:61:0: @rel₅ : ∀ {m : ℕ}, Odd m → Rel₅ (G m) (H m)
+info: PowerMaps/Audit.lean:62:0: main : ∀ (m : ℕ), Odd m → 3 ≤ m → Rel₅ (G m) (H m) ∧ ¬Rel₂ (G m) (H m)
+info: PowerMaps/Audit.lean:63:0: not_isomorphic : ∀ (m : ℕ), Odd m → 3 ≤ m → IsEmpty (G m ≃* H m)
+info: PowerMaps/Audit.lean:64:0: problem_6_1 : ∃ G H x x_1 x_2 x_3, Fintype.card G = 288 ∧ Fintype.card H = 288 ∧ Rel₅ G H ∧ ¬Rel₂ G H
+info: PowerMaps/Audit.lean:68:0: 'PowerMaps.nonempty_powerMapDigraph_iso_iff' depends on axioms: [propext, Quot.sound]
+info: PowerMaps/Audit.lean:69:0: 'PowerMaps.rel₅_iff_forall_equiv_zpow' depends on axioms: [propext, Quot.sound]
+info: PowerMaps/Audit.lean:70:0: 'PowerMaps.rel₂_imp_rel₅' depends on axioms: [propext, Quot.sound]
+info: PowerMaps/Audit.lean:71:0: 'PowerMaps.Grp.mul_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:72:0: 'PowerMaps.Grp.pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:73:0: 'PowerMaps.Q32.pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:74:0: 'PowerMaps.Grp.pow_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:75:0: 'PowerMaps.card_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:76:0: 'PowerMaps.card_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:77:0: 'PowerMaps.natCard_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:78:0: 'PowerMaps.natCard_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:79:0: 'PowerMaps.Q32.eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:80:0: 'PowerMaps.Q32.gens' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:81:0: 'PowerMaps.Q32.relations_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:82:0: 'PowerMaps.Q32.relations_H' depends on axioms: [propext]
+info: PowerMaps/Audit.lean:83:0: 'PowerMaps.Grp.ofA_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:84:0: 'PowerMaps.Grp.ofQ_mul' depends on axioms: [propext, Quot.sound]
+info: PowerMaps/Audit.lean:85:0: 'PowerMaps.Grp.eq_ofA_mul_ofQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:86:0: 'PowerMaps.Grp.conj_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:87:0: 'PowerMaps.Q32.group_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:88:0: 'PowerMaps.Grp.group_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:89:0: 'PowerMaps.Psi.of_rel₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:90:0: 'PowerMaps.psi_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:91:0: 'PowerMaps.not_psi_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:92:0: 'PowerMaps.not_rel₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:93:0: 'PowerMaps.exists_equiv_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:94:0: 'PowerMaps.rel₅_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:95:0: 'PowerMaps.rel₅' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:96:0: 'PowerMaps.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:97:0: 'PowerMaps.not_isomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:98:0: 'PowerMaps.problem_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1225/1226] Built PowerMaps (1.1s)
+Build completed successfully (1226 jobs).
+== definitions, statements and axioms (PowerMaps/Audit.lean) ==
+@[reducible] def Digraph.Iso.{u_1, u_2} : {V : Type u_1} →
+  {W : Type u_2} → Digraph V → Digraph W → Type (max u_2 u_1) :=
+fun {V} {W} D E => D.Adj ≃r E.Adj
+def PowerMaps.powerMapDigraph.{u_1} : (G : Type u_1) → [Group G] → ℤ → Digraph G :=
+fun G [Group G] t => { Adj := fun g h => h = g ^ t }
+def PowerMaps.Rel₂.{u_1, u_2} : (G : Type u_1) → (H : Type u_2) → [Group G] → [Group H] → Prop :=
+fun G H [Group G] [Group H] => ∃ φ, ∀ (g : G) (t : ℤ), φ (g ^ t) = φ g ^ t
+def PowerMaps.Rel₅.{u_1, u_2} : (G : Type u_1) → (H : Type u_2) → [Group G] → [Group H] → Prop :=
+fun G H [Group G] [Group H] => ∀ (t : ℤ), Nonempty ((powerMapDigraph G t).Iso (powerMapDigraph H t))
+inductive PowerMaps.Variant : Type
+number of parameters: 0
+constructors:
+PowerMaps.Variant.G : Variant
+PowerMaps.Variant.H : Variant
+structure PowerMaps.Q32 (v : Variant) : Type
+number of parameters: 1
+fields:
+  PowerMaps.Q32.i : Fin 4
+  PowerMaps.Q32.j1 : Fin 2
+  PowerMaps.Q32.j2 : Fin 2
+  PowerMaps.Q32.e : Fin 2
+constructor:
+  PowerMaps.Q32.mk {v : Variant} (i : Fin 4) (j1 j2 e : Fin 2) : Q32 v
+def PowerMaps.Q32.tw : Variant → Fin 4 × Fin 2 × Fin 2 → Fin 4 × Fin 2 × Fin 2 :=
+fun x x_1 =>
+  match x, x_1 with
+  | Variant.G, (i, j1, j2) => (i + Q32.dbl j2, j1 + Q32.par i, j2)
+  | Variant.H, (i, j1, j2) => (i, j1 + j2, j2)
+def PowerMaps.Q32.twPow : Variant → Fin 2 → Fin 4 × Fin 2 × Fin 2 → Fin 4 × Fin 2 × Fin 2 :=
+fun v e k => if e = 0 then k else Q32.tw v k
+protected def PowerMaps.Q32.mul : {v : Variant} → Q32 v → Q32 v → Q32 v :=
+fun {v} q r =>
+  have k := Q32.twPow v q.e (r.i, r.j1, r.j2);
+  { i := q.i + k.1, j1 := q.j1 + k.2.1, j2 := q.j2 + k.2.2, e := q.e + r.e }
+def PowerMaps.Q32.neg₁ : {v : Variant} → Q32 v → Bool :=
+fun {v} q => ↑q.i % 2 == 1
+def PowerMaps.Q32.neg₂ : {v : Variant} → Q32 v → Bool :=
+fun {v} q => (↑q.i + ↑q.e) % 2 == 1
+def PowerMaps.act : {m : ℕ} → Bool → ZMod m → ZMod m :=
+fun {m} b x => if b = true then -x else x
+structure PowerMaps.Grp (v : Variant) (m : ℕ) : Type
+number of parameters: 2
+fields:
+  PowerMaps.Grp.x1 : ZMod m
+  PowerMaps.Grp.x2 : ZMod m
+  PowerMaps.Grp.q : Q32 v
+constructor:
+  PowerMaps.Grp.mk {v : Variant} {m : ℕ} (x1 x2 : ZMod m) (q : Q32 v) : Grp v m
+@[reducible] def PowerMaps.G : ℕ → Type :=
+fun m => Grp Variant.G m
+@[reducible] def PowerMaps.H : ℕ → Type :=
+fun m => Grp Variant.H m
+def PowerMaps.Grp.Nc : Bool → ℕ → ℕ :=
+fun b n => if b = true then n % 2 else n
+def PowerMaps.Psi.{u_3} : ℕ → (K : Type u_3) → [Group K] → Prop :=
+fun m K [Group K] =>
+  ∃ u a j b v,
+    u ^ 4 = 1 ∧
+      u ^ 2 ≠ 1 ∧
+        a ≠ 1 ∧
+          a ^ m = 1 ∧
+            Commute u a ∧
+              j ≠ 1 ∧
+                j ^ 2 = 1 ∧
+                  Commute j a ∧ b ^ m = 1 ∧ ¬Commute j b ∧ v ^ 2 = u ^ 2 ∧ ∀ (d : K), d ^ m = 1 → Commute v d → d = 1
+@nonempty_powerMapDigraph_iso_iff : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H] (t : ℤ),
+  Nonempty ((powerMapDigraph G t).Iso (powerMapDigraph H t)) ↔ ∃ f, ∀ (g : G), f (g ^ t) = f g ^ t
+@rel₅_iff_forall_equiv_zpow : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H],
+  Rel₅ G H ↔ ∀ (t : ℤ), ∃ f, ∀ (g : G), f (g ^ t) = f g ^ t
+@rel₂_imp_rel₅ : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H], Rel₂ G H → Rel₅ G H
+@Grp.mul_def : ∀ {v : Variant} {m : ℕ} (x y : Grp v m),
+  x * y = { x1 := x.x1 + (-1) ^ ↑x.q.i * y.x1, x2 := x.x2 + (-1) ^ (↑x.q.i + ↑x.q.e) * y.x2, q := x.q * y.q }
+@Grp.pow_eq : ∀ {v : Variant} {m : ℕ} (x : Grp v m) (n : ℕ),
+  x ^ n = { x1 := ↑(Grp.Nc x.q.neg₁ n) * x.x1, x2 := ↑(Grp.Nc x.q.neg₂ n) * x.x2, q := x.q ^ n }
+@Q32.pow_four : ∀ {v : Variant} (q : Q32 v), q ^ 4 = 1
+@Grp.pow_four_mul : ∀ {v : Variant} {m : ℕ} (x : Grp v m), x ^ (4 * m) = 1
+card_G : ∀ (m : ℕ) [inst : NeZero m], Fintype.card (G m) = 32 * m ^ 2
+card_H : ∀ (m : ℕ) [inst : NeZero m], Fintype.card (H m) = 32 * m ^ 2
+natCard_G : ∀ (m : ℕ), Nat.card (G m) = 32 * m ^ 2
+natCard_H : ∀ (m : ℕ), Nat.card (H m) = 32 * m ^ 2
+@Q32.eq_prod : ∀ {v : Variant} (q : Q32 v), q = Q32.c ^ ↑q.i * Q32.k1 ^ ↑q.j1 * Q32.k2 ^ ↑q.j2 * Q32.τ ^ ↑q.e
+@Q32.gens : ∀ {v : Variant},
+  Q32.c ^ 4 = 1 ∧
+    Q32.c ^ 2 ≠ 1 ∧
+      Q32.k1 ^ 2 = 1 ∧
+        Q32.k2 ^ 2 = 1 ∧
+          Q32.τ ^ 2 = 1 ∧
+            Q32.c * Q32.k1 = Q32.k1 * Q32.c ∧ Q32.c * Q32.k2 = Q32.k2 * Q32.c ∧ Q32.k1 * Q32.k2 = Q32.k2 * Q32.k1
+Q32.relations_G : Q32.τ * Q32.c * Q32.τ = Q32.c * Q32.k1 ∧
+  Q32.τ * Q32.k1 * Q32.τ = Q32.k1 ∧ Q32.τ * Q32.k2 * Q32.τ = Q32.k2 * Q32.c ^ 2
+Q32.relations_H : Q32.τ * Q32.c * Q32.τ = Q32.c ∧
+  Q32.τ * Q32.k1 * Q32.τ = Q32.k1 ∧ Q32.τ * Q32.k2 * Q32.τ = Q32.k2 * Q32.k1
+@Grp.ofA_mul : ∀ {v : Variant} {m : ℕ} (a1 a2 b1 b2 : ZMod m),
+  { x1 := a1, x2 := a2, q := 1 } * { x1 := b1, x2 := b2, q := 1 } = { x1 := a1 + b1, x2 := a2 + b2, q := 1 }
+@Grp.ofQ_mul : ∀ {v : Variant} {m : ℕ} (q r : Q32 v),
+  { x1 := 0, x2 := 0, q := q } * { x1 := 0, x2 := 0, q := r } = { x1 := 0, x2 := 0, q := q * r }
+@Grp.eq_ofA_mul_ofQ : ∀ {v : Variant} {m : ℕ} (x : Grp v m),
+  x = { x1 := x.x1, x2 := x.x2, q := 1 } * { x1 := 0, x2 := 0, q := x.q }
+@Grp.conj_A : ∀ {v : Variant} {m : ℕ} (q : Q32 v) (a1 a2 : ZMod m),
+  { x1 := 0, x2 := 0, q := q } * { x1 := a1, x2 := a2, q := 1 } * { x1 := 0, x2 := 0, q := q }⁻¹ =
+    { x1 := (-1) ^ ↑q.i * a1, x2 := (-1) ^ (↑q.i + ↑q.e) * a2, q := 1 }
+@Psi.of_rel₂ : ∀ {K : Type u_1} {L : Type u_2} [inst : Group K] [inst_1 : Group L] {m : ℕ},
+  Odd m → Rel₂ K L → Psi m K → Psi m L
+@psi_G : ∀ {m : ℕ}, Odd m → 3 ≤ m → Psi m (G m)
+@not_psi_H : ∀ {m : ℕ}, Odd m → 3 ≤ m → ¬Psi m (H m)
+@not_rel₂ : ∀ {m : ℕ}, Odd m → 3 ≤ m → ¬Rel₂ (G m) (H m)
+exists_equiv_pow : ∀ (m n : ℕ), ∃ f, ∀ (g : G m), f (g ^ n) = f g ^ n
+@rel₅_of_ne_zero : ∀ {m : ℕ}, m ≠ 0 → Rel₅ (G m) (H m)
+@rel₅ : ∀ {m : ℕ}, Odd m → Rel₅ (G m) (H m)
+main : ∀ (m : ℕ), Odd m → 3 ≤ m → Rel₅ (G m) (H m) ∧ ¬Rel₂ (G m) (H m)
+not_isomorphic : ∀ (m : ℕ), Odd m → 3 ≤ m → IsEmpty (G m ≃* H m)
+problem_6_1 : ∃ G H x x_1 x_2 x_3, Fintype.card G = 288 ∧ Fintype.card H = 288 ∧ Rel₅ G H ∧ ¬Rel₂ G H
+'PowerMaps.nonempty_powerMapDigraph_iso_iff' depends on axioms: [propext, Quot.sound]
+'PowerMaps.rel₅_iff_forall_equiv_zpow' depends on axioms: [propext, Quot.sound]
+'PowerMaps.rel₂_imp_rel₅' depends on axioms: [propext, Quot.sound]
+'PowerMaps.Grp.mul_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Grp.pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Grp.pow_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.card_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.card_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.natCard_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.natCard_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.gens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.relations_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.relations_H' depends on axioms: [propext]
+'PowerMaps.Grp.ofA_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Grp.ofQ_mul' depends on axioms: [propext, Quot.sound]
+'PowerMaps.Grp.eq_ofA_mul_ofQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Grp.conj_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.group_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Grp.group_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Psi.of_rel₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.psi_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.not_psi_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.not_rel₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.exists_equiv_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.rel₅_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.rel₅' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.not_isomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.problem_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom lines: 31 (expected 31); lines with non-standard axioms: 0
+== kernel replay of the compiled modules (leanchecker) ==
+leanchecker: OK
+== cross-check of the Lean definitions against the Python reference ==
+1f2930152a94f8a7c858662063db84eb35c33e32b4e72872b17b024efadd6cd7  family_a.py
+793f3774e2ad62af6c9fa79aa3e125e5ae7e8c9dad9253dd81b92c0fa1f3d41a  explicit_bijections.py
+wrote 319712 lines
+lines per kind: {'B': 32, 'F': 112768, 'I': 64, 'M': 165888, 'P': 38912, 'Q': 2048}
+expected      : {'B': 32, 'F': 112768, 'I': 64, 'M': 165888, 'P': 38912, 'Q': 2048}
+all expected lines present: True
+mismatches: 0
+== copied definitions vs. the upstream Defs.lean of the formalisation of arXiv:2609.20516 ==
+upstream Defs.lean not found; skipped
+== done: all checks passed ==

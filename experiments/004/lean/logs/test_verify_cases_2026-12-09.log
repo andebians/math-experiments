@@ -1,0 +1,31 @@
+test of a verify.sh with sha256 ea471f1189cc6b81c659290d27cbde52c1abfeef94a333292fec4ea590fe9722
+2026-12-09T21:54:09Z
+case 1: exit status 0; success line ("leanchecker: OK" or "all checks passed"): yes
+  lines of the output about leanchecker, the kernel and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker: OK
+    last: == done: all checks passed ==
+  verdict: as expected
+case 2: exit status 1; success line ("leanchecker: OK" or "all checks passed"): no
+  lines of the output about leanchecker, the kernel and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    leanchecker found a problem in PowerMaps.Main
+    (kernel) declaration type mismatch, 'PowerMaps.verifyTestIllTyped' has type
+    == stopped: the kernel replay did not succeed ==
+    last: == stopped: the kernel replay did not succeed ==
+  verdict: as expected
+case 3a: exit status 1; success line ("leanchecker: OK" or "all checks passed"): no
+  lines of the output about leanchecker, the kernel and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    error: toolchain 'leanprover/lean4:v4.33.1' does not have the binary `WORKDIR/case3_home/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker`
+    == stopped: the kernel replay did not succeed ==
+    last: == stopped: the kernel replay did not succeed ==
+  verdict: as expected
+case 3b: exit status 1; success line ("leanchecker: OK" or "all checks passed"): no
+  lines of the output about leanchecker, the kernel and errors, and the last line:
+    == kernel replay of the compiled modules (leanchecker) ==
+    could not execute external process 'leanchecker'
+    == stopped: the kernel replay did not succeed ==
+    last: == stopped: the kernel replay did not succeed ==
+  verdict: as expected
+== result: all 4 runs as expected ==
