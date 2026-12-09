@@ -1,11 +1,12 @@
 % Rational distances between two planar point sets
-% Research note, revision 5 (9 December 2026).  Experiment 008 of the Math Experiments archive,
+% Research note, revision 6 (9 December 2026).  Experiment 008 of the Math Experiments archive,
 % https://math-experiments.bernhard.im/experiments/008/ .  Not peer-reviewed.
 % Revision 1 (8 December 2026) did not contain Theorem 1.7 and Section 10; revision 2 is of the
 % same day.  Revision 3 is the result of an adversarial audit of revision 2, see Section 1.5.
 % Revision 4, of the same day, adds Subsection 4.2 (seven anchors, bidegree (4,4)), see
 % Section 1.6.  Revision 5, of the same day, adds Subsection 4.3 (an algebraic reduction of
-% the system of Proposition 4.14; the case remains open), see Section 1.7.
+% the system of Proposition 4.14), see Section 1.7.  Revision 6, of the same day, adds
+% Subsection 4.4 (the type of Subsection 4.2 does not occur), see Section 1.8.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -57,7 +58,7 @@ Point Sets}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and the statement on the use of AI at the end.
 \author{Math Experiments, Experiment 008}
-\date{9 December 2026 (revision 5; revisions 3 and 4 of the same day; revisions 1 and 2:
+\date{9 December 2026 (revision 6; revisions 3 to 5 of the same day; revisions 1 and 2:
 8 December 2026). Published at
 \url{https://math-experiments.bernhard.im/experiments/008/}.}
 
@@ -77,7 +78,8 @@ certain determinants and resultants and not described geometrically.  We did not
 of eight anchors, or the list of the curves, in the literature.  For seven anchors not on a
 line we prove a partial result: such a curve lies over a line or circle to which $A$ is adapted,
 or the closure of its image in $\PP^1\times\PP^1$ under $(x,y)\mapsto(x+iy,x-iy)$ has
-bidegree $(d,d)$ with $d\ge4$.
+bidegree $(d,d)$ with $d\ge4$; for $d=4$ one of the three numerical types that remain does not
+occur (added in revision~6).
 Consequences: unconditionally, every real algebraic curve contains only finitely many points of
 $B(A)$ outside these lines and circles; under the Bombieri--Lang conjecture for surfaces,
 $B(A)$ itself has only finitely many points outside them; and under a uniform version of that
@@ -116,8 +118,9 @@ on seven anchors, was added afterwards, in a continuation of the session with an
 it was reviewed by one AI reviewer only.  Revision~4 adds Subsection~\ref{ss:fourfour}, a
 reduction of one open case for seven anchors, which is not a new theorem about $B(A)$
 (Section~\ref{ss:rev4}).  Revision~5 adds Subsection~\ref{ss:fourreduce}, an algebraic
-reduction of the system of polynomial equations to which that case was reduced; the case
-remains open (Section~\ref{ss:rev5}).
+reduction of the system of polynomial equations to which that case was reduced, which left the
+case open (Section~\ref{ss:rev5}).  Revision~6 adds Subsection~\ref{ss:fourexclude}, which
+shows that this case does not occur (Section~\ref{ss:rev6}).
 Section~\ref{sec:formal} says precisely
 which steps were checked by the Lean kernel.  We searched the literature for the results stated
 here (Section~\ref{ss:prior}) and report what we found; we make no claim of priority.
@@ -199,9 +202,11 @@ Proposition~\ref{prop:seven}.  The bidegree $(3,3)$ is excluded by an argument t
 complex conjugation (Proposition~\ref{prop:threethree}).  For $d=4$ there are three numerical
 types; for one of them Subsection~\ref{ss:fourfour} (added in revision~4) determines the
 structure of the curve and shows that such a curve exists if and only if a system of real
-polynomial equations has a solution with some further properties; we have not decided whether
-it has one.  Subsection~\ref{ss:fourreduce} (added in revision~5) reduces this system further
-by elementary algebra; the case remains open.
+polynomial equations has a solution with some further properties; revision~4 did not decide
+whether it has one.  Subsection~\ref{ss:fourreduce} (added in revision~5) reduces this system
+further by elementary algebra, and Subsection~\ref{ss:fourexclude} (added in revision~6) shows
+that it has no such solution, so that this type does not occur
+(Corollary~\ref{cor:fourexclude}(a)).  The other two types remain open.
 
 The following consequences do not depend on any conjecture.  They use Faltings's
 theorem~\cite{F}.
@@ -529,11 +534,16 @@ specifically, and it may well be known.
 \item Lemma~\ref{lem:inversive} and Propositions~\ref{prop:fourstruct}
 and~\ref{prop:fournormal} (added in revision~4): Lemma~\ref{lem:inversive} is an elementary
 statement about M\"obius transformations and is presumably known in some form.  The two
-propositions are steps in an open case of the question of this note; we did not search the
+propositions are steps in a case of the question of this note that
+Subsection~\ref{ss:fourexclude} (added in revision~6) excludes; we did not search the
 literature for them.
 \item Lemmas~\ref{lem:n1lin}--\ref{lem:n2red} and Corollary~\ref{cor:fourreduced} (added in
 revision~5): elementary algebra applied to the system of Proposition~\ref{prop:fournormal}; we
 did not search the literature for them.
+\item Lemma~\ref{lem:paircubic}, Theorem~\ref{thm:fourexclude} and
+Corollary~\ref{cor:fourexclude} (added in revision~6): the facts on plane cubics that they use
+(the curve of pairs in the fibres of a map of degree four, translations, Abel's theorem) are
+classical; we did not search the literature for the argument.
 \item Theorem~\ref{thm:uncond}(a): known in substance for rational distance sets.  For a line
 and for points of the line with rational coordinates, the finiteness is contained in the
 proof of \cite[Theorem~2.2]{SdZ}, in \cite[Lemmas~3.2 and~3.3]{ABT} and
@@ -723,7 +733,8 @@ and the script was rewritten.
 Revision~4 (9~December 2026) adds Subsection~\ref{ss:fourfour}.  It concerns the second of
 the three numerical types of bidegree $(4,4)$ that Theorem~\ref{thm:seven} leaves open for
 seven anchors: $g_C=0$, $|\Sigma|=4$, and multiplicities $3$, $1$ and six times $2$.  It
-contains no new theorem about $B(A)$: the type is neither excluded nor shown to occur.  What
+contains no new theorem about $B(A)$: it neither excluded the type nor showed that it occurs
+(revision~6 excludes it).  What
 is proved: any of the eight marked points may be moved to $(\infty,\infty)$
 (Lemma~\ref{lem:inversive}); a curve $C$ of this type is invariant under $\iota$, it has an
 ordinary triple point, six ordinary nodes and no other singularity, the four points of
@@ -732,10 +743,11 @@ to the simple point, the fibres of $z$ over the eight marked values are determin
 $g_Z=1$ (Proposition~\ref{prop:fourstruct}); and, in a normal form, a curve of this type
 exists for seven anchors not on a line if and only if a system of real polynomial equations,
 fifteen equations in eight unknowns when counted naively, has a solution with some further
-properties (Proposition~\ref{prop:fournormal}).  Whether it has one is open: the system
+properties (Proposition~\ref{prop:fournormal}).  Whether it has one was left open in
+revision~4 (it has none, by Subsection~\ref{ss:fourexclude}, added in revision~6): the system
 consists of a reality condition (N1) on the fibre of $z$ over the triple point and of reality
 conditions (N2) at the five ramification points of $z$ outside the fibre of the simple point,
-and we have not decided whether they have a common solution.  A numerical search found no
+and revision~4 did not decide whether they have a common solution.  A numerical search found no
 solution; it proves nothing.  Revision~4 also corrects one sentence after
 Theorem~\ref{thm:seven}, which suggested more than was shown.  The counting part of
 Proposition~\ref{prop:fourstruct} is formalised as a deduction from stated hypotheses, and
@@ -746,8 +758,8 @@ bidegrees $(d,d)$ with $d\ge5$ remain open.  One AI reviewer with a separate con
 \subsection{Revision 5}\label{ss:rev5}
 Revision~5 (9~December 2026) adds Subsection~\ref{ss:fourreduce}, an algebraic reduction of
 the system (N1), (N2) of Proposition~\ref{prop:fournormal}.  It contains no new theorem about
-$B(A)$, and the type of Subsection~\ref{ss:fourfour} remains open: it is neither excluded nor
-shown to occur.  What is proved: for fixed non-real $E_1,E_2$ outside a few coincidences,
+$B(A)$, and it left the type of Subsection~\ref{ss:fourfour} open: it neither excluded the type
+nor showed that it occurs (revision~6 excludes it).  What is proved: for fixed non-real $E_1,E_2$ outside a few coincidences,
 condition (N1) is a system of five real
 linear equations in $\eta_1,\eta_0,\re\kappa,\im\kappa$; it has a solution if and only if
 a polynomial $\Phi_8$ of degree eight in the real and imaginary parts of $E_1$ and $E_2$
@@ -761,8 +773,9 @@ $\eta_1,\eta_0,\kappa$ (Lemma~\ref{lem:n2red}).  So a curve of this type exists 
 anchors not on a line if and only if $21$ real polynomial equations in $14$ real unknowns, in
 which the five ramification points are unknowns instead of the roots of the Wronskian, have a
 solution with some further
-properties (Corollary~\ref{cor:fourreduced}).  Whether they have one is open, already for two
-of the five ramification points (Remark~\ref{rem:fouropen}).  The polynomial identities used
+properties (Corollary~\ref{cor:fourreduced}).  Revision~5 left open whether they have one,
+already for two of the five ramification points (Remark~\ref{rem:fouropen}); by
+Corollary~\ref{cor:fourexclude}(b) (revision~6) they have none.  The polynomial identities used
 in the proofs were verified by exact computation over $\Q$ (programs in
 \lean{code/reduction/}); nothing in Subsection~\ref{ss:fourreduce} is formalised in Lean, and
 the Lean package is that of revision~4.  The drafts were read in two passes by an AI reviewer with a separate context, which found two
@@ -772,6 +785,42 @@ operator (why $E_2=\mathrm i$ is excluded, and from what $\kappa\ne0$ follows) a
 of Corollary~\ref{cor:fourreduced}; it found no error and no gap, and six minor points, of which
 five were taken into account; a check of the corrections by the same reviewer found no error
 and no gap, and three small points, which were taken into account.
+
+\subsection{Revision 6}\label{ss:rev6}
+Revision~6 (9~December 2026) adds Subsection~\ref{ss:fourexclude}, which shows that the type
+of Subsection~\ref{ss:fourfour} does not occur: for seven anchors not on a line there is no
+curve of the type of Proposition~\ref{prop:fourstruct}, of bidegree $(4,4)$ with multiplicities
+$3$, $1$ and six times $2$ (Corollary~\ref{cor:fourexclude}(a)).  So of the three numerical types
+of bidegree $(4,4)$ that Theorem~\ref{thm:seven} leaves open, the two in which all
+multiplicities equal $2$ remain open, as do all bidegrees $(d,d)$ with $d\ge5$; the statement of
+Theorem~\ref{thm:seven} is unchanged.  The proof: the closure of the set of unordered pairs of
+distinct points of $\PP^1$ in a common fibre of the rational function $z$, which has degree four
+and simple ramification over six distinct values, is a smooth plane cubic, on which passing to
+the complementary pair of the fibre is the translation by a point of order two
+(Lemma~\ref{lem:paircubic}).  If (N2) held at all five ramification points, then nine pairs of
+points of $\PP^1$ (three in the fibre over $0$, one in the fibre over $\infty$ and one in each
+of the five ramification fibres) would form the intersection of this cubic with its complex
+conjugate, and Abel's theorem would force the pair $\{\overline{E_1},\overline{E_2}\}$ to be
+the pair $\{E_2,\infty\}$, which is absurd.  So at most four of the five ramification points
+satisfy (N2) (Theorem~\ref{thm:fourexclude}), and the conditions of
+Corollary~\ref{cor:fourreduced} cannot be satisfied (Corollary~\ref{cor:fourexclude}(b)).  No
+computer calculation enters the proofs of Lemma~\ref{lem:paircubic},
+Theorem~\ref{thm:fourexclude} and Corollary~\ref{cor:fourexclude}(a); part~(a) rests on
+Propositions~\ref{prop:fourstruct} and~\ref{prop:fournormal}(a), not on the computations of
+Subsection~\ref{ss:fourreduce}.  The program \lean{code/exclusion/pair\_cubic\_check.py}
+checks the relations used on concrete examples in floating point, which proves nothing.
+Nothing in Subsection~\ref{ss:fourexclude}
+is formalised in Lean, and the Lean package is that of revision~4.  One AI reviewer with a separate context, which was not told the conclusions of the main agent
+and was asked to find errors, checked the subsection step by step and the relations it uses
+with numerical rank tests of its own.  It found no error, three gaps (facts used without being
+stated: that the six ramification points of Lemma~\ref{lem:paircubic} are all of them, that the
+residual pairs lie on the cubic, and that the conjugate curve is a cubic) and minor points, and
+it suggested the direct proof of Corollary~\ref{cor:fourexclude}(a), which does not use the
+computations of Subsection~\ref{ss:fourreduce}.  All were taken into account, except that the
+corollary keeps the hypothesis that the anchors are not on a line.  The same instance then checked the corrected version and its
+integration into the note; it found no error and no gap, two passages whose wording was out of
+date and optional points of wording and notation, all of which except one point of notation
+were taken into account, and these last changes were checked by the main agent only.
 
 \section{Hypotheses}\label{sec:hyp}
 
@@ -1516,7 +1565,8 @@ Proposition~\ref{prop:seven}(ii) applies.
 \end{proof}
 
 So for seven anchors not on a line the question of Section~\ref{sec:open} is reduced to curves
-of bidegree $(d,d)$ with $d\ge4$; we have neither excluded nor found such a curve.  For $d=4$
+of bidegree $(d,d)$ with $d\ge4$; we have not found such a curve, and only one type of them,
+with $d=4$, is excluded (Subsection~\ref{ss:fourexclude}, added in revision~6).  For $d=4$
 Proposition~\ref{prop:seven}(ii) leaves three numerical types: $g_C=0$, $|\Sigma|=4$ and
 $\mu_i=2$ for all $i$; $g_C=0$, $|\Sigma|=4$ and multiplicities $3,1,2,\dots,2$; and $g_C=1$,
 $\Sigma=\emptyset$ and $\mu_i=2$ for all $i$.  For $d=5$ the argument of
@@ -1525,7 +1575,8 @@ exactly one ramification point of $z$, which is a different situation from the o
 Proposition~\ref{prop:threethree}.  The reality argument works whenever
 $\sum_i\mu_i^2>2d^2$, that is for odd $d$ and for the second even type; for the types with all
 $\mu_i=d/2$ it does not show that $C$ is invariant under $\iota$.  Subsection~\ref{ss:fourfour}
-treats the second type for $d=4$.
+treats the second type for $d=4$, and Subsection~\ref{ss:fourexclude} (added in revision~6)
+shows that it does not occur.
 
 In the Lean package (module \lean{SevenAnchors}) the following parts of
 Proposition~\ref{prop:seven} are proved from the fields of \lean{FibreData} for $n=7$ and the
@@ -1566,8 +1617,9 @@ Theorem~\ref{thm:seven}.
 
 We keep $n=7$ and the notation of Section~\ref{ss:seven}.  This subsection concerns the second
 of the three numerical types of bidegree $(4,4)$ listed after Theorem~\ref{thm:seven}: $g_C=0$,
-$|\Sigma|=4$, and multiplicities $3$, $1$ and six times $2$.  We neither exclude this type nor
-find an example of it.  We determine its structure (Proposition~\ref{prop:fourstruct}) and show
+$|\Sigma|=4$, and multiplicities $3$, $1$ and six times $2$.  Revision~4 neither excluded this
+type nor found an example of it; Subsection~\ref{ss:fourexclude} (added in revision~6) shows
+that it does not occur.  We determine its structure (Proposition~\ref{prop:fourstruct}) and show
 that a curve of this type exists, for some seven anchors not on a line, if and only if a system
 of real polynomial equations has a solution that satisfies some further conditions
 (Proposition~\ref{prop:fournormal}).  First we show that the marked point $(\infty,\infty)$
@@ -1889,9 +1941,10 @@ satisfies the conditions in (b) and for which the seven numbers $0$, $1$,
 $z(R^{(1)}),\dots,z(R^{(5)})$ do
 not lie on a line.  Counted naively, (N1) and (N2) are fifteen real equations (two for each
 $R^{(j)}$
-in (N2)) for eight real unknowns.  We have not decided whether such a solution exists; this is the
-open question to which the case is reduced; Subsection~\ref{ss:fourreduce} (added in revision~5) reduces it
-further.  Condition (N1) says that the fibre of $z$ over $0$
+in (N2)) for eight real unknowns.  Revision~4 did not decide whether such a solution exists; this
+is the open question to which the case was reduced; Subsection~\ref{ss:fourreduce} (added in
+revision~5) reduces it further, and Subsection~\ref{ss:fourexclude} (added in revision~6) shows
+that there is none.  Condition (N1) says that the fibre of $z$ over $0$
 consists of $E_1$ and three further points that form a $\tau$-invariant set.  Condition (N2) says
 that for each ramification point $R\ne\mathrm i$ of $z$ the two further points $X$, $Y$ of the
 fibre $z^{-1}(z(R))$ form a $\tau$-invariant set; then $w(X)=w(Y)=\overline{z(R)}$, so that
@@ -1949,7 +2002,8 @@ revision~5)}\label{ss:fourreduce}
 
 This subsection continues Subsection~\ref{ss:fourfour}.  It reduces the system (N1), (N2) of
 Proposition~\ref{prop:fournormal} by elementary algebra.  It does not decide whether a curve of
-the type of Proposition~\ref{prop:fourstruct} exists; that question remains open.  We keep the
+the type of Proposition~\ref{prop:fourstruct} exists; Subsection~\ref{ss:fourexclude} (added in
+revision~6) shows that none does.  We keep the
 notation of Proposition~\ref{prop:fournormal} and write
 \[
 P=F_{D^*}=t^2+\eta_1t+\eta_0,\qquad L=(t-E_2)(t-\mathrm i)^2,
@@ -2290,13 +2344,266 @@ contains at most one of the five numbers $z(R_j)$; so $A$ does not lie on a line
 \begin{remark}\label{rem:fouropen}
 The first equation in~\eqref{eq:onez} does not involve $(\eta_1,\eta_0,\kappa)$: for fixed $E_1,E_2$
 it is one complex polynomial equation for $R_j$ and $\bar R_j$.  The second involves them through
-$z$.  We have not decided whether the conditions of Corollary~\ref{cor:fourreduced} can be
-satisfied, and the type of Subsection~\ref{ss:fourfour} remains open.  Already the conditions for
-two of the five points are open: whether there are $E_1,E_2$ with (i) and (ii) and two distinct
+$z$.  Revision~5 did not decide whether the conditions of Corollary~\ref{cor:fourreduced} can be
+satisfied; by Corollary~\ref{cor:fourexclude}(b) (revision~6) they cannot.
+Theorem~\ref{thm:fourexclude} concerns the five points together; the conditions for fewer of them
+remain open, already for two of the five points: whether there are $E_1,E_2$ with (i) and (ii) and two distinct
 points $R_1,R_2$ as in~(iii) that satisfy~\eqref{eq:onez}.  These are nine real equations in eight
 real unknowns.  The count suggests that there is no solution, but proves nothing, since the
 equations need not be independent.
 \end{remark}
+
+\subsection{The type does not occur (added in revision~6)}\label{ss:fourexclude}
+
+This subsection shows that the type of Subsection~\ref{ss:fourfour} does not occur, and that the
+conditions of Corollary~\ref{cor:fourreduced} cannot all be satisfied.  The tools are classical
+facts on plane cubics: the closure of the set of unordered pairs of distinct points in a common
+fibre of a map of degree four with simple ramification over six distinct values is a smooth plane
+cubic, and Abel's theorem holds on it.  No computer calculation enters the proofs of Lemma~\ref{lem:paircubic},
+Theorem~\ref{thm:fourexclude} and Corollary~\ref{cor:fourexclude}(a); part~(b) of the corollary
+concerns the conditions of Corollary~\ref{cor:fourreduced} and uses its proof.  The symbols
+$\mathcal E$, $\mathcal K$, $\Lambda_t$, $\mathcal J$, $\mathbf e$, $\mathcal O$ and $S(\cdot)$
+are used only in this subsection.
+
+We identify the symmetric square of $\PP^1$ with $\PP^2$ by sending an unordered pair $\{t,u\}$ of
+points of $\PP^1$ to the class of the binary quadratic form $(X-tY)(X-uY)$, where $X-\infty Y$
+means $Y$.  For $t\in\PP^1$ the pairs containing $t$ form a line $\Lambda_t$ (the forms vanishing
+at $(t:1)$, or at $(1:0)$ if $t=\infty$), and the pairs $\{t,t\}$ form a smooth conic $\mathcal K$
+(the forms with vanishing discriminant).  Complex conjugation of the coefficients of the forms is
+an antiholomorphic involution of $\PP^2$ that maps $\{t,u\}$ to $\{\bar t,\bar u\}$; we write
+$\bar x$ for the image of a point $x$ and $\overline{\mathcal E}$ for the image of a curve
+$\mathcal E$.  On a smooth plane cubic $\mathcal E$ with a point of inflection $\mathcal O$ we use
+the group law with origin $\mathcal O$, written $\oplus$, $\ominus$, and for a divisor
+$\mathfrak D=\sum_kx_k$ on $\mathcal E$ we write $S(\mathfrak D)=x_1\oplus x_2\oplus\dots$ for the
+sum of its points in this group.
+
+\begin{lemma}[The cubic of pairs]\label{lem:paircubic}
+Let $z\colon\PP^1\to\PP^1$ be a rational function of degree four with six distinct ramification
+points $R_0,\dots,R_5$, each of ramification index two, whose values $z(R_0),\dots,z(R_5)$ are
+distinct.  Let $\mathcal E\subset\PP^2$ be the closure of the set of pairs $\{t,u\}$ with $t\ne u$
+and $z(t)=z(u)$.
+\begin{enumerate}
+\item[(a)] $\mathcal E$ is a smooth plane cubic.  Its intersection divisor with $\mathcal K$ is
+$\{R_0,R_0\}+\dots+\{R_5,R_5\}$.  If $t\in\PP^1$ and $z(t)$ is not one of the values $z(R_k)$,
+then the intersection divisor of $\Lambda_t$ with $\mathcal E$ is
+$\{t,u_1\}+\{t,u_2\}+\{t,u_3\}$, where $u_1,u_2,u_3$ are the other three points of the fibre
+$z^{-1}(z(t))$.
+\item[(b)] For $x=\{t,u\}\in\mathcal E$ the divisor $z^*(z(t))-t-u$ on $\PP^1$ is effective of
+degree two, and the map $\mathcal J\colon\mathcal E\to\mathcal E$ that sends $x$ to the pair given
+by this divisor is an involution without fixed points.
+\item[(c)] Let $\mathcal O\in\mathcal E$ be a point of inflection.  Then there is
+$\mathbf e\in\mathcal E$ with $\mathbf e\ne\mathcal O$, $\mathbf e\oplus\mathbf e=\mathcal O$ and
+$\mathcal J(x)=x\oplus\mathbf e$ for all $x\in\mathcal E$.  A divisor $\mathfrak D$ on $\mathcal E$
+of degree $3m$ is linearly equivalent to $m$ times the intersection divisor of a line if and only
+if $S(\mathfrak D)=\mathcal O$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the Riemann--Hurwitz formula the ramification of $z$ has total degree $2\cdot4-2=6$, so
+$R_0,\dots,R_5$ are all the ramification points of $z$, and a fibre of $z$ over a value other
+than the branch values $z(R_k)$ consists of four distinct points.
+
+(a) Let $\mathcal G\subset\PP^1\times\PP^1$ be the closure of the set of pairs $(t,u)$ with $t\ne u$
+and $z(t)=z(u)$.  Near a point $(t_0,u_0)$ with $z(t_0)=z(u_0)$ choose local coordinates centred at
+$t_0$, at $u_0$ and at $z(t_0)$, in which $z$ is $\varphi(t)$ near $t_0$ and $\psi(u)$ near $u_0$.
+If $t_0\ne u_0$, at most one of $t_0,u_0$ is a ramification point, as the values $z(R_k)$ are
+distinct; so $\varphi'(0)\ne0$ or $\psi'(0)\ne0$, the curve $\{\varphi(t)=\psi(u)\}$ is smooth at
+$(0,0)$, and near $(t_0,u_0)$ it is $\mathcal G$.  If $t_0=u_0$, then $\varphi=\psi$, and
+$\{\varphi(t)=\varphi(u)\}$ is the union of the diagonal and of the zero set of
+$h(t,u)=(\varphi(t)-\varphi(u))/(t-u)$, so that $\mathcal G$ is the zero set of $h$ near $(0,0)$.
+If $t_0$ is not a ramification point, then $h(0,0)=\varphi'(0)\ne0$, so $(t_0,t_0)\notin\mathcal G$.
+If $t_0$ is a ramification point, then $\varphi(t)=ct^2+O(t^3)$ with $c\ne0$, and
+$h=c\,(t+u)+O(|t|^2+|u|^2)$ defines a smooth curve.  So $\mathcal G$ is smooth, and it meets the
+diagonal exactly at the six points $(R_k,R_k)$.  Over a point $t$ whose value $z(t)$ is not a
+branch value, $\mathcal G$ contains exactly the three points $(t,u_m)$, $u_m$ the other points of
+the fibre, and likewise for the second factor; so both projections of $\mathcal G$ to $\PP^1$ have
+degree three, and $\mathcal G$ has bidegree $(3,3)$.  Every component of $\mathcal G$ maps onto
+$\PP^1$ under $(t,u)\mapsto t$, as the fibres of $z$ are finite, so the part of $\mathcal G$ over the complement of the
+branch values is dense in $\mathcal G$.  As the ramification is simple and lies over six distinct
+values, the monodromy group of $z$ is a transitive subgroup of the symmetric group $S_4$ generated
+by transpositions, hence all of $S_4$; as $S_4$ acts transitively on ordered pairs of distinct
+elements, that part of $\mathcal G$ is connected.  So $\mathcal G$ is connected and, being smooth,
+irreducible.  A smooth irreducible curve of bidegree $(3,3)$ has genus $(3-1)(3-1)=4$.  The
+involution $(t,u)\mapsto(u,t)$ of $\mathcal G$ has exactly the six fixed points $(R_k,R_k)$, so by
+the Riemann--Hurwitz formula the genus $g'$ of the quotient curve satisfies
+$2\cdot4-2=2(2g'-2)+6$, that is $g'=1$.  The quotient maps injectively onto $\mathcal E$ by
+$(t,u)\mapsto\{t,u\}$, so $\mathcal E$ is irreducible and its normalisation has genus one.  The
+class of a line of $\PP^2$ pulls back to $\PP^1\times\PP^1$ as the class of bidegree $(1,1)$, whose
+intersection number with $\mathcal G$ is $6$; as $\mathcal G\to\mathcal E$ has degree two,
+$\mathcal E$ is a cubic.  An irreducible plane cubic whose normalisation has genus one is smooth.
+The points of $\mathcal E\cap\mathcal K$ are the pairs $\{t,t\}$ with $(t,t)\in\mathcal G$, that
+is the six points $\{R_k,R_k\}$; as the intersection divisor has degree $6$, each has multiplicity
+one.  For $t$ as in the last assertion, $t$ is not a ramification point, so
+$\{t,t\}\notin\mathcal E$, and $\Lambda_t\cap\mathcal E$ consists of the three distinct points
+$\{t,u_m\}$; the intersection divisor has degree $3$.
+
+(b) If $t\ne u$, then $t$ and $u$ are distinct points of the fibre $z^*(z(t))$; if $t=u$, then
+$(t,t)\in\mathcal G$, so $t$ is a ramification point and occurs twice in its fibre.  So the divisor
+is effective of degree two, and its two points $v,v'$ have the same value of $z$; if $v=v'$, then
+$v$ occurs twice in its fibre and is a ramification point.  In either case $\{v,v'\}\in\mathcal E$.
+On the dense open subset of $\mathcal E$ of pairs whose value of $z$ is not one of the $z(R_k)$,
+the form of $\{v,v'\}$ is the quotient of the binary quartic form whose zeros are the fibre by the
+quadratic form of $\{t,u\}$, so $\mathcal J$ is given there by rational functions; a rational map
+from a smooth projective curve extends to a morphism, and as the roots of a polynomial depend
+continuously on its coefficients, the extension is given everywhere by the divisor above.
+Clearly $\mathcal J\circ\mathcal J$ is the identity.  A fixed point $\{t,u\}$ would have
+$z^*(z(t))=2t+2u$: for $t\ne u$ two ramification points with the same value, for $t=u$ a point of
+ramification index four.  Both are excluded.
+
+(c) An automorphism of the elliptic curve $(\mathcal E,\mathcal O)$ has the form
+$x\mapsto\alpha(x)\oplus\mathbf e$ with a group automorphism $\alpha$ and $\mathbf e\in\mathcal E$.
+If $\alpha$ is not the identity, then $x\mapsto x\ominus\alpha(x)$ is a non-zero endomorphism,
+hence surjective, and the automorphism has a fixed point.  So $\mathcal J(x)=x\oplus\mathbf e$;
+$\mathbf e\ne\mathcal O$ as $\mathcal J$ has no fixed point, and $\mathcal J\circ\mathcal
+J=\mathrm{id}$ gives $\mathbf e\oplus\mathbf e=\mathcal O$.  As $\mathcal O$ is a point of
+inflection, the intersection divisor of a line is linearly equivalent to $3\mathcal O$; by Abel's
+theorem a divisor of degree $3m$ is linearly equivalent to $3m\,\mathcal O$ if and only if the sum
+of its points is $\mathcal O$.
+\end{proof}
+
+\begin{theorem}\label{thm:fourexclude}
+Let $(\eta_0,\eta_1,\kappa,E_1,E_2)\in\R^2\times\C\times(\C\setminus\R)^2$ satisfy (N1).
+Suppose that $F_0$ and $F_\infty$ are coprime, that $\nu$ is birational onto its image, that the
+five roots $R^{(1)},\dots,R^{(5)}$ of $\mathrm{Wr}/(t-\mathrm i)$, counted with multiplicity, are
+distinct and different from $\mathrm i$, that $F_\infty(R^{(j)})\ne0$ for every $j$, and that the
+seven numbers $0$, $1$, $z(R^{(1)}),\dots,z(R^{(5)})$ are distinct.  Then (N2) fails at one of the
+points $R^{(j)}$ at least; that is, at most four of the five points $R^{(j)}$ satisfy (N2).
+\end{theorem}
+
+\begin{proof}
+As $F_0-F_\infty=\kappa L$ and $F_0$, $F_\infty$ are coprime of degree four, $\kappa\ne0$.  As
+$E_1\notin\R$, (N1) gives $F_0(E_1)=0$, and $F_T:=F_0/(t-E_1)$ has real coefficients (proof of
+Proposition~\ref{prop:fournormal}(b)).  As $L(\mathrm i)=0$, we have $F_0(\mathrm i)=F_\infty(\mathrm
+i)$, so $F_\infty(\mathrm i)\ne0$ by coprimality.  The polynomial
+$\mathrm{Wr}=F_0'F_\infty-F_0F_\infty'=\kappa\,(L'F_\infty-LF_\infty')$ has degree six with leading
+coefficient $-\kappa$, as $L$ and $F_\infty$ are monic of degrees three and four, and it is
+divisible by $t-\mathrm i$, as $(t-\mathrm i)^2$ divides $L$.  If $E_2=\mathrm i$, then
+$L=(t-\mathrm i)^3$ and $\mathrm{Wr}=\kappa\,(t-\mathrm i)^2\bigl(3F_\infty-(t-\mathrm
+i)F_\infty'\bigr)$, so $\mathrm i$ would be a root of $\mathrm{Wr}/(t-\mathrm i)$, contrary to the
+hypothesis; so $E_2\ne\mathrm i$.  (These are the arguments of Lemma~\ref{lem:nondeg}(b) and~(c);
+part~(a) of that lemma is not used.)
+
+\emph{Ramification.} As $L$ has degree three, $F_0=F_\infty+\kappa L$ is monic of degree four, and
+$z=F_0/F_\infty$ has degree four, as $F_0$ and $F_\infty$ are coprime.  As
+$z-1=\kappa L/F_\infty$ has a simple zero at $\infty$, the point $\infty$ is not a ramification
+point.  At $t_0\in\C$ the ramification index of $z$ is $1+\operatorname{ord}_{t_0}\mathrm{Wr}$: if
+$F_\infty(t_0)\ne0$, because $z'=\mathrm{Wr}/F_\infty^2$; if $t_0$ is a root of $F_\infty$ of
+multiplicity $m$, because then $F_0(t_0)\ne0$ and $\mathrm{Wr}=F_0'F_\infty-F_0F_\infty'$ vanishes
+to the order $m-1$.  The roots $\mathrm i,R^{(1)},\dots,R^{(5)}$ of $\mathrm{Wr}$ are six distinct
+points.  So these are the ramification points of $z$, each of index two, and their values
+$z(\mathrm i)=1$ and $a_j:=z(R^{(j)})\in\C$ are distinct by hypothesis.  So
+Lemma~\ref{lem:paircubic} applies to $z$; let $\mathcal E$, $\mathcal J$, $\mathcal O$, $\mathbf e$
+be as there.  As $0$, $1$, $a_1,\dots,a_5$ are distinct and $a_j\ne\infty$, the values $0$ and
+$\infty$ are not branch values.  As $R^{(j)}$ is a ramification point of index two and
+$F_\infty(R^{(j)})\ne0$, the polynomial $F_0-a_jF_\infty=F_\infty\cdot(z-a_j)$, of degree four with
+leading coefficient $1-a_j\ne0$, vanishes to the order two at $R^{(j)}$; so, as in the proof of
+Proposition~\ref{prop:fournormal}(b),
+\[
+F_0-a_jF_\infty=(1-a_j)\,(t-R^{(j)})^2F^{(j)}\qquad\text{with $F^{(j)}$ monic of degree two}
+\]
+(the superscript is an index, not a derivative).  Let $T_1,T_2,T_3$ be the roots of $F_T$,
+$D^*_1,D^*_2$ those of $P$, and $X_j,Y_j$ those of $F^{(j)}$.  Then, writing $[\mathrm i]$ and
+$[\infty]$ for the points $\mathrm i$ and $\infty$ of $\PP^1$ in divisors,
+\begin{gather*}
+z^*(0)=E_1+T_1+T_2+T_3,\qquad z^*(\infty)=D^*_1+D^*_2+\overline{E_1}+\overline{E_2},\\
+z^*(1)=E_2+2\,[\mathrm i]+[\infty],\qquad z^*(a_j)=2R^{(j)}+X_j+Y_j,
+\end{gather*}
+where the first two fibres consist of four distinct points.  In the third, the zeros of $z-1$ in
+$\C$ are those of $\kappa L=\kappa(t-E_2)(t-\mathrm i)^2$, as $F_\infty(E_2)=F_0(E_2)\ne0$ by
+coprimality and $F_\infty(\mathrm i)\ne0$.
+
+\emph{Reality.} Suppose that (N2) holds at all five points $R^{(j)}$, that is, that the
+polynomials $F^{(j)}$ have real coefficients.  Consider the nine points
+\begin{gather*}
+x_{bc}=\{T_b,T_c\}\quad(1\le b<c\le3),\qquad y_\infty=\{D^*_1,D^*_2\},\\
+y_j=\{X_j,Y_j\}\quad(1\le j\le5)
+\end{gather*}
+of $\PP^2$.  They lie on $\mathcal E$: $x_{bc}$ and $y_\infty$ are pairs of distinct points of the
+fibres of $z$ over $0$ and $\infty$, and $y_j=\mathcal J(\{R^{(j)},R^{(j)}\})$ by
+Lemma~\ref{lem:paircubic}(b).  They are distinct, because $T_1,T_2,T_3$ are distinct and the
+values $0$, $\infty$, $a_1,\dots,a_5$ of $z$ at the members of the pairs are distinct.  As $F_T$,
+$P$ and the $F^{(j)}$ have real coefficients, complex conjugation maps each of the sets
+$\{T_1,T_2,T_3\}$, $\{D^*_1,D^*_2\}$, $\{X_j,Y_j\}$ to itself, and hence the set of the nine points
+to itself.  (No conjugate of a point $R^{(j)}$ is used here: only conjugates of roots of the real
+polynomials $F_T$, $P$ and $F^{(j)}$, which are again roots of the same polynomial.)  So each of
+the nine points is the conjugate of a point of $\mathcal E$ and lies on $\overline{\mathcal E}$ as
+well.  The curve $\overline{\mathcal E}$ is the zero set of the cubic form whose coefficients are
+the conjugates of those of an equation of $\mathcal E$, so it is an irreducible plane cubic.  If
+$\overline{\mathcal E}=\mathcal E$, then $\{\bar t,\bar u\}\in\mathcal E$ for any two distinct
+points $t,u$ of a fibre of $z$, so $z(\bar t)=z(\bar u)$, that is $w(t)=w(u)$; then $\nu$ maps
+every fibre of $z$ to a single point and is not birational onto its image.  So $\mathcal E$ and
+$\overline{\mathcal E}$ are distinct irreducible cubics, and by B\'ezout's theorem their
+intersection divisor on $\mathcal E$ has degree nine.  It contains the nine distinct points above,
+so it equals $\mathfrak D=x_{12}+x_{13}+x_{23}+y_\infty+y_1+\dots+y_5$.  The intersection divisor of
+the cubic $\overline{\mathcal E}$ is linearly equivalent to three times that of a line, so
+$S(\mathfrak D)=\mathcal O$ by Lemma~\ref{lem:paircubic}(c).
+
+\emph{The sum.} We compute $S(\mathfrak D)$ in another way, using only Lemma~\ref{lem:paircubic}.
+As $z(E_1)=0$ is not a branch value, the intersection divisor of $\Lambda_{E_1}$ is
+$\{E_1,T_1\}+\{E_1,T_2\}+\{E_1,T_3\}$, so these three points sum to $\mathcal O$.  For $b<c$ in
+$\{1,2,3\}$ and $\ell$ the third index, $x_{bc}=\mathcal J(\{E_1,T_\ell\})=\{E_1,T_\ell\}
+\oplus\mathbf e$; hence $x_{12}\oplus x_{13}\oplus x_{23}=3\mathbf e=\mathbf e$.  Next
+$y_\infty=\mathcal J(\{\overline{E_1},\overline{E_2}\})=\{\overline{E_1},\overline{E_2}\}\oplus
+\mathbf e$ and $y_j=\mathcal J(\{R^{(j)},R^{(j)}\})=\{R^{(j)},R^{(j)}\}\oplus\mathbf e$.  The
+intersection divisor of the conic $\mathcal K$ is $\{\mathrm i,\mathrm i\}+\sum_j\{R^{(j)},R^{(j)}\}$
+by Lemma~\ref{lem:paircubic}(a), and it is linearly equivalent to twice that of a line, so its
+points sum to $\mathcal O$, and $y_1\oplus\dots\oplus y_5=\ominus\{\mathrm i,\mathrm
+i\}\oplus5\mathbf e=\ominus\{\mathrm i,\mathrm i\}\oplus\mathbf e$.  Finally $\mathcal
+J(\{\mathrm i,\mathrm i\})=\{E_2,\infty\}$, that is $\{\mathrm i,\mathrm i\}\oplus\mathbf
+e=\{E_2,\infty\}$.  Altogether, as $\mathbf e=\ominus\mathbf e$,
+\[
+S(\mathfrak D)=\mathbf e\oplus\{\overline{E_1},\overline{E_2}\}\oplus\mathbf e\ominus\{\mathrm i,
+\mathrm i\}\oplus\mathbf e=\{\overline{E_1},\overline{E_2}\}\ominus\{E_2,\infty\}.
+\]
+With $S(\mathfrak D)=\mathcal O$ this gives $\{\overline{E_1},\overline{E_2}\}=\{E_2,\infty\}$ as
+points of $\mathcal E$, that is, as unordered pairs of points of $\PP^1$.  This is impossible, as
+$\overline{E_1}$ and $\overline{E_2}$ lie in $\C$.
+\end{proof}
+
+The identity behind the proof holds without (N2): under the other hypotheses of
+Theorem~\ref{thm:fourexclude}, the nine points $x_{bc}$, $y_\infty$ and $y_j$ always satisfy
+$S(\mathfrak D)=\{\overline{E_1},\overline{E_2}\}\ominus\{E_2,\infty\}\ne\mathcal O$, so they are
+never the intersection of $\mathcal E$ with another cubic; (N2) at all five points would make them
+the intersection with $\overline{\mathcal E}$.  Geometrically, the points of
+$\mathcal E\cap\overline{\mathcal E}$ off $\mathcal K$ are the pairs of distinct points of $\PP^1$
+with the same image under $\nu$.  The points $x_{bc}$ and $y_\infty$ are the pairs of distinct
+points that $\nu$ maps to $(0,0)$ and to $(\infty,\infty)$, and (N2) at $R^{(j)}$ would make $y_j$
+such a pair, mapped to $(a_j,\bar a_j)$.
+
+\begin{corollary}\label{cor:fourexclude}
+\begin{enumerate}
+\item[(a)] There is no curve of the type of Proposition~\ref{prop:fourstruct} for seven anchors
+not on a line: the type of Subsection~\ref{ss:fourfour} does not occur.
+\item[(b)] No $E_1,E_2,R_1,\dots,R_5$ satisfy the conditions \textup{(i)}--\textup{(iv)} of
+Corollary~\ref{cor:fourreduced}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Suppose that there is such a curve.  By Proposition~\ref{prop:fournormal}(a) and the paragraph
+after Proposition~\ref{prop:fournormal}, after a M\"obius transformation of the anchors and a change
+of the coordinate $t$ there is a solution $(\eta_0,\eta_1,\kappa,E_1,E_2)\in\R^2\times\C^\times
+\times(\C\setminus\R)^2$ of (N1) and (N2) that satisfies the conditions in
+Proposition~\ref{prop:fournormal}(b): $F_0$ and $F_\infty$ are coprime, $\nu$ is birational onto
+its image, and the seven numbers $0$, $1$, $z(R^{(1)}),\dots,z(R^{(5)})$, the complex coordinates
+of the transformed anchors, are distinct.  By Proposition~\ref{prop:fournormal}(a), the roots of
+$\mathrm{Wr}$ are $\mathrm i$ and the five ramification points $R_k$ of
+Proposition~\ref{prop:fourstruct}(d), six distinct points, each a simple root as $\mathrm{Wr}$
+has degree six; so the five roots $R^{(j)}$ of
+$\mathrm{Wr}/(t-\mathrm i)$ are the points $R_k$, distinct and different from $\mathrm i$, and
+$F_\infty(R^{(j)})\ne0$ by (N2).  So all hypotheses of Theorem~\ref{thm:fourexclude} hold, and
+(N2) holds at all five points $R^{(j)}$, contrary to the theorem.  This argument uses
+Propositions~\ref{prop:fourstruct} and~\ref{prop:fournormal}(a) and
+Theorem~\ref{thm:fourexclude}, and none of the computations of Subsection~\ref{ss:fourreduce}.
+
+(b) Suppose that $E_1,E_2,R_1,\dots,R_5$ satisfy (i)--(iv).  As shown in the proof of the converse
+in Corollary~\ref{cor:fourreduced}, the unique solution $(\eta_1,\eta_0,\kappa)$ of (N1) has
+$\kappa\ne0$, the points $R_1,\dots,R_5$ are the roots of $\mathrm{Wr}/(t-\mathrm i)$, each of
+multiplicity one, they are different from $\mathrm i$, and (N2) holds at each of them; by (iii)
+and (iv), $F_\infty(R_j)\ne0$, $F_0$ and $F_\infty$ are coprime, $\nu$ is birational onto its image
+and $0$, $1$, $z(R_1),\dots,z(R_5)$ are distinct.  This contradicts Theorem~\ref{thm:fourexclude}.
+\end{proof}
 
 \section{Curves of genus at most one: anchors on a line}\label{sec:line}
 
@@ -3253,8 +3560,10 @@ condition, general type, and that the points considered are points in the sense 
 Lemma~\ref{lem:oncurve} and the algorithm, and the proof of Proposition~\ref{prop:special}
 beyond the passage from \lean{Special} to \textup{(SP)}; in Section~\ref{ss:seven}, the steps
 marked N in Table~\ref{tab:coverage7}, in Subsection~\ref{ss:fourfour} those marked N in
-Table~\ref{tab:coverage44}, and Subsection~\ref{ss:fourreduce} (added in revision~5), whose
-polynomial identities are checked by exact computation outside Lean.  A first target for a complete formal proof would
+Table~\ref{tab:coverage44}, Subsection~\ref{ss:fourreduce} (added in revision~5), whose
+polynomial identities are checked by exact computation outside Lean, and
+Subsection~\ref{ss:fourexclude} (added in revision~6), whose proof uses the theory of plane
+cubics.  A first target for a complete formal proof would
 be the case of rational curves, which can be stated without the genus: if $z,w\in\C(t)$ are
 not both constant and all $(z-a_i)(w-\bar a_i)$, $1\le i\le n$, $n\ge8$, are squares in
 $\C(t)$, then $w=M_\Gamma(z)$ for a line or circle $\Gamma$ to which $\{a_i\}$ is adapted.
@@ -3322,7 +3631,12 @@ Subsection~\ref{ss:fourfour}; its output is in \lean{logs/four\_four\_search.log
 nothing.  The programs \lean{check\_n1.py}, \lean{check\_n2eval.py} and \lean{check\_n2red.py}
 in \lean{code/reduction/} (added in revision~5; Python standard library, exact arithmetic over
 $\Q$) check the polynomial identities used in Subsection~\ref{ss:fourreduce}, each with negative
-controls; their output is in \lean{logs/reduction\_checks.log}.
+controls; their output is in \lean{logs/reduction\_checks.log}.  The program
+\lean{code/exclusion/pair\_cubic\_check.py} (added in revision~6; Python standard library,
+floating point) checks the relations on the cubic of pairs used in
+Subsection~\ref{ss:fourexclude} on one generic map of degree four and on six solutions of (N1),
+each value predicted to vanish against a control computed from the same map; its output is in
+\lean{logs/pair\_cubic\_check.log}.  It proves nothing, and the proof does not use it.
 
 \section{Remarks and open questions}\label{sec:open}
 
@@ -3333,16 +3647,18 @@ revision~3) reduces the question whether Theorem~\ref{thm:class}(a) still holds 
 bidegree $(d,d)$ with $d\ge4$ and the multiplicities of Proposition~\ref{prop:seven}(ii); the
 inequalities of Lemmas~\ref{lem:ram} and~\ref{lem:mult} alone allow every $d\ge3$.  We know
 neither an example of such a curve nor a proof that there is none.  The first open case is
-$d=4$, with the three numerical types listed after the proof of Theorem~\ref{thm:seven}; for
-the types in which all $\mu_i$ equal $d/2$ the reality argument of
-Proposition~\ref{prop:threethree} is not available.  This is the most natural question left
+$d=4$, with the two of the three numerical types listed after the proof of
+Theorem~\ref{thm:seven} in which all $\mu_i$ equal $2$; for them the reality argument of
+Proposition~\ref{prop:threethree} is not available.  The remaining type, with multiplicities
+$3,1,2,\dots,2$ (the second in that list), does not occur (Corollary~\ref{cor:fourexclude}(a),
+added in revision~6).  This is the most natural question left
 open by Theorem~\ref{thm:class}(a).  For the type with multiplicities $3,1,2,\dots,2$,
 Subsection~\ref{ss:fourfour} (revision~4) reduces it to whether the system (N1), (N2) of
 Proposition~\ref{prop:fournormal} on a rational function of degree four has a solution with
 the further properties stated in Proposition~\ref{prop:fournormal}(b) and in the paragraph
-after it; we have not decided this.  Subsection~\ref{ss:fourreduce} (revision~5) reduces it to
-the conditions of Corollary~\ref{cor:fourreduced}; already the conditions for two of the five
-ramification points are open (Remark~\ref{rem:fouropen}).  We have not examined $n\le6$.
+after it, Subsection~\ref{ss:fourreduce} (revision~5) reduces it to the conditions of
+Corollary~\ref{cor:fourreduced}, and Subsection~\ref{ss:fourexclude} (revision~6) shows that
+they cannot be satisfied.  We have not examined $n\le6$.
 Theorem~\ref{thm:uncond}(a) holds for every number of anchors.  For anchors on a line the number
 eight in Theorem~\ref{thm:class}(b) cannot be lowered (Remark~\ref{rem:seven}).
 \item \emph{Is $\cG(A)$ the right exceptional set?}  A line or circle of $\cG(A)$ carries
@@ -4006,6 +4322,15 @@ withdrawn, and clashes of notation; five were taken into account, and one option
 then checked the corrections and found no error and no gap; the three small points it raised
 (two leftovers of the renaming, one in the subsection and one in a program, and one point of
 wording) were taken into account, and these last changes were checked by the main agent only.
+Revision~6 (9~December 2026) was written by Claude Opus~5.5 in a further continuation of the
+session.  Its task, set by the operator, was to examine one question: whether for admissible
+$E_1,E_2$ all five ramification points can satisfy the conditions of Lemma~\ref{lem:n2red} at
+once; to look first for a necessary identity that holds only if all five do, with complex
+conjugation treated explicitly; a uniform bound of four points would exclude the type, and an
+explicit construction would count only if it satisfied all conditions of
+Corollary~\ref{cor:fourreduced} exactly.  The argument of Subsection~\ref{ss:fourexclude} and
+the check program were worked out by the main agent.  One further instance of the same model with a separate context reviewed the subsection and then
+checked the corrections; it found no error in either pass.
 No human has verified the proofs.
 The operator did not contribute mathematical content beyond the task descriptions and is not
 responsible for errors.

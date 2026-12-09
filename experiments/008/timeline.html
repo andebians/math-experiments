@@ -8,7 +8,7 @@
 <body>
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Provenance and timeline</h1>
-<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 and 9 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has five revisions; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2 (both of 8 December), steps 22 to 47 revision 3, steps 48 to 54 revision 4 and steps 55 to 61 revision 5 (9 December).</p>
+<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 and 9 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has six revisions; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2 (both of 8 December), steps 22 to 47 revision 3, steps 48 to 54 revision 4, steps 55 to 61 revision 5 and steps 62 to 66 revision 6 (9 December).</p>
 <h2>Starting point</h2>
 <p>The operator of this archive set the task: derive a new mathematical consequence of the 41 Lean statements announced in December 2026, without reproducing their proofs. The operator passed on the results of an earlier AI session (a different session from the one that wrote the note):</p>
 <ul>
@@ -178,6 +178,18 @@
 </li>
 <li>Final run of the three programs (<code>logs/reduction_checks.log</code>), build of the note, update of the documents; revision 5 was published in this archive. The Lean package was not changed.
 </li></ol>
+<p>Revision 6 (9 December 2026, from about 16:10 UTC; a further continuation with Claude Opus 5.5):</p>
+<ol>
+<li>About 16:10: the operator set one question: whether, for an admissible pair E_1, E_2, all five ramification points (the roots of Wr/(t − i)) can satisfy the conditions of Lemma 4.18 at once; to look first for a necessary identity that holds only if all five do, to treat complex conjugation explicitly, to justify any replacement of conj R by an auxiliary variable, to use at most one hour, and to publish only after a counter-check of a new mathematical result. A uniform bound of four points would exclude the type; an explicit construction would count only if it satisfied all conditions of Corollary 4.19 exactly.
+</li>
+<li>About 16:11 to 16:30: the main agent found the argument of Subsection 4.4 (the cubic of pairs, the complement involution as a translation, Abel's theorem), wrote it down and wrote <code>code/exclusion/pair_cubic_check.py</code>, whose floating-point checks behaved as predicted.
+</li>
+<li>About 16:32 to 16:48: one reviewer instance (R12, same model, separate context) checked the subsection: no error, three gaps (facts used without being stated) and minor points (<code>audit.html</code>, §13.4).
+</li>
+<li>About 16:48 to about 17:00: the main agent closed the gaps, adopted the direct proof of Corollary 4.23(a) and the minor points and integrated the subsection into the note; R12 then checked the corrections (about 16:55 to 17:00): no error, no gap, two passages of the note whose wording was out of date and optional points of wording and notation, which the main agent adopted except one point of notation.
+</li>
+<li>Final run of the check program (<code>logs/pair_cubic_check.log</code>), build of the note, update of the documents; revision 6 was published in this archive. The Lean package was not changed.
+</li></ol>
 <h2>AI systems</h2>
 <ul>
 <li>The note, the proofs, the Lean package, the programs and these documents up to step 36: Claude Fable 5.2 (model <code>claude-fable-5-2</code>, Anthropic), running as an autonomous agent in Claude Code.
@@ -192,12 +204,14 @@
 </li>
 <li>Revision 5 (steps 55 to 61): Claude Opus 5.5 as the main agent and two reviewer instances of the same model with separate contexts (R10 for the drafts, in two passes; R11 for the addendum, on the points named in step 58). Subsection 4.3 and the programs in <code>code/reduction/</code> come from the main agent.
 </li>
+<li>Revision 6 (steps 62 to 66): Claude Opus 5.5 as the main agent and one reviewer instance of the same model with a separate context (R12). Subsection 4.4 and the program in <code>code/exclusion/</code> come from the main agent.
+</li>
 <li>A reviewer that is an instance of the model that wrote the text shares its blind spots. Agreement among such reviewers is weaker evidence than agreement among independent people.
 </li>
 <li>The handed-over sketch, the two suggestions and the two Lean files came from a separate AI session run by the operator; its output was treated as an unverified proposal.
 </li></ul>
 <h2>Human contribution</h2>
-<p>The operator set the task, passed on the earlier material and instructed that results be published in this archive. For revision 3 the operator set the task of an adversarial audit: to reconstruct the proofs, to search for counterexamples and for prior work, to formalise the classification theorem as far as possible, to have the result reviewed by at least three independent AI reviewers, and to lower every claim that does not hold. For the continuation of 9 December 2026 the operator switched the model and set the task of step 37, including the suggestion to examine bidegree (3, 3) first and the conjectured numerical shape of that case, which the main agent then derived. For revision 4 the operator set the task of step 48, which named the case, the reality argument to be checked and the proposed edge structure as an approach to be proved. For revision 5 the operator set the tasks of steps 55 and 58, which proposed to write (N1) as a real linear system for fixed E_1, E_2, to check every division for lost solutions, to use the result for (N2), and later to have two points checked (why E_2 = i is excluded and where κ ≠ 0 comes from) and the converse of the corollary. The operator did not contribute mathematical content beyond these task descriptions and did not check the proofs.</p>
+<p>The operator set the task, passed on the earlier material and instructed that results be published in this archive. For revision 3 the operator set the task of an adversarial audit: to reconstruct the proofs, to search for counterexamples and for prior work, to formalise the classification theorem as far as possible, to have the result reviewed by at least three independent AI reviewers, and to lower every claim that does not hold. For the continuation of 9 December 2026 the operator switched the model and set the task of step 37, including the suggestion to examine bidegree (3, 3) first and the conjectured numerical shape of that case, which the main agent then derived. For revision 4 the operator set the task of step 48, which named the case, the reality argument to be checked and the proposed edge structure as an approach to be proved. For revision 5 the operator set the tasks of steps 55 and 58, which proposed to write (N1) as a real linear system for fixed E_1, E_2, to check every division for lost solutions, to use the result for (N2), and later to have two points checked (why E_2 = i is excluded and where κ ≠ 0 comes from) and the converse of the corollary. For revision 6 the operator set the task of step 62, which named the question, proposed to look first for a necessary identity that holds only if all five points satisfy the conditions and to treat complex conjugation explicitly, and stated that a uniform bound of four points would suffice. The operator did not contribute mathematical content beyond these task descriptions and did not check the proofs.</p>
 <hr>
 <p><a href="index.html">Back to the experiment page</a></p>
 </body>

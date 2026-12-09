@@ -1,0 +1,119 @@
+(G) generic map of degree four
+  ramification points: 6  max |Wr(R)| = 4.2e-12
+  C0 fixed point {t,u} off E: |z(t) - z(u)| = 3.895  ok
+  C1 six residual pairs vs C2 control (conic)      3.65e-16  vs 3.23e-03  ratio 1.1e-13  ok
+  C3 vs C4, k=0 (cubic section)                    4.23e-20  vs 9.86e-06  ratio 4.3e-15  ok
+  C3 vs C4, k=1 (cubic section)                    3.18e-21  vs 1.86e-06  ratio 1.7e-15  ok
+  C3 vs C4, k=2 (cubic section)                    1.67e-18  vs 2.44e-05  ratio 6.8e-14  ok
+  C3 vs C4, k=3 (cubic section)                    2.29e-20  vs 2.00e-05  ratio 1.1e-15  ok
+  C3 vs C4, k=4 (cubic section)                    2.51e-20  vs 1.68e-05  ratio 1.5e-15  ok
+  C3 vs C4, k=5 (cubic section)                    2.38e-19  vs 7.28e-06  ratio 3.3e-14  ok
+(N) p=-3 r=1 s=1  root q=-6.891641359298  linear residual 5.8e-11  |F0(E1)| 2.6e-08  max|Im F_T| 1.3e-09
+    eta1=-202.461945 eta0=312.898906 kappa=262.052392+12.783283i  ramification point nearest to i: 5.7e-16 away
+    min distance among 0, 1, z(R_j): 0.010   min distance roots F0/Finf: 0.387
+    R = +1.53108-0.47575i   (N2) residuals |Im(q1/q2)| = 6.061e+01, |Im(q0/q2)| = 1.296e+03
+    R = +12.01901+27.59979i   (N2) residuals |Im(q1/q2)| = 2.814e+00, |Im(q0/q2)| = 3.584e+00
+    R = +0.70651+1.06138i   (N2) residuals |Im(q1/q2)| = 4.136e+03, |Im(q0/q2)| = 2.343e+04
+    R = -18.52950-16.73804i   (N2) residuals |Im(q1/q2)| = 1.329e+00, |Im(q0/q2)| = 1.700e+00
+    R = +6.27290-6.44739i   (N2) residuals |Im(q1/q2)| = 1.323e+01, |Im(q0/q2)| = 1.658e+01
+    checks for this solution (B = {conj E1, conj E2}, R_k = i is k=3)
+  ramification points: 6  max |Wr(R)| = 2.8e-05
+  C0 fixed point {t,u} off E: |z(t) - z(u)| = 0.286  ok
+  C1 six residual pairs vs C2 control (conic)      4.52e-18  vs 1.09e-06  ratio 4.1e-12  ok
+  C3 vs C4, k=0 (cubic section)                    3.65e-23  vs 7.54e-15  ratio 4.8e-09  ok
+  C3 vs C4, k=1 (cubic section)                    3.02e-26  vs 1.47e-16  ratio 2.1e-10  ok
+  C3 vs C4, k=2 (cubic section)                    2.63e-22  vs 2.46e-15  ratio 1.1e-07  ok
+  C3 vs C4, k=3 (cubic section)                    4.31e-21  vs 1.67e-14  ratio 2.6e-07  ok
+  C3 vs C4, k=4 (cubic section)                    8.36e-25  vs 1.76e-15  ratio 4.7e-10  ok
+  C3 vs C4, k=5 (cubic section)                    5.05e-23  vs 1.63e-14  ratio 3.1e-09  ok
+(N) p=-3 r=1 s=1  root q=-3.541150608692  linear residual 2.5e-13  |F0(E1)| 3.0e-11  max|Im F_T| 2.5e-12
+    eta1=-15.069387 eta0=-1.799926 kappa=14.623811+6.082301i  ramification point nearest to i: 1.3e-16 away
+    min distance among 0, 1, z(R_j): 0.014   min distance roots F0/Finf: 0.225
+    R = +0.63615+1.08004i   (N2) residuals |Im(q1/q2)| = 1.058e+03, |Im(q0/q2)| = 6.790e+02
+    R = +1.67803+10.06515i   (N2) residuals |Im(q1/q2)| = 2.860e-01, |Im(q0/q2)| = 9.483e-02
+    R = -4.11362-1.66396i   (N2) residuals |Im(q1/q2)| = 3.250e-01, |Im(q0/q2)| = 2.146e-02
+    R = -0.03277-0.47524i   (N2) residuals |Im(q1/q2)| = 9.067e+00, |Im(q0/q2)| = 2.669e+01
+    R = +3.83221-4.00598i   (N2) residuals |Im(q1/q2)| = 1.725e+00, |Im(q0/q2)| = 4.122e-02
+    checks for this solution (B = {conj E1, conj E2}, R_k = i is k=2)
+  ramification points: 6  max |Wr(R)| = 1.4e-09
+  C0 fixed point {t,u} off E: |z(t) - z(u)| = 0.426  ok
+  C1 six residual pairs vs C2 control (conic)      5.44e-16  vs 9.09e-04  ratio 6.0e-13  ok
+  C3 vs C4, k=0 (cubic section)                    1.59e-18  vs 3.02e-08  ratio 5.2e-11  ok
+  C3 vs C4, k=1 (cubic section)                    4.99e-22  vs 4.77e-10  ratio 1.0e-12  ok
+  C3 vs C4, k=2 (cubic section)                    9.08e-19  vs 3.46e-08  ratio 2.6e-11  ok
+  C3 vs C4, k=3 (cubic section)                    8.00e-19  vs 4.22e-07  ratio 1.9e-12  ok
+  C3 vs C4, k=4 (cubic section)                    3.18e-18  vs 4.24e-08  ratio 7.5e-11  ok
+  C3 vs C4, k=5 (cubic section)                    2.63e-19  vs 1.67e-08  ratio 1.6e-11  ok
+(N) p=-3 r=1 s=1  root q=-0.825866163598  linear residual 5.8e-15  |F0(E1)| 8.6e-14  max|Im F_T| 5.6e-15
+    eta1=-0.409348 eta0=-0.370533 kappa=1.115247+0.651732i  ramification point nearest to i: 6.9e-17 away
+    min distance among 0, 1, z(R_j): 0.015   min distance roots F0/Finf: 0.457
+    R = +0.65421+1.15620i   (N2) residuals |Im(q1/q2)| = 7.809e+01, |Im(q0/q2)| = 9.923e+00
+    R = +2.55238+5.18661i   (N2) residuals |Im(q1/q2)| = 1.203e+00, |Im(q0/q2)| = 2.393e-01
+    R = -1.89551-0.47943i   (N2) residuals |Im(q1/q2)| = 2.591e-02, |Im(q0/q2)| = 5.379e-02
+    R = -0.15318-0.52687i   (N2) residuals |Im(q1/q2)| = 3.851e-01, |Im(q0/q2)| = 5.582e-01
+    R = +0.84210-0.33650i   (N2) residuals |Im(q1/q2)| = 4.153e-01, |Im(q0/q2)| = 3.687e-02
+    checks for this solution (B = {conj E1, conj E2}, R_k = i is k=2)
+  ramification points: 6  max |Wr(R)| = 4.4e-12
+  C0 fixed point {t,u} off E: |z(t) - z(u)| = 4.307  ok
+  C1 six residual pairs vs C2 control (conic)      1.58e-14  vs 2.37e-02  ratio 6.7e-13  ok
+  C3 vs C4, k=0 (cubic section)                    3.08e-17  vs 5.90e-05  ratio 5.2e-13  ok
+  C3 vs C4, k=1 (cubic section)                    7.65e-18  vs 1.86e-04  ratio 4.1e-14  ok
+  C3 vs C4, k=2 (cubic section)                    8.24e-17  vs 7.26e-05  ratio 1.1e-12  ok
+  C3 vs C4, k=3 (cubic section)                    2.79e-16  vs 1.50e-03  ratio 1.9e-13  ok
+  C3 vs C4, k=4 (cubic section)                    1.49e-16  vs 4.43e-05  ratio 3.4e-12  ok
+  C3 vs C4, k=5 (cubic section)                    5.68e-18  vs 1.46e-05  ratio 3.9e-13  ok
+(N) p=-3 r=1 s=1  root q=0.573274030773  linear residual 1.2e-14  |F0(E1)| 2.4e-13  max|Im F_T| 4.6e-14
+    eta1=-5.571875 eta0=3.236103 kappa=-3.280262-2.146548i  ramification point nearest to i: 8.3e-16 away
+    min distance among 0, 1, z(R_j): 0.015   min distance roots F0/Finf: 0.287
+    R = +3.03437-1.42563i   (N2) residuals |Im(q1/q2)| = 3.089e-01, |Im(q0/q2)| = 4.515e-01
+    R = +0.69174+1.11414i   (N2) residuals |Im(q1/q2)| = 8.432e+01, |Im(q0/q2)| = 1.684e+02
+    R = -1.11047+7.63957i   (N2) residuals |Im(q1/q2)| = 6.047e-01, |Im(q0/q2)| = 1.281e-01
+    R = -1.36119-2.03762i   (N2) residuals |Im(q1/q2)| = 8.404e-01, |Im(q0/q2)| = 1.017e+00
+    R = +0.74555-0.29045i   (N2) residuals |Im(q1/q2)| = 2.319e-01, |Im(q0/q2)| = 3.498e+00
+    checks for this solution (B = {conj E1, conj E2}, R_k = i is k=3)
+  ramification points: 6  max |Wr(R)| = 1.1e-10
+  C0 fixed point {t,u} off E: |z(t) - z(u)| = 3.274  ok
+  C1 six residual pairs vs C2 control (conic)      9.64e-16  vs 5.37e-03  ratio 1.8e-13  ok
+  C3 vs C4, k=0 (cubic section)                    6.31e-21  vs 8.15e-09  ratio 7.7e-13  ok
+  C3 vs C4, k=1 (cubic section)                    1.77e-19  vs 4.52e-08  ratio 3.9e-12  ok
+  C3 vs C4, k=2 (cubic section)                    1.42e-21  vs 3.51e-08  ratio 4.1e-14  ok
+  C3 vs C4, k=3 (cubic section)                    2.10e-18  vs 2.86e-07  ratio 7.3e-12  ok
+  C3 vs C4, k=4 (cubic section)                    7.56e-19  vs 1.75e-06  ratio 4.3e-13  ok
+  C3 vs C4, k=5 (cubic section)                    1.19e-19  vs 3.76e-08  ratio 3.2e-12  ok
+(N) p=-3 r=1 s=1  root q=2.098696795404  linear residual 1.4e-13  |F0(E1)| 2.8e-12  max|Im F_T| 2.9e-13
+    eta1=-2.017194 eta0=-5.172811 kappa=-7.194198-5.197394i  ramification point nearest to i: 5.3e-16 away
+    min distance among 0, 1, z(R_j): 0.018   min distance roots F0/Finf: 0.904
+    R = +0.66261+1.07033i   (N2) residuals |Im(q1/q2)| = 2.666e+02, |Im(q0/q2)| = 4.271e+02
+    R = +0.63323+7.97771i   (N2) residuals |Im(q1/q2)| = 4.920e-01, |Im(q0/q2)| = 2.920e-01
+    R = -1.86759-0.65447i   (N2) residuals |Im(q1/q2)| = 1.822e+00, |Im(q0/q2)| = 5.165e+00
+    R = -0.02574-2.10784i   (N2) residuals |Im(q1/q2)| = 2.794e-03, |Im(q0/q2)| = 8.884e-01
+    R = +2.59750-1.28574i   (N2) residuals |Im(q1/q2)| = 7.392e-01, |Im(q0/q2)| = 1.850e+00
+    checks for this solution (B = {conj E1, conj E2}, R_k = i is k=2)
+  ramification points: 6  max |Wr(R)| = 1.6e-10
+  C0 fixed point {t,u} off E: |z(t) - z(u)| = 0.813  ok
+  C1 six residual pairs vs C2 control (conic)      4.18e-16  vs 5.16e-03  ratio 8.1e-14  ok
+  C3 vs C4, k=0 (cubic section)                    6.93e-18  vs 6.33e-06  ratio 1.1e-12  ok
+  C3 vs C4, k=1 (cubic section)                    1.56e-19  vs 7.42e-07  ratio 2.1e-13  ok
+  C3 vs C4, k=2 (cubic section)                    1.52e-17  vs 1.26e-05  ratio 1.2e-12  ok
+  C3 vs C4, k=3 (cubic section)                    2.19e-18  vs 1.15e-05  ratio 1.9e-13  ok
+  C3 vs C4, k=4 (cubic section)                    9.97e-18  vs 1.89e-05  ratio 5.3e-13  ok
+  C3 vs C4, k=5 (cubic section)                    1.41e-20  vs 8.99e-07  ratio 1.6e-14  ok
+(N) p=-3 r=1 s=1  root q=10.015258733983  linear residual 2.1e-12  |F0(E1)| 2.5e-09  max|Im F_T| 1.6e-10
+    eta1=6.851367 eta0=-0.840239 kappa=-21.109386-21.030517i  ramification point nearest to i: 2.8e-16 away
+    min distance among 0, 1, z(R_j): 0.020   min distance roots F0/Finf: 0.499
+    R = +0.64617+1.10850i   (N2) residuals |Im(q1/q2)| = 1.304e+03, |Im(q0/q2)| = 2.636e+02
+    R = +7.34450+11.39249i   (N2) residuals |Im(q1/q2)| = 1.942e-01, |Im(q0/q2)| = 1.103e-02
+    R = -6.46877-4.40649i   (N2) residuals |Im(q1/q2)| = 1.250e+00, |Im(q0/q2)| = 1.763e-01
+    R = +0.18426-0.36487i   (N2) residuals |Im(q1/q2)| = 2.593e+00, |Im(q0/q2)| = 8.963e+01
+    R = +0.29383-2.72963i   (N2) residuals |Im(q1/q2)| = 2.967e-01, |Im(q0/q2)| = 8.880e-02
+    checks for this solution (B = {conj E1, conj E2}, R_k = i is k=2)
+  ramification points: 6  max |Wr(R)| = 2.3e-08
+  C0 fixed point {t,u} off E: |z(t) - z(u)| = 1.069  ok
+  C1 six residual pairs vs C2 control (conic)      5.35e-16  vs 7.75e-03  ratio 6.9e-14  ok
+  C3 vs C4, k=0 (cubic section)                    3.34e-15  vs 3.66e-06  ratio 9.1e-10  ok
+  C3 vs C4, k=1 (cubic section)                    1.24e-17  vs 1.46e-06  ratio 8.5e-12  ok
+  C3 vs C4, k=2 (cubic section)                    9.69e-15  vs 3.57e-06  ratio 2.7e-09  ok
+  C3 vs C4, k=3 (cubic section)                    2.79e-17  vs 1.30e-06  ratio 2.1e-11  ok
+  C3 vs C4, k=4 (cubic section)                    3.01e-15  vs 1.49e-06  ratio 2.0e-09  ok
+  C3 vs C4, k=5 (cubic section)                    2.50e-15  vs 1.13e-05  ratio 2.2e-10  ok
+ALL AS PREDICTED
