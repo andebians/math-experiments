@@ -15,7 +15,9 @@
 #     files) from that checkout's .lake/packages, after verifying that each one is at the revision
 #     pinned in lake-manifest.json and has a clean working tree.
 # No build product of this package or of the statements package is reused: both are compiled from
-# source.  Mathlib and its dependencies are NOT recompiled.
+# source.  Mathlib and its dependencies are NOT recompiled: their .olean files are the ones of the
+# existing checkout (downloaded there by `lake exe cache get`).  The declarations of these files
+# that the package depends on are re-checked by the kernel in tools/ConeReplay.lean.
 set -eu
 FC=$(cd "$1" && pwd)
 DEST="$2"
@@ -28,7 +30,7 @@ mkdir -p "$DEST/.lake/packages" "$DEST/CrossDist" "$DEST/tools"
 cp "$HERE/lean-toolchain" "$HERE/lakefile.toml" "$HERE/lake-manifest.json" "$HERE/CrossDist.lean" \
    "$HERE/verify.sh" "$DEST/"
 cp "$HERE"/CrossDist/*.lean "$DEST/CrossDist/"
-cp "$HERE"/tools/*.py "$DEST/tools/"
+cp "$HERE"/tools/*.py "$HERE"/tools/*.lean "$HERE"/tools/*.sh "$DEST/tools/"
 
 echo "== announced statements from the mirror at the pinned commit =="
 git clone -q "$MIRROR" "$DEST/.lake/packages/statements_12_07"

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific assessment: Rational Distances Between Two Planar Point Sets</title>
+</head>
+<body>
+<p><a href="index.html">Back to the experiment page</a></p>
+<h1>Scientific assessment</h1>
+<p>Revision 3, 9 December 2026. This document assesses every main result of the note "Rational Distances Between Two Planar Point Sets" after the audit made for revision 3. It was written by the AI system that wrote the note. It is not an independent assessment, and no human has checked it. Section numbers refer to revision 3 of the note. The reviews mentioned below are described in <code>audit.html</code>, the literature in <code>novelty.html</code>, the Lean package in <code>formalization.html</code>.</p>
+<p>No numerical confidence values are given. Where the evidence is weak, this is said in words.</p>
+<h2>1. Answers to the six questions</h2>
+<p><strong>1. Is Theorem 1.2(a) genuinely new according to the available literature?</strong></p>
+<p>In part. It is a sharpening of a published theorem, and its generic case was stated earlier in an unverified preprint.</p>
+<ul>
+<li>H. Pasten (<em>Definability of Frobenius orbits and a result on rational distance sets</em>, 2017; Theorem 1.7 in the version on the author's web page) proved a theorem on meromorphic functions which implies, for at least 47 anchors not on a line, that all curves of genus at most one on the distance surface lie over one plane curve of degree at most nine. The plane curve is not determined there. Revision 2 of the note did not mention this theorem and described the paper wrongly; that was an error in the account of prior work, found in the audit.
+</li>
+<li>A preprint of A. Henriksson of 26 November 2026 (Zenodo, marked by its author as an AI-generated draft that needs verification) states that for eight anchors in a non-empty Zariski-open set of configurations, defined by the non-vanishing of certain determinants and resultants but not described geometrically, the surface is Brody hyperbolic; so it has no curve of genus at most one. We have not verified that preprint.
+</li>
+<li>Not found in the literature that was searched: the statement for every set of at least eight anchors, the list of the curves (the lines and circles to which the set is adapted), and the explicit condition under which there is no such curve.
+</li></ul>
+<p>What can be said is: the reduction from 47 to 8 anchors and the determination of the curves were not found. This is not a priority claim. Several sources could not be obtained (they are listed in <code>novelty.html</code>), and within days of the announcement of the Lean statements several unreviewed texts on neighbouring questions appeared.</p>
+<p><strong>2. Does its conventional proof withstand adversarial scrutiny?</strong></p>
+<p>It withstood the scrutiny that was applied, and that scrutiny has a clear limit.</p>
+<ul>
+<li>Sections 3 to 5 were reviewed twice in full for this revision, by two AI instances with separate contexts that were not told the results of earlier reviews; a third instance reviewed the passages changed after that. Of the three instances of the third round only this one reported; the instances for the account of prior work and for the final Lean package stopped with an error of the service before reporting (<code>audit.html</code>, Section 10.3). The two reviewers of the full text reconstructed the proof step by step and attacked it with exact computations (an exhaustive enumeration of Möbius transformations for 31 configurations, several hundred explicit curves for the lemmas of Section 4, attempts with conics through foci, non-real graphs, curves through the special points). They found no error in the statement or in the proof.
+</li>
+<li>They found steps that were asserted without sufficient argument (the local structure of the normalisation in Proposition 3.2, the order of the argument in Step 5 of Proposition 5.2, Proposition 4.7(ii)). These are now written out.
+</li>
+<li>The steps of the proof that can be stated in Lean without the genus are checked by the kernel (the classification of the graphs of Möbius transformations, the counting step as an implication). They agree with the text.
+</li>
+<li>The limit: all reviewers are instances of the same AI model as the author. Their errors may be correlated with the author's. No human has read the proof. The steps that deserve a human reader first are Lemma 4.1 (Riemann–Hurwitz for the multiquadratic cover of a curve, when some of the functions become squares or dependent on the curve), Lemma 4.4 (multiplicities and the genus formula on the product of two projective lines, including the point at infinity) and the case of bidegree (2,2) in Proposition 4.5.
+</li></ul>
+<p><strong>3. Is it fully verified in Lean?</strong></p>
+<p>No. The theorem cannot even be stated in Lean with the present Mathlib, which has no definition of the genus of a curve. Of the ten steps of the proof chain, four are checked by the kernel without further hypotheses (the distance variety and its equations, its irreducibility, the classification of the graphs of Möbius transformations, adapted lines and circles), two are proved as implications from hypotheses that are not derived in Lean (parity, ramification and multiplicity inequalities; bidegree (1,1)), and three are not formalised (the ramification of the cover, the Riemann–Hurwitz formula, the theorem itself). The tenth step, the downstream theorems, is treated in Section 2 below: none of them is verified as stated. <code>formalization.html</code> gives the table and the list of missing theorems.</p>
+<p><strong>4. Which downstream results constitute independent mathematical contributions?</strong></p>
+<p>Judged by what the audit found:</p>
+<ul>
+<li>Depends on Theorem 1.2(a) and adds something to the literature that was found: Theorem 1.3(b) for eight anchors with the explicit exceptional lines and circles; Theorem 1.5(a) in the same sense, conditionally.
+</li>
+<li>Small and possibly new, independent of Theorem 1.2(a): Proposition 7.1(iii) with Example 7.2 (two infinite sets on a circle with rational distances between them and no rational distance inside either set, for every squarefree D at least 2); the relation to a paper of Maehara that could not be obtained is unresolved. The observation in Example 7.3 that classical solutions show the failure of Theorem 1.3(a) for anchors on a line. Lemma 6.1 (at most two lines and circles to which a set of eight points is adapted).
+</li>
+<li>Not independent contributions: Theorem 1.3(a) is known in substance for rational distance sets. Corollary 1.4 is a routine extension of Solymosi and de Zeeuw to two sets and does not need Theorem 1.2(a). Theorem 1.6 applies an unproved announced statement by a scheme that was used for another problem a few hours earlier, and its constants have no meaning of their own. Theorem 1.7 and Proposition 10.6 are standard steps from unproved statements with explicit height bounds. Theorem 1.2(b) is known; only the proof differs.
+</li>
+<li>Added at the end of revision 3, and independent of the downstream results: Theorem 4.11 on seven anchors, a partial answer to the question that revision 3 had left open. It was not found in the literature. Its proof was reviewed by one AI instance only.
+</li></ul>
+<p><strong>5. Is the note ready for review by a professional mathematician?</strong></p>
+<p>Yes, as a text to be checked, not as a result to be relied on. It states its status and its limits, the proofs of Sections 3 to 6 are written out, and the first thing to check is named (Section 4). It is not ready for submission to a journal: no human has verified a proof, the account of prior work was wrong in an essential point one revision ago and may still be incomplete, three sources of the prior-art section are unverified preprints, and Sections 2, 6 (in part) and 10 depend on unproved announced statements.</p>
+<p><strong>6. What is the strongest claim that can responsibly be made?</strong></p>
+<p>The following, and nothing stronger:</p>
+<p>&gt; There is a conventional proof, written and checked by AI systems only, of this statement: for &gt; every set A of at least eight points of the plane that is not contained in a line, the &gt; irreducible curves of geometric genus at most one on the distance surface of A are exactly &gt; the curves lying over the lines and circles to which A is adapted. This sharpens a theorem of &gt; Pasten, which gives, for at least 47 points, one plane curve of degree at most nine that is &gt; not determined. Two full adversarial reviews by AI instances, and a third of the passages &gt; changed afterwards, found no error. Some steps of the proof are checked by the Lean kernel; &gt; the theorem itself is not formalised. With Faltings's &gt; theorem it follows that every real algebraic curve contains only finitely many points at &gt; rational distance from all points of A outside these lines and circles.</p>
+<p>For seven anchors the strongest claim is weaker and separate:</p>
+<p>&gt; There is a conventional proof, written by an AI system and reviewed by one further AI &gt; instance, of this statement: if A consists of seven points not on a line, every irreducible &gt; curve of geometric genus at most one on the distance surface of A lies over a line or circle &gt; to which A is adapted, or over a curve of bidegree (d, d) with d at least 4 in the product of &gt; two projective lines (coordinates x + iy and x - iy). Bidegree (3, 3) is impossible. Whether &gt; curves of bidegree (d, d), d at least 4, occur is open.</p>
+<p>Not to be claimed: that the theorem is verified; that it is machine-checked; priority; that a human has checked it; anything about the truth of the announced statements; that the case of seven anchors is settled.</p>
+<h2>2. The results one by one</h2>
+<p>For each result: the statement; correctness; prior art; whether it is conditional; what Lean covers; what it depends on; how it was verified; open objections.</p>
+<h3>Theorem 1.2(a): curves of genus at most one, anchors not on a line</h3>
+<ul>
+<li><strong>Statement.</strong> Let A be a set of n at least 8 points of the real plane, not contained in a line, and X_A its distance variety. An irreducible curve Z in X_A has geometric genus at most one if and only if its image in the plane lies in the complexification of a line or circle to which A is adapted. (Adapted to a line: all points of A lie on the line except at most two pairs of mirror images. Adapted to a circle: all lie on the circle except possibly the centre and one pair of points inverse to each other.) In particular there is no such curve if no line contains n - 4 or more points of A and no circle n - 3 or more.
+</li>
+<li><strong>Correctness.</strong> No error found in the adversarial AI reviews and in exact computations; see answer 2. Not checked by a human.
+</li>
+<li><strong>Prior art.</strong> A sharpening of Pasten 2017, Theorem 1.7 (47 points, curve not determined) and of the unverified statement of Henriksson 2026 (eight points in general position). The method is close to Pasten's; the difference is the way in which the special points are counted (multiplicities and the genus formula in place of an auxiliary curve). See answer 1.
+</li>
+<li><strong>Conditional or not.</strong> Unconditional.
+</li>
+<li><strong>Lean.</strong> Not verified. Checked by the kernel: equations and irreducibility of the distance variety, the classification of the graphs of Möbius transformations by adapted lines and circles, Lemmas 6.1 and 6.3. Proved as an implication from listed hypotheses: Lemmas 4.2 to 4.4 in part and Proposition 4.5.
+</li>
+<li><strong>Depends on.</strong> Standard theory used without proof: normalisation of curves, Kummer theory, the Riemann–Hurwitz formula, the genus formula for curves on the product of two projective lines with the contribution of multiple points. No conjecture.
+</li>
+<li><strong>Verification.</strong> AI only: the author instance, two reviewers of Sections 3 to 5 in two rounds, exact computations by the reviewers and by <code>code/verify.py</code>.
+</li>
+<li><strong>Open objections.</strong> None from the reviews. The general limit of answer 2 applies.
+</li></ul>
+<h3>Theorem 1.2(b): anchors on a line</h3>
+<ul>
+<li><strong>Statement.</strong> For n at least 8 anchors on a line the curves of genus at most one on X_A are 2^n lines, the distance vectors up to signs of the points of the line.
+</li>
+<li><strong>Correctness.</strong> No error found by the reviewers, who also checked the dual-curve argument on 188 explicit curves.
+</li>
+<li><strong>Prior art.</strong> Known: Vojta 2000 for Büchi's surface, Pasten 2012, Theorem 5.9 in general. The proof here is different. Remark 5.4 gives seven anchors with a further curve of genus one, so that eight cannot be lowered on a line. A related phenomenon is known for square values of quadratic polynomials at consecutive integers (González-Jiménez and Xarles 2011, after Allison and Bremner); the example itself was not found in the literature.
+</li>
+<li><strong>Conditional or not.</strong> Unconditional.
+</li>
+<li><strong>Lean.</strong> Only the final inequality (<code>no_curve_collinear</code>).
+</li>
+<li><strong>Depends on.</strong> The class formula for plane curves and Bézout's theorem.
+</li>
+<li><strong>Verification.</strong> AI only. <strong>Open objections.</strong> None.
+</li></ul>
+<h3>Theorem 4.11 and Propositions 4.8 and 4.10: seven anchors (added in revision 3)</h3>
+<ul>
+<li><strong>Statement.</strong> For seven anchors (and the point at infinity as an eighth marked point), a curve of genus at most one lies over a curve C of bidegree (1, 1) or (d, d) with d at least 3, with the multiplicities listed in Proposition 4.8(ii). Bidegree (3, 3) is impossible. For seven anchors not on a line: the curve lies over a line or circle to which A is adapted, or C has bidegree (d, d) with d at least 4.
+</li>
+<li><strong>Correctness.</strong> One reviewer (separate context, asked to refute) reconstructed every step and found no error; it found a gap in the presentation of Lemma 4.9 (the multiplicities of the roots of a cubic), which is now filled, and smaller points. The corrections were checked by the main session only. The exclusion of (3, 3) rests on a reality argument (the curve is invariant under (z, w) to (conj w, conj z), because 18 &lt; 20) and on an elementary lemma on rational functions of degree three (Lemma 4.9).
+</li>
+<li><strong>Prior art.</strong> Not found: Pasten's theorem needs 47 anchors, Henriksson's preprint eight. Lemma 4.9 was not searched for specifically and may be known.
+</li>
+<li><strong>Conditional or not.</strong> Unconditional.
+</li>
+<li><strong>Lean.</strong> The counting part of Proposition 4.8, from the fields of <code>FibreData</code> for n = 7 and the inequality 4g + |Σ| ≤ 4 of Lemma 4.1, which are hypotheses; not formalised are the two types for even d, the statements on the singularities and on unramified points, and the exact make-up of the fibres. Data of bidegree (3, 3) that satisfy these hypotheses are in the package, so the fields alone do not exclude (3, 3). The polynomial identities of the proof of Lemma 4.9 in its normal form, without hypotheses; the translation from φ and the last step of that proof are not formalised. Proposition 4.10 and Theorem 4.11 are not formalised. Table 2 of the note.
+</li>
+<li><strong>Depends on.</strong> Lemmas 4.1 to 4.7; intersection numbers on the product of two projective lines; the δ-invariant genus formula; antiholomorphic involutions of the projective line.
+</li>
+<li><strong>Verification.</strong> AI only; exact checks of the numerical part and of an example by <code>code/seven_anchors.py</code>. <strong>Open objections.</strong> None from the review. The case d at least 4 is open; for the types in which all μ_i equal d/2 the reality argument does not apply.
+</li></ul>
+<h3>Theorem 1.3: unconditional statements for one set of anchors</h3>
+<ul>
+<li><strong>Statement.</strong> (a) If A is finite and not contained in a line, and a line or circle contains infinitely many points of B(A), then A is adapted to it. (b) If A has at least 8 points and V is the zero set of a non-zero real polynomial, then all but finitely many points of B(A) on V lie on the lines and circles to which A is adapted.
+</li>
+<li><strong>Correctness.</strong> No error found in two rounds by the reviewers of Section 6. Part (a) fails for anchors on a line (Example 7.3), as the note says.
+</li>
+<li><strong>Prior art.</strong> (a) is known in substance for rational distance sets: the proofs of Solymosi and de Zeeuw 2010 and of Ascher, Braune and Turchet 2020 (Lemmas 3.2 and 3.3) use only the distances to three or four fixed points and avoid mirror images; Greenfeld, Iliopoulou and Peluse 2024 (Lemma 4.3) single out the same positions. Not found: the statement for arbitrary real anchors and the circle case without an inversion. (b) for 47 anchors follows from Pasten 2017 with Faltings's theorem, up to a curve that is not determined; for eight anchors with the explicit lines and circles it was not found.
+</li>
+<li><strong>Conditional or not.</strong> Unconditional; uses Faltings's theorem.
+</li>
+<li><strong>Lean.</strong> Not formalised. Faltings's theorem is not in Mathlib.
+</li>
+<li><strong>Depends on.</strong> (a): Proposition 4.7(iv) and Lemma 4.1(i), not Theorem 1.2. (b): Theorem 1.2(a) and (b), part (a), Faltings's theorem.
+</li>
+<li><strong>Verification.</strong> AI only. <strong>Open objections.</strong> None.
+</li></ul>
+<h3>Corollary 1.4: two infinite sets, one with infinitely many points on a curve</h3>
+<ul>
+<li><strong>Statement.</strong> If A and B are infinite, all distances between A and B are rational, and infinitely many points of B lie on the zero set of a non-zero polynomial, then there is a line or circle to which every finite subset of A and of B is adapted.
+</li>
+<li><strong>Correctness.</strong> No error found. A remark of the first draft of this revision claimed too much about its proof and was corrected (Remark 6.5).
+</li>
+<li><strong>Prior art.</strong> The two-set statement was not found. It is a routine extension of Solymosi and de Zeeuw 2010: it can be proved by their method, without Theorem 1.2(a).
+</li>
+<li><strong>Conditional or not.</strong> Unconditional; uses Faltings's theorem.
+</li>
+<li><strong>Lean.</strong> Not formalised; Lemmas 6.1 and 6.3, which it uses, are checked by the kernel.
+</li>
+<li><strong>Verification.</strong> AI only. <strong>Open objections.</strong> None.
+</li></ul>
+<h3>Theorem 1.5: under the Bombieri–Lang conjecture for surfaces over Q</h3>
+<ul>
+<li><strong>Statement.</strong> Assume (BL). (a) For at least 8 anchors, all but finitely many points of B(A) lie on the lines and circles to which A is adapted. (b) Two infinite sets with rational distances between them satisfy the conclusion of Corollary 1.4.
+</li>
+<li><strong>Correctness.</strong> No error found. The definition of general type for the affine and singular surfaces to which (BL) is applied was missing and was added after the second review round.
+</li>
+<li><strong>Prior art.</strong> Known in part. That (BL) implies that B(A) is not Zariski dense is known for four rational anchors in general position (Tao 2014; Corvaja, Turchet and Zannier 2024, Proposition 7.1) and follows from Ascher, Braune and Turchet 2020, Proposition 5.1, for four or more rational anchors not on a line. Revision 3 as first written said "four or more rational anchors"; for anchors on a line this is false (four anchors on a line with a Zariski-dense B(A): Section 1.3 of the note; found by reviewer D5). For eight anchors on a line with rational mutual distances (a) is Pasten 2012, Theorem 2.3. Under the abc conjecture for number fields and for at least 47 anchors not on a line with coordinates in a number field, Pasten 2017 gives non-density. For A = B, (b) is known. Not found: the exceptional set for anchors not on a line.
+</li>
+<li><strong>Conditional or not.</strong> Conditional on an open conjecture.
+</li>
+<li><strong>Lean.</strong> Not formalised.
+</li>
+<li><strong>Depends on.</strong> Theorem 1.2, Propositions 3.2 and 5.1 (general type), (BL).
+</li>
+<li><strong>Verification.</strong> AI only. <strong>Open objections.</strong> None.
+</li></ul>
+<h3>Theorem 1.6: under the announced uniform statement</h3>
+<ul>
+<li><strong>Statement.</strong> Assume UL(C), which follows from the announced statement <code>UniformBombieriLang.Statement</code> with C(s) = Ack(23, s+1). (a) For eight anchors not on a line at most C(8) points of B(A) lie outside the lines and circles to which A is adapted. (b) For at least eight anchors at most 2 C(8) + 4 C(4). (c) Two finite sets with more than E + 24 and more than E points, E = 2 C(8) + 4 C(4), and rational distances between them are adapted to a common line or circle.
+</li>
+<li><strong>Correctness.</strong> No error found. With the sharp Lemma 6.1 the constants could be improved (Remark 6.2); this was not done, since the constants have no meaning.
+</li>
+<li><strong>Prior art.</strong> Uniform bounds under Lang's conjecture are known for rational distance sets (Ascher, Braune and Turchet 2020, Theorem 1.1 and Proposition 3.4). A similar application of the same announced statement, with a property of all subvarieties (from Pasten and Wang) in place of a classification of curves, was made for Büchi's problem in a preprint of L. Geiger that appeared a few hours before revision 1. Not found: bounds for a fixed set of anchors and for two sets.
+</li>
+<li><strong>Conditional or not.</strong> Conditional on an announced statement without a public proof. If it is false, the theorem is void.
+</li>
+<li><strong>Lean.</strong> Schemata only: from the component <code>Lang</code> and a hypothesis that stands for the classification (<code>eight_anchors</code>, <code>bound_on_curve_of_classification</code>), for anchors of which three are not collinear.
+</li>
+<li><strong>Depends on.</strong> Theorem 1.2, Proposition 3.2, Lemma 2.3, Proposition 2.4.
+</li>
+<li><strong>Verification.</strong> AI only. <strong>Open objections.</strong> None.
+</li></ul>
+<h3>Theorem 1.7: computability under two announced statements</h3>
+<ul>
+<li><strong>Statement.</strong> There is an algorithm that, for at least eight anchors with rational coordinates not on a line, terminates and outputs points of B(A) on no line or circle to which A is adapted; under (GO) and (MP) it outputs all of them.
+</li>
+<li><strong>Correctness.</strong> No error found in two rounds. One dependency is unchecked: the algorithms of computational algebra over Q used in Lemma 10.4 are quoted from the literature and were not checked against the sources.
+</li>
+<li><strong>Prior art.</strong> That an explicit height bound gives an algorithm is standard. A preprint of Henriksson of 8 December 2026 makes the same step for curves of genus at least two from another announced statement, and Alpöge and Lawrence (2024) have a conditional algorithm for such curves. No statement for points at rational distance from given points was found.
+</li>
+<li><strong>Conditional or not.</strong> Completeness is conditional on two announced statements; termination and soundness are not.
+</li>
+<li><strong>Lean.</strong> (GO) and (MP) as specialisations of the announced statements to Q, and auxiliary facts. The algorithm is not formalised.
+</li>
+<li><strong>Verification.</strong> AI only. <strong>Open objections.</strong> The unchecked dependency named above.
+</li></ul>
+<h3>Proposition 10.6: a height bound under a third announced statement</h3>
+<ul>
+<li><strong>Statement.</strong> Assume (SP), the component <code>Arithmetic.ProjectiveHeights.Special</code> of <code>BombieriLangHeights.Statement</code> read over Q. For at least eight anchors with rational coordinates not on a line, every point of B(A) on no line or circle to which A is adapted has height at most Ack(21, g(A)+6).
+</li>
+<li><strong>Correctness.</strong> No error found. The proof is conventional and was written by the main agent after the second review round. The reviewer of the third round compared (SP) with the text of the announced file clause by clause (the quantifiers, the direction of the two vanishing conditions, the bound, the notion of general type), compared the Lean theorem <code>special_rational</code> with it, and read the proof, including the case of a curve whose field of constants is larger than Q. It reported no error. Its remarks on this part concerned wording (the announced file has two components whose names end in <code>Special</code>; one sentence of the introduction did not repeat the hypotheses) and were taken up.
+</li>
+<li><strong>Prior art.</strong> Not found; a direct application of the announced statement with Theorem 1.2(a). The same kind of step is in the preprint of Henriksson named above.
+</li>
+<li><strong>Conditional or not.</strong> Conditional on an announced statement without a public proof.
+</li>
+<li><strong>Lean.</strong> Only the passage from <code>Special</code> to (SP) (<code>special_rational</code>).
+</li>
+<li><strong>Depends on.</strong> Theorem 1.2(a), Proposition 10.2, Lemma 10.1.
+</li>
+<li><strong>Verification.</strong> AI only; added after the second review round and read by one further reviewer. <strong>Open objections.</strong> None from that review. The proof has been read by one reviewer only, and it depends on Theorem 1.2(a), which is not formalised.
+</li></ul>
+<h3>Proposition 7.1 and Examples 7.2 to 7.5</h3>
+<ul>
+<li><strong>Statement.</strong> On a common circle the products of distances |a - a'| |b - b'| are rational, and with three points in one set and two in the other all distances inside the two sets are rational multiples of the square root of one squarefree integer D. Example 7.2 realises every squarefree D at least 2 with two infinite sets. Example 7.3: infinitely many points of a line at rational distance from three anchors on a perpendicular line.
+</li>
+<li><strong>Correctness.</strong> No error found; the numerical claims are checked exactly by <code>code/verify.py</code> and the general assertions of Examples 7.2 and 7.3 by the Lean kernel.
+</li>
+<li><strong>Prior art.</strong> Parts (i) and (ii) of the proposition are immediate. Part (iii) and the sets of Example 7.2 were not found, but a paper of Maehara (1992) with a construction of two infinite sets with rational distances between them could not be obtained. The solutions in Example 7.3 are classical. Examples 7.4 and 7.5 are known constructions.
+</li>
+<li><strong>Conditional or not.</strong> Unconditional.
+</li>
+<li><strong>Lean.</strong> Examples 7.2 and 7.3: checked by the kernel. Proposition 7.1: not formalised.
+</li>
+<li><strong>Verification.</strong> AI, exact computation, Lean. <strong>Open objections.</strong> The unresolved relation to Maehara's paper.
+</li></ul>
+<h2>3. Formal verification: what the evidence is</h2>
+<ul>
+<li>The package builds from pinned dependencies. The log of a run in a fresh directory is published. Mathlib and the other libraries were not recompiled; all 65265 constants on which the package depends were replayed by the kernel from an empty environment.
+</li>
+<li>No independent checker was run. None was installed.
+</li>
+<li>The verification script of revisions 1 and 2 could report success after a failed step. This did not happen in the published runs, as their logs show, but it means that the script proved less than it appeared to. It was rewritten.
+</li>
+<li>The final run, on 9 December 2026, covers 22 modules, 604 constants and a dependency cone of 65265 constants. The final package was not reviewed by a separate instance as a whole: the instance started for it in the third round stopped with an error before reporting. In the continuation, one instance compared the Lean statements of the two new modules with the text (<code>audit.html</code>, Section 10.7).
+</li></ul>
+<h2>4. What would change this assessment</h2>
+<ul>
+<li>An error found by a human reader in Section 4 of the note.
+</li>
+<li>A source that contains the classification for eight anchors: for example a verification and extension of the preprint of Henriksson, or a paper on curves of low genus on covers of the product of two projective lines branched along fibres that was not found.
+</li>
+<li>Maehara's paper, for Example 7.2.
+</li>
+<li>A proof or a refutation of the announced statements, for Theorems 1.6 and 1.7 and Proposition 10.6.
+</li></ul>
+<hr>
+<p><a href="index.html">Back to the experiment page</a></p>
+</body>
+</html>

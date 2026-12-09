@@ -44,4 +44,9 @@
   ok    H is non-zero of total degree two 
   ok    H(S, x, y) = q^2 (S^2 - (x-p/q)^2 - (y-p'/q)^2) at random rational arguments 
   ok    Jacobian determinant of (z, w) = (x+iy, x-iy) is -2i 
-35 checks, 0 failed
+[10] Lemma 6.1 (revision 3): G(A) has at most two elements if |A| >= 8
+  ok    Remark 6.2, first example {p, conj p, q, conj q, 1, 0, 2, 1/2}: G(A) = {real axis, unit circle} 
+  ok    Remark 6.2, second example {+-1, +-2, +-i, +-2i}: G(A) = {the two coordinate axes} 
+  ok    all 1287 subsets of eight of the 13 lattice points with |x|+|y| <= 2: the assertions of Lemma 6.1 hold (|G(A)| = 0, 1, 2 for 1188, 90, 9 subsets)
+  ok    143 sets built to be adapted to a line and a circle, to two perpendicular lines, or to a circle: the assertions of Lemma 6.1 hold (|G(A)| = 2 in 87 cases)
+39 checks, 0 failed

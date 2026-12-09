@@ -1,7 +1,8 @@
 % Rational distances between two planar point sets
-% Research note, revision 2 (8 December 2026).  Experiment 008 of the Math Experiments archive,
+% Research note, revision 3 (9 December 2026).  Experiment 008 of the Math Experiments archive,
 % https://math-experiments.bernhard.im/experiments/008/ .  Not peer-reviewed.
-% Revision 1 (same day) did not contain Theorem 1.7 and Section 10.
+% Revision 1 (8 December 2026) did not contain Theorem 1.7 and Section 10; revision 2 is of the
+% same day.  Revision 3 is the result of an adversarial audit of revision 2, see Section 1.5.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -40,10 +41,11 @@
 \newcommand{\divi}{\operatorname{div}}
 \newcommand{\im}{\operatorname{Im}}
 \newcommand{\re}{\operatorname{Re}}
-\newcommand{\lean}[1]{\texttt{#1}}
+% Lean identifiers and file names; a line break is allowed after an underscore.
+\newcommand{\lean}[1]{\texttt{\let\leanus\_\def\_{\leanus\allowbreak}#1}}
 % A 40-digit commit hash, printed in two halves so that a line break is possible in the middle.
 \newcommand{\hash}[2]{\texttt{#1}\allowbreak\texttt{#2}}
-\emergencystretch=2em
+\emergencystretch=4em
 
 \begin{document}
 
@@ -52,7 +54,7 @@ Point Sets}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and the statement on the use of AI at the end.
 \author{Math Experiments, Experiment 008}
-\date{8 December 2026 (revision 2). Published at
+\date{9 December 2026 (revision 3; revisions 1 and 2: 8 December 2026). Published at
 \url{https://math-experiments.bernhard.im/experiments/008/}.}
 
 \begin{abstract}
@@ -62,7 +64,16 @@ the curves of geometric genus at most one on the distance surface of $A$ when $|
 exactly the curves lying over the lines and circles $\Gamma$ to which $A$ is \emph{adapted},
 meaning that all points of $A$ lie on $\Gamma$ except at most two pairs of mirror images (for a
 line), respectively the centre and one pair of inverse points (for a circle).  For anchors on a
-line this is a theorem of Vojta and Pasten; for anchors not on a line it appears to be new.
+line this is a theorem of Vojta and Pasten.  For anchors not on a line, a theorem of Pasten
+(2017) implies that for at least $47$ anchors all such curves lie over one plane curve of
+degree at most nine, which is not determined there; and a preprint of November 2026, which
+has not been verified, states a hyperbolicity property that excludes such curves for eight
+anchors in a non-empty Zariski-open set of configurations, defined by the non-vanishing of
+certain determinants and resultants and not described geometrically.  We did not find the statement for every set
+of eight anchors, or the list of the curves, in the literature.  For seven anchors not on a
+line we prove a partial result: such a curve lies over a line or circle to which $A$ is adapted,
+or the closure of its image in $\PP^1\times\PP^1$ under $(x,y)\mapsto(x+iy,x-iy)$ has
+bidegree $(d,d)$ with $d\ge4$.
 Consequences: unconditionally, every real algebraic curve contains only finitely many points of
 $B(A)$ outside these lines and circles; under the Bombieri--Lang conjecture for surfaces,
 $B(A)$ itself has only finitely many points outside them; and under a uniform version of that
@@ -75,8 +86,13 @@ line or circle, up to at most four, respectively three, points of each set.  No 
 imposed inside $A$ or inside $B$.  An example on a circle shows that the distances inside both
 sets can all be irrational.  Under two further statements of the same announcement, which give
 explicit height bounds, the points of $B(A)$ outside these lines and circles can be computed
-when the anchors have rational coordinates and do not lie on a line.  Some of the reduction
-steps, but not the algebraic geometry, are checked in Lean~4.
+when the anchors have rational coordinates and do not lie on a line; under a third one their
+heights are bounded by an explicit value of the Ackermann function.  Parts of the argument
+are checked in Lean~4: the irreducibility of the distance surface, the classification of the
+graphs of M\"obius transformations, the counting argument that bounds the bidegree and its
+analogue for seven anchors, two lemmas on adapted sets, two of the examples, and the reductions to the announced statements.  The
+classification theorem itself is not machine-verified: Mathlib has no theory of the genus of
+a curve.
 \end{abstract}
 
 \maketitle
@@ -85,8 +101,15 @@ steps, but not the algebraic geometry, are checked in Lean~4.
 This note was written by an AI system in an autonomous research session; see the statement at the
 end.  The proofs are conventional mathematical proofs that were written and checked by AI systems
 only.  They have not been reviewed by a human mathematician.  The results of
-Theorems~\ref{thm:BL}, \ref{thm:UL} and~\ref{thm:eff} are conditional on unproved statements;
+Theorems~\ref{thm:BL}, \ref{thm:UL} and~\ref{thm:eff} and of Proposition~\ref{prop:special} are
+conditional on unproved statements;
 Theorem~\ref{thm:eff} and Section~\ref{sec:effective} were added in revision~2.
+Revision~3 is the result of an adversarial audit of revision~2, described in
+Section~\ref{ss:rev3}: the account of prior work was corrected in two essential points, several
+arguments were completed, one lemma was sharpened, a height bound was added
+(Proposition~\ref{prop:special}), and the Lean package was extended.  Section~\ref{ss:seven},
+on seven anchors, was added afterwards, in a continuation of the session with another AI model;
+it was reviewed by one AI reviewer only.
 Section~\ref{sec:formal} says precisely
 which steps were checked by the Lean kernel.  We searched the literature for the results stated
 here (Section~\ref{ss:prior}) and report what we found; we make no claim of priority.
@@ -104,8 +127,10 @@ is not dense (Tao~\cite{Tao}, Shaffaf~\cite{Sh}); Pasten~\cite{P17} obtained the
 from the $abc$ conjecture, and Ascher, Braune and Turchet~\cite{ABT} obtained, from Lang's
 conjecture, a uniform bound for rational distance sets in general position.
 
-In all these results the distances between \emph{all} pairs of points are rational.  Here we
-split the points into two groups and ask for rational distances between the groups only.
+These results are stated for sets in which the distances between \emph{all} pairs of points
+are rational, although some of the proofs use only the distances to finitely many fixed points
+(Section~\ref{ss:prior}).  Here we split the points into two groups and ask for rational
+distances between the groups only.
 
 \begin{definition}\label{def:adapted}
 Let $A\subset\R^2$.
@@ -123,8 +148,8 @@ $A\setminus\Gamma\subseteq\{c,p,\sigma_\Gamma(p)\}$ for some point $p\ne c$.
 \end{definition}
 
 So a line in $\cG(A)$ contains all but at most four points of $A$, and a circle in $\cG(A)$ all
-but at most three.  If $|A|\ge 8$, then $\cG(A)$ has at most four elements
-(Lemma~\ref{lem:G}).  The points of $A$ are called \emph{anchors}.  Neither their coordinates nor
+but at most three.  Circles have positive radius.  If $|A|\ge 8$, then $\cG(A)$ has at most
+two elements (Lemma~\ref{lem:G}).  The points of $A$ are called \emph{anchors}.  Neither their coordinates nor
 their mutual distances are assumed to be rational.  The set of points at rational distance from a few given points was studied by
 Corvaja, Turchet and Zannier~\cite{CTZ}, integral distances from lattice points by
 Zannier~\cite{Z}, and the structure of integer distance sets by Greenfeld, Iliopoulou and
@@ -149,14 +174,21 @@ Let $A\subset\R^2$ be a set of $n\ge 8$ points.
 geometric genus at most one if and only if $\pi(Z)\subseteq\Gamma_\C$ for some
 $\Gamma\in\cG(A)$.
 \item[(b)] \textup{(Vojta~\cite{V}, Pasten~\cite{P12})}  Suppose that $A$ is contained in a line
-$\Gamma_0$, say $P_i=(\alpha_i,0)$.  The irreducible curves of geometric genus at most one on
+$\Gamma_0$; after an isometry of the plane, $P_i=(\alpha_i,0)$.  The irreducible curves of geometric genus at most one on
 $X_A$ are the $2^n$ lines
 $\{(\varepsilon_i(t-\alpha_i))_{i} : t\in\C\}$, $\varepsilon\in\{\pm1\}^n$; they consist of the
 distance vectors, up to signs, of the points of $(\Gamma_0)_\C$.
 \end{enumerate}
-In particular, if no line contains $n-4$ points of $A$ and no circle contains $n-3$ points of
-$A$, then $X_A$ contains no curve of geometric genus $0$ or $1$.
+In particular, if no line contains $n-4$ or more points of $A$ and no circle contains $n-3$
+or more points of $A$, then $X_A$ contains no curve of geometric genus $0$ or $1$.
 \end{theorem}
+
+For seven anchors not on a line we do not know whether part~(a) holds.  Theorem~\ref{thm:seven}
+(added in revision~3) shows that a curve of geometric genus at most one on $X_A$ either lies over
+a line or circle of $\cG(A)$, or lies over a curve of bidegree $(d,d)$ with $d\ge4$ in
+$\PP^1\times\PP^1$, in the coordinates $z=x+iy$, $w=x-iy$, with the multiplicities listed in
+Proposition~\ref{prop:seven}.  The bidegree $(3,3)$ is excluded by an argument that uses
+complex conjugation (Proposition~\ref{prop:threethree}).
 
 The following consequences do not depend on any conjecture.  They use Faltings's
 theorem~\cite{F}.
@@ -193,14 +225,17 @@ Assume \textup{(BL)}.
 \begin{enumerate}
 \item[(a)] If $A\subset\R^2$ is finite with $|A|\ge 8$, then all but finitely many points of
 $B(A)$ lie on the lines and circles of $\cG(A)$.  In particular $B(A)$ is finite if no line
-contains $|A|-4$ points of $A$ and no circle contains $|A|-3$ points of $A$.
+contains $|A|-4$ or more points of $A$ and no circle contains $|A|-3$ or more points of $A$.
 \item[(b)] If $A,B\subset\R^2$ are infinite sets with $|a-b|\in\Q$ for all $a\in A$, $b\in B$,
 then the conclusion of Corollary~\ref{cor:two-uncond} holds.
 \end{enumerate}
 \end{theorem}
 
 For $A=B$ part~(b) is the known conditional answer to the Erd\H{o}s--Ulam problem together with
-the structure theorem of~\cite{SdZ}.
+the structure theorem of~\cite{SdZ}.  For at least $47$ anchors that have coordinates in a real
+number field and do not lie on a line, the conclusion of part~(a) also follows from the $abc$
+conjecture for number fields, by a theorem of Pasten~\cite{P17} and
+Theorem~\ref{thm:uncond}(b) (Remark~\ref{rem:abc}).
 
 Finally we make the bounds explicit under a uniform hypothesis.  For a function
 $C\colon\N\to\N$ let $\UL(C)$ be the following statement (see Section~\ref{ss:UL}): \emph{for all
@@ -257,14 +292,97 @@ rational anchors that are not on a line.  Its finiteness follows from \textup{(G
 unconditional Theorem~\ref{thm:uncond}(b), without \textup{(MP)} (Remark~\ref{rem:sieve}).  The algorithm is of no practical use: it lists all points up to a
 height that is a value of the Ackermann function (Remark~\ref{rem:effective}).
 
+A third statement of the collection, \textup{(SP)} of Section~\ref{ss:special}, gives more
+with less work.  Under \textup{(SP)}, for $A$ as in Theorem~\ref{thm:eff}, every point $P$
+of $B(A)$ that lies on no line or circle of $\cG(A)$ has height at most $\Ack(21,g(A)+6)$;
+more precisely, this bounds the height of the point $(1:P:\delta_A(P))$ of projective space,
+where $\delta_A(P)$ is the vector of the distances from $P$ to the anchors.  Here $g(A)$ is the
+number defined in Section~\ref{ss:cover}, which measures the number and the size of the anchors
+(Proposition~\ref{prop:special}, added in revision~3).  So under \textup{(SP)} alone these
+points are found by a search up to an explicit height.
+
 \subsection{Prior work and what is new}\label{ss:prior}
-The following is known.  Theorem numbers of \cite{ABT,CTZ,GFU,P12} refer to the arXiv versions.
+The following is known.  Theorem numbers of \cite{ABT,CTZ,GFU,P12} refer to the arXiv versions
+and those of~\cite{P17} to the version on its author's web page.
 \begin{itemize}
+\item \emph{The closest published result} is a theorem of Pasten~\cite[Theorem~1.7]{P17}.  Let $k$
+be an algebraically closed field of characteristic zero that is complete with respect to an
+absolute value, for example $k=\C$.  Let $d\ge1$, let $M>8\bigl(1+\sqrt{1+1/d}\bigr)^2$ be an
+integer (for $d=1$ this means $M\ge47$), and let $F_1,\dots,F_M$ and $G_1,\dots,G_M$ be
+polynomials of degree $d$ in $k[X]$ without repeated factors, the $F_j$ pairwise coprime and
+the $G_j$ pairwise coprime.  Then there is a non-zero polynomial $P\in k[X,Y]$ of degree at
+most $d\sqrt{2M}$ such that $P(f,g)=0$ for all meromorphic functions $f,g$ on $k$, not both
+constant, for which every $F_j(f)G_j(g)$ is a power in the field of meromorphic functions.
+Pasten states the geometric meaning himself, directly after the theorem: every analytic map
+to the projective closure of the surface with the equations $F_j(X)G_j(Y)=Z_j^2$ is
+algebraically degenerate, with an exceptional set that does not depend on the map; and an
+exceptional set is necessary, since for $F_j=G_j$ it contains the diagonal.
+With $k=\C$, $F_j=X-a_j$ and $G_j=Y-\bar a_j$ these are the equations of the surface $W_A$ of
+Section~\ref{sec:dist} for $M$ anchors.  On a curve of geometric
+genus at most one the coordinates $z$, $w$, $r_j$ become meromorphic functions on $\C$ after
+composition with a uniformisation of its normalisation, and $z$, $w$ are not both constant,
+because $\pi$ is finite.  So the theorem, applied with $d=1$ and $M=47$ to $47$ of the
+anchors (the image of a curve of genus at most one on $W_A$ in the distance surface of a
+subset of $A$ is again such a curve), implies: \emph{if $|A|\ge47$, all curves of geometric
+genus at most one on $W_A$ lie over one plane curve of degree at most nine}; in particular
+there are only finitely many such curves.  The plane curve is not determined in~\cite{P17}:
+in the proof, $P$ is a non-zero
+polynomial of low degree that vanishes at the points $(a_j,\bar a_j)$.
+Theorem~\ref{thm:class}(a) lowers the number of points to eight and determines the curve: it
+is the union of the lines and circles of $\cG(A)$.  Pasten also proves an arithmetic analogue
+under the $abc$ conjecture for number fields \cite[Theorems~1.8 and~7.1]{P17} and deduces from
+it that, under this conjecture, an infinite rational distance set is contained in a plane
+algebraic curve \cite[Theorem~8.1]{P17} and therefore has the line or circle structure
+of~\cite{SdZ} \cite[Corollary~8.2]{P17}.  His proof first moves the set by a similarity into
+$K^2$ for a real quadratic field $K$, which uses that all mutual distances are rational
+\cite[Lemma~3.4]{SdZ}; it then takes $47$ points of the set and uses only the distances to
+these points.  Revision~2 of this note described~\cite{P17} as concerning
+sets all of whose mutual distances are rational and did not mention its Theorem~1.7; this was
+an error in our account of prior work.  A consequence of \cite[Theorem~7.1]{P17} for the
+present question is stated in Remark~\ref{rem:abc}.
+\item \emph{Preprints of November and December 2026.}  A preprint of
+Henriksson~\cite{He1}, dated 26~November 2026 and marked by its author as an AI-generated
+draft whose proof requires further verification, concerns the same surfaces.  Its Lemma~2.1
+is the arithmetic counterpart of Lemma~\ref{lem:parity}: at a prime of good reduction the
+valuations of $z-a_i$ and of $\bar z-\bar a_i$ have the same parity for all $i$.  The paper
+remarks that the same argument applies to the orders of meromorphic functions, and uses this
+analytic form, an analogue of Lemma~\ref{lem:parity}, in the proof of its Theorem~5.1.  Its
+Theorem~5.1 states that for every configuration of eight pairs $(a_i,b_i)$ of complex numbers
+in a certain non-empty Zariski-open set, the normalisation of $\PP^1\times\PP^1$ in the field
+generated by the square roots of the functions $(u-a_i)(v-b_i)$ has at worst ordinary double
+points and admits no non-constant holomorphic map from $\C$.  The open set is defined by the
+non-vanishing of certain determinants and resultants, a condition that can be checked for a
+given configuration, and is not described geometrically; that it is not
+empty is shown by a computation for one configuration.  The proof uses a pencil of auxiliary
+curves of bidegree $(4,5)$ with double points at the nine points $(a_i,b_i)$ and
+$(\infty,\infty)$.  The pairs $(a,\bar a)$ are Zariski dense in $\C^2$, so the open set
+contains configurations with $b_i=\bar a_i$, which come from eight real anchors, and for
+these the statement implies that the distance surface contains no curve of geometric genus
+at most one.  So for eight anchors in general position, in the sense of this condition,
+the absence of such curves, and more, was stated twelve days before the first
+revision of this note.  We have read~\cite{He1} and have not checked its proofs.  It does
+not describe geometrically for which configurations the conclusion holds, and it does not
+consider
+configurations for which curves of genus at most one exist; this is what
+Theorem~\ref{thm:class}(a) adds.  We did not know~\cite{He1} when revisions~1 and~2 were
+written; it was found in the search for revision~3.  Two further preprints of the same
+author~\cite{He2,He3}, of 2~December 2026, treat the points of an imaginary quadratic field
+at rational distance from nine, respectively $22$ or $35$ (for the value $11/10$ of a
+parameter of the hypotheses), given points of that field: under
+unproved height estimates all but finitely many of them lie on auxiliary curves through the
+points $(a_i,\bar a_i)$, and for one explicit configuration of nine centres the set of such
+points in the whole plane is finite.  These are conditional statements for a fixed set of
+anchors, like Theorems~\ref{thm:BL}(a) and~\ref{thm:UL}(a), under different hypotheses and
+without a description of the exceptional curves.
 \item The surface attached to $r\ge4$ distinct points is of general type
 \cite[Proposition~5.1]{ABT}; see also~\cite{CTZ}, where the points are in general position and
-simple connectivity is shown as well.  For four points, \textup{(BL)} implies that the rational
-points of the surface are not Zariski dense; this argument is due to Tao~\cite{Tao}, see
-\cite[Proposition~7.1]{CTZ}.
+simple connectivity is shown as well.  For four points in general position, \textup{(BL)}
+implies that the rational points of the surface are not Zariski dense
+\cite[Proposition~7.1]{CTZ}.  Tao~\cite{Tao} had used this for four generic points of a
+rational distance set (generic in the sense that they avoid a certain proper hypersurface; see
+the description in \cite[Section~3]{Pri}) to deduce from \textup{(BL)} a negative answer to the
+Erd\H{o}s--Ulam problem, and~\cite{CTZ} describes its own argument as a different proof of that
+result.
 \item For anchors on a line, $X_A$ is the affine part of a generalised B\"uchi surface.
 Theorem~\ref{thm:class}(b) is due to Pasten~\cite[Theorem~5.9]{P12}, who adapted the method of
 Vojta~\cite{V} for the B\"uchi surfaces, the case $\alpha_i=i$; we did not have access
@@ -273,13 +391,15 @@ conjecture for surfaces, that for eight elements $a_1,\dots,a_8$ of a number fie
 finitely many polynomials $f=x^2+ax+b\in K[x]$ for which all $f(a_i)$ are squares in $K$ are
 squares of linear polynomials \cite[Theorem~2.3]{P12}.  Since
 $(x-\alpha_i)^2+y^2=\alpha_i^2-2x\alpha_i+(x^2+y^2)$, for $K=\Q$ this contains
-Theorem~\ref{thm:BL}(a) for eight rational anchors on a line.  We include a short proof of~(b)
+Theorem~\ref{thm:BL}(a) for eight anchors on a line with rational mutual distances; for other
+anchors with rational coordinates on a line the $\alpha_i$ lie in $\sqrt d\,\Q$ for some $d$,
+and Bombieri's conjecture over $\Q(\sqrt d)$ is needed.  We include a short proof of~(b)
 by a different argument.
 \item Vojta's method was developed further by Garcia-Fritz~\cite{GF} and by Garcia-Fritz and
 Urz\'ua~\cite{GFU}.  In~\cite{GFU} it is shown that a tower of $n\ge3$ cyclic covers of degree
 $m>2$ of $\PP^1\times\PP^1$, each branched along $m$ vertical and $m$ horizontal fibres, contains
 no curve of geometric genus at most one \cite[Corollary~2.6]{GFU}, and it is pointed out that
-the method does not give this for $m=2$ \cite[Remarks~2.7 and~4.2]{GFU}.  For $m=2$ that paper
+the theorem behind this statement fails for $m=2$ \cite[Remark~2.7]{GFU}.  For $m=2$ that paper
 contains partial results on the surface of cuboids, a tower of three double covers on which
 curves of genus zero and one exist, and it shows that certain towers containing double covers
 with fibres in a special position are hyperbolic \cite[Corollaries~6.5 and~6.7]{GFU}.  The
@@ -290,43 +410,204 @@ $X_A$ are branched along the two fibres at infinity.  We read~\cite{GFU} and fou
 on distance surfaces or on rational distances there; we did not have access to the
 thesis~\cite{GF}.
 \item The line and circle structure for rational distance sets~\cite{SdZ}, the conditional
-non-density results \cite{Tao,Sh,P17} and the conditional uniform bound of~\cite{ABT} concern
-sets all of whose mutual distances are rational.  The proof of the line case in~\cite{SdZ}
+non-density results \cite{Tao,Sh,P17} and the conditional uniform bound of~\cite{ABT} are
+stated for sets all of whose mutual distances are rational.  The arguments of~\cite{Tao} (as described
+in~\cite[Section~3]{Pri}) and of~\cite{P17} start from a normalisation of the whole set and
+then use only the distances to four, respectively $47$, of its points; the points at
+rational distance from finitely many given points, usually in general position, are the
+subject of~\cite{CTZ}.  The proof of the line case in~\cite{SdZ}
 uses only the distances from the points on the line to three points off it, but it uses that
 the points on the line have rational coordinates, and the circle case is reduced to the line
 case by an inversion centred at a point of the set.  Neither step is available here: the
 points of $B(A)$ on a line need not have rational coordinates
 (Example~\ref{ex:collinear}), and an inversion centred at a point of one of two sets does not
-preserve the rationality of the distances between them.  An unpublished manuscript of
-Lorenzini~\cite[Remark~3]{Lor} considers the rational points of a line at rational distance from
-three points off the line: they come from the rational points of a curve of genus five, whose
-number is bounded uniformly under Lang's conjecture.  For three points that are not collinear,
-no two of them mirror images in the line, Lemma~\ref{lem:overGamma} contains the finiteness of
-this set and does not assume that the points of the line are rational; for three collinear
+preserve the rationality of the distances between them.  The exceptional role of mirror
+images is visible in these proofs.  In~\cite{SdZ} the three points are taken on one side of
+the line, so that none of them is the mirror image of another.  In
+\cite[Lemmas~3.2 and~3.3]{ABT} three points off a line, no two of them mirror images, give a
+curve of genus at least two that is defined over $\Q$, and \cite[Proposition~3.4]{ABT}
+bounds, under Lang's conjecture, the number of points of a rational distance set on a line
+with at least five points of the set off it, and on a circle with at least four off it.  An
+unpublished manuscript of Lorenzini~\cite[Remark~3]{Lor} considers an integral distance set
+with $m$ points on a line and at least five points off it: the points on the line have
+rational abscissae, and three points off the line at pairwise different distances from it
+give a smooth curve of genus five, defined over $\Q$, with at least $m$ rational points; so
+$m$ is bounded uniformly under Lang's conjecture.  For three points that are not collinear,
+no two of them mirror images in the line, Lemma~\ref{lem:overGamma} gives the finiteness of
+the set of all points of the line at rational distance from them, without the assumption
+that these points have rational coordinates; for three collinear
 points this assumption cannot be dropped (Example~\ref{ex:collinear}).
+\item For \emph{integral} distances the corresponding questions are classical and need no
+conjecture.  For three or more distinct lattice points, the set of points of the plane at
+integral distance from all of them is finite and effectively computable, unless the given
+points are collinear with integral mutual distances; in that case all but finitely many of
+these points lie on the line through the given points \cite[Proposition~1.1 and
+Remark~1.2]{Z}.  This goes back to Anning and Erd\H{o}s; see~\cite{Sol} for the history.  In
+the study of integer distance sets, lifts of plane curves, among them lines and circles, to
+surfaces of the present kind are shown to be irreducible under conditions on the position of
+the chosen points.  By \cite[Lemma~4.3]{GIP}, for a line or circle $\Gamma$ through the
+origin that is defined over $\Q$ and rational points $p_1,\dots,p_k$ off it, the curve above
+$\Gamma$ that is defined by the $k$ distance equations is irreducible, provided that no two
+of the points are mirror images of each other, respectively inverse to each other, with
+respect to $\Gamma$ and that, for a circle, none of them is its centre.  These are the
+positions that Definition~\ref{def:adapted} admits as exceptions.  The genus of these
+curves, and a criterion in the form of an equivalence, are not considered there.
 \item Solymosi~\cite{Sol} studies \emph{rational graphs}: graphs that can be represented by
 points of the plane, no three on a line, such that two points are adjacent exactly if their
 distance is rational.  He quotes Maehara~\cite{Mae} for the fact that the complete bipartite
-graph with two countably infinite classes is rational, and shows that under the Bombieri--Lang
-conjecture some finite graph is not rational.  We have not seen Maehara's construction;
-Example~\ref{ex:circle} gives a representation, and Remark~\ref{rem:graphs} gives conditional
-examples of a different kind.
-\item Independently of this note, and on the same day, other consequences of the announced
-statements were derived with AI systems; the closest one we found~\cite{CRX} deduces, in Lean, a
-bound for the number of rationals $x$ for which four given shifts $x+s_j$ are all squares, a
-statement about a curve.
+graph with two countably infinite classes is rational, and deduces from the uniform bound
+of~\cite{ABT}, hence under Lang's conjecture (called the Bombieri--Lang conjecture there),
+that some finite graph is not rational.  We could not obtain~\cite{Mae}.  If its
+construction is that of Example~\ref{ex:circle}, then this example is not new;
+Remark~\ref{rem:graphs} gives conditional examples of a different kind.
+\item Independently of this note, and on the same day as its first revision, other
+consequences of the announced statements were derived with AI systems.  In~\cite{CRX} a bound
+for the number of rationals $x$ for which four given shifts $x+s_j$ are all squares, a
+statement about a curve, is deduced in Lean.  Geiger~\cite[Theorem~6.1]{Gei} applies the
+component \lean{Lang} of \lean{UniformBombieriLang.Statement} to B\"uchi's problem for
+$r$-th powers, $r\ge3$: by results of Pasten and Wang every irreducible subvariety of
+positive dimension of the corresponding varieties that does not lie in the trivial lines
+admits a dominant rational map to a variety of general type, and together with the announced
+statement this gives an explicit threshold.  The scheme is close to that of
+Theorem~\ref{thm:UL}(a), with this property of all subvarieties in place of a classification
+of the curves of low genus; it was posted a few hours before the first revision of this
+note.
+Henriksson~\cite{He4} derives an explicit height bound for the rational points of curves of
+genus at least two, and a procedure that lists them, from the component \lean{Hyperbolic}
+of the announced file \lean{BombieriLangHeights.lean}; another component of that file is
+used in Section~\ref{ss:special}.  An algorithm for the rational points of a curve of genus
+at least two that terminates under the conjectures of Hodge, Tate and Fontaine--Mazur is
+due to Alp\"oge and Lawrence~\cite{AL}.  A report on the status of the Erd\H{o}s--Ulam
+problem after the announcement~\cite{Pri} records the known conditional results for rational
+distance sets; we found no statement on a fixed set of anchors or on two sets in it.
+\item A preprint of 8~December 2026~\cite{Hex}, which according to its page is primarily
+AI-generated and has not been checked by a human, derives from the announced statement
+\lean{UniformBombieriLang} that a rational distance set in $\R^m$ lies in a hypersurface of
+explicitly bounded degree, and, using also the counting clause of the announced file
+\lean{UniformMordellCountSharp.lean}, a bound for the size of a planar rational distance set
+under a general-position hypothesis.  For the curves of low genus it uses the argument of~\cite{ABT}.
+We found it on 9~December 2026, after the three review rounds of revision~3, and read its
+second version; this paragraph was checked only in the two later comparisons of this section
+with the sources (see the end of the note).
 \end{itemize}
-We did not find, in the sources listed in the references or by the searches described in the
-accompanying files, any of the following: the classification of curves of genus at most one for
-anchors not on a line (Theorem~\ref{thm:class}(a)); a structure theorem for two sets with
-rational distances between them only (Corollary~\ref{cor:two-uncond},
-Theorems~\ref{thm:BL}(b) and~\ref{thm:UL}(c)); the explicit bounds of Theorem~\ref{thm:UL}; the
-failure of Theorem~\ref{thm:uncond}(a) for collinear anchors (Example~\ref{ex:collinear}).  An
-unsuccessful search is not a proof of novelty.  The method of proof, Riemann--Hurwitz and genus
-counting on a cover branched along lines, is standard.
 
-For Theorem~\ref{thm:eff} we made only a brief search.  We found no statement on the
-computability of sets of points at rational distance from given points.  That an explicit
+\noindent\emph{Classification of the results.}  Below, ``not found'' means that we found no
+statement of the result in the sources listed in the references or by the searches described
+in the accompanying file \lean{NOVELTY.md}.  An unsuccessful search is not a proof of novelty.
+\begin{itemize}
+\item Theorem~\ref{thm:class}(a): a sharpening of a known result and of a result stated
+earlier.  For at least $47$ anchors,
+the finiteness of the curves of genus at most one and a bound for the degree of the plane
+curve below them follow from \cite[Theorem~1.7]{P17}.  For eight anchors in a non-empty
+Zariski-open set of configurations, defined by the non-vanishing of certain determinants and
+resultants, the absence of such curves follows from the hyperbolicity stated in the preprint
+\cite[Theorem~5.1]{He1}, which has not been verified.  Not found: the
+statement for every set of at least eight anchors, with the list of the curves by
+Definition~\ref{def:adapted}, and in particular the explicit condition under which there is
+no such curve.
+\item Theorem~\ref{thm:class}(b): known \cite{V}, \cite[Theorem~5.9]{P12}.  The proof given
+here is different.
+\item Theorem~\ref{thm:seven} and Propositions~\ref{prop:seven} and~\ref{prop:threethree}
+(added in revision~3): not found.  The results of~\cite{P17} and~\cite{He1} quoted above need at
+least $47$, respectively eight, anchors, and the preprint~\cite{Hex} contains no statement on
+the curves of genus at most one for a fixed set of anchors.  Lemma~\ref{lem:cubic} is an
+elementary statement on rational functions of degree three.  We did not search for it
+specifically, and it may well be known.
+\item Theorem~\ref{thm:uncond}(a): known in substance for rational distance sets.  For a line
+and for points of the line with rational coordinates, the finiteness is contained in the
+proof of \cite[Theorem~2.2]{SdZ}, in \cite[Lemmas~3.2 and~3.3]{ABT} and
+in \cite[Remark~3]{Lor}; the exceptional positions (mirror images, inverse points, the
+centre) occur there and in \cite[Lemma~4.3]{GIP}.  Not found: the statement for a fixed set
+of anchors without an assumption on coordinates, the case of a circle without an inversion,
+the criterion as an equivalence at the level of the genus
+(Proposition~\ref{prop:real}(iv)), and the bound $|\cG(A)|\le2$ (Lemma~\ref{lem:G}).
+\item Theorem~\ref{thm:uncond}(b): not found for eight anchors.  For a rational distance set
+$S\supseteq A$ and the points of $S$ it is contained in \cite[Theorems~2.1 and~2.2]{SdZ}.
+For at least $47$ anchors not on a line, \cite[Theorem~1.7]{P17} and Faltings's theorem give,
+by the argument of Section~\ref{sec:proofs}, that all but finitely many points of
+$V\cap B(A)$ lie on the exceptional curve of that theorem, which is not determined there.
+\item Corollary~\ref{cor:two-uncond}: not found.  It can be proved by the method
+of~\cite{SdZ}, without Theorem~\ref{thm:class}(a): for $A$ not contained in a line by
+Remark~\ref{rem:direct}, and for $A$ contained in a line with the known
+Theorem~\ref{thm:class}(b).  We regard it as a routine extension of~\cite{SdZ} to two sets.
+\item Theorem~\ref{thm:BL}(a): known in part.  That \textup{(BL)} implies that $B(A)$ is not
+Zariski dense is known for four rational anchors in general position
+\cite[Proposition~7.1]{CTZ} (for four generic ones this is the argument of~\cite{Tao}), and it
+follows from \cite[Proposition~5.1]{ABT} for four or more
+rational anchors not on a line, since then $B(A)\subset\Q^2$.  For anchors on a line it is
+false in general.  For $A=\{(k,0):0\le k\le3\}$ the point $(8/27,\sqrt{2240}/27)$ has the
+squared distances $256/81$, $289/81$, $484/81$ and $841/81$ to the anchors, and such points
+are Zariski dense: with $r_k$ the distance to $(k,0)$ they come from the rational points of the
+surface $r_0^2-2r_1^2+r_2^2=2=r_1^2-2r_2^2+r_3^2$ with $r_0^2>x^2$, where
+$x=(r_0^2-r_1^2+1)/2$, and the closure of this surface in $\PP^4$ is a smooth intersection of
+two quadrics that contains a line defined over $\Q$, hence rational over $\Q$.  For eight
+anchors on a line with rational mutual distances the statement is \cite[Theorem~2.3]{P12}.  Under the $abc$ conjecture
+instead of \textup{(BL)}, and for at least $47$ anchors not on a line with coordinates in a
+number field, the non-density follows from \cite[Theorem~1.8]{P17}, since then the points of
+$B(A)$ have coordinates in one number field (Remark~\ref{rem:abc}); for anchors on a line that
+theorem does not apply directly.  Conditional statements for fixed sets of centres in an
+imaginary quadratic field (nine in~\cite{He2}; in~\cite{He3} at least eight, the number
+depending on a parameter of the hypotheses), under other unproved hypotheses, are in the
+preprints~\cite{He2,He3}; the result of~\cite{He1} for a fixed configuration, its
+Theorem~5.1, is unconditional, and its conditional results concern rational distance
+sets.
+Not found: that for anchors not on a line the
+exceptional curves are the lines and circles of $\cG(A)$.
+\item Theorem~\ref{thm:BL}(b): not found.  For $A=B$ it is known: under \textup{(BL)} an
+infinite rational distance set is not Zariski dense \cite{Tao}, \cite[proof of
+Corollary~1]{Sh} (the latter under the conjecture over real quadratic fields), and the
+theorems
+of~\cite{SdZ} then give the line or circle; see also~\cite{ABT}.
+\item Theorem~\ref{thm:UL}: uniform bounds under Lang's conjecture are known for rational
+distance sets \cite{ABT}, \cite[Remark~4]{Lor} (the latter also under a conjecture of
+Guy).  \cite[Proposition~3.4]{ABT} is the precursor
+of the terms $C(4)$ and of part~(b), and for $A=B$ part~(c) is a form of
+\cite[Theorem~1.1]{ABT} with the constants of the announced statement.  A similar application of the
+announced statement, with a property of all subvarieties in place of a classification of the
+curves of low genus, was made a few hours earlier for B\"uchi's problem
+\cite[Theorem~6.1]{Gei}.  Not
+found: bounds for a fixed set of anchors and for two sets.  The explicit constants are those of the announced statement and have no
+significance of their own.
+\item Theorem~\ref{thm:eff} and Proposition~\ref{prop:special}: not found.  That an explicit
+height bound gives an algorithm is a standard remark.  The same step, from another component
+of the announced file that is used for Proposition~\ref{prop:special}, is made for curves of
+genus at least two in~\cite{He4}, and a conditional algorithm for such curves is
+in~\cite{AL}.  See below.
+\item Proposition~\ref{prop:ptolemy} and Example~\ref{ex:circle}: parts~(i) and~(ii) are
+immediate consequences of the triangle equality on a line and of Ptolemy's theorem.
+Part~(iii) and the sets $A_D$, $B_D$ were not found; but~\cite{Mae}, which we could not
+obtain, contains a construction of two infinite sets with rational distances between them.
+\item Example~\ref{ex:collinear}: the infinitely many solutions are classical (the congruent
+number $6$, see~\cite{Co}).  Not found: the remark that they show the failure of
+Theorem~\ref{thm:uncond}(a) for anchors on a line.
+\item Examples~\ref{ex:line} and~\ref{ex:centre}: known constructions \cite{H,Pe,SdZ}, with
+explicit instances.
+\end{itemize}
+The method of proof of Theorem~\ref{thm:class}(a) is close to that of~\cite{P17}.
+Lemmas~\ref{lem:parity} and~\ref{lem:ram} are the analogue, for an algebraic curve and with
+the Riemann--Hurwitz formula in place of the second main theorem of Nevanlinna theory, of the
+observation in the proof of \cite[Theorem~1.7]{P17} that a zero of multiplicity one of
+$F_j(f)$ can occur only at a zero of $G_j(g)$, and of the analytic form of
+\cite[Lemma~2.1]{He1}.  The two proofs differ in the way in which
+these points are counted: in~\cite{P17} by an auxiliary curve of low degree through the points
+$(a_j,\bar a_j)$, here by comparing the multiplicities of the curve $C$ at these points with
+the genus formula on $\PP^1\times\PP^1$ (Lemma~\ref{lem:mult} and
+Proposition~\ref{prop:bidegree}).  This is what makes the number eight and the determination
+of the curves possible.  The preprint~\cite{He1} also reaches eight points, for
+configurations in general position, with auxiliary curves of bidegree $(4,5)$ that have
+double points at the points $(a_j,b_j)$; it does not determine the curves in the remaining
+cases.  The method of~\cite{V,P12,GFU} is different:
+there the curves of genus at most one are shown to be integral for certain symmetric
+differentials, which are then used to classify them, and ramification enters as a tool.
+Riemann--Hurwitz and genus counting on a cover branched along lines are standard.
+
+For Theorem~\ref{thm:eff} the search made for revision~2 was brief; it was repeated for
+revision~3.  We found no statement on the
+computability of sets of points at rational distance from given points; for integral distances
+from $r\ge3$ given lattice points the set of lattice points, and even of points of the plane, at integral
+distance from all of them is finite and effectively computable, without any hypothesis, unless
+the given points are collinear with integral mutual distances \cite[Proposition~1.1 and
+Remark~1.2]{Z}.  That an explicit
 height bound gives an algorithm, by listing the points of bounded height, is a standard remark;
 the theorem combines it with Theorem~\ref{thm:class}.  The suggestion to combine the two
 announced statements was part of the material handed over to this session
@@ -354,6 +635,69 @@ least two, unless the component is a line or circle of $\cG(A)$.  It applies to 
 models that are irreducible over $\overline{\Q}$; on the others every rational point is a
 singular point.
 
+\subsection{Revision 3}\label{ss:rev3}
+Revision~2 was subjected to an audit whose aim was to invalidate it: the proofs were
+reconstructed independently, three AI reviewers with separate contexts and without knowledge
+of earlier reviews were asked to find errors, the literature was searched again, and the Lean
+package was extended.  The corrected text was then reviewed again by new reviewers.  The
+outcome, in the order of its importance:
+\begin{itemize}
+\item \emph{Prior work.}  Revision~2 said that Theorem~\ref{thm:class}(a) ``appears to be
+new''.  This was too strong, for two reasons.  A theorem of Pasten~\cite{P17}, which
+revision~2 cited for
+another purpose and described inaccurately, implies a weaker form of it for at least $47$
+anchors, by a related argument.  And a preprint of 26~November 2026~\cite{He1}, which we did
+not know, states that there is no such curve for eight anchors in general position, in a
+sense that is not made explicit there (Section~\ref{ss:prior}).
+Theorem~\ref{thm:class}(a) is a sharpening of these statements: it holds for every set of at
+least eight anchors and lists the curves.  The classification of all results was revised
+accordingly.  Corollary~\ref{cor:two-uncond} turned out to be provable without
+Theorem~\ref{thm:class}(a) (Remark~\ref{rem:direct}); the exceptional positions of
+Definition~\ref{def:adapted} are already visible in~\cite{SdZ,ABT,GIP}; the way in which the
+announced statement is used in Theorem~\ref{thm:UL} was used for another problem a few hours
+earlier~\cite{Gei}; and the solutions in Example~\ref{ex:collinear} are classical.
+\item \emph{Correctness.}  The reviewers and our own reconstruction found no error in the
+statement or in the proof of a theorem, proposition or lemma.  One remark of the first draft of
+this revision claimed too much (Remark~\ref{rem:direct}, corrected).  They found steps that were asserted without sufficient argument;
+these are now written out: the local structure of the normalisation in
+Proposition~\ref{prop:gt}; the birationality of the Gauss map in Step~5 of the proof of
+Proposition~\ref{prop:line}, which is now proved before it is used;
+Proposition~\ref{prop:real}(ii); the use of Krull's principal ideal theorem in
+Lemmas~\ref{lem:overGamma} and~\ref{lem:oncurve}; the model over $\Q$ in the proof of
+Theorem~\ref{thm:BL}(a).  Lemma~\ref{lem:G} was not sharp and is now: $\cG(A)$ has at most two
+elements.  Lemma~\ref{lem:ram} is stated without the hypothesis on the genus.  The dependence
+of the results on each other is stated at the beginning of Section~\ref{sec:proofs}.
+\item \emph{One dependency that remains unchecked.}  The algorithm of Theorem~\ref{thm:eff}
+uses algorithms of computational algebra over $\Q$ (primary decomposition, elimination,
+factorisation) that we quote from the literature without having checked them
+(Lemma~\ref{lem:oncurve}).
+\item \emph{An addition.}  Section~\ref{ss:special} is new: under a third statement of the
+announced collection, the points of $B(A)$ outside the lines and circles of $\cG(A)$ have
+height at most $\Ack(21,g(A)+6)$ (Proposition~\ref{prop:special}).  Revision~2 said that no
+explicit bound had been derived.  This passage was written after the second round of reviews
+and has been read by fewer reviewers than the rest of the note (see the statement on the use
+of AI).
+\item \emph{Seven anchors.}  Section~\ref{ss:seven} is new.  For seven anchors a curve of genus
+at most one lies over a curve of bidegree $(1,1)$ or $(d,d)$ with $d\ge3$
+(Proposition~\ref{prop:seven}); bidegree $(3,3)$ is impossible
+(Proposition~\ref{prop:threethree}); hence Theorem~\ref{thm:seven}.  This section was written
+in a continuation of the session on 9~December 2026, after the reviews described above.  One AI
+reviewer with a separate context checked it; it found no error, and pointed out a gap in the
+presentation (the multiplicities in the proof of Lemma~\ref{lem:cubic}, now filled) and smaller
+points, which were corrected.  The counting part and the algebra of Lemma~\ref{lem:cubic} are
+formalised (Table~\ref{tab:coverage7}).
+\item \emph{Formalisation.}  The Lean package now contains the irreducibility of the distance
+surface, the classification of the graphs of M\"obius transformations by adapted lines and
+circles, the counting argument of Proposition~\ref{prop:bidegree} for every $n\ge8$,
+Lemmas~\ref{lem:G} and~\ref{lem:witness}, and Examples~\ref{ex:circle}
+and~\ref{ex:collinear}.  Theorem~\ref{thm:class} is \emph{not} verified in Lean; the
+obstacle, the missing theory of the genus, and the exact status of every step are described
+in Section~\ref{sec:formal}.  The reductions to the announced statements now assume only the
+components of these statements that are used.  The verification script of revisions~1
+and~2 did not stop when one of its steps failed; a reviewer found this, a run confirmed it,
+and the script was rewritten.
+\end{itemize}
+
 \section{Hypotheses}\label{sec:hyp}
 
 \subsection{Faltings's theorem}
@@ -363,7 +707,7 @@ points~\cite{F}.  We use it through the following standard lemma.
 \begin{lemma}\label{lem:closure}
 Let $S\subseteq\Q^N$ and let $T\subseteq\C^N$ be the Zariski closure of $S$.  Every irreducible
 component $T_1$ of $T$ is the Zariski closure of $S\cap T_1$, and is defined over $\Q$.  If
-$T_1$ is a curve and $S\cap T_1$ is infinite, then $T_1$ has geometric genus at most one.
+$T_1$ is a curve, then $S\cap T_1$ is infinite and $T_1$ has geometric genus at most one.
 \end{lemma}
 
 \begin{proof}
@@ -371,9 +715,10 @@ Let $T_1,\dots,T_k$ be the components.  The closure of $S$ is the union of the c
 sets $S\cap T_j$, and the closure of $S\cap T_j$ is contained in $T_j$; since the decomposition
 into components is irredundant, the closure of $S\cap T_j$ is $T_j$.  The ideal of a set of
 points with rational coordinates is generated by polynomials with rational coefficients, so
-$T_j$ is defined over $\Q$.  If $T_1$ is a curve, it is therefore a geometrically irreducible
-curve over $\Q$ with infinitely many rational points, and its genus is at most one by Faltings's
-theorem.
+$T_j$ is defined over $\Q$.  If $T_1$ is a curve, then $S\cap T_1$ is infinite, because a
+finite set is closed.  So $T_1$ is a geometrically irreducible curve over $\Q$ with infinitely
+many rational points.  All but finitely many of them are smooth points of $T_1$ and lift to
+its smooth projective model over $\Q$; so the genus is at most one by Faltings's theorem.
 \end{proof}
 
 \subsection{The Bombieri--Lang conjecture for surfaces}\label{ss:BL}
@@ -382,10 +727,22 @@ We use the following case of the conjecture (see \cite[Section~F.5.2]{HS}, \cite
 \textup{(BL)}\quad If $Y$ is a geometrically integral surface of general type over $\Q$, then
 $Y(\Q)$ is not Zariski dense in $Y$.
 \end{quote}
+Here and below, a variety of dimension $d$ over $\C$, which need not be smooth or projective,
+is \emph{of general type} if a smooth projective variety birational to it has Kodaira
+dimension $d$; this is a property of its function field, and for a curve it means geometric
+genus at least two.  A variety over $\Q$ is of general type if it is so over $\C$.  This is
+not the logarithmic notion: the complement of four general lines in the plane is not of
+general type in this sense.  The conjecture is usually stated for smooth projective
+varieties.  That form implies \textup{(BL)}: let $Y_1$ be a non-empty affine open subset
+of $Y$ and $\overline Y$ a projective closure of $Y_1$; it is birational to $Y$, because $Y$
+is irreducible.  If $Y(\Q)$ is Zariski dense in $Y$, then $Y_1(\Q)$ is dense in $Y_1$ and
+hence in $\overline Y$; and if $Y'\to\overline Y$ is a resolution of
+singularities over $\Q$, the rational points in the open set over which it is an isomorphism
+lift to $Y'$ and are dense in $Y'$.
 
 \subsection{A uniform hypothesis}\label{ss:UL}
-A variety over $\C$ of dimension $d$ is of general type if its Kodaira dimension is $d$; for a
-curve this means genus at least two.  For $C\colon\N\to\N$ the statement $\UL(C)$ was formulated
+General type is meant as in Section~\ref{ss:BL}.  For $C\colon\N\to\N$ the statement $\UL(C)$
+was formulated
 before Theorem~\ref{thm:UL}.  We shall apply it to surfaces and curves, in the following form.
 
 \begin{lemma}\label{lem:pieces}
@@ -412,7 +769,7 @@ whose proof is \lean{sorry}.  We use the file
 \hash{cf33598912f22fb27710}{f3dc09dba2623aa1c0af} (git blob
 \hash{583bda09f08cfd54bd93}{3b2860d29beb35d3d5b2}).  \emph{We do not know whether the announced
 statement is true, and nothing in this note is evidence for it.}  We only derive consequences.
-Two further files of the collection are used in Section~\ref{sec:effective} only.
+Three further files of the collection are used in Section~\ref{sec:effective} only.
 
 The proposition \lean{UniformBombieriLang.Statement} is a conjunction of three statements.  We
 use the second one, called \lean{Lang} in the file.  In our words it says the following.  Let
@@ -463,7 +820,8 @@ $Z$ holds for all sufficiently large $e$.
 \end{lemma}
 
 \begin{proof}
-(i) Since $K$ is a finite separable extension of $\C(z_1,\dots,z_d)$, the derivations
+(i) The field $K$ is finitely generated over $\C$.  Since $K$ is a finite separable
+extension of $\C(z_1,\dots,z_d)$, the derivations
 $\partial/\partial z_i$ extend uniquely to derivations $D_i$ of $K$ with $D_i(z_j)=\delta_{ij}$.
 Write $\omega=g\,(dz_1\wedge\dots\wedge dz_d)^{\otimes m}$ with $g\in K^\times$.  Let $O$ be a
 discrete valuation ring of $K$ containing $\C$.  As $Y$ is projective, $O$ dominates the local
@@ -493,7 +851,8 @@ remaining indices $i\le e$.  Then all conditions of \lean{Dominates} $e$ $Z$ hol
 
 By Lemma~\ref{lem:translation}(iii), none of the sets $Z$ provided by the announced statement
 admits a dominant rational map onto a variety of general type of positive dimension.  Taking
-$k=\C$, $t=\emptyset$ and $K=\Q$ we obtain:
+$k=\C$, $t=\emptyset$ and $K=\Q$, which is allowed for every $\sigma\ge1$ because
+$[\Q:\Q]=1$, we obtain:
 
 \begin{proposition}\label{prop:announced}
 The announced statement implies $\UL(C)$ with $C(\sigma)=\Ack(23,\sigma+1)$, and therefore the
@@ -501,7 +860,8 @@ conclusion of Lemma~\ref{lem:pieces} with this function $C$.
 \end{proposition}
 
 The specialisation to $k=\C$, $t=\emptyset$, $K=\Q$ is the Lean theorem
-\lean{CrossDist.rational\_cover} of the accompanying package (Section~\ref{sec:formal}); the
+\lean{CrossDist.rational\_cover} of the accompanying package (Section~\ref{sec:formal}), whose
+only hypothesis is the component \lean{Lang}; the
 comparison of the formal notions with the classical ones in Lemma~\ref{lem:translation} is not
 formalised.  Conversely, if \lean{GeneralType} $\C$ $K$ holds and $d\ge1$, then a smooth
 projective model of $K$ is of general type: the forms $\omega$ and $z_i\omega$ have no poles
@@ -524,7 +884,7 @@ $z-a_i$ divides $f_i$ exactly once and does not divide $f_j$ for $j\ne i$.  Henc
 $K_A=\C(z,w)(\sqrt{f_1},\dots,\sqrt{f_n})$ is a field of degree $2^n$ over $\C(z,w)$, the
 coordinate ring $\C[z,w][r_1,\dots,r_n]/(r_i^2-f_i)$ of $W_A$, which is free of rank $2^n$ over
 $\C[z,w]$, embeds into $K_A$, and $W_A$ is an irreducible surface with function field $K_A$.
-The map $\pi$ is finite.
+The map $\pi$ is finite, and it is surjective, because every complex number has a square root.
 
 \begin{lemma}[Trilateration]\label{lem:tri}
 Suppose that $P_1,P_2,P_3$ are not collinear.
@@ -533,7 +893,8 @@ Suppose that $P_1,P_2,P_3$ are not collinear.
 $x=\xi(r)$ and $y=\upsilon(r)$ for all $(x,y,r)\in W_A$.
 \item[(ii)] The map $\rho\colon W_A\to X_A$ is an isomorphism, with inverse
 $r\mapsto(\xi(r),\upsilon(r),r)$, and $X_A$ is the zero set of the $n$ polynomials
-$r_i^2-f_i(\xi(r),\upsilon(r))$, which have degree at most four.
+$r_i^2-f_i(\xi(r),\upsilon(r))$, which have degree at most four (those for $i=1,2,3$
+coincide).
 \item[(iii)] The map $\delta_A\colon\R^2\to X_A$ is injective, and $\pi(\delta_A(P))=P$, where
 we write $\pi=(\xi,\upsilon)\colon X_A\to\C^2$ again.
 \end{enumerate}
@@ -546,8 +907,11 @@ system for $(x,y)$ is $4\bigl((x_2-x_1)(y_3-y_1)-(y_2-y_1)(x_3-x_1)\bigr)\neq0$.
 replacing $f_i$ by $r_i^2$ gives $\xi$ and $\upsilon$.  The rest follows.
 \end{proof}
 
-In the Lean package the polynomials $\xi,\upsilon$ are \lean{polX}, \lean{polY}, and (ii), (iii)
-are the theorems \lean{mem\_distSet\_iff}, \lean{distSet\_cutOut} and \lean{distVec\_injective}.
+In the Lean package the polynomials $\xi,\upsilon$ are \lean{polX}, \lean{polY}; part~(i) is
+\lean{eval\_polX\_polY}, the description of $X_A$ as a zero set in~(ii) is
+\lean{mem\_distSet\_iff} (with the bound for the degrees in \lean{distSet\_cutOut}), and the
+injectivity in~(iii) is \lean{distVec\_injective}.  That $\rho$ is an isomorphism of varieties
+is not stated in Lean.
 
 \begin{proposition}[General type]\label{prop:gt}
 Let $n\ge5$.  The rational $2$-forms
@@ -565,8 +929,16 @@ $L_i'=\{w=\bar a_i\}$ for $1\le i\le n$ and $L_\infty=\{z=\infty\}$, $L'_\infty=
 Then $\divi(f_i)=L_i+L_i'-L_\infty-L_\infty'$, and the union $\Delta$ of these $2n+2$ lines is
 a divisor with normal crossings.  Near a point $q$ of $\Delta$ choose local coordinates $s,t$
 such that the components of $\Delta$ through $q$ are among $\{s=0\}$, $\{t=0\}$; then
-$f_i=s^{e_i}t^{e_i'}\cdot(\text{unit})$, and the local structure of $\overline W$ over $q$ is
-determined by the subgroup $H_q$ of $(\mathbb{Z}/2)^2$ generated by the vectors $(e_i,e_i')$.
+$f_i=s^{e_i}t^{e_i'}\cdot(\text{unit})$.  Let $H_q$ be the subgroup of $(\mathbb{Z}/2)^2$
+generated by the vectors $(e_i,e_i')$ modulo~$2$.  The local structure of $\overline W$ over
+$q$ is determined by $H_q$.  Indeed, in the ring $\C\{s,t\}$ of convergent power series every
+unit is a square.  So over a small neighbourhood of $q$ in the classical topology the cover is
+obtained by adjoining square roots of the monomials $s^{e_i}t^{e_i'}$, and $\overline W$ is
+there a disjoint union of copies of the normalisation of the cover defined by the square roots
+of the monomials $s^{h}t^{h'}$ with $(h,h')\in H_q$.  The ring of this normalisation is
+$\C\{\sqrt s,\sqrt t\}$ if $H_q=(\mathbb{Z}/2)^2$; it is $\C\{\sqrt s,t\}$ or
+$\C\{s,\sqrt t\}$ if $H_q$ is generated by $(1,0)$ or by $(0,1)$; and it is the normal ring
+$\C\{s,t\}[v]/(v^2-st)$ if $H_q$ is generated by $(1,1)$.
 If $q$ lies on one component only, $\overline W$ is smooth over $q$ and $\varphi$ is ramified
 of index two along that component.  If $q$ lies on two components, we find: for
 $q=(a_j,\bar a_k)$ with $j\ne k$ the vectors $(1,0)$ and $(0,1)$ occur; for $q=(a_j,\infty)$ the
@@ -592,8 +964,12 @@ resolution, and regular $2$-forms are birational invariants of smooth projective
 $z,w$ are algebraically independent, the canonical map has a two-dimensional image.
 \end{proof}
 
-That these surfaces are of general type for $n\ge4$ is known \cite[Proposition~5.1]{ABT}, \cite{CTZ}; we gave the proof
-because Lemma~\ref{lem:translation} is most easily applied to explicit forms.
+That these surfaces are of general type for $n\ge4$ is known \cite[Proposition~5.1]{ABT},
+\cite{CTZ}.  This is also visible from the formula for $\divi(\theta)$: a canonical divisor of
+$\overline W$ is $\tfrac12(n-3)\,\varphi^*(L_\infty+L'_\infty)$, a positive multiple of the
+pull-back of an ample class if $n\ge4$.  The condition $n\ge5$ of the proposition is needed for
+the regularity of the three forms $\theta$, $z\theta$, $w\theta$, not for general type.  We
+gave the proof because Lemma~\ref{lem:translation} is most easily applied to explicit forms.
 
 \section{Curves of genus at most one: anchors in the plane}\label{sec:curves}
 
@@ -603,7 +979,8 @@ $\nu\colon\widetilde C\to C$ its normalisation, and $g_Z$, $g_C$ the genera of t
 projective models of $Z$ and $C$.  We regard $z$, $w$ and the $f_i$ as rational functions on
 $\widetilde C$.  Either
 \begin{itemize}
-\item[(F)] $C$ is a fibre $\{z=c\}$ or $\{w=c\}$ with $c\in\C$, or
+\item[(F)] $C$ is a fibre $\{z=c\}$ or $\{w=c\}$ with $c\in\C$ (the fibres $\{z=\infty\}$ and
+$\{w=\infty\}$ do not occur, because $C$ is the closure of a curve in $\C^2$), or
 \item[(G)] $z$ and $w$ are non-constant on $\widetilde C$; then let $d_z$, $d_w$ be their
 degrees as maps $\widetilde C\to\PP^1$, and let $\Sigma\subset\widetilde C$ be the set of points
 at which at least one of $f_1,\dots,f_n$ has odd order.
@@ -611,7 +988,16 @@ at which at least one of $f_1,\dots,f_n$ has odd order.
 Let $I=\{1,\dots,n,\infty\}$, $a_\infty=\bar a_\infty=\infty$, and $p_i=(a_i,\bar a_i)\in
 \PP^1\times\PP^1$ for $i\in I$.  For $P\in\widetilde C$ with $z(P)=a_i$ let $\alpha(P)\ge1$ be
 the order of vanishing at $P$ of $z-a_i$ (of $1/z$ if $i=\infty$), and for $w(P)=\bar a_j$ let
-$\beta(P)\ge1$ be the order of vanishing of $w-\bar a_j$ (of $1/w$ if $j=\infty$).
+$\beta(P)\ge1$ be the order of vanishing of $w-\bar a_j$ (of $1/w$ if $j=\infty$).  In case
+\textup{(G)} let, for $i\in I$, $u_i$ be the number of points $P\in\widetilde C\setminus\Sigma$
+with $\nu(P)=p_i$ and $\alpha(P)=1$, and $u_i'$ the number of those with $\nu(P)=p_i$ and
+$\beta(P)=1$.
+
+The ranges of $n$ in this section are not uniform, and only
+Proposition~\ref{prop:bidegree} needs $n\ge8$: Lemma~\ref{lem:RH}(i) and
+Lemmas~\ref{lem:parity}--\ref{lem:mult} hold for $n\ge2$, Lemma~\ref{lem:RH}(ii) needs
+$n\ge5$, the last assertion of Lemma~\ref{lem:mobius} needs $n\ge7$, and
+Proposition~\ref{prop:real} holds for $n\ge2$.
 
 \begin{lemma}\label{lem:RH}
 \begin{enumerate}
@@ -661,12 +1047,12 @@ $\ord_P(f_k)=-\alpha(P)$ for $k\ne j$.  Otherwise $\ord_P(f_j)=-\alpha(P)$ for a
 \end{proof}
 
 \begin{lemma}[Ramification]\label{lem:ram}
-Assume \textup{(G)} and $4g_C+|\Sigma|\le4$.  For $i\in I$ let $u_i$ be the number of points
-$P\in\widetilde C\setminus\Sigma$ with $\nu(P)=p_i$ and $\alpha(P)=1$, and $u_i'$ the number of
-those with $\nu(P)=p_i$ and $\beta(P)=1$.  Then
-\[
-\sum_{i\in I}u_i\ \ge\ (n-3)\,d_z\qquad\text{and}\qquad \sum_{i\in I}u_i'\ \ge\ (n-3)\,d_w .
-\]
+Assume \textup{(G)}.  Then
+\begin{align*}
+\sum_{i\in I}u_i\ &\ge\ (n-3)\,d_z+(4-4g_C-|\Sigma|),\\
+\sum_{i\in I}u_i'\ &\ge\ (n-3)\,d_w+(4-4g_C-|\Sigma|) .
+\end{align*}
+In particular $\sum_iu_i\ge(n-3)\,d_z$ and $\sum_iu_i'\ge(n-3)\,d_w$ if $4g_C+|\Sigma|\le4$.
 \end{lemma}
 
 \begin{proof}
@@ -681,8 +1067,8 @@ is at least $\tfrac12(d_z-u_i-s_i)$.  The $n+1$ fibres are disjoint, and $\sum_i
 \[
 2d_z-2+2g_C\ \ge\ \tfrac12(n+1)d_z-\tfrac12\sum_{i\in I}u_i-\tfrac12|\Sigma| ,
 \]
-that is $\sum_i u_i\ge(n-3)d_z+(4-4g_C-|\Sigma|)\ge(n-3)d_z$.  The second inequality is proved
-in the same way.
+that is $\sum_i u_i\ge(n-3)d_z+(4-4g_C-|\Sigma|)$.  The second inequality is proved in the
+same way.
 \end{proof}
 
 \begin{lemma}[Multiplicities]\label{lem:mult}
@@ -736,8 +1122,19 @@ $\C^2$.  The image $Z'$ of $Z$ is an irreducible curve with $g_{Z'}\le g_Z\le1$ 
 same curve $C$, and the case $n=8$ applies.
 \end{proof}
 
-The two numerical steps are the Lean theorems \lean{degree\_le\_two} and
-\lean{no\_degree\_two}.
+In the Lean package the deduction of $d_z=d_w=1$ from the statements of
+Lemmas~\ref{lem:RH}--\ref{lem:mult} is the theorem \lean{FibreData.bidegree\_one\_of\_le}, for
+every $n\ge8$.  Its hypothesis is a structure \lean{FibreData} that records the points of the
+special fibres with the values of $z$ and $w$ and the orders $\alpha$, $\beta$, the degrees,
+the genus and the multiplicities.  The fields of this structure are the positivity of the
+orders and of the degrees $d_z$, $d_w$ (case~\textup{(G)}), the degree of a fibre,
+the Riemann--Hurwitz inequality for $z$ and for $w$, the inequality between the number of
+branches and the multiplicity, and the genus inequality of Lemma~\ref{lem:mult}; they are not
+derived from a curve in Lean (Section~\ref{sec:formal}).  Lemmas~\ref{lem:parity}
+and~\ref{lem:ram} are proved from them (\lean{FibreData.parity\_z},
+\lean{FibreData.ramification\_z}), and the passage from $n$ to eight anchors is
+\lean{FibreData.restrict}.  The two numerical steps alone are the theorems
+\lean{degree\_le\_two} and \lean{no\_degree\_two} of revision~1.
 
 \begin{lemma}\label{lem:mobius}
 Let $C$ be the graph $w=M(z)$ of a M\"obius transformation $M$, and identify $\widetilde C$ with
@@ -761,7 +1158,7 @@ other index, and there is one because $n\ge3$, the points $\infty$ and $e$ have 
 $-1$ in $\divi(f_i)$.  So
 $\infty,e\in\Sigma$.  If $a_i\ne e$ and $a_i\ne b_i$, then $a_i$ has coefficient $1$ in
 $\divi(f_i)$, so $a_i\in\Sigma\setminus\{\infty,e\}$, a set with at most two elements.  Hence
-$a_i=b_i$ for at least $n-3\ge3$ indices.  Finally $a_i=b_i$ means $M(a_i)=\bar a_i$.
+$a_i=b_i$ for at least $n-3\ge4$ indices.  Finally $a_i=b_i$ means $M(a_i)=\bar a_i$.
 \end{proof}
 
 For a line or circle $\Gamma$ let $M_\Gamma$ be the M\"obius transformation with
@@ -790,9 +1187,13 @@ one if $A$ is adapted to $\Gamma$, and genus at least two otherwise.
 
 \begin{proof}
 (i) Two M\"obius transformations that agree at three points are equal.
-(ii) The map $\zeta\mapsto\overline{M_\Gamma(\zeta)}$ is an antiholomorphic involution of
-$\PP^1$ fixing $\Gamma$ pointwise; it is $\sigma_\Gamma$.  So
-$M_\Gamma(\sigma_\Gamma(a))=\bar a$ and $e=\sigma_\Gamma(\infty)$.
+(ii) We have $\overline{M_\Gamma(\zeta)}=\sigma_\Gamma(\zeta)$ for all $\zeta$.  Indeed, for
+the line $\zeta_0+\R v$ the left side is $\zeta_0+(v/\bar v)\,\overline{(\zeta-\zeta_0)}$,
+which is the reflection in the line; for the circle $|\zeta-c|=\varrho$ it is
+$c+\varrho^2/\overline{(\zeta-c)}=c+\varrho^2(\zeta-c)/|\zeta-c|^2$, which is the inversion in
+the circle, and it exchanges $c$ and $\infty$.  As $\sigma_\Gamma$ is an involution, this gives
+$M_\Gamma(\sigma_\Gamma(a))=\bar a$, that is $b_i=\sigma_\Gamma(a_i)$, and
+$e=M_\Gamma^{-1}(\infty)=\sigma_\Gamma(\infty)$.
 (iii) By Lemma~\ref{lem:mobius} and (ii), for a line
 $\divi(f_i)=[a_i]+[\sigma_\Gamma(a_i)]-2[\infty]$, which is even exactly if
 $a_i\in\Gamma$.  For a circle $\divi(f_i)=[a_i]+[\sigma_\Gamma(a_i)]-[\infty]-[c]$; this is
@@ -815,6 +1216,274 @@ a line of $\cG(A)$ contains at least $n-4$ points of $A$ and a circle of $\cG(A)
 $n-3$; if there is no such line or circle, then $A$ is not contained in a line, and
 $\cG(A)=\emptyset$.
 \end{proof}
+
+In the Lean package, Lemma~\ref{lem:mobius} and Proposition~\ref{prop:real} are combined in
+the theorem \lean{moebius\_classification}: for $n\ge7$ distinct complex numbers $a_i$ and a
+M\"obius transformation $M$, the set $\Sigma$ of the graph of $M$ has at most four elements if
+and only if $M=M_\Gamma$ for a line or circle $\Gamma$ to which $\{a_i\}$ is adapted.  There
+$\Sigma$ is defined through the orders, at the points of $\PP^1$, of the rational functions
+$f_i(z,M(z))$, and lines, circles, reflections, inversions and adapted sets are defined as in
+Definition~\ref{def:adapted} (Section~\ref{sec:formal}).
+
+\subsection{Seven anchors (added in revision~3)}\label{ss:seven}
+
+In this subsection $n=7$, so that $I=\{1,\dots,7,\infty\}$ has eight elements.  The anchors
+need not be in general position, and Propositions~\ref{prop:seven} and~\ref{prop:threethree}
+do not use that $A$ is not contained in a line.  Let $Z\subset W_A$ be an irreducible curve
+with $g_Z\le1$.  By Lemma~\ref{lem:RH}, case~\textup{(G)} holds and $4g_C+|\Sigma|\le4$; put
+$\varepsilon=4-4g_C-|\Sigma|\ge0$ and $s=\sum_{i\in I}\mu_i$.
+
+\begin{proposition}\label{prop:seven}
+Let $n=7$ and $g_Z\le1$.
+\begin{enumerate}
+\item[(i)] Either $d_z=d_w=1$, or $d_z=d_w=d$ with $d\ge3$.
+\item[(ii)] If $d_z=d_w=d\ge3$, then $\varepsilon=0$, $s=4d$, and $u_i=u_i'=\mu_i$ for every
+$i\in I$.  If $d$ is odd, then $g_C=0$, $|\Sigma|=4$, and $\mu_i=(d+1)/2$ for four indices
+$i\in I$ and $\mu_i=(d-1)/2$ for the other four.  If $d$ is even, then either all
+$\mu_i$ equal $d/2$, with $(g_C,|\Sigma|)=(0,4)$ or $(1,0)$, or $g_C=0$, $|\Sigma|=4$ and the
+$\mu_i$ are $d/2+1$, $d/2-1$ and six times $d/2$.
+\item[(iii)] If $d_z=d_w=3$, let $D$ be the set of the four indices with $\mu_i=2$ and $S$ the
+set of the four with $\mu_i=1$.  Then $g_C=0$, $|\Sigma|=4$; the curve $C$ is smooth outside
+the points $p_i$, $i\in D$, and has an ordinary node at each of them; every point of
+$\widetilde C$ over a point $p_i$ lies outside $\Sigma$ and has $\alpha=\beta=1$.  For
+$i\in S$ the fibre $z^{-1}(a_i)$ consists of the point $Q_i$ over $p_i$ and one point
+$R_i\notin\Sigma$ with $\alpha(R_i)=2$; for $i\in D$ it consists of the two points over $p_i$
+and one point of $\Sigma$.  The map $z$ is unramified outside the eight fibres $z^{-1}(a_i)$.
+The same holds for $w$, with $\beta$ and the values $\bar a_i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:ram} and~\ref{lem:mult}, with $n-3=4$,
+\begin{gather*}
+s\ \ge\ \sum_{i\in I}u_i\ \ge\ 4d_z+\varepsilon,\qquad s\ \ge\ \sum_{i\in I}u_i'\ \ge\ 4d_w+\varepsilon,\\
+\sum_{i\in I}\mu_i(\mu_i-1)\ \le\ 2(d_z-1)(d_w-1)-2g_C .
+\end{gather*}
+(i) By the Cauchy--Schwarz inequality $\sum_i\mu_i^2\ge s^2/8$, so
+$s^2/8-s\le2(d_z-1)(d_w-1)-2g_C$.  Suppose $d=d_z>d_w$.  Then $s\ge4d_z+\varepsilon\ge4d\ge4$,
+and $s^2/8-s$ is increasing for $s\ge4$, so $2d^2-4d\le2(d-1)(d-2)$, that is $d\le2$; hence
+$d_z=2$ and $d_w=1$.  The case $d_w>d_z$ gives $d_w=2$, $d_z=1$ in the same way.  It remains to
+exclude $\max(d_z,d_w)=2$, and we may assume $d_z=2\ge d_w$.  The second paragraph of the proof
+of Proposition~\ref{prop:bidegree} applies verbatim, with eight fibres in place of nine: each
+fibre $z^{-1}(a_i)$, $i\in I$, is ramified, or contains a point of $\Sigma$, or consists of two
+points over the singular point $p_i$; there are $2+2g_C$ ramification points and at most
+$(d_z-1)(d_w-1)-g_C\le1-g_C$ singular points, so $8\le3+g_C+|\Sigma|\le7$, a contradiction.
+
+(ii) Let $k=\lfloor d/2\rfloor\ge1$.  For every integer $m$ we have $(m-k)(m-k-1)\ge0$; summing
+over $I$ gives $\sum_i\mu_i^2\ge(2k+1)s-8k(k+1)$, and with $\sum_i\mu_i^2\le s+2(d-1)^2-2g_C$
+we get
+\[
+2ks\ \le\ 2(d-1)^2-2g_C+8k(k+1),\qquad s\ \ge\ 4d+\varepsilon .
+\]
+If $d=2k+1$, this gives $2k(8k+4+\varepsilon)\le16k^2+8k-2g_C$, so $\varepsilon=g_C=0$ and
+$|\Sigma|=4$, and also $s\le8k+4=4d$, so $s=4d$.  Then
+$\sum_i(\mu_i-k)(\mu_i-k-1)=\sum_i\mu_i^2-(2k+1)s+8k(k+1)\le0$, so every $\mu_i$ is $k$ or
+$k+1$, and $s=8k+4$ forces four of each.  If $d=2k$ with $k\ge2$, we get
+$2k(8k+\varepsilon)\le16k^2+2-2g_C$, so $\varepsilon=0$, hence
+$(g_C,|\Sigma|)\in\{(0,4),(1,0)\}$, and $s\le8k+(1-g_C)/k<8k+1$, so $s=8k=4d$.  Now
+$\sum_i(\mu_i-k)(\mu_i-k-1)\le2-2g_C$.  Each term is $0$ if $\mu_i\in\{k,k+1\}$ and at least $2$
+otherwise, with equality exactly for $\mu_i\in\{k-1,k+2\}$.  If all terms vanish, the $\mu_i$
+lie in $\{k,k+1\}$ and add up to $8k$, so all equal $k$.  Otherwise $g_C=0$ and exactly one
+$\mu_i$ is $k-1$ or $k+2$; the other seven lie in $\{k,k+1\}$, which with $s=8k$ leaves only
+$k-1$, $k+1$ and six times $k$.  In all cases $\varepsilon=0$ and
+$s\le\sum_iu_i\le\sum_i\mu_i=s$, so $u_i=\mu_i$ for every $i$ because $u_i\le\mu_i$; the same
+holds for $u_i'$.
+
+(iii) Let $d=3$.  By (ii), $g_C=0$, $|\Sigma|=4$, four $\mu_i$ equal $2$ and four equal $1$,
+and $\sum_i\mu_i(\mu_i-1)=8=2(d_z-1)(d_w-1)-2g_C$.  Recall the genus formula behind
+Lemma~\ref{lem:mult}: $g_C=(d_z-1)(d_w-1)-\sum_{x}\delta_x(C)$, where $x$ runs over the singular
+points of $C$ and the $\delta$-invariant satisfies $\delta_x(C)\ge\mu_x(\mu_x-1)/2$ and
+$\delta_x(C)\ge1$.  As the inequality of Lemma~\ref{lem:mult} is an equality, $C$ is smooth
+outside the points $p_i$ and $\delta_{p_i}(C)=\mu_i(\mu_i-1)/2$.  The points of $\widetilde C$
+over $p_i$ are the branches of $C$ at $p_i$; there are at least $u_i$ and at most $\mu_i$ of
+them, so by (ii) there are exactly $\mu_i$, each of multiplicity one, and each of them is
+counted by $u_i$ and by $u_i'$: it lies outside $\Sigma$ and has $\alpha=\beta=1$.  At a point
+$p_i$ with $\mu_i=2$ the two branches are smooth, and $\delta_{p_i}(C)$ is their intersection
+multiplicity; as it is $1$, they are transversal, and $p_i$ is an ordinary node.
+
+Now consider the proof of Lemma~\ref{lem:ram} for $z$.  It shows that the fibre $z^{-1}(a_i)$
+contributes at least $\tfrac12(3-u_i-s_i)$ to the ramification of $z$, with equality exactly if
+every point of $\Sigma$ in the fibre has $\alpha=1$ and every other point of the fibre that is
+not counted by $u_i$ has $\alpha=2$; by the previous paragraph, the latter are the points that
+are neither in $\Sigma$ nor over $p_i$.  It also shows that
+$4=2d_z-2+2g_C\ge\tfrac12\bigl(24-\sum_iu_i-\sum_is_i\bigr)\ge\tfrac12(24-12-4)=4$.  So all these
+inequalities are equalities: $\sum_is_i=4$, $z$ is unramified outside the eight fibres, and
+the equality conditions hold in every fibre; in particular $3-u_i-s_i$ is even.  For $i\in D$
+we have $u_i=2$, so $s_i=1$.  As $\sum_{i\in D}s_i=4$, we get $s_i=0$ for $i\in S$, and since
+$u_i=1$ the fibre over $a_i$, $i\in S$, consists of the point $Q_i$ over $p_i$ and one point
+$R_i$ with $\alpha(R_i)=2$, which is not in $\Sigma$.  The argument for $w$ is the same.
+\end{proof}
+
+In (iii) the index $\infty$ may lie in $D$ or in $S$: a priori $C$ may have an ordinary node
+or a smooth point at $p_\infty=(\infty,\infty)$.  The proof of (iii) treats all $i\in I$ alike
+(with $a_\infty=\bar a_\infty=\infty$), and so does the proof of
+Proposition~\ref{prop:threethree} below, which therefore excludes both cases.
+
+The case $d=3$ is excluded by the following property of rational functions of degree three.
+We write $\overline{t}$ for complex conjugation on $\PP^1=\C\cup\{\infty\}$ and
+$\PP^1(\R)=\R\cup\{\infty\}$ for its fixed points.
+
+\begin{lemma}\label{lem:cubic}
+Let $\varphi\in\C(t)$ have degree three and four distinct ramification points (so that each of
+them is simple), and suppose that for every ramification point $R$ the fibre of $\varphi$
+through $R$ is $2R+Q$ with $Q\in\PP^1(\R)$.  Let $R$ be a ramification point with
+$R\notin\PP^1(\R)$.  Then the fibre of $\varphi$ through $\overline R$ is $\overline R+N+N'$
+with $N\ne N'$, $N,N'\ne\overline R$ and $\{\overline N,\overline{N'}\}=\{N,N'\}$.
+\end{lemma}
+
+\begin{proof}
+Let $2R+Q$ be the fibre through $R$; then $Q\ne R$, as $Q$ is real and $R$ is not.  Replacing
+$\varphi$ by $M\circ\varphi\circ h$ with $M\in\mathrm{PGL}_2(\C)$ and $h\in\mathrm{PGL}_2(\R)$
+changes neither the hypothesis nor the conclusion, since the fibres and the ramification points
+of $M\circ\varphi\circ h$ are the images under $h^{-1}$ of those of $\varphi$, and $h$ commutes
+with conjugation.  An element of $\mathrm{PGL}_2(\R)$ maps $Q$ to $\infty$, a real affine map,
+which fixes $\infty$, then maps the image of $R$ to $i$, and an element of $\mathrm{PGL}_2(\C)$
+maps $\varphi(R)$ to $\infty$.  So we may assume $Q=\infty$, $R=i$ and $\varphi(R)=\infty$.
+Then the fibre over $\infty$ is $2i+\infty$: $\varphi$ has a double pole at $i$, a simple pole at
+$\infty$ and no other pole, and after replacing $\varphi$ by an affine function of $\varphi$,
+\[
+\varphi(t)=t+\frac{A}{t-i}+\frac{B}{(t-i)^2},\qquad A,B\in\C,\ B\ne0 .
+\]
+Put $v=t-i$.  Then $\varphi(t)=c$ if and only if $v^3+(i-c)v^2+Av+B=0$, and
+$\varphi'(t)=0$ if and only if $v^3-Av-2B=0$.  Let $v_1,v_2,v_3$ be the roots of the last
+polynomial; they are not zero, as $B\ne0$, and the points $i+v_k$ are the ramification points
+other than $i$; by hypothesis they are distinct.  The fibre through $i+v_k$ is
+$2(i+v_k)+(i+\xi_k)$ with $\xi_k=-B/v_k^2$, because the product of the three roots of
+$v^3+(i-c)v^2+Av+B$ is $-B$.  By Vieta's formulas for $v^3-Av-2B$ (that is,
+$v_1+v_2+v_3=0$, $v_1v_2+v_1v_3+v_2v_3=-A$, $v_1v_2v_3=2B$) one checks the identity
+\[
+\textstyle\prod_k\bigl(\xi v_k^2+B\bigr)=B\bigl(4B\xi^3+A^2\xi^2+2AB\xi+B^2\bigr),
+\]
+so the roots of $4B\xi^3+A^2\xi^2+2AB\xi+B^2$, counted with multiplicity, are
+$\xi_1,\xi_2,\xi_3$.  (They are in fact distinct: from $v_k^3=Av_k+2B$ and $v_k^2=-B/\xi_k$ we
+get $v_k(B+A\xi_k)=-2B\xi_k\ne0$, so $v_k=-2B\xi_k/(B+A\xi_k)$ is determined by $\xi_k$.)  By
+hypothesis the numbers $Q_k=i+\xi_k$ are real.  Hence the monic polynomial
+$\frac1{4B}\bigl(4B(x-i)^3+A^2(x-i)^2+2AB(x-i)+B^2\bigr)=\prod_k(x-Q_k)$ has real
+coefficients.  With $\gamma=A^2/(4B)$ its coefficients are $\gamma-3i$, $-3-2i\gamma+A/2$ and
+$i-\gamma-iA/2+B/4$, so
+\[
+\im\gamma=3,\qquad \im A=4\re\gamma,\qquad \im B=2\re A+8 .
+\]
+Taking imaginary parts in $4\gamma B=A^2$ gives
+$4(\re\gamma\,\im B+3\re B)=2\re A\,\im A=8\re A\re\gamma$, hence $12\re B=-32\re\gamma$, that
+is $3\re B+2\im A=0$.
+
+Now $\overline R=-i$, that is $v=-2i$.  The fibre through $-i$ is the fibre over
+$c=\varphi(-i)=-i+iA/2-B/4$, and
+$v^3+(i-c)v^2+Av+B=(v+2i)\bigl(v^2-(c+i)v-iB/2\bigr)$.  So $N=i+v$ and $N'=i+v'$, where $v,v'$
+are the roots of the quadratic factor, and
+\[
+N+N'=c+3i=\tfrac i2A-\tfrac14B+2i,\qquad NN'=-2+ic-\tfrac i2B=-\tfrac12A-\tfrac{3i}4B-1 .
+\]
+By $\im B=2\re A+8$ and $3\re B+2\im A=0$ both numbers are real, so $\{N,N'\}$ is invariant
+under conjugation.  If $N=N'$, then $N$ is real, so $N\ne\overline R$, and $N$ is a ramification
+point whose fibre is $2N+\overline R$ with $\overline R\notin\PP^1(\R)$, contrary to the
+hypothesis.  If $N=\overline R=-i$, then $N'=\overline N=i$, but $\varphi(i)=\infty\ne c$; in
+the same way $N'\ne\overline R$.
+\end{proof}
+
+The hypothesis of Lemma~\ref{lem:cubic} can be satisfied.  Let $A=-12-4\sqrt3$,
+$B=-(16+8\sqrt3)\,i$ and $\rho=\sqrt{2\sqrt3}=1.8612\ldots$.  Then the ramification points
+are $i$, $(3+2\sqrt3)\,i$ and $\pm\rho-\sqrt3\,i$, the corresponding points $Q$ are $\infty$,
+$0$ and $\mp(1+\sqrt3)\rho/2=\mp2.5424\ldots$, and for $R=i$ one finds $c=-3i$ and
+$N,N'=\pm(2+\sqrt3)$.  The program \lean{code/seven\_anchors.py} checks these values in exact
+arithmetic.
+
+\begin{proposition}\label{prop:threethree}
+If $n=7$ and $g_Z\le1$, then $(d_z,d_w)\ne(3,3)$.
+\end{proposition}
+
+\begin{proof}
+Suppose $d_z=d_w=3$, and let $D$, $S$, $Q_i$, $R_i$ be as in Proposition~\ref{prop:seven}(iii).
+
+\emph{$C$ is real.}  Let $\iota(z,w)=(\bar w,\bar z)$.  This antiholomorphic involution of
+$\PP^1\times\PP^1$ exchanges the two rulings and fixes every $p_i$, $i\in I$; so $\iota(C)$ is
+an irreducible curve of bidegree $(3,3)$ with multiplicity $\mu_i$ at $p_i$.  If
+$\iota(C)\ne C$, then $18=C\cdot\iota(C)\ge\sum_i\mu_i^2=20$, which is absurd.  Hence
+$\iota(C)=C$, and $\iota$ induces an antiholomorphic involution $\tau$ of
+$\widetilde C\cong\PP^1$ with $\nu\circ\tau=\iota\circ\nu$.  For $i\in S$ the point $Q_i$ is the
+only point of $\widetilde C$ over $p_i$, so $\tau(Q_i)=Q_i$; an antiholomorphic involution of
+$\PP^1$ with a fixed point is complex conjugation in a suitable coordinate $t$.  In this
+coordinate $z$ and $w$ are rational functions of $t$ of degree three with
+$w(t)=\overline{z(\bar t)}$, and $Q_i\in\PP^1(\R)$ for $i\in S$.
+
+\emph{The ramification of $z$.}  By Proposition~\ref{prop:seven}(iii), $z$ has exactly the four
+ramification points $R_i$, $i\in S$, and the fibre through $R_i$ is $2R_i+Q_i$ with
+$Q_i\in\PP^1(\R)$.  No $R_j$ is real: if $R_j\in\PP^1(\R)$, then
+$w(R_j)=\overline{z(R_j)}=\bar a_j$, and $R_j\ne Q_j$ would be a second point over $p_j$.  Fix
+$j\in S$.  By Lemma~\ref{lem:cubic}, applied to $z$, the fibre of $z$ through $\overline{R_j}$
+is $\overline{R_j}+N+N'$ with $N\ne N'$ and $\{\overline N,\overline{N'}\}=\{N,N'\}$.  Let
+$b=z(\overline{R_j})$.  Then $w(N)=\overline{z(\overline N)}=\bar b$, as $\overline N\in\{N,N'\}$,
+and likewise $w(N')=\bar b$; so $\nu(N)=\nu(N')=(b,\bar b)$, and $C$ has two branches at this
+point.  By Proposition~\ref{prop:seven}(iii) it is $p_k$ for some $k\in D$, so $b=a_k$.  Now
+$w(R_j)=\overline{z(\overline{R_j})}=\bar a_k$, so $R_j$ lies in the fibre $w^{-1}(\bar a_k)$.
+By Proposition~\ref{prop:seven}(iii) for $w$, this fibre consists of the two points over $p_k$
+and one point of $\Sigma$.  But $R_j$ does not lie over $p_k$, because $z(R_j)=a_j\ne a_k$, and
+$R_j\notin\Sigma$.  This is a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:seven}
+Let $A$ be a set of seven points not on a line, and let $Z\subset X_A$ be an irreducible curve
+of geometric genus at most one.  Then either $\pi(Z)\subseteq\Gamma_\C$ for a line or
+circle $\Gamma\in\cG(A)$, or the closure $C$ of the projection of $Z$ to $\PP^1\times\PP^1$ has
+bidegree $(d,d)$ with $d\ge4$ and the properties listed in
+Proposition~\ref{prop:seven}\textup{(ii)}.
+\end{theorem}
+
+\begin{proof}
+Identify $X_A$ with $W_A$ by Lemma~\ref{lem:tri}.  By Lemma~\ref{lem:RH} case~\textup{(G)}
+holds, and by Propositions~\ref{prop:seven}(i) and~\ref{prop:threethree} either $d_z=d_w=1$ or
+$d_z=d_w\ge4$.  In the first case $z\colon\widetilde C\to\PP^1$ is an isomorphism and $C$ is the
+graph of the M\"obius transformation $w\circ z^{-1}$, and the proof of
+Theorem~\ref{thm:class}(a) applies from there on: Lemma~\ref{lem:mobius} needs only $n\ge7$,
+and Proposition~\ref{prop:real} holds for all $n$.  In the second case
+Proposition~\ref{prop:seven}(ii) applies.
+\end{proof}
+
+So for seven anchors not on a line the question of Section~\ref{sec:open} is reduced to curves
+of bidegree $(d,d)$ with $d\ge4$; we have neither excluded nor found such a curve.  For $d=4$
+Proposition~\ref{prop:seven}(ii) leaves three numerical types: $g_C=0$, $|\Sigma|=4$ and
+$\mu_i=2$ for all $i$; $g_C=0$, $|\Sigma|=4$ and multiplicities $3,1,2,\dots,2$; and $g_C=1$,
+$\Sigma=\emptyset$ and $\mu_i=2$ for all $i$.  For $d=5$ the argument of
+Proposition~\ref{prop:seven}(iii) shows that each of the eight fibres $z^{-1}(a_i)$ contains
+exactly one ramification point of $z$, which is a different situation from the one used in
+Proposition~\ref{prop:threethree}.  The reality argument works whenever
+$\sum_i\mu_i^2>2d^2$, that is for odd $d$ and for the second even type; for the types with all
+$\mu_i=d/2$ the curve $C$ need not be invariant under $\iota$.
+
+In the Lean package (module \lean{SevenAnchors}) the following parts of
+Proposition~\ref{prop:seven} are proved from the fields of \lean{FibreData} for $n=7$ and the
+inequality $4g_C+|\Sigma|\le4$ of Lemma~\ref{lem:RH}, which is not derived in Lean:
+part~(i) (\lean{FibreData.seven\_bidegree}); $\varepsilon=0$, $s=4d$ and
+$u_i=u_i'=\mu_i$ (\lean{FibreData.seven\_structure}); that every point over a point $p_i$ lies
+outside $\Sigma$ and has $\alpha=\beta=1$, for every $d\ge3$ (\lean{FibreData.seven\_branches});
+the
+multiplicities for odd $d$, with equality in Lemma~\ref{lem:mult}
+(\lean{FibreData.seven\_odd}, \lean{FibreData.three\_three\_mult}); and, for $d=3$, that the
+fibre of $z$ over $a_i$ contains exactly one point of $\Sigma$ if $\mu_i=2$, and no point of
+$\Sigma$ but a point $R_i$ with $\alpha(R_i)=2$ that is not over $p_i$ if $\mu_i=1$
+(\lean{FibreData.three\_three\_fibres}; \lean{FibreData.three\_three\_fibres\_w} is the same
+for $w$).  Not formalised: that these fibres consist of exactly the points listed in~(iii);
+the statements about the singularities of $C$ (smooth outside the points $p_i$, $i\in D$, with
+ordinary nodes there); the absence of ramification outside the eight fibres; and the two types
+for even $d$.  The hypotheses of these theorems can be satisfied with $d_z=d_w=3$: the package
+contains data of type \lean{FibreData}~$7$ with $d_z=d_w=3$, $g=0$ and $|\Sigma|=4$ that satisfy
+all fields (the data \lean{FibreData.threeThreeExample}, constructed by a reviewer
+instance; \lean{FibreData.threeThreeExample\_oddPts} proves $|\Sigma|=4$, and
+\lean{FibreData.threeThreeExample\_hyp} proves $4g+|\Sigma|\le4$ and $d_z=d_w=3$).  So the fields of \lean{FibreData} do not exclude bidegree
+$(3,3)$; Proposition~\ref{prop:threethree} needs the reality argument and
+Lemma~\ref{lem:cubic}.  The module \lean{CubicLemma} contains the polynomial identities of the
+proof of Lemma~\ref{lem:cubic} in the normal form, with $v=t-i$ called $u$ there: the
+factorisation of the fibres through the ramification points (\lean{Cubic.crit\_fibre}, with $A$
+and $B$ as variables), the displayed product identity (\lean{Cubic.third\_point\_poly}, with the
+roots $v_k$ as variables), the conditions $\im B=2\re A+8$ and $3\re B+2\im A=0$
+(\lean{Cubic.real\_third\_points}), and the factorisation of the fibre through $-i$ together with
+the reality of $N+N'$ and $NN'$ (\lean{Cubic.cubic\_lemma}, with the roots $v_k$ as variables).
+The function $\varphi$ does not occur in Lean.  Not formalised: the translation of $\varphi(t)=c$
+and $\varphi'(t)=0$ into these polynomials, the remark on distinctness, the reduction to the
+normal form, the last step of the proof of Lemma~\ref{lem:cubic} ($N\ne N'$, $N,N'\ne\bar R$, and
+the invariance of $\{N,N'\}$ under conjugation), Proposition~\ref{prop:threethree} and
+Theorem~\ref{thm:seven}.
 
 \section{Curves of genus at most one: anchors on a line}\label{sec:line}
 
@@ -859,6 +1528,11 @@ $\divi(dx\wedge du)=-6R_\infty+\sum_{i\in I}R_i$ and $\divi(r_i)=R_i-R_\infty$, 
 $\divi(\theta_0)=(n-5)R_\infty$, while $\divi(x),\divi(u)\ge-2R_\infty$.
 \end{proof}
 
+As in Section~\ref{sec:dist}, the condition $n\ge7$ is needed for the three forms.  A
+canonical divisor of $\overline X$ is $(n-5)R_\infty$, that is $\tfrac12(n-5)$ times the
+pull-back of a line; so $X_A$ is of general type for $n\ge6$, as is stated in
+\cite[Section~2]{P12}, and its canonical class is trivial for $n=5$.
+
 \begin{proposition}[Vojta, Pasten]\label{prop:line}
 Let $n\ge8$.  The irreducible curves of geometric genus at most one on $X_A$ are the $2^n$
 lines $\{(\varepsilon_i(t-\alpha_i))_i:t\in\C\}$, $\varepsilon\in\{\pm1\}^n$, which are the
@@ -894,21 +1568,45 @@ $|\Sigma|\le4$.
 \emph{Step 4: $C=Q$.}  On $Q$ we have $\ell_i=(x-\alpha_i)^2$, so the curves over $Q$ are the
 lines of the statement; they have genus zero.
 
-\emph{Step 5: $d\ge2$ and $C\ne Q$.}  For a branch $P\in\widetilde C$ let $m_P$ be its
+\emph{Step 5: $d\ge2$ and $C\ne Q$.}  We use the dual curve $C^*$, the closure in the dual
+plane of the set of tangent lines of $C$ at its smooth points.  For a branch
+$P\in\widetilde C$ let $m_P$ be its
 multiplicity, $T_P$ its tangent line and $m_P+c_P$ its intersection multiplicity with $T_P$,
-$c_P\ge1$; its intersection multiplicity with any other line through $\nu(P)$ is $m_P$.  The
-dual curve $C^*$ has degree $d^*=2d-2+2g_C-\sum_P(m_P-1)$ (project from a general point and
-apply the Riemann--Hurwitz formula), and its multiplicity at the point $L^*$ corresponding to
-a line $L$ is $\sum_{P:\,T_P=L}c_P$.  Indeed, in suitable affine coordinates and with a suitable
-local parameter $t$ the branch $P$ is $t\mapsto(t^m,t^{m+c}\varepsilon(t))$ with $m=m_P$,
-$c=c_P$, $\varepsilon(0)\ne0$, and $T_P$ is the line $y=0$.  For $g=(1,t^m,t^{m+c}\varepsilon)$
-the tangent line at the point with parameter $t\ne0$ has the coordinate vector
-$g\times g'=t^{m-1}g^*$ with $g^*=(t^{m+c}\eta_1,-t^{c}\eta_2,m)$ and
-$\eta_1(0)\eta_2(0)\ne0$.  So $g^*$ is a branch of $C^*$ of multiplicity $c$ centred at
-$T_P^*$.  Moreover $g^*\times(g^*)'=t^{-2(m-1)}\det(g,g',g'')\,g$, and the determinant is not
-identically zero because $C$ is not a line; so $g$ is recovered from $g^*$, the map
-$\widetilde C\to C^*$ is birational, and every branch of $C^*$ arises in this way.  The $n+1$
-points $L_i^*$ lie on the dual conic $Q^*$, and $C^*\ne Q^*$.  By B\'ezout's theorem
+$c_P\ge1$; its intersection multiplicity with any other line through $\nu(P)$ is $m_P$.  In
+suitable affine coordinates and with a suitable local parameter $t$ the branch $P$ is
+$t\mapsto(t^m,t^{m+c}\varepsilon(t))$ with $m=m_P$, $c=c_P$, $\varepsilon(0)\ne0$, and $T_P$ is
+the line $y=0$.  For $g=(1,t^m,t^{m+c}\varepsilon)$ the tangent line at the point with
+parameter $t\ne0$ has the coordinate vector $g\times g'=t^{m-1}g^*$ with
+$g^*=(t^{m+c}\eta_1,-t^{c}\eta_2,m)$ and $\eta_1(0)\eta_2(0)\ne0$.  So the map that sends a
+smooth point to its tangent line extends to a morphism $\gamma\colon\widetilde C\to C^*$,
+given near $P$ by $g^*$; it maps $P$ to the point $T_P^*=(0:0:1)$, and the parametrised
+arc $g^*$ has order $c$ there: in the affine coordinates centred at this point its
+components are $t^{m+c}\eta_1/m$ and $-t^{c}\eta_2/m$.  Moreover
+$g^*\times(g^*)'=t^{-2(m-1)}\det(g,g',g'')\,g$, and the determinant is not identically zero
+because $C$ is not a line and the characteristic is zero.  So for small $t\ne0$ the vector
+$(g^*)'$ is not a multiple of $g^*$, that is, the arc $g^*$ is immersed at the parameter $t$,
+and its tangent line there is the line of the dual plane that corresponds to the point of $C$
+with the same parameter.  As $\widetilde C$ is compact, it is covered by finitely many
+coordinate discs of this kind.  So there is a finite set $E\subset\widetilde C$ such that for
+every $P'\in\widetilde C\setminus E$ the arc of $\gamma$ at $P'$ is immersed and its tangent
+line is the line that corresponds to the point $\nu(P')$.  Now let $q$ be a smooth point of
+$C^*$ outside $\gamma(E)$.  For every $P'\in\gamma^{-1}(q)$ the tangent line of $C^*$ at $q$
+is then the line that corresponds to $\nu(P')$.  So $\nu$ is constant on $\gamma^{-1}(q)$; as
+$\nu$ is injective outside a finite set, $\gamma^{-1}(q)$ is a single point for all but
+finitely many $q$, and $\gamma$ is birational.  Hence $\gamma$ is the normalisation of $C^*$: the branches of
+$C^*$ are the images of the branches of $C$, the parametrisation $g^*$ of the branch
+$\gamma(P)$ is primitive, and this branch has multiplicity $c_P$.  Consequently the
+multiplicity of $C^*$ at the point $L^*$ corresponding to a line $L$ is
+$\sum_{P:\,T_P=L}c_P$.  The degree $d^*$ of $C^*$ is
+\[
+d^*=2d-2+2g_C-\sum_P(m_P-1).
+\]
+To see this, project $C$ from a general point $O$.  This is a map $\widetilde C\to\PP^1$ of
+degree $d$ whose ramification index at $P$ is $m_P$ if $O\notin T_P$ and $m_P+c_P$ otherwise;
+and $\sum_{P:\,O\in T_P}c_P$ is the intersection number $d^*$ of $C^*$ with the line $O^*$,
+because for general $O$ this line is tangent to no branch of $C^*$.  The formula is therefore
+the Riemann--Hurwitz formula.  The $n+1$ points $L_i^*$ lie on the dual conic $Q^*$, and
+$C^*\ne Q^*$.  By B\'ezout's theorem
 \[
 \sum_{i\in I}\ \sum_{P:\,T_P=L_i}c_P\ \le\ C^*\cdot Q^*=2d^* .
 \]
@@ -926,7 +1624,8 @@ Let $k\in\{0,1,2\}$ be the number of lines $L_i$ through $\nu(P)$, and write $m=
 $c=c_P$.  If none of them is $T_P$, then $\sum_i\iota_i(P)=km$ and $\omega(P)=2(m-1)\ge
 m-1\ge km/2-1$; if moreover $P\notin\Sigma$, then either $k=0$, or $m$ is even
 by~\eqref{eq:even} and $2(m-1)\ge m\ge km/2$.  If one of them is $T_P$, then $\sum_i\iota_i(P)=km+c$ and
-$2\omega(P)-\sum_i\iota_i(P)=(4-k)m+c-4\ge-1$, hence $\ge-2$; if moreover $P\notin\Sigma$,
+$2\omega(P)-\sum_i\iota_i(P)=(4-k)m+c-4\ge-1$, which is more than~\eqref{eq:lower} requires
+for $P\in\Sigma$; if moreover $P\notin\Sigma$,
 then for $k=1$ this number is $3m+c-4\ge0$, and for $k=2$ both $m$ and $m+c$ are even
 by~\eqref{eq:even}, so $m,c\ge2$ and the number is $2m+c-4\ge2$.  This
 proves~\eqref{eq:lower}.
@@ -968,25 +1667,85 @@ $\ell_{(1)},\ell_{(2)},\ell_{(3)}$, three linear functions of $x$ with different
 which one of them has odd order are these three zeros and the point at infinity.  As in
 Lemma~\ref{lem:RH}(i), with $k=3$ and four points of odd order, $Z$ has genus one, and $Z$ is
 not a line.  The reason is that the distances from a point of a circle to two points that are
-inverse in the circle have a constant ratio, here $6/\alpha$.
+inverse in the circle have a constant ratio, here $6/\alpha$.  A related phenomenon is known
+for square values of quadratic polynomials at consecutive integers: among the quadratic
+polynomials with integer coefficients that are not squares and whose values are symmetric
+about an axis, infinitely many take square values at $N$ consecutive integers if $N\le6$ or
+$N=8$, and none does if $N=7$ or $N\ge9$ (Gonz\'alez-Jim\'enez and Xarles~\cite{GJX};
+according to~\cite{GJX} the examples with eight values are due to Allison, and the case of
+seven values with an integral axis to Bremner).  Those results concern polynomials
+that need not be monic and do not contain the example above; we did not find it in the
+literature.
 \end{remark}
 
 \section{Points at rational distance: proofs}\label{sec:proofs}
 
+The results of this section depend on the preceding ones as follows.
+Lemma~\ref{lem:overGamma}, and with it Theorem~\ref{thm:uncond}(a) and the terms $C(4)$ in
+Theorem~\ref{thm:UL}, rests on Lemma~\ref{lem:RH}(i) and Proposition~\ref{prop:real}(iv), which hold
+for every number $n\ge2$ of anchors (the proposition uses the divisors computed in
+Lemma~\ref{lem:mobius}), on Lemma~\ref{lem:tri}, on the irreducibility of the distance surface
+and the fact that $\pi$ is finite and surjective (Section~\ref{sec:dist}), on Krull's
+principal ideal theorem, and on Lemma~\ref{lem:closure}, that is, on Faltings's theorem, for
+the finiteness, respectively on Lemma~\ref{lem:pieces} for the bound $C(4)$; it does not use
+Theorem~\ref{thm:class}, and in particular not the number eight.  Theorem~\ref{thm:class} is used for
+Theorem~\ref{thm:uncond}(b), and through it for Corollary~\ref{cor:two-uncond} as proved below
+(see, however, Remark~\ref{rem:direct}), for Theorems~\ref{thm:BL} and~\ref{thm:UL}, for
+Theorem~\ref{thm:eff} and for Proposition~\ref{prop:special}.  Theorems~\ref{thm:BL}(a),
+\ref{thm:UL} and~\ref{thm:eff} and Proposition~\ref{prop:special} use in addition that the
+distance surfaces are of general type (Propositions~\ref{prop:gt} and~\ref{prop:gtline}).
+
 \begin{lemma}\label{lem:G}
-If $A'\subseteq A$, then $\cG(A)\subseteq\cG(A')$.  If $|A|\ge8$, then $\cG(A)$ contains at
-most two lines and at most two circles.  If moreover $A$ is contained in a line $\Gamma_0$, then
-$\cG(A)=\{\Gamma_0\}$.
+If $A'\subseteq A$, then $\cG(A)\subseteq\cG(A')$.  Let $|A|\ge8$.  Then $\cG(A)$ has at most
+two elements.  More precisely, $\cG(A)$ contains at most one circle; and if it contains two
+lines, then these are perpendicular, $A$ is contained in their union, and $\cG(A)$ contains no
+circle.  If $A$ is contained in a line $\Gamma_0$, then $\cG(A)=\{\Gamma_0\}$.
 \end{lemma}
 
 \begin{proof}
-The first assertion is clear, so we may assume $|A|=8$.  A line of $\cG(A)$ contains at least
-four points of $A$, and two lines have at most one common point; three such lines would contain
-at least $4+3+2=9$ points of $A$.  A circle of $\cG(A)$ contains at least five points of $A$,
-and two circles have at most two common points; three such circles would contain at least
-$5+3+1=9$ points.  If $A\subset\Gamma_0$, every other line or circle contains at most two points
-of $A$.
+The first assertion is clear.  Let $|A|\ge8$.  For $\Gamma\in\cG(A)$ put
+$T_\Gamma=A\setminus\Gamma$.  For any $\Gamma_1,\Gamma_2\in\cG(A)$ we have
+\begin{equation}\label{eq:count}
+A\ \subseteq\ (A\cap\Gamma_1\cap\Gamma_2)\ \cup\ (T_{\Gamma_1}\cap\Gamma_2)\ \cup\ T_{\Gamma_2}.
+\end{equation}
+
+\emph{Two circles.}  Let $\Gamma_1\ne\Gamma_2$ be circles in $\cG(A)$.  Then
+$|\Gamma_1\cap\Gamma_2|\le2$ and $|T_{\Gamma_2}|\le3$.  The set $T_{\Gamma_1}$ is contained in
+$\{c,p,\sigma_{\Gamma_1}(p)\}$, where $c$ is the centre of $\Gamma_1$ and $p\ne c$.  These
+three points lie on a line through $c$, and a line meets the circle $\Gamma_2$ in at most two
+points; so $|T_{\Gamma_1}\cap\Gamma_2|\le2$.  By~\eqref{eq:count}, $|A|\le2+2+3=7$, a
+contradiction.  Hence $\cG(A)$ contains at most one circle.
+
+\emph{Two lines.}  Let $\Gamma_1\ne\Gamma_2$ be lines in $\cG(A)$.  Then
+$|\Gamma_1\cap\Gamma_2|\le1$ and $|T_{\Gamma_2}|\le4$, so $|T_{\Gamma_1}\cap\Gamma_2|\ge3$
+by~\eqref{eq:count}.  The set $T_{\Gamma_1}$ consists of points outside $\Gamma_1$ and is
+contained in $\{p,\sigma_{\Gamma_1}(p),q,\sigma_{\Gamma_1}(q)\}$; so any three of its points
+contain a pair $x$, $\sigma_{\Gamma_1}(x)$ with $x\ne\sigma_{\Gamma_1}(x)$.  Therefore
+$\Gamma_2$ is the line through $x$ and $\sigma_{\Gamma_1}(x)$, which is perpendicular to
+$\Gamma_1$.  Then $\sigma_{\Gamma_1}$ maps $\Gamma_2$ to itself; so a fourth point of
+$T_{\Gamma_1}$, being the mirror image of one of the three, lies on $\Gamma_2$ as well, and
+$A\subseteq\Gamma_1\cup\Gamma_2$.  A third line in $\cG(A)$ would be perpendicular to both
+$\Gamma_1$ and $\Gamma_2$, which is impossible.  A circle $\Gamma\in\cG(A)$ would meet
+$\Gamma_1\cup\Gamma_2$, hence $A$, in at most four points, while $|A\setminus\Gamma|\le3$.
+
+So $\cG(A)$ consists of at most one line and one circle, or of at most two lines.  Finally,
+if $A\subset\Gamma_0$, then every other line or circle contains at most two points of $A$,
+but a line or circle of $\cG(A)$ contains at least four.
 \end{proof}
+
+\begin{remark}\label{rem:Gsharp}
+The bound is attained.  For complex numbers $p,q$ of absolute value one that are not real,
+with $q\ne p,\bar p$, the set $\{p,\bar p,q,\bar q,1,0,2,\tfrac12\}$ is adapted to the real
+axis and to the unit circle; and $\{\pm1,\pm2,\pm i,\pm2i\}$ is adapted to both coordinate
+axes.  In revision~2 the lemma said ``at most two lines and at most two circles''.  The proofs
+of Theorem~\ref{thm:UL}(b) and~(c) below use only that $\cG(A)$ has at most four elements;
+with the present bound the same proofs give $C(8)+2C(4)$ in place of $C(8)+4C(4)$
+in~(b), and the condition $|A|>E+12$ in place of $|A|>E+24$ in~(c).  We have kept the
+statements of revision~2, which are weaker.  In the Lean package the lemma is the theorem
+\lean{adapted\_carrier\_le\_two} together with \lean{adapted\_circle\_unique},
+\lean{adapted\_two\_lines} and \lean{adapted\_of\_subset\_line}, and Lemma~\ref{lem:witness} is
+\lean{exists\_small\_not\_adapted}.
+\end{remark}
 
 \begin{lemma}\label{lem:witness}
 Let $A$ be finite, not contained in a line, and not adapted to the line or circle $\Gamma$.
@@ -1012,10 +1771,12 @@ $|\Gamma\cap B(F)|\le C(4)$.
 Identify $X_F$ with $W_F$ (Lemma~\ref{lem:tri}) and let $Y=\pi^{-1}(\Gamma_\C)\subset X_F$.  The
 equation of $\Gamma$ has the form $c_3(x^2+y^2)+c_1x+c_2y+c_0=0$, so $Y$ is the zero set in
 $\C^{|F|}$ of the polynomials of Lemma~\ref{lem:tri}(ii) and of
-$c_3(\xi^2+\upsilon^2)+c_1\xi+c_2\upsilon+c_0$, all of degree at most four.  The curve $\Gamma_\C$ is irreducible.  As $Y$ is
-defined in the irreducible surface $X_F$ by one equation, which does not vanish identically
-because $\pi$ is surjective, and as $\pi$ is finite, every irreducible
-component of $Y$ is a curve that $\pi$ maps onto $\Gamma_\C$; by
+$c_3(\xi^2+\upsilon^2)+c_1\xi+c_2\upsilon+c_0$, all of degree at most four.  The curve
+$\Gamma_\C$ is irreducible.  The set $Y$ is defined in the irreducible surface $X_F$ by one
+equation, which is neither identically zero nor without zeros on $X_F$, because $\pi$ is
+surjective.  By Krull's principal ideal theorem every irreducible component of $Y$ is a curve;
+as $\pi$ is finite, its image is an irreducible closed curve in $\Gamma_\C$, hence equal to
+$\Gamma_\C$.  By
 Proposition~\ref{prop:real}(iv) it has genus at least two.  The map $\delta_F$ sends
 $\Gamma\cap B(F)$ injectively into $Y\cap\Q^{|F|}$.  This set is finite by
 Lemma~\ref{lem:closure}.  If $|F|\le4$, Lemma~\ref{lem:pieces} with $N=|F|$ and $\sigma=4$
@@ -1028,10 +1789,13 @@ Lemma~\ref{lem:overGamma}, applied to $F=A$.
 
 (b) Let $S$ be the set of points of $V\cap B(A)$ outside the lines and circles of $\cG(A)$, and
 suppose that $S$ is infinite.  Choose $A'\subseteq A$ with eight points, not contained in a
-line if $A$ is not.  The set $\delta_{A'}(S)\subseteq X_{A'}\cap\Q^8$ is infinite.  It lies in
+line if $A$ is not.  The set $\delta_{A'}(S)\subseteq X_{A'}\cap\Q^8$ is infinite, because the
+fibres of $\delta_{A'}$ have at most two points (one point if $A'$ is not on a line).  It lies
+in
 a proper closed subset of $X_{A'}$: if $g$ is the polynomial defining $V$, then $g\circ\pi$
 vanishes on it when $A'$ is not on a line, and
-$G\circ\tau$ vanishes on it when $A'$ is on the line $y=0$, where
+$G\circ\tau$ vanishes on it when $A'$ is on a line, which after an isometry of the plane is
+the line $y=0$, where
 $G(x,x^2+y^2)=g(x,y)\,g(x,-y)$; these functions do not vanish identically on $X_{A'}$, because
 $\pi$ and $\tau$ are surjective.  So the Zariski closure of $\delta_{A'}(S)$ has a
 one-dimensional component $T_1$ containing $\delta_{A'}(P)$ for infinitely many $P\in S$, and
@@ -1052,8 +1816,8 @@ infinitely many points of $B$, and let $A_0\subseteq A$ be a set of eight points
 $B\subseteq B(A_0)$, Theorem~\ref{thm:uncond}(b) and Lemma~\ref{lem:G} give
 $\Gamma\in\cG(A_0)$ containing infinitely many points of $B$.
 
-We show that $A$ is adapted to $\Gamma$.  If $A$ is contained in a line $\Gamma_0$, we may
-choose $A_0$ on it, and then $\Gamma=\Gamma_0$ by Lemma~\ref{lem:G}.  Otherwise every finite
+We show that $A$ is adapted to $\Gamma$.  If $A$ is contained in a line $\Gamma_0$, then so
+is $A_0$, and $\Gamma=\Gamma_0$ by Lemma~\ref{lem:G}.  Otherwise every finite
 subset of $A$ is contained in a finite subset $A_1$ of $A$ not contained in a line, and
 $\Gamma\cap B(A_1)\supseteq\Gamma\cap B$ is infinite, so $A_1$ is adapted to $\Gamma$ by
 Theorem~\ref{thm:uncond}(a).
@@ -1064,13 +1828,45 @@ is adapted to $\Gamma$.  If $B$ is contained in a line, that line contains infin
 points of $\Gamma$, so it is $\Gamma$.
 \end{proof}
 
+\begin{remark}\label{rem:direct}
+Corollary~\ref{cor:two-uncond} does not need Theorem~\ref{thm:class}(a).  If $A$ is
+contained in a line, the proof above uses only Theorem~\ref{thm:class}(b), which is known.
+Suppose now that $A$ is not contained in a line.  Because $A$ is
+infinite, the anchors can be chosen in general position with respect to a given curve, as is
+done for rational distance sets in~\cite{SdZ}.  We sketch this.  Let $C\subset\PP^1\times\PP^1$ be an irreducible curve that contains the points
+$(\zeta,\bar\zeta)$ for infinitely many $\zeta\in B$; such a curve exists if infinitely many
+points of $B$ lie on the zero set of a non-zero polynomial, and it is not a fibre.  If $C$ has
+bidegree $(1,1)$, it is the graph of a M\"obius transformation $M$ with $M(\zeta)=\bar\zeta$
+for infinitely many $\zeta$; so $C=C_\Gamma$ for the line or circle $\Gamma$ through three of
+them (the proof of Proposition~\ref{prop:real}(i) applies to any three distinct points $\zeta$
+of $\Gamma$ with $M(\zeta)=\bar\zeta$), and Theorem~\ref{thm:uncond}(a) applies to $\Gamma$ and
+to the finite subsets of $A$ that are not contained in a line; so $A$ is adapted to $\Gamma$,
+and the statement for $B$ follows as in the last paragraph of the proof of the corollary.
+Otherwise $d_z+d_w\ge3$.  For
+all but finitely many $a\in A$ the value $a$ is not a branch value of $z$, the value $\bar a$
+is not a branch value of $w$, at most one point of $\widetilde C$ lies over $(a,\bar a)$, and
+no point of $z^{-1}(a)$ is a pole of $w$ and no point of $w^{-1}(\bar a)$ a pole of $z$.  For
+such $a$ the function $(z-a)(w-\bar a)$ has a simple zero at every point of
+$z^{-1}(a)\cup w^{-1}(\bar a)$ that does not lie over $(a,\bar a)$; there are at least
+$d_z+d_w-2\ge1$ such points, and a given point of $\widetilde C$ arises in this way from at
+most two anchors.  So for a finite set $F\subset A$ that contains ten such anchors and is not contained in a
+line we get $|\Sigma|\ge5$ (further anchors can only enlarge $\Sigma$), and every curve over
+$C$ in $W_F$ has genus at least two by Lemma~\ref{lem:RH}(i).  By Lemmas~\ref{lem:tri} and~\ref{lem:closure}, $C$ then contains
+$(\zeta,\bar\zeta)$ for only finitely many $\zeta\in B(F)\supseteq B$, a contradiction.  The
+classification is needed when the set of anchors is finite and given, as in
+Theorems~\ref{thm:uncond}(b), \ref{thm:BL}(a) and~\ref{thm:UL}.
+\end{remark}
+
 \begin{proof}[Proof of Theorem~\ref{thm:BL}]
 (a) Let $S$ be the set of points of $B(A)$ outside the lines and circles of $\cG(A)$, suppose
 that $S$ is infinite, and choose $A'$ as in the proof of Theorem~\ref{thm:uncond}(b).  Let $T$
-be the Zariski closure of $\delta_{A'}(S)$ in $X_{A'}$.  If $\dim T=2$, then $T=X_{A'}$ is
-defined over $\Q$ (Lemma~\ref{lem:closure}), is of general type
-(Propositions~\ref{prop:gt} and~\ref{prop:gtline}), and has a Zariski dense set of rational
-points, which contradicts \textup{(BL)}.  So $T$ has a one-dimensional component containing
+be the Zariski closure of $\delta_{A'}(S)$ in $X_{A'}$.  If $\dim T=2$, then $T=X_{A'}$,
+and by Lemma~\ref{lem:closure} the ideal of $X_{A'}$ is generated by polynomials with rational
+coefficients.  These polynomials define a geometrically integral affine surface $Y_0$ over
+$\Q$ with $Y_0(\C)=X_{A'}$, and $Y_0(\Q)=X_{A'}\cap\Q^8$ is Zariski dense in it.  The surface
+$Y_0$, or a projective closure of it, is of general type, because this is a property of the
+function field over $\C$ (Propositions~\ref{prop:gt} and~\ref{prop:gtline}).  This contradicts
+\textup{(BL)}.  So $T$ has a one-dimensional component containing
 $\delta_{A'}(P)$ for infinitely many $P\in S$, and the proof is completed as for
 Theorem~\ref{thm:uncond}(b).  The second assertion holds because $\cG(A)$ is empty under the
 stated condition.
@@ -1078,6 +1874,26 @@ stated condition.
 (b) Let $A_0\subseteq A$ have eight points.  By~(a) and Lemma~\ref{lem:G} some line or circle
 contains infinitely many points of $B$.  Now apply Corollary~\ref{cor:two-uncond}.
 \end{proof}
+
+\begin{remark}[The $abc$ conjecture in place of \textup{(BL)}]\label{rem:abc}
+Let $K\subset\R$ be a number field and $A\subset K^2$ a finite set of at least $47$ points
+that is not contained in a line.  Then $B(A)\subseteq K^2$ by Lemma~\ref{lem:tri}(i).  For
+$P=(x,y)\in B(A)$ the numbers $\alpha=x+iy$ and $\beta=x-iy$ lie in $L=K(i)$, and
+$(\alpha-a_j)(\beta-\bar a_j)=|P-P_j|^2$ is the square of a rational number, which is not zero
+unless $P=P_j$.  By \cite[Theorem~7.1]{P17}, applied over the field $L$ to the polynomials
+$X-a_j$ and $Y-\bar a_j$ for $47$ of the anchors, the $abc$ conjecture for $L$, in the form
+stated in~\cite{P17}, implies that there is a non-zero polynomial $P_0\in L[X,Y]$ with
+$P_0(\alpha,\beta)=0$ for all but finitely many $P\in B(A)$.  These points lie on the zero set
+of the non-zero real polynomial $Q\overline Q$, where $Q(X,Y)=P_0(X+iY,X-iY)$ and
+$\overline Q$ is obtained from $Q$ by conjugating the coefficients.  By
+Theorem~\ref{thm:uncond}(b), all but finitely many points of $B(A)$ therefore lie on the lines
+and circles of $\cG(A)$.  So for these sets $A$ the conclusion of Theorem~\ref{thm:BL}(a)
+holds under the $abc$ conjecture for $K(i)$ in place of \textup{(BL)}.  This combines
+\cite[Theorem~7.1]{P17} with Theorem~\ref{thm:uncond}(b) in the way in which
+\cite[Corollary~8.2]{P17} combines it with~\cite{SdZ}.  We have read the statement of
+\cite[Theorem~7.1]{P17} and its application in the proof of \cite[Theorem~8.1]{P17}; we have
+not checked its proof.
+\end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:UL}]
 (a) and the case $|A|=8$ of (b).  By Lemma~\ref{lem:tri}(ii), respectively by the quadrics of
@@ -1091,14 +1907,16 @@ most one $P$ if $A$ is not on a line (Lemma~\ref{lem:tri}), and for at most two 
 (b) Let $|A|\ge8$ and choose $A'\subseteq A$ with eight points, not on a line if $A$ is not.
 Then $B(A)\subseteq B(A')$.  If $A$ is on a line, $\cG(A')=\cG(A)$ by Lemma~\ref{lem:G}, and we
 are done.  Otherwise at most $C(8)$ points of $B(A)$ lie outside the lines and circles of
-$\cG(A')$, and for each of the at most four $\Gamma\in\cG(A')\setminus\cG(A)$ we have
+$\cG(A')$, and for each of the at most four $\Gamma\in\cG(A')\setminus\cG(A)$ (in fact at
+most two, by Lemma~\ref{lem:G}) we have
 $|\Gamma\cap B(A)|\le C(4)$ by Lemmas~\ref{lem:witness} and~\ref{lem:overGamma}.
 
 (c) The hypothesis $\UL(C)$ forces $C(\sigma)\ge\sigma$ for all $\sigma\ge1$: the set
 $\{1,\dots,\sigma\}\subset\C$ is the zero set of a polynomial of degree $\sigma$, and its
 irreducible closed subsets are points.  Hence $E\ge32$ and $|A|,|B|\ge8$.
 As $A\subseteq B(B)$, part~(b) and Lemma~\ref{lem:G} show that more than $24$
-points of $A$ lie on the at most four lines and circles of $\cG(B)$; so some
+points of $A$ lie on the at most four (in fact at most two) lines and circles of $\cG(B)$;
+so some
 $\Gamma'\in\cG(B)$ contains at least seven points of $A$.  As $B\subseteq B(A)$ and $|B|>E$,
 part~(b) shows that $\cG(A)$ is not empty.  Let $\Gamma\in\cG(A)$.  At most four points of $A$
 lie outside $\Gamma$, so at least three points of $A$ lie on $\Gamma\cap\Gamma'$.  Hence
@@ -1110,8 +1928,9 @@ $\Ack(23,9)\ge16\Ack(23,5)+45$; hence $E+24<3\Ack(23,9)$.
 \end{proof}
 
 In the Lean package the passage from the announced statement to the bounds $C(8)$ and $C(4)$ is
-formalised with the classification as a hypothesis; these are the last two theorems in the
-list of Section~\ref{sec:formal}.
+formalised with the classification as a hypothesis (the theorems \lean{eight\_anchors} and
+\lean{bound\_on\_curve\_of\_classification}, which are described in
+Section~\ref{sec:formal}).
 
 \section{The two sets on their common line or circle; examples}\label{sec:examples}
 
@@ -1182,9 +2001,14 @@ and $b\ne b'$.  So all distances between $A_D$ and $B_D$ are rational, and no tw
 $A_D$ and no two points of $B_D$ are at rational distance.  For $D=2$, the points
 $a=(\tfrac7{18},\tfrac{2\sqrt2}{9})$ and $b=(-\tfrac7{18},\tfrac{2\sqrt2}{9})$, from
 $(x,y)=(\tfrac23,\tfrac13)$ and $(p,q)=(\tfrac13,\tfrac23)$, have distance $\tfrac79$.
+The general assertions of this paragraph (the two sets are infinite and disjoint and lie on
+the circle, the distances between them are rational, and no two different points of the same
+set are at rational distance) are proved in Lean (Section~\ref{sec:formal}); the numerical
+instance is checked in \lean{verify.py}.
 
 By Theorem~\ref{thm:BL}(b) and Proposition~\ref{prop:ptolemy}, under \textup{(BL)} every pair
-of infinite sets with rational distances between them and without three collinear points has
+of infinite sets with rational distances between them, neither of which contains three
+collinear points, has
 this shape, up to at most three points of each set: a common circle and a squarefree $D$ such
 that all inner distances on the circle lie in $\Q\sqrt D$.
 \end{example}
@@ -1211,6 +2035,18 @@ $|s'|=|s^4-2N^2|/(2|sxt|)>1151/70>1$; so $|s|\ge1$ for infinitely many of these 
 The first new point is $\xi=\sqrt{1319901}/70$, with distances $\tfrac{1151}{70}$,
 $\tfrac{1201}{70}$, $\tfrac{1249}{70}$.
 
+The solutions of $x^2-s^2=24=t^2-x^2$ are the arithmetic progressions $s^2,x^2,t^2$ of three
+rational squares with common difference $24$; the progression $1,25,49$ is the example with
+which \cite[Section~3]{Co} begins.  Dividing by four gives the progressions with common
+difference $6$, which correspond to the rational right triangles of area~$6$
+\cite[Theorem~3.1]{Co}, and the progression just found becomes the one of
+\cite[Example~4.9]{Co}.  So the existence of infinitely many
+solutions is classical ($6$ is a congruent number); the formula above is the duplication on
+the corresponding elliptic curve.  What we add is the meaning of these solutions for
+Theorem~\ref{thm:uncond}(a).  That the set of the points $(\xi,0)$ obtained in this way is
+infinite and consists of points at rational distance from the three anchors is proved in Lean
+(Section~\ref{sec:formal}).
+
 The reason is that for anchors on a line $\Gamma_0$ the distance vector does not distinguish a
 point from its mirror image in $\Gamma_0$.  The curve over $\Gamma_\C$ in $W_A$ has genus five
 (Lemma~\ref{lem:RH} with $k=3$, $|\Sigma|=6$), but its image in $X_A$ is the curve
@@ -1230,8 +2066,8 @@ most four points of the curve have the same $\xi$.
 The points $(\xi,0)$ obtained in this way form, together with $A$, an infinite rational distance
 set with exactly four points outside a line.  Sets of this kind, two pairs of mirror images
 together with points of the line, are the construction of Huff~\cite{H} (see also
-Peeples~\cite{Pe}), which we know from~\cite{SdZ}; we only add the instance and the argument
-by Mazur's theorem.
+Peeples~\cite{Pe}), which we know from the accounts in the literature on rational distance
+sets \cite{SdZ,Lor,Sh}; we only add the instance and the argument by Mazur's theorem.
 \end{example}
 
 \begin{example}[A circle with its centre and two inverse points]\label{ex:centre}
@@ -1293,111 +2129,349 @@ rational~\cite{Sol}, and so is the complete bipartite graph with classes $A$ and
 
 The directory \lean{lean/} of the accompanying material contains a Lean~4 package
 \lean{CrossDist} (Lean~4.33.1; Mathlib at commit
-\hash{0df444a360eaa60ab8c1}{1dca51a86af692955474}).  It imports the three announced statements
-used in this note, unmodified, as a dependency pinned to the commit of the mirror~\cite{M}
-given in Section~\ref{ss:announced}; the statements occur only as hypotheses.  The package
-proves the following, without \lean{sorry} and without additional axioms.
+\hash{0df444a360eaa60ab8c1}{1dca51a86af692955474}).
 
+\emph{None of Theorems~\ref{thm:class}--\ref{thm:eff} and~\ref{thm:seven} is verified in
+Lean as stated.}  For
+Theorem~\ref{thm:class} the obstacle lies in the library and not in the length of the
+argument.  Its statement needs the geometric genus of a curve.  Its proof needs the
+Riemann--Hurwitz formula, the ramification of a Kummer extension at a place of a function
+field, and the genus formula for curves on $\PP^1\times\PP^1$ with the contribution of
+multiple points.  We searched Mathlib at the commit above for these notions (genus of a curve
+or of a function field, the theorems of Riemann--Roch and Riemann--Hurwitz, intersection
+multiplicities and B\'ezout's theorem for plane curves, canonical sheaves and Kodaira
+dimension, Faltings's theorem) and found none of them.  The package therefore verifies those
+parts of the proof that can be stated with the present library, and for the others it proves
+the deductions from explicitly listed hypotheses.  Table~\ref{tab:coverage} shows the
+coverage of the proof of Theorem~\ref{thm:class}(a); the accompanying file
+\lean{FORMALIZATION.md} contains the dependency graph, the Lean statements, the list of the
+missing theorems and a plan for formalising them.
+
+\begin{table}[!htbp]
+\caption{Formalisation coverage of the proof of Theorem~\ref{thm:class}(a).
+\textbf{K}: proved in Lean without hypotheses beyond those of the mathematical statement, and
+checked by the kernel.  \textbf{C}: the deduction is proved in Lean, from hypotheses that are
+stated explicitly and are not derived in Lean.  \textbf{N}: not formalised.}
+\label{tab:coverage}
+\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.04\textwidth}p{0.54\textwidth}@{}}
+\hline
+Step of the proof & & Lean declarations, or what is missing\\
+\hline
+1. The varieties $W_A$ and $X_A$; trilateration (Lemma~\ref{lem:tri}) & K &
+\lean{distSurface}, \lean{distSet}; \lean{eval\_polX\_polY}, \lean{mem\_distSet\_iff},
+\lean{distSet\_cutOut}, \lean{distVec\_injective} (these are in the module
+\lean{DistanceVariety}, which imports the announced statements; they do not use the
+statements, but \lean{distSet\_cutOut} is phrased with the definition \lean{CutOutInWeight}
+of the announced file)\\
+2. $W_A$ and $X_A$ are irreducible; $[K_A:\C(x,y)]=2^n$ (Section~\ref{sec:dist}) & K &
+\lean{surfIdeal\_isPrime}, \lean{vanishingIdeal\_distSurface},
+\lean{vanishingIdeal\_distSet\_isPrime}, \lean{surfIdeal\_existsUnique\_expansion},
+\lean{sqIndep\_sqDistPoly}, \lean{finrank\_intermediateField\_adjoin\_sqrt} (the degree $2^n$
+is the combination of the last two theorems, which is not stated as one theorem; that $X_A$
+is closed is proved only if three anchors are not collinear)\\
+3. Ramification of the cover $Z\to C$ (Lemma~\ref{lem:RH}) & N & needs places of function
+fields of curves and Kummer theory at a place; only the arithmetic step
+\lean{genus\_le\_one\_iff} is proved\\
+4. Riemann--Hurwitz formula & N & not in Mathlib\\
+5. Parity, ramification, multiplicities (Lemmas~\ref{lem:parity}--\ref{lem:mult}) & C &
+\lean{FibreData.parity\_z}, \lean{FibreData.ramification\_z}, \lean{FibreData.uZ\_le\_mu} and
+their analogues for $w$, from the fields of \lean{FibreData}; the two assertions of
+Lemma~\ref{lem:mult} about $\mu_i$ are themselves fields, that is, hypotheses\\
+6. Bidegree $(1,1)$ (Proposition~\ref{prop:bidegree}) & C &
+\lean{FibreData.bidegree\_one\_of\_le}\\
+7. Curves of bidegree $(1,1)$; Lemma~\ref{lem:mobius} & K & \lean{bidegreeOneOne\_zeroSet},
+\lean{three\_fixes\_of\_oddSet}, \lean{exists\_lineOrCircle\_of\_three\_fixes},
+\lean{moebius\_classification}\\
+8. Lines, circles, adapted sets (Proposition~\ref{prop:real}(i)--(iii) and the count
+in~(iv)) & K & \lean{oddSet\_toMob\_encard\_le\_four\_iff},
+\lean{six\_le\_oddSet\_toMob\_encard}, \lean{fixes\_toMob\_iff}, \lean{carrier\_of\_line},
+\lean{carrier\_of\_circle}, \lean{sigma\_line}\\
+9. Theorem~\ref{thm:class}(a) & N & cannot be stated without a definition of the genus\\
+10. Consequences & & see the text below\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Formalisation coverage of Section~\ref{ss:seven} (seven anchors, added in revision~3).
+The letters are those of Table~\ref{tab:coverage}.}
+\label{tab:coverage7}
+\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.04\textwidth}p{0.54\textwidth}@{}}
+\hline
+Step of the proof & & Lean declarations, or what is missing\\
+\hline
+1. Proposition~\ref{prop:seven}(i) & C & \lean{FibreData.seven\_bidegree}, from the fields of
+\lean{FibreData}~$7$ and the inequality $4g+|\Sigma|\le4$ of Lemma~\ref{lem:RH}; so are
+steps 2 and~4\\
+2. Proposition~\ref{prop:seven}(ii): $\varepsilon=0$, $s=4d$, $u_i=u_i'=\mu_i$; the
+multiplicities for odd $d$; and the statement of~(iii) on the points over the $p_i$, for every
+$d\ge3$ & C & \lean{FibreData.seven\_structure}, \lean{FibreData.seven\_odd},
+\lean{FibreData.seven\_branches}\\
+3. Proposition~\ref{prop:seven}(ii): the two types for even $d$ & N & not formalised\\
+4. Proposition~\ref{prop:seven}(iii): the multiplicities; the points of $\Sigma$ and the points
+$R_i$ in the fibres of $z$ and $w$ over the anchors and over $\infty$ & C & \lean{FibreData.three\_three\_mult},
+\lean{FibreData.three\_three\_fibres}, \lean{FibreData.three\_three\_fibres\_w}\\
+5. Proposition~\ref{prop:seven}(iii): that the fibres consist of exactly these points; the
+singularities of $C$; no ramification outside the eight fibres & N & the first is not stated in
+Lean; the others need $\delta$-invariants and the ramification outside the special fibres, which
+are not described by the fields of \lean{FibreData}\\
+6. Lemma~\ref{lem:cubic}: the polynomial identities in the normal form & K &
+\lean{Cubic.crit\_fibre}, \lean{Cubic.third\_point\_poly}, \lean{Cubic.real\_third\_points},
+\lean{Cubic.cubic\_lemma}\\
+7. Lemma~\ref{lem:cubic}: the translation of $\varphi(t)=c$ and $\varphi'(t)=0$ into these
+polynomials; the reduction to the normal form; the last step & N & not formalised\\
+8. Proposition~\ref{prop:threethree}, Theorem~\ref{thm:seven} & N & not formalised (intersection
+numbers on $\PP^1\times\PP^1$, the normalisation, antiholomorphic involutions)\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection*{Proved without hypotheses}
+The following modules import Mathlib only.  This is checked in three ways: a script checks
+the import graph; an audit file that imports only these modules fails to compile if any of
+the four announced statements is visible in it; and a program computes all constants on
+which the $531$ constants of the modules of this group depend ($58169$ constants) and verifies
+that none of them belongs to the announced files or to the modules of the second group.  (The
+group also contains \lean{CurveCombinatorics} and \lean{SevenAnchors}, whose theorems have the
+hypotheses described in the next subsection, and \lean{Roadmap}.)  All their
+theorems depend only on the axioms \lean{propext}, \lean{Classical.choice}
+and \lean{Quot.sound}.
 \begin{itemize}
-\item \lean{rational\_cover}: the component \lean{Lang} of the announced statement at $k=\C$,
-$K=\Q$ (Proposition~\ref{prop:announced}).
-\item \lean{distSet\_cutOut}, \lean{mem\_distSet\_iff}: Lemma~\ref{lem:tri}(i),(ii), the
-equations of degree at most $4$ of the distance variety.
-\item \lean{distVec\_injective}: Lemma~\ref{lem:tri}(iii).
-\item \lean{curveSet\_cutOut}, \lean{mem\_curveSet\_iff}: the equations of degree at most $4$
-used in Lemma~\ref{lem:overGamma}.
-\item \lean{cover\_of\_ratDistPoints}, \lean{cover\_on\_curve}: the covers used for
-Theorem~\ref{thm:UL} and Lemma~\ref{lem:overGamma}.
-\item \lean{exceptional\_le}: the counting principle (if each of at most $L$ pieces either
-contains only points of a given set or contains at most $m$ points, then at most $Lm$ points lie
-outside that set).
-\item \lean{degree\_le\_two}, \lean{no\_degree\_two}: the numerical steps of
-Proposition~\ref{prop:bidegree}.
-\item \lean{no\_curve\_collinear}: the numerical step of Proposition~\ref{prop:line}.
-\item \lean{eight\_anchors}: for eight anchors, three of which are not collinear, the announced
-statement together with \lean{hclass} implies the bound $\Ack(23,9)$ of
-Theorem~\ref{thm:UL}(a).
-\item \lean{bound\_on\_curve\_of\_classification}: under the same assumption on the anchors,
-the announced statement together with \lean{hclass} implies the bound of
-Lemma~\ref{lem:overGamma} on a line or circle.
+\item \emph{Multiquadratic extensions} (\lean{Multiquadratic}).  Let $K$ be a field in which
+$2\ne0$ and $f_1,\dots,f_n\in K$ such that no product over a non-empty subset is a square
+(\lean{SqIndep}).  If $\rho_i^2=f_i$ in an extension field, then the $2^n$ products
+$\prod_{i\in S}\rho_i$ are linearly independent over $K$
+(\lean{linearIndependent\_sqrt\_monomials}), and $K(\rho_1,\dots,\rho_n)$ has degree $2^n$
+(\lean{finrank\_intermediateField\_adjoin\_sqrt}).
+\item \emph{The distance surface} (\lean{SqDistIndep}, \lean{DistanceIdeal}).  For points
+$(u_i,v_i)\in\C^2$ such that the numbers $u_i+iv_i$ are pairwise different, the polynomials
+$f_i=(x-u_i)^2+(y-v_i)^2$ satisfy \lean{SqIndep} in $\C(x,y)$ (\lean{sqIndep\_sqDistPoly}); the
+ideal generated by the $r_i^2-f_i$ in $\C[x,y,r_1,\dots,r_n]$ is prime
+(\lean{surfIdeal\_isPrime}) and is the ideal of all polynomials vanishing on $W_A$
+(\lean{vanishingIdeal\_distSurface}); every polynomial has a unique expansion
+$\sum_Sc_S\prod_{i\in S}r_i$ with $c_S\in\C[x,y]$ modulo this ideal
+(\lean{surfIdeal\_existsUnique\_expansion}); and the ideal of $X_A$ is prime
+(\lean{vanishingIdeal\_distSet\_isPrime}; for distinct real points
+\lean{vanishingIdeal\_distSet\_isPrime\_of\_real}).  Thus $W_A$ is an irreducible affine
+variety whose coordinate ring is free of rank $2^n$ over $\C[x,y]$, and the Zariski closure of
+$X_A$ is irreducible; that $X_A$ itself is closed is proved when three anchors are not
+collinear (\lean{mem\_distSet\_iff}).  That $K_A$ has degree $2^n$ follows from
+\lean{sqIndep\_sqDistPoly} and \lean{finrank\_intermediateField\_adjoin\_sqrt}; this
+combination is not stated as a theorem.  That $W_A$ has dimension two is not formalised.
+\item \emph{M\"obius transformations} (\lean{Moebius}, \lean{RealCircles},
+\lean{MoebiusCount}, \lean{Links}).  A line or circle is given by an equation
+$c_3|\zeta|^2+2\re(\overline B\zeta)+c_0=0$ with real $c_3,c_0$ and $c_3c_0<|B|^2$
+(\lean{LineOrCircle}); its point set, the map $\sigma_\Gamma$, the transformation $M_\Gamma$
+and the notion ``adapted'' are defined as in the note, and it is proved that the point sets are
+exactly the lines and the circles of positive radius and that $\sigma_\Gamma$ is the reflection,
+respectively the inversion (\lean{exists\_line}, \lean{carrier\_of\_line},
+\lean{exists\_circle}, \lean{carrier\_of\_circle}, \lean{sigma\_line}).  For a M\"obius
+transformation $M$ the set $\Sigma$ is defined as the set of points of $\PP^1$ at which one of
+the rational functions $(z-a_i)(M(z)-\bar a_i)$ has odd order (\lean{oddSet}); that these are
+the functions $f_i$ on the graph of $M$ is \lean{eval\_numF\_div\_eval\_denF}, and that the
+zero set in $\C^2$ of a polynomial $pzw+qz+rw+s$ with $ps-qr\ne0$, that is, of an irreducible
+polynomial of bidegree $(1,1)$, is such a graph is \lean{bidegreeOneOne\_zeroSet}.  The main theorem is \lean{moebius\_classification}
+(Lemma~\ref{lem:mobius} and Proposition~\ref{prop:real}): for $n\ge7$ distinct $a_i$,
+$|\Sigma|\le4$ if and only if $M=M_\Gamma$ for some $\Gamma$ to which $\{a_i\}$ is adapted;
+moreover $|\Sigma|\ge6$ for $M_\Gamma$ if $\{a_i\}$ is not adapted to $\Gamma$
+(\lean{six\_le\_oddSet\_toMob\_encard}).  The anchors are arbitrary distinct complex numbers
+here.
+\item \emph{Adapted sets} (\lean{AdaptedCount}, \lean{AdaptedWitness}).
+Lemma~\ref{lem:G} (\lean{adapted\_carrier\_le\_two}, \lean{adapted\_circle\_unique},
+\lean{adapted\_two\_lines}, \lean{adapted\_of\_subset\_line}, \lean{Adapted.mono}) and
+Lemma~\ref{lem:witness} (\lean{exists\_small\_not\_adapted}).
+\item \emph{Examples} (\lean{CircleExample}, \lean{CollinearExample}).  For every squarefree
+integer $D\ge2$ the sets $A_D$, $B_D$ of Example~\ref{ex:circle} are infinite and disjoint,
+lie on the circle of radius $\tfrac12$, have rational distances between them, and no two
+different points of the same set are at rational distance.  The set of points $(\xi,0)$ at
+rational distance from $(0,1)$, $(0,5)$, $(0,7)$ is infinite (Example~\ref{ex:collinear}).
+\item \emph{Counting} (\lean{Counting}, \lean{Links}).  The numerical steps of
+Propositions~\ref{prop:bidegree} and~\ref{prop:line} (\lean{degree\_le\_two},
+\lean{no\_degree\_two}, \lean{no\_curve\_collinear}), the counting principle
+\lean{exceptional\_le}, and the arithmetic of Lemma~\ref{lem:RH}(i)
+(\lean{genus\_le\_one\_iff}).
+\item \emph{Rational functions of degree three} (\lean{CubicLemma}, added in revision~3).  The
+polynomial identities of the proof of Lemma~\ref{lem:cubic} in the normal form
+$\varphi(t)=t+A/(t-i)+B/(t-i)^2$: the fibres through the ramification points
+(\lean{Cubic.crit\_fibre}), the product identity of the proof (\lean{Cubic.third\_point\_poly}),
+the two conditions on $A$ and $B$ that follow from the reality of the points $Q$
+(\lean{Cubic.real\_third\_points}), and the factorisation of the fibre through $-i$ together with
+the reality of $N+N'$ and $NN'$ (\lean{Cubic.cubic\_lemma}).  The function $\varphi$ itself, the
+translation of $\varphi(t)=c$ and $\varphi'(t)=0$ into these polynomials, and the last step of
+the proof are not formalised.
 \end{itemize}
 
-\noindent In the last two theorems \lean{hclass} is an explicit hypothesis stating what
-Sections~\ref{sec:hyp}--\ref{sec:line} prove by conventional means: an irreducible closed
-subset of the distance variety that does not dominate a variety of general type in the sense of
-the announced file, and that contains the distance vectors of two different points of $B(A)$,
-contains distance vectors only of points of the lines and circles of $\cG(A)$ (respectively,
-for a line or circle to which the anchors are not adapted: contains at most one distance
-vector).
-
-The file \lean{CrossDist/Effective.lean}, added in revision~2, proves in addition, for
-Section~\ref{sec:effective}:
+\subsection*{Proved from explicit hypotheses}
 \begin{itemize}
-\item \lean{bounded\_finite}, \lean{sievePoly\_ne\_zero}, \lean{sievePoly\_vanishes\_iff}:
-for a given number of variables and a given $e$ there are only finitely many non-zero
-polynomials of size at most $e$, and their product is a non-zero polynomial that vanishes at
-a point with coordinates in a field exactly if alternative~(1) of \textup{(GO)} holds for
-this point (Remark~\ref{rem:sieve}).
-\item \lean{general\_over\_rational}: \textup{(GO)} follows from the announced statement
-\lean{BombieriLangHypersurface.Statement}, through its component \lean{GeneralOver}.  The
-hypotheses and the conclusion of this Lean theorem are those of \textup{(GO)}, in the terms
-of the announced file.  There are two variants: \lean{general\_over\_rational\_int}, for
-points with coprime integer coordinates and with the height written out, and
-\lean{rational\_point\_alternative}, with the product in alternative~(1).
-\item \lean{mordell\_rational}: \textup{(MP)}, with the hypothesis \lean{HasLargeHeight} of
-the announced file in place of the hypothesis on the genus, follows from the announced
-statement \lean{MordellPlaneCurves.Statement}; \lean{mordell\_rational\_explicit} is the
-same with the heights written out.
-\item \lean{pointHeight\_smul}, \lean{pointHeight\_of\_coprime}, \lean{height\_rat}: the
-formulas for the heights at the beginning of Section~\ref{ss:two}.  These three statements
-are lemmas of Mathlib, restated.
-\end{itemize}
-\noindent In these theorems the hypotheses of the announced statements (a projective variety
-with \lean{IsGeneralType}, a polynomial with \lean{HasLargeHeight}) remain hypotheses; they are
-not verified for the distance surface in Lean.
+\item \emph{The curve $C$} (\lean{CurveCombinatorics}).  The structure \lean{FibreData}~$n$
+consists of a finite set of points with the values of $z$ and $w$ at them (a point $a_i$,
+the point $\infty$, or no special value), the orders $\alpha$ and $\beta$, the numbers
+$d_z$, $d_w$, $g$ and $\mu_i$, and the following properties as fields: the orders are
+positive; $d_z\ge1$ and $d_w\ge1$ (case~\textup{(G)}); every special fibre of $z$ has $d_z$ points counted with $\alpha$, and similarly for
+$w$; the Riemann--Hurwitz inequality $\sum(\alpha-1)\le2d_z-2+2g$ over the points of the
+special fibres, and similarly for $w$; at most $\mu_i$ points lie over $p_i$; and
+$\sum_i\mu_i(\mu_i-1)\le2(d_z-1)(d_w-1)-2g$.  For a curve $C$ as in Section~\ref{sec:curves}
+these properties hold by the definition of the degree of a map, the Riemann--Hurwitz formula
+and Lemma~\ref{lem:mult}; this is not formalised, and no object of type \lean{FibreData} is
+constructed from a curve.  From these fields alone the package proves
+Lemmas~\ref{lem:parity} and~\ref{lem:ram}, the inequality $\mu_i\ge\max(u_i,u_i')$, and
+Proposition~\ref{prop:bidegree}: if $4g+|\Sigma|\le4$ and $n\ge8$, then $d_z=d_w=1$
+(\lean{FibreData.bidegree\_one\_of\_le}; \lean{FibreData.bidegree\_one} for $n=8$ and
+\lean{FibreData.restrict} for the passage to eight anchors).  The hypothesis is satisfiable
+(\lean{FibreData.lineExample}, the data of a line with eight anchors on it), so the theorem is
+not vacuous.  For seven anchors (\lean{SevenAnchors}, added in revision~3) the package proves
+from the same fields and the same inequality $4g+|\Sigma|\le4$, for $n=7$, the parts of
+Proposition~\ref{prop:seven} marked C in Table~\ref{tab:coverage7}.  Their hypotheses can be
+satisfied with $d_z=d_w=3$ (\lean{FibreData.threeThreeExample}, with
+\lean{FibreData.threeThreeExample\_hyp}; constructed by a reviewer instance), so these theorems
+are not vacuous for $d=3$, and the fields alone do not exclude bidegree $(3,3)$.  Whether they
+can be satisfied with $d_z=d_w\ge4$ is not examined in Lean.
+\item \emph{The announced statements} (\lean{Instantiate}, \lean{DistanceVariety},
+\lean{Reduction}, \lean{Effective}, \lean{SpecialSet}).  These modules import four of the
+announced files, unmodified, as a dependency pinned to the commit of the mirror~\cite{M}
+given in Section~\ref{ss:announced}.  The announced statements occur only as hypotheses of
+theorems.  The declarations \lean{statement} of the imported files, whose proofs are
+\lean{sorry}, are not used, and a program checks that none of them occurs among the constants
+on which the package depends.  Since revision~3 each theorem assumes only the component of
+the announced statement that it uses: \lean{Lang} for \lean{UniformBombieriLang},
+\lean{GeneralOver} for \lean{BombieriLangHypersurface} and
+\lean{ProjectiveHeights.Special} for \lean{BombieriLangHeights}; that these are components of the announced statements is proved
+in \lean{lang\_of\_statement}, \lean{generalOver\_of\_statement} and
+\lean{special\_of\_statement}.  The statement on plane curves is used whole.  The theorems
+are: \lean{rational\_cover} (Proposition~\ref{prop:announced});
+\lean{cover\_of\_ratDistPoints}, \lean{cover\_on\_curve}, \lean{curveSet\_cutOut},
+\lean{mem\_curveSet\_iff} (the covers and equations used for Theorem~\ref{thm:UL} and
+Lemma~\ref{lem:overGamma}); \lean{eight\_anchors} and
+\lean{bound\_on\_curve\_of\_classification} (the bound $\Ack(23,9)$ of
+Theorem~\ref{thm:UL}(a) and, for at most four anchors, the bound $\Ack(23,5)$ of
+Lemma~\ref{lem:overGamma}, from the component \lean{Lang} together with an explicit
+hypothesis \lean{hclass}); for Section~\ref{sec:effective}, \lean{bounded\_finite},
+\lean{sievePoly\_ne\_zero}, \lean{sievePoly\_vanishes\_iff}, \lean{general\_over\_rational}
+with its variants \lean{general\_over\_rational\_int} and
+\lean{rational\_point\_alternative}, \lean{mordell\_rational},
+\lean{mordell\_rational\_explicit}, the height formulas \lean{pointHeight\_smul},
+\lean{pointHeight\_of\_coprime}, \lean{height\_rat}, and \lean{special\_rational}, which is
+the passage from \lean{Special} to \textup{(SP)}.
 
-\emph{Not formalised:} the comparison of the hand-made notions of the announced file with the
-classical ones (Lemma~\ref{lem:translation}); general type of the distance surfaces
-(Propositions~\ref{prop:gt}, \ref{prop:gtline}); the classification of curves of genus at most
-one (Theorem~\ref{thm:class}); Faltings's theorem and its use; Lemmas~\ref{lem:G}
-and~\ref{lem:witness}; the case of anchors on a line (the package assumes three anchors that are
-not collinear); the passage from eight anchors to more anchors; the two-set arguments;
-Proposition~\ref{prop:ptolemy}; in Section~\ref{sec:effective}:
-Lemma~\ref{lem:translation2}, the hypotheses of \textup{(GO)} for the variety
+The theorems \lean{eight\_anchors} and \lean{bound\_on\_curve\_of\_classification} are
+schemata and must not be read as Theorem~\ref{thm:UL} or Lemma~\ref{lem:overGamma}.  In
+\lean{eight\_anchors} the exceptional set is an arbitrary set $G$ of points of the plane, and
+the hypothesis \lean{hclass} says: if an irreducible closed subset of the distance variety
+does not dominate a variety of general type in the sense of the announced file and contains
+the distance vectors of two different points of $B(A)$, then these points lie in $G$.  The
+conclusion is that at most $\Ack(23,9)$ points of $B(A)$ lie outside $G$.  For $G=\R^2$ the
+hypothesis and the conclusion are trivial.  For $G$ the union of the lines and circles of
+$\cG(A)$ the hypothesis follows from Theorem~\ref{thm:class}(a), Proposition~\ref{prop:gt}
+and Lemma~\ref{lem:translation}, none of which is formalised.  The anchors of
+\lean{eight\_anchors} are eight pairs of real numbers of which three are not collinear; they
+are not assumed to be distinct.  In \lean{bound\_on\_curve\_of\_classification} the curve is
+given by an equation $c_3(x^2+y^2)+c_1x+c_2y+c_0=0$ with arbitrary real coefficients, and the
+hypothesis says that an irreducible closed subset of the part of the distance variety over
+this curve that does not dominate a variety of general type contains the distance vector of
+at most one point of $B(A)$.  The hypotheses of the other announced statements (a projective
+variety with \lean{IsGeneralType}, a polynomial with \lean{HasLargeHeight}) remain
+hypotheses; they are not verified for the distance surface in Lean.  The conclusion of
+\lean{special\_rational} is the alternative of \textup{(SP)}; the geometric argument of
+Proposition~\ref{prop:special} is not formalised.
+\end{itemize}
+
+\subsection*{Not formalised}
+Lemma~\ref{lem:closure} and every use of Faltings's theorem; the comparison of the notions of
+the announced files with the classical ones (Lemmas~\ref{lem:translation}
+and~\ref{lem:translation2}); general type of the distance surfaces
+(Propositions~\ref{prop:gt} and~\ref{prop:gtline}); Lemma~\ref{lem:RH}, the derivation of the
+fields of \lean{FibreData} from a curve (the degree of a fibre, the Riemann--Hurwitz formula,
+Lemma~\ref{lem:mult}), and therefore Theorem~\ref{thm:class}(a); all of
+Section~\ref{sec:line} except the final inequality; Lemma~\ref{lem:overGamma} and
+Theorems~\ref{thm:uncond}--\ref{thm:UL} (the reductions above assume three anchors that are not
+collinear and the hypothesis \lean{hclass}); Proposition~\ref{prop:ptolemy}; in
+Section~\ref{sec:effective}: the hypotheses of \textup{(GO)} for the variety
 $\widehat W_A$ in Proposition~\ref{prop:cover} (that $I_A$ is a homogeneous prime ideal, that
 the function field of the file is $K_A^0$, the algebraic independence of $x$ and $y$, the size
 condition, general type, and that the points considered are points in the sense of the file),
-Lemma~\ref{lem:oncurve} and the algorithm.  In particular none of
-Theorems~\ref{thm:class}--\ref{thm:eff} is machine-verified as stated.
+Lemma~\ref{lem:oncurve} and the algorithm, and the proof of Proposition~\ref{prop:special}
+beyond the passage from \lean{Special} to \textup{(SP)}; in Section~\ref{ss:seven}, the steps
+marked N in Table~\ref{tab:coverage7}.  A first target for a complete formal proof would
+be the case of rational curves, which can be stated without the genus: if $z,w\in\C(t)$ are
+not both constant and all $(z-a_i)(w-\bar a_i)$, $1\le i\le n$, $n\ge8$, are squares in
+$\C(t)$, then $w=M_\Gamma(z)$ for a line or circle $\Gamma$ to which $\{a_i\}$ is adapted.
+This statement is written down in Lean as a proposition, without proof
+(\lean{Roadmap.RationalCurveTarget}, in a module that contains this definition and, apart
+from an automatically generated auxiliary proof that $\C$ is an integral domain, no theorem);
+nothing in the package depends on it.
 
-\emph{Checks performed} (logs in \lean{lean/logs/}): \lean{lake build} of the package in a
-fresh directory with the pinned dependencies (Mathlib itself was not recompiled; its cached
-build was used); \lean{\#print axioms} for every theorem listed, showing only
-\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; a replay of the compiled modules
-with \lean{leanchecker}; a scan of the sources for \lean{sorry}, \lean{axiom},
-\lean{native\_decide} and similar constructs.  The only occurrences of \lean{sorry} in the build
-are those in the three imported files: each of them ends with a declaration \lean{statement}
-whose proof is \lean{sorry}.  No theorem of the package depends on these declarations.
+\subsection*{Checks performed}
+The script \lean{lean/verify.sh} performs the following checks and stops with an error if one
+of them fails; its output for revision~3 is in \lean{lean/logs/}.
+\begin{enumerate}
+\item The sources are scanned for \lean{sorry}, \lean{axiom}, \lean{native\_decide},
+\lean{unsafe}, \lean{implemented\_by}, \lean{opaque}, macros, syntax extensions and similar
+constructs; \lean{set\_option}, notations, attributes and instances are allowed only in five
+listed lines.  This is a search in the text and proves nothing by itself.
+\item The import graph is checked: the modules of the first group import Mathlib and each
+other only.
+\item Every dependency is compared with the revision recorded in \lean{lake-manifest.json},
+and the four announced files with the git objects of the pinned commit.
+\item \lean{lake build} compiles the four announced files and the $22$ modules of the
+package.  Mathlib and the other libraries are \emph{not} recompiled: their compiled files
+are those of an existing checkout at the pinned revisions, which were obtained there from
+the Mathlib cache.
+\item \lean{\#print axioms} is run for the public declarations, in two files whose output can
+be read, and the output is checked by a program.
+\item A program enumerates all $604$ constants declared in the modules of the package ($480$
+theorems, $115$ definitions, $9$ others) and computes everything on which they depend
+($65265$ constants).  It verifies that the only axioms in this set are \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}, that \lean{sorryAx} does not occur, and that
+none of the four declarations \lean{statement} occurs.
+\item All $65265$ constants are checked again by the kernel, starting from an empty
+environment (\lean{Lean.Environment.replay}).  This covers the declarations of Mathlib that
+the package uses, whose compiled files were not rebuilt.
+\item Each compiled module of the package is replayed with \lean{leanchecker}, one process
+for each module.
+\end{enumerate}
+For the published log the package was copied to a fresh directory, the announced files were
+cloned from the mirror at the pinned commit, and the script was run there.  No checker
+implemented independently of Lean, such as \lean{lean4lean} or \lean{nanoda}, was run; none
+was installed on the machine used.  \lean{native\_decide} is not used.  The only occurrences
+of \lean{sorry} in the build are those in the four imported files: each of them ends with a
+declaration \lean{statement} whose proof is \lean{sorry}.
+
+The script of revisions~1 and~2 did not stop when the replay with \lean{leanchecker} failed,
+and printed its final line in every case.  One of the reviewers of revision~3 found this in
+the script, and a run on the extended package, in which the replay of one module failed when
+all modules were replayed in one process, confirmed it.  The script was rewritten.  The logs
+of revisions~1 and~2, which are kept, do show a successful replay of the modules of that
+time.
 
 The program \lean{code/verify.py} (Python standard library, exact rational arithmetic) checks:
 the identity~\eqref{eq:f} and the trilateration formulas; Lemma~\ref{lem:mobius} and
 Proposition~\ref{prop:real}(ii),(iii) on random examples; the examples of
 Section~\ref{sec:examples}; small cases of the numerical inequalities, the case distinction
 for~\eqref{eq:lower}, the identities of Remark~\ref{rem:seven} and the counting in
-Lemma~\ref{lem:G}; the polynomial $H$ in the proof of Proposition~\ref{prop:cover} and its
-size.  Its output is in
-\lean{logs/verify.log}.
+Lemma~\ref{lem:G}, including the examples of Remark~\ref{rem:Gsharp}; the polynomial $H$ in
+the proof of Proposition~\ref{prop:cover} and its size.  Its output is in
+\lean{logs/verify.log}.  The program \lean{code/seven\_anchors.py} (added in revision~3; exact
+arithmetic) checks the numerical part of Proposition~\ref{prop:seven}(i),(ii) for
+$d_z,d_w\le12$ and the example after Lemma~\ref{lem:cubic}; its output is in
+\lean{logs/seven\_anchors.log}.
 
 \section{Remarks and open questions}\label{sec:open}
 
 \begin{enumerate}
-\item \emph{Fewer anchors.}  For $5\le n\le7$ anchors not on a line the surface $X_A$ is of
-general type (Proposition~\ref{prop:gt}), and for $n=7$ the curves of bidegree $(1,1)$ of genus
-at most one are still those over the lines and circles of $\cG(A)$ (Lemma~\ref{lem:mobius},
-Proposition~\ref{prop:real}).  We do not know whether there are other curves of genus at most
-one for $n\le7$.  For $n=7$ the inequalities of Lemmas~\ref{lem:ram} and~\ref{lem:mult} no
-longer bound the bidegree.  Theorem~\ref{thm:uncond}(a) holds for every number of anchors.  For anchors on a line the
-number eight in Theorem~\ref{thm:class}(b) cannot be lowered (Remark~\ref{rem:seven}).
+\item \emph{Fewer anchors.}  For $4\le n\le7$ anchors not on a line the surface $X_A$ is of
+general type (Section~\ref{sec:dist}).  For $n=7$, Theorem~\ref{thm:seven} (added in
+revision~3) reduces the question whether Theorem~\ref{thm:class}(a) still holds to curves $C$ of
+bidegree $(d,d)$ with $d\ge4$ and the multiplicities of Proposition~\ref{prop:seven}(ii); the
+inequalities of Lemmas~\ref{lem:ram} and~\ref{lem:mult} alone allow every $d\ge3$.  We know
+neither an example of such a curve nor a proof that there is none.  The first open case is
+$d=4$, with the three numerical types listed after the proof of Theorem~\ref{thm:seven}; for
+the types in which all $\mu_i$ equal $d/2$ the reality argument of
+Proposition~\ref{prop:threethree} is not available.  This is the most natural question left
+open by Theorem~\ref{thm:class}(a).  We have not examined $n\le6$.
+Theorem~\ref{thm:uncond}(a) holds for every number of anchors.  For anchors on a line the number
+eight in Theorem~\ref{thm:class}(b) cannot be lowered (Remark~\ref{rem:seven}).
 \item \emph{Is $\cG(A)$ the right exceptional set?}  A line or circle of $\cG(A)$ carries
 curves of genus at most one, but these need not have infinitely many rational points.
 Examples~\ref{ex:line} and~\ref{ex:centre} show that each kind of exceptional
@@ -1415,6 +2489,13 @@ a field of degree at most eight.  We have not written this out.
 $E>2\,\Ack(23,9)$ for the announced constants.  Whether a common line or circle is forced for sets of moderate size is a
 question about the true number of points on the distance surfaces, to which this note
 contributes nothing.
+\item \emph{Formalisation.}  A formal proof of Theorem~\ref{thm:class}(a) requires, in this
+order: a definition of the genus of the function field of a curve over $\C$, with the degree
+of a divisor of a function; the Riemann--Hurwitz formula; the ramification of quadratic
+extensions at a place; and the genus inequality of Lemma~\ref{lem:mult} for curves on
+$\PP^1\times\PP^1$.  With these, the fields of \lean{FibreData} can be derived for an actual
+curve, and the theorems of the package give the classification.  The case of rational curves
+(Section~\ref{sec:formal}) avoids the first item.
 \end{enumerate}
 
 \section{An effective statement (added in revision~2)}\label{sec:effective}
@@ -1424,7 +2505,9 @@ lines and circles of $\cG(A)$, and Theorem~\ref{thm:UL} bounds their number; but
 theorems give no way of finding the points.  In this section we
 deduce Theorem~\ref{thm:eff} from two further statements of the collection~\cite{A}.  As before,
 \emph{we do not know whether these statements are true, and nothing here is evidence for them.}
-We use two files of the mirror~\cite{M} at the commit given in Section~\ref{ss:announced}:
+A third statement, which gives an explicit height bound directly, is treated in
+Section~\ref{ss:special}.  For Theorem~\ref{thm:eff} we use two files of the mirror~\cite{M} at
+the commit given in Section~\ref{ss:announced}:
 \begin{itemize}
 \item \lean{Statements/BombieriLangHypersurface.lean}, with git blob\\
 \hash{fdfc967e57bb341f1f19}{bf530ffecdceb515ab1d};
@@ -1666,10 +2749,13 @@ such a component would be a line $X=u_0$ with $u_0\in\overline{\Q}$, and $\psi$,
 irreducible over $\Q$, would be a constant multiple of the minimal polynomial of $u_0$ in the
 variable $X$.  In particular $\psi(u,Y)\ne0$ for every $u\in\Q$.  Let $J$ be the ideal of
 $\Q[x,y,r_1,\dots,r_n]$ generated by $\psi$ and the polynomials $r_i^2-f_i$.  Its zero set
-$\pi^{-1}(\Psi)\subset W_A$ is a curve, because $\pi$ is finite and surjective; for the same
-reason every irreducible component of $\pi^{-1}(\Psi)$ is mapped onto an irreducible component
-of $\Psi$, so that $x$ is not constant on any irreducible component of $\pi^{-1}(\Psi)$.  The
-procedure has four steps.
+$\pi^{-1}(\Psi)$ is defined in the irreducible surface $W_A$ by the single equation
+$\psi\circ\pi=0$, and the function $\psi\circ\pi$ is neither identically zero nor without
+zeros on $W_A$, because $\pi$ is surjective and $\psi$ is not constant.  By Krull's principal
+ideal theorem every irreducible component of $\pi^{-1}(\Psi)$ is a curve.  Its image under the
+finite map $\pi$ is an irreducible closed curve contained in $\Psi$, hence an irreducible
+component of $\Psi$.  So $x$ is not constant on any irreducible component of
+$\pi^{-1}(\Psi)$.  The procedure has four steps.
 
 \emph{Step A.}  Compute the minimal prime ideals $\mathfrak p_j$ of $J$.  Let $W_j$ be the zero
 set of $\mathfrak p_j$; it is a curve that is irreducible over $\Q$, and a union of irreducible
@@ -1730,8 +2816,12 @@ not change when its algebraically closed field of constants is extended, here fr
 $\overline{\Q}$ to $\C$.  So the hypothesis of \textup{(MP)} holds for $G_j$, and \textup{(MP)}
 gives $h(u)\le\kappa_j\le\log N_j$.  So $P$ is in the output.
 
-Every step is a standard task of computational algebra over $\Q$, for which algorithms are
-described, for example, in~\cite{BW}: the minimal primes of an ideal (Step~A); the degree
+Every step is a standard task of computational algebra over $\Q$.  Algorithms for the
+primary decomposition of polynomial ideals over $\Q$, which give the minimal primes of an
+ideal, are due to Gianni, Trager and Zacharias~\cite{GTZ}; see also~\cite{BW}.  We quote these
+sources for the existence of the algorithms; we have not read~\cite{GTZ} and know of~\cite{BW}
+only the table of contents, so this step of the proof rests on the literature as commonly
+cited and was not checked by us.  The tasks are: the minimal primes of an ideal (Step~A); the degree
 $[\Q(W_j):\Q(x)]$ and the elimination of variables (Step~B, where $\lambda_j$ generates
 $\Q(W_j)$ together with $x$ exactly if the degree of $G_j$ in $Y$ equals $[\Q(W_j):\Q(x)]$,
 and the search for the integers $c_0,\dots,c_n$ ends because suitable ones exist); the
@@ -1772,9 +2862,11 @@ Step~2.  \qed
 
 \begin{remark}\label{rem:effective}
 (1) The algorithm serves only to show that the set is computable.  Already the list of Step~2
-has at least $2^{\Ack(19,16)}$ elements.  We did not derive an explicit bound for the heights of
+has at least $2^{\Ack(19,16)}$ elements.  From \textup{(GO)} and \textup{(MP)} we did not
+derive an explicit bound for the heights of
 the points of $B(A)$ outside the lines and circles of $\cG(A)$: this would need bounds for the
-degrees and heights of the polynomials $G_j$ in terms of $\psi$ and $A$.
+degrees and heights of the polynomials $G_j$ in terms of $\psi$ and $A$.  Under another
+statement of the collection such a bound is immediate (Proposition~\ref{prop:special}).
 
 (2) Theorem~\ref{thm:eff} says nothing about the points of $B(A)$ on a line or circle of
 $\cG(A)$.  They correspond to rational points of curves of genus at most one, and to decide
@@ -1790,6 +2882,130 @@ there.  It cannot be applied to the components of the curve $\Pi_e=0$ themselves
 lines, for example; in Lemma~\ref{lem:oncurve} it is applied to plane models of the curves that
 lie above these components on the distance surface, whose genus is controlled by
 Theorem~\ref{thm:class}.
+\end{remark}
+
+\subsection{A height bound from a third statement (added in revision~3)}\label{ss:special}
+The file \lean{Statements/BombieriLangHeights.lean} of the mirror~\cite{M}, at the same commit
+(git blob \hash{47c221f568fb9807ffc9}{7f68a4d59bfcc3c6f4ca}), contains a statement
+\lean{Arithmetic.ProjectiveHeights.Special}, a component of the announced statement
+\lean{BombieriLangHeights.Statement}; we call it \lean{Special}.  (The file has a second
+component whose name ends in the same word, \lean{Arithmetic.LogarithmicHeights.Special}; we
+do not use it.)
+It concerns the points of projective space over number fields: a point either has bounded
+height, or it lies on a subvariety of positive dimension that is not of general type and
+that satisfies all equations of small size satisfied by the point.  Read over the field
+$\Q$ it says the following.  As before, \emph{we do not know whether it is true.}
+
+\smallskip\noindent\textup{(SP)}\quad
+\emph{Let $g\ge M\ge0$ be integers and $\mathbf{y}=(y_0,\dots,y_M)\in\Q^{M+1}$ with $y_0=1$.
+Then at least one of the following holds:
+\begin{enumerate}
+\item[\textup{(1)}] $h(y_0:\dots:y_M)\le\Ack(21,g+6)$;
+\item[\textup{(2)}] there are a field $K$ of characteristic zero, an integer $d\ge1$ and
+elements $\xi_0=1,\xi_1,\dots,\xi_M$ of $K$ that generate $K$ as a field over $\Q$, such that
+$d$ of the $\xi_j$ form a transcendence basis of $K$ over $\Q$, every polynomial with integer
+coefficients that vanishes at $\xi=(\xi_0,\dots,\xi_M)$ vanishes at $\mathbf{y}$, every
+polynomial with integer coefficients of size at most $g$ that vanishes at $\mathbf{y}$
+vanishes at $\xi$, and \lean{IsGeneralType} $\Q$ $K$ $d$ does not hold.
+\end{enumerate}}
+
+\smallskip\noindent
+Here polynomials are polynomials in $M+1$ variables, size is as in Section~\ref{ss:two}, and
+\lean{IsGeneralType} is defined in this file by the same text as in the file of
+\textup{(GO)}.  The file states \lean{Special} for points with coordinates in an arbitrary
+number field $F$, with the bound $\Ack(21,g+[F:\Q]+5)\cdot(1+\log|\mathrm{disc}(F)|)$ in~(1).
+In~(2) it provides in addition a bound for the size of equations that the $\xi_j$ satisfy
+over the transcendence basis, and a basis of the derivations of $K$ over $\Q$ that is dual to
+the transcendence basis; we do not use these.  That \lean{Special} implies \textup{(SP)} is
+the Lean theorem \lean{CrossDist.special\_rational} (Section~\ref{sec:formal}).
+
+\begin{proposition}[conditional on \textup{(SP)}]\label{prop:special}
+Assume \textup{(SP)}.  Let $A\subset\Q^2$ be a set of $n\ge8$ points that is not contained in
+a line, and let $g\ge g(A)$.  Then for every point $(x,y,r)$ of $W_A$ with rational
+coordinates,
+\[
+h(1:x:y:r_1:\dots:r_n)\le\Ack(21,g+6)
+\]
+or $(x,y)$ lies on a line or circle of $\cG(A)$.  In particular every point $P\in B(A)$ that
+lies on no line or circle of $\cG(A)$ satisfies $h(1:P:\delta_A(P))\le\Ack(21,g(A)+6)$, and
+there are only finitely many such points.
+\end{proposition}
+
+\begin{proof}
+Let $(x,y,r)\in W_A\cap\Q^{n+2}$, and apply \textup{(SP)} with $M=n+2\le g$ to
+$\mathbf{y}=(1,x,y,r_1,\dots,r_n)$.  Suppose that~(2) holds, with $K$, $d$ and $\xi$.  The
+polynomials
+\[
+H_i=q_i^2Y_{i+2}^2-(q_iY_1-p_i)^2-(q_iY_2-p_i')^2\qquad(1\le i\le n)
+\]
+in the variables $Y_0,\dots,Y_M$ have integer coefficients and vanish at $\mathbf{y}$.  They
+have size at most $g$, as in the proof of Proposition~\ref{prop:cover}: the degree is two and
+$\|H_i\|=s_i\le2^g$.  So they vanish at $\xi$, that is, $\xi_{i+2}^2=f_i(\xi_1,\xi_2)$ for all
+$i$.  Let $\mathfrak p$ be the kernel of the homomorphism $\Q[x,y,r_1,\dots,r_n]\to K$ that
+maps $x$, $y$, $r_i$ to $\xi_1$, $\xi_2$, $\xi_{i+2}$.  It is a prime ideal that contains the
+polynomials $r_i^2-f_i$, and the field of fractions of $\Q[x,y,r]/\mathfrak p$ is $K$,
+because $\xi_0=1$ and the $\xi_j$ generate $K$.  So $\Q[x,y,r]/\mathfrak p$ is a quotient of
+the domain $R_A^0$ of Section~\ref{ss:cover}, which has dimension two, and the transcendence
+degree $d$ of $K$ over $\Q$ is $1$ or $2$.
+
+If $d=2$, then $\mathfrak p$ is the ideal generated by the $r_i^2-f_i$, and $K$ is isomorphic
+over $\Q$ to $K_A^0$.  But \lean{IsGeneralType} $\Q$ $K_A^0$ $2$ holds, by the proof of
+Proposition~\ref{prop:cover}, and this property is invariant under isomorphisms of field
+extensions; this contradicts~(2).
+
+So $d=1$.  Let $V\subset W_A$ be the zero set of $\mathfrak p$, an irreducible curve over
+$\Q$ with function field $K$.  It contains the point $(x,y,r)$: a polynomial in
+$\mathfrak p$, multiplied by a suitable integer, has integer coefficients and vanishes at
+$\xi$, hence at $\mathbf{y}$.  Let $k'$ be the algebraic closure of $\Q$ in $K$, a number
+field, and let $\mathcal Y$ be the smooth projective curve over $\Q$ with function field
+$K$.  It is a smooth, geometrically integral curve over $k'$; let $\gamma$ be its genus.
+We have $\Omega_{\mathcal Y/\Q}=\Omega_{\mathcal Y/k'}$, because $k'$ is a finite separable
+extension of $\Q$.  If $\gamma\ge2$, this sheaf has two sections $\omega_0,\omega_1$ that are
+linearly independent over $k'$.  Their ratio does not lie in $k'$, so it is transcendental
+over $\Q$, and \lean{IsGeneralType} $\Q$ $K$ $1$ holds by
+Lemma~\ref{lem:translation2}(i), applied to $\mathcal Y$ over $\Q$ with $m=1$.  This
+contradicts~(2); so $\gamma\le1$.  Over $\C$ the curve $V$ decomposes into $[k':\Q]$
+irreducible curves, one for each embedding of $k'$ into $\C$; their function fields are
+obtained from $K$ by the corresponding extensions of the field of constants, and they have
+genus $\gamma\le1$.  One of these curves, $Z$, contains the point $(x,y,r)$.  By
+Lemma~\ref{lem:tri} and Theorem~\ref{thm:class}(a) there is $\Gamma\in\cG(A)$ with
+$\pi(Z)\subseteq\Gamma_\C$.  Hence $(x,y)\in\Gamma_\C\cap\R^2=\Gamma$.
+
+Thus~(1) holds whenever $(x,y)$ lies on no line or circle of $\cG(A)$.  For $P\in B(A)$ the
+point $(P,\delta_A(P))$ is a point of $W_A$ with rational coordinates, as in
+Proposition~\ref{prop:cover}.  The set of these points is finite, because $\PP^{n+2}(\Q)$
+has only finitely many points of bounded height.
+\end{proof}
+
+\begin{remark}\label{rem:special}
+(1) Under \textup{(SP)} the conclusion of Theorem~\ref{thm:eff} is obtained by a search: list
+the points $(1:x:y:r_1:\dots:r_n)$ with $(x,y,r)\in W_A$ of height at most
+$\Ack(21,g(A)+6)$, as in Step~1 of the proof of Theorem~\ref{thm:eff}, and discard those for
+which $(x,y)$ lies on a line or circle of $\cG(A)$.  This uses neither \textup{(GO)} nor
+\textup{(MP)}, and none of the algorithms of computational algebra that are quoted in
+Lemma~\ref{lem:oncurve}.  The bound is a value of the Ackermann function and has no
+practical meaning.
+
+(2) The proof uses Theorem~\ref{thm:class}(a) in the same way as the proof of
+Theorem~\ref{thm:UL}(a): the hypothesis provides a subvariety that is not of general type,
+and the classification identifies it.  (In the proof of Theorem~\ref{thm:BL}(a) the
+hypothesis only excludes that the points are dense, and the curves of genus at most one come
+from Faltings's theorem through Lemma~\ref{lem:closure}.)  The anchors must be rational and
+not collinear, so that the points of $B(A)$ have rational coordinates.
+
+(3) \textup{(SP)}, \textup{(GO)}, \textup{(MP)} and the statement of
+Section~\ref{ss:announced} belong to four different files of the same announcement.  We have
+not examined the logical relations between them.  A public repository~\cite{CGH} contains a
+Lean file with a theorem which says that the announced statement
+\lean{BombieriLangHeights.Statement} implies the component \lean{GeneralOver} of the other
+file with the same function, that is, the statement from which \textup{(GO)} is derived.  We
+have read the statement of that theorem; we have not compiled the file and have not checked
+its proof.  If it is right, \textup{(GO)} and \textup{(SP)} follow from one announced
+statement.
+
+(4) This section was added after the second round of reviews of revision~3.  Only the
+passage from \lean{Special} to \textup{(SP)} is checked in Lean; the proposition is a
+conventional proof that depends on Theorem~\ref{thm:class}(a).
 \end{remark}
 
 \subsection*{Use of AI}
@@ -1822,13 +3038,76 @@ clashes of notation, and one hypothesis of the Lean theorem for \textup{(GO)} th
 \textup{(GO)} does not have.  These points were corrected, and \textup{(GO)} is now stated
 literally in Lean, by a theorem that the second referee proposed; the changes made after the
 reports were not read by a referee again.
-No human has verified the proofs.
-The operator did not contribute mathematical content and is not responsible for errors.
+Revision~3 (9~December 2026) was produced by the same system in a continuation of that
+session, on the instruction of the operator to subject revision~2 to an adversarial audit, to
+re-examine its novelty, and to formalise as much of it as possible.  The proofs were
+reconstructed by the main agent.  Three AI instances with separate contexts acted as
+reviewers, one for Sections~\ref{sec:dist}--\ref{sec:line}, one for
+Sections~\ref{sec:hyp}, \ref{sec:proofs}, \ref{sec:examples} and~\ref{sec:effective}, and one
+for the Lean package; they were given the statements and the sources and were not told the
+results of earlier reviews.  Further instances searched the literature, read sources, and
+wrote Lean proofs of statements that the main agent had formulated; every such proof was
+compiled and its axioms were listed by the main agent.  The correction of the account
+of~\cite{P17} is due to one of the literature searches and was then checked by the main agent
+against the text of~\cite{P17}.  The sharp form of Lemma~\ref{lem:G} was worked out by the
+main agent after a reviewer had observed that the lemma of revision~2 was not sharp.  After
+these corrections the revised note and the extended Lean package were reviewed by four new
+instances: three with the same division of the material, and a fourth one who compared
+Section~\ref{ss:prior} with the sources.  They found no error in the statement or the proof
+of a theorem, proposition or lemma.  They found a remark that claimed too much
+(Remark~\ref{rem:direct}), inaccurate descriptions of sources, the defect of the verification
+script described in Section~\ref{sec:formal}, an incomplete list of the hypotheses of one
+Lean theorem, and smaller points; these were corrected.  In parallel a further literature
+search found the preprints~\cite{He1,He2,He3,He4,Gei,Pri}.  The main agent then read
+\cite{He1,He2,He3,He4} and Section~6 of~\cite{Gei}, and looked through~\cite{Pri}.
+Proposition~\ref{prop:special} was found and written by the main agent after that second
+round.  For a third round three new instances were started: one for the passages changed after
+the second round, among them Section~\ref{ss:special}; one for the account of the sources in
+Section~\ref{ss:prior}; and one for the final Lean package.  Only the first one delivered a
+report; what it found, and what was done, is listed in the accompanying file \lean{AUDIT.md}.
+The other two, and a fourth instance started later for the passages changed after the first
+report, stopped with an error of the service (a usage limit of the model) before they reported
+anything.  So, until the continuation described next, the final account of prior work, the
+final Lean package, and the changes made after the third round were checked by the main agent
+only.  At that point the session was
+continued with another model (below).  Section~\ref{ss:seven} was written in this continuation,
+on 9~December 2026.  It was reviewed by one new instance with a separate context, which was given
+the subsection and the lemmas it uses, but not the conclusions of the main agent; it found no
+error and pointed out a gap in the presentation of the proof of Lemma~\ref{lem:cubic} and
+smaller points, which were corrected.  A second new instance compared the Lean modules
+\lean{SevenAnchors} and \lean{CubicLemma} with the text.  It found no error in the mathematics,
+one wrong sentence (the text did not mention that these theorems also assume the inequality
+$4g_C+|\Sigma|\le4$ of Lemma~\ref{lem:RH}) and several inexact descriptions of what is
+formalised, all of which were corrected; it also constructed the data
+\lean{FibreData.threeThreeExample}, which were added to the package.  A third new instance
+compared the abstract and the account of prior work in Section~\ref{ss:prior} with the local
+copies of the sources.  It found one error: the statement that \textup{(BL)} implies that $B(A)$
+is not Zariski dense had been attributed to the literature for four or more rational anchors,
+without the hypothesis that they do not lie on a line, and it is false for four anchors on a
+line (its example is now in Section~\ref{ss:prior}); it also found twelve inexact descriptions
+of sources.  All were corrected.  A fourth new instance then checked the corrected passages,
+the descriptions of the Lean modules and this account against the sources and the Lean files.
+It found no mathematical error; it found that the hypothesis that the anchors do not lie on a
+line was missing in the same way in the two sentences on the $abc$ conjecture, and five smaller
+inaccuracies, all of which were corrected.  The corrections made after this last review were
+checked by the main agent only.  The model was Claude
+Fable~5.2 for revisions~1 and~2 and for revision~3 up to the corrections after the third round,
+and Claude Opus~5.5 from then on; the reviewers in the continuation were instances of Claude
+Opus~5.5.
+The task of the continuation, set by the operator, asked to examine bidegree $(3,3)$ first and
+suggested its expected numerical shape (genus zero, four marked points of multiplicity two, four
+of multiplicity one, four branch points of the multiquadratic cover), which
+Proposition~\ref{prop:seven}(iii) confirms.  No human has verified the proofs.
+The operator did not contribute mathematical content beyond the task descriptions and is not
+responsible for errors.
 
 \begin{thebibliography}{99}
 
 \bibitem{A} L.~Alp\"oge, announcement and archive \texttt{statements\_only.tar.gz} of $41$ Lean
 files, December 2026.  Cited after~\cite{D} and~\cite{M}; not consulted.
+
+\bibitem{AL} L.~Alp\"oge and B.~Lawrence, \emph{Conditional algorithmic Mordell}, preprint,
+arXiv:2408.11653.  Only the abstract was consulted.
 
 \bibitem{ABT} K.~Ascher, L.~Braune and A.~Turchet, \emph{The Erd\H{o}s--Ulam problem, Lang's
 conjecture and uniformity}, Bull. Lond. Math. Soc. \textbf{52} (2020), 1053--1063;
@@ -1838,6 +3117,17 @@ arXiv:1901.02616.
 Bases. A Computational Approach to Commutative Algebra}, Graduate Texts in Mathematics~141,
 Springer, 1993.  Cited as a general reference for the algorithms; not consulted beyond its
 table of contents.
+
+\bibitem{CGH} \texttt{cghart/alpoge-statements-audit}, GitHub repository, 8~December 2026,
+\url{https://github.com/cghart/alpoge-statements-audit}, commit
+\hash{56cbe4c897d6823a2f07}{9928dbbe43e31e00bd84}, file
+\texttt{Reductions/HigherDim/BombieriLangGeneral.lean}.  Only the statement of the theorem
+\lean{generalOver\_of\_bombieriLangHeights} was read.
+
+\bibitem{Co} K.~Conrad, \emph{The congruent number problem}, expository paper, available from
+the author's web page,
+\url{https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf} (consulted in December
+2026).
 
 \bibitem{CTZ} P.~Corvaja, A.~Turchet and U.~Zannier, \emph{Rational distances from given rational
 points in the plane}, Geom. Dedicata \textbf{219} (2025), Paper No.~59; arXiv:2403.02030.
@@ -1856,17 +3146,51 @@ after~\cite{GFU}.
 \bibitem{GFU} N.~Garcia-Fritz and G.~Urz\'ua, \emph{Families of explicit quasi-hyperbolic and
 hyperbolic surfaces}, Math. Z. \textbf{296} (2020), 573--593; arXiv:1804.07671.
 
+\bibitem{Gei} L.~Geiger, \emph{Automorphic, arithmetic, and dynamical corollaries of
+Alp\"oge's 41 statements: even icosahedral Maass automorphy, sublogarithmic Selmer bounds, and
+explicit KAM small divisors}, preprint, Zenodo, 8~December 2026,
+\url{https://doi.org/10.5281/zenodo.24978036}.  Only Section~6 was read.
+
+\bibitem{GTZ} P.~Gianni, B.~Trager and G.~Zacharias, \emph{Gr\"obner bases and primary
+decomposition of polynomial ideals}, J. Symbolic Comput. \textbf{6} (1988), 149--167.  Not
+consulted.
+
+\bibitem{GJX} E.~Gonz\'alez-Jim\'enez and X.~Xarles, \emph{On symmetric square values of
+quadratic polynomials}, Acta Arith. \textbf{149} (2011), 145--159; arXiv:1001.4710.
+
 \bibitem{GIP} R.~Greenfeld, M.~Iliopoulou and S.~Peluse, \emph{On integer distance sets},
 preprint, arXiv:2401.10821.
 
 \bibitem{CRX} M.~Guillabert, \texttt{crx-erdos-782}, GitHub repository, 8~December 2026,
 \url{https://github.com/max-otc/crx-erdos-782}.
 
+\bibitem{He1} A.~Henriksson, \emph{Genus-two heights and hyperbolic surfaces in the
+Erd\H{o}s--Ulam problem}, preprint, Zenodo, 26~November 2026,
+\url{https://doi.org/10.5281/zenodo.24557126}.  Marked by its author as an AI-generated draft
+that requires further verification.
+
+\bibitem{He2} A.~Henriksson, \emph{Nine anchors on a genus-four curve in the Erd\H{o}s--Ulam
+problem}, preprint, Zenodo, 2~December 2026, \url{https://doi.org/10.5281/zenodo.24751573}.
+Marked in the same way.
+
+\bibitem{He3} A.~Henriksson, \emph{Split sextics and rational-distance sets in the plane},
+preprint, Zenodo, 2~December 2026, \url{https://doi.org/10.5281/zenodo.24751600}.  Marked in
+the same way.
+
+\bibitem{He4} A.~Henriksson, \emph{Effective Mordell from a hyperbolic height hypothesis},
+preprint, Zenodo, 8~December 2026, \url{https://doi.org/10.5281/zenodo.24960868}.  Marked in
+the same way.
+
+\bibitem{Hex} \emph{Rational-distance sets lie in hypersurfaces of bounded degree}, preprint
+hexagon:2612.00825, version~2, 8~December 2026, submitted by F.~Alderliefste,
+\url{https://hexagonmath.org/2612.00825v2}.  According to its page primarily AI-generated and
+not checked by a human.  A third version of the same day was not consulted.
+
 \bibitem{HS} M.~Hindry and J.~H.~Silverman, \emph{Diophantine Geometry. An Introduction},
 Graduate Texts in Mathematics~201, Springer, 2000.
 
 \bibitem{H} G.~B.~Huff, \emph{Diophantine problems in geometry and elliptic ternary forms}, Duke
-Math. J. \textbf{15} (1948), 443--453.  Not consulted; cited after~\cite{SdZ}.
+Math. J. \textbf{15} (1948), 443--453.  Not consulted; cited after~\cite{SdZ,Lor,Sh}.
 
 \bibitem{L} S.~Lang, \emph{Hyperbolic and Diophantine analysis}, Bull. Amer. Math. Soc. (N.S.)
 \textbf{14} (1986), 159--205.
@@ -1875,7 +3199,7 @@ Math. J. \textbf{15} (1948), 443--453.  Not consulted; cited after~\cite{SdZ}.
 manuscript, 2~January 2006, available from the author's web page.
 
 \bibitem{Mae} H.~Maehara, \emph{Distance graphs in Euclidean space}, Ryukyu Math. J. \textbf{5}
-(1992), 33--51.  Not consulted; cited after~\cite{Sol}.
+(1992), 33--51.  Not consulted (we could not obtain it); cited after~\cite{Sol}.
 
 \bibitem{Maz} B.~Mazur, \emph{Modular curves and the Eisenstein ideal}, Publ. Math. Inst. Hautes
 \'Etudes Sci. \textbf{47} (1977), 33--186.
@@ -1885,14 +3209,22 @@ the field of $p$-adic meromorphic functions}, Trans. Amer. Math. Soc. \textbf{36
 417--446; arXiv:1003.1969.
 
 \bibitem{P17} H.~Pasten, \emph{Definability of Frobenius orbits and a result on rational
-distance sets}, Monatsh. Math. \textbf{182} (2017), 99--126.
+distance sets}, Monatsh. Math. \textbf{182} (2017), 99--126.  We read the version on the
+author's web page, \url{https://people.math.harvard.edu/~hpasten/preprints/DefUlam.pdf}
+(consulted in December 2026), to which the theorem numbers refer; the published version was
+not consulted.
 
 \bibitem{M} \texttt{riccardobrasca/statements\_12\_07}, GitHub repository (mirror of the $41$
 announced Lean statements), \url{https://github.com/riccardobrasca/statements_12_07}, commit
 \hash{cf33598912f22fb27710}{f3dc09dba2623aa1c0af}.
 
 \bibitem{Pe} W.~D.~Peeples~Jr., \emph{Elliptic curves and rational distance sets}, Proc. Amer.
-Math. Soc. \textbf{5} (1954), 29--33.  Not consulted; cited after~\cite{SdZ}.
+Math. Soc. \textbf{5} (1954), 29--33.  Not consulted; cited after~\cite{SdZ,Lor,Sh}.
+
+\bibitem{Pri} M.~V.~Prizmic, \emph{Erd\H{o}s Problem \#212 (Erd\H{o}s--Ulam) under
+Bombieri--Lang and abc: conditional status after Alp\"oge's December 2026 announcement, with a
+Lean check of the final step}, preprint, Zenodo, 8~December 2026,
+\url{https://doi.org/10.5281/zenodo.24974526}.  Looked through, not read in full.
 
 \bibitem{Sh} J.~Shaffaf, \emph{A solution of the Erd\H{o}s--Ulam problem on rational distance
 sets assuming the Bombieri--Lang conjecture}, Discrete Comput. Geom. \textbf{60} (2018),

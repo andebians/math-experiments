@@ -3,7 +3,7 @@ Counting lemmas used to pass from a cover by few subvarieties to a bound on the 
 exceptional points, and the numerical inequalities used in the classification of curves of
 genus at most one (Sections 4 and 5 of the note).
 -/
-import CrossDist.DistanceVariety
+import Mathlib
 
 set_option autoImplicit false
 

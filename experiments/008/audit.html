@@ -9,7 +9,8 @@
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Audit</h1>
 <p>Date: 8 December 2026. Object: the claims of the note <code>note.tex</code> (called "the note" below). Aim: to find errors, not to confirm. Everything below was actually executed or read; where something was <em>not</em> done, it says so.</p>
-<p>The note has two revisions of the same day. Sections 1 and 4 to 7 describe revision 1 (Theorems 1.2 to 1.6, Sections 1 to 9 of the note) and are unchanged. Sections 2, 3 and 8 describe the Lean package and the computations in their present state (revision 2). Section 9 covers what revision 2 added: Theorem 1.7 and Section 10 of the note.</p>
+<p>The note has three revisions. Sections 1 to 9 of this document were written for revisions 1 and 2 (8 December 2026) and are kept as they were published with revision 2: Sections 1 and 4 to 7 describe revision 1 (Theorems 1.2 to 1.6, Sections 1 to 9 of the note), Sections 2, 3 and 8 the Lean package and the computations of revision 2, and Section 9 what revision 2 added (Theorem 1.7 and Section 10 of the note). <strong>Section 10 describes revision 3 (9 December 2026) and corrects Sections 1 to 9 where the audit for revision 3 found them wrong or incomplete.</strong> Where Section 10 contradicts an earlier section, Section 10 holds. In particular the Lean package and the verification script described in Section 2 are those of revision 2; the present ones are described in Section 10.5 and in <code>formalization.html</code>.</p>
+<p>Statement numbers in Sections 1 to 9 are those of revisions 1 and 2. In revision 3 three remarks were inserted in Section 6 of the note: Lemma 6.2 of revision 2 is now Lemma 6.3, and Lemma 6.3 is now Lemma 6.4. Section 4.1 of the note (Proposition 4.8 to Theorem 4.11, seven anchors) was added at the end of Section 4 in the continuation of the session described in §10.7; it changed no existing number. All other numbers are unchanged.</p>
 <p>Tags used below:</p>
 <table border="1" cellpadding="4">
 <tr><th>tag</th><th>meaning</th></tr>
@@ -19,7 +20,7 @@
 <tr><td><strong>Q</strong></td><td>published theorem, quoted and not re-proved</td></tr>
 <tr><td><strong>H</strong></td><td>hypothesis: an open conjecture, or an announced statement, which has no public proof</td></tr>
 </table>
-<p>Who checked: (1) the main AI session, which also wrote the note; (2) the Lean kernel; (3) the program <code>code/verify.py</code>, written by the main session; (4) a separate AI instance that compared the citations with the sources; (5) two separate AI instances acting as referees (§6); (6) a further literature search by the main session after the referee passes (§5, row 35); (7) for revision 2, two further AI instances acting as referees (§9). All of them are instances of the same model (Claude Fable 5.2). <strong>No human expert has checked any of this.</strong></p>
+<p>Who checked: (1) the main AI session, which also wrote the note; (2) the Lean kernel; (3) the program <code>code/verify.py</code>, written by the main session; (4) a separate AI instance that compared the citations with the sources; (5) two separate AI instances acting as referees (§6); (6) a further literature search by the main session after the referee passes (§5, row 35); (7) for revision 2, two further AI instances acting as referees (§9); (8) for revision 3, ten further AI instances started as reviewers in three rounds, of which two stopped with an error of the service before they reported anything, and an eleventh, started after the third round, which stopped in the same way (§10.3), and further instances for literature searches and for Lean proofs (§10). All of these are instances of the same model (Claude Fable 5.2). (9) After a usage limit of that model was reached, the session was continued with Claude Opus 5.5. In this continuation Section 4.1 of the note (seven anchors) and its Lean modules were written, and four instances of Claude Opus 5.5 with separate contexts reviewed Section 4.1, the correspondence between its Lean statements and the text, the account of prior work, and the passages corrected after these reviews (§10.7). <strong>No human expert has checked any of this.</strong></p>
 <h2>1. The points that the handover asked to check</h2>
 <p>The material handed over to this session (see <code>timeline.html</code>) asked for a critical check of "the geometric transitions, the ramification and the exceptions". This section goes through the chain of the argument in that order.</p>
 <h3>1.1 From rational cross distances to rational points of a variety (C, F)</h3>
@@ -404,6 +405,291 @@
 </li>
 <li>The changes after the referee passes of revision 2 were checked by the main session and by the Lean kernel only (§9.4).
 </li></ol>
+<h2>10. Revision 3: adversarial audit, prior art, formalisation</h2>
+<p>Revision 3 is the result of an audit of revision 2 (commit 30202331 of the repository). It was produced in a continuation of the same session, between 8 December 2026, 21:17 UTC, and 9 December 2026. The task was to try to invalidate the note: to reconstruct the proofs, to search for counterexamples and for prior work, to formalise as much as possible of the proof of Theorem 1.2(a), and to have the result reviewed by independent AI instances.</p>
+<p>Outcome in brief:</p>
+<ul>
+<li><strong>Mathematics.</strong> No error was found in the statement or in the proof of a theorem, proposition or lemma of revision 2. Several steps were asserted without sufficient argument; they are now written out. One lemma was not sharp and was sharpened. One remark written for revision 3 claimed too much and was corrected before publication.
+</li>
+<li><strong>Prior work.</strong> The account of prior work in revisions 1 and 2 was wrong in an essential point, and the novelty claims were too strong (§10.2). This is the most serious finding of the audit.
+</li>
+<li><strong>Formalisation.</strong> Theorem 1.2(a) is not verified in Lean and cannot be stated with the present Mathlib. The package grew from 5 to 20 modules, and to 22 with the two modules for seven anchors (§10.7); the exact coverage is in <code>formalization.html</code>.
+</li>
+<li><strong>Verification tooling.</strong> The verification script of revisions 1 and 2 could print its success message after a failed step (§10.5). The published logs of revisions 1 and 2 are not affected.
+</li></ul>
+<h3>10.1 Reconstruction of the proofs and search for counterexamples</h3>
+<p>By the main session:</p>
+<ul>
+<li>The proof of Theorem 1.2(a) was read again step by step, with attention to the points named in the task: irreducibility of the distance surface; the multiquadratic extension when some of the functions become squares or dependent on a curve; the case k = 0 of Lemma 4.1; the parity at the fibres at infinity; points of odd order with ramification index at least two; unequal bidegrees; curves of genus one; the reduction from more than eight anchors to eight; the passage from the graph of a Möbius transformation to a real line or circle; anchors at the centre of a circle and mirror images among the anchors.
+</li>
+<li>A counterexample search for Lemma 4.6 and Proposition 4.7 in exact arithmetic over the Gaussian rationals: for 16 configurations of seven or eight anchors (anchors on a line or circle with and without mirror pairs, centre and inverse pairs; grids; random points) and for all Möbius transformations with coefficients in a box of Gaussian integers (24704 for each configuration of eight anchors), the number of points of odd order was computed from the definition and compared with the criterion "adapted". No disagreement for n at least 7. For four anchors at the corners of a square the criterion fails, as expected: the lemma needs seven anchors.
+</li>
+<li>Lemma 6.1 of revision 2 said that there are at most two lines and at most two circles to which a set of eight points is adapted. After a reviewer had observed that this is not sharp, the sharp statement (at most two lines and circles in all, with a description of the cases) was worked out, checked on all 1287 subsets of eight of the 13 lattice points with absolute values of the coordinates adding up to at most 2 and on 143 constructed sets (<code>code/verify.py</code>), and proved in Lean (<code>adapted_carrier_le_two</code>).
+</li>
+<li>The examples and numerical claims were recomputed (<code>code/verify.py</code>, now 39 checks).
+</li></ul>
+<p>Flaws that cannot be repaired within the note: none was found in the mathematics. Two limits remain and are stated in the note: the algorithms of computational algebra used in Lemma 10.4 are quoted without having been checked against the sources, and no example of the output of the algorithm of Theorem 1.7 exists, because the algorithm cannot be run.</p>
+<h3>10.2 Prior work: what was wrong in revisions 1 and 2</h3>
+<ol>
+<li><strong>A theorem of Pasten was overlooked.</strong> H. Pasten, <em>Definability of Frobenius orbits and a result on rational distance sets</em> (2017), Theorem 1.7, concerns meromorphic functions f, g such that all F_j(f) G_j(g) are powers, for at least 47 pairs of polynomials of degree one. It implies that for at least 47 anchors not on a line all curves of genus at most one on the distance surface lie over one plane curve of degree at most nine, which is not determined. Revisions 1 and 2 cited the paper only for a statement under the abc conjecture, described it as concerning sets all of whose distances are rational, and said that the classification for anchors not on a line "was not found in the literature". The theorem was found by one of the literature searches for revision 3 and then read by the main session in the version on the author's web page. Theorem 1.2(a) is now called a sharpening of this theorem.
+</li>
+<li><strong>A preprint of November 2026 states the generic case.</strong> A. Henriksson, <em>Genus-two heights and hyperbolic surfaces in the Erdős–Ulam problem</em> (Zenodo, 26 November 2026, marked by its author as an AI-generated draft that requires verification), Theorem 5.1: for eight pairs in a non-empty Zariski-open set of configurations, which is defined by the non-vanishing of a minor and two resultants and whose non-emptiness is shown by a computation modulo 17, the surface has no curve of genus at most one. This was found by a further search during the second review round. The preprint and three further preprints of the same author were read by the main session. They have not been verified. The note now cites them.
+</li>
+<li><strong>The exceptional positions were known.</strong> Mirror images, inverse points and the centre occur in the proofs of Solymosi and de Zeeuw (2010) and of Ascher, Braune and Turchet (2020, Lemmas 3.2 and 3.3) and in Greenfeld, Iliopoulou and Peluse (2024, Lemma 4.3). Theorem 1.3(a) is now called known in substance for rational distance sets.
+</li>
+<li><strong>Corollary 1.4 does not need Theorem 1.2(a)</strong> (Remark 6.5). It is now called a routine extension of Solymosi and de Zeeuw to two sets.
+</li>
+<li><strong>The scheme of Theorem 1.6 was used elsewhere a few hours earlier</strong>, for Büchi's problem, in a preprint of L. Geiger of 8 December 2026 (Theorem 6.1; only its Section 6 was read).
+</li>
+<li><strong>The solutions of Example 7.3 are classical</strong> (the congruent number 6).
+</li>
+<li>Smaller corrections: the description of Lorenzini's Remark 3; the attribution of results on square values of quadratic polynomials (Remark 5.4); what Corvaja, Turchet and Zannier assume about the given points; the hypothesis under which Solymosi's graph is not rational; the normalisation in the proof of Pasten's Theorem 8.1.
+</li></ol>
+<p><code>novelty.html</code> has the comparison theorem by theorem. The lesson for the method: the searches of revisions 1 and 2 did not include preprint servers other than arXiv and did not read the closest known paper in full.</p>
+<h3>10.3 Review rounds</h3>
+<p>All reviewers were AI instances of the same model with separate contexts. They received the note and the sources and were not told the results of earlier reviews. For rounds 2 and 3 they received a copy of the note from which the passages that report earlier reviews had been removed. Their task was to invalidate the claims.</p>
+<p><strong>Round 1 (on revision 2).</strong></p>
+<table border="1" cellpadding="4">
+<tr><th>Reviewer</th><th>Scope</th><th>Fatal or substantive</th><th>Other findings</th></tr>
+<tr><td>A</td><td>Definition 1.1, Theorem 1.2, Sections 3 to 5, Lemmas 6.1 and 6.2 of revision 2</td><td>none</td><td>4 minor, 4 cosmetic</td></tr>
+<tr><td>B</td><td>Sections 2, 6, 7 and 10</td><td>none</td><td>4 minor, 4 cosmetic</td></tr>
+<tr><td>C</td><td>the Lean package of revision 2 and what the note says about it</td><td>1 substantive (verification script)</td><td>6 minor, 1 group of cosmetic points</td></tr>
+</table>
+<p>Findings of reviewer A and what was done:</p>
+<ol>
+<li>Lemma 6.1 is true but not sharp. Done: sharpened and proved (§10.1).
+</li>
+<li>Propositions 3.2 and 5.1 use the local structure of the normalisation without proof. Done: the argument (units are squares in the henselisation; the integral closure in each of the four cases) is written out. The thresholds n at least 5 and 7 are those of the three differential forms, not of general type; a sentence says so.
+</li>
+<li>Step 5 of the proof of Proposition 5.2 used the class formula and the multiplicity of a branch of the dual curve before the birationality of the Gauss map. Done: reordered. A reviewer of round 2 found that one sentence was still in the wrong place; corrected again.
+</li>
+<li>The attribution of Theorem 1.2(b) to Pasten 2012, Theorem 5.9, could not be checked by the reviewer. Done: the arXiv version was fetched and the statement confirmed (n at least 8, arbitrary distinct values).
+</li>
+<li>Cosmetic: Lemma 4.3 proves more than it stated (now stated without the hypothesis on the genus); Proposition 4.7(ii) was asserted (argument added); conventions made explicit (circles have positive radius; the isometry in Theorem 1.2(b)); the ranges of n in the lemmas of Section 4 are now listed at the beginning of that section.
+</li></ol>
+<p>Reviewer A also ran exact computations: an enumeration of Möbius transformations for 31 configurations, the lemmas of Section 4 on 338 explicit curves, the collinear case on 188 curves, and all 490314 subsets of eight points of a set of 23 points for Lemma 6.1.</p>
+<p>Findings of reviewer B and what was done:</p>
+<ol>
+<li>Lemma 10.4: "finite and surjective" does not exclude components of dimension zero. Done: replaced by Krull's principal ideal theorem, as in Lemma 6.4.
+</li>
+<li>Lemma 10.4 quotes its algorithms from a textbook that was not consulted. Partly done: a second reference was added; the algorithms were still not checked against the sources. This is stated in the note as a dependency that remains unchecked.
+</li>
+<li>Lemma 6.4 rests on Proposition 4.7(iv) and Lemma 4.1(i) for three or four anchors, not on Theorem 1.2. Done: the dependence of the results on each other is now stated at the beginning of Section 6.
+</li>
+<li>Theorems 1.5(a), 1.6 and Proposition 10.2 use general type and irreducibility, outside Theorem 1.2. Done in the same paragraph.
+</li>
+<li>Cosmetic: the model over Q in the proof of Theorem 1.5(a) (sentence added); the line moved to y = 0 in Theorem 1.3(b); a superfluous hypothesis in Lemma 2.1; a remark on (MP).
+</li></ol>
+<p>Findings of reviewer C and what was done:</p>
+<ol>
+<li>Substantive: <code>verify.sh</code> did not stop when <code>leanchecker</code> failed, and passed when it was missing. Done: see §10.5.
+</li>
+<li>The axiom report was neither complete nor checked by a program; revisions were printed but not compared with the manifest. Done: <code>tools/AxiomAudit.lean</code>, <code>tools/check_axiom_report.py</code>, <code>tools/check_pins.py</code>.
+</li>
+<li>The theorems assumed the whole announced statements although one component is used. Done: they now assume the components.
+</li>
+<li><code>eight_anchors</code> and its relatives are schemata in an arbitrary set G; the anchors need not be distinct; the coefficients of the curve are arbitrary. Done: said in Section 8 of the note and in <code>formalization.html</code>. Adaptedness is now defined in Lean, but the hypothesis <code>hclass</code> is still stated for an arbitrary G.
+</li>
+<li>The source scanner can be evaded (six constructions were demonstrated). Done in part: more patterns, all source files scanned; the note and <code>formalization.html</code> now say that the scan is a text search and proves nothing by itself.
+</li>
+<li>Scope of the clean build: all libraries come as compiled files from another checkout. Done: said in the note; a replay of the whole dependency cone from an empty environment was added.
+</li>
+<li>The toolchain is pinned by tag; six transitive dependencies have a floating input revision (the build uses the commit hashes of the manifest); whether the mirror reproduces the original announcement cannot be checked. Not changed; stated here and in <code>formalization.html</code>.
+</li></ol>
+<p>Reviewer C confirmed independently: all 79 constants of the package of revision 2 depend only on the three standard axioms; the dependency cone (61604 constants) replays from an empty environment; a recompilation of 3246 library modules gave files identical to the cached ones except in private parts of four modules.</p>
+<p><strong>Round 2 (on the first draft of revision 3 and the extended Lean package).</strong></p>
+<table border="1" cellpadding="4">
+<tr><th>Reviewer</th><th>Scope</th><th>Fatal</th><th>Substantive</th><th>Other findings</th></tr>
+<tr><td>A2</td><td>Theorem 1.2 and its dependencies, Lemmas 6.1 and 6.3, the first item of the prior work</td><td>none</td><td>none</td><td>1 minor, 4 cosmetic</td></tr>
+<tr><td>B2</td><td>Sections 2, 6 (from Lemma 6.4), 7 and 10</td><td>none</td><td>none</td><td>2 minor, 4 cosmetic</td></tr>
+<tr><td>C2</td><td>the extended Lean package and Section 8 of the note</td><td>none</td><td>4</td><td>11 minor</td></tr>
+<tr><td>D2</td><td>Section 1.3 (prior work) against the sources, which this reviewer fetched and read</td><td>no serious misquotation</td><td>the novelty classification of "adapted" was too generous</td><td>8 discrepancies</td></tr>
+</table>
+<p>Findings of A2 and what was done: the deduction from Pasten's theorem needed three qualifications (anchors not on a line; choose 47 of them; curves in fibres) — the sentence was rewritten; Step 5 of Proposition 5.2 (see above); two counts in Lemma 4.6 and Lemma 3.1(ii) made exact; a silent assumption in case (F) of Section 4 stated.</p>
+<p>Findings of B2 and what was done:</p>
+<ol>
+<li>"General type" was not defined for the affine and singular varieties to which (BL) and UL(C) are applied; with the logarithmic reading (BL) as worded would be false (the plane minus four general lines). Done: general type is now defined through a smooth projective model, the logarithmic notion is excluded explicitly, and the reduction from the usual projective form of the conjecture is stated.
+</li>
+<li>Remark 6.5 claimed that Corollary 1.4 does not need Theorem 1.2, but its sketch covered only anchors not on a line. Done: the remark now says that part (a) is not needed and that for anchors on a line the known part (b) is used.
+</li>
+<li>Cosmetic: Faltings's theorem applied to a possibly singular affine curve in Lemma 2.1 (sentence added); the distance map for collinear anchors is two-to-one, not injective (corrected); Theorem 1.7 also uses general type (added to the list of dependencies); small omissions in Lemma 2.3, Proposition 2.4, Corollary 1.4 and Example 7.2 (added).
+</li></ol>
+<p>Findings of C2 and what was done:</p>
+<ol>
+<li>Substantive: the replay step still failed open in the first version of the new script, and the only log of revision 3 at that time recorded a failed replay reported as success. Done: §10.5.
+</li>
+<li>Substantive: <code>#print axioms</code> was not run for every public declaration (26 names were missing), and the output was not checked by the script. Done: the audit over all constants and the program that checks the report.
+</li>
+<li>Substantive: the note's list of the fields of <code>FibreData</code> omitted the fields that say that the two degrees are positive; without them the main implication would be false. Done: the fields are listed in both places and documented in the source.
+</li>
+<li>Substantive: the note referred to <code>formalization.html</code>, which did not exist yet. Done.
+</li>
+<li>Minor (eleven points): a wrong constant in the description of one Lean theorem (Ack(23,5), not Ack(23,9), for the bound on a curve); "irreducible polynomial of bidegree (1,1)" where the Lean theorem has the hypothesis ps - qr non-zero; one theorem is phrased with a definition of the announced file although the table said the statements were not used; the degree 2^n of the function field is not stated as one Lean theorem; Lemma 4.4 was marked as proved from hypotheses although its two substantial assertions are themselves hypotheses; "unchanged from revisions 1 and 2" was not exact; a sentence on Example 7.2 claimed more Lean coverage than there is; the scanner; the pins. All corrected in the note or in the tools.
+</li></ol>
+<p>C2 confirmed independently: all 520 constants of the package at that time depend only on the three axioms; the unconditional modules do not see the announced statements; the statements of the Lean theorems match the note; the pins and git objects match; all modules replay with one process each.</p>
+<p>Findings of D2 and what was done: see §10.2, items 3 and 7. D2 confirmed the quotations of Pasten 2012 and 2017, Solymosi and de Zeeuw, Ascher, Braune and Turchet, Corvaja, Turchet and Zannier, Garcia-Fritz and Urzúa, Zannier, Conrad and the bibliographic data. Not accessed by D2: Maehara, Vojta, the thesis of Garcia-Fritz, Huff, Peeples, Allison, Bremner, and the published versions of several papers.</p>
+<p><strong>Round 3 (on the passages changed after round 2, and on the final Lean package).</strong></p>
+<table border="1" cellpadding="4">
+<tr><th>Reviewer</th><th>Scope</th><th>Fatal or substantive</th><th>Other findings</th></tr>
+<tr><td>A3</td><td>Proposition 10.6 and the proofs changed after round 2</td><td>none</td><td>7 minor</td></tr>
+<tr><td>D3</td><td>the rewritten account of prior work (Section 1.3), against local copies of the sources</td><td>no report</td><td>the instance stopped with an error of the service (usage limit of the model) before reporting</td></tr>
+<tr><td>C3</td><td>the final Lean package, its tools and the log</td><td>no report</td><td>stopped with the same error before reporting</td></tr>
+</table>
+<p>Findings of A3 and what was done (all minor; A3 reported no fatal and no substantive point):</p>
+<ol>
+<li>The announced file has two components whose names end in <code>Special</code> (<code>Arithmetic.ProjectiveHeights.Special</code> and <code>Arithmetic.LogarithmicHeights.Special</code>); the note said "a statement called Special". Done: the full name is given in the note and in the documents.
+</li>
+<li>The sentence of Section 1.2 on the height bound did not repeat the hypotheses of Proposition 10.6 and did not say which height is bounded. Done.
+</li>
+<li>The reduction of (BL) to the projective form of the conjecture used a projective closure, which exists for quasi-projective varieties only. Done: an affine open subset is taken first.
+</li>
+<li>Step 5 of the proof of Proposition 5.2: the sentence that the Gauss map is birational was correct but too short. Done: the argument is written out (the tangent line of the dual curve at a general point determines the point of the curve).
+</li>
+<li>Remark 10.7(2) compared the proof of Proposition 10.6 with those of Theorems 1.5(a) and 1.6(a); the comparison fits only the second. Done.
+</li>
+<li>The list, at the beginning of Section 6, of what Lemma 6.4 uses was not complete. Done: irreducibility of the distance surface, finiteness and surjectivity of the projection, the divisors of Lemma 4.6, and Lemma 2.2 for the bound are now named. The statement that the lemma does not use Theorem 1.2 was confirmed.
+</li>
+<li>Remark 6.5 applied Proposition 4.7(i) to points of B, for which it is not stated, and did not say how the statement for B follows. Done.
+</li></ol>
+<p>A3 confirmed: the statement (SP) agrees with the text of the announced file clause by clause, and the Lean theorems <code>special_rational</code> and <code>special_of_statement</code> with it; the proof of Proposition 10.6 in both cases, including curves whose field of constants is larger than Q; the identities of Step 5 (exactly, for multiplicities up to 6); the two counts of Lemma 4.6 (by an enumeration of 1441729 configurations for seven anchors); the example of Remark 5.4; the proofs of Lemma 2.1, Lemma 2.3(i), Lemma 3.1(ii), Theorem 1.3(b) and Corollary 1.4 as changed; the dependency claims at the beginning of Section 6. Not checked by A3: no Lean build was run; the lemmas of Mathlib on heights; Theorem 1.2 and Propositions 3.2 and 10.2 beyond the points named; the literature.</p>
+<p>Reviewers D3 and C3 delivered nothing: both stopped with an error of the service ("usage limit", HTTP status 429) about fifty minutes after they were started. A fourth instance (E4), started for the passages changed in reply to A3, stopped with the same error. None of them wrote a report, and nothing they did is used here. In round 3, therefore, the rewritten account of prior work (including the account of the preprints of Henriksson, Geiger and Prizmic, which was written after round 2) and the final Lean package were not reviewed by a separate instance. In the continuation of the session (§10.7) one new instance compared the account of prior work with the local copies of the sources, and one compared the Lean statements of Section 4.1 with the text; the final Lean package as a whole was not reviewed again by a separate instance.</p>
+<p>The corrections made after round 3 were not reviewed again. They were checked by the main session only; for the changes to the note this means a reading of the compiled text.</p>
+<h3>10.4 Addition after round 2: Proposition 10.6</h3>
+<p>Section 10.5 of the note is new: under the component <code>Arithmetic.ProjectiveHeights.Special</code> (called <code>Special</code> below) of the announced statement <code>BombieriLangHeights.Statement</code>, read over Q, every point of B(A) on no line or circle to which A is adapted has height at most Ack(21, g(A)+6). Revision 2 said that no explicit bound had been derived. The passage from <code>Special</code> to the statement (SP) of the note is a Lean theorem (<code>special_rational</code>). The proof of the proposition is conventional and uses Theorem 1.2(a). It was written by the main session after round 2 and was reviewed in round 3 only.</p>
+<h3>10.5 The verification script and the Lean package</h3>
+<p>The defect. <code>verify.sh</code> of revisions 1 and 2 ran <code>leanchecker</code> as the first command of an "and" list inside a conditional. A failure there does not stop a shell script, so the script went on to print "all checks passed" and ended with status 0; it also passed when <code>leanchecker</code> was missing. Reviewer C found this by reading the script and demonstrated it with a model of the control structure. It was then observed in fact: in the first run on the extended package the replay of one module ended with "failed to read file" for a compiled Mathlib file when all modules were replayed in one process, and the script printed its success message. The cause of that failure was not established; with one process for each module every module replays. The logs of revisions 1 and 2 contain the line "leanchecker: OK", which was printed only on success, so the published results of those revisions stand.</p>
+<p>The new script <code>lean/verify.sh</code> stops at the first failing step. Its steps are listed in Section 8 of the note and in <code>formalization.html</code>. The run for revision 3:</p>
+<table border="1" cellpadding="4">
+<tr><th></th><th>final run for revision 3, 9 December 2026</th></tr>
+<tr><td>started, ended (UTC)</td><td>08:19:27Z, 08:26:49Z</td></tr>
+<tr><td>directory</td><td>fresh; the announced statements cloned from the mirror at the pinned commit; the other dependencies copied from an existing checkout after their revisions and clean state had been verified</td></tr>
+<tr><td>compiled in this run</td><td>the 4 announced files, the 22 modules of the package and its root module</td></tr>
+<tr><td>not compiled in this run</td><td>Mathlib, Batteries, Aesop, Qq, ProofWidgets, Plausible, ImportGraph, LeanSearchClient, Cli (compiled files from the existing checkout, obtained there from the Mathlib cache)</td></tr>
+<tr><td>constants of the package</td><td>604: 480 theorems, 115 definitions, 9 others</td></tr>
+<tr><td>axioms</td><td><code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; no <code>sorryAx</code>; none of the four <code>statement</code> declarations in the dependency cone</td></tr>
+<tr><td>dependency cone</td><td>65265 constants, all replayed by the kernel from an empty environment</td></tr>
+<tr><td>unconditional modules</td><td>531 constants; their cone has 58169 constants, none from the announced files or from the conditional modules</td></tr>
+<tr><td><code>leanchecker</code></td><td>22 modules, one process each, all accepted</td></tr>
+<tr><td>independent checker</td><td>not run; none installed</td></tr>
+<tr><td>log</td><td><code>lean/logs/clean_rebuild_rev3_2026-12-09.log</code></td></tr>
+</table>
+<p>Earlier complete runs of the same script also passed: on 8 December, 23:51 to 23:59 UTC, for the package without the modules <code>SevenAnchors</code> and <code>CubicLemma</code> (that log was published nowhere and is replaced by the final one), and before it once more on that package before two documentation comments and one pattern of the scanner were added; on 9 December, 07:45 to 07:53 UTC, for the package with the two new modules before the theorem numbers in two documentation comments were corrected and one theorem (<code>three_three_fibres_w</code>) was added; and on 9 December, 07:58 to 08:05 UTC, for the package before the corrections after review L7 (documentation comments in three files and the data <code>FibreData.threeThreeExample</code>; §10.7), with 580 constants and a dependency cone of 65241 constants.</p>
+<p>Not done: Mathlib was not recompiled from its sources by the main session (reviewer C of round 1 recompiled 3246 modules and found them identical to the cached files up to private parts of four modules); no checker independent of Lean was run; the toolchain binary was not verified.</p>
+<h3>10.6 What remains unverified or open after revision 3</h3>
+<ol>
+<li><strong>No human has checked the proofs.</strong> All reviewers are instances of the model that wrote the text they reviewed (Claude Fable 5.2; in the continuation of §10.7, Claude Opus 5.5).
+</li>
+<li><strong>Theorem 1.2(a) is not formalised.</strong> The steps that are not checked by the kernel are the ones a human reader should check first: Lemma 4.1, Lemma 4.4 and the derivation of the hypotheses of the Lean structure for a curve.
+</li>
+<li><strong>Prior work may still be incomplete.</strong> The essential omission of revisions 1 and 2 was found only in the third search. Not obtained: Maehara (1992), Vojta (2000), the thesis of Garcia-Fritz, Huff, Peeples, Allison, Bremner, and the published versions of several papers. Of the preprint of Geiger only one section was read; a second record of Prizmic was not read.
+</li>
+<li><strong>The preprints of Henriksson are unverified.</strong> If the first one is correct, the generic case of Theorem 1.2(a) was stated twelve days before revision 1.
+</li>
+<li><strong>The announced statements are unproved.</strong> Theorems 1.6 and 1.7 and Proposition 10.6 depend on them.
+</li>
+<li>The algorithms quoted in Lemma 10.4 were not checked against the sources.
+</li>
+<li>Two repositories that audit the announced statements were reported by a literature search (<code>cghart/alpoge-statements-audit</code>, <code>antoine-olivier/alpoge-statements-audit</code>). Of the second only the README was read for revision 2. In the first the main session read, after the third review round, the statement of one theorem: the announced statement <code>BombieriLangHeights.Statement</code> implies the component <code>GeneralOver</code> from which the note derives (GO). The file was not compiled and its proof was not checked. If the theorem is right, (GO) and (SP) follow from one announced statement (Remark 10.7(3) of the note).
+</li>
+<li><strong>Section 4.1 (seven anchors) was reviewed by one instance only</strong> for its mathematics, and the corrections made after that review were checked by the main session only (§10.7). The case of seven anchors is open for curves of bidegree (d, d) with d at least 4.
+</li></ol>
+<h3>10.7 Continuation on 9 December 2026: seven anchors (Section 4.1 of the note)</h3>
+<p>After the third round the session was continued with another model (Claude Opus 5.5), with the task to make verifiable progress in the case of seven anchors, which revision 3 had listed as the main open question. The result is Section 4.1 of the note.</p>
+<table border="1" cellpadding="4">
+<tr><th>Statement</th><th>Content</th><th>Tags</th></tr>
+<tr><td>Proposition 4.8(i)</td><td>seven anchors, g_Z at most 1: bidegree (1, 1) or (d, d) with d at least 3</td><td>C; the numerical part F (from the fields of <code>FibreData</code> and the inequality 4g + card(Σ) ≤ 4) and X (d_z, d_w up to 12)</td></tr>
+<tr><td>Proposition 4.8(ii)</td><td>for (d, d), d at least 3: ε = 0, s = 4d, u_i = u'_i = μ_i; the possible multiplicities</td><td>C; F except the two types for even d; X</td></tr>
+<tr><td>Proposition 4.8(iii)</td><td>for (3, 3): four ordinary nodes, the fibres of z and w over the anchors</td><td>C; the counting parts F</td></tr>
+<tr><td>Lemma 4.9</td><td>rational functions of degree three whose ramification fibres have real third points</td><td>C; the polynomial identities in the normal form F (Mathlib only); the example after the lemma X</td></tr>
+<tr><td>Proposition 4.10</td><td>bidegree (3, 3) is impossible</td><td>C</td></tr>
+<tr><td>Theorem 4.11</td><td>seven anchors not on a line: a curve of genus at most one lies over a line or circle to which A is adapted, or over a curve of bidegree (d, d) with d at least 4</td><td>C</td></tr>
+</table>
+<p>How the claims were attacked by the main session: the inequalities of Lemmas 4.1, 4.3 and 4.4 were enumerated exactly for all bidegrees up to (12, 12) (now <code>code/seven_anchors.py</code>); the lemma was tested on random members of the family of rational functions that satisfy its hypothesis, after random real and complex Möbius changes of coordinates. No counterexample was found.</p>
+<p><strong>Reviewer R7</strong> (one instance, separate context; given the subsection and Lemmas 4.1 to 4.7 of the note, not the conclusions of the main session; asked to refute): no claim refuted. It reconstructed every step, checked the identities exactly in Gaussian rationals, ran an exhaustive check of the inequalities for bidegrees up to (12, 12), sampled 4001 members of the family of the lemma, ran an independent Gauss–Newton search (379 solutions) and 300 random changes of coordinates, and tried to build a counterexample (a real curve of bidegree (3, 3) from the family of the lemma); that curve has a set Σ of eight points, as Proposition 4.10 predicts. Findings and what was done:</p>
+<ol>
+<li>Gap in the presentation: the proof of Lemma 4.9 said that a cubic has the roots ξ_1, ξ_2, ξ_3 "with multiplicity" without justification. Done: the product identity is stated and the distinctness of the ξ_k is proved (v_k(B + Aξ_k) = -2Bξ_k).
+</li>
+<li>That B + Aξ_k is not zero was not said. Done (same place).
+</li>
+<li>The hypothesis of Lemma 4.9 should say "four distinct ramification points". Done.
+</li>
+<li>to 9. Notation and presentation: the letter δ used in three meanings (now ε for 4 - 4g_C - |Σ|); the δ-invariant genus formula and the equality condition for each fibre are now written out in Proposition 4.8(iii); the order of the normalising coordinate changes in the proof of Lemma 4.9; the chain s ≥ 4d_z + ε ≥ 4d; several clashes of letters (now Q_i, γ, v). Done.
+</li>
+<li>In Theorem 4.11 the case (1, 1) should say that C is the graph of a Möbius transformation. Done.
+</li>
+<li>Optional: a shorter end of the proof of Proposition 4.10 (without the invariance of Σ under conjugation), and an example showing that the hypothesis of Lemma 4.9 can be satisfied. Both done; the example is checked exactly by <code>code/seven_anchors.py</code>.
+</li>
+<li>The words "added in revision 3" in a title are editorial. Kept, as in the other added passages of the note.
+</li></ol>
+<p><strong>Reviewer L7</strong> (one instance, separate context; asked to compare the Lean statements of <code>SevenAnchors.lean</code> and <code>CubicLemma.lean</code> with what the text says about them): no error in the mathematics, and one wrong sentence. It compiled the unconditional audit file, printed the statements with coercions shown, and compared them with the text. Findings and what was done:</p>
+<ol>
+<li>Error in the wording: the note (Section 4.1 and row 1 of Table 2) and the header of <code>SevenAnchors.lean</code> said that the theorems of that module are proved from the fields of <code>FibreData</code> alone, "without further hypotheses". All of them also assume <code>4 * D.g + D.oddPts.card ≤ 4</code>, the inequality 4g_C + |Σ| ≤ 4 of Lemma 4.1, which is not a field of <code>FibreData</code> and is not derived in Lean. Done: corrected in all three places, and in the other documents.
+</li>
+<li>The note did not say that the complete description of the fibres in Proposition 4.8(iii) (that they consist of exactly the points listed) is not stated in Lean; the Lean theorems state only which points of Σ and which points R_i the fibres contain. Done.
+</li>
+<li><code>seven_branches</code> is proved for every d ≥ 3 and was called part (ii) in Lean, while the note states it in part (iii) for d = 3. Done: the docstring, the note and Table 2 now say this.
+</li>
+<li>The list of what is not formalised named the nodes, but not the smoothness of C outside them. Done.
+</li>
+<li>The description of <code>CubicLemma</code> was too broad: the function φ does not occur in Lean, so the translation of φ(t) = c and φ'(t) = 0 into the polynomials is not formalised; the remark on distinctness and the last step of the proof (N ≠ N', N, N' ≠ R̄, invariance of {N, N'} under conjugation) are not formalised; only two of the four theorems have the roots as variables; the names were written without the prefix <code>Cubic.</code>. Done (note, Table 2, the documents).
+</li>
+<li>The header of <code>CubicLemma.lean</code> did not list the last step of Lemma 4.9 as not proved. Done.
+</li>
+<li>The header of <code>SevenAnchors.lean</code> described the results for (3, 3) inexactly. Done.
+</li>
+<li>In <code>AuditUnconditional.lean</code> five declarations of <code>CurveCombinatorics.lean</code> were listed under <code>SevenAnchors.lean</code>, and two theorems cited in the text had no <code>#check</code>. Done.
+</li>
+<li>The note writes the path of a Python program with the macro for Lean names. Kept: the note does the same for <code>code/verify.py</code> throughout.
+</li></ol>
+<p>Checked without finding a problem: every declaration cited in the text depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>; the Riemann–Hurwitz field and the genus field are elaborated in ℤ (no subtraction in ℕ); all sums run over the eight indices 1, ..., 7, ∞; the fields of <code>FibreData</code> match the text; the theorem numbers in the Lean files match the note; the proofs of Proposition 4.8(i) to (iii), the coefficients and conditions in the proof of Lemma 4.9, and the example after it. In a scratch file the reviewer constructed data of type <code>FibreData 7</code> with d_z = d_w = 3, g = 0 and four points in Σ (24 points; every field proved by <code>decide +kernel</code>). These data were added to <code>SevenAnchors.lean</code> as <code>FibreData.threeThreeExample</code>, with <code>threeThreeExample_oddPts</code> and <code>threeThreeExample_hyp</code>: the theorems for d = 3 are not vacuous, and the fields of <code>FibreData</code> do not exclude bidegree (3, 3), so Proposition 4.10 needs the reality argument and Lemma 4.9. The corrected files were not reviewed again; they were checked by the main session and by the final run of the verification script (§10.5).</p>
+<p><strong>Reviewer D5</strong> (one instance, separate context; asked to compare Section 1.3 and the abstract with the local copies of the sources, replacing the failed reviewer D3): one error and twelve inexact descriptions of sources. It checked the cited statements of Pasten 2017 and 2012, Solymosi and de Zeeuw, Ascher, Braune and Turchet, Corvaja, Turchet and Zannier, Garcia-Fritz and Urzúa, Greenfeld, Iliopoulou and Peluse, Lorenzini, Zannier, Solymosi, Conrad, the four preprints of Henriksson, Geiger, Prizmic and the hexagon preprint, and the bibliographic data of the preprints, against the local copies, and found them accurate except as follows. Findings and what was done:</p>
+<ol>
+<li>Error (omitted hypothesis): Section 1.3 said that "(BL) implies that B(A) is not Zariski dense" was known "for four or more rational anchors" (Tao; Corvaja, Turchet and Zannier). These sources assume four points in general position. For rational anchors not on a line the statement follows from Ascher, Braune and Turchet, Proposition 5.1 (any four or more distinct points), since then B(A) ⊂ Q². For anchors on a line it is false: the reviewer gave the point (8/27, √2240/27), at distances 16/9, 17/9, 22/9 and 29/9 from (0, 0), (1, 0), (2, 0) and (3, 0), and the argument that such points are Zariski dense (they come from the rational points of a smooth intersection of two quadrics in P^4 that contains a rational line, which is rational over Q). The main session checked the four distances in exact arithmetic and the smoothness (the five singular members of the diagonal pencil are distinct) and the line by hand. Done: the sentence is corrected and the example is in Section 1.3; the assessment and the novelty table are corrected. No statement or proof of the note is affected: Theorem 1.5 assumes at least eight anchors, and no proof uses the sentence.
+</li>
+<li>Henriksson's first preprint was listed among conditional statements for fixed sets of centres; its result for a fixed configuration (Theorem 5.1) is unconditional, and its conditional results concern rational distance sets. Done.
+</li>
+<li>The open set of that preprint was called "not made explicit"; it is defined by the non-vanishing of a minor and of two resultants, a checkable condition without a geometric description. What the preprint states is Brody hyperbolicity; the absence of curves of genus at most one is a consequence. Done (abstract, Section 1.3, the documents).
+</li>
+<li>The analytic form of Lemma 2.1 of that preprint, the analogue of Lemma 4.2, was not mentioned. Done (two places).
+</li>
+<li>Geiger's Theorem 6.1 was described as using a classification of curves of low genus; it uses that every subvariety of positive dimension off the trivial lines dominates a variety of general type (Pasten and Wang). Done (Section 1.3, the documents).
+</li>
+<li>The planar bound of the hexagon preprint also uses the counting clause of the announced file <code>UniformMordellCountSharp.lean</code>. Done.
+</li>
+<li>Tao's argument, as described by Prizmic, also starts from a normal form of the whole set. Done.
+</li>
+<li>The methods of Vojta, Pasten 2012 and Garcia-Fritz and Urzúa rest on symmetric differentials; the note called forced ramification their mechanism. Done.
+</li>
+<li>Pasten 2012, Theorem 2.3 over Q covers eight anchors on a line with rational mutual distances, not all rational anchors on a line. Done (two places).
+</li>
+<li>Shaffaf works over real quadratic fields; the Zariski statement is in the proof of his Corollary 1. Done.
+</li>
+<li>Lorenzini's Remark 3 concerns integral distance sets; the rational case is Remark 4, which also assumes a conjecture of Guy. Done.
+</li>
+<li>Zannier's Proposition 1.1 needs at least three points and excludes collinear points with integral mutual distances; points of the plane are covered by Remark 1.2. Done.
+</li>
+<li>The numbers 22 and 35 of Henriksson's third preprint are for one value (11/10) of a parameter. Done.
+</li></ol>
+<p>Not checkable with the local copies: Tao's blog post, Vojta 2000, the thesis of Garcia-Fritz, Maehara, Alpöge and Lawrence, the Lean repository on shifted squares, Huff, Peeples, the original archive of the announced statements, the paper of Pasten and Wang, the web page of the hexagon preprint, and the time of the first commit, on which "a few hours before" rests. The corrected passages were reviewed again by R8.</p>
+<p><strong>Reviewer R8</strong> (one instance, separate context; asked to check the passages corrected after reviews L7 and D5, the description of the Lean modules of Section 4.1, the coverage table and the account of the reviews, against the local copies of the sources and the Lean files; not told the conclusions of the main session): no mathematical error. It recomputed the collinear example of finding D5.1 in exact arithmetic, including the smoothness of the intersection of two quadrics and the density argument, and checked every hypothesis of the cited Lean theorems and every field of <code>FibreData.threeThreeExample</code> by hand. Findings and what was done:</p>
+<ol>
+<li>The two sentences on the abc conjecture (after Theorem 1.5 and in Section 1.3) attributed non-density, or the conclusion of Theorem 1.5(a), to Pasten 2017 for at least 47 anchors with coordinates in a number field, without the hypothesis that the anchors are not on a line. Theorem 1.8 there concerns points with both coordinates in one number field; for anchors on a line the points of B(A) need not have that property. Remark 6.6, where the argument is given, has the hypothesis. The same omission as in finding D5.1, carried over from the same draft. Done: both sentences now have the hypothesis. (The main session checked Theorem 1.8 in the local copy.)
+</li>
+<li>Henriksson's third preprint allows eight centres for small values of its parameter (M = (b + 1)^2 − 1 with b ≥ 2); the note said "nine or more". Done.
+</li>
+<li>Tao's argument uses four points that are generic in his sense (outside a proper hypersurface), and Corvaja, Turchet and Zannier describe their argument as a different proof of Tao's result on the Erdős–Ulam problem; the note attributed the non-density for four points in general position to Tao. Done (two places).
+</li>
+<li>The coverage table described the Lean theorems on the fibres as concerning the fibres over the anchors; they also cover the fibre over ∞. Done.
+</li>
+<li>The statement |Σ| = 4 for the example is the theorem <code>FibreData.threeThreeExample_oddPts</code>, which the text did not cite. Done.
+</li>
+<li>"Found after the reviews of revision 3" (the hexagon preprint) was ambiguous, since the reviews of the continuation are also reviews of revision 3. Done: the note now says that the preprint was found after the three review rounds and that its paragraph was checked only in the two later comparisons with the sources.
+</li></ol>
+<p>Not checkable for R8: Tao's blog post, Vojta 2000, Alpöge and Lawrence, the web page of the hexagon preprint, the posting times, and the number of findings of D5 (its report is not published). The corrections made after R8 were checked by the main session only.</p>
+<p>Lean. Two modules were added: <code>SevenAnchors</code> (57 theorems and 10 definitions; the parts of Proposition 4.8 marked C in Table 2 of the note, from the fields of <code>FibreData</code> for n = 7 and the inequality 4g + |Σ| ≤ 4 of Lemma 4.1; and, after review L7, the data <code>FibreData.threeThreeExample</code>) and <code>CubicLemma</code> (10 theorems and 3 definitions; imports Mathlib only). Five declarations of <code>CurveCombinatorics</code> were made public (the keyword <code>private</code> removed) so that the new module can use them; their statements are unchanged. All 128 public declarations of the unconditional audit file depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The final run of the verification script is described in §10.5.</p>
+<p>Literature. A search for statements on curves of low genus for seven anchors found none. It found a preprint of 8 December 2026 (hexagon:2612.00825, primarily AI-generated according to its page), which proves under the announced uniform statement that rational distance sets lie in hypersurfaces of bounded degree; it does not treat a fixed set of anchors. Lemma 4.9 is elementary; it was not searched for specifically and may be known.</p>
+<p>The point (∞, ∞). In Proposition 4.8(iii) the index ∞ may belong to the four indices with multiplicity two or to the four with multiplicity one; the proofs of Proposition 4.8 and of Proposition 4.10 treat it like the other indices (a_∞ = ā_∞ = ∞, and ι fixes (∞, ∞)), so both cases are excluded. The main session checked this step by step before publication and added a remark after the proof of Proposition 4.8 that says so; the data <code>FibreData.threeThreeExample</code> realise the case in which ∞ has multiplicity one.</p>
+<p>What remains open: curves of bidegree (d, d) with d at least 4 for seven anchors. For d = 4 Proposition 4.8(ii) leaves three numerical types. The reality argument of Proposition 4.10 needs the sum of the μ_i^2 to exceed 2d^2, which fails for the types in which all μ_i equal d/2.</p>
 <hr>
 <p><a href="index.html">Back to the experiment page</a></p>
 </body>

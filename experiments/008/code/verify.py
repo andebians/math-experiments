@@ -20,10 +20,16 @@ Python standard library only (fractions).  Every check is exact; nothing is floa
   [7] the numerical inequalities of Sections 4 and 5 on small cases (the general statements
       are proved in the Lean file CrossDist/Counting.lean), the case distinction in the proof
       of Proposition 5.2, and the seven collinear anchors of Remark 5.4
-  [8] the incidence bound |G(A)| <= 4 for eight points (exhaustive over incidence patterns)
+  [8] the incidence bound |G(A)| <= 4 for eight points (exhaustive over incidence patterns);
+      this was Lemma 6.1 of revisions 1 and 2 and is superseded by [10]
   [9] Section 10 (revision 2): the polynomial H of Proposition 10.2, which certifies the size
       condition for the coordinate r_i, and the sum of the absolute values of its coefficients;
       the relation between the forms dz^dw and dx^dy
+ [10] Lemma 6.1 in the form of revision 3 (|G(A)| <= 2 for |A| >= 8, with the description of
+      the possible pairs): the two examples of Remark 6.2, and an exhaustive computation of
+      G(A) for all 8-point subsets of a symmetric set of 13 lattice points and for families of
+      sets built to be adapted to two curves.  The lemma itself is proved in the Lean file
+      CrossDist/AdaptedCount.lean; this is a check of the statement on examples.
 """
 import itertools
 import random
@@ -748,6 +754,155 @@ def check_9():
     jac = GQ(1, 0) * GQ(0, -1) - GQ(0, 1) * GQ(1, 0)
     check("Jacobian determinant of (z, w) = (x+iy, x-iy) is -2i", jac == GQ(0, -2))
 
+# ---------------------------------------------------------------- [10]
+def _line_through(P, Q):
+    """normalised equation (0, c1, c2, c0) of the line through two different points"""
+    c1, c2 = P[1] - Q[1], Q[0] - P[0]
+    c0 = -(c1 * P[0] + c2 * P[1])
+    lead = c1 if c1 != 0 else c2
+    return (Fr(0), Fr(c1) / lead, Fr(c2) / lead, Fr(c0) / lead)
+
+
+def _circle_through(P, Q, R):
+    """normalised equation (1, c1, c2, c0) of the circle through three points, or None if they
+    are collinear"""
+    (x1, y1), (x2, y2), (x3, y3) = P, Q, R
+    det = (x1 - x2) * (y1 - y3) - (x1 - x3) * (y1 - y2)
+    if det == 0:
+        return None
+    n1, n2, n3 = x1 * x1 + y1 * y1, x2 * x2 + y2 * y2, x3 * x3 + y3 * y3
+    # c1 (x1-x2) + c2 (y1-y2) = -(n1-n2),  c1 (x1-x3) + c2 (y1-y3) = -(n1-n3)
+    r1, r2 = -(n1 - n2), -(n1 - n3)
+    c1 = Fr(r1 * (y1 - y3) - r2 * (y1 - y2), det)
+    c2 = Fr((x1 - x2) * r2 - (x1 - x3) * r1, det)
+    c0 = -(n1 + c1 * x1 + c2 * y1)
+    return (Fr(1), c1, c2, c0)
+
+
+def _on(curve, P):
+    c3, c1, c2, c0 = curve
+    return c3 * (P[0] * P[0] + P[1] * P[1]) + c1 * P[0] + c2 * P[1] + c0 == 0
+
+
+def _sigma(curve, P):
+    """reflection in the line, respectively inversion in the circle (None at the centre)"""
+    c3, c1, c2, c0 = curve
+    if c3 == 0:
+        t = 2 * (c1 * P[0] + c2 * P[1] + c0) / (c1 * c1 + c2 * c2)
+        return (P[0] - t * c1, P[1] - t * c2)
+    cx, cy = -c1 / 2, -c2 / 2
+    rho2 = cx * cx + cy * cy - c0
+    dx, dy = P[0] - cx, P[1] - cy
+    n = dx * dx + dy * dy
+    if n == 0:
+        return None
+    return (cx + rho2 * dx / n, cy + rho2 * dy / n)
+
+
+def is_adapted(curve, A):
+    """Definition 1.1 of the note"""
+    c3, c1, c2, c0 = curve
+    pairs = set()
+    for P in A:
+        if _on(curve, P):
+            continue
+        S = _sigma(curve, P)
+        if S is None:                 # the centre of the circle
+            continue
+        pairs.add(frozenset((P, S)))
+    return len(pairs) <= (2 if c3 == 0 else 1)
+
+
+def adapted_curves(A):
+    """G(A) for a set A of at least eight points, by enumeration: a line of G(A) contains at
+    least |A| - 4 >= 2 points of A and a circle at least |A| - 3 >= 3."""
+    A = [(Fr(x), Fr(y)) for (x, y) in A]
+    assert len(set(A)) == len(A) >= 8
+    cands = set()
+    for P, Q in itertools.combinations(A, 2):
+        cands.add(_line_through(P, Q))
+    for P, Q, R in itertools.combinations(A, 3):
+        c = _circle_through(P, Q, R)
+        if c is not None:
+            cands.add(c)
+    return {c for c in cands if is_adapted(c, A)}, A
+
+
+def lemma_6_1_holds(A):
+    """the assertions of Lemma 6.1 for the set A; returns (ok, |G(A)|)"""
+    G, A = adapted_curves(A)
+    lines = [c for c in G if c[0] == 0]
+    circles = [c for c in G if c[0] != 0]
+    ok = len(G) <= 2 and len(circles) <= 1
+    if len(lines) == 2:
+        (_, a1, b1, _), (_, a2, b2, _) = lines
+        ok = ok and a1 * a2 + b1 * b2 == 0 and not circles
+        ok = ok and all(_on(lines[0], P) or _on(lines[1], P) for P in A)
+    if len(lines) > 2:
+        ok = False
+    return ok, len(G)
+
+
+def check_10():
+    print("[10] Lemma 6.1 (revision 3): G(A) has at most two elements if |A| >= 8")
+    h = Fr(1, 2)
+    p, q = (Fr(3, 5), Fr(4, 5)), (Fr(5, 13), Fr(12, 13))
+    ex1 = [p, (p[0], -p[1]), q, (q[0], -q[1]), (1, 0), (0, 0), (2, 0), (h, 0)]
+    G1, _ = adapted_curves(ex1)
+    check("Remark 6.2, first example {p, conj p, q, conj q, 1, 0, 2, 1/2}: G(A) = {real axis, "
+          "unit circle}", G1 == {(0, 0, 1, 0), (1, 0, 0, -1)})
+    ex2 = [(1, 0), (-1, 0), (2, 0), (-2, 0), (0, 1), (0, -1), (0, 2), (0, -2)]
+    G2, _ = adapted_curves(ex2)
+    check("Remark 6.2, second example {+-1, +-2, +-i, +-2i}: G(A) = {the two coordinate axes}",
+          G2 == {(0, 0, 1, 0), (0, 1, 0, 0)})
+    # all 8-point subsets of the 13 lattice points with |x| + |y| <= 2
+    pts = [(x, y) for x in range(-2, 3) for y in range(-2, 3) if abs(x) + abs(y) <= 2]
+    assert len(pts) == 13
+    good, hist, total = True, {}, 0
+    for A in itertools.combinations(pts, 8):
+        ok, g = lemma_6_1_holds(A)
+        good &= ok
+        hist[g] = hist.get(g, 0) + 1
+        total += 1
+    check("all %d subsets of eight of the 13 lattice points with |x|+|y| <= 2: the assertions of "
+          "Lemma 6.1 hold" % total, good,
+          "(|G(A)| = 0, 1, 2 for %d, %d, %d subsets)" % (hist.get(0, 0), hist.get(1, 0), hist.get(2, 0)))
+    # families built to be adapted to two curves
+    random.seed(10)
+    good, n2, tot = True, 0, 0
+    unit = [(Fr(1 - t * t, 1 + t * t), Fr(2 * t, 1 + t * t)) for t in
+            (Fr(1, 2), Fr(1, 3), Fr(2, 3), Fr(1, 4), Fr(3, 4), Fr(1, 5), Fr(2, 5))]
+    for _ in range(150):
+        kind = random.randint(0, 2)
+        if kind == 0:      # a line with two mirror pairs and a circle with centre and inverse pair
+            a, b = random.sample(unit, 2)
+            t = Fr(random.randint(2, 9), random.randint(1, 5))
+            if t == 1:
+                continue
+            A = {a, (a[0], -a[1]), b, (b[0], -b[1]), (Fr(1), Fr(0)), (Fr(-1), Fr(0)),
+                 (Fr(0), Fr(0)), (t, Fr(0)), (1 / t, Fr(0))}
+        elif kind == 1:    # two perpendicular lines
+            xs = random.sample(range(1, 9), 2)
+            ys = random.sample(range(1, 9), 2)
+            A = {(Fr(s * x), Fr(0)) for x in xs for s in (1, -1)} | \
+                {(Fr(0), Fr(s * y)) for y in ys for s in (1, -1)}
+            if random.random() < 0.5:
+                A.add((Fr(0), Fr(0)))
+        else:              # points of the unit circle, the centre, an inverse pair, extra points
+            A = set(random.sample(unit, 5)) | {(Fr(0), Fr(0)), (Fr(3), Fr(0)), (Fr(1, 3), Fr(0))}
+            if random.random() < 0.5:
+                A.add((Fr(-1), Fr(0)))
+        if len(A) < 8:
+            continue
+        ok, g = lemma_6_1_holds(sorted(A))
+        good &= ok
+        n2 += (g == 2)
+        tot += 1
+    check("%d sets built to be adapted to a line and a circle, to two perpendicular lines, or to "
+          "a circle: the assertions of Lemma 6.1 hold" % tot, good,
+          "(|G(A)| = 2 in %d cases)" % n2)
+
+
 
 def main():
     check_1()
@@ -759,6 +914,7 @@ def main():
     check_7()
     check_8()
     check_9()
+    check_10()
     print("%d checks, %d failed" % (OK + FAIL, FAIL))
     return 1 if FAIL else 0
 

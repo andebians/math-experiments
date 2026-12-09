@@ -9,6 +9,7 @@ only the implication
 
     announced statement  +  hclass   ==>   numerical bound.
 -/
+import CrossDist.DistanceVariety
 import CrossDist.Counting
 
 set_option autoImplicit false
@@ -26,7 +27,7 @@ statement, and assume `hclass`: whenever an irreducible closed subset `Z` of the
 that does not dominate a positive-dimensional variety of general type contains the distance
 vectors of two different points at rational distance from all anchors, these points lie in `G`.
 Then at most `ack 23 (σ + 1)` points at rational distance from all anchors lie outside `G`. -/
-theorem bound_of_classification (hst : UniformBombieriLang.Statement) {σ : ℕ} (hn : n ≤ σ)
+theorem bound_of_classification (hst : UniformBombieriLang.UniformPoints.PointBounds.Lang) {σ : ℕ} (hn : n ≤ σ)
     (hσ : 4 ≤ σ) (i₀ i₁ i₂ : Fin n)
     (h : (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0)
     (G : Set (ℝ × ℝ))
@@ -63,7 +64,7 @@ irreducible closed subset of the part of the distance variety over the line or c
 of general type contains the distance vector of at most one point (in the note: because all
 components of this curve have genus at least two).  Then the line or circle contains at most
 `ack 23 (σ + 1)` points at rational distance from all anchors. -/
-theorem bound_on_curve_of_classification (hst : UniformBombieriLang.Statement) {σ : ℕ}
+theorem bound_on_curve_of_classification (hst : UniformBombieriLang.UniformPoints.PointBounds.Lang) {σ : ℕ}
     (hn : n ≤ σ) (hσ : 4 ≤ σ) (i₀ i₁ i₂ : Fin n)
     (h : (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0)
     (c₀ c₁ c₂ c₃ : ℝ)
@@ -89,7 +90,7 @@ theorem bound_on_curve_of_classification (hst : UniformBombieriLang.Statement) {
   simpa using key
 
 /-- The case of eight anchors used in the note: at most `ack 23 9` exceptional points. -/
-theorem eight_anchors (hst : UniformBombieriLang.Statement) (a b : Fin 8 → ℝ) (i₀ i₁ i₂ : Fin 8)
+theorem eight_anchors (hst : UniformBombieriLang.UniformPoints.PointBounds.Lang) (a b : Fin 8 → ℝ) (i₀ i₁ i₂ : Fin 8)
     (h : (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0)
     (G : Set (ℝ × ℝ))
     (hclass : ∀ Z : Set (Fin 8 → ℂ),

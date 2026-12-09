@@ -1,14 +1,14 @@
 name = "crossdist"
-version = "1.0.0"
+version = "3.0.0"
 defaultTargets = ["CrossDist"]
 
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
 
-# The announced statements `UniformBombieriLang.Statement`, `BombieriLangHypersurface.Statement`
-# and `MordellPlaneCurves.Statement` are imported, unmodified, from the public mirror of the 41
-# statement files at the pinned commit below.  The mirror pins the Lean toolchain (v4.33.1) and
+# The announced statements `UniformBombieriLang.Statement`, `BombieriLangHypersurface.Statement`,
+# `MordellPlaneCurves.Statement` and `BombieriLangHeights.Statement` are imported, unmodified,
+# from the public mirror of the 41 statement files at the pinned commit below.  The mirror pins the Lean toolchain (v4.33.1) and
 # Mathlib (0df444a360eaa60ab8c11dca51a86af692955474).
 [[require]]
 name = "statements_12_07"

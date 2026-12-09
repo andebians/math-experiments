@@ -5,7 +5,11 @@ Two further announced statements are imported, unmodified, from the pinned mirro
 `lakefile.toml`): `BombieriLangHypersurface.Statement` and `MordellPlaneCurves.Statement`.
 Nothing in this file uses the declarations `BombieriLangHypersurface.statement` and
 `MordellPlaneCurves.statement` (which are `sorry` upstream): the announced statements only
-occur as hypotheses `h`.
+occur as hypotheses `h`.  Since revision 3 the hypothesis of `general_over_rational` and of the
+two theorems derived from it is the component `GeneralOver` (with the function
+`g ↦ ack 19 (g + 6)`) that the proof uses, and no longer the whole conjunction
+`BombieriLangHypersurface.Statement`; `generalOver_of_statement` records that it is a component
+of the announced statement.
 
 Contents:
 * `bounded_finite`: for fixed `n` and `b` there are only finitely many non-zero polynomials
@@ -153,7 +157,7 @@ at most `ack 19 (g + 7)`.
 
 The announced statement also asks for the size condition for the primitive element; for the
 primitive element `0` it holds by `algOfSize_zero`. -/
-theorem general_over_rational (h : BombieriLangHypersurface.Statement) (g : ℕ)
+theorem general_over_rational (h : BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver fun g => ack 19 (g + 6)) (g : ℕ)
     (V : ProjVariety ℚ) (b : Fin (V.M + 1)) (hb : X b ∉ V.ideal) (n : ℕ)
     (T : Fin n → Fin (V.M + 1)) (hg : V.M ≤ g)
     (hi : AlgebraicIndependent ℚ fun l => indeterminateValues V 0 hb (some (T l)))
@@ -176,7 +180,7 @@ theorem general_over_rational (h : BombieriLangHypersurface.Statement) (g : ℕ)
       have h0 : indeterminateValues V 0 hb none = 0 := by simp [indeterminateValues]
       rw [h0]
       exact algOfSize_zero (one_le_of_algOfSize (hs b)) _
-  rcases h.2.1.1 g ℚ 0 V b hb n T hθ hg hi hs' ht ℚ x hx with hz | he | hl
+  rcases h g ℚ 0 V b hb n T hθ hg hi hs' ht ℚ x hx with hz | he | hl
   · exact absurd hz hx₀
   · exact Or.inl he
   · refine Or.inr ?_
@@ -186,7 +190,7 @@ theorem general_over_rational (h : BombieriLangHypersurface.Statement) (g : ℕ)
 
 /-- `general_over_rational` for a point with coprime integer coordinates `z`, with the height
 written out: it is the logarithm of the largest absolute value of a coordinate. -/
-theorem general_over_rational_int (h : BombieriLangHypersurface.Statement) (g : ℕ)
+theorem general_over_rational_int (h : BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver fun g => ack 19 (g + 6)) (g : ℕ)
     (V : ProjVariety ℚ) (b : Fin (V.M + 1)) (hb : X b ∉ V.ideal) (n : ℕ)
     (T : Fin n → Fin (V.M + 1)) (hg : V.M ≤ g)
     (hi : AlgebraicIndependent ℚ fun l => indeterminateValues V 0 hb (some (T l)))
@@ -205,7 +209,7 @@ theorem general_over_rational_int (h : BombieriLangHypersurface.Statement) (g : 
 
 /-- `general_over_rational` with the product of all non-zero polynomials that are
 `Bounded (ack 19 (g + 6))` in the first alternative. -/
-theorem rational_point_alternative (h : BombieriLangHypersurface.Statement) (g : ℕ)
+theorem rational_point_alternative (h : BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver fun g => ack 19 (g + 6)) (g : ℕ)
     (V : ProjVariety ℚ) (b : Fin (V.M + 1)) (hb : X b ∉ V.ideal) (n : ℕ)
     (T : Fin n → Fin (V.M + 1)) (hg : V.M ≤ g)
     (hi : AlgebraicIndependent ℚ fun l => indeterminateValues V 0 hb (some (T l)))
@@ -219,7 +223,13 @@ theorem rational_point_alternative (h : BombieriLangHypersurface.Statement) (g :
   · exact Or.inl (sievePoly_vanishes he)
   · exact Or.inr hl
 
-open MordellPlaneCurves.AbcStatement MordellPlaneCurves.Arithmetic in
+/-- `GeneralOver`, with the function `g ↦ ack 19 (g + 6)`, is a component of the announced
+statement `BombieriLangHypersurface.Statement`. -/
+theorem generalOver_of_statement (hS : BombieriLangHypersurface.Statement) :
+    BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver fun g => ack 19 (g + 6) :=
+  hS.2.1.1
+
+open MordellPlaneCurves.AbcStatement MordellPlaneCurves.Arithmetic  in
 /-- The announced statement `MordellPlaneCurves.Statement`, read at the field `ℚ`: if
 `G ∈ ℚ[X, Y]` has total degree at most `δ`, coefficients of logarithmic height at most `η`, and
 satisfies the hypothesis `HasLargeHeight` of the announced file (over the algebraic numbers it

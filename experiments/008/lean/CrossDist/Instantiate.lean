@@ -1,10 +1,16 @@
 /-
-Instantiation of the announced statement `UniformBombieriLang.Statement` at the field of
-complex numbers and the field of rational numbers.
+Instantiation of the component `Lang` of the announced statement
+`UniformBombieriLang.Statement` at the field of complex numbers and the field of rational
+numbers.
 
 The statement is imported, unmodified, from the pinned mirror (see `lakefile.toml`).  Nothing
 in this file uses the declaration `UniformBombieriLang.statement` (which is `sorry` upstream):
-the announced statement only occurs as a hypothesis `h`.
+the component only occurs as a hypothesis `h`.
+
+Since revision 3 the hypothesis of `rational_cover` is the component
+`UniformBombieriLang.UniformPoints.PointBounds.Lang`, which is all that the proof uses, and no
+longer the whole conjunction `UniformBombieriLang.Statement`; `lang_of_statement` records that
+it is a component of the announced statement.
 -/
 import Statements.UniformBombieriLang
 
@@ -25,8 +31,8 @@ algebraically closed field `ℂ`, the empty set of transcendentals and the small
 field: the rational points of a subset `X` of `ℂ^N` cut out by polynomials of degree at most `σ`
 (with `N ≤ σ`) are covered by at most `ack 23 (σ + 1)` irreducible closed subsets of `X`, none of
 which dominates a positive-dimensional variety of general type. -/
-theorem rational_cover (h : UniformBombieriLang.Statement) {σ N : ℕ} (hN : N ≤ σ) (hσ : 1 ≤ σ)
-    (X : Set (Fin N → ℂ)) (hX : CutOutInWeight σ X) :
+theorem rational_cover (h : UniformBombieriLang.UniformPoints.PointBounds.Lang) {σ N : ℕ}
+    (hN : N ≤ σ) (hσ : 1 ≤ σ) (X : Set (Fin N → ℂ)) (hX : CutOutInWeight σ X) :
     ∃ 𝒵 : Set (Set (Fin N → ℂ)), 𝒵.encard ≤ (ack 23 (σ + 1) : ℕ) ∧ ratPoints X ⊆ ⋃₀ 𝒵 ∧
       ∀ Z ∈ 𝒵, Irred X Z ∧ CutOutInWeight (ack 23 (σ + 1)) Z ∧ ∀ e, ¬ Dominates e Z := by
   have hind : AlgebraicIndepOn ℚ id (∅ : Set ℂ) := by
@@ -36,7 +42,7 @@ theorem rational_cover (h : UniformBombieriLang.Statement) {σ N : ℕ} (hN : N 
       ≤ (σ : Cardinal) := by
     rw [IntermediateField.rank_bot]
     exact_mod_cast hσ
-  obtain ⟨𝒵, hcard, hcov, hZ⟩ := h.2.1 ℂ σ N hN ∅ hind ⊥ hrank X hX
+  obtain ⟨𝒵, hcard, hcov, hZ⟩ := h ℂ σ N hN ∅ hind ⊥ hrank X hX
   refine ⟨𝒵, hcard, ?_, hZ⟩
   intro x hx
   apply hcov
@@ -44,5 +50,10 @@ theorem rational_cover (h : UniformBombieriLang.Statement) {σ N : ℕ} (hN : N 
   obtain ⟨q, hq⟩ := hx.2 i
   rw [hq]
   exact SubfieldClass.ratCast_mem _ q
+
+/-- `Lang` is the second component of the announced statement `UniformBombieriLang.Statement`. -/
+theorem lang_of_statement (hS : UniformBombieriLang.Statement) :
+    UniformBombieriLang.UniformPoints.PointBounds.Lang :=
+  hS.2.1
 
 end CrossDist

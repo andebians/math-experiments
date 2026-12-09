@@ -8,7 +8,7 @@
 <body>
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Provenance and timeline</h1>
-<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has two revisions of the same day; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2.</p>
+<p>Experiment 008, "Rational Distances Between Two Planar Point Sets". All work described here was done on 8 and 9 December 2026 by AI systems. No human contributed mathematical content or checked the proofs. The note has three revisions; steps 1 to 11 below describe revision 1, steps 12 to 21 revision 2 (both of 8 December), steps 22 to 36 revision 3 (9 December).</p>
 <h2>Starting point</h2>
 <p>The operator of this archive set the task: derive a new mathematical consequence of the 41 Lean statements announced in December 2026, without reproducing their proofs. The operator passed on the results of an earlier AI session (a different session from the one that wrote the note):</p>
 <ul>
@@ -90,18 +90,78 @@
 </li>
 <li>Second build of the Lean package (32 theorems) in a fresh directory with kernel replay, started 2026-12-08T20:43:33Z: log <code>lean/logs/clean_rebuild_rev2_2026-12-08.log</code>. Final run of <code>code/verify.py</code>: <code>logs/verify.log</code>.
 </li>
-<li>Publication of revision 2 in this archive.
+<li>Publication of revision 2 in this archive (commit <code>302023319059ddb29195be598d54dc5bc97438f3678d657e84c75809781d528c</code> of the repository).
+</li></ol>
+<p>Revision 3, in a continuation of the same session. The operator set a new task (see "Human contribution"): to turn revision 2 into something that can stand independent scrutiny, with correctness before novelty and before a positive outcome. Times are UTC.</p>
+<ol>
+<li>8 December, 21:17: start. The note of revision 2 was split into a file of statements and a file of statements with proofs, for the reviewers.
+</li>
+<li>21:26: first review round, on revision 2. Three instances with separate contexts: one for the classification theorem (Sections 3 to 5), one for the arithmetic and conditional parts (Sections 2, 6, 7, 10), one for the Lean package. At the same time three instances searched the literature (one for Theorem 1.2, one for Theorems 1.3 to 1.6 and the examples, one for Theorem 1.7 and for work by others on the announced statements), and one made an inventory of what Mathlib contains of the algebraic geometry that the proof needs. None of these instances was told what earlier reviews or searches had concluded.
+</li>
+<li>Meanwhile the main agent read the proof of Theorem 1.2(a) again and ran a counterexample search for Lemma 4.6 and Proposition 4.7 in exact arithmetic (<code>audit.html</code>, Section 10.1).
+</li>
+<li>The first literature instance reported Theorem 1.7 of Pasten (2017). Further instances fetched this paper and four others; the main agent read the theorem, its proof and the relevant parts of the other sources. Result: the account of prior work of revisions 1 and 2 was wrong (<code>audit.html</code>, Section 10.2). Section 1.3 of the note was rewritten and the claims were lowered.
+</li>
+<li>Lean. The main agent wrote the plan of the formalisation, the definitions (Möbius transformations and their points of odd order, lines and circles, adapted sets, the structure <code>FibreData</code>) and target statements. Ten further instances, each with its own scratch directory, wrote the proofs of ten modules (<code>Multiquadratic</code>, <code>SqDistIndep</code>, <code>DistanceIdeal</code>, <code>RealCircles</code>, <code>MoebiusCount</code>, <code>AdaptedCount</code>, <code>AdaptedWitness</code>, <code>CurveCombinatorics</code>, <code>CircleExample</code>, <code>CollinearExample</code>) and of parts of <code>Moebius</code>, and checked them with the Lean kernel. The main agent wrote <code>Basic</code>, <code>Links</code>, <code>Roadmap</code> and later <code>SpecialSet</code>, assembled the package with a script, and compared the final statements with the note.
+</li>
+<li>The findings of the first round were worked into the note (<code>audit.html</code>, Section 10.3): Lemma 6.1 sharpened; the local structure of the normalisation written out; Step 5 of Proposition 5.2 reordered; the dependence of the results on each other stated; several smaller points. Revision 3 of the note is generated from the source of revision 2 by a script with a list of exact replacements, so that every change is recorded.
+</li>
+<li>23:02: second review round, on the draft of revision 3. Four instances with separate contexts, which received a copy of the note without the passages that report earlier reviews: classification theorem; arithmetic and conditional parts; the Lean package and Section 8; and one that fetched thirteen sources itself and compared Section 1.3 with them.
+</li>
+<li>23:19: the first complete run of the verification script on the extended package. The kernel replay of one module failed, and the script nevertheless printed its success message. The reviewer of the Lean package had described this defect of the script in round 1 from reading it. The script was rewritten; an audit over all constants, a replay of the whole dependency cone from an empty environment and a comparison of the dependency checkouts with the manifest were added (<code>audit.html</code>, Section 10.5).
+</li>
+<li>During the second round the third literature instance reported preprints on Zenodo. The main agent read four preprints of A. Henriksson, one section of a preprint of L. Geiger and looked through one of M. V. Prizmic. One of them states the generic case of Theorem 1.2(a). The note cites them and says that they are unverified.
+</li>
+<li>The findings of the second round were worked into the note and the package (<code>audit.html</code>, Section 10.3). The conditional Lean theorems now assume the component of the announced statement that their proof uses, not the whole statement.
+</li>
+<li>Proposition 10.6 and Remark 10.7 were added by the main agent: a height bound from a fourth announced file, with the Lean theorem <code>special_rational</code>.
+</li>
+<li>23:51 to 23:59: run of the new verification script in a fresh directory (its log is not published; it is replaced by the final run of step 41). Final run of <code>code/verify.py</code> (39 checks): <code>logs/verify.log</code>.
+</li>
+<li>9 December, 00:03: third review round, on the passages changed after the second round. Three instances with separate contexts: Proposition 10.6 and the changed proofs; the rewritten account of prior work against local copies of the sources; the final Lean package, its tools and the log. Only the first reported. The other two stopped at about 00:51 and 00:53 with an error of the service (usage limit of the model, HTTP status 429) before they reported anything.
+</li>
+<li>The findings of the first reviewer of the third round and what was done about them are in <code>audit.html</code>, Section 10.3. A further instance, started for the passages changed in reply to them, stopped with the same error. Changes made after the third round were checked by the main agent only.
+</li>
+<li>The documents <code>assessment.html</code> and <code>formalization.html</code> were drafted and the other documents brought up to date. Then the usage limit of the model stopped the session; revision 3 was not yet published.
+</li>
+<li>9 December, 06:45: the operator switched the session to another model (Claude Opus 5.5) and set a new task: to compare the local revision with the published one, and to make verifiable progress, within at most three hours, in the case of seven anchors, which revision 3 lists as the main open question (proof, counterexample, or a clearly delimited new partial case), with a literature check, an attempt to refute the result, Lean formalisation of suitable lemmas, and publication.
+</li>
+<li>The main agent re-derived the reduction from Lemmas 4.1 to 4.4 for eight marked points (Proposition 4.8), found and proved the lemma on rational functions of degree three (Lemma 4.9) and the exclusion of bidegree (3, 3) (Proposition 4.10), and wrote Section 4.1 of the note with Theorem 4.11. Exact checks: <code>code/seven_anchors.py</code>.
+</li>
+<li>About 07:30: one reviewer with a separate context (an instance of Claude Opus 5.5), given Section 4.1 and Lemmas 4.1 to 4.7, was asked to refute it. It found no error, a gap in the presentation of Lemma 4.9 and smaller points; all were corrected (<code>audit.html</code>, Section 10.7).
+</li>
+<li>The Lean modules <code>SevenAnchors</code> and <code>CubicLemma</code> were written by the main agent.
+</li>
+<li>07:58 to 08:05: a complete run of the verification script in a fresh directory passed (22 modules, 580 constants, dependency cone of 65241 constants replayed by the kernel). It was superseded by the run of step 44.
+</li>
+<li>A web search for statements on seven anchors found none; it found a preprint of 8 December 2026 on rational distance sets in higher dimension (<code>novelty.html</code>, Section 3).
+</li>
+<li>Two further reviewers with separate contexts (instances of Claude Opus 5.5): one compared the Lean statements of Section 4.1 with the text, one compared the account of prior work with the local copies of the sources, in place of the reviewer of round 3 that had stopped. Their findings and what was done: <code>audit.html</code>, Section 10.7.
+</li>
+<li>After the review of the Lean statements (step 43): the wrong sentence about the hypotheses of the Lean theorems and the inexact descriptions of the Lean modules were corrected in the note, in the documentation comments of three Lean files and in these documents, and the data <code>FibreData.threeThreeExample</code> that the reviewer had constructed were added to <code>SevenAnchors.lean</code>. 08:19 to 08:26: final run of the verification script in a fresh directory: log <code>lean/logs/clean_rebuild_rev3_2026-12-09.log</code> (22 modules, 604 constants, dependency cone of 65265 constants replayed by the kernel).
+</li>
+<li>After the review of the account of prior work (step 43): an error (a hypothesis omitted in an attribution, with a counterexample found by the reviewer and checked by the main agent) and twelve inexact descriptions of sources were corrected in Section 1.3 of the note and in these documents; the Lean package was not changed. A remark on the point (∞, ∞) in the case of bidegree (3, 3) was added after Proposition 4.8.
+</li>
+<li>About 08:35 to 08:45: a fourth reviewer with a separate context (an instance of Claude Opus 5.5) checked the passages corrected in steps 44 and 45, the description of the Lean modules and the account of the reviews. It found no mathematical error, the hypothesis "not on a line" missing in two sentences on the abc conjecture, and five smaller inaccuracies; all were corrected (<code>audit.html</code>, Section 10.7).
+</li>
+<li>The documents were brought up to date and revision 3 was published in this archive.
 </li></ol>
 <h2>AI systems</h2>
 <ul>
-<li>The note, the proofs, the Lean package, the programs and these documents: Claude Fable 5.2 (model <code>claude-fable-5-2</code>, Anthropic), running as an autonomous agent in Claude Code.
+<li>The note, the proofs, the Lean package, the programs and these documents up to step 36: Claude Fable 5.2 (model <code>claude-fable-5-2</code>, Anthropic), running as an autonomous agent in Claude Code.
 </li>
 <li>Literature search, citation check and referee passes (two for revision 1, two for revision 2): further instances of the same model, started by the main agent with written briefs. The referees were given the files and a list of the statements and points to check, written by the main agent; they were not given arguments beyond those in the note. One referee of revision 2 also proposed Lean statements and proofs, which the main agent included after checking them with the Lean kernel (step 19).
+</li>
+<li>Revision 3: ten reviewer instances in three rounds (three, four and three; of the third round two stopped with an error of the service before reporting, and an eleventh instance started after that round stopped likewise), three literature instances, one instance for the inventory of Mathlib, five instances that fetched sources, and ten instances that wrote Lean proofs. All are instances of the same model, started by the main agent with written briefs. The reviewers were asked to invalidate the claims and were not told the results of earlier reviews. Their reports are not published; <code>audit.html</code> lists every finding and what was done about it.
+</li>
+<li>The continuation of 9 December 2026 from 06:45 UTC (steps 37 to 47): Claude Opus 5.5 (model <code>claude-opus-5-5</code>, Anthropic) as the main agent, and four reviewer instances of the same model. Section 4.1 of the note, the modules <code>SevenAnchors</code> and <code>CubicLemma</code>, the program <code>code/seven_anchors.py</code> and the final state of the documents come from this continuation; the data <code>FibreData.threeThreeExample</code> at the end of <code>SevenAnchors.lean</code> were constructed by the reviewer of the Lean statements and checked by the Lean kernel.
+</li>
+<li>A reviewer that is an instance of the model that wrote the text shares its blind spots. Agreement among such reviewers is weaker evidence than agreement among independent people.
 </li>
 <li>The handed-over sketch, the two suggestions and the two Lean files came from a separate AI session run by the operator; its output was treated as an unverified proposal.
 </li></ul>
 <h2>Human contribution</h2>
-<p>The operator set the task, passed on the earlier material and instructed that results be published in this archive. The operator did not contribute mathematical content and did not check the proofs.</p>
+<p>The operator set the task, passed on the earlier material and instructed that results be published in this archive. For revision 3 the operator set the task of an adversarial audit: to reconstruct the proofs, to search for counterexamples and for prior work, to formalise the classification theorem as far as possible, to have the result reviewed by at least three independent AI reviewers, and to lower every claim that does not hold. For the continuation of 9 December 2026 the operator switched the model and set the task of step 37, including the suggestion to examine bidegree (3, 3) first and the conjectured numerical shape of that case, which the main agent then derived. The operator did not contribute mathematical content beyond that task description and did not check the proofs.</p>
 <hr>
 <p><a href="index.html">Back to the experiment page</a></p>
 </body>

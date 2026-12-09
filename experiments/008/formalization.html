@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formalization coverage and roadmap: Rational Distances Between Two Planar Point Sets</title>
+</head>
+<body>
+<p><a href="index.html">Back to the experiment page</a></p>
+<h1>Formalization: coverage, dependency graph and roadmap</h1>
+<p>Revision 3, 9 December 2026. This document belongs to the Lean package <code>CrossDist</code> in the directory <code>lean/</code> (Lean 4.33.1, Mathlib at commit 0df444a360eaa60ab8c11dca51a86af692955474). It says, step by step, what the Lean kernel has checked, what is only deduced from hypotheses, and what is not formalised. Section numbers refer to revision 3 of the note.</p>
+<p><strong>Result in one sentence.</strong> Theorem 1.2(a) of the note is not verified in Lean, and none of Theorems 1.2 to 1.7 and 4.11 is verified as stated. The package verifies the parts of the proof that can be stated with the present Mathlib, and for the remaining parts it proves the deductions from hypotheses that are listed below one by one.</p>
+<p>The reason is the library, not the length of the argument. The statement of Theorem 1.2(a) needs the geometric genus of a curve, and Mathlib at this commit contains no definition of the genus of a curve or of a function field (Section 6). The proof needs the Riemann–Hurwitz formula and the genus formula for curves on the product of two projective lines. A formal proof would have to begin with the theorem of Riemann–Roch for function fields of curves. This was not attempted in the time available; Section 7 lists the missing theorems.</p>
+<h2>1. The package</h2>
+<ul>
+<li>22 modules with 604 constants: 480 theorems, 115 definitions, 9 others (structures, constructors, recursors). These numbers are computed by <code>lean/tools/AxiomAudit.lean</code> and are printed in the build log.
+</li>
+<li>17 modules import Mathlib only (531 constants): <code>Basic</code>, <code>Multiquadratic</code>, <code>SqDistIndep</code>, <code>DistanceIdeal</code>, <code>Moebius</code>, <code>RealCircles</code>, <code>MoebiusCount</code>, <code>AdaptedCount</code>, <code>AdaptedWitness</code>, <code>Links</code>, <code>Counting</code>, <code>CurveCombinatorics</code>, <code>SevenAnchors</code>, <code>CubicLemma</code>, <code>CircleExample</code>, <code>CollinearExample</code>, <code>Roadmap</code>. (<code>CurveCombinatorics</code> and <code>SevenAnchors</code> prove theorems about the structure <code>FibreData</code>, whose fields are hypotheses; see Section 5.1.)
+</li>
+<li>5 modules import files of the announced statements, which occur as hypotheses only: <code>Instantiate</code>, <code>DistanceVariety</code>, <code>Reduction</code>, <code>Effective</code>, <code>SpecialSet</code>.
+</li>
+<li>Every constant depends only on the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. <code>sorryAx</code> does not occur, and none of the four declarations <code>statement</code> of the announced files, whose proofs are <code>sorry</code>, occurs among the 65265 constants on which the package depends.
+</li>
+<li>The package of revision 2 had 5 modules with 79 constants (66 theorems). The modules <code>SevenAnchors</code> and <code>CubicLemma</code> were added for Section 4.1 of the note (seven anchors) in the continuation of 9 December 2026 (Section 2a).
+</li></ul>
+<p>Status letters used below, as in Table 1 of the note:</p>
+<ul>
+<li><strong>K</strong>: proved in Lean without hypotheses beyond those of the mathematical statement, and checked by the kernel.
+</li>
+<li><strong>C</strong>: the deduction is proved in Lean from hypotheses that are stated explicitly and are not derived in Lean. A step marked C is not verified; only an implication is.
+</li>
+<li><strong>N</strong>: not formalised.
+</li></ul>
+<h2>2. Coverage of the proof chain</h2>
+<p>The ten steps are those named in the task for this revision.</p>
+<table border="1" cellpadding="4">
+<tr><th>Step</th><th>Status</th><th>Lean declarations</th><th>Not covered</th></tr>
+<tr><td>1. Definition of the distance variety</td><td>K</td><td><code>distSurface</code> (the surface W_A in C^(n+2)), <code>distSet</code> (X_A in C^n), <code>ratDistPoints</code> (B(A)), <code>distVec</code>; Lemma 3.1: <code>eval_polX_polY</code>, <code>mem_distSet_iff</code>, <code>distSet_cutOut</code>, <code>distVec_injective</code></td><td>The varieties are sets of complex points with their vanishing ideals, not schemes. The projective closure and the normalisation of Proposition 3.2 are not defined. <code>distSet_cutOut</code> is phrased with the definition <code>CutOutInWeight</code> of the announced file.</td></tr>
+<tr><td>2. Irreducibility and function field</td><td>K, in part</td><td><code>surfIdeal_isPrime</code>, <code>vanishingIdeal_distSurface</code>, <code>vanishingIdeal_distSet_isPrime</code>, <code>surfIdeal_existsUnique_expansion</code>, <code>surfIdeal_quotient_isDomain</code>, <code>sqIndep_sqDistPoly</code></td><td>That the function field has degree 2^n over C(x,y) is the combination of <code>sqIndep_sqDistPoly</code> with <code>finrank_intermediateField_adjoin_sqrt</code> and is not stated as one theorem. That W_A has dimension two is not formalised. That X_A is closed is proved only when three anchors are not collinear.</td></tr>
+<tr><td>3. Multiquadratic covers and their ramification</td><td>K for the field theory, N for the ramification</td><td><code>SqIndep</code>, <code>isSquare_or_isSquare_mul_of_isSquare_adjoin</code>, <code>linearIndependent_sqrt_monomials</code>, <code>finrank_intermediateField_adjoin_sqrt</code></td><td>Lemma 4.1 (the cover of a curve C by a curve Z, its degree 2^k and its ramification over the points where some f_i has odd order) needs places of function fields of curves. Only its arithmetic is proved: <code>genus_le_one_iff</code>.</td></tr>
+<tr><td>4. Riemann–Hurwitz</td><td>N</td><td>none</td><td>Not in Mathlib. It enters as the fields <code>rh_z</code>, <code>rh_w</code> of the structure <code>FibreData</code>, that is, as a hypothesis.</td></tr>
+<tr><td>5. Genus and multiplicity inequalities</td><td>C</td><td>Lemma 4.2: <code>FibreData.parity_z</code>, <code>FibreData.parity_w</code>. Lemma 4.3: <code>FibreData.ramification_z</code>, <code>FibreData.ramification_w</code>. Lemma 4.4, last assertion: <code>FibreData.uZ_le_mu</code>, <code>FibreData.uW_le_mu</code></td><td>The two substantial assertions of Lemma 4.4 (the number of branches at a point is at most its multiplicity; the genus formula with the multiplicities) are the fields <code>branches_le</code> and <code>genus_formula</code>, that is, hypotheses.</td></tr>
+<tr><td>6. Exclusion of higher projection degrees</td><td>C</td><td>Proposition 4.5: <code>FibreData.bidegree_one</code> (n = 8) and <code>FibreData.bidegree_one_of_le</code> (every n at least 8, by <code>FibreData.restrict</code>); a structure that satisfies all fields exists: <code>FibreData.lineExample</code></td><td>The fields of <code>FibreData</code> are not derived from a curve.</td></tr>
+<tr><td>7. Möbius transformation classification</td><td>K</td><td><code>bidegreeOneOne_zeroSet</code>, <code>eval_numF_div_eval_denF</code>, <code>three_fixes_of_oddSet</code>, <code>exists_lineOrCircle_of_three_fixes</code>, <code>moebius_classification</code> (Lemma 4.6 with Proposition 4.7, for n at least 7 distinct complex numbers)</td><td>That an irreducible curve of bidegree (1,1) in the product of two projective lines has an equation pzw+qz+rw+s with ps-qr non-zero is used in the form of this equation; bihomogeneous polynomials are not defined.</td></tr>
+<tr><td>8. Adapted lines and circles</td><td>K</td><td><code>LineOrCircle</code>, <code>LineOrCircle.carrier</code>, <code>LineOrCircle.sigma</code>, <code>LineOrCircle.Adapted</code> (Definition 1.1); <code>exists_line</code>, <code>carrier_of_line</code>, <code>exists_circle</code>, <code>carrier_of_circle</code>, <code>sigma_line</code>; <code>oddSet_toMob_encard_le_four_iff</code>, <code>six_le_oddSet_toMob_encard</code>, <code>fixes_toMob_iff</code> (Proposition 4.7); Lemma 6.1: <code>adapted_carrier_le_two</code>, <code>adapted_circle_unique</code>, <code>adapted_two_lines</code>, <code>adapted_of_subset_line</code>, <code>Adapted.mono</code>; Lemma 6.3: <code>exists_small_not_adapted</code></td><td>Proposition 4.7(iv) is proved as a statement about the number of points of odd order; the genus of the curves over the graph is not defined.</td></tr>
+<tr><td>9. Theorem 1.2(a)</td><td>N</td><td>none</td><td>Cannot be stated without a definition of the genus. A statement for rational curves that avoids the genus is written down without proof: <code>Roadmap.RationalCurveTarget</code>, a definition of type <code>Prop</code>.</td></tr>
+<tr><td>10. Downstream theorems</td><td>see Section 3</td><td>Examples 7.2 and 7.3: K. Reductions to the announced statements: C</td><td>Theorems 1.3 to 1.7 and Proposition 10.6 are not formalised.</td></tr>
+</table>
+<h2>2a. Coverage of Section 4.1 of the note (seven anchors)</h2>
+<p>Table 2 of the note.</p>
+<table border="1" cellpadding="4">
+<tr><th>Step</th><th>Status</th><th>Lean declarations</th><th>Not covered</th></tr>
+<tr><td>Proposition 4.8(i): bidegree (1, 1) or (d, d), d at least 3</td><td>C</td><td><code>FibreData.seven_bidegree</code> (for <code>FibreData 7</code>, whose eight special values are the seven anchors and infinity)</td><td>the fields of <code>FibreData</code> and the inequality 4g + card(Σ) ≤ 4 of Lemma 4.1 are hypotheses of this and of all following theorems on <code>FibreData 7</code></td></tr>
+<tr><td>Proposition 4.8(ii): ε = 0, s = 4d, u_i = u'_i = μ_i; odd d; and the statement of (iii) on the points over the p_i, for every d at least 3</td><td>C</td><td><code>FibreData.seven_structure</code>, <code>FibreData.seven_odd</code>, <code>FibreData.seven_branches</code></td><td>the two types for even d are not formalised</td></tr>
+<tr><td>Proposition 4.8(iii): multiplicities, the points of Σ and the points R_i in the fibres for (3, 3)</td><td>C</td><td><code>FibreData.three_three_mult</code>, <code>FibreData.three_three_fibres</code>, <code>FibreData.three_three_fibres_w</code></td><td>that the fibres consist of exactly the points listed is not stated in Lean; the singularities of C (δ-invariants) and the absence of ramification outside the eight fibres are not described by the fields of <code>FibreData</code></td></tr>
+<tr><td>Lemma 4.9: the polynomial identities in the normal form</td><td>K</td><td><code>Cubic.crit_fibre</code>, <code>Cubic.third_point_poly</code>, <code>Cubic.expand_cubic</code>, <code>Cubic.real_third_points</code>, <code>Cubic.cubic_lemma</code></td><td>φ does not occur in Lean; not formalised: the translation of φ(t) = c and φ'(t) = 0 into these polynomials, the remark on distinctness, the reduction to the normal form, and the last step (N ≠ N', N, N' ≠ R̄, invariance of {N, N'} under conjugation)</td></tr>
+<tr><td>Proposition 4.10 and Theorem 4.11</td><td>N</td><td>none</td><td>intersection numbers on the product of two projective lines, the normalisation, antiholomorphic involutions</td></tr>
+</table>
+<p>The hypotheses of the theorems on <code>FibreData 7</code> can be satisfied with d_z = d_w = 3: <code>FibreData.threeThreeExample</code> (24 points, g = 0, four points in Σ) satisfies all fields, and <code>FibreData.threeThreeExample_hyp</code> the inequality and the degrees. The data were constructed by the reviewer instance L7 and added to the package after its review (audit, Section 10.7). So the theorems for d = 3 are not vacuous, and the fields of <code>FibreData</code> do not exclude bidegree (3, 3): Proposition 4.10 needs the reality argument and Lemma 4.9. Whether the hypotheses can be satisfied with d_z = d_w at least 4 is not examined in Lean.</p>
+<h2>3. Downstream results</h2>
+<table border="1" cellpadding="4">
+<tr><th>Result of the note</th><th>Status</th><th>Lean</th><th>Not covered</th></tr>
+<tr><td>Theorem 1.2(b) (anchors on a line; known)</td><td>N</td><td>the final inequality: <code>no_curve_collinear</code></td><td>everything else in Section 5</td></tr>
+<tr><td>Theorem 1.3, Corollary 1.4 (unconditional)</td><td>N</td><td>none</td><td>Faltings's theorem is not in Mathlib; Lemma 2.1, Lemma 6.4</td></tr>
+<tr><td>Theorem 1.5 (under Bombieri–Lang)</td><td>N</td><td>none</td><td>the conjecture is not stated in Lean in its classical form</td></tr>
+<tr><td>Proposition 2.4 (the announced statement gives the uniform hypothesis)</td><td>C</td><td><code>rational_cover</code> from the component <code>Lang</code>; <code>lang_of_statement</code></td><td>Lemma 2.3, the comparison of the notions of the announced file with the classical ones</td></tr>
+<tr><td>Theorem 1.6(a)</td><td>C</td><td><code>eight_anchors</code>: from <code>Lang</code> and a hypothesis <code>hclass</code>, at most Ack(23,9) points outside an arbitrary set G</td><td><code>hclass</code> for the set G of the note follows from Theorem 1.2(a), Proposition 3.2 and Lemma 2.3, none of which is formalised. The theorem is a schema: for G the whole plane it is trivial. Only anchors of which three are not collinear.</td></tr>
+<tr><td>Lemma 6.4 (bound on a line or circle)</td><td>C</td><td><code>bound_on_curve_of_classification</code>, <code>cover_on_curve</code>, <code>curveSet_cutOut</code></td><td>the same remark; the hypothesis says that a piece that dominates no variety of general type contains at most one distance vector</td></tr>
+<tr><td>Theorem 1.6(b), (c)</td><td>N</td><td>the counting principle <code>exceptional_le</code></td><td>the passage from eight to more anchors, the collinear case</td></tr>
+<tr><td>Statement (GO) of Section 10</td><td>C</td><td><code>general_over_rational</code> from the component <code>GeneralOver</code>; <code>generalOver_of_statement</code></td><td>Lemma 10.1; the hypotheses of (GO) for the distance surface (Proposition 10.2)</td></tr>
+<tr><td>Statement (MP) of Section 10</td><td>C</td><td><code>mordell_rational</code>, <code>mordell_rational_explicit</code> from <code>MordellPlaneCurves.Statement</code>, with the hypothesis <code>HasLargeHeight</code> of the announced file</td><td>that the plane models of Lemma 10.4 satisfy <code>HasLargeHeight</code></td></tr>
+<tr><td>Theorem 1.7</td><td>N</td><td><code>bounded_finite</code>, <code>sievePoly_ne_zero</code>, <code>sievePoly_vanishes_iff</code>, the height formulas</td><td>Lemma 10.4, the algorithm</td></tr>
+<tr><td>Statement (SP), Proposition 10.6</td><td>C for (SP), N for the proposition</td><td><code>special_rational</code> from the component <code>Arithmetic.ProjectiveHeights.Special</code>; <code>special_of_statement</code></td><td>the geometric argument of Proposition 10.6, which uses Theorem 1.2(a)</td></tr>
+<tr><td>Example 7.2 (two infinite sets on a circle)</td><td>K</td><td><code>circleSetA_infinite</code>, <code>circleSetB_infinite</code>, <code>circleSetA_disjoint_circleSetB</code>, <code>circleSetA_subset_sphere</code>, <code>circleSetB_subset_sphere</code>, <code>dist_circleSetA_circleSetB_rational</code>, <code>dist_circleSetA_irrational</code>, <code>dist_circleSetB_irrational</code></td><td>the numerical instance for D = 2 is checked by <code>code/verify.py</code>, not in Lean</td></tr>
+<tr><td>Example 7.3 (three anchors on a line)</td><td>K</td><td><code>collinear_example_infinite</code>, <code>collinear_example_ratDistPoints</code></td><td>the statement about the genus of the curve</td></tr>
+<tr><td>Proposition 7.1, Examples 7.4 and 7.5</td><td>N</td><td>none</td><td>checked numerically by <code>code/verify.py</code></td></tr>
+</table>
+<h2>4. Dependency graph</h2>
+<p>Arrows point from a statement to the statements it uses. The letter in brackets is the status of the statement itself.</p>
+<pre>Theorem 1.2(a)  [N]
+ |-- "if": Proposition 4.7(i)-(iii) [K]  and  Lemma 4.1(i) [N: genus of the cover]
+ `-- "only if":
+      |-- Lemma 4.1 (the cover Z -&gt; C, degree 2^k, ramification)        [N]
+      |     |-- multiquadratic extensions                                 [K]
+      |     |-- places of the function field of C, Kummer theory at a place [N]
+      |     `-- Riemann-Hurwitz formula                                    [N]
+      |-- Lemma 4.2 (parity)        [C: from FibreData.deg_z, deg_w, alpha_pos, beta_pos]
+      |-- Lemma 4.3 (ramification)  [C: from FibreData.rh_z, rh_w]
+      |     `-- Riemann-Hurwitz formula for z and w on the normalisation of C  [N]
+      |-- Lemma 4.4 (multiplicities)
+      |     |-- branches at p_i &lt;= multiplicity                    [N: field branches_le]
+      |     `-- genus formula on P^1 x P^1 with multiple points    [N: field genus_formula]
+      |-- Proposition 4.5 (bidegree (1,1))   [C: FibreData.bidegree_one_of_le]
+      |-- curves of bidegree (1,1) are graphs of Moebius transformations  [K]
+      |-- Lemma 4.6 (three coincidences)     [K: three_fixes_of_oddSet]
+      `-- Proposition 4.7 (lines, circles, adapted sets) [K: moebius_classification]
+
+Proposition 3.2 (general type of the distance surface)  [N]
+Lemma 3.1 (equations of X_A, injectivity of the distance map)  [K]
+Irreducibility of W_A and X_A  [K]
+
+Theorem 1.3(a)  &lt;- Lemma 6.4 &lt;- Proposition 4.7(iv), Lemma 4.1(i), Lemma 2.1 (Faltings) [all N
+                   except the count in Proposition 4.7(iv), which is K]
+Theorem 1.3(b)  &lt;- Theorem 1.2(a) and (b), Theorem 1.3(a), Lemma 2.1 (Faltings)   [N]
+Corollary 1.4   &lt;- Theorem 1.3, Lemma 6.1 [K], Lemma 6.3 [K]                      [N]
+Theorem 1.5(a)  &lt;- Theorem 1.2, Proposition 3.2, hypothesis (BL)                  [N]
+Theorem 1.6(a)  &lt;- Theorem 1.2, Proposition 3.2, Lemma 2.3 [N],
+                   Proposition 2.4 [C: rational_cover], counting [C: eight_anchors]
+Theorem 1.7     &lt;- Theorem 1.2(a), Theorem 1.3(b), Proposition 10.2 [N],
+                   (GO) [C: general_over_rational], (MP) [C: mordell_rational], Lemma 10.4 [N]
+Proposition 10.6 &lt;- Theorem 1.2(a), Proposition 10.2, Lemma 10.1 [N],
+                   (SP) [C: special_rational]</pre>
+<h2>5. The hypotheses behind the letter C</h2>
+<h3>5.1 The structure <code>FibreData</code></h3>
+<p>Steps 5 and 6 are proved for a structure <code>FibreData n</code> that records, for a curve C in case (G) of Section 4 of the note, the points of the normalisation at which z or w takes one of the values a_i or infinity, the orders alpha and beta there, the degrees d_z and d_w, the genus g and the multiplicities mu_i. Its fields are hypotheses. Nothing in Lean constructs a <code>FibreData</code> from a curve. The fields are:</p>
+<table border="1" cellpadding="4">
+<tr><th>Field</th><th>Meaning</th><th>Proved in the note</th><th>What a derivation in Lean would need</th></tr>
+<tr><td><code>α_pos</code>, <code>β_pos</code></td><td>the orders are positive</td><td>definition of the order</td><td>places of the function field of C</td></tr>
+<tr><td><code>deg_z</code>, <code>deg_w</code></td><td>the orders over each special value add up to d_z, respectively d_w</td><td>degree of a fibre of a non-constant function</td><td>the sum of ramification indices in a finite extension of Dedekind domains; this exists in Mathlib (<code>Ideal.sum_ramification_inertia_eq_finrank</code>), the passage to the place at infinity does not</td></tr>
+<tr><td><code>rh_z</code>, <code>rh_w</code></td><td>the sum of alpha - 1 over these points is at most 2 d_z - 2 + 2g</td><td>Riemann–Hurwitz for z and w</td><td>genus and the Riemann–Hurwitz formula (M1, M2 below)</td></tr>
+<tr><td><code>branches_le</code></td><td>the number of points over p_i is at most mu_i</td><td>Lemma 4.4</td><td>multiplicity and branches of a point of a curve (M5 below)</td></tr>
+<tr><td><code>genus_formula</code></td><td>the sum of mu_i (mu_i - 1) is at most 2 (d_z - 1)(d_w - 1) - 2g</td><td>Lemma 4.4</td><td>arithmetic genus of a curve of bidegree (d_z, d_w) and the contribution of a multiple point (M5 below)</td></tr>
+<tr><td><code>dz_pos</code>, <code>dw_pos</code></td><td>d_z and d_w are at least 1</td><td>case (G): z and w are not constant</td><td>nothing</td></tr>
+</table>
+<p>Without <code>dz_pos</code> and <code>dw_pos</code> the theorem <code>FibreData.bidegree_one_of_le</code> would be false (take no points and d_z = d_w = 0); a reviewer of this revision noticed that the note did not list these two fields. <code>FibreData.lineExample</code> shows that the fields are consistent. It does not show that they hold for a given curve.</p>
+<h3>5.2 The hypothesis <code>hclass</code></h3>
+<p><code>eight_anchors</code> and <code>bound_on_curve_of_classification</code> assume the component <code>Lang</code> of the announced statement and a hypothesis <code>hclass</code> about the irreducible closed subsets Z of the distance variety that dominate no variety of general type in the sense of the announced file. In <code>eight_anchors</code> it says: two different points of B(A) whose distance vectors lie in Z lie in G, where G is an arbitrary set of points of the plane. For G the union of the lines and circles to which A is adapted, <code>hclass</code> is what Theorem 1.2(a), Proposition 3.2 and Lemma 2.3 prove. None of these three is formalised. The anchors are eight pairs of real numbers of which three are not collinear; they are not assumed to be distinct.</p>
+<h3>5.3 The announced statements</h3>
+<p><code>UniformBombieriLang.UniformPoints.PointBounds.Lang</code>, <code>BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver</code>, <code>BombieriLangHeights.Arithmetic.ProjectiveHeights.Special</code> and <code>MordellPlaneCurves.Statement</code> are hypotheses of the theorems that use them. They are unproved, and nothing here is evidence for them. Since revision 3 the first three are the components that are actually used, not the whole announced statements; <code>lang_of_statement</code>, <code>generalOver_of_statement</code> and <code>special_of_statement</code> prove that they are components.</p>
+<h2>6. Mathlib audit</h2>
+<p>Searched in the Mathlib checkout at the pinned commit (file names and file contents; the patterns are given so that the search can be repeated with <code>grep -rlE</code> in the directory <code>Mathlib</code>).</p>
+<table border="1" cellpadding="4">
+<tr><th>Notion</th><th>Pattern</th><th>Result</th></tr>
+<tr><td>genus of a curve or function field</td><td><code>[Gg]enus</code></td><td>no file</td></tr>
+<tr><td>Riemann–Roch</td><td><code>Riemann.?Roch</code></td><td>no file</td></tr>
+<tr><td>Riemann–Hurwitz</td><td><code>Riemann.?Hurwitz</code></td><td>no file</td></tr>
+<tr><td>intersection multiplicity</td><td><code>intersectionMultiplicity</code>, <code>intersection multiplicity</code></td><td>no file</td></tr>
+<tr><td>Bézout's theorem for plane curves</td><td><code>[Bb][eé]zout</code></td><td>13 files, all about Bézout domains and Bézout's identity in rings; nothing on curves</td></tr>
+<tr><td>canonical or dualising sheaf, canonical divisor</td><td><code>canonicalSheaf</code>, <code>dualizingSheaf</code>, <code>canonical sheaf</code>, <code>canonical divisor</code></td><td>no file</td></tr>
+<tr><td>Kodaira dimension</td><td><code>Kodaira</code></td><td>no file</td></tr>
+<tr><td>Weil or Cartier divisors</td><td><code>WeilDivisor</code>, <code>CartierDivisor</code></td><td>no file</td></tr>
+<tr><td>Faltings's theorem, Mordell conjecture</td><td><code>Faltings</code>, <code>Mordell</code></td><td>one file, <code>GroupTheory/Descent.lean</code>, where the Mordell–Weil theorem is mentioned in a comment</td></tr>
+</table>
+<p>What exists and was used or could be used: the Nullstellensatz for polynomial rings (<code>MvPolynomial.vanishingIdeal</code>, <code>MvPolynomial.zeroLocus</code>); unique factorisation in polynomial rings and Gauss's lemma; Kummer polynomials of prime degree (<code>X_pow_sub_C_irreducible_of_prime</code>); ramification index and inertia degree for extensions of Dedekind domains, with the formula for their sum; the different ideal; valuation subrings; Kähler differentials of algebras; transcendence bases; rational function fields with the valuation at infinity; the one-point compactification as the projective line with the action of GL(2); heights on tuples and on projective spaces with the Northcott property; the Ackermann function. Function fields of curves exist only as finite extensions of a rational function field (<code>FunctionField</code>), with the ring of integers and no theory of places at infinity, divisors or genus. Multiquadratic extensions were not in Mathlib; the module <code>Multiquadratic</code> proves what is needed.</p>
+<p>A further inventory of this kind was made by a separate AI instance at the beginning of the work; the table above was checked again by the main agent with the patterns shown.</p>
+<h2>7. Missing theorems and roadmap</h2>
+<p>To verify Theorem 1.2(a) end to end the following would have to be formalised. Sizes are rough judgements, not measurements.</p>
+<ul>
+<li><strong>M1. Genus of a function field of one variable.</strong> Places, divisors, the spaces L(D), and the theorem of Riemann (dim L(D) = deg D + 1 - g for deg D large). This is the definition that the announced file <code>MordellPlaneCurves.lean</code> uses by hand (<code>Genus</code>). Large; it is the entry cost of everything below.
+</li>
+<li><strong>M2. The Riemann–Hurwitz formula</strong> for a finite separable extension of function fields in characteristic zero: 2g' - 2 = d (2g - 2) + sum of (e - 1). Needs differentials or the different at all places, including those at infinity. Large. Mathlib has the different ideal for Dedekind domains, without the exact exponent e - 1 in the tame case.
+</li>
+<li><strong>M3. Ramification of a quadratic extension at a place</strong>: the extension by a square root of f is ramified at a place exactly if f has odd order there. Moderate, given M1. With M2 this gives Lemma 4.1.
+</li>
+<li><strong>M4. The genus of a rational function field is zero, and the degree of a function equals the degree of each of its fibres.</strong> Moderate, given M1. This gives the fields <code>deg_z</code>, <code>deg_w</code>.
+</li>
+<li><strong>M5. Curves on the product of two projective lines</strong>: bidegree, arithmetic genus (d_z - 1)(d_w - 1), and the inequality between the geometric genus, the arithmetic genus and the multiplicities of the points. Large. Mathlib has no intersection theory and no local theory of singular points of curves. This gives <code>branches_le</code> and <code>genus_formula</code>.
+</li>
+<li><strong>M6. From a curve on W_A to the structure used in the package</strong>: the definitions that connect M1 to M5 with the structure <code>FibreData</code>. Moderate.
+</li>
+<li><strong>M7. General type of the distance surface</strong> (Proposition 3.2) and the comparison of the notions of the announced files with the classical ones (Lemmas 2.3 and 10.1). Needs differential forms on function fields and their regularity at valuation rings. For the notions of the announced files this can be stated with Mathlib as it is; proving it for the distance surface needs the local computation of Proposition 3.2. Moderate to large.
+</li>
+<li><strong>M8. Faltings's theorem.</strong> Needed for Theorem 1.3 and Corollary 1.4. Far beyond reach; it would remain a hypothesis in any foreseeable formalisation.
+</li>
+<li><strong>M9. Section 5</strong> (anchors on a line): the dual curve, the class formula, Bézout's theorem for a curve and a conic. Large. The result is known (Pasten 2012).
+</li></ul>
+<p>A first target that avoids the genus is <code>Roadmap.RationalCurveTarget</code>: if z and w are rational functions of one variable, not both constant, and all (z - a_i)(w - conj a_i) for n at least 8 distinct a_i are squares of rational functions, then w = M(z) for the Möbius transformation of a line or circle to which the a_i are adapted. For rational curves M1 and M2 reduce to statements about polynomials: the Riemann–Hurwitz formula for a rational function is the degree of a Wronskian. M5 remains, in the form of a bound for the number of multiple points of a rational curve of bidegree (d_z, d_w). The remaining steps are <code>FibreData.bidegree_one_of_le</code> and <code>moebius_classification</code>, which are proved. This target is a proposition in the package, without proof, and nothing depends on it.</p>
+<h2>8. How the package was checked</h2>
+<p>The script <code>lean/verify.sh</code> runs eight checks and stops with an error if one of them fails: a scan of the sources for forbidden constructs; the import graph; the revisions of all dependencies against <code>lake-manifest.json</code> and the four announced files against the git objects of the pinned commit; <code>lake build</code>; <code>#print axioms</code> for the public declarations, checked by a program; an enumeration of all 604 constants with their axioms and of the 65265 constants they depend on; a replay of these 65265 constants by the kernel from an empty environment; and <code>leanchecker</code> on each module. The log of the final run for this revision (9 December 2026, 08:19 to 08:26 UTC) is <code>lean/logs/clean_rebuild_rev3_2026-12-09.log</code>.</p>
+<p>Limits of these checks:</p>
+<ul>
+<li><code>lake build</code> compiled the four announced files and the 22 modules of the package. Mathlib and the other libraries were not recompiled; their compiled files were taken from an existing checkout at the pinned revisions, where they had been obtained from the Mathlib cache. The replay from an empty environment re-checks every declaration of these libraries on which the package depends, so the kernel has seen all of them; the elaboration of Mathlib from its sources was not repeated.
+</li>
+<li>No checker implemented independently of Lean (lean4lean, nanoda) was run; none was installed.
+</li>
+<li>The toolchain is pinned by its version tag, not by a hash.
+</li>
+<li>The mirror of the announced statements is pinned by commit. Whether it reproduces the original announcement was not checked.
+</li>
+<li>The scan of the sources is a text search and can be evaded; it is a convenience. What counts are the axiom audit and the replay.
+</li>
+<li>The script of revisions 1 and 2 did not stop when the replay with <code>leanchecker</code> failed. This was found by a reviewer and is described in <code>audit.html</code>.
+</li></ul>
+<h2>9. Exact statements</h2>
+<p>Printed by Lean (<code>#check</code>, <code>#print</code>) from the compiled package; long namespaces of the announced files are left as printed.</p>
+<pre>CrossDist.finrank_intermediateField_adjoin_sqrt.{u} {K L : Type u} [Field K] [Field L] [Algebra K L] (h2 : 2 ≠ 0)
+  {n : ℕ} (f : Fin n → K) (ρ : Fin n → L) (hρ : ∀ (i : Fin n), ρ i ^ 2 = (algebraMap K L) (f i))
+  (hf : CrossDist.SqIndep f) : Module.finrank K ↥(IntermediateField.adjoin K (Set.range ρ)) = 2 ^ n
+
+CrossDist.sqIndep_sqDistPoly {n : ℕ} (u v : Fin n → ℂ) (hinj : Function.Injective fun i =&gt; u i + Complex.I * v i) :
+  CrossDist.SqIndep fun i =&gt;
+    (algebraMap (MvPolynomial (Fin 2) ℂ) (FractionRing (MvPolynomial (Fin 2) ℂ))) (CrossDist.sqDistPoly (u i) (v i))
+
+CrossDist.surfIdeal_isPrime {n : ℕ} (u v : Fin n → ℂ) (hinj : Function.Injective fun i =&gt; u i + Complex.I * v i) :
+  (CrossDist.surfIdeal u v).IsPrime
+
+CrossDist.vanishingIdeal_distSurface {n : ℕ} (u v : Fin n → ℂ)
+  (hinj : Function.Injective fun i =&gt; u i + Complex.I * v i) :
+  MvPolynomial.vanishingIdeal ℂ (CrossDist.distSurface u v) = CrossDist.surfIdeal u v
+
+CrossDist.vanishingIdeal_distSet_isPrime {n : ℕ} (u v : Fin n → ℂ)
+  (hinj : Function.Injective fun i =&gt; u i + Complex.I * v i) :
+  (MvPolynomial.vanishingIdeal ℂ (CrossDist.distSet u v)).IsPrime
+
+CrossDist.bidegreeOneOne_zeroSet (p q r s : ℂ) (h : p * s - q * r ≠ 0) :
+  ∃ M,
+    M.α = -q ∧ M.β = -s ∧ M.γ = p ∧ M.δ = r ∧
+      {zw | p * zw.1 * zw.2 + q * zw.1 + r * zw.2 + s = 0} =
+        {zw | M.γ * zw.1 + M.δ ≠ 0 ∧ zw.2 = (M.α * zw.1 + M.β) / (M.γ * zw.1 + M.δ)}
+
+CrossDist.moebius_classification {n : ℕ} (a : Fin n → ℂ) (hn : 7 ≤ n) (ha : Function.Injective a) (M : CrossDist.Mob) :
+  (CrossDist.oddSet a M).encard ≤ 4 ↔ ∃ Γ, M.Proportional Γ.toMob ∧ Γ.Adapted (Set.range a)
+
+CrossDist.six_le_oddSet_toMob_encard {n : ℕ} (a : Fin n → ℂ) (Γ : CrossDist.LineOrCircle)
+  (h : ¬Γ.Adapted (Set.range a)) : 6 ≤ (CrossDist.oddSet a Γ.toMob).encard
+
+CrossDist.LineOrCircle.adapted_carrier_le_two (A : Set ℂ) (hA : 8 ≤ A.encard) (Γ₁ Γ₂ Γ₃ : CrossDist.LineOrCircle)
+  (h₁ : Γ₁.Adapted A) (h₂ : Γ₂.Adapted A) (h₃ : Γ₃.Adapted A) :
+  Γ₁.carrier = Γ₂.carrier ∨ Γ₁.carrier = Γ₃.carrier ∨ Γ₂.carrier = Γ₃.carrier
+
+CrossDist.LineOrCircle.exists_small_not_adapted (A : Set ℂ) (hA : ¬Collinear ℝ A) (Γ : CrossDist.LineOrCircle)
+  (hΓ : ¬Γ.Adapted A) : ∃ F ⊆ A, 3 ≤ F.encard ∧ F.encard ≤ 4 ∧ ¬Collinear ℝ F ∧ ¬Γ.Adapted F
+
+CrossDist.FibreData.bidegree_one_of_le {n : ℕ} (D : CrossDist.FibreData n) (hn : 8 ≤ n)
+  (h : 4 * D.g + D.oddPts.card ≤ 4) : D.dz = 1 ∧ D.dw = 1
+
+CrossDist.genus_le_one_iff {k : ℕ} (hk : 1 ≤ k) {gZ gC s : ℤ}
+  (h : 2 * gZ - 2 = 2 ^ k * (2 * gC - 2) + 2 ^ (k - 1) * s) : gZ ≤ 1 ↔ 4 * gC + s ≤ 4
+
+CrossDist.collinear_example_ratDistPoints : (CrossDist.ratDistPoints ![0, 0, 0] ![1, 5, 7] ∩ {P | P.2 = 0}).Infinite
+
+CrossDist.dist_circleSetA_circleSetB_rational (D : ℕ) {a b : ℂ} (ha : a ∈ CrossDist.circleSetA D)
+  (hb : b ∈ CrossDist.circleSetB D) : ∃ r, dist a b = ↑r
+
+CrossDist.dist_circleSetA_irrational (D : ℕ) (hD : Squarefree D) (hD2 : 2 ≤ D) {a a' : ℂ}
+  (ha : a ∈ CrossDist.circleSetA D) (ha' : a' ∈ CrossDist.circleSetA D) (hne : a ≠ a') : Irrational (dist a a')
+
+CrossDist.mem_distSet_iff {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n) (h : CrossDist.area2 u v i₀ i₁ i₂ ≠ 0)
+  (r : Fin n → ℂ) :
+  r ∈ CrossDist.distSet u v ↔ ∀ (i : Fin n), (MvPolynomial.eval r) (CrossDist.polEq u v i₀ i₁ i₂ i) = 0
+
+CrossDist.distVec_injective {n : ℕ} (a b : Fin n → ℝ) (i₀ i₁ i₂ : Fin n)
+  (h : (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0) : Function.Injective (CrossDist.distVec a b)
+
+CrossDist.rational_cover (h : UniformBombieriLang.UniformPoints.PointBounds.Lang) {σ N : ℕ} (hN : N ≤ σ) (hσ : 1 ≤ σ)
+  (X : Set (Fin N → ℂ)) (hX : UniformBombieriLang.UniformBounds.GeneralPosition.CutOutInWeight σ X) :
+  ∃ 𝒵,
+    𝒵.encard ≤ ↑(ack 23 (σ + 1)) ∧
+      CrossDist.ratPoints X ⊆ ⋃₀ 𝒵 ∧
+        ∀ Z ∈ 𝒵,
+          UniformBombieriLang.DynamicalSetting.Irred X Z ∧
+            UniformBombieriLang.UniformBounds.GeneralPosition.CutOutInWeight (ack 23 (σ + 1)) Z ∧
+              ∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z
+
+CrossDist.eight_anchors (hst : UniformBombieriLang.UniformPoints.PointBounds.Lang) (a b : Fin 8 → ℝ) (i₀ i₁ i₂ : Fin 8)
+  (h : (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0) (G : Set (ℝ × ℝ))
+  (hclass :
+    ∀ (Z : Set (Fin 8 → ℂ)),
+      UniformBombieriLang.DynamicalSetting.Irred (CrossDist.distSet (fun i =&gt; ↑(a i)) fun i =&gt; ↑(b i)) Z →
+        (∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z) →
+          ∀ P ∈ CrossDist.ratDistPoints a b,
+            ∀ Q ∈ CrossDist.ratDistPoints a b,
+              CrossDist.distVec a b P ∈ Z → CrossDist.distVec a b Q ∈ Z → P ≠ Q → P ∈ G) :
+  (CrossDist.ratDistPoints a b \ G).encard ≤ ↑(ack 23 9)
+
+CrossDist.bound_on_curve_of_classification {n : ℕ} (a b : Fin n → ℝ)
+  (hst : UniformBombieriLang.UniformPoints.PointBounds.Lang) {σ : ℕ} (hn : n ≤ σ) (hσ : 4 ≤ σ) (i₀ i₁ i₂ : Fin n)
+  (h : (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0) (c₀ c₁ c₂ c₃ : ℝ)
+  (hclass :
+    ∀ (Z : Set (Fin n → ℂ)),
+      UniformBombieriLang.DynamicalSetting.Irred
+          (CrossDist.curveSet (fun i =&gt; ↑(a i)) (fun i =&gt; ↑(b i)) ↑c₀ ↑c₁ ↑c₂ ↑c₃) Z →
+        (∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z) →
+          ∀ P ∈ CrossDist.ratDistPoints a b,
+            ∀ Q ∈ CrossDist.ratDistPoints a b, CrossDist.distVec a b P ∈ Z → CrossDist.distVec a b Q ∈ Z → P = Q) :
+  (CrossDist.ratDistPoints a b ∩ CrossDist.onCurve c₀ c₁ c₂ c₃).encard ≤ ↑(ack 23 (σ + 1))
+
+CrossDist.general_over_rational
+  (h : BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver fun g =&gt; ack 19 (g + 6)) (g : ℕ)
+  (V : BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety ℚ) (b : Fin (V.M + 1))
+  (hb : MvPolynomial.X b ∉ V.ideal) (n : ℕ) (T : Fin n → Fin (V.M + 1)) (hg : V.M ≤ g)
+  (hi :
+    AlgebraicIndependent ℚ fun l =&gt;
+      BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some (T l)))
+  (hs :
+    ∀ (i : Fin (V.M + 1)),
+      BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize g
+        (fun l =&gt;
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some (T l)))
+        (BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some i)))
+  (ht : BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType ℚ (↥V.functionField) n)
+  (x : Fin (V.M + 1) → ℚ) (hx : V.IsPoint x) (hx₀ : x b ≠ 0) :
+  (∃ F,
+      F ≠ 0 ∧
+        BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Bounded (ack 19 (g + 6)) F ∧
+          (MvPolynomial.aeval fun l =&gt; x (T l) / x b) F = 0) ∨
+    Height.logHeight x ≤ ↑(ack 19 (g + 7))
+
+CrossDist.mordell_rational (h : MordellPlaneCurves.Statement) (δ : ℕ)
+  (i : ℚ →+* MordellPlaneCurves.Arithmetic.PlaneModel.AlgebraicNumbers) (G : MvPolynomial (Fin 2) ℚ) (η : ℝ)
+  (hδ : G.totalDegree ≤ δ) (hG : MordellPlaneCurves.Arithmetic.PlaneModel.HasLargeHeight ((MvPolynomial.map i) G))
+  (hη : ∀ (m : Fin 2 →₀ ℕ), Height.logHeight₁ (MvPolynomial.coeff m G) ≤ η) (x y : ℚ)
+  (hxy : (MvPolynomial.eval ![x, y]) G = 0) :
+  max (Height.logHeight₁ x) (Height.logHeight₁ y) ≤ (15 * ↑δ) ^ (2 * 10 ^ 9) * (1 + η) + (15 * ↑δ) ^ (4 * 10 ^ 16)
+
+CrossDist.special_rational (h : BombieriLangHeights.Arithmetic.ProjectiveHeights.Special) (g M : ℕ) (hM : M ≤ g)
+  (y : Fin (M + 1) → ℚ) (hy : y 0 = 1) :
+  Height.logHeight y ≤ ↑(ack 21 (g + 6)) ∨
+    ∃ X,
+      0 &lt; X.n ∧
+        X.Size (ack 21 (g + 5)) ∧
+          BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.Specialises X.x y ∧
+            (∀ (ρ : MvPolynomial (Fin (M + 1)) ℤ),
+                BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.Bounded g ρ →
+                  (MvPolynomial.aeval y) ρ = 0 → (MvPolynomial.aeval X.x) ρ = 0) ∧
+              ¬BombieriLangHeights.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType ℚ X.K X.n
+
+structure CrossDist.FibreData (n : ℕ) : Type 1
+fields:
+  Pt : Type
+  fintypePt : Fintype self.Pt
+  decEqPt : DecidableEq self.Pt
+  zv : self.Pt → Option (Option (Fin n))
+  wv : self.Pt → Option (Option (Fin n))
+  α : self.Pt → ℕ
+  β : self.Pt → ℕ
+  dz : ℕ
+  dw : ℕ
+  g : ℕ
+  μ : Option (Fin n) → ℕ
+  α_pos : ∀ (P : self.Pt), self.zv P ≠ none → 1 ≤ self.α P
+  β_pos : ∀ (P : self.Pt), self.wv P ≠ none → 1 ≤ self.β P
+  deg_z : ∀ (i : Option (Fin n)), ∑ P with self.zv P = some i, self.α P = self.dz
+  deg_w : ∀ (i : Option (Fin n)), ∑ P with self.wv P = some i, self.β P = self.dw
+  rh_z : ∑ P with self.zv P ≠ none, (↑(self.α P) - 1) ≤ 2 * ↑self.dz - 2 + 2 * ↑self.g
+  rh_w : ∑ P with self.wv P ≠ none, (↑(self.β P) - 1) ≤ 2 * ↑self.dw - 2 + 2 * ↑self.g
+  branches_le : ∀ (i : Option (Fin n)), {P | self.zv P = some i ∧ self.wv P = some i}.card ≤ self.μ i
+  genus_formula : ∑ i, ↑(self.μ i) * (↑(self.μ i) - 1) ≤ 2 * (↑self.dz - 1) * (↑self.dw - 1) - 2 * ↑self.g
+  dz_pos : 1 ≤ self.dz
+  dw_pos : 1 ≤ self.dw
+
+def CrossDist.LineOrCircle.Adapted : CrossDist.LineOrCircle → Set ℂ → Prop :=
+fun Γ A =&gt;
+  (Γ.c₃ = 0 ∧ ∃ p q, A \ Γ.carrier ⊆ {p, Γ.sigma p, q, Γ.sigma q}) ∨
+    Γ.c₃ ≠ 0 ∧ ∃ p, p ≠ Γ.centre ∧ A \ Γ.carrier ⊆ {Γ.centre, p, Γ.sigma p}
+
+def CrossDist.distSurface : {n : ℕ} → (Fin n → ℂ) → (Fin n → ℂ) → Set (Fin 2 ⊕ Fin n → ℂ) :=
+fun {n} u v =&gt; {p | ∀ (i : Fin n), p (Sum.inr i) ^ 2 = (p (Sum.inl 0) - u i) ^ 2 + (p (Sum.inl 1) - v i) ^ 2}
+
+def CrossDist.distSet : {n : ℕ} → (Fin n → ℂ) → (Fin n → ℂ) → Set (Fin n → ℂ) :=
+fun {n} u v =&gt; {r | ∃ x y, ∀ (i : Fin n), r i ^ 2 = (x - u i) ^ 2 + (y - v i) ^ 2}
+
+def CrossDist.ratDistPoints : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → Set (ℝ × ℝ) :=
+fun {n} a b =&gt; {P | ∀ (i : Fin n), ∃ q, √((P.1 - a i) ^ 2 + (P.2 - b i) ^ 2) = ↑q}
+
+CrossDist.FibreData.seven_bidegree : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 → D.dz = 1 ∧ D.dw = 1 ∨ D.dz = D.dw ∧ 3 ≤ D.dz
+CrossDist.FibreData.seven_structure : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = D.dw →
+      3 ≤ D.dz →
+        ∑ i, D.μ i = 4 * D.dz ∧
+          4 * D.g + D.oddPts.card = 4 ∧
+            (∀ (i : Option (Fin 7)), D.uZ i = D.μ i ∧ D.uW i = D.μ i) ∧ ∑ i, ↑(D.μ i) ^ 2 ≤ 2 * ↑D.dz ^ 2 + 2 - 2 * ↑D.g
+CrossDist.FibreData.seven_branches : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = D.dw →
+      3 ≤ D.dz →
+        ∀ (i : Option (Fin 7)) (P : D.Pt), D.zv P = some i → D.wv P = some i → P ∉ D.oddPts ∧ D.α P = 1 ∧ D.β P = 1
+CrossDist.FibreData.seven_odd : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = D.dw →
+      ∀ (k : ℕ),
+        D.dz = 2 * k + 1 →
+          1 ≤ k →
+            D.g = 0 ∧
+              D.oddPts.card = 4 ∧
+                (∀ (i : Option (Fin 7)), D.μ i = k ∨ D.μ i = k + 1) ∧
+                  {i | D.μ i = k + 1}.card = 4 ∧
+                    ∑ i, ↑(D.μ i) * (↑(D.μ i) - 1) = 2 * (↑D.dz - 1) * (↑D.dw - 1) - 2 * ↑D.g
+CrossDist.FibreData.three_three_mult : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = 3 →
+      D.dw = 3 →
+        D.g = 0 ∧
+          D.oddPts.card = 4 ∧
+            (∀ (i : Option (Fin 7)), D.μ i = 1 ∨ D.μ i = 2) ∧
+              {i | D.μ i = 2}.card = 4 ∧ ∑ i, ↑(D.μ i) * (↑(D.μ i) - 1) = 2 * (↑D.dz - 1) * (↑D.dw - 1) - 2 * ↑D.g
+CrossDist.FibreData.three_three_fibres : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = 3 →
+      D.dw = 3 →
+        ∀ (i : Option (Fin 7)),
+          (D.μ i = 2 → {P ∈ D.oddPts | D.zv P = some i}.card = 1) ∧
+            (D.μ i = 1 →
+              {P ∈ D.oddPts | D.zv P = some i} = ∅ ∧ ∃ R, D.zv R = some i ∧ D.wv R ≠ some i ∧ R ∉ D.oddPts ∧ D.α R = 2)
+CrossDist.FibreData.three_three_fibres_w : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = 3 →
+      D.dw = 3 →
+        ∀ (i : Option (Fin 7)),
+          (D.μ i = 2 → {P ∈ D.oddPts | D.wv P = some i}.card = 1) ∧
+            (D.μ i = 1 →
+              {P ∈ D.oddPts | D.wv P = some i} = ∅ ∧ ∃ R, D.wv R = some i ∧ D.zv R ≠ some i ∧ R ∉ D.oddPts ∧ D.β R = 2)
+CrossDist.FibreData.threeThreeExample_oddPts : CrossDist.FibreData.threeThreeExample.oddPts.card = 4
+
+CrossDist.FibreData.threeThreeExample_hyp : 4 * CrossDist.FibreData.threeThreeExample.g +
+      CrossDist.FibreData.threeThreeExample.oddPts.card ≤
+    4 ∧
+  CrossDist.FibreData.threeThreeExample.dz = 3 ∧ CrossDist.FibreData.threeThreeExample.dw = 3
+
+CrossDist.Cubic.crit_fibre : ∀ (A B u ξ x : ℂ),
+  u ≠ 0 →
+    u ^ 3 - A * u - 2 * B = 0 →
+      ξ * u ^ 2 = -B → CrossDist.Cubic.fibrePoly A B (Complex.I + 2 * u + ξ) x = (x - u) ^ 2 * (x - ξ)
+
+CrossDist.Cubic.third_point_poly : ∀ (u₁ u₂ u₃ ξ : ℂ),
+  u₁ + u₂ + u₃ = 0 →
+    (ξ * u₁ ^ 2 + CrossDist.Cubic.coefB u₁ u₂ u₃) * (ξ * u₂ ^ 2 + CrossDist.Cubic.coefB u₁ u₂ u₃) *
+        (ξ * u₃ ^ 2 + CrossDist.Cubic.coefB u₁ u₂ u₃) =
+      CrossDist.Cubic.coefB u₁ u₂ u₃ *
+        (4 * CrossDist.Cubic.coefB u₁ u₂ u₃ * ξ ^ 3 + CrossDist.Cubic.coefA u₁ u₂ u₃ ^ 2 * ξ ^ 2 +
+            2 * CrossDist.Cubic.coefA u₁ u₂ u₃ * CrossDist.Cubic.coefB u₁ u₂ u₃ * ξ +
+          CrossDist.Cubic.coefB u₁ u₂ u₃ ^ 2)
+
+CrossDist.Cubic.real_third_points : ∀ (A B : ℂ),
+  B ≠ 0 →
+    ∀ (r₁ r₂ r₃ : ℝ),
+      (∀ (x : ℂ),
+          4 * B * (x - Complex.I) ^ 3 + A ^ 2 * (x - Complex.I) ^ 2 + 2 * A * B * (x - Complex.I) + B ^ 2 =
+            4 * B * ((x - ↑r₁) * (x - ↑r₂) * (x - ↑r₃))) →
+        B.im = 2 * A.re + 8 ∧ 3 * B.re + 2 * A.im = 0
+CrossDist.Cubic.cubic_lemma : ∀ (u₁ u₂ u₃ : ℂ),
+  u₁ + u₂ + u₃ = 0 →
+    u₁ ≠ 0 →
+      u₂ ≠ 0 →
+        u₃ ≠ 0 →
+          (Complex.I - CrossDist.Cubic.coefB u₁ u₂ u₃ / u₁ ^ 2).im = 0 →
+            (Complex.I - CrossDist.Cubic.coefB u₁ u₂ u₃ / u₂ ^ 2).im = 0 →
+              (Complex.I - CrossDist.Cubic.coefB u₁ u₂ u₃ / u₃ ^ 2).im = 0 →
+                (∀ (u : ℂ),
+                    CrossDist.Cubic.fibrePoly (CrossDist.Cubic.coefA u₁ u₂ u₃) (CrossDist.Cubic.coefB u₁ u₂ u₃)
+                        (-Complex.I + Complex.I * CrossDist.Cubic.coefA u₁ u₂ u₃ / 2 -
+                          CrossDist.Cubic.coefB u₁ u₂ u₃ / 4)
+                        u =
+                      (u + 2 * Complex.I) *
+                        (u ^ 2 -
+                            (-Complex.I + Complex.I * CrossDist.Cubic.coefA u₁ u₂ u₃ / 2 -
+                                  CrossDist.Cubic.coefB u₁ u₂ u₃ / 4 +
+                                Complex.I) *
+                              u -
+                          Complex.I * CrossDist.Cubic.coefB u₁ u₂ u₃ / 2)) ∧
+                  (-Complex.I + Complex.I * CrossDist.Cubic.coefA u₁ u₂ u₃ / 2 - CrossDist.Cubic.coefB u₁ u₂ u₃ / 4 +
+                          3 * Complex.I).im =
+                      0 ∧
+                    (-2 +
+                            Complex.I *
+                              (-Complex.I + Complex.I * CrossDist.Cubic.coefA u₁ u₂ u₃ / 2 -
+                                CrossDist.Cubic.coefB u₁ u₂ u₃ / 4) -
+                          Complex.I * CrossDist.Cubic.coefB u₁ u₂ u₃ / 2).im =
+                      0</pre>
+<hr>
+<p><a href="index.html">Back to the experiment page</a></p>
+</body>
+</html>

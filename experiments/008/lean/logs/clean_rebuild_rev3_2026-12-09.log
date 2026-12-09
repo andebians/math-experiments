@@ -1,0 +1,1063 @@
+start 2026-12-09T08:19:27Z
+== announced statements from the mirror at the pinned commit ==
+statements_12_07 at cf33598912f22fb27710f3dc09dba2623aa1c0af, clean
+== formal-conjectures from the git object store of the existing checkout ==
+formal_conjectures at 599cfdfc8758de33186b134b3da34563305b7e9c, clean
+== dependency checkouts (revision and cleanliness verified) ==
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f clean
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 clean
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 clean
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e clean
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d clean
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118 clean
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 clean
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb clean
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 clean
+== 1. environment ==
+2026-12-09T08:19:53Z
+Darwin arm64
+lean-toolchain: leanprover/lean4:v4.33.1
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== 2. sources (sha256) ==
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+b79d3241ea92565ae8049c0fc0160d0dc0c9d5d3ddff4dd2a6ece325c2c76c4e  lakefile.toml
+2360c881f082ce766d12d718b80d2429d7e4d10ddb4552a30c1602b6cfeced8d  lake-manifest.json
+ef93cb01ec08d341c7067b79535e3d875b6ffca94378fac0dd5d75b9ded4d5e2  verify.sh
+bb2bf597483775f647635524c26e4e4cc3c7072a1a18330602a462d128fc147d  CrossDist.lean
+85ca1beeba50461f03a0b15b06164c76d6ed8bd65f5ecb8dd0a0b1012d5a7045  CrossDist/AdaptedCount.lean
+37f8b96b312e7da4252e9a679af8c6eea621d25d246efbc80bc4fb48e08d131d  CrossDist/AdaptedWitness.lean
+e915bcdac9a01be2091e15bf95424fa8bce9d3319101c23ec45d24d6f3ad18a8  CrossDist/Audit.lean
+0a3ec711e8c31dd87ca927b31b55fc43da117d41e83c82747011837ed548e054  CrossDist/AuditUnconditional.lean
+6e9d1cd6df582e8b2b305bb0ca96b07527f0f8ef77259b231a14bcc0e79b1d55  CrossDist/Basic.lean
+853bf36764524144ceb1ba3e4508b609ef7f1eb52754553eb2fb485d2fc4b39d  CrossDist/CircleExample.lean
+efc82f8ba93d41838298c645efc08e5d1a554bb8449b8f221c49c182d12e074d  CrossDist/CollinearExample.lean
+b31895d3e4bfc6040486f0cf647a0c7410fd9cb8a261b95f95364f0c649e3a87  CrossDist/Counting.lean
+9d681ea3228b054d18ac7690e524e828ccc928b8aac8cf37b1095a48f7d54a1a  CrossDist/CubicLemma.lean
+96f9099deabddf996ab0600ce731659bad16019480cd56fa3f3aca9a6d8b66c4  CrossDist/CurveCombinatorics.lean
+68ddaa0e1735cc2efae90681fdbd41585ab3d8cf274b468eb60af1a9977d5bb6  CrossDist/DistanceIdeal.lean
+237deddd6871e7cdcc3c75db3f4a9bea3f518eb48c255c83ff500bbfd2a0c810  CrossDist/DistanceVariety.lean
+0a7d688cb070a0f3b519644d073ca386f06b32f30b06e5a67fb9626f8186eb69  CrossDist/Effective.lean
+466983bb4abee930132df04d19d912f18be4ab48290aa163c605fe49d09497b0  CrossDist/Instantiate.lean
+8f7f311e21ef9c4b2888d8f092757f86b4978c1e24498a24cdcbff5c9938a7ee  CrossDist/Links.lean
+cb48cfce1d00792e609ad847d77683fd04f58389ae7023c1b62e8e03f7a200c0  CrossDist/Moebius.lean
+9cba052a09c703f9557cb40923d74e5315b3dfbb91be2148111d8e7f77f38538  CrossDist/MoebiusCount.lean
+6405717156e41b2f517fe159fbec9ce0be9c984688e057bc0357320f85c705ff  CrossDist/Multiquadratic.lean
+2337ad328d2b52107884f664dee1fc43d1d5a2b192b12e562c97b32db02b823a  CrossDist/RealCircles.lean
+40fd32210b1e3dd07592a5342f9c948b7ea9b15a1d9c1eb7be2b811287c9003c  CrossDist/Reduction.lean
+29b34f2c6025da9be5730ea4d2ebba9e50a08f9db1786ef76212dc209b93a1a9  CrossDist/Roadmap.lean
+071a70c47fc3e0dae5f0849d124398fb0bf741c2e2ed06bb9064df4e5c9cfa44  CrossDist/SevenAnchors.lean
+2bffa24a2fea21bd063bbd8161ff01d897ec8de63256d309574a11f83f96313d  CrossDist/SpecialSet.lean
+45f551036c00bd488c3fed9dceec7153e51cf5bb8f707277034460b706e84440  CrossDist/SqDistIndep.lean
+cee631d6785cc6939980b62eeb44beba11bc6d45b00543d1b6235c9923eb1a8b  tools/AxiomAudit.lean
+69c382286aa348d218e5c7c614eb3dffc7aefbbe1cf9b25667f5c4026085c979  tools/ConeReplay.lean
+1e24134541c5e47896f8fce5a711f8bce512f2ef9a23c0367165a33be23b8d79  tools/check_axiom_report.py
+976a1d1193ab7e72aded7011c7b300974c0345cc907fb13d1ae354ba535d7d9f  tools/check_imports.py
+4766ca00e93d3578b4d83432f467bd15b806f721f86e0ccf0dfde1448e5f5d7c  tools/check_pins.py
+7b925228237666a0e282168bc186e9180496cc07ac26932b1c0d69644a25bbad  tools/offline_clean_rebuild.sh
+2458df78cdd0b5557264aeafa6b311acd60bb80af9808b73e44fb294e6126966  tools/scan_forbidden.py
+== 3. scan of the sources for forbidden constructs (tools/scan_forbidden.py) ==
+allowed occurrences of restricted commands (options, notation, attributes):
+  CrossDist/AdaptedCount.lean:6: set_option autoImplicit false
+  CrossDist/AdaptedWitness.lean:7: set_option autoImplicit false
+  CrossDist/Basic.lean:8: set_option autoImplicit false
+  CrossDist/CircleExample.lean:7: set_option autoImplicit false
+  CrossDist/CollinearExample.lean:9: set_option autoImplicit false
+  CrossDist/Counting.lean:8: set_option autoImplicit false
+  CrossDist/CubicLemma.lean:23: set_option autoImplicit false
+  CrossDist/CurveCombinatorics.lean:61: attribute [instance] FibreData.fintypePt FibreData.decEqPt
+  CrossDist/CurveCombinatorics.lean:6: set_option autoImplicit false
+  CrossDist/DistanceIdeal.lean:15: set_option autoImplicit false
+  CrossDist/DistanceIdeal.lean:175: local notation "Kxy" => FractionRing (MvPolynomial (Fin 2) ℂ)
+  CrossDist/DistanceIdeal.lean:176: local notation "Lxy" => AlgebraicClosure (FractionRing (MvPolynomial (Fin 2) ℂ))
+  CrossDist/DistanceVariety.lean:17: set_option autoImplicit false
+  CrossDist/Effective.lean:50: set_option autoImplicit false
+  CrossDist/Instantiate.lean:17: set_option autoImplicit false
+  CrossDist/Links.lean:15: set_option autoImplicit false
+  CrossDist/Moebius.lean:7: set_option autoImplicit false
+  CrossDist/MoebiusCount.lean:20: set_option autoImplicit false
+  CrossDist/Multiquadratic.lean:24: set_option autoImplicit false
+  CrossDist/RealCircles.lean:20: set_option autoImplicit false
+  CrossDist/Reduction.lean:15: set_option autoImplicit false
+  CrossDist/Roadmap.lean:20: set_option autoImplicit false
+  CrossDist/SevenAnchors.lean:27: set_option autoImplicit false
+  CrossDist/SpecialSet.lean:32: set_option autoImplicit false
+  CrossDist/SpecialSet.lean:33: set_option maxSynthPendingDepth 3
+  CrossDist/SqDistIndep.lean:7: set_option autoImplicit false
+scanned 25 file(s): no forbidden constructs
+== 4. import graph (tools/check_imports.py) ==
+Basic                imports only Mathlib and: -
+Multiquadratic       imports only Mathlib and: -
+SqDistIndep          imports only Mathlib and: Multiquadratic
+DistanceIdeal        imports only Mathlib and: Basic, Multiquadratic, SqDistIndep
+Moebius              imports only Mathlib and: -
+RealCircles          imports only Mathlib and: Moebius
+MoebiusCount         imports only Mathlib and: Moebius, RealCircles
+AdaptedCount         imports only Mathlib and: Moebius, RealCircles
+AdaptedWitness       imports only Mathlib and: Moebius, RealCircles
+Links                imports only Mathlib and: Moebius
+Counting             imports only Mathlib and: -
+CurveCombinatorics   imports only Mathlib and: Counting
+SevenAnchors         imports only Mathlib and: Counting, CurveCombinatorics
+CubicLemma           imports only Mathlib and: -
+CircleExample        imports only Mathlib and: -
+CollinearExample     imports only Mathlib and: Basic
+Roadmap              imports only Mathlib and: Moebius, RealCircles
+Instantiate          (conditional part) imports: Statements.UniformBombieriLang
+DistanceVariety      (conditional part) imports: CrossDist.Basic, CrossDist.Instantiate
+Reduction            (conditional part) imports: CrossDist.DistanceVariety, CrossDist.Counting
+Effective            (conditional part) imports: Statements.BombieriLangHypersurface, Statements.MordellPlaneCurves
+SpecialSet           (conditional part) imports: Statements.BombieriLangHeights
+import check: OK
+== 5. download of the Mathlib cache skipped (SKIP_CACHE=1) ==
+== 6. dependencies: checkouts against lake-manifest.json (tools/check_pins.py) ==
+statements_12_07   cf33598912f22fb27710f3dc09dba2623aa1c0af = lake-manifest.json
+formal_conjectures 599cfdfc8758de33186b134b3da34563305b7e9c = lake-manifest.json
+mathlib            0df444a360eaa60ab8c11dca51a86af692955474 = lake-manifest.json
+plausible          b7eb3304aeae834b12dda98993a37f6a41f6f0bb = lake-manifest.json
+LeanSearchClient   5f4d51b81cbd3f6b32b156bfad9056621a040404 = lake-manifest.json
+importGraph        16f02aa7642864af59f1ff0e384a015994db9118 = lake-manifest.json
+proofwidgets       4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 = lake-manifest.json
+aesop              3448c0bcc5ce01b2d1546e483ec3620e32df3d0e = lake-manifest.json
+Qq                 92c15be17b7caf78c2ad767ec40f89052d908d81 = lake-manifest.json
+batteries          4488d40d070b9700d4d5a6aa342f0d40c31b2a2d = lake-manifest.json
+Cli                6130a47896ce867c6a4a55373441e59e565bad0f = lake-manifest.json
+upstream statement files (sha256, git blob of the file, git blob at the pinned commit):
+  67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4 Statements/UniformBombieriLang.lean 583bda09f08cfd54bd933b2860d29beb35d3d5b2 = pinned
+  656d1e474e1d75ad4d2750290beeb145f9e67e87819948add4e20e280a4d5e2b Statements/BombieriLangHypersurface.lean fdfc967e57bb341f1f19bf530ffecdceb515ab1d = pinned
+  c13055d5ae5ec9e3734edc6b80d12c4aab876976b381642a136bb65ffc3b9b47 Statements/MordellPlaneCurves.lean a41a3e16b5174e1c6fffbb05b6242f96ade87181 = pinned
+  4d776d2ffe2acb5f7814491a84ed637f51b184c8d282365ca35504c0d821d61d Statements/BombieriLangHeights.lean 47c221f568fb9807ffc97f68a4d59bfcc3c6f4ca = pinned
+pin check: OK
+== 7. build (lake build) ==
+✔ [8707/8734] Built CrossDist.Basic (36s)
+✔ [8708/8734] Built CrossDist.Moebius (38s)
+✔ [8709/8734] Built CrossDist.Counting (38s)
+✔ [8710/8734] Built CrossDist.CircleExample (38s)
+⚠ [8711/8734] Built Statements.UniformBombieriLang (38s)
+warning: Statements/UniformBombieriLang.lean:102:8: declaration uses `sorry`
+⚠ [8712/8734] Built Statements.MordellPlaneCurves (38s)
+warning: Statements/MordellPlaneCurves.lean:70:8: declaration uses `sorry`
+✔ [8713/8734] Built CrossDist.CubicLemma (38s)
+⚠ [8714/8734] Built Statements.BombieriLangHeights (38s)
+warning: Statements/BombieriLangHeights.lean:426:8: declaration uses `sorry`
+⚠ [8715/8734] Built Statements.BombieriLangHypersurface (38s)
+warning: Statements/BombieriLangHypersurface.lean:192:8: declaration uses `sorry`
+✔ [8716/8734] Built CrossDist.Multiquadratic (40s)
+✔ [8717/8734] Built CrossDist.CollinearExample (4.7s)
+✔ [8718/8734] Built CrossDist.Instantiate (7.5s)
+✔ [8719/8734] Built CrossDist.SpecialSet (7.4s)
+✔ [8720/8734] Built CrossDist.Links (7.6s)
+✔ [8721/8734] Built CrossDist.SqDistIndep (5.8s)
+✔ [8722/8734] Built CrossDist.RealCircles (8.7s)
+✔ [8723/8734] Built CrossDist.CurveCombinatorics (8.7s)
+✔ [8724/8734] Built CrossDist.Effective (9.2s)
+✔ [8725/8734] Built CrossDist.DistanceVariety (4.3s)
+✔ [8726/8734] Built CrossDist.DistanceIdeal (6.8s)
+✔ [8727/8734] Built CrossDist.Roadmap (6.9s)
+✔ [8728/8734] Built CrossDist.MoebiusCount (7.7s)
+✔ [8729/8734] Built CrossDist.AdaptedWitness (7.6s)
+✔ [8730/8734] Built CrossDist.Reduction (4.8s)
+✔ [8731/8734] Built CrossDist.AdaptedCount (8.6s)
+✔ [8732/8734] Built CrossDist.SevenAnchors (10s)
+✔ [8733/8734] Built CrossDist (3.0s)
+Build completed successfully (8734 jobs).
+modules compiled in this run: the lines 'Built ...' above (none if the build directory
+was up to date).  Number of .olean files per package after the build:
+  Cli                     0
+  LeanSearchClient        4
+  Qq                     14
+  aesop                 132
+  batteries             192
+  formal_conjectures      0
+  importGraph            10
+  mathlib              8322
+  plausible              13
+  proofwidgets           13
+  statements_12_07        4
+  crossdist              23
+== 8. axioms and statements in readable form ==
+-- unconditional part (CrossDist/AuditUnconditional.lean)
+Unknown identifier `UniformBombieriLang.statement`
+Unknown identifier `BombieriLangHypersurface.statement`
+Unknown identifier `MordellPlaneCurves.statement`
+Unknown identifier `BombieriLangHeights.statement`
+'CrossDist.distSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.ratDistPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.SqIndep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.isSquare_or_isSquare_mul_of_isSquare_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.linearIndependent_sqrt_monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.span_sqrt_monomials_eq_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.finrank_algebra_adjoin_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.finrank_intermediateField_adjoin_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.sqDistPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.not_isSquare_prod_sqDistPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.sqIndep_sqDistPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.surfEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.surfIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distSurface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.rMonomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.exists_rMonomial_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.rMonomial_expansion_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.surfIdeal_isPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.zeroLocus_surfIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.vanishingIdeal_distSurface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.surf_vanishingIdeal_distSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.vanishingIdeal_distSet_isPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.vanishingIdeal_distSet_isPrime_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.surfIdeal_existsUnique_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.surfIdeal_quotient_isDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.ordP1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Mob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Mob.Proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.numF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.denF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.oddSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.Adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.toMob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.oddSet_toMob_encard_le_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.six_le_oddSet_toMob_encard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.fixes_toMob_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.exists_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.carrier_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.exists_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.carrier_of_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.sigma_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.oddSet_eq_of_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.three_fixes_of_oddSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.exists_lineOrCircle_of_three_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.moebius_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.adapted_of_subset_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.adapted_circle_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.adapted_two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.adapted_carrier_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.Adapted.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.LineOrCircle.exists_small_not_adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.genus_le_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.bidegreeOneOne_zeroSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.bidegreeOneOne_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.bidegreeOneOne_degenerate_zeroSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.eval_numF_div_eval_denF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.denF_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.numF_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.ordZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.ordW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.oddPts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.parity_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.parity_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.uZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.uW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.ramification_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.ramification_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.uZ_le_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.uW_le_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.bidegree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.restrict_zv_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.restrict_wv_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.restrict_oddPts_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.bidegree_one_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.lineExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.lineExample_oddPts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.lineExample_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.swap_oddPts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.swap_uZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.sum_card_fibre_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.uZ_add_mu_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.dz_ne_two_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.dw_ne_two_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.genus_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.seven_ram_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.seven_ram_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.seven_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.seven_bidegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.seven_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.seven_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.seven_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.three_three_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.three_three_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.three_three_fibres_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.threeThreeExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.threeThreeExample_oddPts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.FibreData.threeThreeExample_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Cubic.coefA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Cubic.coefB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Cubic.fibrePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Cubic.crit_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Cubic.crit_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Cubic.third_point_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Cubic.expand_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Cubic.real_third_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Cubic.cubic_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.circleSetA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.circleSetB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.circleSetA_subset_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.circleSetB_subset_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.dist_circleSetA_circleSetB_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.dist_circleSetA_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.dist_circleSetB_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.circleSetA_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.circleSetB_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.circleSetA_disjoint_circleSetB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.collinear_example_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.collinear_example_ratDistPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.Roadmap.RationalCurveTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CrossDist.isSquare_or_isSquare_mul_of_isSquare_adjoin : ∀ {K : Type u_1} {L : Type u_2} [inst : Field K]
+  [inst_1 : Field L] [inst_2 : Algebra K L],
+  2 ≠ 0 →
+    ∀ (f : K) (ρ : L),
+      ρ ^ 2 = (algebraMap K L) f → ∀ (g : K), IsSquare ((algebraMap K ↥K⟮ρ⟯) g) → IsSquare g ∨ IsSquare (g * f)
+@CrossDist.linearIndependent_sqrt_monomials : ∀ {K L : Type u_1} [inst : Field K] [inst_1 : Field L]
+  [inst_2 : Algebra K L],
+  2 ≠ 0 →
+    ∀ {n : ℕ} (f : Fin n → K) (ρ : Fin n → L),
+      (∀ (i : Fin n), ρ i ^ 2 = (algebraMap K L) (f i)) →
+        CrossDist.SqIndep f → LinearIndependent K fun S => ∏ i ∈ S, ρ i
+@CrossDist.span_sqrt_monomials_eq_adjoin : ∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L]
+  [inst_2 : Algebra K L] {n : ℕ} (f : Fin n → K) (ρ : Fin n → L),
+  (∀ (i : Fin n), ρ i ^ 2 = (algebraMap K L) (f i)) →
+    Submodule.span K (Set.range fun S => ∏ i ∈ S, ρ i) = Subalgebra.toSubmodule (Algebra.adjoin K (Set.range ρ))
+@CrossDist.finrank_algebra_adjoin_sqrt : ∀ {K L : Type u_1} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L],
+  2 ≠ 0 →
+    ∀ {n : ℕ} (f : Fin n → K) (ρ : Fin n → L),
+      (∀ (i : Fin n), ρ i ^ 2 = (algebraMap K L) (f i)) →
+        CrossDist.SqIndep f → Module.finrank K ↥(Algebra.adjoin K (Set.range ρ)) = 2 ^ n
+@CrossDist.finrank_intermediateField_adjoin_sqrt : ∀ {K L : Type u_1} [inst : Field K] [inst_1 : Field L]
+  [inst_2 : Algebra K L],
+  2 ≠ 0 →
+    ∀ {n : ℕ} (f : Fin n → K) (ρ : Fin n → L),
+      (∀ (i : Fin n), ρ i ^ 2 = (algebraMap K L) (f i)) →
+        CrossDist.SqIndep f → Module.finrank K ↥(IntermediateField.adjoin K (Set.range ρ)) = 2 ^ n
+@CrossDist.not_isSquare_prod_sqDistPoly : ∀ {n : ℕ} (u v : Fin n → ℂ),
+  (Function.Injective fun i => u i + Complex.I * v i) →
+    ∀ (S : Finset (Fin n)), S.Nonempty → ¬IsSquare (∏ i ∈ S, CrossDist.sqDistPoly (u i) (v i))
+@CrossDist.sqIndep_sqDistPoly : ∀ {n : ℕ} (u v : Fin n → ℂ),
+  (Function.Injective fun i => u i + Complex.I * v i) →
+    CrossDist.SqIndep fun i =>
+      (algebraMap (MvPolynomial (Fin 2) ℂ) (FractionRing (MvPolynomial (Fin 2) ℂ))) (CrossDist.sqDistPoly (u i) (v i))
+@CrossDist.exists_rMonomial_expansion : ∀ {n : ℕ} (u v : Fin n → ℂ) (p : MvPolynomial (Fin 2 ⊕ Fin n) ℂ),
+  ∃ c, p - ∑ S, (MvPolynomial.rename Sum.inl) (c S) * CrossDist.rMonomial S ∈ CrossDist.surfIdeal u v
+@CrossDist.rMonomial_expansion_unique : ∀ {n : ℕ} (u v : Fin n → ℂ),
+  (Function.Injective fun i => u i + Complex.I * v i) →
+    ∀ (c : Finset (Fin n) → MvPolynomial (Fin 2) ℂ),
+      ∑ S, (MvPolynomial.rename Sum.inl) (c S) * CrossDist.rMonomial S ∈ CrossDist.surfIdeal u v → c = 0
+@CrossDist.surfIdeal_isPrime : ∀ {n : ℕ} (u v : Fin n → ℂ),
+  (Function.Injective fun i => u i + Complex.I * v i) → (CrossDist.surfIdeal u v).IsPrime
+@CrossDist.zeroLocus_surfIdeal : ∀ {n : ℕ} (u v : Fin n → ℂ),
+  MvPolynomial.zeroLocus ℂ (CrossDist.surfIdeal u v) = CrossDist.distSurface u v
+@CrossDist.vanishingIdeal_distSurface : ∀ {n : ℕ} (u v : Fin n → ℂ),
+  (Function.Injective fun i => u i + Complex.I * v i) →
+    MvPolynomial.vanishingIdeal ℂ (CrossDist.distSurface u v) = CrossDist.surfIdeal u v
+@CrossDist.surf_vanishingIdeal_distSet : ∀ {n : ℕ} (u v : Fin n → ℂ),
+  (Function.Injective fun i => u i + Complex.I * v i) →
+    MvPolynomial.vanishingIdeal ℂ (CrossDist.distSet u v) =
+      Ideal.comap (MvPolynomial.rename Sum.inr) (CrossDist.surfIdeal u v)
+@CrossDist.vanishingIdeal_distSet_isPrime : ∀ {n : ℕ} (u v : Fin n → ℂ),
+  (Function.Injective fun i => u i + Complex.I * v i) → (MvPolynomial.vanishingIdeal ℂ (CrossDist.distSet u v)).IsPrime
+@CrossDist.vanishingIdeal_distSet_isPrime_of_real : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  (Function.Injective fun i => (a i, b i)) →
+    (MvPolynomial.vanishingIdeal ℂ (CrossDist.distSet (fun i => ↑(a i)) fun i => ↑(b i))).IsPrime
+@CrossDist.surfIdeal_existsUnique_expansion : ∀ {n : ℕ} (u v : Fin n → ℂ),
+  (Function.Injective fun i => u i + Complex.I * v i) →
+    ∀ (p : MvPolynomial (Fin 2 ⊕ Fin n) ℂ),
+      ∃! c, p - ∑ S, (MvPolynomial.rename Sum.inl) (c S) * CrossDist.rMonomial S ∈ CrossDist.surfIdeal u v
+@CrossDist.surfIdeal_quotient_isDomain : ∀ {n : ℕ} (u v : Fin n → ℂ),
+  (Function.Injective fun i => u i + Complex.I * v i) →
+    IsDomain (MvPolynomial (Fin 2 ⊕ Fin n) ℂ ⧸ CrossDist.surfIdeal u v)
+CrossDist.LineOrCircle.det_ne_zero : ∀ (Γ : CrossDist.LineOrCircle), -(starRingEnd ℂ) Γ.B * Γ.B - -↑Γ.c₀ * ↑Γ.c₃ ≠ 0
+@CrossDist.oddSet_toMob_encard_le_four_iff : ∀ {n : ℕ} (a : Fin n → ℂ) (Γ : CrossDist.LineOrCircle),
+  (CrossDist.oddSet a Γ.toMob).encard ≤ 4 ↔ Γ.Adapted (Set.range a)
+@CrossDist.six_le_oddSet_toMob_encard : ∀ {n : ℕ} (a : Fin n → ℂ) (Γ : CrossDist.LineOrCircle),
+  ¬Γ.Adapted (Set.range a) → 6 ≤ (CrossDist.oddSet a Γ.toMob).encard
+@CrossDist.fixes_toMob_iff : ∀ {n : ℕ} (a : Fin n → ℂ) (Γ : CrossDist.LineOrCircle) (i : Fin n),
+  CrossDist.Fixes a Γ.toMob i ↔ a i ∈ Γ.carrier
+CrossDist.exists_line : ∀ (ζ₀ v : ℂ), v ≠ 0 → ∃ Γ, Γ.c₃ = 0 ∧ Γ.carrier = {ζ | ∃ t, ζ = ζ₀ + ↑t * v}
+CrossDist.carrier_of_line : ∀ (Γ : CrossDist.LineOrCircle),
+  Γ.c₃ = 0 → ∃ ζ₀ v, v ≠ 0 ∧ Γ.carrier = {ζ | ∃ t, ζ = ζ₀ + ↑t * v}
+CrossDist.exists_circle : ∀ (c : ℂ) (R : ℝ), 0 < R → ∃ Γ, Γ.c₃ ≠ 0 ∧ Γ.centre = c ∧ Γ.carrier = Metric.sphere c R
+CrossDist.carrier_of_circle : ∀ (Γ : CrossDist.LineOrCircle),
+  Γ.c₃ ≠ 0 →
+    ∃ R,
+      0 < R ∧
+        Γ.carrier = Metric.sphere Γ.centre R ∧
+          ∀ (ζ : ℂ), ζ ≠ Γ.centre → Γ.sigma ζ = EuclideanGeometry.inversion Γ.centre R ζ
+CrossDist.sigma_line : ∀ (Γ : CrossDist.LineOrCircle),
+  Γ.c₃ = 0 →
+    (∀ (ζ : ℂ), Γ.sigma (Γ.sigma ζ) = ζ) ∧
+      (∀ (ζ ζ' : ℂ), dist (Γ.sigma ζ) (Γ.sigma ζ') = dist ζ ζ') ∧ ∀ (ζ : ℂ), Γ.sigma ζ = ζ ↔ ζ ∈ Γ.carrier
+@CrossDist.oddSet_eq_of_proportional : ∀ {n : ℕ} (a : Fin n → ℂ) {M N : CrossDist.Mob},
+  M.Proportional N → CrossDist.oddSet a M = CrossDist.oddSet a N
+@CrossDist.three_fixes_of_oddSet : ∀ {n : ℕ} (a : Fin n → ℂ),
+  7 ≤ n →
+    Function.Injective a →
+      ∀ (M : CrossDist.Mob),
+        (CrossDist.oddSet a M).encard ≤ 4 →
+          ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ CrossDist.Fixes a M i ∧ CrossDist.Fixes a M j ∧ CrossDist.Fixes a M k
+@CrossDist.exists_lineOrCircle_of_three_fixes : ∀ {n : ℕ} (a : Fin n → ℂ),
+  Function.Injective a →
+    ∀ (M : CrossDist.Mob) {i j k : Fin n},
+      i ≠ j →
+        i ≠ k →
+          j ≠ k →
+            CrossDist.Fixes a M i →
+              CrossDist.Fixes a M j →
+                CrossDist.Fixes a M k →
+                  ∃ Γ, M.Proportional Γ.toMob ∧ a i ∈ Γ.carrier ∧ a j ∈ Γ.carrier ∧ a k ∈ Γ.carrier
+@CrossDist.moebius_classification : ∀ {n : ℕ} (a : Fin n → ℂ),
+  7 ≤ n →
+    Function.Injective a →
+      ∀ (M : CrossDist.Mob), (CrossDist.oddSet a M).encard ≤ 4 ↔ ∃ Γ, M.Proportional Γ.toMob ∧ Γ.Adapted (Set.range a)
+CrossDist.LineOrCircle.adapted_of_subset_line : ∀ (A : Set ℂ),
+  8 ≤ A.encard → ∀ (Γ₀ Γ : CrossDist.LineOrCircle), Γ₀.c₃ = 0 → A ⊆ Γ₀.carrier → Γ.Adapted A → Γ.carrier = Γ₀.carrier
+CrossDist.LineOrCircle.adapted_circle_unique : ∀ (A : Set ℂ),
+  8 ≤ A.encard →
+    ∀ (Γ₁ Γ₂ : CrossDist.LineOrCircle), Γ₁.c₃ ≠ 0 → Γ₂.c₃ ≠ 0 → Γ₁.Adapted A → Γ₂.Adapted A → Γ₁.carrier = Γ₂.carrier
+CrossDist.LineOrCircle.adapted_two_lines : ∀ (A : Set ℂ),
+  8 ≤ A.encard →
+    ∀ (Γ₁ Γ₂ : CrossDist.LineOrCircle),
+      Γ₁.c₃ = 0 →
+        Γ₂.c₃ = 0 →
+          Γ₁.Adapted A →
+            Γ₂.Adapted A → Γ₁.carrier ≠ Γ₂.carrier → ((starRingEnd ℂ) Γ₁.B * Γ₂.B).re = 0 ∧ A ⊆ Γ₁.carrier ∪ Γ₂.carrier
+CrossDist.LineOrCircle.adapted_carrier_le_two : ∀ (A : Set ℂ),
+  8 ≤ A.encard →
+    ∀ (Γ₁ Γ₂ Γ₃ : CrossDist.LineOrCircle),
+      Γ₁.Adapted A →
+        Γ₂.Adapted A → Γ₃.Adapted A → Γ₁.carrier = Γ₂.carrier ∨ Γ₁.carrier = Γ₃.carrier ∨ Γ₂.carrier = Γ₃.carrier
+@CrossDist.LineOrCircle.Adapted.mono : ∀ {Γ : CrossDist.LineOrCircle} {A A' : Set ℂ},
+  Γ.Adapted A → A' ⊆ A → Γ.Adapted A'
+CrossDist.LineOrCircle.exists_small_not_adapted : ∀ (A : Set ℂ),
+  ¬Collinear ℝ A →
+    ∀ (Γ : CrossDist.LineOrCircle), ¬Γ.Adapted A → ∃ F ⊆ A, 3 ≤ F.encard ∧ F.encard ≤ 4 ∧ ¬Collinear ℝ F ∧ ¬Γ.Adapted F
+@CrossDist.genus_le_one_iff : ∀ {k : ℕ},
+  1 ≤ k → ∀ {gZ gC s : ℤ}, 2 * gZ - 2 = 2 ^ k * (2 * gC - 2) + 2 ^ (k - 1) * s → (gZ ≤ 1 ↔ 4 * gC + s ≤ 4)
+CrossDist.bidegreeOneOne_zeroSet : ∀ (p q r s : ℂ),
+  p * s - q * r ≠ 0 →
+    ∃ M,
+      M.α = -q ∧
+        M.β = -s ∧
+          M.γ = p ∧
+            M.δ = r ∧
+              {zw | p * zw.1 * zw.2 + q * zw.1 + r * zw.2 + s = 0} =
+                {zw | M.γ * zw.1 + M.δ ≠ 0 ∧ zw.2 = (M.α * zw.1 + M.β) / (M.γ * zw.1 + M.δ)}
+CrossDist.bidegreeOneOne_degenerate : ∀ (p q r s : ℂ),
+  p * s - q * r = 0 → ∀ (z w : ℂ), p * (p * z * w + q * z + r * w + s) = (p * z + r) * (p * w + q)
+CrossDist.bidegreeOneOne_degenerate_zeroSet : ∀ (p q r s : ℂ),
+  p * s - q * r = 0 →
+    p ≠ 0 ∨ q ≠ 0 ∨ r ≠ 0 ∨ s ≠ 0 → ∃ c d, ∀ (z w : ℂ), p * z * w + q * z + r * w + s = 0 → z = c ∨ w = d
+@CrossDist.eval_numF_div_eval_denF : ∀ {n : ℕ} (a : Fin n → ℂ) (M : CrossDist.Mob) (i : Fin n) (z : ℂ),
+  M.γ * z + M.δ ≠ 0 →
+    Polynomial.eval z (CrossDist.numF a M i) / Polynomial.eval z (CrossDist.denF M) =
+      (z - a i) * ((M.α * z + M.β) / (M.γ * z + M.δ) - (starRingEnd ℂ) (a i))
+CrossDist.denF_ne_zero : ∀ (M : CrossDist.Mob), CrossDist.denF M ≠ 0
+@CrossDist.numF_ne_zero : ∀ {n : ℕ} (a : Fin n → ℂ) (M : CrossDist.Mob) (i : Fin n), CrossDist.numF a M i ≠ 0
+@CrossDist.FibreData.parity_z : ∀ {n : ℕ} (D : CrossDist.FibreData n),
+  2 ≤ n →
+    ∀ P ∉ D.oddPts,
+      ∀ (i : Option (Fin n)),
+        D.zv P = some i → (D.wv P ≠ some i → Even (D.α P)) ∧ (D.wv P = some i → Even (D.α P + D.β P))
+@CrossDist.FibreData.parity_w : ∀ {n : ℕ} (D : CrossDist.FibreData n),
+  2 ≤ n →
+    ∀ P ∉ D.oddPts,
+      ∀ (i : Option (Fin n)),
+        D.wv P = some i → (D.zv P ≠ some i → Even (D.β P)) ∧ (D.zv P = some i → Even (D.α P + D.β P))
+@CrossDist.FibreData.ramification_z : ∀ {n : ℕ} (D : CrossDist.FibreData n),
+  2 ≤ n → (↑n - 3) * ↑D.dz + 4 ≤ ∑ i, ↑(D.uZ i) + ↑D.oddPts.card + 4 * ↑D.g
+@CrossDist.FibreData.ramification_w : ∀ {n : ℕ} (D : CrossDist.FibreData n),
+  2 ≤ n → (↑n - 3) * ↑D.dw + 4 ≤ ∑ i, ↑(D.uW i) + ↑D.oddPts.card + 4 * ↑D.g
+@CrossDist.FibreData.uZ_le_mu : ∀ {n : ℕ} (D : CrossDist.FibreData n) (i : Option (Fin n)), D.uZ i ≤ D.μ i
+@CrossDist.FibreData.uW_le_mu : ∀ {n : ℕ} (D : CrossDist.FibreData n) (i : Option (Fin n)), D.uW i ≤ D.μ i
+CrossDist.FibreData.bidegree_one : ∀ (D : CrossDist.FibreData 8), 4 * D.g + D.oddPts.card ≤ 4 → D.dz = 1 ∧ D.dw = 1
+@CrossDist.FibreData.restrict_zv_eq_some_iff : ∀ {m n : ℕ} (D : CrossDist.FibreData n) (e : Fin m ↪ Fin n) (P : D.Pt)
+  (i : Option (Fin m)), (D.restrict e).zv P = some i ↔ D.zv P = some (Option.map (⇑e) i)
+@CrossDist.FibreData.restrict_wv_eq_some_iff : ∀ {m n : ℕ} (D : CrossDist.FibreData n) (e : Fin m ↪ Fin n) (P : D.Pt)
+  (i : Option (Fin m)), (D.restrict e).wv P = some i ↔ D.wv P = some (Option.map (⇑e) i)
+@CrossDist.FibreData.restrict_oddPts_subset : ∀ {m n : ℕ} (D : CrossDist.FibreData n) (e : Fin m ↪ Fin n),
+  (D.restrict e).oddPts ⊆ D.oddPts
+@CrossDist.FibreData.bidegree_one_of_le : ∀ {n : ℕ} (D : CrossDist.FibreData n),
+  8 ≤ n → 4 * D.g + D.oddPts.card ≤ 4 → D.dz = 1 ∧ D.dw = 1
+CrossDist.FibreData.seven_bidegree : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 → D.dz = 1 ∧ D.dw = 1 ∨ D.dz = D.dw ∧ 3 ≤ D.dz
+CrossDist.FibreData.seven_structure : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = D.dw →
+      3 ≤ D.dz →
+        ∑ i, D.μ i = 4 * D.dz ∧
+          4 * D.g + D.oddPts.card = 4 ∧
+            (∀ (i : Option (Fin 7)), D.uZ i = D.μ i ∧ D.uW i = D.μ i) ∧ ∑ i, ↑(D.μ i) ^ 2 ≤ 2 * ↑D.dz ^ 2 + 2 - 2 * ↑D.g
+CrossDist.FibreData.seven_branches : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = D.dw →
+      3 ≤ D.dz →
+        ∀ (i : Option (Fin 7)) (P : D.Pt), D.zv P = some i → D.wv P = some i → P ∉ D.oddPts ∧ D.α P = 1 ∧ D.β P = 1
+CrossDist.FibreData.seven_odd : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = D.dw →
+      ∀ (k : ℕ),
+        D.dz = 2 * k + 1 →
+          1 ≤ k →
+            D.g = 0 ∧
+              D.oddPts.card = 4 ∧
+                (∀ (i : Option (Fin 7)), D.μ i = k ∨ D.μ i = k + 1) ∧
+                  {i | D.μ i = k + 1}.card = 4 ∧
+                    ∑ i, ↑(D.μ i) * (↑(D.μ i) - 1) = 2 * (↑D.dz - 1) * (↑D.dw - 1) - 2 * ↑D.g
+CrossDist.FibreData.three_three_mult : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = 3 →
+      D.dw = 3 →
+        D.g = 0 ∧
+          D.oddPts.card = 4 ∧
+            (∀ (i : Option (Fin 7)), D.μ i = 1 ∨ D.μ i = 2) ∧
+              {i | D.μ i = 2}.card = 4 ∧ ∑ i, ↑(D.μ i) * (↑(D.μ i) - 1) = 2 * (↑D.dz - 1) * (↑D.dw - 1) - 2 * ↑D.g
+CrossDist.FibreData.three_three_fibres : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = 3 →
+      D.dw = 3 →
+        ∀ (i : Option (Fin 7)),
+          (D.μ i = 2 → {P ∈ D.oddPts | D.zv P = some i}.card = 1) ∧
+            (D.μ i = 1 →
+              {P ∈ D.oddPts | D.zv P = some i} = ∅ ∧ ∃ R, D.zv R = some i ∧ D.wv R ≠ some i ∧ R ∉ D.oddPts ∧ D.α R = 2)
+CrossDist.FibreData.three_three_fibres_w : ∀ (D : CrossDist.FibreData 7),
+  4 * D.g + D.oddPts.card ≤ 4 →
+    D.dz = 3 →
+      D.dw = 3 →
+        ∀ (i : Option (Fin 7)),
+          (D.μ i = 2 → {P ∈ D.oddPts | D.wv P = some i}.card = 1) ∧
+            (D.μ i = 1 →
+              {P ∈ D.oddPts | D.wv P = some i} = ∅ ∧ ∃ R, D.wv R = some i ∧ D.zv R ≠ some i ∧ R ∉ D.oddPts ∧ D.β R = 2)
+CrossDist.FibreData.threeThreeExample_oddPts : CrossDist.FibreData.threeThreeExample.oddPts.card = 4
+CrossDist.FibreData.threeThreeExample_hyp : 4 * CrossDist.FibreData.threeThreeExample.g +
+      CrossDist.FibreData.threeThreeExample.oddPts.card ≤
+    4 ∧
+  CrossDist.FibreData.threeThreeExample.dz = 3 ∧ CrossDist.FibreData.threeThreeExample.dw = 3
+CrossDist.Cubic.crit_fibre : ∀ (A B u ξ x : ℂ),
+  u ≠ 0 →
+    u ^ 3 - A * u - 2 * B = 0 →
+      ξ * u ^ 2 = -B → CrossDist.Cubic.fibrePoly A B (Complex.I + 2 * u + ξ) x = (x - u) ^ 2 * (x - ξ)
+CrossDist.Cubic.third_point_poly : ∀ (u₁ u₂ u₃ ξ : ℂ),
+  u₁ + u₂ + u₃ = 0 →
+    (ξ * u₁ ^ 2 + CrossDist.Cubic.coefB u₁ u₂ u₃) * (ξ * u₂ ^ 2 + CrossDist.Cubic.coefB u₁ u₂ u₃) *
+        (ξ * u₃ ^ 2 + CrossDist.Cubic.coefB u₁ u₂ u₃) =
+      CrossDist.Cubic.coefB u₁ u₂ u₃ *
+        (4 * CrossDist.Cubic.coefB u₁ u₂ u₃ * ξ ^ 3 + CrossDist.Cubic.coefA u₁ u₂ u₃ ^ 2 * ξ ^ 2 +
+            2 * CrossDist.Cubic.coefA u₁ u₂ u₃ * CrossDist.Cubic.coefB u₁ u₂ u₃ * ξ +
+          CrossDist.Cubic.coefB u₁ u₂ u₃ ^ 2)
+CrossDist.Cubic.real_third_points : ∀ (A B : ℂ),
+  B ≠ 0 →
+    ∀ (r₁ r₂ r₃ : ℝ),
+      (∀ (x : ℂ),
+          4 * B * (x - Complex.I) ^ 3 + A ^ 2 * (x - Complex.I) ^ 2 + 2 * A * B * (x - Complex.I) + B ^ 2 =
+            4 * B * ((x - ↑r₁) * (x - ↑r₂) * (x - ↑r₃))) →
+        B.im = 2 * A.re + 8 ∧ 3 * B.re + 2 * A.im = 0
+CrossDist.Cubic.cubic_lemma : ∀ (u₁ u₂ u₃ : ℂ),
+  u₁ + u₂ + u₃ = 0 →
+    u₁ ≠ 0 →
+      u₂ ≠ 0 →
+        u₃ ≠ 0 →
+          (Complex.I - CrossDist.Cubic.coefB u₁ u₂ u₃ / u₁ ^ 2).im = 0 →
+            (Complex.I - CrossDist.Cubic.coefB u₁ u₂ u₃ / u₂ ^ 2).im = 0 →
+              (Complex.I - CrossDist.Cubic.coefB u₁ u₂ u₃ / u₃ ^ 2).im = 0 →
+                (∀ (u : ℂ),
+                    CrossDist.Cubic.fibrePoly (CrossDist.Cubic.coefA u₁ u₂ u₃) (CrossDist.Cubic.coefB u₁ u₂ u₃)
+                        (-Complex.I + Complex.I * CrossDist.Cubic.coefA u₁ u₂ u₃ / 2 -
+                          CrossDist.Cubic.coefB u₁ u₂ u₃ / 4)
+                        u =
+                      (u + 2 * Complex.I) *
+                        (u ^ 2 -
+                            (-Complex.I + Complex.I * CrossDist.Cubic.coefA u₁ u₂ u₃ / 2 -
+                                  CrossDist.Cubic.coefB u₁ u₂ u₃ / 4 +
+                                Complex.I) *
+                              u -
+                          Complex.I * CrossDist.Cubic.coefB u₁ u₂ u₃ / 2)) ∧
+                  (-Complex.I + Complex.I * CrossDist.Cubic.coefA u₁ u₂ u₃ / 2 - CrossDist.Cubic.coefB u₁ u₂ u₃ / 4 +
+                          3 * Complex.I).im =
+                      0 ∧
+                    (-2 +
+                            Complex.I *
+                              (-Complex.I + Complex.I * CrossDist.Cubic.coefA u₁ u₂ u₃ / 2 -
+                                CrossDist.Cubic.coefB u₁ u₂ u₃ / 4) -
+                          Complex.I * CrossDist.Cubic.coefB u₁ u₂ u₃ / 2).im =
+                      0
+CrossDist.FibreData.lineExample_oddPts : CrossDist.FibreData.lineExample.oddPts = ∅
+CrossDist.FibreData.lineExample_hyp : 4 * CrossDist.FibreData.lineExample.g +
+    CrossDist.FibreData.lineExample.oddPts.card ≤
+  4
+CrossDist.circleSetA_subset_sphere : ∀ (D : ℕ), CrossDist.circleSetA D ⊆ Metric.sphere 0 (1 / 2)
+CrossDist.circleSetB_subset_sphere : ∀ (D : ℕ), CrossDist.circleSetB D ⊆ Metric.sphere 0 (1 / 2)
+CrossDist.dist_circleSetA_circleSetB_rational : ∀ (D : ℕ) {a b : ℂ},
+  a ∈ CrossDist.circleSetA D → b ∈ CrossDist.circleSetB D → ∃ r, dist a b = ↑r
+CrossDist.dist_circleSetA_irrational : ∀ (D : ℕ),
+  Squarefree D →
+    2 ≤ D → ∀ {a a' : ℂ}, a ∈ CrossDist.circleSetA D → a' ∈ CrossDist.circleSetA D → a ≠ a' → Irrational (dist a a')
+CrossDist.dist_circleSetB_irrational : ∀ (D : ℕ),
+  Squarefree D →
+    2 ≤ D → ∀ {b b' : ℂ}, b ∈ CrossDist.circleSetB D → b' ∈ CrossDist.circleSetB D → b ≠ b' → Irrational (dist b b')
+CrossDist.circleSetA_infinite : ∀ (D : ℕ), 1 ≤ D → (CrossDist.circleSetA D).Infinite
+CrossDist.circleSetB_infinite : ∀ (D : ℕ), 1 ≤ D → (CrossDist.circleSetB D).Infinite
+CrossDist.circleSetA_disjoint_circleSetB : ∀ (D : ℕ),
+  Squarefree D → 2 ≤ D → Disjoint (CrossDist.circleSetA D) (CrossDist.circleSetB D)
+CrossDist.collinear_example_infinite : {ξ |
+    (∃ q, √(ξ ^ 2 + 1) = ↑q) ∧ (∃ q, √(ξ ^ 2 + 25) = ↑q) ∧ ∃ q, √(ξ ^ 2 + 49) = ↑q}.Infinite
+CrossDist.collinear_example_ratDistPoints : (CrossDist.ratDistPoints ![0, 0, 0] ![1, 5, 7] ∩ {P | P.2 = 0}).Infinite
+axiom report: 128 declarations of this package, all within [propext, Classical.choice, Quot.sound]; 0 comparison lines with sorryAx
+-- conditional part (CrossDist/Audit.lean)
+'CrossDist.encard_biUnion_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.exceptional_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.degree_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.degree_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.no_degree_two' depends on axioms: [propext, Quot.sound]
+'CrossDist.no_curve_collinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.ratPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.rational_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.lang_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.area2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.polS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.polX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.polY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.polEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.totalDegree_C_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.totalDegree_polS_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.totalDegree_polX_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.totalDegree_polY_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.totalDegree_sq_sub_C_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.totalDegree_polEq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.eval_polS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.eval_polEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.eval_polX_polY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.mem_distSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distSet_cutOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.curveSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.polCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.totalDegree_polCurve_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.eval_polCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.mem_curveSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.curveSet_cutOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.cutOutInWeight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distVec_mem_distSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distVec_mem_ratPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distVec_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.cover_of_ratDistPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distVec_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.onCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.distVec_mem_curveSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.cover_on_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.bound_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.bound_on_curve_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.eight_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.bounded_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.sievePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.sievePoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.sievePoly_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.sievePoly_vanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.one_le_of_algOfSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.algOfSize_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.general_over_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.general_over_rational_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.rational_point_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.generalOver_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.mordell_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.mordell_rational_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.pointHeight_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.pointHeight_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.height_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.special_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.special_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformBombieriLang.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BombieriLangHypersurface.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MordellPlaneCurves.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BombieriLangHeights.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+@CrossDist.encard_biUnion_le : ∀ {ι : Type u_1} {α : Type u_2} {s : Set ι},
+  s.Finite → ∀ (t : ι → Set α) (m : ℕ), (∀ i ∈ s, (t i).encard ≤ ↑m) → (⋃ i ∈ s, t i).encard ≤ s.encard * ↑m
+@CrossDist.exceptional_le : ∀ {α : Type u_1} {β : Type u_2} (U : Set α) (f : α → β) (𝒵 : Set (Set β)) (L m : ℕ),
+  𝒵.encard ≤ ↑L →
+    (∀ P ∈ U, ∃ Z ∈ 𝒵, f P ∈ Z) →
+      ∀ (G : Set α), (∀ Z ∈ 𝒵, U ∩ f ⁻¹' Z ⊆ G ∨ (U ∩ f ⁻¹' Z).encard ≤ ↑m) → (U \ G).encard ≤ ↑(L * m)
+CrossDist.degree_lt_three : ∀ (d : ℝ) (m : Fin 9 → ℝ), 5 * d ≤ ∑ i, m i → ∑ i, m i * (m i - 1) ≤ 2 * (d - 1) ^ 2 → d < 3
+CrossDist.degree_le_two : ∀ (d : ℕ) (m : Fin 9 → ℕ),
+  5 * d ≤ ∑ i, m i → ∑ i, ↑(m i) * (↑(m i) - 1) ≤ 2 * (↑d - 1) ^ 2 → d ≤ 2
+CrossDist.no_degree_two : ∀ (g s : ℤ), 0 ≤ g → 4 * g + s ≤ 4 → 2 + 2 * g + s + (1 - g) < 9
+CrossDist.no_curve_collinear : ∀ (d g s : ℝ), 0 < d → 4 * g + s ≤ 4 → 9 * d / 2 - s ≤ 4 * d - 4 + 4 * g → False
+CrossDist.rational_cover : UniformBombieriLang.UniformPoints.PointBounds.Lang →
+  ∀ {σ N : ℕ},
+    N ≤ σ →
+      1 ≤ σ →
+        ∀ (X : Set (Fin N → ℂ)),
+          UniformBombieriLang.UniformBounds.GeneralPosition.CutOutInWeight σ X →
+            ∃ 𝒵,
+              𝒵.encard ≤ ↑(ack 23 (σ + 1)) ∧
+                CrossDist.ratPoints X ⊆ ⋃₀ 𝒵 ∧
+                  ∀ Z ∈ 𝒵,
+                    UniformBombieriLang.DynamicalSetting.Irred X Z ∧
+                      UniformBombieriLang.UniformBounds.GeneralPosition.CutOutInWeight (ack 23 (σ + 1)) Z ∧
+                        ∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z
+CrossDist.lang_of_statement : UniformBombieriLang.Statement → UniformBombieriLang.UniformPoints.PointBounds.Lang
+@CrossDist.totalDegree_C_mul_le : ∀ {n : ℕ} (a : ℂ) (p : MvPolynomial (Fin n) ℂ),
+  (MvPolynomial.C a * p).totalDegree ≤ p.totalDegree
+@CrossDist.totalDegree_polS_le : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ j : Fin n), (CrossDist.polS u v i₀ j).totalDegree ≤ 2
+@CrossDist.totalDegree_polX_le : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n),
+  (CrossDist.polX u v i₀ i₁ i₂).totalDegree ≤ 2
+@CrossDist.totalDegree_polY_le : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n),
+  (CrossDist.polY u v i₀ i₁ i₂).totalDegree ≤ 2
+@CrossDist.totalDegree_sq_sub_C_le : ∀ {n : ℕ} (p : MvPolynomial (Fin n) ℂ) (c : ℂ),
+  p.totalDegree ≤ 2 → ((p - MvPolynomial.C c) ^ 2).totalDegree ≤ 4
+@CrossDist.totalDegree_polEq_le : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ i : Fin n),
+  (CrossDist.polEq u v i₀ i₁ i₂ i).totalDegree ≤ 4
+@CrossDist.eval_polS : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ : Fin n) (r : Fin n → ℂ) (j : Fin n),
+  (MvPolynomial.eval r) (CrossDist.polS u v i₀ j) = r i₀ ^ 2 - r j ^ 2 - (u i₀ ^ 2 + v i₀ ^ 2 - u j ^ 2 - v j ^ 2)
+@CrossDist.eval_polEq : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n) (r : Fin n → ℂ) (i : Fin n),
+  (MvPolynomial.eval r) (CrossDist.polEq u v i₀ i₁ i₂ i) =
+    r i ^ 2 -
+      (((MvPolynomial.eval r) (CrossDist.polX u v i₀ i₁ i₂) - u i) ^ 2 +
+        ((MvPolynomial.eval r) (CrossDist.polY u v i₀ i₁ i₂) - v i) ^ 2)
+@CrossDist.eval_polX_polY : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n),
+  CrossDist.area2 u v i₀ i₁ i₂ ≠ 0 →
+    ∀ (r : Fin n → ℂ) (x y : ℂ),
+      (∀ (i : Fin n), r i ^ 2 = (x - u i) ^ 2 + (y - v i) ^ 2) →
+        (MvPolynomial.eval r) (CrossDist.polX u v i₀ i₁ i₂) = x ∧
+          (MvPolynomial.eval r) (CrossDist.polY u v i₀ i₁ i₂) = y
+@CrossDist.mem_distSet_iff : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n),
+  CrossDist.area2 u v i₀ i₁ i₂ ≠ 0 →
+    ∀ (r : Fin n → ℂ),
+      r ∈ CrossDist.distSet u v ↔ ∀ (i : Fin n), (MvPolynomial.eval r) (CrossDist.polEq u v i₀ i₁ i₂ i) = 0
+@CrossDist.distSet_cutOut : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n),
+  CrossDist.area2 u v i₀ i₁ i₂ ≠ 0 →
+    UniformBombieriLang.UniformBounds.GeneralPosition.CutOutInWeight 4 (CrossDist.distSet u v)
+@CrossDist.totalDegree_polCurve_le : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n) (c₀ c₁ c₂ c₃ : ℂ),
+  (CrossDist.polCurve u v i₀ i₁ i₂ c₀ c₁ c₂ c₃).totalDegree ≤ 4
+@CrossDist.eval_polCurve : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n) (c₀ c₁ c₂ c₃ : ℂ) (r : Fin n → ℂ),
+  (MvPolynomial.eval r) (CrossDist.polCurve u v i₀ i₁ i₂ c₀ c₁ c₂ c₃) =
+    c₃ *
+            ((MvPolynomial.eval r) (CrossDist.polX u v i₀ i₁ i₂) ^ 2 +
+              (MvPolynomial.eval r) (CrossDist.polY u v i₀ i₁ i₂) ^ 2) +
+          c₁ * (MvPolynomial.eval r) (CrossDist.polX u v i₀ i₁ i₂) +
+        c₂ * (MvPolynomial.eval r) (CrossDist.polY u v i₀ i₁ i₂) +
+      c₀
+@CrossDist.mem_curveSet_iff : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n),
+  CrossDist.area2 u v i₀ i₁ i₂ ≠ 0 →
+    ∀ (c₀ c₁ c₂ c₃ : ℂ) (r : Fin n → ℂ),
+      r ∈ CrossDist.curveSet u v c₀ c₁ c₂ c₃ ↔
+        (MvPolynomial.eval r) (CrossDist.polCurve u v i₀ i₁ i₂ c₀ c₁ c₂ c₃) = 0 ∧
+          ∀ (i : Fin n), (MvPolynomial.eval r) (CrossDist.polEq u v i₀ i₁ i₂ i) = 0
+@CrossDist.curveSet_cutOut : ∀ {n : ℕ} (u v : Fin n → ℂ) (i₀ i₁ i₂ : Fin n),
+  CrossDist.area2 u v i₀ i₁ i₂ ≠ 0 →
+    ∀ (c₀ c₁ c₂ c₃ : ℂ),
+      UniformBombieriLang.UniformBounds.GeneralPosition.CutOutInWeight 4 (CrossDist.curveSet u v c₀ c₁ c₂ c₃)
+@CrossDist.cutOutInWeight_mono : ∀ {N δ δ' : ℕ} {X : Set (Fin N → ℂ)},
+  UniformBombieriLang.UniformBounds.GeneralPosition.CutOutInWeight δ X →
+    δ ≤ δ' → UniformBombieriLang.UniformBounds.GeneralPosition.CutOutInWeight δ' X
+@CrossDist.distVec_mem_distSet : ∀ {n : ℕ} (a b : Fin n → ℝ) (P : ℝ × ℝ),
+  CrossDist.distVec a b P ∈ CrossDist.distSet (fun i => ↑(a i)) fun i => ↑(b i)
+@CrossDist.distVec_mem_ratPoints : ∀ {n : ℕ} (a b : Fin n → ℝ) {P : ℝ × ℝ},
+  P ∈ CrossDist.ratDistPoints a b →
+    CrossDist.distVec a b P ∈ CrossDist.ratPoints (CrossDist.distSet (fun i => ↑(a i)) fun i => ↑(b i))
+@CrossDist.distVec_injective : ∀ {n : ℕ} (a b : Fin n → ℝ) (i₀ i₁ i₂ : Fin n),
+  (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 → Function.Injective (CrossDist.distVec a b)
+@CrossDist.cover_of_ratDistPoints : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  UniformBombieriLang.UniformPoints.PointBounds.Lang →
+    ∀ {σ : ℕ},
+      n ≤ σ →
+        4 ≤ σ →
+          ∀ (i₀ i₁ i₂ : Fin n),
+            (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 →
+              ∃ 𝒵,
+                𝒵.encard ≤ ↑(ack 23 (σ + 1)) ∧
+                  (∀ P ∈ CrossDist.ratDistPoints a b, ∃ Z ∈ 𝒵, CrossDist.distVec a b P ∈ Z) ∧
+                    ∀ Z ∈ 𝒵,
+                      UniformBombieriLang.DynamicalSetting.Irred (CrossDist.distSet (fun i => ↑(a i)) fun i => ↑(b i))
+                          Z ∧
+                        ∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z
+@CrossDist.distVec_sq : ∀ {n : ℕ} (a b : Fin n → ℝ) (P : ℝ × ℝ) (i : Fin n),
+  CrossDist.distVec a b P i ^ 2 = (↑P.1 - ↑(a i)) ^ 2 + (↑P.2 - ↑(b i)) ^ 2
+@CrossDist.distVec_mem_curveSet : ∀ {n : ℕ} (a b : Fin n → ℝ) {c₀ c₁ c₂ c₃ : ℝ} {P : ℝ × ℝ},
+  P ∈ CrossDist.onCurve c₀ c₁ c₂ c₃ →
+    CrossDist.distVec a b P ∈ CrossDist.curveSet (fun i => ↑(a i)) (fun i => ↑(b i)) ↑c₀ ↑c₁ ↑c₂ ↑c₃
+@CrossDist.cover_on_curve : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  UniformBombieriLang.UniformPoints.PointBounds.Lang →
+    ∀ {σ : ℕ},
+      n ≤ σ →
+        4 ≤ σ →
+          ∀ (i₀ i₁ i₂ : Fin n),
+            (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 →
+              ∀ (c₀ c₁ c₂ c₃ : ℝ),
+                ∃ 𝒵,
+                  𝒵.encard ≤ ↑(ack 23 (σ + 1)) ∧
+                    (∀ P ∈ CrossDist.ratDistPoints a b ∩ CrossDist.onCurve c₀ c₁ c₂ c₃,
+                        ∃ Z ∈ 𝒵, CrossDist.distVec a b P ∈ Z) ∧
+                      ∀ Z ∈ 𝒵,
+                        UniformBombieriLang.DynamicalSetting.Irred
+                            (CrossDist.curveSet (fun i => ↑(a i)) (fun i => ↑(b i)) ↑c₀ ↑c₁ ↑c₂ ↑c₃) Z ∧
+                          ∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z
+@CrossDist.bound_of_classification : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  UniformBombieriLang.UniformPoints.PointBounds.Lang →
+    ∀ {σ : ℕ},
+      n ≤ σ →
+        4 ≤ σ →
+          ∀ (i₀ i₁ i₂ : Fin n),
+            (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 →
+              ∀ (G : Set (ℝ × ℝ)),
+                (∀ (Z : Set (Fin n → ℂ)),
+                    UniformBombieriLang.DynamicalSetting.Irred (CrossDist.distSet (fun i => ↑(a i)) fun i => ↑(b i)) Z →
+                      (∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z) →
+                        ∀ P ∈ CrossDist.ratDistPoints a b,
+                          ∀ Q ∈ CrossDist.ratDistPoints a b,
+                            CrossDist.distVec a b P ∈ Z → CrossDist.distVec a b Q ∈ Z → P ≠ Q → P ∈ G) →
+                  (CrossDist.ratDistPoints a b \ G).encard ≤ ↑(ack 23 (σ + 1))
+@CrossDist.bound_on_curve_of_classification : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  UniformBombieriLang.UniformPoints.PointBounds.Lang →
+    ∀ {σ : ℕ},
+      n ≤ σ →
+        4 ≤ σ →
+          ∀ (i₀ i₁ i₂ : Fin n),
+            (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 →
+              ∀ (c₀ c₁ c₂ c₃ : ℝ),
+                (∀ (Z : Set (Fin n → ℂ)),
+                    UniformBombieriLang.DynamicalSetting.Irred
+                        (CrossDist.curveSet (fun i => ↑(a i)) (fun i => ↑(b i)) ↑c₀ ↑c₁ ↑c₂ ↑c₃) Z →
+                      (∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z) →
+                        ∀ P ∈ CrossDist.ratDistPoints a b,
+                          ∀ Q ∈ CrossDist.ratDistPoints a b,
+                            CrossDist.distVec a b P ∈ Z → CrossDist.distVec a b Q ∈ Z → P = Q) →
+                  (CrossDist.ratDistPoints a b ∩ CrossDist.onCurve c₀ c₁ c₂ c₃).encard ≤ ↑(ack 23 (σ + 1))
+CrossDist.eight_anchors : UniformBombieriLang.UniformPoints.PointBounds.Lang →
+  ∀ (a b : Fin 8 → ℝ) (i₀ i₁ i₂ : Fin 8),
+    (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0 →
+      ∀ (G : Set (ℝ × ℝ)),
+        (∀ (Z : Set (Fin 8 → ℂ)),
+            UniformBombieriLang.DynamicalSetting.Irred (CrossDist.distSet (fun i => ↑(a i)) fun i => ↑(b i)) Z →
+              (∀ (e : ℕ), ¬UniformBombieriLang.UniformBounds.GeneralPosition.Dominates e Z) →
+                ∀ P ∈ CrossDist.ratDistPoints a b,
+                  ∀ Q ∈ CrossDist.ratDistPoints a b,
+                    CrossDist.distVec a b P ∈ Z → CrossDist.distVec a b Q ∈ Z → P ≠ Q → P ∈ G) →
+          (CrossDist.ratDistPoints a b \ G).encard ≤ ↑(ack 23 9)
+CrossDist.bounded_finite : ∀ (n b : ℕ),
+  {p | p ≠ 0 ∧ BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Bounded b p}.Finite
+CrossDist.sievePoly_ne_zero : ∀ (n b : ℕ), CrossDist.sievePoly n b ≠ 0
+@CrossDist.sievePoly_vanishes : ∀ {F : Type} [inst : Field F] {n b : ℕ} {t : Fin n → F},
+  BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Exceptional b t →
+    (MvPolynomial.aeval t) (CrossDist.sievePoly n b) = 0
+@CrossDist.sievePoly_vanishes_iff : ∀ {F : Type} [inst : Field F] {n b : ℕ} {t : Fin n → F},
+  (MvPolynomial.aeval t) (CrossDist.sievePoly n b) = 0 ↔
+    BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Exceptional b t
+@CrossDist.one_le_of_algOfSize : ∀ {τ K : Type} [inst : Field K] [CharZero K] {g : ℕ} {y : τ → K} {x : K},
+  BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize g y x → 1 ≤ g
+@CrossDist.algOfSize_zero : ∀ {τ K : Type} [inst : Field K] {g : ℕ},
+  1 ≤ g → ∀ (y : τ → K), BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize g y 0
+CrossDist.general_over_rational : (BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver fun g =>
+    ack 19 (g + 6)) →
+  ∀ (g : ℕ) (V : BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety ℚ) (b : Fin (V.M + 1))
+    (hb : MvPolynomial.X b ∉ V.ideal) (n : ℕ) (T : Fin n → Fin (V.M + 1)),
+    V.M ≤ g →
+      (AlgebraicIndependent ℚ fun l =>
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some (T l))) →
+        (∀ (i : Fin (V.M + 1)),
+            BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize g
+              (fun l =>
+                BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb
+                  (some (T l)))
+              (BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some i))) →
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType ℚ (↥V.functionField) n →
+            ∀ (x : Fin (V.M + 1) → ℚ),
+              V.IsPoint x →
+                x b ≠ 0 →
+                  (∃ F,
+                      F ≠ 0 ∧
+                        BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Bounded (ack 19 (g + 6)) F ∧
+                          (MvPolynomial.aeval fun l => x (T l) / x b) F = 0) ∨
+                    Height.logHeight x ≤ ↑(ack 19 (g + 7))
+CrossDist.general_over_rational_int : (BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver fun g =>
+    ack 19 (g + 6)) →
+  ∀ (g : ℕ) (V : BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety ℚ) (b : Fin (V.M + 1))
+    (hb : MvPolynomial.X b ∉ V.ideal) (n : ℕ) (T : Fin n → Fin (V.M + 1)),
+    V.M ≤ g →
+      (AlgebraicIndependent ℚ fun l =>
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some (T l))) →
+        (∀ (i : Fin (V.M + 1)),
+            BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize g
+              (fun l =>
+                BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb
+                  (some (T l)))
+              (BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some i))) →
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType ℚ (↥V.functionField) n →
+            ∀ (z : Fin (V.M + 1) → ℤ),
+              Finset.univ.gcd z = 1 →
+                (V.IsPoint fun i => ↑(z i)) →
+                  z b ≠ 0 →
+                    (∃ F,
+                        F ≠ 0 ∧
+                          BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Bounded (ack 19 (g + 6)) F ∧
+                            (MvPolynomial.aeval fun l => ↑(z (T l)) / ↑(z b)) F = 0) ∨
+                      Real.log ↑(⨆ i, |z i|) ≤ ↑(ack 19 (g + 7))
+CrossDist.rational_point_alternative : (BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver fun g =>
+    ack 19 (g + 6)) →
+  ∀ (g : ℕ) (V : BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety ℚ) (b : Fin (V.M + 1))
+    (hb : MvPolynomial.X b ∉ V.ideal) (n : ℕ) (T : Fin n → Fin (V.M + 1)),
+    V.M ≤ g →
+      (AlgebraicIndependent ℚ fun l =>
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some (T l))) →
+        (∀ (i : Fin (V.M + 1)),
+            BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize g
+              (fun l =>
+                BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb
+                  (some (T l)))
+              (BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues V 0 hb (some i))) →
+          BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType ℚ (↥V.functionField) n →
+            ∀ (x : Fin (V.M + 1) → ℚ),
+              V.IsPoint x →
+                x b ≠ 0 →
+                  (MvPolynomial.aeval fun l => x (T l) / x b) (CrossDist.sievePoly n (ack 19 (g + 6))) = 0 ∨
+                    Height.logHeight x ≤ ↑(ack 19 (g + 7))
+CrossDist.generalOver_of_statement : BombieriLangHypersurface.Statement →
+  BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver fun g => ack 19 (g + 6)
+CrossDist.mordell_rational : MordellPlaneCurves.Statement →
+  ∀ (δ : ℕ) (i : ℚ →+* MordellPlaneCurves.Arithmetic.PlaneModel.AlgebraicNumbers) (G : MvPolynomial (Fin 2) ℚ) (η : ℝ),
+    G.totalDegree ≤ δ →
+      MordellPlaneCurves.Arithmetic.PlaneModel.HasLargeHeight ((MvPolynomial.map i) G) →
+        (∀ (m : Fin 2 →₀ ℕ), Height.logHeight₁ (MvPolynomial.coeff m G) ≤ η) →
+          ∀ (x y : ℚ),
+            (MvPolynomial.eval ![x, y]) G = 0 →
+              max (Height.logHeight₁ x) (Height.logHeight₁ y) ≤
+                (15 * ↑δ) ^ (2 * 10 ^ 9) * (1 + η) + (15 * ↑δ) ^ (4 * 10 ^ 16)
+CrossDist.mordell_rational_explicit : MordellPlaneCurves.Statement →
+  ∀ (δ : ℕ) (i : ℚ →+* MordellPlaneCurves.Arithmetic.PlaneModel.AlgebraicNumbers) (G : MvPolynomial (Fin 2) ℚ) (η : ℝ),
+    G.totalDegree ≤ δ →
+      MordellPlaneCurves.Arithmetic.PlaneModel.HasLargeHeight ((MvPolynomial.map i) G) →
+        (∀ (m : Fin 2 →₀ ℕ), Real.log ↑(max (MvPolynomial.coeff m G).num.natAbs (MvPolynomial.coeff m G).den) ≤ η) →
+          ∀ (x y : ℚ),
+            (MvPolynomial.eval ![x, y]) G = 0 →
+              max (Real.log ↑(max x.num.natAbs x.den)) (Real.log ↑(max y.num.natAbs y.den)) ≤
+                (15 * ↑δ) ^ (2 * 10 ^ 9) * (1 + η) + (15 * ↑δ) ^ (4 * 10 ^ 16)
+@CrossDist.pointHeight_smul : ∀ {ι : Type} [Finite ι] (x : ι → ℚ) {c : ℚ},
+  c ≠ 0 → Height.logHeight (c • x) = Height.logHeight x
+@CrossDist.pointHeight_of_coprime : ∀ {ι : Type} [inst : Fintype ι] [Nonempty ι] (z : ι → ℤ),
+  Finset.univ.gcd z = 1 → (Height.logHeight fun i => ↑(z i)) = Real.log ↑(⨆ i, |z i|)
+CrossDist.height_rat : ∀ (q : ℚ), Height.logHeight₁ q = Real.log ↑(max q.num.natAbs q.den)
+CrossDist.special_rational : BombieriLangHeights.Arithmetic.ProjectiveHeights.Special →
+  ∀ (g M : ℕ),
+    M ≤ g →
+      ∀ (y : Fin (M + 1) → ℚ),
+        y 0 = 1 →
+          Height.logHeight y ≤ ↑(ack 21 (g + 6)) ∨
+            ∃ X,
+              0 < X.n ∧
+                X.Size (ack 21 (g + 5)) ∧
+                  BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.Specialises X.x y ∧
+                    (∀ (ρ : MvPolynomial (Fin (M + 1)) ℤ),
+                        BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.Bounded g ρ →
+                          (MvPolynomial.aeval y) ρ = 0 → (MvPolynomial.aeval X.x) ρ = 0) ∧
+                      ¬BombieriLangHeights.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType ℚ X.K X.n
+CrossDist.special_of_statement : BombieriLangHeights.Statement →
+  BombieriLangHeights.Arithmetic.ProjectiveHeights.Special
+axiom report: 62 declarations of this package, all within [propext, Classical.choice, Quot.sound]; 4 comparison lines with sorryAx
+== 9. axiom audit over all constants of the package (tools/AxiomAudit.lean) ==
+constants declared in the 22 modules of the package: 604
+  CrossDist.Basic (unconditional): 2 constants, of which 0 theorems and 2 definitions
+  CrossDist.Multiquadratic (unconditional): 11 constants, of which 10 theorems and 1 definitions
+  CrossDist.SqDistIndep (unconditional): 6 constants, of which 5 theorems and 1 definitions
+  CrossDist.DistanceIdeal (unconditional): 48 constants, of which 35 theorems and 13 definitions
+  CrossDist.Moebius (unconditional): 53 constants, of which 10 theorems and 37 definitions
+  CrossDist.RealCircles (unconditional): 62 constants, of which 62 theorems and 0 definitions
+  CrossDist.MoebiusCount (unconditional): 25 constants, of which 25 theorems and 0 definitions
+  CrossDist.AdaptedCount (unconditional): 41 constants, of which 41 theorems and 0 definitions
+  CrossDist.AdaptedWitness (unconditional): 11 constants, of which 11 theorems and 0 definitions
+  CrossDist.Links (unconditional): 8 constants, of which 8 theorems and 0 definitions
+  CrossDist.Counting (unconditional): 8 constants, of which 8 theorems and 0 definitions
+  CrossDist.CurveCombinatorics (unconditional): 124 constants, of which 88 theorems and 33 definitions
+  CrossDist.SevenAnchors (unconditional): 67 constants, of which 57 theorems and 10 definitions
+  CrossDist.CubicLemma (unconditional): 13 constants, of which 10 theorems and 3 definitions
+  CrossDist.CircleExample (unconditional): 27 constants, of which 25 theorems and 2 definitions
+  CrossDist.CollinearExample (unconditional): 23 constants, of which 22 theorems and 1 definitions
+  CrossDist.Roadmap (unconditional): 2 constants, of which 1 theorems and 1 definitions
+  CrossDist.Instantiate (conditional): 3 constants, of which 2 theorems and 1 definitions
+  CrossDist.DistanceVariety (conditional): 46 constants, of which 37 theorems and 9 definitions
+  CrossDist.Reduction (conditional): 3 constants, of which 3 theorems and 0 definitions
+  CrossDist.Effective (conditional): 19 constants, of which 18 theorems and 1 definitions
+  CrossDist.SpecialSet (conditional): 2 constants, of which 2 theorems and 0 definitions
+in all: 480 theorems, 115 definitions, 9 other constants (structures, constructors, recursors)
+dependency cone of the package: 65265 constants
+axioms in the dependency cone of the package: [propext, Classical.choice, Quot.sound]
+  cone contains sorryAx: false
+  cone contains UniformBombieriLang.statement: false
+  cone contains BombieriLangHypersurface.statement: false
+  cone contains MordellPlaneCurves.statement: false
+  cone contains BombieriLangHeights.statement: false
+dependency cone of the 531 constants of the unconditional modules: 58169 constants
+  declared in modules Aesop.*: 1
+  declared in modules Batteries.*: 176
+  declared in modules CrossDist.*: 531
+  declared in modules Init.*: 7434
+  declared in modules Mathlib.*: 50026
+  declared in modules Std.*: 1
+axiom audit: OK
+== 10. kernel replay of the whole dependency cone from an empty environment (tools/ConeReplay.lean) ==
+constants declared in the modules of the package: 604
+size of their dependency cone: 65265
+theorems 49600, definitions 12950, axioms 3, inductive types 1086, constructors 1248, recursors 314, opaque constants 60, quotient primitives 4
+names without declaration: 0; without module: 0; unsafe or partial: 0; theorems without a proof term: 0
+  declared in modules Aesop.*: 1
+  declared in modules Batteries.*: 181
+  declared in modules CrossDist.*: 604
+  declared in modules Init.*: 7562
+  declared in modules Mathlib.*: 56754
+  declared in modules Statements.*: 162
+  declared in modules Std.*: 1
+modules contributing to the cone: 2108 of 10526
+replayed 3011 constants (through module Init.Data.Nat.MinMax), 0 s
+replayed 6110 constants (through module Init.Grind.Ring.Basic), 0 s
+replayed 9125 constants (through module Mathlib.Logic.Equiv.Defs), 1 s
+replayed 12143 constants (through module Mathlib.Data.Set.Function), 2 s
+replayed 15163 constants (through module Mathlib.Order.MinMax), 2 s
+replayed 18221 constants (through module Mathlib.Tactic.FieldSimp.Lemmas), 3 s
+replayed 21237 constants (through module Mathlib.Data.Finset.Basic), 4 s
+replayed 24242 constants (through module Mathlib.Order.CompleteLattice.Finset), 4 s
+replayed 27256 constants (through module Mathlib.Algebra.Ring.Pi), 5 s
+replayed 30274 constants (through module Mathlib.LinearAlgebra.Finsupp.LSum), 7 s
+replayed 33292 constants (through module Mathlib.SetTheory.Ordinal.Enum), 8 s
+replayed 36303 constants (through module Mathlib.Data.Finsupp.Multiset), 10 s
+replayed 39398 constants (through module Mathlib.GroupTheory.OrderOfElement), 13 s
+replayed 42398 constants (through module Mathlib.Topology.ClusterPt), 15 s
+replayed 45420 constants (through module Mathlib.Algebra.Module.CharacterModule), 16 s
+replayed 48429 constants (through module Mathlib.FieldTheory.Extension), 20 s
+replayed 51562 constants (through module Mathlib.Topology.MetricSpace.Pseudo.Defs), 23 s
+replayed 54562 constants (through module Mathlib.MeasureTheory.Function.AEMeasurableSequence), 24 s
+replayed 57568 constants (through module Mathlib.Analysis.SpecialFunctions.Complex.Arg), 25 s
+replayed 60573 constants (through module Mathlib.Analysis.Normed.Lp.PiLp), 28 s
+replayed 63584 constants (through module Mathlib.MeasureTheory.Integral.DominatedConvergence), 35 s
+replay complete: 65265 constants accepted by the kernel, starting from an empty environment (38 s)
+axioms in the replayed environment: [Quot.sound, propext, Classical.choice]
+constants of the package present in the replayed environment with the same type and value: 604 of 604
+cone replay: OK
+== 11. kernel replay of the compiled modules (leanchecker, one process for each module) ==
+leanchecker CrossDist.Basic: OK
+leanchecker CrossDist.Multiquadratic: OK
+leanchecker CrossDist.SqDistIndep: OK
+leanchecker CrossDist.DistanceIdeal: OK
+leanchecker CrossDist.Moebius: OK
+leanchecker CrossDist.RealCircles: OK
+leanchecker CrossDist.MoebiusCount: OK
+leanchecker CrossDist.AdaptedCount: OK
+leanchecker CrossDist.AdaptedWitness: OK
+leanchecker CrossDist.Links: OK
+leanchecker CrossDist.Counting: OK
+leanchecker CrossDist.CurveCombinatorics: OK
+leanchecker CrossDist.SevenAnchors: OK
+leanchecker CrossDist.CubicLemma: OK
+leanchecker CrossDist.CircleExample: OK
+leanchecker CrossDist.CollinearExample: OK
+leanchecker CrossDist.Roadmap: OK
+leanchecker CrossDist.Instantiate: OK
+leanchecker CrossDist.DistanceVariety: OK
+leanchecker CrossDist.Reduction: OK
+leanchecker CrossDist.Effective: OK
+leanchecker CrossDist.SpecialSet: OK
+leanchecker: OK (22 modules)
+== done: all checks passed ==
+clean rebuild exit: 0
+end 2026-12-09T08:26:49Z

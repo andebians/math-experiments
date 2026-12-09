@@ -8,7 +8,10 @@ then `x` and `y` are polynomials of degree `2` in `r` (trilateration), and `dist
 common zero set of `n` polynomials of degree at most `4`.  The same holds for the part
 `curveSet u v c₀ c₁ c₂ c₃` of the distance variety lying over the line or circle
 `c₃ (x² + y²) + c₁ x + c₂ y + c₀ = 0`, with one more equation of degree at most `4`.
+
+The definitions `distSet` and `ratDistPoints` are in `CrossDist/Basic.lean` (since revision 3).
 -/
+import CrossDist.Basic
 import CrossDist.Instantiate
 
 set_option autoImplicit false
@@ -20,10 +23,6 @@ open UniformBombieriLang.UniformBounds.GeneralPosition
 namespace CrossDist
 
 variable {n : ℕ}
-
-/-- The complex distance vectors of the anchors `(u i, v i)`. -/
-def distSet (u v : Fin n → ℂ) : Set (Fin n → ℂ) :=
-  {r | ∃ x y : ℂ, ∀ i, r i ^ 2 = (x - u i) ^ 2 + (y - v i) ^ 2}
 
 section equations
 
@@ -211,10 +210,6 @@ variable (a b : Fin n → ℝ)
 noncomputable def distVec (P : ℝ × ℝ) : Fin n → ℂ :=
   fun i => ((Real.sqrt ((P.1 - a i) ^ 2 + (P.2 - b i) ^ 2) : ℝ) : ℂ)
 
-/-- The points of the real plane at rational distance from every anchor. -/
-def ratDistPoints : Set (ℝ × ℝ) :=
-  {P | ∀ i, ∃ q : ℚ, Real.sqrt ((P.1 - a i) ^ 2 + (P.2 - b i) ^ 2) = (q : ℝ)}
-
 theorem distVec_mem_distSet (P : ℝ × ℝ) :
     distVec a b P ∈ distSet (fun i => (a i : ℂ)) (fun i => (b i : ℂ)) := by
   refine ⟨(P.1 : ℂ), (P.2 : ℂ), fun i => ?_⟩
@@ -259,12 +254,12 @@ theorem distVec_injective (i₀ i₁ i₂ : Fin n)
   have hy' : P.2 - Q.2 = 0 := (mul_eq_zero.mp hy).resolve_left h
   exact Prod.ext (sub_eq_zero.mp hx') (sub_eq_zero.mp hy')
 
-/-- **Consequence of the announced statement for distance varieties.**  Let `n ≤ σ` and `4 ≤ σ`,
+/-- **Consequence of the component `Lang` of the announced statement for distance varieties.**  Let `n ≤ σ` and `4 ≤ σ`,
 and let three of the `n` anchors be non-collinear.  Then there are at most `ack 23 (σ + 1)`
 irreducible closed subsets `Z` of the distance variety, none of which dominates a
 positive-dimensional variety of general type, such that the distance vector of every point of
 the plane at rational distance from all anchors lies in one of the sets `Z`. -/
-theorem cover_of_ratDistPoints (hst : UniformBombieriLang.Statement) {σ : ℕ} (hn : n ≤ σ)
+theorem cover_of_ratDistPoints (hst : UniformBombieriLang.UniformPoints.PointBounds.Lang) {σ : ℕ} (hn : n ≤ σ)
     (hσ : 4 ≤ σ) (i₀ i₁ i₂ : Fin n)
     (h : (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0) :
     ∃ 𝒵 : Set (Set (Fin n → ℂ)), 𝒵.encard ≤ (ack 23 (σ + 1) : ℕ) ∧
@@ -309,12 +304,12 @@ theorem distVec_mem_curveSet {c₀ c₁ c₂ c₃ : ℝ} {P : ℝ × ℝ} (hP : 
   push_cast at h2
   exact h2
 
-/-- **Consequence of the announced statement for a line or circle.**  The distance vectors of the
+/-- **Consequence of the component `Lang` of the announced statement for a line or circle.**  The distance vectors of the
 points of a given line or circle at rational distance from all anchors (three of which are not
 collinear) are covered by at most `ack 23 (σ + 1)` irreducible closed subsets of the part of the
 distance variety over that line or circle, none of which dominates a positive-dimensional variety
 of general type. -/
-theorem cover_on_curve (hst : UniformBombieriLang.Statement) {σ : ℕ} (hn : n ≤ σ)
+theorem cover_on_curve (hst : UniformBombieriLang.UniformPoints.PointBounds.Lang) {σ : ℕ} (hn : n ≤ σ)
     (hσ : 4 ≤ σ) (i₀ i₁ i₂ : Fin n)
     (h : (a i₀ - a i₁) * (b i₀ - b i₂) - (b i₀ - b i₁) * (a i₀ - a i₂) ≠ 0)
     (c₀ c₁ c₂ c₃ : ℝ) :

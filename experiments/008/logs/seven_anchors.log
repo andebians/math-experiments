@@ -1,0 +1,12 @@
+[1] Proposition 4.8(i),(ii): exhaustive check of the inequalities for d_z, d_w <= 12
+    every datum with max(d_z, d_w) >= 3 is of a type of Proposition 4.8(ii), and every
+    such type occurs (d = 3..12)
+    data with max(d_z, d_w) <= 2 that satisfy the inequalities (excluded in the note
+    for (2,1), (1,2), (2,2) by the count of fibres in the proof of Proposition 4.8(i)):
+      bidegree (1,2): 1 data, e.g. g=0 |Sigma|=4 mu=(1, 1, 1, 1, 1, 1, 1, 1)
+      bidegree (2,1): 1 data, e.g. g=0 |Sigma|=4 mu=(1, 1, 1, 1, 1, 1, 1, 1)
+      bidegree (2,2): 5 data, e.g. g=0 |Sigma|=3 mu=(2, 1, 1, 1, 1, 1, 1, 1)
+[2] the example after Lemma 4.9, exact arithmetic in Q(r)(i), r^4 = 12
+    ramification points i, (3 + 2 sqrt3) i, +-r - sqrt3 i; points Q: oo, 0, -+(1 + sqrt3) r/2
+    (all real); fibre through -i: -i + (2 + sqrt3) - (2 + sqrt3); c = -3 i
+checks passed: 43, failed: 0
