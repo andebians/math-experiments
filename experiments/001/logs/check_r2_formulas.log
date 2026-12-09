@@ -1,0 +1,6 @@
+1. Yuan, Theorem 1.1, against the note, 2 <= a, b <= 200: 39601 pairs, 0 mismatches
+2. Jiang, Theorem 3.1, against the note, 3 <= a, b <= 200: 39204 pairs, 0 mismatches
+3. Jiang's formula minus M on the ladders 2 x n, 2 <= n <= 200 (both orders of the sides): 2 x even: [0], 2 x odd: [1]
+   examples: 2 x 3: formula 13 M 12 | 2 x 5: formula 33 M 32 | 2 x 4: formula 21 M 21
+4. kappa_2 = 0 exactly for {odd >= 3, even >= 4} and 1 otherwise: 0 exceptions
+ALL OK

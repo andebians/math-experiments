@@ -1,0 +1,17 @@
+number of boxes (every order of sides) with N <= 9: 15
+2 N=2 k=1 M=1 formula=1 #optimal=2 #satisfying-conditions=2 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(a) violating-exactly-one(non-optimal):{1: 0, 2: 0, 3: 0, 4: 0} OK [0.0s]
+3 N=3 k=0 M=3 formula=3 #optimal=4 #satisfying-conditions=4 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(b)  OK [0.0s]
+4 N=4 k=1 M=7 formula=7 #optimal=2 #satisfying-conditions=2 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(a) violating-exactly-one(non-optimal):{1: 6, 2: 0, 3: 2, 4: 0} OK [0.0s]
+2x2 N=4 k=2 M=5 formula=5 #optimal=8 #satisfying-conditions=8 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(a) violating-exactly-one(non-optimal):{1: 0, 2: 16, 3: 0, 4: 0} OK [0.0s]
+5 N=5 k=0 M=11 formula=11 #optimal=8 #satisfying-conditions=8 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(b)  OK [0.0s]
+6 N=6 k=1 M=17 formula=17 #optimal=8 #satisfying-conditions=8 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(a) violating-exactly-one(non-optimal):{1: 64, 2: 0, 3: 40, 4: 0} OK [0.0s]
+2x3 N=6 k=1 M=12 formula=12 #optimal=8 #satisfying-conditions=8 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(c)  OK [0.0s]
+3x2 N=6 k=1 M=12 formula=12 #optimal=8 #satisfying-conditions=8 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(c)  OK [0.0s]
+7 N=7 k=0 M=23 formula=23 #optimal=48 #satisfying-conditions=48 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(b)  OK [0.0s]
+8 N=8 k=1 M=31 formula=31 #optimal=72 #satisfying-conditions=72 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(a) violating-exactly-one(non-optimal):{1: 1080, 2: 0, 3: 1368, 4: 0} OK [0.1s]
+2x4 N=8 k=2 M=21 formula=21 #optimal=28 #satisfying-conditions=28 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(a) violating-exactly-one(non-optimal):{1: 84, 2: 1268, 3: 196, 4: 4} OK [0.1s]
+4x2 N=8 k=2 M=21 formula=21 #optimal=28 #satisfying-conditions=28 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(a) violating-exactly-one(non-optimal):{1: 84, 2: 1268, 3: 196, 4: 4} OK [0.1s]
+2x2x2 N=8 k=3 M=18 formula=18 #optimal=48 #satisfying-conditions=48 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(a) violating-exactly-one(non-optimal):{1: 0, 2: 768, 3: 0, 4: 336} OK [0.1s]
+9 N=9 k=0 M=39 formula=39 #optimal=576 #satisfying-conditions=576 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(b)  OK [0.2s]
+3x3 N=9 k=0 M=23 formula=23 #optimal=464 #satisfying-conditions=464 mismatches=0 E2-reformulation-mismatches=0 'that is'-mismatches=0 case=(b)  OK [0.2s]
+ALL OK

@@ -1,0 +1,153 @@
+== 1. environment ==
+2026-12-09T13:21:12Z
+Darwin arm64
+lean-toolchain: leanprover/lean4:v4.33.1
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== 2. sources (sha256) ==
+2026-12-09T13:21:12Z
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+234fbc41e256d18df48f3ec902c101c98033000b8c5d2e8b3e25047350ab63f4  lakefile.toml
+c7650d46ba0248de76bde6a9fc7f9fbd1cc16160dfcfb304482f263a838f5aed  lake-manifest.json
+eadfaf5946fab5526f574ba62206fbda537e6cdf248403dc27e6630a8a434eb2  verify.sh
+b5ebb1ca06664a2f3e5b96db1d38cccf949dc6e746845ccc45806e0fb55026da  GridHP.lean
+5829dfdd5f34f3c28d88f74dcd4cec15b4c845640c74f779a7aed5686144d7b8  GridHP/Audit/Lists.lean
+5b9bdc0c4c480a833db4a4f133f10d1e53f64ae33b9b2bf39101908af2909d7b  GridHP/Audit/Statements.lean
+d82f9f70aa3fcc2517a9423d4a2fd415a0767886def7a10ff6d9c42eefb44a3e  GridHP/ClassPath.lean
+4a240462fe9e91888f03343de687441bb53d67939382822f6c413890bdacfff9  GridHP/Doubling.lean
+1f43c0a6aa4e197fd50a5cc0be197d822f960e90386220a8c786fb5b4f6bf864  GridHP/EFib.lean
+596ec01ca08bd98ebad9e3cee5c10a82bf5f9273e83cf8e7a6fb531d6ae223d8  GridHP/Exists.lean
+9cdd36f28d77e90ee6d94479cb35f1f1188e959de68af985ccc98cf1170cd354  GridHP/Extremal.lean
+bdfe9f62f9ebc5d94ccf8a57cf793e52b834f38dce0418f01627a094c34a26f6  GridHP/ListModel.lean
+d62744fe12a433e636eace6a371bffb93f62a1ea24ac9e450edd52847fa8bbb5  GridHP/Main.lean
+933d892913e80bb259a19a30f3a7ac99b9bccd9a207fe77674421dea12bfad61  GridHP/Pairs.lean
+caeb0d2168ccb06a62555126e98877209396288ad44aec8a9cbf963ffa288844  GridHP/RepChain.lean
+a85882c79bdec3578d919d7cf472636ebbfc4a8b5463000d47a69dafde8f1746  GridHP/Reps.lean
+9e7376769d7f3d4c451fe22394fcee108cce5faf4e9ce1eccfe969a4b222c432  GridHP/TwoOdd.lean
+b2bde9d07298dd74f8575d95e1ed8e17e862627692bd4530cca4841e444780d6  GridHP/Upper.lean
+== 3. text scan of the sources for forbidden words ==
+2026-12-09T13:21:12Z
+none of sorry sorryAx admit axiom native_decide ofReduceBool implemented_by extern unsafe skipKernelTC found in 15 files
+== 4. fetching the dependencies and the prebuilt Mathlib files ==
+2026-12-09T13:21:12Z
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [5/27] Built Cache.Cli (274ms)
+✔ [6/27] Built Cache.Lean (307ms)
+✔ [7/27] Built Cache.Infra (270ms)
+✔ [8/27] Built Cache.Cli:c.o (240ms)
+✔ [9/27] Built Cache.Lean:c.o (207ms)
+✔ [10/27] Built Cache.Infra:c.o (97ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (471ms)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (477ms)
+✔ [13/27] Built Cache.IO (643ms)
+✔ [14/27] Built Cache.Hashing (444ms)
+✔ [15/27] Built Cache.IO:c.o (607ms)
+✔ [16/27] Built Cache.Hashing:c.o (186ms)
+✔ [17/27] Built Cache.Requests (871ms)
+✔ [18/27] Built Cache.Marker (377ms)
+✔ [19/27] Built Cache.Marker:c.o (69ms)
+✔ [20/27] Built Cache.Query (402ms)
+✔ [21/27] Built Cache.Query:c.o (139ms)
+✔ [22/27] Built Cache.Requests:c.o (1.1s)
+✔ [23/27] Built Cache.Warning (394ms)
+✔ [24/27] Built Cache.Warning:c.o (123ms)
+✔ [25/27] Built Cache.Main (588ms)
+✔ [26/27] Built Cache.Main:c.o (390ms)
+✔ [27/27] Built cache:exe (949ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/8690 = 0%, 26 KB/s], Decompressed: 0Downloaded: 16 file(s) [attempted 16/8690 = 0%, 6 KB/s], Decompressed: 15Downloaded: 35 file(s) [attempted 35/8690 = 0%, 34 KB/s], Decompressed: 30Downloaded: 60 file(s) [attempted 60/8690 = 0%, 80 KB/s], Decompressed: 54Downloaded: 78 file(s) [attempted 78/8690 = 0%, 74 KB/s], Decompressed: 74Downloaded: 118 file(s) [attempted 118/8690 = 1%, 74 KB/s], Decompressed: 108Downloaded: 146 file(s) [attempted 146/8690 = 1%, 72 KB/s], Decompressed: 137Downloaded: 191 file(s) [attempted 191/8690 = 2%, 48 KB/s], Decompressed: 184Downloaded: 229 file(s) [attempted 229/8690 = 2%, 206 KB/s], Decompressed: 219Downloaded: 267 file(s) [attempted 267/8690 = 3%, 112 KB/s], Decompressed: 258Downloaded: 315 file(s) [attempted 315/8690 = 3%, 82 KB/s], Decompressed: 296Downloaded: 353 file(s) [attempted 353/8690 = 4%, 86 KB/s], Decompressed: 334Downloaded: 392 file(s) [attempted 392/8690 = 4%, 79 KB/s], Decompressed: 382Downloaded: 430 file(s) [attempted 430/8690 = 4%, 160 KB/s], Decompressed: 420Downloaded: 468 file(s) [attempted 468/8690 = 5%, 178 KB/s], Decompressed: 459Downloaded: 516 file(s) [attempted 516/8690 = 5%, 160 KB/s], Decompressed: 507Downloaded: 555 file(s) [attempted 555/8690 = 6%, 338 KB/s], Decompressed: 535Downloaded: 593 file(s) [attempted 593/8690 = 6%, 614 KB/s], Decompressed: 583Downloaded: 631 file(s) [attempted 631/8690 = 7%, 74 KB/s], Decompressed: 622Downloaded: 669 file(s) [attempted 669/8690 = 7%, 485 KB/s], Decompressed: 660Downloaded: 708 file(s) [attempted 708/8690 = 8%, 119 KB/s], Decompressed: 698Downloaded: 756 file(s) [attempted 756/8690 = 8%, 262 KB/s], Decompressed: 746Downloaded: 804 file(s) [attempted 804/8690 = 9%, 367 KB/s], Decompressed: 794Downloaded: 844 file(s) [attempted 844/8690 = 9%, 484 KB/s], Decompressed: 832Downloaded: 880 file(s) [attempted 880/8690 = 10%, 509 KB/s], Decompressed: 871Downloaded: 918 file(s) [attempted 918/8690 = 10%, 84 KB/s], Decompressed: 909Downloaded: 966 file(s) [attempted 966/8690 = 11%, 69 KB/s], Decompressed: 957Downloaded: 1014 file(s) [attempted 1014/8690 = 11%, 70 KB/s], Decompressed: 1005Downloaded: 1062 file(s) [attempted 1062/8690 = 12%, 295 KB/s], Decompressed: 1053Downloaded: 1110 file(s) [attempted 1110/8690 = 12%, 836 KB/s], Decompressed: 1100Downloaded: 1148 file(s) [attempted 1148/8690 = 13%, 1650 KB/s], Decompressed: 1139Downloaded: 1186 file(s) [attempted 1186/8690 = 13%, 103 KB/s], Decompressed: 1177Downloaded: 1225 file(s) [attempted 1225/8690 = 14%, 179 KB/s], Decompressed: 1215Downloaded: 1263 file(s) [attempted 1263/8690 = 14%, 317 KB/s], Decompressed: 1253Downloaded: 1302 file(s) [attempted 1302/8690 = 14%, 654 KB/s], Decompressed: 1297Downloaded: 1339 file(s) [attempted 1339/8690 = 15%, 289 KB/s], Decompressed: 1330Downloaded: 1378 file(s) [attempted 1378/8690 = 15%, 43 KB/s], Decompressed: 1368Downloaded: 1416 file(s) [attempted 1416/8690 = 16%, 185 KB/s], Decompressed: 1406Downloaded: 1456 file(s) [attempted 1456/8690 = 16%, 842 KB/s], Decompressed: 1435Downloaded: 1502 file(s) [attempted 1502/8690 = 17%, 188 KB/s], Decompressed: 1493Downloaded: 1540 file(s) [attempted 1540/8690 = 17%, 148 KB/s], Decompressed: 1531Downloaded: 1579 file(s) [attempted 1579/8690 = 18%, 63 KB/s], Decompressed: 1569Downloaded: 1617 file(s) [attempted 1617/8690 = 18%, 498 KB/s], Decompressed: 1607Downloaded: 1655 file(s) [attempted 1655/8690 = 19%, 379 KB/s], Decompressed: 1646Downloaded: 1703 file(s) [attempted 1703/8690 = 19%, 330 KB/s], Decompressed: 1693Downloaded: 1751 file(s) [attempted 1751/8690 = 20%, 244 KB/s], Decompressed: 1741Downloaded: 1799 file(s) [attempted 1799/8690 = 20%, 621 KB/s], Decompressed: 1789Downloaded: 1847 file(s) [attempted 1847/8690 = 21%, 205 KB/s], Decompressed: 1837Downloaded: 1885 file(s) [attempted 1885/8690 = 21%, 380 KB/s], Decompressed: 1875Downloaded: 1923 file(s) [attempted 1923/8690 = 22%, 120 KB/s], Decompressed: 1913Downloaded: 1952 file(s) [attempted 1952/8690 = 22%, 94 KB/s], Decompressed: 1942Downloaded: 1991 file(s) [attempted 1991/8690 = 22%, 99 KB/s], Decompressed: 1980Downloaded: 2038 file(s) [attempted 2038/8690 = 23%, 76 KB/s], Decompressed: 2000Downloaded: 2076 file(s) [attempted 2076/8690 = 23%, 389 KB/s], Decompressed: 2047Downloaded: 2114 file(s) [attempted 2114/8690 = 24%, 306 KB/s], Decompressed: 2095Downloaded: 2153 file(s) [attempted 2153/8690 = 24%, 68 KB/s], Decompressed: 2143Downloaded: 2191 file(s) [attempted 2191/8690 = 25%, 889 KB/s], Decompressed: 2181Downloaded: 2239 file(s) [attempted 2239/8690 = 25%, 890 KB/s], Decompressed: 2229Downloaded: 2287 file(s) [attempted 2287/8690 = 26%, 283 KB/s], Decompressed: 2277Downloaded: 2334 file(s) [attempted 2334/8690 = 26%, 108 KB/s], Decompressed: 2325Downloaded: 2382 file(s) [attempted 2382/8690 = 27%, 112 KB/s], Decompressed: 2363Downloaded: 2421 file(s) [attempted 2421/8690 = 27%, 994 KB/s], Decompressed: 2411Downloaded: 2459 file(s) [attempted 2459/8690 = 28%, 124 KB/s], Decompressed: 2440Downloaded: 2507 file(s) [attempted 2507/8690 = 28%, 147 KB/s], Decompressed: 2497Downloaded: 2545 file(s) [attempted 2545/8690 = 29%, 158 KB/s], Decompressed: 2516Downloaded: 2583 file(s) [attempted 2583/8690 = 29%, 609 KB/s], Decompressed: 2574Downloaded: 2628 file(s) [attempted 2628/8690 = 30%, 394 KB/s], Decompressed: 2612Downloaded: 2660 file(s) [attempted 2660/8690 = 30%, 137 KB/s], Decompressed: 2641Downloaded: 2707 file(s) [attempted 2707/8690 = 31%, 442 KB/s], Decompressed: 2679Downloaded: 2736 file(s) [attempted 2736/8690 = 31%, 535 KB/s], Decompressed: 2727Downloaded: 2774 file(s) [attempted 2774/8690 = 31%, 237 KB/s], Decompressed: 2765Downloaded: 2813 file(s) [attempted 2813/8690 = 32%, 49 KB/s], Decompressed: 2803Downloaded: 2861 file(s) [attempted 2861/8690 = 32%, 378 KB/s], Decompressed: 2851Downloaded: 2908 file(s) [attempted 2908/8690 = 33%, 37 KB/s], Decompressed: 2889Downloaded: 2956 file(s) [attempted 2956/8690 = 34%, 485 KB/s], Decompressed: 2947Downloaded: 3004 file(s) [attempted 3004/8690 = 34%, 226 KB/s], Decompressed: 2995Downloaded: 3042 file(s) [attempted 3042/8690 = 35%, 819 KB/s], Decompressed: 3033Downloaded: 3081 file(s) [attempted 3081/8690 = 35%, 413 KB/s], Decompressed: 3071Downloaded: 3119 file(s) [attempted 3119/8690 = 35%, 142 KB/s], Decompressed: 3109Downloaded: 3157 file(s) [attempted 3157/8690 = 36%, 902 KB/s], Decompressed: 3148Downloaded: 3195 file(s) [attempted 3195/8690 = 36%, 133 KB/s], Decompressed: 3186Downloaded: 3234 file(s) [attempted 3234/8690 = 37%, 239 KB/s], Decompressed: 3224Downloaded: 3272 file(s) [attempted 3272/8690 = 37%, 284 KB/s], Decompressed: 3262Downloaded: 3320 file(s) [attempted 3320/8690 = 38%, 175 KB/s], Decompressed: 3310Downloaded: 3358 file(s) [attempted 3358/8690 = 38%, 216 KB/s], Decompressed: 3348Downloaded: 3396 file(s) [attempted 3396/8690 = 39%, 21 KB/s], Decompressed: 3387Downloaded: 3444 file(s) [attempted 3444/8690 = 39%, 113 KB/s], Decompressed: 3435Downloaded: 3492 file(s) [attempted 3492/8690 = 40%, 196 KB/s], Decompressed: 3482Downloaded: 3540 file(s) [attempted 3540/8690 = 40%, 303 KB/s], Decompressed: 3530Downloaded: 3578 file(s) [attempted 3578/8690 = 41%, 482 KB/s], Decompressed: 3568Downloaded: 3616 file(s) [attempted 3616/8690 = 41%, 65 KB/s], Decompressed: 3607Downloaded: 3655 file(s) [attempted 3655/8690 = 42%, 345 KB/s], Decompressed: 3645Downloaded: 3702 file(s) [attempted 3702/8690 = 42%, 170 KB/s], Decompressed: 3683Downloaded: 3745 file(s) [attempted 3745/8690 = 43%, 404 KB/s], Decompressed: 3722Downloaded: 3779 file(s) [attempted 3779/8690 = 43%, 173 KB/s], Decompressed: 3769Downloaded: 3827 file(s) [attempted 3827/8690 = 44%, 957 KB/s], Decompressed: 3817Downloaded: 3866 file(s) [attempted 3866/8690 = 44%, 616 KB/s], Decompressed: 3855Downloaded: 3903 file(s) [attempted 3903/8690 = 44%, 288 KB/s], Decompressed: 3894Downloaded: 3942 file(s) [attempted 3942/8690 = 45%, 128 KB/s], Decompressed: 3932Downloaded: 3989 file(s) [attempted 3989/8690 = 45%, 108 KB/s], Decompressed: 3980Downloaded: 4028 file(s) [attempted 4028/8690 = 46%, 353 KB/s], Decompressed: 4018Downloaded: 4066 file(s) [attempted 4066/8690 = 46%, 502 KB/s], Decompressed: 4056Downloaded: 4104 file(s) [attempted 4104/8690 = 47%, 440 KB/s], Decompressed: 4095Downloaded: 4142 file(s) [attempted 4142/8690 = 47%, 1327 KB/s], Decompressed: 4133Downloaded: 4181 file(s) [attempted 4181/8690 = 48%, 240 KB/s], Decompressed: 4162Downloaded: 4219 file(s) [attempted 4219/8690 = 48%, 156 KB/s], Decompressed: 4209Downloaded: 4267 file(s) [attempted 4267/8690 = 49%, 476 KB/s], Decompressed: 4256Downloaded: 4315 file(s) [attempted 4315/8690 = 49%, 582 KB/s], Decompressed: 4305Downloaded: 4363 file(s) [attempted 4363/8690 = 50%, 163 KB/s], Decompressed: 4353Downloaded: 4410 file(s) [attempted 4410/8690 = 50%, 268 KB/s], Decompressed: 4401Downloaded: 4458 file(s) [attempted 4458/8690 = 51%, 66 KB/s], Decompressed: 4439Downloaded: 4506 file(s) [attempted 4506/8690 = 51%, 1237 KB/s], Decompressed: 4487Downloaded: 4544 file(s) [attempted 4544/8690 = 52%, 128 KB/s], Decompressed: 4535Downloaded: 4583 file(s) [attempted 4583/8690 = 52%, 69 KB/s], Decompressed: 4573Downloaded: 4621 file(s) [attempted 4621/8690 = 53%, 228 KB/s], Decompressed: 4611Downloaded: 4659 file(s) [attempted 4659/8690 = 53%, 188 KB/s], Decompressed: 4650Downloaded: 4697 file(s) [attempted 4697/8690 = 54%, 287 KB/s], Decompressed: 4678Downloaded: 4736 file(s) [attempted 4736/8690 = 54%, 950 KB/s], Decompressed: 4726Downloaded: 4774 file(s) [attempted 4774/8690 = 54%, 24 KB/s], Decompressed: 4764Downloaded: 4812 file(s) [attempted 4812/8690 = 55%, 125 KB/s], Decompressed: 4793Downloaded: 4850 file(s) [attempted 4850/8690 = 55%, 268 KB/s], Decompressed: 4841Downloaded: 4898 file(s) [attempted 4898/8690 = 56%, 350 KB/s], Decompressed: 4889Downloaded: 4946 file(s) [attempted 4946/8690 = 56%, 218 KB/s], Decompressed: 4937Downloaded: 4994 file(s) [attempted 4994/8690 = 57%, 55 KB/s], Decompressed: 4984Downloaded: 5032 file(s) [attempted 5032/8690 = 57%, 498 KB/s], Decompressed: 5004Downloaded: 5070 file(s) [attempted 5070/8690 = 58%, 166 KB/s], Decompressed: 5061Downloaded: 5118 file(s) [attempted 5118/8690 = 58%, 254 KB/s], Decompressed: 5109Downloaded: 5157 file(s) [attempted 5157/8690 = 59%, 81 KB/s], Decompressed: 5147Downloaded: 5204 file(s) [attempted 5204/8690 = 59%, 529 KB/s], Decompressed: 5195Downloaded: 5252 file(s) [attempted 5252/8690 = 60%, 1990 KB/s], Decompressed: 5243Downloaded: 5291 file(s) [attempted 5291/8690 = 60%, 396 KB/s], Decompressed: 5271Downloaded: 5319 file(s) [attempted 5319/8690 = 61%, 1354 KB/s], Decompressed: 5310Downloaded: 5367 file(s) [attempted 5367/8690 = 61%, 321 KB/s], Decompressed: 5357Downloaded: 5415 file(s) [attempted 5415/8690 = 62%, 78 KB/s], Decompressed: 5405Downloaded: 5453 file(s) [attempted 5453/8690 = 62%, 56 KB/s], Decompressed: 5444Downloaded: 5501 file(s) [attempted 5501/8690 = 63%, 146 KB/s], Decompressed: 5482Downloaded: 5539 file(s) [attempted 5539/8690 = 63%, 770 KB/s], Decompressed: 5520Downloaded: 5578 file(s) [attempted 5578/8690 = 64%, 622 KB/s], Decompressed: 5568Downloaded: 5616 file(s) [attempted 5616/8690 = 64%, 808 KB/s], Decompressed: 5606Downloaded: 5654 file(s) [attempted 5654/8690 = 65%, 185 KB/s], Decompressed: 5635Downloaded: 5692 file(s) [attempted 5692/8690 = 65%, 235 KB/s], Decompressed: 5683Downloaded: 5740 file(s) [attempted 5740/8690 = 66%, 156 KB/s], Decompressed: 5731Downloaded: 5788 file(s) [attempted 5788/8690 = 66%, 308 KB/s], Decompressed: 5778Downloaded: 5836 file(s) [attempted 5836/8690 = 67%, 339 KB/s], Decompressed: 5826Downloaded: 5884 file(s) [attempted 5884/8690 = 67%, 291 KB/s], Decompressed: 5874Downloaded: 5929 file(s) [attempted 5929/8690 = 68%, 296 KB/s], Decompressed: 5912Downloaded: 5960 file(s) [attempted 5960/8690 = 68%, 125 KB/s], Decompressed: 5951Downloaded: 5998 file(s) [attempted 5998/8690 = 69%, 86 KB/s], Decompressed: 5989Downloaded: 6037 file(s) [attempted 6037/8690 = 69%, 240 KB/s], Decompressed: 6018Downloaded: 6075 file(s) [attempted 6075/8690 = 69%, 312 KB/s], Decompressed: 6065Downloaded: 6113 file(s) [attempted 6113/8690 = 70%, 678 KB/s], Decompressed: 6104Downloaded: 6152 file(s) [attempted 6152/8690 = 70%, 289 KB/s], Decompressed: 6142Downloaded: 6199 file(s) [attempted 6199/8690 = 71%, 421 KB/s], Decompressed: 6190Downloaded: 6238 file(s) [attempted 6238/8690 = 71%, 482 KB/s], Decompressed: 6228Downloaded: 6276 file(s) [attempted 6276/8690 = 72%, 488 KB/s], Decompressed: 6266Downloaded: 6314 file(s) [attempted 6314/8690 = 72%, 144 KB/s], Decompressed: 6313Downloaded: 6362 file(s) [attempted 6362/8690 = 73%, 39 KB/s], Decompressed: 6352Downloaded: 6410 file(s) [attempted 6410/8690 = 73%, 184 KB/s], Decompressed: 6391Downloaded: 6458 file(s) [attempted 6458/8690 = 74%, 294 KB/s], Decompressed: 6439Downloaded: 6505 file(s) [attempted 6505/8690 = 74%, 405 KB/s], Decompressed: 6486Downloaded: 6553 file(s) [attempted 6553/8690 = 75%, 718 KB/s], Decompressed: 6534Downloaded: 6592 file(s) [attempted 6592/8690 = 75%, 68 KB/s], Decompressed: 6563Downloaded: 6639 file(s) [attempted 6639/8690 = 76%, 20 KB/s], Decompressed: 6630Downloaded: 6687 file(s) [attempted 6687/8690 = 76%, 398 KB/s], Decompressed: 6680Downloaded: 6725 file(s) [attempted 6725/8690 = 77%, 187 KB/s], Decompressed: 6716Downloaded: 6764 file(s) [attempted 6764/8690 = 77%, 99 KB/s], Decompressed: 6754Downloaded: 6802 file(s) [attempted 6802/8690 = 78%, 54 KB/s], Decompressed: 6792Downloaded: 6850 file(s) [attempted 6850/8690 = 78%, 124 KB/s], Decompressed: 6840Downloaded: 6897 file(s) [attempted 6897/8690 = 79%, 169 KB/s], Decompressed: 6869Downloaded: 6926 file(s) [attempted 6926/8690 = 79%, 1365 KB/s], Decompressed: 6917Downloaded: 6965 file(s) [attempted 6965/8690 = 80%, 103 KB/s], Decompressed: 6955Downloaded: 7012 file(s) [attempted 7012/8690 = 80%, 42 KB/s], Decompressed: 7003Downloaded: 7060 file(s) [attempted 7060/8690 = 81%, 107 KB/s], Decompressed: 7051Downloaded: 7108 file(s) [attempted 7108/8690 = 81%, 315 KB/s], Decompressed: 7099Downloaded: 7156 file(s) [attempted 7156/8690 = 82%, 168 KB/s], Decompressed: 7152Downloaded: 7204 file(s) [attempted 7204/8690 = 82%, 329 KB/s], Decompressed: 7194Downloaded: 7249 file(s) [attempted 7249/8690 = 83%, 307 KB/s], Decompressed: 7233Downloaded: 7280 file(s) [attempted 7280/8690 = 83%, 760 KB/s], Decompressed: 7271Downloaded: 7319 file(s) [attempted 7319/8690 = 84%, 49 KB/s], Decompressed: 7309Downloaded: 7366 file(s) [attempted 7366/8690 = 84%, 636 KB/s], Decompressed: 7357Downloaded: 7414 file(s) [attempted 7414/8690 = 85%, 595 KB/s], Decompressed: 7405Downloaded: 7462 file(s) [attempted 7462/8690 = 85%, 170 KB/s], Decompressed: 7443Downloaded: 7500 file(s) [attempted 7500/8690 = 86%, 167 KB/s], Decompressed: 7491Downloaded: 7539 file(s) [attempted 7539/8690 = 86%, 307 KB/s], Decompressed: 7520Downloaded: 7567 file(s) [attempted 7567/8690 = 87%, 286 KB/s], Decompressed: 7558Downloaded: 7615 file(s) [attempted 7615/8690 = 87%, 2025 KB/s], Decompressed: 7606Downloaded: 7663 file(s) [attempted 7663/8690 = 88%, 796 KB/s], Decompressed: 7653Downloaded: 7701 file(s) [attempted 7701/8690 = 88%, 127 KB/s], Decompressed: 7692Downloaded: 7740 file(s) [attempted 7740/8690 = 89%, 85 KB/s], Decompressed: 7720Downloaded: 7778 file(s) [attempted 7778/8690 = 89%, 288 KB/s], Decompressed: 7768Downloaded: 7816 file(s) [attempted 7816/8690 = 89%, 47 KB/s], Decompressed: 7797Downloaded: 7864 file(s) [attempted 7864/8690 = 90%, 474 KB/s], Decompressed: 7845Downloaded: 7902 file(s) [attempted 7902/8690 = 90%, 348 KB/s], Decompressed: 7883Downloaded: 7940 file(s) [attempted 7940/8690 = 91%, 102 KB/s], Decompressed: 7931Downloaded: 7979 file(s) [attempted 7979/8690 = 91%, 37 KB/s], Decompressed: 7960Downloaded: 8017 file(s) [attempted 8017/8690 = 92%, 170 KB/s], Decompressed: 8007Downloaded: 8055 file(s) [attempted 8055/8690 = 92%, 255 KB/s], Decompressed: 8043Downloaded: 8094 file(s) [attempted 8094/8690 = 93%, 455 KB/s], Decompressed: 8084Downloaded: 8132 file(s) [attempted 8132/8690 = 93%, 469 KB/s], Decompressed: 8122Downloaded: 8170 file(s) [attempted 8170/8690 = 94%, 110 KB/s], Decompressed: 8160Downloaded: 8208 file(s) [attempted 8208/8690 = 94%, 63 KB/s], Decompressed: 8189Downloaded: 8256 file(s) [attempted 8256/8690 = 95%, 403 KB/s], Decompressed: 8247Downloaded: 8304 file(s) [attempted 8304/8690 = 95%, 35 KB/s], Decompressed: 8294Downloaded: 8352 file(s) [attempted 8352/8690 = 96%, 21 KB/s], Decompressed: 8342Downloaded: 8400 file(s) [attempted 8400/8690 = 96%, 47 KB/s], Decompressed: 8390Downloaded: 8447 file(s) [attempted 8447/8690 = 97%, 653 KB/s], Decompressed: 8438Downloaded: 8495 file(s) [attempted 8495/8690 = 97%, 1089 KB/s], Decompressed: 8486Downloaded: 8543 file(s) [attempted 8543/8690 = 98%, 65 KB/s], Decompressed: 8534Downloaded: 8590 file(s) [attempted 8590/8690 = 98%, 838 KB/s], Decompressed: 8553Downloaded: 8620 file(s) [attempted 8620/8690 = 99%, 264 KB/s], Decompressed: 8610Downloaded: 8658 file(s) [attempted 8658/8690 = 99%, 749 KB/s], Decompressed: 8639Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 749 KB/s], Decompressed: 8648
+Decompressed 8690 file(s)
+Already decompressed 8690 file(s)
+== 5. dependencies against lake-manifest.json ==
+2026-12-09T13:22:21Z
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+all 9 dependencies at the commits of lake-manifest.json
+== 6. build (lake build) ==
+2026-12-09T13:22:21Z
+✔ [8706/8721] Built GridHP.ListModel (5.4s)
+ℹ [8707/8721] Built GridHP.Upper (6.0s)
+info: GridHP/Upper.lean:448:0: 'GridHP.length_le_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Upper.lean:449:0: 'GridHP.length_le_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Upper.lean:450:0: 'GridHP.sum_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Upper.lean:451:0: 'GridHP.box234_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Upper.lean:452:0: 'GridHP.box234' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8708/8721] Built GridHP.Reps (3.7s)
+ℹ [8709/8721] Built GridHP.TwoOdd (5.1s)
+info: GridHP/TwoOdd.lean:249:0: 'GridHP.length_le_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8710/8721] Built GridHP.RepChain (3.4s)
+✔ [8711/8721] Built GridHP.EFib (3.3s)
+✔ [8712/8721] Built GridHP.Pairs (3.5s)
+✔ [8713/8721] Built GridHP.ClassPath (3.4s)
+✔ [8714/8721] Built GridHP.Doubling (3.5s)
+ℹ [8715/8721] Built GridHP.Exists (3.4s)
+info: GridHP/Exists.lean:231:0: 'GridHP.LM.exists_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8716/8721] Built GridHP.Main (3.5s)
+info: GridHP/Main.lean:375:0: 'GridHP.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8717/8721] Built GridHP.Extremal (5.5s)
+info: GridHP/Extremal.lean:491:0: 'GridHP.optimal_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Extremal.lean:492:0: 'GridHP.optimal_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Extremal.lean:493:0: 'GridHP.optimal_iff_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8718/8721] Built GridHP.Audit.Lists (3.8s)
+info: GridHP/Audit/Lists.lean:72:0: 'Audit.exact_formula_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8719/8721] Built GridHP.Audit.Statements (4.1s)
+info: GridHP/Audit/Statements.lean:317:0: 'Audit.optimal_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Audit/Statements.lean:318:0: 'Audit.excess_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Audit/Statements.lean:319:0: 'Audit.loss2_eq_two_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Audit/Statements.lean:320:0: 'Audit.cls_eq_iff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8720/8721] Built GridHP (3.1s)
+info: GridHP.lean:17:0: 'GridHP.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:18:0: 'GridHP.optimal_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:19:0: 'GridHP.optimal_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:20:0: 'GridHP.optimal_iff_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:21:0: 'Audit.lemma_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:22:0: 'Audit.excess_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:23:0: 'Audit.ends_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:24:0: 'Audit.ends_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:25:0: 'Audit.optimal_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:26:0: 'Audit.exact_formula_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8721 jobs).
+== 7. axioms of the main statements ==
+2026-12-09T13:23:10Z
+'GridHP.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridHP.optimal_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridHP.optimal_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridHP.optimal_iff_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.lemma_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.excess_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.ends_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.ends_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.optimal_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.exact_formula_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+all 10 main statements depend exactly on [propext, Classical.choice, Quot.sound]
+== 8. kernel replay (leanchecker) ==
+2026-12-09T13:23:14Z
+leanchecker: OK (14 modules)
+2026-12-09T13:30:38Z
+== done: all checks passed ==

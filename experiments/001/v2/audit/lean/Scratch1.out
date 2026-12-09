@@ -1,0 +1,830 @@
+@GridHP.exact_formula : ∀ {r : ℕ} (n : Fin r → ℕ),
+  0 < r → (∀ (i : Fin r), 2 ≤ n i) → IsGreatest (GridHP.lengths n) (↑(GridHP.S n) - GridHP.excess n)
+@GridHP.exists_path_of_length : ∀ {r : ℕ} (n : Fin r → ℕ),
+  0 < r →
+    (∀ (i : Fin r), 2 ≤ n i) →
+      ∃ m p, Function.Bijective p ∧ ∑ t, GridHP.dist1 n (p t.castSucc) (p t.succ) = ↑(GridHP.S n) - GridHP.excess n
+@GridHP.length_le : ∀ {r : ℕ} (n : Fin r → ℕ),
+  0 < r →
+    (∀ (i : Fin r), 2 ≤ n i) →
+      ∀ (m : ℕ) (p : Fin (m + 1) → (i : Fin r) → Fin (n i)),
+        Function.Bijective p → ∑ t, GridHP.dist1 n (p t.castSucc) (p t.succ) ≤ ↑(GridHP.S n) - GridHP.excess n
+@GridHP.optimal_iff_even : ∀ {r : ℕ} (n : Fin r → ℕ),
+  (∀ (i : Fin r), 2 ≤ n i) →
+    ∀ (i0 : Fin r),
+      Even (n i0) →
+        ¬(r = 2 ∧ (GridHP.E n).card = 1 ∧ ∃ i, n i = 2) →
+          ∀ (m : ℕ) (p : Fin (m + 1) → (i : Fin r) → Fin (n i)),
+            Function.Bijective p →
+              (∑ t, GridHP.dist1 n (p t.castSucc) (p t.succ) = ↑(GridHP.S n) - GridHP.excess n ↔
+                GridHP.W n (p 0) = ↑(GridHP.E n).card ∧
+                  GridHP.W n (p (Fin.last m)) = ↑(GridHP.E n).card ∧
+                    (∀ (t : Fin m),
+                        GridHP.cls n i0 (p t.castSucc) = GridHP.cls n i0 (p t.succ) →
+                          GridHP.loss2 n (p t.castSucc) (p t.succ) = 0) ∧
+                      (∀ (t : Fin m),
+                          GridHP.cls n i0 (p t.castSucc) ≠ GridHP.cls n i0 (p t.succ) →
+                            GridHP.loss2 n (p t.castSucc) (p t.succ) = 2) ∧
+                        {t | GridHP.cls n i0 (p t.castSucc) ≠ GridHP.cls n i0 (p t.succ)}.card =
+                          2 ^ ((GridHP.E n).card - 1) - 1)
+@GridHP.optimal_iff_odd : ∀ {r : ℕ} (n : Fin r → ℕ),
+  0 < r →
+    (∀ (i : Fin r), 2 ≤ n i) →
+      (∀ (i : Fin r), Odd (n i)) →
+        ∀ (m : ℕ) (p : Fin (m + 1) → (i : Fin r) → Fin (n i)),
+          Function.Bijective p →
+            (∑ t, GridHP.dist1 n (p t.castSucc) (p t.succ) = ↑(GridHP.S n) - GridHP.excess n ↔
+              GridHP.W n (p 0) + GridHP.W n (p (Fin.last m)) = 2 ∧
+                ∀ (t : Fin m), GridHP.loss2 n (p t.castSucc) (p t.succ) = 0)
+GridHP.optimal_iff_two_odd : ∀ (n : Fin 2 → ℕ) (a b : Fin 2),
+  a ≠ b →
+    n a = 2 →
+      Odd (n b) →
+        3 ≤ n b →
+          ∀ (m : ℕ) (p : Fin (m + 1) → (i : Fin 2) → Fin (n i)),
+            Function.Bijective p →
+              (∑ t, GridHP.dist1 n (p t.castSucc) (p t.succ) = ↑(GridHP.S n) - 2 ↔
+                GridHP.W n (p 0) + GridHP.W n (p (Fin.last m)) = 4 ∧
+                  ∀ (t : Fin m), GridHP.loss2 n (p t.castSucc) (p t.succ) = 0)
+@GridHP.loss2_nonneg : ∀ {r : ℕ} (n : Fin r → ℕ) (u v : (i : Fin r) → Fin (n i)), 0 ≤ GridHP.loss2 n u v
+@GridHP.loss2_eq_zero_iff : ∀ {r : ℕ} (n : Fin r → ℕ) (u v : (i : Fin r) → Fin (n i)),
+  GridHP.loss2 n u v = 0 ↔ ∀ (i : Fin r), GridHP.X n i u * GridHP.X n i v ≤ 0
+@GridHP.loss2_eq_two_iff : ∀ {r : ℕ} (n : Fin r → ℕ) (u v : (i : Fin r) → Fin (n i)),
+  GridHP.loss2 n u v = 2 ↔
+    ∃ j,
+      Even (n j) ∧
+        0 < GridHP.X n j u * GridHP.X n j v ∧
+          min |GridHP.X n j u| |GridHP.X n j v| = 1 ∧ ∀ (i : Fin r), i ≠ j → GridHP.X n i u * GridHP.X n i v ≤ 0
+@GridHP.cls_eq_iff : ∀ {r : ℕ} (n : Fin r → ℕ) (i0 : Fin r),
+  Even (n i0) →
+    ∀ (u v : (i : Fin r) → Fin (n i)),
+      GridHP.cls n i0 u = GridHP.cls n i0 v ↔
+        (∀ i ∈ GridHP.E n, 0 < GridHP.X n i u ↔ 0 < GridHP.X n i v) ∨
+          ∀ i ∈ GridHP.E n, 0 < GridHP.X n i u ↔ ¬0 < GridHP.X n i v
+@GridHP.W_eq_card_iff : ∀ {r : ℕ} (n : Fin r → ℕ) (v : (i : Fin r) → Fin (n i)),
+  GridHP.W n v = ↑(GridHP.E n).card ↔
+    ∀ (i : Fin r), (Even (n i) → |GridHP.X n i v| = 1) ∧ (¬Even (n i) → GridHP.X n i v = 0)
+@GridHP.Extremal.key_identity : ∀ {r : ℕ} (n : Fin r → ℕ),
+  (∀ (i : Fin r), 0 < n i) →
+    ∀ (m : ℕ) (p : Fin (m + 1) → (i : Fin r) → Fin (n i)),
+      Function.Bijective p →
+        2 * ∑ t, GridHP.dist1 n (p t.castSucc) (p t.succ) =
+          2 * ↑(GridHP.S n) - GridHP.W n (p 0) - GridHP.W n (p (Fin.last m)) -
+            ∑ t, GridHP.loss2 n (p t.castSucc) (p t.succ)
+@GridHP.sum_W : ∀ {r : ℕ} (n : Fin r → ℕ), (∀ (i : Fin r), 0 < n i) → ∑ v, GridHP.W n v = ↑(GridHP.S n)
+@GridHP.length_le_of_even : ∀ {r : ℕ} (n : Fin r → ℕ),
+  (∀ (i : Fin r), 2 ≤ n i) →
+    ∀ (i0 : Fin r),
+      Even (n i0) →
+        ∀ (m : ℕ) (p : Fin (m + 1) → (i : Fin r) → Fin (n i)),
+          Function.Bijective p →
+            ∑ t, GridHP.dist1 n (p t.castSucc) (p t.succ) ≤
+              ↑(GridHP.S n) - ↑(GridHP.E n).card - 2 ^ ((GridHP.E n).card - 1) + 1
+@GridHP.length_le_of_odd : ∀ {r : ℕ} (n : Fin r → ℕ),
+  (∀ (i : Fin r), Odd (n i)) →
+    ∀ (m : ℕ),
+      1 ≤ m →
+        ∀ (p : Fin (m + 1) → (i : Fin r) → Fin (n i)),
+          Function.Bijective p → ∑ t, GridHP.dist1 n (p t.castSucc) (p t.succ) ≤ ↑(GridHP.S n) - 1
+GridHP.length_le_two_odd : ∀ (n : Fin 2 → ℕ) (a b : Fin 2),
+  a ≠ b →
+    n a = 2 →
+      Odd (n b) →
+        3 ≤ n b →
+          ∀ (m : ℕ) (p : Fin (m + 1) → (i : Fin 2) → Fin (n i)),
+            Function.Bijective p → ∑ t, GridHP.dist1 n (p t.castSucc) (p t.succ) ≤ ↑(GridHP.S n) - 2
+GridHP.LM.exists_path : ∀ (es os : List ℕ),
+  (∀ n ∈ es, Even n ∧ 2 ≤ n) →
+    (∀ n ∈ os, Odd n ∧ 3 ≤ n) →
+      es ++ os ≠ [] →
+        ∃ l,
+          l.Nodup ∧
+            (∀ v ∈ l, v ∈ GridHP.LM.verts (es ++ os)) ∧
+              l.length = (GridHP.LM.verts (es ++ os)).length ∧
+                GridHP.LM.plen l = 2 * (List.map GridHP.LM.wt l).sum - 2 * GridHP.LM.cost es os
+@GridHP.Main.card_eq_prod : ∀ {r : ℕ} (n : Fin r → ℕ) {m : ℕ} (p : Fin (m + 1) → (i : Fin r) → Fin (n i)),
+  Function.Bijective p → m + 1 = ∏ i, n i
+GridHP.box234 : IsGreatest {L | ∃ p, Function.Bijective p ∧ L = ∑ t, GridHP.dist1 ![2, 3, 4] (p t.castSucc) (p t.succ)}
+  101
+def GridHP.X : {r : ℕ} → (n : Fin r → ℕ) → Fin r → ((i : Fin r) → Fin (n i)) → ℤ :=
+fun {r} n i v => 2 * ↑↑(v i) - (↑(n i) - 1)
+def GridHP.W : {r : ℕ} → (n : Fin r → ℕ) → ((i : Fin r) → Fin (n i)) → ℤ :=
+fun {r} n v => ∑ i, |GridHP.X n i v|
+def GridHP.dist1 : {r : ℕ} → (n : Fin r → ℕ) → ((i : Fin r) → Fin (n i)) → ((i : Fin r) → Fin (n i)) → ℤ :=
+fun {r} n u v => ∑ i, |↑↑(u i) - ↑↑(v i)|
+def GridHP.E : {r : ℕ} → (Fin r → ℕ) → Finset (Fin r) :=
+fun {r} n => {i | Even (n i)}
+def GridHP.cls : {r : ℕ} → (n : Fin r → ℕ) → Fin r → ((i : Fin r) → Fin (n i)) → Fin r → Bool :=
+fun {r} n i0 v i => decide (Even (n i)) && (decide (0 < GridHP.X n i v) ^^ decide (0 < GridHP.X n i0 v))
+def GridHP.S : {r : ℕ} → (Fin r → ℕ) → ℕ :=
+fun {r} n => ∑ i, (∏ j, n j) / n i * (n i ^ 2 / 2)
+def GridHP.excess : {r : ℕ} → (Fin r → ℕ) → ℤ :=
+fun {r} n =>
+  if (GridHP.E n).card = 0 then 1
+  else if r = 2 ∧ (GridHP.E n).card = 1 ∧ ∃ i, n i = 2 then 2 else ↑(GridHP.E n).card + 2 ^ ((GridHP.E n).card - 1) - 1
+def GridHP.lengths : {r : ℕ} → (Fin r → ℕ) → Set ℤ :=
+fun {r} n => {L | ∃ m p, Function.Bijective p ∧ L = ∑ t, GridHP.dist1 n (p t.castSucc) (p t.succ)}
+def GridHP.loss2 : {r : ℕ} → (n : Fin r → ℕ) → ((i : Fin r) → Fin (n i)) → ((i : Fin r) → Fin (n i)) → ℤ :=
+fun {r} n u v => GridHP.W n u + GridHP.W n v - 2 * GridHP.dist1 n u v
+def GridHP.LM.cost : List ℕ → List ℕ → ℤ :=
+fun es os => if es = [] then 1 else if es = [2] ∧ os.length = 1 then 2 else ↑es.length + 2 ^ (es.length - 1) - 1
+def IsGreatest.{u_1} : {α : Type u_1} → [LE α] → Set α → α → Prop :=
+fun {α} [LE α] s a => a ∈ s ∧ a ∈ upperBounds s
+def upperBounds.{u_1} : {α : Type u_1} → [LE α] → Set α → Set α :=
+fun {α} [LE α] s => {x | ∀ ⦃a : α⦄, a ∈ s → a ≤ x}
+def Function.Bijective.{u₁, u₂} : {α : Sort u₁} → {β : Sort u₂} → (α → β) → Prop :=
+fun {α} {β} f => Function.Injective f ∧ Function.Surjective f
+def Function.Injective.{u_1, u_2} : {α : Sort u_1} → {β : Sort u_2} → (α → β) → Prop :=
+fun {α} {β} f => ∀ ⦃a₁ a₂ : α⦄, f a₁ = f a₂ → a₁ = a₂
+def Function.Surjective.{u_1, u_2} : {α : Sort u_1} → {β : Sort u_2} → (α → β) → Prop :=
+fun {α} {β} f => ∀ (b : β), ∃ a, f a = b
+def Even.{u_2} : {α : Type u_2} → [Add α] → α → Prop :=
+fun {α} [Add α] a => ∃ r, a = r + r
+def Odd.{u_2} : {α : Type u_2} → [Semiring α] → α → Prop :=
+fun {α} [Semiring α] a => ∃ k, a = 2 * k + 1
+@[implicit_reducible] def Fin.castSucc : {n : ℕ} → Fin n → Fin (n + 1) :=
+fun {n} => Fin.castAdd 1
+@[implicit_reducible] def Fin.succ : {n : ℕ} → Fin n → Fin (n + 1) :=
+fun {n} x =>
+  match x with
+  | ⟨i, h⟩ => ⟨i + 1, ⋯⟩
+@[implicit_reducible] def Fin.last : (n : ℕ) → Fin (n + 1) :=
+fun n => ⟨n, ⋯⟩
+def GridHP.S : {r : Nat} → (Fin r → Nat) → Nat :=
+fun {r : Nat} (n : Fin r → Nat) =>
+  ∑ i : Fin r,
+    @HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+      (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) (∏ j : Fin r, n j) (n i))
+      (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv)
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) (n i)
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+def GridHP.excess : {r : Nat} → (Fin r → Nat) → Int :=
+fun {r : Nat} (n : Fin r → Nat) =>
+  @ite Int (@Eq Nat (@Finset.card (Fin r) (@GridHP.E r n)) (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    (instDecidableEqNat (@Finset.card (Fin r) (@GridHP.E r n))
+      (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+    (@ite Int
+      (And (@Eq Nat r (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (And (@Eq Nat (@Finset.card (Fin r) (@GridHP.E r n)) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (∃ (i : Fin r), @Eq Nat (n i) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+      (@instDecidableAnd (@Eq Nat r (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (And (@Eq Nat (@Finset.card (Fin r) (@GridHP.E r n)) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (∃ (i : Fin r), @Eq Nat (n i) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (instDecidableEqNat r (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@instDecidableAnd
+          (@Eq Nat (@Finset.card (Fin r) (@GridHP.E r n)) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (∃ (i : Fin r), @Eq Nat (n i) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (instDecidableEqNat (@Finset.card (Fin r) (@GridHP.E r n))
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@Nat.decidableExistsFin r
+            (fun (i : Fin r) => @Eq Nat (n i) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            fun (a : Fin r) => instDecidableEqNat (n a) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+      (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+      (@HSub.hSub Int Int Int (@instHSub Int Int.instSub)
+        (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+          (@Nat.cast Int instNatCastInt (@Finset.card (Fin r) (@GridHP.E r n)))
+          (@HPow.hPow Int Nat Int (@instHPow Int Nat (@NPow.toPow Int (@Monoid.toNPow Int Int.instMonoid)))
+            (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@Finset.card (Fin r) (@GridHP.E r n))
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+        (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+def GridHP.lengths : {r : Nat} → (Fin r → Nat) → Set Int :=
+fun {r : Nat} (n : Fin r → Nat) =>
+  @Set.ofPred Int fun (L : Int) =>
+    ∃ (m : Nat) (p :
+      Fin
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        (i : Fin r) → Fin (n i)),
+      And
+        (@Function.Bijective
+          (Fin
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          ((i : Fin r) → Fin (n i)) p)
+        (@Eq Int L (∑ t : Fin m, @GridHP.dist1 r n (p (@Fin.castSucc m t)) (p (@Fin.succ m t))))
+def GridHP.dist1 : {r : Nat} → (n : Fin r → Nat) → ((i : Fin r) → Fin (n i)) → ((i : Fin r) → Fin (n i)) → Int :=
+fun {r : Nat} (n : Fin r → Nat) (u v : (i : Fin r) → Fin (n i)) =>
+  ∑ i : Fin r,
+    @abs Int instLatticeInt Int.instAddGroup
+      (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@Nat.cast Int instNatCastInt (@Fin.val (n i) (u i)))
+        (@Nat.cast Int instNatCastInt (@Fin.val (n i) (v i))))
+def GridHP.X : {r : Nat} → (n : Fin r → Nat) → Fin r → ((i : Fin r) → Fin (n i)) → Int :=
+fun {r : Nat} (n : Fin r → Nat) (i : Fin r) (v : (i : Fin r) → Fin (n i)) =>
+  @HSub.hSub Int Int Int (@instHSub Int Int.instSub)
+    (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+      (@Nat.cast Int instNatCastInt (@Fin.val (n i) (v i))))
+    (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@Nat.cast Int instNatCastInt (n i))
+      (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))
+def GridHP.W : {r : Nat} → (n : Fin r → Nat) → ((i : Fin r) → Fin (n i)) → Int :=
+fun {r : Nat} (n : Fin r → Nat) (v : (i : Fin r) → Fin (n i)) =>
+  ∑ i : Fin r, @abs Int instLatticeInt Int.instAddGroup (@GridHP.X r n i v)
+def GridHP.E : {r : Nat} → (Fin r → Nat) → Finset (Fin r) :=
+fun {r : Nat} (n : Fin r → Nat) => {i : Fin r | @Even Nat instAddNat (n i)}
+def GridHP.cls : {r : Nat} → (n : Fin r → Nat) → Fin r → ((i : Fin r) → Fin (n i)) → Fin r → Bool :=
+fun {r : Nat} (n : Fin r → Nat) (i0 : Fin r) (v : (i : Fin r) → Fin (n i)) (i : Fin r) =>
+  (@decide (@Even Nat instAddNat (n i)) (n i).instDecidablePredEven).and
+    ((@decide (@LT.lt Int Int.instLTInt (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) (@GridHP.X r n i v))
+          (Int.decLt (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) (@GridHP.X r n i v))).xor
+      (@decide (@LT.lt Int Int.instLTInt (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) (@GridHP.X r n i0 v))
+        (Int.decLt (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) (@GridHP.X r n i0 v))))
+def GridHP.loss2 : {r : Nat} → (n : Fin r → Nat) → ((i : Fin r) → Fin (n i)) → ((i : Fin r) → Fin (n i)) → Int :=
+fun {r : Nat} (n : Fin r → Nat) (u v : (i : Fin r) → Fin (n i)) =>
+  @HSub.hSub Int Int Int (@instHSub Int Int.instSub)
+    (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd) (@GridHP.W r n u) (@GridHP.W r n v))
+    (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+      (@GridHP.dist1 r n u v))
+@GridHP.exact_formula : ∀ {r : Nat} (n : Fin r → Nat),
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r →
+    (∀ (i : Fin r), @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (n i)) →
+      @IsGreatest Int Int.instLEInt (@GridHP.lengths r n)
+        (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@Nat.cast Int instNatCastInt (@GridHP.S r n))
+          (@GridHP.excess r n))
+@GridHP.optimal_iff_even : ∀ {r : Nat} (n : Fin r → Nat),
+  (∀ (i : Fin r), @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (n i)) →
+    ∀ (i0 : Fin r),
+      @Even Nat instAddNat (n i0) →
+        Not
+            (And (@Eq Nat r (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (And
+                (@Eq Nat (@Finset.card (Fin r) (@GridHP.E r n))
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (∃ (i : Fin r), @Eq Nat (n i) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))) →
+          ∀ (m : Nat)
+            (p :
+              Fin
+                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+                (i : Fin r) → Fin (n i)),
+            @Function.Bijective
+                (Fin
+                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                ((i : Fin r) → Fin (n i)) p →
+              Iff
+                (@Eq Int (∑ t : Fin m, @GridHP.dist1 r n (p (@Fin.castSucc m t)) (p (@Fin.succ m t)))
+                  (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) (@Nat.cast Int instNatCastInt (@GridHP.S r n))
+                    (@GridHP.excess r n)))
+                (And
+                  (@Eq Int
+                    (@GridHP.W r n
+                      (p
+                        (@OfNat.ofNat
+                          (Fin
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                          (nat_lit 0)
+                          (@Fin.instOfNat
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            ⋯ (nat_lit 0)))))
+                    (@Nat.cast Int instNatCastInt (@Finset.card (Fin r) (@GridHP.E r n))))
+                  (And
+                    (@Eq Int (@GridHP.W r n (p (Fin.last m)))
+                      (@Nat.cast Int instNatCastInt (@Finset.card (Fin r) (@GridHP.E r n))))
+                    (And
+                      (∀ (t : Fin m),
+                        @Eq (Fin r → Bool) (@GridHP.cls r n i0 (p (@Fin.castSucc m t)))
+                            (@GridHP.cls r n i0 (p (@Fin.succ m t))) →
+                          @Eq Int (@GridHP.loss2 r n (p (@Fin.castSucc m t)) (p (@Fin.succ m t)))
+                            (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+                      (And
+                        (∀ (t : Fin m),
+                          @Ne (Fin r → Bool) (@GridHP.cls r n i0 (p (@Fin.castSucc m t)))
+                              (@GridHP.cls r n i0 (p (@Fin.succ m t))) →
+                            @Eq Int (@GridHP.loss2 r n (p (@Fin.castSucc m t)) (p (@Fin.succ m t)))
+                              (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+                        (@Eq Nat
+                          (@Finset.card (Fin m)
+                            {t : Fin m |
+                              @Ne (Fin r → Bool) (@GridHP.cls r n i0 (p (@Fin.castSucc m t)))
+                                (@GridHP.cls r n i0 (p (@Fin.succ m t)))})
+                          (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                            (@HPow.hPow Nat Nat Nat
+                              (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@Finset.card (Fin r) (@GridHP.E r n))
+                                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))))
+modules: [GridHP.Upper,
+ GridHP.TwoOdd,
+ GridHP.ListModel,
+ GridHP.Reps,
+ GridHP.RepChain,
+ GridHP.EFib,
+ GridHP.Pairs,
+ GridHP.ClassPath,
+ GridHP.Doubling,
+ GridHP.Exists,
+ GridHP.Main,
+ GridHP.Extremal]
+number of constants declared in GridHP.* modules: 751
+by kind: [(inductive, 3), (ctor, 3), (PARTIAL def, 11), (def, 203), (theorem, 528), (rec, 3)]
+by module: [(GridHP.RepChain, 33),
+ (GridHP.Upper, 76),
+ (GridHP.TwoOdd, 35),
+ (GridHP.EFib, 69),
+ (GridHP.Pairs, 41),
+ (GridHP.Reps, 85),
+ (GridHP.Doubling, 61),
+ (GridHP.ClassPath, 53),
+ (GridHP.ListModel, 142),
+ (GridHP.Exists, 26),
+ (GridHP.Main, 48),
+ (GridHP.Extremal, 82)]
+axioms / unsafe / partial / opaque constants: [PARTIAL def GridHP.LM.verts._unsafe_rec in GridHP.ListModel,
+ PARTIAL def GridHP.LM.fibE._unsafe_rec in GridHP.EFib,
+ PARTIAL def GridHP.LM.negExc._unsafe_rec in GridHP.Doubling,
+ PARTIAL def GridHP.LM.wt._unsafe_rec in GridHP.ListModel,
+ PARTIAL def GridHP.LM.wa._unsafe_rec in GridHP.ListModel,
+ PARTIAL def GridHP.LM.lf._unsafe_rec in GridHP.ListModel,
+ PARTIAL def GridHP.LM.cj._unsafe_rec in GridHP.EFib,
+ PARTIAL def GridHP.LM.plen._unsafe_rec in GridHP.ListModel,
+ PARTIAL def GridHP.LM.reps._unsafe_rec in GridHP.RepChain,
+ PARTIAL def GridHP.LM.dd._unsafe_rec in GridHP.ListModel,
+ PARTIAL def GridHP.LM.posv._unsafe_rec in GridHP.Reps]
+constants whose name is not below the namespace GridHP: [_private.GridHP.EFib.0.GridHP.LM.reps.match_1.eq_1,
+ _private.GridHP.ListModel.0.GridHP.LM.verts.match_1.eq_2,
+ _private.GridHP.ListModel.0.GridHP.LM.verts.match_1.eq_1,
+ _private.GridHP.ListModel.0.GridHP.LM.jn.match_1.eq_2,
+ _private.GridHP.EFib.0.GridHP.LM.reps.match_1.splitter,
+ _private.GridHP.ListModel.0.GridHP.LM.jn.match_1.eq_1,
+ _private.GridHP.EFib.0.GridHP.LM.reps.match_1.eq_2,
+ _private.GridHP.ListModel.0.GridHP.LM.verts.match_1.splitter,
+ _private.GridHP.ListModel.0.GridHP.LM.jn.match_1.splitter]
+user-facing names (358):
+ctor GridHP.LM.GPData.mk
+ctor GridHP.LM.RepChain.mk
+ctor GridHP.LM.Stage.mk
+def GridHP.E
+def GridHP.LM.GP
+def GridHP.LM.GPData.casesOn
+def GridHP.LM.GPData.recOn
+def GridHP.LM.GPg
+def GridHP.LM.RepChain.casesOn
+def GridHP.LM.RepChain.recOn
+def GridHP.LM.Stage.casesOn
+def GridHP.LM.Stage.recOn
+def GridHP.LM.V
+def GridHP.LM.cj
+def GridHP.LM.coords
+def GridHP.LM.cost
+def GridHP.LM.dbl
+def GridHP.LM.dd
+def GridHP.LM.fib
+def GridHP.LM.fibE
+def GridHP.LM.halfProd
+def GridHP.LM.hi
+def GridHP.LM.jn
+def GridHP.LM.lf
+def GridHP.LM.lo
+def GridHP.LM.neg
+def GridHP.LM.negExc
+def GridHP.LM.ones
+def GridHP.LM.pairsA
+def GridHP.LM.pairsB
+def GridHP.LM.plen
+def GridHP.LM.pos
+def GridHP.LM.posv
+def GridHP.LM.reps
+def GridHP.LM.reps'
+def GridHP.LM.stepR
+def GridHP.LM.verts
+def GridHP.LM.wa
+def GridHP.LM.wt
+def GridHP.LM.zeros
+def GridHP.Main.es
+def GridHP.Main.idx
+def GridHP.Main.os
+def GridHP.Main.toV
+def GridHP.S
+def GridHP.W
+def GridHP.X
+def GridHP.cls
+def GridHP.corner
+def GridHP.dist1
+def GridHP.excess
+def GridHP.lengths
+def GridHP.loss2
+def GridHP.path234
+def GridHP.tbl234
+inductive GridHP.LM.GPData
+inductive GridHP.LM.RepChain
+inductive GridHP.LM.Stage
+rec GridHP.LM.GPData.rec
+rec GridHP.LM.RepChain.rec
+rec GridHP.LM.Stage.rec
+theorem GridHP.Extremal.X_even
+theorem GridHP.Extremal.four_dvd
+theorem GridHP.Extremal.key_identity
+theorem GridHP.Extremal.loss2_eq_sum
+theorem GridHP.Extremal.step_dvd
+theorem GridHP.Extremal.sum_X_two
+theorem GridHP.Extremal.sum_eq_two_iff
+theorem GridHP.Extremal.term_eq_two_iff
+theorem GridHP.Extremal.term_eq_zero_iff
+theorem GridHP.Extremal.term_even
+theorem GridHP.Extremal.term_nonneg
+theorem GridHP.Extremal.xor_decide_eq_iff
+theorem GridHP.LM.GPData.c1
+theorem GridHP.LM.GPData.c2
+theorem GridHP.LM.GPData.c3
+theorem GridHP.LM.GPData.cA_mem
+theorem GridHP.LM.GPData.card
+theorem GridHP.LM.GPData.he2
+theorem GridHP.LM.GPData.hes
+theorem GridHP.LM.GPData.heven
+theorem GridHP.LM.GPData.hne
+theorem GridHP.LM.GPData.hos
+theorem GridHP.LM.GPData.isChain_GP
+theorem GridHP.LM.GPData.junc
+theorem GridHP.LM.GPData.length_GP
+theorem GridHP.LM.GPData.mem
+theorem GridHP.LM.GPData.mem_GP
+theorem GridHP.LM.GPData.mem_base
+theorem GridHP.LM.GPData.nodup
+theorem GridHP.LM.GPData.nodup_GP
+theorem GridHP.LM.GPData.nodup_base
+theorem GridHP.LM.GPData.perm_GP
+theorem GridHP.LM.GPData.perm_all
+theorem GridHP.LM.GPData.plen_GP
+theorem GridHP.LM.GPData.pos_base
+theorem GridHP.LM.GPData.sign_GP
+theorem GridHP.LM.GPData.split
+theorem GridHP.LM.GPData.wa_centre
+theorem GridHP.LM.GPg_getLast?
+theorem GridHP.LM.GPg_head?
+theorem GridHP.LM.GPg_isChain
+theorem GridHP.LM.GPg_perm
+theorem GridHP.LM.RepChain.allpos
+theorem GridHP.LM.RepChain.card
+theorem GridHP.LM.RepChain.chain
+theorem GridHP.LM.RepChain.full
+theorem GridHP.LM.RepChain.mem
+theorem GridHP.LM.RepChain.nodup
+theorem GridHP.LM.RepChain.step
+theorem GridHP.LM.Stage.final
+theorem GridHP.LM.Stage.head
+theorem GridHP.LM.Stage.iterate
+theorem GridHP.LM.Stage.last
+theorem GridHP.LM.Stage.len
+theorem GridHP.LM.Stage.mem
+theorem GridHP.LM.Stage.nodup
+theorem GridHP.LM.Stage.sign
+theorem GridHP.LM.Stage.step
+theorem GridHP.LM.Stage.zero
+theorem GridHP.LM.abs_sub_of_mul_nonpos
+theorem GridHP.LM.cj_neg
+theorem GridHP.LM.cj_negExc_ne
+theorem GridHP.LM.cj_negExc_self
+theorem GridHP.LM.cj_nil
+theorem GridHP.LM.cj_ones_append
+theorem GridHP.LM.cj_pos_of_mem_fibE
+theorem GridHP.LM.cj_succ_cons
+theorem GridHP.LM.cj_zero_cons
+theorem GridHP.LM.cost_many
+theorem GridHP.LM.cost_nil
+theorem GridHP.LM.cost_one
+theorem GridHP.LM.cost_two_one
+theorem GridHP.LM.dd_comm
+theorem GridHP.LM.dd_cons
+theorem GridHP.LM.dd_negExc
+theorem GridHP.LM.dd_negExc_self
+theorem GridHP.LM.dd_neg_neg
+theorem GridHP.LM.dd_neg_self
+theorem GridHP.LM.dd_nil
+theorem GridHP.LM.dd_of_lf
+theorem GridHP.LM.exists_path
+theorem GridHP.LM.exists_path_many
+theorem GridHP.LM.exists_path_odd
+theorem GridHP.LM.exists_path_one
+theorem GridHP.LM.fibE_append
+theorem GridHP.LM.fibE_cons
+theorem GridHP.LM.fibE_mem_verts
+theorem GridHP.LM.fibE_nil
+theorem GridHP.LM.fibE_nil_right
+theorem GridHP.LM.fib_append
+theorem GridHP.LM.fib_cons
+theorem GridHP.LM.fib_nil
+theorem GridHP.LM.fib_singleton
+theorem GridHP.LM.getLast?_GP_nil
+theorem GridHP.LM.getLast?_GP_of
+theorem GridHP.LM.getLast?_fibE
+theorem GridHP.LM.getLast?_fibE_mem
+theorem GridHP.LM.getLast?_fibE_of
+theorem GridHP.LM.getLast?_fib_concat
+theorem GridHP.LM.getLast?_pairsA
+theorem GridHP.LM.getLast?_pairsB
+theorem GridHP.LM.getLast?_pos
+theorem GridHP.LM.gpData_one
+theorem GridHP.LM.gpData_std
+theorem GridHP.LM.gpData_two
+theorem GridHP.LM.halfProd_cons
+theorem GridHP.LM.halfProd_nil
+theorem GridHP.LM.head?_GP
+theorem GridHP.LM.head?_fibE_mem
+theorem GridHP.LM.head?_pairsA
+theorem GridHP.LM.head?_pairsB
+theorem GridHP.LM.isChain_block
+theorem GridHP.LM.isChain_fib
+theorem GridHP.LM.isChain_fibE
+theorem GridHP.LM.isChain_pairsA
+theorem GridHP.LM.isChain_pairsB
+theorem GridHP.LM.jn_comm
+theorem GridHP.LM.last_std
+theorem GridHP.LM.length_fib
+theorem GridHP.LM.length_fibE
+theorem GridHP.LM.length_neg
+theorem GridHP.LM.length_of_mem_verts
+theorem GridHP.LM.length_pairsA
+theorem GridHP.LM.length_pairsB
+theorem GridHP.LM.length_pos
+theorem GridHP.LM.length_verts
+theorem GridHP.LM.length_zeros
+theorem GridHP.LM.lf_cons
+theorem GridHP.LM.lf_cons_nil
+theorem GridHP.LM.lf_neg_left
+theorem GridHP.LM.lf_neg_right
+theorem GridHP.LM.lf_neg_self
+theorem GridHP.LM.lf_neg_self'
+theorem GridHP.LM.lf_nil
+theorem GridHP.LM.lf_nil_cons
+theorem GridHP.LM.lf_symm
+theorem GridHP.LM.lf_zeros_left
+theorem GridHP.LM.lo_even
+theorem GridHP.LM.lo_odd
+theorem GridHP.LM.lo_zeros_mem_reps
+theorem GridHP.LM.mem_coords
+theorem GridHP.LM.mem_fib
+theorem GridHP.LM.mem_fibE_singleton
+theorem GridHP.LM.mem_hi
+theorem GridHP.LM.mem_map_neg
+theorem GridHP.LM.mem_pairsA
+theorem GridHP.LM.mem_pairsB
+theorem GridHP.LM.mem_pos
+theorem GridHP.LM.mem_verts_cons
+theorem GridHP.LM.mem_verts_nil
+theorem GridHP.LM.negExc_injective
+theorem GridHP.LM.negExc_mem_verts
+theorem GridHP.LM.negExc_negExc
+theorem GridHP.LM.negExc_nil
+theorem GridHP.LM.negExc_succ_cons
+theorem GridHP.LM.negExc_zero_cons
+theorem GridHP.LM.neg_cons
+theorem GridHP.LM.neg_eq_iff
+theorem GridHP.LM.neg_injective
+theorem GridHP.LM.neg_mem_coords
+theorem GridHP.LM.neg_mem_verts
+theorem GridHP.LM.neg_neg
+theorem GridHP.LM.neg_nil
+theorem GridHP.LM.neg_zeros
+theorem GridHP.LM.nodup_append_neg
+theorem GridHP.LM.nodup_fib
+theorem GridHP.LM.nodup_fibE
+theorem GridHP.LM.nodup_pos
+theorem GridHP.LM.not_posv_zeros
+theorem GridHP.LM.ones_cons
+theorem GridHP.LM.ones_nil
+theorem GridHP.LM.pairsA_append
+theorem GridHP.LM.pairsA_cons
+theorem GridHP.LM.pairsA_nil
+theorem GridHP.LM.path_of_gp
+theorem GridHP.LM.perm_of_nodup_subset
+theorem GridHP.LM.plen_append
+theorem GridHP.LM.plen_cons
+theorem GridHP.LM.plen_cons_cons
+theorem GridHP.LM.plen_dbl
+theorem GridHP.LM.plen_map
+theorem GridHP.LM.plen_nil
+theorem GridHP.LM.plen_of_chain
+theorem GridHP.LM.plen_reverse
+theorem GridHP.LM.plen_singleton
+theorem GridHP.LM.pos_all_nonneg
+theorem GridHP.LM.pos_mem_coords
+theorem GridHP.LM.pos_ne_nil
+theorem GridHP.LM.pos_pos
+theorem GridHP.LM.posv_cons
+theorem GridHP.LM.posv_neg
+theorem GridHP.LM.posv_nil
+theorem GridHP.LM.prod_even
+theorem GridHP.LM.repChain_nil
+theorem GridHP.LM.repChain_reps
+theorem GridHP.LM.repChain_reps'
+theorem GridHP.LM.reps'_junction
+theorem GridHP.LM.reps.eq_def
+theorem GridHP.LM.reps_ne_nil
+theorem GridHP.LM.sum_wt_dbl
+theorem GridHP.LM.verts.eq_def
+theorem GridHP.LM.wa_cons
+theorem GridHP.LM.wa_cons_nil
+theorem GridHP.LM.wa_fibE
+theorem GridHP.LM.wa_neg_neg
+theorem GridHP.LM.wa_nil
+theorem GridHP.LM.wa_nil_cons
+theorem GridHP.LM.wa_refl
+theorem GridHP.LM.wa_symm
+theorem GridHP.LM.wa_zeros_left
+theorem GridHP.LM.wa_zeros_right
+theorem GridHP.LM.wt_cons
+theorem GridHP.LM.wt_last_reps
+theorem GridHP.LM.wt_neg
+theorem GridHP.LM.wt_negExc
+theorem GridHP.LM.wt_nil
+theorem GridHP.LM.wt_ones_append
+theorem GridHP.LM.wt_zeros
+theorem GridHP.LM.zero_mem_coords
+theorem GridHP.LM.zeros_cons
+theorem GridHP.LM.zeros_mem_verts
+theorem GridHP.LM.zeros_nil
+theorem GridHP.Main.card_eq_prod
+theorem GridHP.Main.cost_eq
+theorem GridHP.Main.dd_map
+theorem GridHP.Main.dd_toV
+theorem GridHP.Main.es_append_os_ne_nil
+theorem GridHP.Main.es_spec
+theorem GridHP.Main.exists_of_mem_verts
+theorem GridHP.Main.exists_path_of_list
+theorem GridHP.Main.idx_nodup
+theorem GridHP.Main.length_es
+theorem GridHP.Main.length_os
+theorem GridHP.Main.lower_bound
+theorem GridHP.Main.map_idx
+theorem GridHP.Main.mem_idx
+theorem GridHP.Main.os_spec
+theorem GridHP.Main.prod_map_eq
+theorem GridHP.Main.sum_dd_get
+theorem GridHP.Main.sum_map_eq
+theorem GridHP.Main.sum_map_get
+theorem GridHP.Main.toFinset_eq_univ
+theorem GridHP.Main.toV_injective
+theorem GridHP.Main.toV_mem_verts
+theorem GridHP.Main.two_le_prod
+theorem GridHP.Main.upper_bound
+theorem GridHP.Main.wt_map
+theorem GridHP.Main.wt_toV
+theorem GridHP.TwoOdd.W_eq
+theorem GridHP.TwoOdd.X_update_ne
+theorem GridHP.TwoOdd.X_update_self
+theorem GridHP.TwoOdd.Xa_cases
+theorem GridHP.TwoOdd.eq_of_Xa_Xb
+theorem GridHP.TwoOdd.eq_or_eq
+theorem GridHP.TwoOdd.int_step
+theorem GridHP.TwoOdd.pos_iff_of_mul_nonneg
+theorem GridHP.TwoOdd.sign_const
+theorem GridHP.TwoOdd.sum_two
+theorem GridHP.W_eq_card_iff
+theorem GridHP.W_ge
+theorem GridHP.W_nonneg
+theorem GridHP.X_corner_pos
+theorem GridHP.X_eq_zero_of_W_lt_two
+theorem GridHP.abs_sub_le_of_same_sign
+theorem GridHP.abstract_bound
+theorem GridHP.box234
+theorem GridHP.box234_le
+theorem GridHP.card_classes
+theorem GridHP.card_image_le_changes
+theorem GridHP.cls_eq_iff
+theorem GridHP.corner.congr_simp
+theorem GridHP.dist_le
+theorem GridHP.eq_of_X_eq
+theorem GridHP.exact_formula
+theorem GridHP.exists_path_of_length
+theorem GridHP.length_le
+theorem GridHP.length_le_of_even
+theorem GridHP.length_le_of_odd
+theorem GridHP.length_le_two_odd
+theorem GridHP.loss2_eq_two_iff
+theorem GridHP.loss2_eq_zero_iff
+theorem GridHP.loss2_nonneg
+theorem GridHP.odd_X
+theorem GridHP.optimal_iff_even
+theorem GridHP.optimal_iff_odd
+theorem GridHP.optimal_iff_two_odd
+theorem GridHP.path234_bijective
+theorem GridHP.path234_length
+theorem GridHP.step_bound
+theorem GridHP.sum_W
+theorem GridHP.sum_abs_centered
+theorem GridHP.sum_adjacent
+theorem GridHP.sum_coord
+theorem GridHP.tbl234_injective
+theorem GridHP.two_mul_dist1
+theorem GridHP.upper_bound_even
+theorem GridHP.upper_bound_odd
+axioms used anywhere in GridHP.* (union over all 751 constants): [Quot.sound, Classical.choice, propext]
+constants visited: 9768
+GridHP.exact_formula: axioms [Quot.sound, Classical.choice, propext]; uses 296 named GridHP constants
+GridHP.optimal_iff_even: axioms [Quot.sound, Classical.choice, propext]; uses 25 named GridHP constants
+GridHP.optimal_iff_odd: axioms [Quot.sound, Classical.choice, propext]; uses 21 named GridHP constants
+GridHP.optimal_iff_two_odd: axioms [Quot.sound, Classical.choice, propext]; uses 24 named GridHP constants
+named GridHP constants outside the cone of the four theorems (52): [GridHP.Extremal.loss2_eq_sum,
+ GridHP.Extremal.sum_eq_two_iff,
+ GridHP.Extremal.term_eq_two_iff,
+ GridHP.Extremal.term_eq_zero_iff,
+ GridHP.Extremal.term_even,
+ GridHP.Extremal.term_nonneg,
+ GridHP.Extremal.xor_decide_eq_iff,
+ GridHP.LM.GPData.casesOn,
+ GridHP.LM.GPData.rec,
+ GridHP.LM.GPData.recOn,
+ GridHP.LM.GPg_head?,
+ GridHP.LM.RepChain.casesOn,
+ GridHP.LM.RepChain.rec,
+ GridHP.LM.RepChain.recOn,
+ GridHP.LM.Stage.casesOn,
+ GridHP.LM.Stage.rec,
+ GridHP.LM.Stage.recOn,
+ GridHP.LM.cj_succ_cons,
+ GridHP.LM.cj_zero_cons,
+ GridHP.LM.dd_cons,
+ GridHP.LM.dd_nil,
+ GridHP.LM.fibE_nil,
+ GridHP.LM.fib_nil,
+ GridHP.LM.halfProd_nil,
+ GridHP.LM.length_zeros,
+ GridHP.LM.lf_neg_self',
+ GridHP.LM.negExc_succ_cons,
+ GridHP.LM.negExc_zero_cons,
+ GridHP.LM.neg_nil,
+ GridHP.LM.ones_nil,
+ GridHP.LM.pairsA_nil,
+ GridHP.LM.plen_nil,
+ GridHP.LM.plen_singleton,
+ GridHP.LM.reps.eq_def,
+ GridHP.LM.verts.eq_def,
+ GridHP.LM.wt_nil,
+ GridHP.LM.zeros_cons,
+ GridHP.LM.zeros_nil,
+ GridHP.W_eq_card_iff,
+ GridHP.box234,
+ GridHP.box234_le,
+ GridHP.cls_eq_iff,
+ GridHP.corner.congr_simp,
+ GridHP.exists_path_of_length,
+ GridHP.length_le,
+ GridHP.loss2_eq_two_iff,
+ GridHP.loss2_eq_zero_iff,
+ GridHP.path234,
+ GridHP.path234_bijective,
+ GridHP.path234_length,
+ GridHP.tbl234,
+ GridHP.tbl234_injective]
+cone of the four theorems contains Lean.ofReduceBool: false;  whole development: false
+cone of the four theorems contains Lean.trustCompiler: false;  whole development: false
+cone of the four theorems contains sorryAx: false;  whole development: false
+cone of the four theorems contains Lean.reduceBool: false;  whole development: false
+cone of the four theorems contains Lean.reduceNat: false;  whole development: false
+non-standard constants reachable from the development (axioms, opaque, partial, unsafe): [OPAQUE Lean.opaqueId,
+ OPAQUE String.Internal.append,
+ PARTIAL def GridHP.LM.cj._unsafe_rec,
+ PARTIAL def GridHP.LM.dd._unsafe_rec,
+ PARTIAL def GridHP.LM.fibE._unsafe_rec,
+ PARTIAL def GridHP.LM.lf._unsafe_rec,
+ PARTIAL def GridHP.LM.negExc._unsafe_rec,
+ PARTIAL def GridHP.LM.plen._unsafe_rec,
+ PARTIAL def GridHP.LM.posv._unsafe_rec,
+ PARTIAL def GridHP.LM.reps._unsafe_rec,
+ PARTIAL def GridHP.LM.verts._unsafe_rec,
+ PARTIAL def GridHP.LM.wa._unsafe_rec,
+ PARTIAL def GridHP.LM.wt._unsafe_rec,
+ axiom Classical.choice,
+ axiom Quot.sound,
+ axiom propext]
+cone of the four theorems: 9481 constants, of which GridHP: 605
+non-standard constants in the cone of the four theorems: [OPAQUE Lean.opaqueId,
+ OPAQUE String.Internal.append,
+ axiom Classical.choice,
+ axiom Quot.sound,
+ axiom propext]
+theorems in the development (incl. auto-generated): 528
+implemented_by: []; extern: []; instances: []
+non-default reducibility among named constants: [GridHP.LM.Stage.casesOn (reducible),
+ GridHP.LM.GPData.casesOn (reducible),
+ GridHP.LM.RepChain.recOn (reducible),
+ GridHP.LM.Stage.recOn (reducible),
+ GridHP.LM.RepChain.casesOn (reducible),
+ GridHP.LM.GPData.recOn (reducible),
+ GridHP.LM.V (reducible)]
+chain to Lean.opaqueId: [GridHP.exact_formula,
+ GridHP.Main.lower_bound,
+ GridHP.LM.exists_path,
+ GridHP.LM.exists_path_one,
+ GridHP.LM.gpData_std,
+ List.isChain_map,
+ List.twoStepInduction,
+ List.twoStepInduction._proof_1,
+ Lean.opaqueId]
+chain to String.Internal.append: [GridHP.exact_formula,
+ GridHP.Main.lower_bound,
+ GridHP.Main.lower_bound._proof_1_1,
+ Lean.Omega.LinearCombo.coordinate_eval_6,
+ Lean.Omega.IntList.get,
+ List.instGetElem?NatLtLength,
+ List.get!Internal,
+ List.get!Internal._f,
+ panicWithPosWithDecl,
+ mkPanicMessageWithDecl,
+ String.Internal.append]
+LEAN_PATH="$LP:lean/full"  4.61s user 2.17s system 110% cpu 6.110 total

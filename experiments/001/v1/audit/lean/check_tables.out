@@ -1,0 +1,52 @@
+13 box tables
+  box [2, 3, 4]: 24 vertices, 576 pairs: X, W, dist1, loss2 = 2*lambda, S = 104, excess = 3, cls <-> class of the note (2 classes)  OK
+  box [4, 4]: 16 vertices, 256 pairs: X, W, dist1, loss2 = 2*lambda, S = 64, excess = 3, cls <-> class of the note (2 classes)  OK
+  box [3, 3]: 9 vertices, 81 pairs: X, W, dist1, loss2 = 2*lambda, S = 24, excess = 1, (no even side)  OK
+  box [2, 5]: 10 vertices, 100 pairs: X, W, dist1, loss2 = 2*lambda, S = 34, excess = 2, cls <-> class of the note (1 classes)  OK
+  box [5, 2]: 10 vertices, 100 pairs: X, W, dist1, loss2 = 2*lambda, S = 34, excess = 2, cls <-> class of the note (1 classes)  OK
+  box [3, 2, 2]: 12 vertices, 144 pairs: X, W, dist1, loss2 = 2*lambda, S = 40, excess = 3, cls <-> class of the note (2 classes)  OK
+  box [2, 2, 5]: 20 vertices, 400 pairs: X, W, dist1, loss2 = 2*lambda, S = 88, excess = 3, cls <-> class of the note (2 classes)  OK
+  box [6]: 6 vertices, 36 pairs: X, W, dist1, loss2 = 2*lambda, S = 18, excess = 1, cls <-> class of the note (1 classes)  OK
+  box [7]: 7 vertices, 49 pairs: X, W, dist1, loss2 = 2*lambda, S = 24, excess = 1, (no even side)  OK
+  box [3, 4, 2, 2]: 48 vertices, 2304 pairs: X, W, dist1, loss2 = 2*lambda, S = 256, excess = 6, cls <-> class of the note (4 classes)  OK
+  box [2, 2, 2, 2]: 16 vertices, 256 pairs: X, W, dist1, loss2 = 2*lambda, S = 64, excess = 11, cls <-> class of the note (8 classes)  OK
+  box [5, 3]: 15 vertices, 225 pairs: X, W, dist1, loss2 = 2*lambda, S = 56, excess = 1, (no even side)  OK
+  box [4, 6]: 24 vertices, 576 pairs: X, W, dist1, loss2 = 2*lambda, S = 120, excess = 3, cls <-> class of the note (2 classes)  OK
+2207 boxes with S and excess evaluated by Lean
+  mismatches with S(D), c(D) of Theorem 1: 0;  boxes by regime: {'2xodd': 8, 'k=0': 173, 'k=1': 570, 'k=2': 753, 'k=3': 488, 'k=4': 176, 'k=5': 38, 'k=6': 1}
+  dimensions: [1, 2, 3, 4, 5, 6], max side 13
+brute force (Held-Karp over all orderings, |x-y| on original coordinates) for 32 boxes with N <= 20:
+  2          N= 2  M(D)=   1  Lean S-excess=   1  OK
+  3          N= 3  M(D)=   3  Lean S-excess=   3  OK
+  2x2        N= 4  M(D)=   5  Lean S-excess=   5  OK
+  4          N= 4  M(D)=   7  Lean S-excess=   7  OK
+  5          N= 5  M(D)=  11  Lean S-excess=  11  OK
+  2x3        N= 6  M(D)=  12  Lean S-excess=  12  OK
+  6          N= 6  M(D)=  17  Lean S-excess=  17  OK
+  7          N= 7  M(D)=  23  Lean S-excess=  23  OK
+  2x2x2      N= 8  M(D)=  18  Lean S-excess=  18  OK
+  2x4        N= 8  M(D)=  21  Lean S-excess=  21  OK
+  8          N= 8  M(D)=  31  Lean S-excess=  31  OK
+  3x3        N= 9  M(D)=  23  Lean S-excess=  23  OK
+  9          N= 9  M(D)=  39  Lean S-excess=  39  OK
+  2x5        N=10  M(D)=  32  Lean S-excess=  32  OK
+  10         N=10  M(D)=  49  Lean S-excess=  49  OK
+  11         N=11  M(D)=  59  Lean S-excess=  59  OK
+  2x2x3      N=12  M(D)=  37  Lean S-excess=  37  OK
+  2x6        N=12  M(D)=  45  Lean S-excess=  45  OK
+  3x4        N=12  M(D)=  39  Lean S-excess=  39  OK
+  12         N=12  M(D)=  71  Lean S-excess=  71  OK
+  13         N=13  M(D)=  83  Lean S-excess=  83  OK
+  2x7        N=14  M(D)=  60  Lean S-excess=  60  OK
+  3x5        N=15  M(D)=  55  Lean S-excess=  55  OK
+  2x2x2x2    N=16  M(D)=  53  Lean S-excess=  53  OK
+  2x2x4      N=16  M(D)=  58  Lean S-excess=  58  OK
+  2x8        N=16  M(D)=  77  Lean S-excess=  77  OK
+  4x4        N=16  M(D)=  61  Lean S-excess=  61  OK
+  2x3x3      N=18  M(D)=  65  Lean S-excess=  65  OK
+  2x9        N=18  M(D)=  96  Lean S-excess=  96  OK
+  3x6        N=18  M(D)=  77  Lean S-excess=  77  OK
+  2x2x5      N=20  M(D)=  85  Lean S-excess=  85  OK
+  4x5        N=20  M(D)=  87  Lean S-excess=  87  OK
+  brute-force mismatches: 0
+.venv/bin/python -I    20  12.84s user 0.06s system 89% cpu 14.355 total

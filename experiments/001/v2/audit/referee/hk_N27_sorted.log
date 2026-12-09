@@ -1,0 +1,4 @@
+27 N=27 DP=363 S=364 c=1 formula=363 OK
+3x9 N=27 DP=155 S=156 c=1 formula=155 OK
+3x3x3 N=27 DP=107 S=108 c=1 formula=107 OK
+boxes: 3, mismatches: 0, time 61.7s

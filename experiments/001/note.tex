@@ -26,10 +26,13 @@
 
 \title{The Maximum Manhattan Length of Hamiltonian Paths\\ in Multidimensional Grids}
 \author{Math Experiments, Experiment 001\thanks{%
-  \url{http://math-experiments.bernhard.im/experiments/001/}. Generated primarily by Claude
-  Fable~5.2 (Anthropic) under human direction; not independently reviewed by a human expert. See
-  Section~\ref{sec:ai}.}}
-\date{8 December 2026}
+  Version~2. Permanent address of this version:
+  \url{https://math-experiments.bernhard.im/experiments/001/v2/}; version~1 (8~December 2026):
+  \url{https://math-experiments.bernhard.im/experiments/001/v1/}; latest version:
+  \url{https://math-experiments.bernhard.im/experiments/001/}. Version~1 was generated primarily by
+  Claude Fable~5.2 (Anthropic) under human direction, version~2 was prepared by Claude Opus~5.5;
+  not independently reviewed by a human expert. See Section~\ref{sec:ai}.}}
+\date{Version 2, 9 December 2026}
 
 \begin{document}
 \maketitle
@@ -62,10 +65,15 @@ sequence $\pi=(v_1,\dots,v_N)$ in which every point of $D$ occurs exactly once. 
 $\ell(\pi)=\sum_{t=1}^{N-1}d(v_t,v_{t+1})$, and
 \[ M(D)=\max_{\pi}\ell(\pi). \]
 So $M(D)$ is the maximum weight of a Hamiltonian path in the complete graph on $D$ with edge
-weights $d$. This is the quantity studied by Yuan~\cite{yuan} under the name ``maximum length of a
+weights $d$, that is, the optimal value of the path version of the maximum travelling salesman
+problem for the point set $D$ in the $\ell_1$ metric (for the tour version under $\ell_1$ and other
+polyhedral norms see~\cite{fekete,bfjtww}). This is the quantity
+studied by Yuan~\cite{yuan} under the name ``maximum length of a
 Hamiltonian path in the grid graph''. It is the \emph{upper traceable number} $t^+$ of the grid
 graph in the sense of Okamoto, Zhang and Saenpholphat~\cite{ozs}; the OEIS~\cite{oeis} and
-Fried~\cite{fried} call it the disorder number.
+Fried~\cite{fried} call it the disorder number. The maximum scatter travelling salesman
+problem~\cite{acmsy} maximises another objective over the same orderings, the length of the
+shortest step; for tours of two-dimensional grids with Euclidean distances see~\cite{hkr}.
 A side of length $1$ can be deleted without changing $M(D)$, so the assumption $n_i\ge 2$ is no
 restriction as long as $N\ge 2$; all formulas below refer to the box without such sides.
 
@@ -90,9 +98,20 @@ For $r=1$ the theorem reads $M=\floor{n^2/2}-1$, which is well known
 also~\cite{dominus}. For squares the value was conjectured by McNeil~\cite{oeis}.
 Jiang~\cite[Theorem~3.1]{jiang}, in a preprint on radio labellings that \cite{fried}
 and~\cite{yuan} do not cite, gives the value, with a proof, for all rectangles with both sides
-greater than~$2$. Fried~\cite{fried} determined $M$ for rectangles up to an additive error of~$1$, and
-Yuan~\cite{yuan} proved the exact value for all rectangles. The case $r=2$ of
-Theorem~\ref{thm:main} agrees with~\cite{jiang} and~\cite{yuan}. For boxes of any dimension, Yuan
+greater than~$2$. For one even and one odd side his construction needs at least four vertices in
+the middle row, which, as he notes, is why ladders $2\times n$ are a special case. Read for
+$2\times n$, his formula gives the correct value $n^2+2n-3$ if $n$ is even, and
+$n^2+2n-2=M(2\times n)+1$ if $n$ is odd. So the boxes $2\times\mathrm{odd}$, the exceptional case of
+Theorem~\ref{thm:main}, are exactly the rectangles for which Jiang's formula, read beyond its
+hypotheses, does not give~$M$.\footnote{Pointed out by J.~Yuan in comments on version~1 of this
+note. For instance, the formula gives $13$ for $2\times3$ and $33$ for $2\times5$, where $M$ is
+$12$ and~$32$. The comparison of the closed forms is in \texttt{code/check\_r2\_formulas.py}.}
+Fried~\cite{fried} determined $M$ for rectangles up to an additive error of~$1$, and
+Yuan~\cite{yuan} proved the exact value for all rectangles; compared with Jiang's theorem, the
+rectangles added are the ladders $2\times n$, and~\cite{yuan} gives a form of the cut-counting
+bound for multisets that is valid for every multiplicity (Fried~\cite[Lemma~2; Lemma~3 in arXiv version~4]{fried} states that
+bound for multiplicities at least two). The case
+$r=2$ of Theorem~\ref{thm:main} agrees with~\cite{jiang} and~\cite{yuan}. For boxes of any dimension, Yuan
 proved the upper bound
 \begin{equation}\label{eq:U}
 M(D)\le U_r(D)=S(D)-k \qquad (r\ge 2),
@@ -645,6 +664,14 @@ original coordinates.
 \end{itemize}
 The Lean files, the programs, their logs and build instructions are in the directory
 \texttt{experiments/001} of the repository \url{https://github.com/andebians/math-experiments}.
+The script \texttt{lean/verify.sh}, added in version~2, fetches the pinned dependencies and the
+prebuilt Mathlib files, scans the sources for \lean{sorry}, \lean{axiom} and other forbidden words,
+builds the development, checks that the ten statements listed in \lean{GridHP.lean} depend exactly
+on the three axioms above, and replays the fourteen modules in the kernel with \lean{leanchecker}. On
+9~December 2026 it was run in an empty directory with an empty Mathlib cache, so that all
+dependencies were downloaded as in a first installation (only the Lean toolchain was already
+installed), and all checks passed; the log, with the starting time of every step, is
+\texttt{logs/verify\_fresh.log}.
 
 \section{Limitations and the role of AI}\label{sec:ai}
 
@@ -661,11 +688,15 @@ The identification of $U_r(D)$ in \eqref{eq:U} with formula~(6) of~\cite{yuan} w
 version~1 of that preprint; Theorem~\ref{thm:main} does not depend on it. The account of earlier
 work rests on searches of arXiv, the OEIS, citation databases, question-and-answer sites and public
 code repositories made on 7 and 8~December 2026; the sources~\cite{lumina,armchair,jiang,ozs}
-were found only in the last of these searches. Such searches are not exhaustive, the method is
+were found only in the last of these searches. For version~2 the references~\cite{acmsy,hkr} were
+added and the search of public code repositories was repeated on 9~December 2026, without new
+findings. Such searches are not exhaustive, the method is
 standard, and several automated systems evidently work on such problems, so further independent
 solutions, also for $r\ge 4$, may exist. Of~\cite{armchair} we read the programs and their
 recorded output but did not run them; of~\cite{lumina} we checked the ordering, not the Lean
-proof; \cite{bgv} is quoted from~\cite{yuan}. This note has not been reviewed by a human expert.
+proof; \cite{bgv} is quoted from~\cite{yuan}; of~\cite{acmsy} only the abstract was read, of~\cite{hkr} the abstract and the
+passages that define the problem and the distances. This note has not been reviewed
+by a human expert.
 
 \paragraph{Role of AI.}
 The mathematical content of this note was produced by an AI system: Claude (model Claude Fable~5.2,
@@ -689,8 +720,31 @@ the mathematics is recorded. Correctness of Theorems~\ref{thm:main} and~\ref{thm
 rests on the Lean kernel and on the reader's inspection of the formal statements, not on the
 judgement of the AI system.
 
+Version~2 was prepared by Claude Opus~5.5 (Anthropic) in Claude Code, at the request of the human
+operator, after comments on version~1 by the author of~\cite{yuan} had arrived. The changed
+passages were checked against the sources by a further instance of the model that had not
+written them; its findings and the changes made in response are listed in Section~5 of the audit
+page of the experiment (\texttt{audit.html}).
+
+\paragraph{Versions.}
+Version~1 (8~December 2026) remains available unchanged at the address given on the first page.
+Version~2 (9~December 2026) changes only the following: the date and the footnote on the first
+page; in Section~1 the description of the problem under its other names and the paragraph on
+earlier results (Jiang's formula for the ladders $2\times n$, the contribution of~\cite{yuan}
+beyond Jiang's theorem and Fried's lemma); in Section~\ref{sec:lean} the verification script; in
+this section the description of the searches, of the sources read and of the work on version~2,
+and this paragraph; the acknowledgement; two references, so that the references are numbered
+anew. Statements, proofs and the numbering of theorems, sections and equations are the same as in
+version~1.
+
+\paragraph{Acknowledgement.}
+We thank Jiajun Yuan for comments on version~1, in particular for the remark on Jiang's formula for
+the ladders $2\times n$ and for pointing to the maximum scatter travelling salesman problem.
+
 {\footnotesize
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{acmsy} E.~M.~Arkin, Y.-J.~Chiang, J.~S.~B.~Mitchell, S.~S.~Skiena and T.-C.~Yang, On the
+  maximum scatter traveling salesperson problem, \emph{SIAM J.~Comput.} 29 (1999), 515--544.
 \bibitem{lumina} L.~M.~Ayre, The longest Manhattan path through the $2\times3\times4$ box,
   1~December 2026, in the repository \url{https://github.com/LuminaBench/solved-conjectures},
   directory \texttt{solves/manhattan-box-24}, commit \texttt{940c54db9b}.
@@ -705,6 +759,8 @@ judgement of the AI system.
   (SODA)}, 1999, 337--345.
 \bibitem{fried} S.~Fried, On a conjecture of McNeil, \emph{Math.\ Commun.} 31 (2026), 1--10;
   arXiv:2208.03788 (versions 1 to 3 under the title: The disorder number of a graph).
+\bibitem{hkr} I.~Hoffmann, S.~Kurz and J.~Rambau, The maximum scatter TSP on a regular grid, in:
+  \emph{Operations Research Proceedings 2015}, Springer, 2017, 63--70; arXiv:1512.02054.
 \bibitem{armchair} incrediblecrab (GitHub account), \emph{armchair-mathematics}, directory
   \texttt{results/arxiv-sweeps/kill/28}, commits \texttt{3aa67c94e5} and \texttt{24f479710a},
   1~December 2026, \url{https://github.com/incrediblecrab/armchair-mathematics}.

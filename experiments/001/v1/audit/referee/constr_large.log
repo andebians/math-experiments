@@ -1,0 +1,3 @@
+special boxes: 57 (largest N = 270270), failures: 0 []  [6.5s]
+random boxes (random order of sides, N <= 60000): 400, cases {'k=1,q>=1': 41, 'k>=2': 294, 'k=0': 37, '2xodd': 13, 'k=1,q=0': 15}, failures: 0 []  [9.1s]
+python3 run_constr_large.py 400 60000  15.46s user 0.10s system 99% cpu 15.568 total

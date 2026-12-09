@@ -1,0 +1,4 @@
+sorted boxes, N <= 3000: 30168 boxes, 0 failures
+all side orders, N <= 400: 10232 boxes, 0 failures
+ALL OK
+python3 experiments/review2/ext_of_construction.py 3000 400  150.64s user 0.24s system 99% cpu 2:30.89 total

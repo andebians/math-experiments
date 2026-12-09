@@ -1,0 +1,322 @@
+  8  Query the arXiv API for the metadata of the Yuan preprint
+       https://export.arxiv.org/api/query?id_list=2611.19908
+  9  Query the arXiv API for the metadata of the Fried preprint
+       https://export.arxiv.org/api/query?id_list=2208.03788
+ 10  fetch: https://arxiv.org/abs/2611.19908
+ 11  fetch: https://arxiv.org/abs/2208.03788
+ 12  Download arXiv abstract pages for each version of the Fried preprint
+       https://arxiv.org/abs/2208.03788$v
+ 14  Download and parse the Yuan abstract page; check for newer versions and PDF tools
+       https://arxiv.org/abs/2611.19908
+       https://arxiv.org/abs/2611.19908$v
+ 15  Download Fried preprint versions and convert them to text
+       https://arxiv.org/pdf/2208.03788$v
+ 20  Fetch OEIS entries A179094 and A271771 in text format
+       https://oeis.org/search?q=id:$id&fmt=text
+ 21  Fetch Mathematics Stack Exchange question 315544 and its answers through the public API
+       https://api.stackexchange.com/2.3/questions/315544?site=math&filter=withbody
+       https://api.stackexchange.com/2.3/questions/315544/answers?site=math&filter=withbody&order=desc&sort=votes
+ 22  Fetch MathOverflow question 297861 with answers and comments
+       https://api.stackexchange.com/2.3/questions/297861?site=mathoverflow&filter=withbody
+       https://api.stackexchange.com/2.3/questions/297861/answers?site=mathoverflow&filter=withbody&order=desc&sort=votes
+       https://api.stackexchange.com/2.3/questions/297861/comments?site=mathoverflow&filter=withbody&order=asc&sort=creation
+ 23  Search OEIS for the hypercube, cube and 2x2xn value sequences and for the phrase disorder number
+       https://oeis.org/search
+ 24  Show the OEIS disorder-number entries in detail including the second results page
+       https://oeis.org/search
+ 25  Fetch the MathWorld Disorder Number page and extract relevant lines
+       https://mathworld.wolfram.com/DisorderNumber.html
+ 26  Look up the Bulteau-Giraudo-Vialette paper in dblp
+       https://dblp.org/search/publ/api
+ 27  Inspect the dblp response and query Crossref for the CPM 2021 DOI
+       https://api.crossref.org/works/10.4230/LIPIcs.CPM.2021.11
+ 28  Query DataCite for the two candidate CPM 2021 article DOIs
+       https://api.datacite.org/dois/10.4230/LIPIcs.CPM.2021.$n
+ 29  Fetch OEIS A047838 for the history of the one-dimensional result
+       https://oeis.org/search?q=id:A047838&fmt=text
+ 30  web search: Sela Fried "On a conjecture of McNeil" Mathematical Communications 31 2026
+ 31  web search: "2611.19908" Hamiltonian path grid Manhattan
+ 32  Fetch the Hrcak record for the Fried journal article and print its citation metadata
+       https://hrcak.srce.hr/en/345974
+ 33  Fetch the journal version of Fried's paper and scan it for key terms
+       https://hrcak.srce.hr/file/499419
+ 37  Search GitHub code, issues, pull requests, repositories and commits for the arXiv identifier
+       gh search code "2611.19908" --limit 50 --json repository,path,url 2>
+       gh search issues "2611.19908" --limit 50 --json repository,title,url,createdAt,state 2>
+       gh search repos "2611.19908" --limit 50 --json fullName,description,url,createdAt 2>
+ 38  Inspect the repository metadata, directory listing and commit history for the matching GitHub path
+       gh api repos/LuminaBench/solved-conjectures --jq '{full_name, description, created_at, updated_at, pushed_at, default_branch, stargazers_count, forks_count, open_issues_count, size, homepage, license:
+       gh api "repos/LuminaBench/solved-conjectures/contents/solves/manhattan-box-24" --jq '.[]
+       gh api "repos/LuminaBench/solved-conjectures/commits?path=solves/manhattan-box-24
+ 39  Retrieve the text files of the matching GitHub directory for reading
+       gh api "repos/LuminaBench/solved-conjectures/contents/solves/manhattan-box-24/$f?ref=940c54db9b" -H "Accept: application/vnd.github.raw" > "audit/novelty/dl/luminabench/$f" 2>audit/novelty/dl/luminabe
+ 48  Read the repository catalog and list all entries to look for related ones
+       gh api "repos/LuminaBench/solved-conjectures/contents/README.md" -H "Accept: application/vnd.github.raw" > audit/novelty/dl/luminabench/ROOT_README.md
+       gh api "repos/LuminaBench/solved-conjectures/contents/solves" --paginate --jq '.[].name' > audit/novelty/dl/luminabench/solves_list.txt
+ 49  List all entries, recent commits, branches and issues of the repository
+       gh api "repos/LuminaBench/solved-conjectures/commits?per_page=40" --jq '.[]
+       gh api "repos/LuminaBench/solved-conjectures/branches" --jq '.[].name' 2>
+       gh api "repos/LuminaBench/solved-conjectures/issues?state=all
+ 51  Inspect the second GitHub repository that mentions the arXiv identifier
+       gh api repos/incrediblecrab/armchair-mathematics --jq '{full_name, description, created_at, updated_at, pushed_at, default_branch, stargazers_count, size}' 2>
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/$f" -H "Accept: application/vnd.github.raw" > "audit/novelty/dl/armchair/$f" 2>/dev/null
+ 52  Read the context of the sweep report and list its directory and commit dates
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps" --jq '.[]
+       gh api "repos/incrediblecrab/armchair-mathematics/commits?path=results/arxiv-sweeps/report.md
+ 53  List the directory holding the per-item check scripts of the sweep
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/kill" --jq '.[]
+ 54  List the sweep item directory and search that repository for related terms
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/kill/28" --jq '.[]
+       gh search code "$q" --repo incrediblecrab/armchair-mathematics --limit 30 --json path --jq '.[].path' 2>
+       queries: "kappa" "Manhattan" "Hamiltonian path grid" "2611.19908"
+ 55  Read the related-work note and verdict of the sweep item and its commit dates
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/kill/28/$f" -H "Accept: application/vnd.github.raw" > "audit/novelty/dl/armchair/k28_$f" 2>/dev/null
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/kill/28/round2" --jq '.[]
+       gh api "repos/incrediblecrab/armchair-mathematics/commits?path=results/arxiv-sweeps/kill/28
+ 56  Read the first-round check script description of the sweep item
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/kill/28/round2/$f" -H "Accept: application/vnd.github.raw" > "audit/novelty/dl/armchair/k28_round2_$f" 2>/dev/null
+ 58  Check commit and push timestamps for the second-round files
+       gh api "repos/incrediblecrab/armchair-mathematics/commits?path=results/arxiv-sweeps/kill/28/round2
+       gh api "repos/incrediblecrab/armchair-mathematics/events?per_page=100" --jq '.[]
+ 59  Page through older repository events to find when the relevant commit was pushed
+       gh api "repos/incrediblecrab/armchair-mathematics/events?per_page=100
+       gh api "repos/incrediblecrab/armchair-mathematics/compare/24f479710a...main" --jq '{status, ahead_by, behind_by}' 2>
+ 60  Fetch the sweep summaries and search them for mentions of this problem
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/$f" -H "Accept: application/vnd.github.raw" > "audit/novelty/dl/armchair/sweeps_$f" 2>/dev/null
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/extract/2611.19908v1.md" -H "Accept: application/vnd.github.raw" > audit/novelty/dl/armchair/extract_2611.19908v1.md 2>/
+ 62  List branches and top-level result folders of the second repository
+       gh api "repos/incrediblecrab/armchair-mathematics/branches?per_page=100" --paginate --jq '.[].name' > audit/novelty/web/armchair_branches.txt 2>
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results" --jq '.[].name' 2>
+ 63  Compare the sweep item directory across relevant branches
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/kill/28?ref=$br" --jq '.[]
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/kill/28/round2?ref=$br" --jq '.[]
+ 64  Check whether the named solution-posting repositories exist and list the organisation's repositories
+       gh api "repos/$repo" --jq '{full_name, description, created_at, pushed_at, size, stargazers_count, default_branch, open_issues_count, private}' 2>
+       gh api "orgs/the-omega-institute/repos?per_page=100" --jq '.[]
+       gh api "users/the-omega-institute/repos?per_page=100" --jq '.[]
+ 65  Search issues of the named repositories for the arXiv identifier and the problem description
+       gh search issues "$2" --repo "$1" --limit 20 --json number,title,url,createdAt,state --jq '.[]
+ 66  Sanity-check the issue search on the named repositories with broader terms
+       gh search issues "$2" --repo "$1" --limit 15 --json number,title,url,createdAt,state --jq '.[]
+ 67  Search the large issue tracker with alternative spellings of the identifier and related phrases
+       gh search issues "$2" --repo "$1" --limit 15 --json number,title,url,createdAt,state --jq '.[]
+       queries: "2611.19908v1" "19908v1" "19908" "Jiajun Yuan" "Yuan Hamiltonian" "Yuan Problem" "longest Hamiltonian path grid" "grid graph Hamiltonian path length" "Manhattan box" "Manhattan length" "kappa_r" "McNeil" "Fried disorder"
+ 68  Run code search inside the named repositories for the identifier and key terms
+       gh search code "$2" --repo "$1" --limit 15 --json path,url --jq '.[]
+ 69  Sanity-check code search coverage in the named repositories and list one repository's top level
+       gh search code "$2" --repo "$1" --limit 8 --json path,url --jq '.[]
+       gh api "repos/google-deepmind/formal-papers-2026/contents" --jq '.[]
+ 70  Check the current GitHub API rate limits
+       gh api rate_limit --jq '.resources
+ 71  List the arXiv folder of the formal-papers repository and read its README
+       gh api "repos/google-deepmind/formal-papers-2026/contents/arxiv" --paginate --jq '.[]
+       gh api "repos/google-deepmind/formal-papers-2026/contents/README.md" -H "Accept: application/vnd.github.raw" 2>/dev/null
+ 72  Check for a folder for this arXiv identifier in the formal-papers repository using the full tree
+       gh api "repos/google-deepmind/formal-papers-2026/contents/arxiv/2611.19908" --jq '.[]
+       gh api "repos/google-deepmind/formal-papers-2026/contents" --jq '.[]
+       gh api "repos/google-deepmind/formal-papers-2026/git/trees/$sha" --jq '"truncated=\(.truncated) count=\(.tree
+       gh api "repos/google-deepmind/formal-papers-2026/git/trees/$sha" --jq '.tree[].path' > audit/novelty/web/formal_papers_arxiv_tree.txt 2>
+       gh api "repos/google-deepmind/formal-papers" --jq '{full_name, description, created_at, pushed_at}' 2>
+ 73  Record the November 2026 entries and all issues of the formal-papers repository
+       gh api "repos/google-deepmind/formal-papers-2026/issues?state=all
+ 74  Run paced GitHub code searches for the paper title, author and distinctive phrases
+       gh search code "$1" --limit 30 --json repository,path --jq '.[]
+ 75  Run further paced GitHub code searches with unquoted keyword combinations
+       gh search code "$1" --limit 30 --json repository,path --jq '.[]
+ 76  Test the code search with simpler term pairs
+       gh search code "$1" --limit 30 --json repository,path --jq '.[]
+ 77  Repeat code searches passing each term as a separate argument
+       gh search code "$@" --limit 30 --json repository,path --jq '.[]
+ 78  Repeat the issue searches in the large tracker with separate keyword arguments
+       gh search issues "$@" --repo "$repo" --limit 12 --json number,title,url,createdAt,state --jq '.[]
+ 79  Run global GitHub issue and repository searches for the problem
+       gh search issues "$@" --limit 12 --json repository,number,title,url,createdAt,state --jq '.[]
+       gh search repos $q --limit 10 --json fullName,description,createdAt,pushedAt --jq '.[]
+       queries: "manhattan hamiltonian path grid" "disorder number graph" "maximum hamiltonian path manhattan" "manhattan box lean"
+ 80  web search: "Hamiltonian path" grid "Manhattan" maximum length "higher dimensions" OR "three-dimensional" box "even sides" Yuan 2026 arXiv
+ 81  web search: "disorder number" graph grid hypercube "P_m × P_n" maximum walk ordering vertices
+ 82  web search: "Jiajun Yuan" arXiv 2026 combinatorics Hamiltonian path grid graph McNeil conjecture
+ 83  Search arXiv for other papers by the same author name
+       https://arxiv.org/search/
+ 84  Run arXiv searches for related recent papers on the topic
+       https://arxiv.org/search/
+ 85  Run further arXiv keyword searches on the topic
+       https://arxiv.org/search/
+ 86  Run additional shorter arXiv keyword searches
+       https://arxiv.org/search/
+ 87  Search arXiv submissions since mid-November 2026 for Manhattan in abstracts and Hamiltonian path in titles
+       https://arxiv.org/search/advanced
+ 88  Search recent arXiv submissions for two-term combinations related to the topic
+       https://arxiv.org/search/advanced
+ 89  web search: longest Hamiltonian path lattice points "Manhattan distance" maximum total length n x n x n cube grid ordering all points formula
+ 90  web search: "maximum traveling salesman" OR "max TSP" grid points "rectilinear" OR "Manhattan" exact value "m x n" lattice longest tour formula
+ 91  web search: math.stackexchange OR mathoverflow "longest" path visiting all cells grid "Manhattan distance" maximize sum of distances between consecutive cells permutation
+ 92  Fetch arXiv metadata for two related papers found by the search
+       https://arxiv.org/abs/$id
+ 93  Fetch the Barvinok et al. paper from arXiv and scan it for the central-point device
+       https://arxiv.org/pdf/cs/0204024v2
+ 95  web search: Fekete "Simplicity and hardness of the maximum traveling salesman problem under geometric distances" SODA 1999 pages 337-345
+ 96  web search: de Moura Ullrich "The Lean 4 Theorem Prover and Programming Language" CADE 28 LNCS 12699 pages 625-635
+ 97  web search: "The Lean mathematical library" mathlib Community CPP 2020 pages 367-381 Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+ 98  Verify bibliographic metadata of four references through Crossref
+       https://api.crossref.org/works/$doi
+ 99  Look up the bibliographic record of the Fekete SODA 1999 paper
+       https://api.crossref.org/works
+       https://api.semanticscholar.org/graph/v1/paper/search
+100  Fetch a copy of the Fekete SODA 1999 paper and check page numbers and method
+       https://www.ibr.cs.tu-bs.de/courses/ws2223/ag/papers/Ch8/1999-Simplicity_and_Hardness_of_the_Maximum_Traveling_Salesman_Problem_under_Geometric_Distances.pdf
+103  Verify the Chao-Liang 1992 reference on extreme total variations through Crossref
+       https://api.crossref.org/works
+104  Verify the Chao-Liang 1992 reference on extreme total variations through Crossref
+       https://api.crossref.org/works
+106  Search Math StackExchange and MathOverflow through the public API for related questions
+       https://api.stackexchange.com/2.3/search/advanced
+       queries: "Hamiltonian path Manhattan maximum grid" "longest path Manhattan distance grid all points" "anti-Gray code" "maximum sum of distances between consecutive points permutation grid" "maximum traveling salesman grid Manhattan" "longest Hamiltonian path hypercube Hamming distance" "disorder number graph" "maximize total Manhattan distance ordering lattice points"
+107  Run a second batch of shorter Stack Exchange API searches on both sites
+       https://api.stackexchange.com/2.3/search/advanced
+       queries: "Manhattan Hamiltonian" "longest Hamiltonian path grid" "maximum Hamiltonian path" "longest path Manhattan" "Manhattan distance permutation maximum sum" "maximum TSP" "maximum traveling salesman" "longest tour grid" "Hamming distance consecutive maximum sum permutation" "2611.19908" "taxicab longest path lattice" "consecutive Manhattan distance maximize ordering"
+108  Fetch the MSE question on maximum TSP on the integer line with its answers
+       https://api.stackexchange.com/2.3/questions/5111550
+       https://api.stackexchange.com/2.3/questions/5111550/answers
+109  Look up the key papers in OpenAlex to obtain their identifiers and citation counts
+       https://api.openalex.org/works
+110  List works that cite Fried, Bulteau-Giraudo-Vialette and Yuan according to OpenAlex
+       https://api.openalex.org/works
+111  Run OpenAlex keyword searches for related literature
+       https://api.openalex.org/works
+       queries: "maximum length Hamiltonian path grid Manhattan" "longest Hamiltonian path Manhattan distance box" "disorder number of a graph" "maximum traveling salesman grid Manhattan exact" "anti-Gray code maximum Hamming distance consecutive" "maximum weight Hamiltonian path hypercube Hamming" "maximum total variation arrangement grid permutation two dimensions"
+112  Search Zenodo records for the paper identifier and related keyword combinations
+       https://zenodo.org/api/records
+       queries: "\"2611.19908\"" "Manhattan AND Hamiltonian AND grid AND maximum" "\"Hamiltonian path\" AND Manhattan AND box" "\"disorder number\" AND graph" "Yuan AND Hamiltonian AND \"grid graph\" AND maximum" "\"maximum traveling salesman\" AND grid AND Manhattan" "\"longest Hamiltonian path\" AND Manhattan"
+113  Sanity-check the Zenodo search with broader queries
+       https://zenodo.org/api/records
+       queries: "Hamiltonian AND grid AND Lean" "Manhattan AND Hamiltonian" "\"Hamiltonian path\" AND \"Manhattan\""
+114  Re-check the two GitHub repositories for newer commits and read the API rate limits
+       gh api rate_limit --jq '.resources
+       gh api "repos/LuminaBench/solved-conjectures/commits?per_page=8" --jq '.[]
+       gh api repos/LuminaBench/solved-conjectures --jq '{pushed_at, updated_at, created_at, default_branch, stargazers_count, open_issues_count, size}'
+       gh api "repos/incrediblecrab/armchair-mathematics/commits?per_page=8" --jq '.[]
+       gh api repos/incrediblecrab/armchair-mathematics --jq '{pushed_at, updated_at, created_at, default_branch, stargazers_count, open_issues_count, size}'
+115  List the branches of the armchair-mathematics repository and look for topic-related names
+       gh api "repos/incrediblecrab/armchair-mathematics/branches?per_page=100" --paginate --jq '.[]
+116  List the commits that touch the two relevant folders with author and committer dates
+       gh api "repos/incrediblecrab/armchair-mathematics/commits?sha=$br
+       gh api "repos/incrediblecrab/armchair-mathematics/commits?sha=main
+       gh api "repos/LuminaBench/solved-conjectures/commits?path=solves/manhattan-box-24
+117  Show which files about item 28 each of the two commits added
+       gh api "repos/incrediblecrab/armchair-mathematics/commits/$sha?per_page=300
+118  List public repositories of the two repository owners and of the lefttosolve2 account
+       gh api "users/incrediblecrab/repos?per_page=100
+       gh api "users/LuminaBench/repos?per_page=100
+       gh api "users/lefttosolve2/repos?per_page=100
+119  Inspect the structure of the open-math-agents registry repository and look for related paths
+       gh api repos/lefttosolve2/open-math-agents --jq '{created_at, pushed_at, default_branch, size, stargazers_count, open_issues_count, description, homepage}'
+       gh api "repos/lefttosolve2/open-math-agents/git/trees/HEAD?recursive=1" --jq '[.truncated, (.tree
+       gh api "repos/lefttosolve2/open-math-agents/git/trees/HEAD?recursive=1" --jq '.tree[].path' > audit/novelty/web/lefttosolve_tree.txt
+122  Fetch the full non-recursive listings of the proofs and reductions folders and grep for relevant identifiers
+       gh api "repos/lefttosolve2/open-math-agents/git/trees/HEAD" --jq '.tree[]
+       gh api "repos/lefttosolve2/open-math-agents/git/trees/$sha" --jq '[.truncated, (.tree
+       gh api "repos/lefttosolve2/open-math-agents/git/trees/$sha" --jq '.tree[].path' > "audit/novelty/web/lefttosolve_${d}_tree.txt"
+123  List the statements folder of the registry and grep for relevant identifiers
+       gh api "repos/lefttosolve2/open-math-agents/git/trees/$sha?recursive=1" --jq '[.truncated, (.tree
+       gh api "repos/lefttosolve2/open-math-agents/git/trees/$sha?recursive=1" --jq '.tree[].path' > "audit/novelty/web/lefttosolve_${d}_tree.txt"
+124  Download the two OEIS-related Lean statement and proof files from the registry and show the first statement
+       gh api "repos/lefttosolve2/open-math-agents/contents/$f" --jq '.content'
+125  Retry the three failed downloads slowly
+       gh api "repos/lefttosolve2/open-math-agents/contents/$f" --jq '.content' 2>/dev/null
+131  Get commit dates for the two OEIS-related files in the registry
+       gh api "repos/lefttosolve2/open-math-agents/commits?path=$f
+132  Search issues and pull requests of the registry repository for the relevant identifiers
+       gh search issues "$q" --repo lefttosolve2/open-math-agents --include-prs --limit 10 --json number,title,state,createdAt,url,isPullRequest --jq '.[]
+       queries: "2611.19908" "oeis-a354529" "oeis-a358035" "A179094" "A271771" "A354528"
+133  Run keyword searches over issues and pull requests of the registry repository
+       gh search issues "$@" --repo lefttosolve2/open-math-agents --include-prs --limit 12 --json number,title,state,createdAt,url,isPullRequest --jq '.[]
+134  Search GitHub repositories for other collections of AI solutions to open problems from arXiv papers
+       gh search repos "$@" --limit 15 --sort updated --json fullName,description,createdAt,pushedAt,stargazersCount --jq '.[]
+135  Collect a list of candidate repositories that post AI-generated solutions to open conjectures
+       gh search repos "$@" --limit 60 --json fullName,description,createdAt,pushedAt,stargazersCount --jq '.[]
+136  Fetch file trees of candidate solved-conjectures repositories and grep path names for topic words
+       gh api "repos/$r/git/trees/HEAD?recursive=1" --jq '[(.truncated
+       gh api "repos/$r/git/trees/HEAD?recursive=1" --jq '.tree[].path' > "$f" 2>/dev/null
+140  Download the catalog files of the largest solved-conjectures repository and grep for the topic
+       gh api "repos/1337isnot1337/solved-conjectures/contents/$f" --jq '.content' 2>/dev/null
+141  Run GitHub code searches for content strings a solution of this problem would likely contain
+       gh search code "$@" --limit 20 --json repository,path --jq '.[]
+142  Fetch the arXiv abstract page for 2604.21029 and print its metadata
+       https://arxiv.org/abs/2604.21029
+143  Check the catalogue file that matched the code search for a related entry
+       gh api "repos/eliottcassidy2000/math/contents/05-knowledge/results/two_hundred_switches_20261203/CATALOGUE.md" --jq '.content' 2>/dev/null
+145  web search: "upper traceable number" graph hypercube OR grid OR "Cartesian product"
+146  web search: "upper Hamiltonian number" graph hypercube OR grid OR mesh OR "product of paths"
+147  Download the arXiv paper on the radio number of grid graphs and convert it to text
+       https://arxiv.org/abs/1401.6583
+       https://arxiv.org/pdf/1401.6583
+152  Look up the radio-number paper and the upper traceable number paper in OpenAlex
+       https://api.openalex.org/works
+153  List works citing the two papers and run OpenAlex searches on the upper traceable number and radio number of grids
+       https://api.openalex.org/works
+       queries: "upper traceable number" "upper Hamiltonian number" "radio number three-dimensional grid" "radio number Cartesian product of paths" "radio number hypercube" "radio number mesh multidimensional grid" "radio number Cartesian product of two trees"
+154  Download the paper on radio labelings of Cartesian products and look up the record of the second upper traceable number paper
+       https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=1399
+       https://dml.cz/handle/10338.dmlcz/140628
+160  web search: "radio number" OR "upper traceable number" "three-dimensional" OR "3-dimensional" OR "n-dimensional" grid OR mesh "Cartesian product of paths"
+161  web search: "upper traceable number" OR "upper Hamiltonian number" "grid" OR "mesh" OR "torus" exact value Cartesian product paths
+162  Download the arXiv paper on radio labelings of products of square meshes and stars and convert it to text
+       https://arxiv.org/abs/2406.19698
+       https://arxiv.org/pdf/2406.19698
+164  Download the thesis surveying radio labelings of grid graphs and search it for higher-dimensional statements
+       https://www.calstatela.edu/sites/default/files/chyau_calstatela_0962n_12439.pdf
+166  Download the two 2008 papers on upper traceable numbers from the Czech Digital Mathematics Library
+       https://dml.cz/handle/10338.dmlcz/128257
+       https://dml.cz/bitstream/handle/10338.dmlcz/140628/MathBohem_133-2008-4_6.pdf
+171  Search arXiv for upper traceable number, upper Hamiltonian number and radio number papers
+       https://arxiv.org/search/
+       queries: '"upper traceable number"' '"upper Hamiltonian number"' '"traceable number" grid' '"radio number" "three-dimensional"' '"radio number" grid' '"radio number" hypercube' '"radio number" "Cartesian product" paths' '"Hamiltonian spectrum"'
+172  Download the paper on the radio number of products of two trees and grep for grid and higher-dimensional statements
+       https://arxiv.org/abs/2202.13983
+       https://arxiv.org/pdf/2202.13983
+173  Query the Semantic Scholar citation graph for works citing the key papers
+       https://api.semanticscholar.org/graph/v1/paper/$id/citations?fields=title,year,externalIds,authors&limit=200
+174  Retry the Semantic Scholar citation queries with longer pauses
+       https://api.semanticscholar.org/graph/v1/paper/$id/citations?fields=title,year,externalIds,authors&limit=200
+175  Check Crossref and zbMATH Open for the abstract of the 1992 paper on extreme total variations
+       https://api.zbmath.org/v1/document/_search
+176  Try to read the abstract of the 1992 paper from the publisher page via its DOI
+       https://doi.org/10.1016/S0195-6698(05
+177  fetch: https://www.sciencedirect.com/science/article/pii/S0195669805800113
+178  Quote the OEIS entry on the organization number and fetch the linked note
+       https://oeis.org/A047838/a047838.txt
+180  web search: "anti-Gray" OR "antigray" code "Manhattan" OR "Lee metric" OR "mixed radix" maximum total distance consecutive codewords ordering
+181  web search: "upper traceable number" OR "maximum Hamiltonian path" "Cartesian product of paths" OR "multidimensional grid" OR "d-dimensional grid" Manhattan distance exact formula
+183  Download the preprint on upper Hamiltonian numbers and search it for hypercube, grid or product results
+       https://kam.mff.cuni.cz/kamserie/clanky/2005/s726.pdf
+184  web search: radio number OR "radio labeling" "three-dimensional mesh" OR "3D mesh" OR "three dimensional grid" OR "product of three paths" OR "multi-dimensional mesh" graph
+185  web search: Jiang "radio number of grid graphs" conjecture "n-dimensional grid" upper traceable number proved OR disproved OR "higher dimensions"
+186  Search the OEIS for organization number, upper traceable number and related phrases
+       https://oeis.org/search
+187  Check Crossref for a journal version of the grid radio number paper and verify bibliographic data of the product-labeling papers
+       https://api.crossref.org/works
+       https://api.crossref.org/works/$doi
+188  Run OpenAlex full-text phrase searches for the upper traceable number and related terms
+       https://api.openalex.org/works
+189  Search GitHub code and issues for the upper traceable number terminology and the grid radio number paper
+       gh search code "$@" --limit 15 --json repository,path --jq '.[]
+       gh search issues "upper traceable number" --include-prs --limit 10 --json repository,number,title,createdAt,url --jq '.[]
+198  Run a final batch of arXiv all-fields searches sorted by announcement date
+       https://arxiv.org/search/
+       queries: '"Hamiltonian path" AND box AND Manhattan' '"Hamiltonian path" AND "multidimensional" AND grid AND maximum' 'Manhattan AND ordering AND lattice AND "total length" AND maximum' '"2611.19908"' 'Yuan AND "open problem" AND Hamiltonian AND grid AND Manhattan' '"maximum length" AND "Hamiltonian path" AND grid' '"traveling salesman" AND maximum AND "Manhattan" AND grid AND exact'
+199  Re-check the current arXiv version of the starting-point preprint and retry its citation lookup
+       https://arxiv.org/abs/2611.19908$v
+       https://api.semanticscholar.org/graph/v1/paper/arXiv:2611.19908/citations?fields=title,year,externalIds,authors&limit=100
+224  Final same-day recheck of the two GitHub repositories (read-only)
+       gh api "repos/LuminaBench/solved-conjectures/contents/solves" --jq '.[].name' 2>
+       gh api "repos/LuminaBench/solved-conjectures/commits?per_page=3" --jq '.[]
+       gh api "repos/incrediblecrab/armchair-mathematics/commits?path=results/arxiv-sweeps/kill/28
+       gh api "repos/incrediblecrab/armchair-mathematics/commits?per_page=3" --jq '.[]
+225  List the sweep entry directory and search code for the preprint id
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/kill/28" --jq '.[]
+       gh api "repos/incrediblecrab/armchair-mathematics/contents/results/arxiv-sweeps/kill/28/round2" --jq '.[]
+       gh search code "2611.19908" --repo incrediblecrab/armchair-mathematics --limit 30 --json path --jq '.[].path' 2>
+       gh search code "2611.19908" --limit 50 --json repository,path --jq '.[]
+232  Retry once the citation lookup for the starting preprint
+       https://api.semanticscholar.org/graph/v1/paper/arXiv:2611.19908/citations?fields=title,year,externalIds&limit=50

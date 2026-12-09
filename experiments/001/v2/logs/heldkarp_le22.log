@@ -1,0 +1,46 @@
+== Held-Karp (exact DP on raw L1 distances) vs closed formula, all sorted boxes with N <= 22 ==
+         2 N= 2 k=1 S=   2 M=   1 pred=   1 cost=1 OK
+         3 N= 3 k=0 S=   4 M=   3 pred=   3 cost=1 OK
+         4 N= 4 k=1 S=   8 M=   7 pred=   7 cost=1 OK
+       2x2 N= 4 k=2 S=   8 M=   5 pred=   5 cost=3 OK
+         5 N= 5 k=0 S=  12 M=  11 pred=  11 cost=1 OK
+         6 N= 6 k=1 S=  18 M=  17 pred=  17 cost=1 OK
+       2x3 N= 6 k=1 S=  14 M=  12 pred=  12 cost=2 OK
+         7 N= 7 k=0 S=  24 M=  23 pred=  23 cost=1 OK
+         8 N= 8 k=1 S=  32 M=  31 pred=  31 cost=1 OK
+       2x4 N= 8 k=2 S=  24 M=  21 pred=  21 cost=3 OK
+     2x2x2 N= 8 k=3 S=  24 M=  18 pred=  18 cost=6 OK
+         9 N= 9 k=0 S=  40 M=  39 pred=  39 cost=1 OK
+       3x3 N= 9 k=0 S=  24 M=  23 pred=  23 cost=1 OK
+        10 N=10 k=1 S=  50 M=  49 pred=  49 cost=1 OK
+       2x5 N=10 k=1 S=  34 M=  32 pred=  32 cost=2 OK
+        11 N=11 k=0 S=  60 M=  59 pred=  59 cost=1 OK
+        12 N=12 k=1 S=  72 M=  71 pred=  71 cost=1 OK
+       2x6 N=12 k=2 S=  48 M=  45 pred=  45 cost=3 OK
+       3x4 N=12 k=1 S=  40 M=  39 pred=  39 cost=1 OK
+     2x2x3 N=12 k=2 S=  40 M=  37 pred=  37 cost=3 OK
+        13 N=13 k=0 S=  84 M=  83 pred=  83 cost=1 OK
+        14 N=14 k=1 S=  98 M=  97 pred=  97 cost=1 OK
+       2x7 N=14 k=1 S=  62 M=  60 pred=  60 cost=2 OK
+        15 N=15 k=0 S= 112 M= 111 pred= 111 cost=1 OK
+       3x5 N=15 k=0 S=  56 M=  55 pred=  55 cost=1 OK
+        16 N=16 k=1 S= 128 M= 127 pred= 127 cost=1 OK
+       2x8 N=16 k=2 S=  80 M=  77 pred=  77 cost=3 OK
+       4x4 N=16 k=2 S=  64 M=  61 pred=  61 cost=3 OK
+     2x2x4 N=16 k=3 S=  64 M=  58 pred=  58 cost=6 OK
+   2x2x2x2 N=16 k=4 S=  64 M=  53 pred=  53 cost=11 OK
+        17 N=17 k=0 S= 144 M= 143 pred= 143 cost=1 OK
+        18 N=18 k=1 S= 162 M= 161 pred= 161 cost=1 OK
+       2x9 N=18 k=1 S=  98 M=  96 pred=  96 cost=2 OK
+       3x6 N=18 k=1 S=  78 M=  77 pred=  77 cost=1 OK
+     2x3x3 N=18 k=1 S=  66 M=  65 pred=  65 cost=1 OK
+        19 N=19 k=0 S= 180 M= 179 pred= 179 cost=1 OK
+        20 N=20 k=1 S= 200 M= 199 pred= 199 cost=1 OK
+      2x10 N=20 k=2 S= 120 M= 117 pred= 117 cost=3 OK
+       4x5 N=20 k=1 S=  88 M=  87 pred=  87 cost=1 OK
+     2x2x5 N=20 k=2 S=  88 M=  85 pred=  85 cost=3 OK
+        21 N=21 k=0 S= 220 M= 219 pred= 219 cost=1 OK
+       3x7 N=21 k=0 S= 100 M=  99 pred=  99 cost=1 OK
+        22 N=22 k=1 S= 242 M= 241 pred= 241 cost=1 OK
+      2x11 N=22 k=1 S= 142 M= 140 pred= 140 cost=2 OK
+boxes 44 mismatches 0

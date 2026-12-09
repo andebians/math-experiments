@@ -1,0 +1,15 @@
+Lemma 'Representatives': checked 133 odd boxes B (q = 0..5): all statements hold.
+   for q = 1 the closing property of R* fails in 4 of the q=1 cases (as the lemma only claims it for q >= 2)
+   the closing property would FAIL for R (instead of R*) e.g. for: [(3, 3, 3), (3, 3, 5), (3, 3, 7), (3, 3, 9), (3, 5, 3)] (96 cases) -> R* is really needed
+Lemma 'Class path': 12540 instances with the hypotheses satisfied (boxes with k >= 1, N <= 400): all statements hold.
+   instances with a = 1, L1, L2 non-empty and the additional assumption violated: 1590; in 1590 of them G is not an opp-chain (e.g. [(2, 2, 2, 2, 2, 2, 2, 3), (2, 2, 2, 2, 2, 2, 2, 3), (2, 2, 2, 2, 2, 2, 2, 3), (2, 2, 2, 2, 2, 2, 2, 3)])
+   a=1 box 2x3: G(R*,-R*,0) opp-chain: False ; G(R,-R,0) opp-chain: False
+   a=1 box 2x5: G(R*,-R*,0) opp-chain: False ; G(R,-R,0) opp-chain: False
+   a=1 box 2x3x3: G(R*,-R*,0) opp-chain: True ; G(R,-R,0) opp-chain: True
+   a=1 box 2x3x5: G(R*,-R*,0) opp-chain: True ; G(R,-R,0) opp-chain: True
+   a=1 box 2x3x3x3: G(R*,-R*,0) opp-chain: True ; G(R,-R,0) opp-chain: False
+   a=1 box 2x5x3x3: G(R*,-R*,0) opp-chain: True ; G(R,-R,0) opp-chain: False
+   a=1 box 2x3x3x3x3: G(R*,-R*,0) opp-chain: True ; G(R,-R,0) opp-chain: True
+Proof of Prop. 'lower', case k >= 2: claims on T_j (vertex set, start, end t_j, delta_j, t_0, T_0 opp-chain) hold for all 2065 sorted boxes with k >= 2, N <= 700.
+Constructed orderings satisfy the conditions of Theorem 'ext' ((E1)-(E4), resp. (b), (c)) for all 5906 boxes tested.
+python3 check_lemmas.py  10.23s user 0.29s system 98% cpu 10.673 total

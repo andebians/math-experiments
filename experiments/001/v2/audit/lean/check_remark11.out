@@ -1,0 +1,8 @@
+note sha256: e64da5e5e5519c79af00b93bdc48da0e6e17d346d1f620d8d3cb0198508c2ff5
+box 2x4: S - c = 21
+(11,23,12,24,13,21,14,22): length 20 (note: 20); violated conditions: [1] (note: only E1); losses [0, 0, 0, 1, 0, 0, 0]  OK
+(12,13,11,14,21,24,22,23): length 16 (note: 16); violated conditions: [2] (note: only E2); losses [1, 1, 1, 0, 1, 1, 1]  OK
+(12,11,23,24,13,14,21,22): length 13 (note: 13); violated conditions: [3] (note: only E3); losses [2, 0, 2, 1, 2, 0, 2]  OK
+(23,12,24,11,21,14,22,13): length 19 (note: 19); violated conditions: [4] (note: only E4); losses [0, 0, 0, 3, 0, 0, 0]  OK
+(23,12,24,11,14,21,13,22): length 21 = M: True; (E1)-(E4): [True, True, True, True]; losses [0, 0, 0, 1, 0, 0, 0]  OK
+4 counterexamples and 1 optimal ordering found in the remark; all OK

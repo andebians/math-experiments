@@ -1,0 +1,8 @@
+identities of Section 2, sum|2x-n-1| = floor(n^2/2) (n <= 2000), (eq:rules), (eq:pairs), d(t,nu_j t) = w(t)-|x_j(t)|: OK
+sorted boxes with N <= 27: 59 dimensions: [1, 2, 3, 4] (note: 59 claimed, dims 1..4)
+sorted boxes with N <= 3000: 30168 (note: 30,168)
+ordered boxes with N <= 400: 10232 (note: 10,232)
+ordered boxes with N <= 9: 15  sorted boxes with N <= 9: 13 (note: 'the 15 boxes with N <= 9')
+sorted boxes with N <= 20: 40  ordered: 60 (note: 'for 37 boxes with N <= 20')
+   of these: r=1: 19, r=2: 15, r=3: 5, r=4: 1; 2 x odd: 4; k=0: 11
+3-dimensional sorted boxes with N <= 20: [(2, 2, 2), (2, 2, 3), (2, 2, 4), (2, 2, 5), (2, 3, 3)]

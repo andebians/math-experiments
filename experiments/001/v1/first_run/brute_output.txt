@@ -1,0 +1,72 @@
+Lemma 4.1 (all pairs) and S = 2*sum(w): OK on 18 boxes
+6.3 (3)/(4) [coordinate reading] <=> 'inside a block: loss 0; between blocks: loss exactly 1': OK on all pairs of 16 boxes
+condition (2) 'changes = 2^(k-1)-1  <=>  every class contiguous': OK on 2x2, 2x4, 4x2, 2x2x2
+ENUM 2        N= 2 k=1 S=  2 M=  1 S-M=1 c_claimed=1 | optimal=2 sat=2 both=2 | OK  6.3 sets equal  [0.0s]
+ENUM 3        N= 3 k=0 S=  4 M=  3 S-M=1 c_claimed=1 | optimal=4 sat=4 both=4 | OK  6.3 sets equal  [0.0s]
+ENUM 4        N= 4 k=1 S=  8 M=  7 S-M=1 c_claimed=1 | optimal=2 sat=2 both=2 | OK  6.3 sets equal  [0.0s]
+ENUM 5        N= 5 k=0 S= 12 M= 11 S-M=1 c_claimed=1 | optimal=8 sat=8 both=8 | OK  6.3 sets equal  [0.0s]
+ENUM 6        N= 6 k=1 S= 18 M= 17 S-M=1 c_claimed=1 | optimal=8 sat=8 both=8 | OK  6.3 sets equal  [0.0s]
+ENUM 7        N= 7 k=0 S= 24 M= 23 S-M=1 c_claimed=1 | optimal=48 sat=48 both=48 | OK  6.3 sets equal  [0.0s]
+ENUM 8        N= 8 k=1 S= 32 M= 31 S-M=1 c_claimed=1 | optimal=72 sat=72 both=72 | OK  6.3 sets equal  [0.0s]
+ENUM 9        N= 9 k=0 S= 40 M= 39 S-M=1 c_claimed=1 | optimal=576 sat=576 both=576 | OK  6.3 sets equal  [0.1s]
+ENUM 2x2      N= 4 k=2 S=  8 M=  5 S-M=3 c_claimed=3 | optimal=8 sat=8 both=8 | OK  6.3 sets equal  [0.0s]
+ENUM 2x3      N= 6 k=1 S= 14 M= 12 S-M=2 c_claimed=2 | optimal=8 sat=0 both=0 | OK  6.3 n/a (2 x odd); orderings with cost k+2^(k-1)-1: 0  [0.0s]
+     referee's characterisation for 2 x odd (loss-free, endpoint depths 0 and 1): sat=8 both=8 optimal=8 -> sets equal
+ENUM 3x2      N= 6 k=1 S= 14 M= 12 S-M=2 c_claimed=2 | optimal=8 sat=0 both=0 | OK  6.3 n/a (2 x odd); orderings with cost k+2^(k-1)-1: 0  [0.0s]
+     referee's characterisation for 2 x odd (loss-free, endpoint depths 0 and 1): sat=8 both=8 optimal=8 -> sets equal
+ENUM 2x4      N= 8 k=2 S= 24 M= 21 S-M=3 c_claimed=3 | optimal=28 sat=28 both=28 | OK  6.3 sets equal  [0.0s]
+ENUM 4x2      N= 8 k=2 S= 24 M= 21 S-M=3 c_claimed=3 | optimal=28 sat=28 both=28 | OK  6.3 sets equal  [0.0s]
+ENUM 3x3      N= 9 k=0 S= 24 M= 23 S-M=1 c_claimed=1 | optimal=464 sat=464 both=464 | OK  6.3 sets equal  [0.1s]
+ENUM 2x2x2    N= 8 k=3 S= 24 M= 18 S-M=6 c_claimed=6 | optimal=48 sat=48 both=48 | OK  6.3 sets equal  [0.0s]
+ENUM 2x5      N=10 k=1 S= 34 M= 32 S-M=2 c_claimed=2 | optimal=64 sat=0 both=0 | OK  6.3 n/a (2 x odd); orderings with cost k+2^(k-1)-1: 0  [4.6s]
+     referee's characterisation for 2 x odd (loss-free, endpoint depths 0 and 1): sat=64 both=64 optimal=64 -> sets equal
+DP   2        N= 2 k=1 S=  2 M=  1 S-M=1 c_claimed=1 | optimal=2 sat=2 len(sat) in [1,1] | OK  6.3 sets equal  [0.0s]
+DP   3        N= 3 k=0 S=  4 M=  3 S-M=1 c_claimed=1 | optimal=4 sat=4 len(sat) in [3,3] | OK  6.3 sets equal  [0.0s]
+DP   4        N= 4 k=1 S=  8 M=  7 S-M=1 c_claimed=1 | optimal=2 sat=2 len(sat) in [7,7] | OK  6.3 sets equal  [0.0s]
+DP   5        N= 5 k=0 S= 12 M= 11 S-M=1 c_claimed=1 | optimal=8 sat=8 len(sat) in [11,11] | OK  6.3 sets equal  [0.0s]
+DP   6        N= 6 k=1 S= 18 M= 17 S-M=1 c_claimed=1 | optimal=8 sat=8 len(sat) in [17,17] | OK  6.3 sets equal  [0.0s]
+DP   7        N= 7 k=0 S= 24 M= 23 S-M=1 c_claimed=1 | optimal=48 sat=48 len(sat) in [23,23] | OK  6.3 sets equal  [0.0s]
+DP   8        N= 8 k=1 S= 32 M= 31 S-M=1 c_claimed=1 | optimal=72 sat=72 len(sat) in [31,31] | OK  6.3 sets equal  [0.0s]
+DP   2x2      N= 4 k=2 S=  8 M=  5 S-M=3 c_claimed=3 | optimal=8 sat=8 len(sat) in [5,5] | OK  6.3 sets equal  [0.0s]
+DP   2x3      N= 6 k=1 S= 14 M= 12 S-M=2 c_claimed=2 | optimal=8 sat=0 len(sat) in [None,None] | OK  6.3 n/a (2 x odd); orderings with cost k+2^(k-1)-1: 0  [0.0s]
+     referee's characterisation for 2 x odd (loss-free, endpoint depths 0 and 1): sat=8 len in [12,12] optimal=8 -> sets equal
+DP   3x2      N= 6 k=1 S= 14 M= 12 S-M=2 c_claimed=2 | optimal=8 sat=0 len(sat) in [None,None] | OK  6.3 n/a (2 x odd); orderings with cost k+2^(k-1)-1: 0  [0.0s]
+     referee's characterisation for 2 x odd (loss-free, endpoint depths 0 and 1): sat=8 len in [12,12] optimal=8 -> sets equal
+DP   2x4      N= 8 k=2 S= 24 M= 21 S-M=3 c_claimed=3 | optimal=28 sat=28 len(sat) in [21,21] | OK  6.3 sets equal  [0.0s]
+DP   4x2      N= 8 k=2 S= 24 M= 21 S-M=3 c_claimed=3 | optimal=28 sat=28 len(sat) in [21,21] | OK  6.3 sets equal  [0.0s]
+DP   2x2x2    N= 8 k=3 S= 24 M= 18 S-M=6 c_claimed=6 | optimal=48 sat=48 len(sat) in [18,18] | OK  6.3 sets equal  [0.0s]
+DP   10       N=10 k=1 S= 50 M= 49 S-M=1 c_claimed=1 | optimal=1152 sat=1152 len(sat) in [49,49] | OK  6.3 sets equal  [0.0s]
+DP   12       N=12 k=1 S= 72 M= 71 S-M=1 c_claimed=1 | optimal=28800 sat=28800 len(sat) in [71,71] | OK  6.3 sets equal  [0.0s]
+DP   2x6      N=12 k=2 S= 48 M= 45 S-M=3 c_claimed=3 | optimal=896 sat=896 len(sat) in [45,45] | OK  6.3 sets equal  [0.0s]
+DP   6x2      N=12 k=2 S= 48 M= 45 S-M=3 c_claimed=3 | optimal=896 sat=896 len(sat) in [45,45] | OK  6.3 sets equal  [0.0s]
+DP   3x4      N=12 k=1 S= 40 M= 39 S-M=1 c_claimed=1 | optimal=512 sat=512 len(sat) in [39,39] | OK  6.3 sets equal  [0.0s]
+DP   4x3      N=12 k=1 S= 40 M= 39 S-M=1 c_claimed=1 | optimal=512 sat=512 len(sat) in [39,39] | OK  6.3 sets equal  [0.0s]
+DP   2x2x3    N=12 k=2 S= 40 M= 37 S-M=3 c_claimed=3 | optimal=16 sat=16 len(sat) in [37,37] | OK  6.3 sets equal  [0.0s]
+DP   2x3x2    N=12 k=2 S= 40 M= 37 S-M=3 c_claimed=3 | optimal=16 sat=16 len(sat) in [37,37] | OK  6.3 sets equal  [0.0s]
+DP   3x2x2    N=12 k=2 S= 40 M= 37 S-M=3 c_claimed=3 | optimal=16 sat=16 len(sat) in [37,37] | OK  6.3 sets equal  [0.0s]
+DP   2x7      N=14 k=1 S= 62 M= 60 S-M=2 c_claimed=2 | optimal=3456 sat=0 len(sat) in [None,None] | OK  6.3 n/a (2 x odd); orderings with cost k+2^(k-1)-1: 0  [0.1s]
+     referee's characterisation for 2 x odd (loss-free, endpoint depths 0 and 1): sat=3456 len in [60,60] optimal=3456 -> sets equal
+DP   3x5      N=15 k=0 S= 56 M= 55 S-M=1 c_claimed=1 | optimal=2157056 sat=2157056 len(sat) in [55,55] | OK  6.3 sets equal  [0.5s]
+DP   4x4      N=16 k=2 S= 64 M= 61 S-M=3 c_claimed=3 | optimal=124416 sat=124416 len(sat) in [61,61] | OK  6.3 sets equal  [0.5s]
+DP   2x8      N=16 k=2 S= 80 M= 77 S-M=3 c_claimed=3 | optimal=119232 sat=119232 len(sat) in [77,77] | OK  6.3 sets equal  [0.4s]
+DP   2x2x4    N=16 k=3 S= 64 M= 58 S-M=6 c_claimed=6 | optimal=2368 sat=2368 len(sat) in [58,58] | OK  6.3 sets equal  [0.5s]
+DP   2x4x2    N=16 k=3 S= 64 M= 58 S-M=6 c_claimed=6 | optimal=2368 sat=2368 len(sat) in [58,58] | OK  6.3 sets equal  [0.5s]
+DP   2x2x2x2  N=16 k=4 S= 64 M= 53 S-M=11 c_claimed=11 | optimal=2304 sat=2304 len(sat) in [53,53] | OK  6.3 sets equal  [1.2s]
+DP   2x3x3    N=18 k=1 S= 66 M= 65 S-M=1 c_claimed=1 | optimal=35104 sat=35104 len(sat) in [65,65] | OK  6.3 sets equal  [1.8s]
+DP   2x9      N=18 k=1 S= 98 M= 96 S-M=2 c_claimed=2 | optimal=663552 sat=0 len(sat) in [None,None] | OK  6.3 n/a (2 x odd); orderings with cost k+2^(k-1)-1: 0  [1.6s]
+     referee's characterisation for 2 x odd (loss-free, endpoint depths 0 and 1): sat=663552 len in [96,96] optimal=663552 -> sets equal
+DP   3x6      N=18 k=1 S= 78 M= 77 S-M=1 c_claimed=1 | optimal=10450944 sat=10450944 len(sat) in [77,77] | OK  6.3 sets equal  [2.0s]
+DP   2x2x5    N=20 k=2 S= 88 M= 85 S-M=3 c_claimed=3 | optimal=4096 sat=4096 len(sat) in [85,85] | OK  6.3 sets equal  [7.8s]
+DP   4x5      N=20 k=1 S= 88 M= 87 S-M=1 c_claimed=1 | optimal=21233664 sat=21233664 len(sat) in [87,87] | OK  6.3 sets equal  [8.8s]
+reading 'one of the two vertices is a central vertex' in (4), box 2x4: sat=24 of optimal=28  -> DIFFERENT set (reading is wrong)
+reading 'one of the two vertices is a central vertex' in (4), box 4x4: sat=72576 of optimal=124416  -> DIFFERENT set (reading is wrong)
+   4x4 witness: length 61 (S-3 = 61), lossy step (1, 2) -> (4, 1), central vertices are (2,2),(2,3),(3,2),(3,3)
+Prop 5.1(c): loss-free Hamiltonian paths from (1,m) to (2,m) in 2 x n
+   2x3: 0 such paths (search nodes 5)
+   2x5: 0 such paths (search nodes 29)
+   2x7: 0 such paths (search nodes 277)
+   2x9: 0 such paths (search nodes 4457)
+   2x11: 0 such paths (search nodes 111461)
+   2x13: 0 such paths (search nodes 4012645)
+
+ALL CHECKS PASSED   total 33.7s

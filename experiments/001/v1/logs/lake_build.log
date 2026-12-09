@@ -1,0 +1,45 @@
+Tue Dec  8 08:51:45 CET 2026
+ℹ [8706/8721] Built GridHP.Upper (27s)
+info: GridHP/Upper.lean:448:0: 'GridHP.length_le_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Upper.lean:449:0: 'GridHP.length_le_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Upper.lean:450:0: 'GridHP.sum_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Upper.lean:451:0: 'GridHP.box234_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Upper.lean:452:0: 'GridHP.box234' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8707/8721] Built GridHP.ListModel (27s)
+✔ [8708/8721] Built GridHP.Reps (3.6s)
+ℹ [8709/8721] Built GridHP.TwoOdd (4.9s)
+info: GridHP/TwoOdd.lean:249:0: 'GridHP.length_le_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8710/8721] Built GridHP.RepChain (3.2s)
+✔ [8711/8721] Built GridHP.EFib (3.2s)
+✔ [8712/8721] Built GridHP.Pairs (3.4s)
+✔ [8713/8721] Built GridHP.ClassPath (3.2s)
+✔ [8714/8721] Built GridHP.Doubling (3.3s)
+ℹ [8715/8721] Built GridHP.Exists (3.2s)
+info: GridHP/Exists.lean:231:0: 'GridHP.LM.exists_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8716/8721] Built GridHP.Main (3.3s)
+info: GridHP/Main.lean:375:0: 'GridHP.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8717/8721] Built GridHP.Extremal (5.3s)
+info: GridHP/Extremal.lean:491:0: 'GridHP.optimal_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Extremal.lean:492:0: 'GridHP.optimal_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Extremal.lean:493:0: 'GridHP.optimal_iff_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8718/8721] Built GridHP.Audit.Lists (3.5s)
+info: GridHP/Audit/Lists.lean:72:0: 'Audit.exact_formula_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8719/8721] Built GridHP.Audit.Statements (3.8s)
+info: GridHP/Audit/Statements.lean:317:0: 'Audit.optimal_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Audit/Statements.lean:318:0: 'Audit.excess_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Audit/Statements.lean:319:0: 'Audit.loss2_eq_two_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP/Audit/Statements.lean:320:0: 'Audit.cls_eq_iff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8720/8721] Built GridHP (2.0s)
+info: GridHP.lean:17:0: 'GridHP.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:18:0: 'GridHP.optimal_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:19:0: 'GridHP.optimal_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:20:0: 'GridHP.optimal_iff_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:21:0: 'Audit.lemma_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:22:0: 'Audit.excess_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:23:0: 'Audit.ends_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:24:0: 'Audit.ends_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:25:0: 'Audit.optimal_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GridHP.lean:26:0: 'Audit.exact_formula_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8721 jobs).
+pipe status: 0
+Tue Dec  8 08:52:58 CET 2026

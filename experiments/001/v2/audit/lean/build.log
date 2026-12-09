@@ -1,0 +1,25 @@
+== GridHP/Upper.lean
+'GridHP.length_le_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridHP.length_le_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridHP.sum_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridHP.box234_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridHP.box234' depends on axioms: [propext, Classical.choice, Quot.sound]
+== GridHP/ListModel.lean
+== GridHP/Reps.lean
+== GridHP/RepChain.lean
+== GridHP/EFib.lean
+== GridHP/Pairs.lean
+== GridHP/ClassPath.lean
+== GridHP/Doubling.lean
+== GridHP/Exists.lean
+'GridHP.LM.exists_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+== GridHP/TwoOdd.lean
+'GridHP.length_le_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+== GridHP/Main.lean
+'GridHP.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+== GridHP/Extremal.lean
+'GridHP.optimal_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridHP.optimal_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridHP.optimal_iff_two_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+./build.sh Upper ListModel Reps RepChain EFib Pairs ClassPath Doubling Exists  35.38s user 24.91s system 88% cpu 1:08.15 total
+exit=0

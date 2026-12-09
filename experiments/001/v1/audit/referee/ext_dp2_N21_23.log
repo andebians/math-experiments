@@ -1,0 +1,6 @@
+21 N=21 k=0 case(b) M=219 formula=219 #optimal=5267275776000 #conditions=5267275776000 lengths of condition-satisfying orderings: [219,219] OK
+3x7 N=21 k=0 case(b) M=99 formula=99 #optimal=136133996544 #conditions=136133996544 lengths of condition-satisfying orderings: [99,99] OK
+22 N=22 k=1 case(a) M=241 formula=241 #optimal=26336378880000 #conditions=26336378880000 lengths of condition-satisfying orderings: [241,241] OK
+2x11 N=22 k=1 case(c) M=140 formula=140 #optimal=331776000 #conditions=331776000 lengths of condition-satisfying orderings: [140,140] OK
+23 N=23 k=0 case(b) M=263 formula=263 #optimal=579400335360000 #conditions=579400335360000 lengths of condition-satisfying orderings: [263,263] OK
+boxes: 5, failures: 0, time 5.6s

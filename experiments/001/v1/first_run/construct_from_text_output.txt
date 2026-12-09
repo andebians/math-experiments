@@ -1,0 +1,8 @@
+Lemma 6.1 (i), (ii) and the identities at the start of section 6: OK for q <= 7 (identities q <= 3)
+runs: 26424   failures: 0   (28.9s)   boxes (incl. side orders) per case of the proof:
+   2 x odd: 403
+   generic q=0: 3276
+   generic q=1,a>=2: 4160
+   generic q>=2: 2776
+   k=0: 2170
+   q=1,a=1,k>=2: 427

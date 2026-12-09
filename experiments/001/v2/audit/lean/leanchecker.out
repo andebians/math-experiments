@@ -1,0 +1,14 @@
+replaying GridHP.Doubling
+replaying GridHP.RepChain
+replaying GridHP.TwoOdd
+replaying GridHP.Exists
+replaying GridHP.ListModel
+replaying GridHP.EFib
+replaying GridHP.Pairs
+replaying GridHP.Upper
+replaying GridHP.Extremal
+replaying GridHP.ClassPath
+replaying GridHP.Reps
+replaying GridHP.Main
+env PATH="$TC/bin:$PATH"  perl -e 'alarm 420; exec @ARGV' $TC/bin/leanchecker  35.08s user 253.96s system 98% cpu 4:52.57 total
+exit=0

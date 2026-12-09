@@ -1,0 +1,2 @@
+'Audit.exact_formula_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_PATH="$LP:lean/full"  1.62s user 1.70s system 101% cpu 3.264 total

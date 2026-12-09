@@ -1,0 +1,6 @@
+armchair 3x3x3 ordering: bijective, Manhattan length = 107
+LuminaBench 2x3x4 ordering: bijective, Manhattan length = 101
+note formula: M(3,3,3) = 107  M(2,3,4) = 101
+Jiang Thm 3.1 vs note formula, 3<=a,b<=40: mismatches = [] 0
+hypercube 2^(n-1)(2n-1)-n+1 vs note formula, 2<=n<=15: mismatches = []
+path floor(n^2/2)-1 vs note formula, 2<=n<=60: mismatches = []

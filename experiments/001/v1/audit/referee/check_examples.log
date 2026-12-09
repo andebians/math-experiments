@@ -1,0 +1,48 @@
+-- Example 3x3 (claimed length 23 = 24-1) box 3x3
+   permutation of D: True  length: 23  S=24 c=1 M=23
+   steps with loss (u, v, loss, clash coordinates): []
+   endpoints: (2, 2) w=0 central ; (2, 1) w=2 not central
+-- Example 2x3x4 (claimed length 101, only lossy step 112->133 with loss 1, endpoints 223, 222 central) box 2x3x4
+   permutation of D: True  length: 101  S=104 c=3 M=101
+   steps with loss (u, v, loss, clash coordinates): [((1, 1, 2), (1, 3, 3), 1, [1])]
+   endpoints: (2, 2, 3) w=2 central ; (2, 2, 2) w=2 central
+   (E1,E2,E3,E4) = (True, True, True, True)
+   steps between classes (u, v, loss): [((1, 1, 2), (1, 3, 3), 1)]
+   first half = vertices whose even coordinates (1st, 3rd) have a common sign: True
+   second half = nu_1(reversed first half): True
+-- Remark: path with 4 vertices, (4,2,3,1), claimed: violates only (E1), length 5 < 7 box 4
+   permutation of D: True  length: 5  S=8 c=1 M=7
+   steps with loss (u, v, loss, clash coordinates): []
+   endpoints: (4,) w=3 not central ; (1,) w=3 not central
+   (E1,E2,E3,E4) = (False, True, True, True)
+   steps between classes (u, v, loss): []
+-- Remark: path with 4 vertices, (3,4,1,2), claimed: violates only (E3), length 5 < 7 box 4
+   permutation of D: True  length: 5  S=8 c=1 M=7
+   steps with loss (u, v, loss, clash coordinates): [((3,), (4,), 1, [1]), ((1,), (2,), 1, [1])]
+   endpoints: (3,) w=1 central ; (2,) w=1 central
+   (E1,E2,E3,E4) = (True, True, False, True)
+   steps between classes (u, v, loss): []
+-- Remark: 2x2, (22,21,11,12), claimed: violates only (E2), length 3 < 5 box 2x2
+   permutation of D: True  length: 3  S=8 c=3 M=5
+   steps with loss (u, v, loss, clash coordinates): [((2, 2), (2, 1), 1, [1]), ((2, 1), (1, 1), 1, [2]), ((1, 1), (1, 2), 1, [1])]
+   endpoints: (2, 2) w=2 central ; (1, 2) w=2 central
+   (E1,E2,E3,E4) = (True, False, True, True)
+   steps between classes (u, v, loss): [((2, 2), (2, 1), 1), ((2, 1), (1, 1), 1), ((1, 1), (1, 2), 1)]
+-- Remark: 2x4, (23,12,24,11,21,14,22,13), claimed: violates only (E4), step 11->21 loss 3, length 19 < 21 box 2x4
+   permutation of D: True  length: 19  S=24 c=3 M=21
+   steps with loss (u, v, loss, clash coordinates): [((1, 1), (2, 1), 3, [2])]
+   endpoints: (2, 3) w=2 central ; (1, 3) w=2 central
+   (E1,E2,E3,E4) = (True, True, True, False)
+   steps between classes (u, v, loss): [((1, 1), (2, 1), 3)]
+-- Remark: 2x4, (23,12,24,11,14,21,13,22), claimed: optimal, class step 11->14 joins two corners box 2x4
+   permutation of D: True  length: 21  S=24 c=3 M=21
+   steps with loss (u, v, loss, clash coordinates): [((1, 1), (1, 4), 1, [1])]
+   endpoints: (2, 3) w=2 central ; (2, 2) w=2 central
+   (E1,E2,E3,E4) = (True, True, True, True)
+   steps between classes (u, v, loss): [((1, 1), (1, 4), 1)]
+intro example (2, 3, 4) S,c,M = 104 3 101 claimed 104 3 101 OK
+intro example (3, 3, 3) S,c,M = 108 1 107 claimed 108 1 107 OK
+intro example (4, 4, 4) S,c,M = 384 6 378 claimed 384 6 378 OK
+r=1 formula floor(n^2/2)-1 for n=2..59 and hypercube formula r 2^r - r - 2^(r-1) + 1 for r=1..11: consistent with Theorem 1
+hypercube values r=1..8: [1, 5, 18, 53, 140, 347, 826, 1913]
+square values n=2..10: [5, 23, 61, 119, 213, 335, 509, 719, 997]

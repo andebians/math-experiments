@@ -1,0 +1,15 @@
+2      N=2 max over all 2! orderings = 1 (attained by 2 orderings); Held-Karp = 1; S - c = 1  OK
+3      N=3 max over all 3! orderings = 3 (attained by 4 orderings); Held-Karp = 3; S - c = 3  OK
+4      N=4 max over all 4! orderings = 7 (attained by 2 orderings); Held-Karp = 7; S - c = 7  OK
+5      N=5 max over all 5! orderings = 11 (attained by 8 orderings); Held-Karp = 11; S - c = 11  OK
+6      N=6 max over all 6! orderings = 17 (attained by 8 orderings); Held-Karp = 17; S - c = 17  OK
+7      N=7 max over all 7! orderings = 23 (attained by 48 orderings); Held-Karp = 23; S - c = 23  OK
+8      N=8 max over all 8! orderings = 31 (attained by 72 orderings); Held-Karp = 31; S - c = 31  OK
+2x2    N=4 max over all 4! orderings = 5 (attained by 8 orderings); Held-Karp = 5; S - c = 5  OK
+2x3    N=6 max over all 6! orderings = 12 (attained by 8 orderings); Held-Karp = 12; S - c = 12  OK
+3x2    N=6 max over all 6! orderings = 12 (attained by 8 orderings); Held-Karp = 12; S - c = 12  OK
+2x4    N=8 max over all 8! orderings = 21 (attained by 28 orderings); Held-Karp = 21; S - c = 21  OK
+4x2    N=8 max over all 8! orderings = 21 (attained by 28 orderings); Held-Karp = 21; S - c = 21  OK
+2x2x2  N=8 max over all 8! orderings = 18 (attained by 48 orderings); Held-Karp = 18; S - c = 18  OK
+3x3    N=9 max over all 9! orderings = 23 (attained by 464 orderings); Held-Karp = 23; S - c = 23  OK
+.venv/bin/python   1.68s user 0.02s system 92% cpu 1.842 total

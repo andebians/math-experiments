@@ -1,0 +1,11 @@
+OZS Prop 4.3 (n=2..199) and Prop 2.3 / Dominus (r=1..24): agree with S-c
+Jiang Thm 3.1 vs S-c, 3<=a,b<=120: mismatches = [] 0
+Jiang formula extended to 2 x n (not claimed by Jiang): [(2, 5, 5), (3, 13, 12), (4, 21, 21), (5, 33, 32), (6, 45, 45), (7, 61, 60), (8, 77, 77)]
+Jiang Lemma 3.2 sum = Yuan U_2 = S-k for 2<=a,b<80
+Yuan Thm 1.1 vs S-c, 2<=m,n<=120: mismatches = 0
+Yuan's six 3D values agree with S-c, U=S-k, kappa=2^(k-1)-1
+U_r = S-k (r=2,3,4, sides 2..7); U_1 = S-1
+Corollary 2 arithmetic OK for r=3,4,5 sides 2..6
+examples: 101 104 107 108 378 384
+LuminaBench ordering: permutation of 24 points, tex list == Lean path, length = 101 ; S= 104 U= 102 S-c= 101
+  class changes along ordering: 1 ; endpoints (0, 1, 1) (0, 1, 2)

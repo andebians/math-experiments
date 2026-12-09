@@ -1,0 +1,4 @@
+mode=sorted  601 <= N <= 3000: 26376 boxes (number of boxes with N <= 3000: 30168), repetitions per box: 1, max dimension 11
+cases: {'k>=2': 13540, 'k=1,q>=1': 6982, '2xodd': 600, 'k=0': 4054, 'k=1,q=0': 1200}
+failures: 0 []
+time 37.6s

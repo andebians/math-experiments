@@ -1,0 +1,4 @@
+mode=ordered  2 <= N <= 400: 10232 boxes (number of boxes with N <= 400: 10232), repetitions per box: 1, max dimension 8
+cases: {'k=1,q=0': 200, 'k>=2': 7011, '2xodd': 198, 'k=1,q>=1': 2012, 'k=0': 811}
+failures: 0 []
+time 2.2s

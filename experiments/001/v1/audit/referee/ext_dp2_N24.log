@@ -1,0 +1,8 @@
+24 N=24 k=1 case(a) M=287 formula=287 #optimal=3186701844480000 #conditions=3186701844480000 lengths of condition-satisfying orderings: [287,287] OK
+2x12 N=24 k=2 case(a) M=165 formula=165 #optimal=38983680000 #conditions=38983680000 lengths of condition-satisfying orderings: [165,165] OK
+3x8 N=24 k=1 case(a) M=127 formula=127 #optimal=1764644880384 #conditions=1764644880384 lengths of condition-satisfying orderings: [127,127] OK
+4x6 N=24 k=2 case(a) M=117 formula=117 #optimal=38983680000 #conditions=38983680000 lengths of condition-satisfying orderings: [117,117] OK
+2x2x6 N=24 k=3 case(a) M=114 formula=114 #optimal=5566464 #conditions=5566464 lengths of condition-satisfying orderings: [114,114] OK
+2x3x4 N=24 k=2 case(a) M=101 formula=101 #optimal=27195392 #conditions=27195392 lengths of condition-satisfying orderings: [101,101] OK
+2x2x2x3 N=24 k=3 case(a) M=98 formula=98 #optimal=3264 #conditions=3264 lengths of condition-satisfying orderings: [98,98] OK
+boxes: 7, failures: 0, time 46.1s
