@@ -4,6 +4,8 @@ Experiment 007, "A Conditional Height Bound for Preimages of (x, y) ↦ x^n + 3y
 
 The mathematics is in [note.pdf](note.pdf). The short summary is in [README.md](README.md). The status of each group of statements is in [index.html](index.html).
 
+**Revision 3 (9 December 2026).** Revision 3 is a check of revision 2 after its publication, with corrections. Its record is [VERIFICATION.md](VERIFICATION.md) and section 9 below. Sections 1 to 8 are the log of revision 2; where a statement there is out of date, a note in square brackets says so.
+
 ## 1. Starting point
 
 Revision 1 (8 December 2026) consisted of a Markdown note (the old `README.md`), a Lean draft (`code/Domino.lean`; it does not compile and is kept only as the record of revision 1), a test program (`code/check.py`) and an inventory of the 41 announced statements (`audit.md`). Its main statement was: under the announced abc statement A, every rational solution of x^n + 3y^n = z with n ≥ 7 satisfies M^(n−6) ≤ 27 · T_3(90) · H^6. Its status line said that the Lean draft was unchecked.
@@ -81,13 +83,13 @@ The searches were not exhaustive. "Not found" is not a claim of priority.
 
 All commands are run from the directory of this experiment.
 
-**Lean, full check with downloads** (not run by us in this form, see section 7). Needs `elan`, `git`, `python3` and a network connection; downloads the pinned dependencies and the prebuilt Mathlib files (several gigabytes).
+**Lean, full check with downloads** (not run by us in this form for revision 2, see section 7; [revision 3: run twice from fresh clones, see section 9]). Needs `elan`, `git`, `python3` and a network connection; downloads the pinned dependencies and the prebuilt Mathlib files (several gigabytes).
 
     cd lean && ./verify.sh
 
-The script scans the sources, checks that `Decode/Audit.lean` is the output of `tools/gen_audit.py`, fetches the dependencies, checks that the two statement files are unmodified, builds, prints and checks the axioms of all 67 theorems, and replays the five modules with `leanchecker`. Exit status 0 and the last line `== done: all checks passed ==` mean success. The build prints two warnings that the upstream theorems `statement` use `sorry`; these theorems are not used.
+The script scans the sources, checks that `Decode/Audit.lean` is the output of `tools/gen_audit.py`, fetches the dependencies, checks that the two statement files are unmodified, builds, prints and checks the axioms of all 67 theorems, and replays the five modules with `leanchecker`. Exit status 0 and the last line `== done: all checks passed ==` mean success. [Revision 3: for the kernel replay this holds only if `leanchecker` is installed. Otherwise the script prints `leanchecker not found in this toolchain; skipped` and still exits with status 0; look for the line `leanchecker: OK`.] The build prints two warnings that the upstream theorems `statement` use `sorry`; these theorems are not used.
 
-**Lean, without downloading Mathlib again** (this is the run whose log is in `lean/logs/`). Needs a checkout of `google-deepmind/formal-conjectures` at commit `599cfdfc8758de33186b134b3da34563305b7e9c` with its dependencies fetched (`lake exe cache get`).
+**Lean, without downloading Mathlib again** (this is the run whose log is in `lean/logs/`; [revision 3: that log is `lean/logs/clean_rebuild_rev2_2026-12-09.log`; the directory now also holds the logs of the two runs of `verify.sh` of revision 3]). Needs a checkout of `google-deepmind/formal-conjectures` at commit `599cfdfc8758de33186b134b3da34563305b7e9c` with its dependencies fetched (`lake exe cache get`).
 
     lean/tools/offline_clean_rebuild.sh /path/to/formal-conjectures /path/to/new-directory
 
@@ -100,6 +102,7 @@ The script copies the sources to the new directory, clones the mirror and checks
     python3 code/check_sharp.py       # about 2 s; output as in logs/check_sharp_output.txt
     python3 code/check_improved.py    # under 1 s; output as in logs/check_improved_output.txt
     python3 code/check.py             # under 1 s; program of revision 1, unchanged; output as in logs/check_output.txt
+    python3 code/check_uniqueness.py  # about 5 s; added in revision 3; output as in logs/check_uniqueness_output.txt
 
 `check_sharp.py` prints `all assertions passed` and then counters, among them `main: 42980` (tuples in the main case), `u0: 35`, `a0: 2450`, `b0: 2450`, `U: 27210` (cases of the unconditional restricted case).
 
@@ -109,7 +112,7 @@ The script copies the sources to the new directory, clones the mirror and checks
 
 ## 7. What was not verified
 
-1. The download path of `lean/verify.sh` (`lake exe cache get` in a fresh clone) was not run. Only the path through `tools/offline_clean_rebuild.sh` was run. In that run the mirror was cloned from its public address; Mathlib and the other dependencies came from a local checkout, at the pinned revisions and with clean working trees, with their prebuilt compiled files. Mathlib was not recompiled.
+1. The download path of `lean/verify.sh` (`lake exe cache get` in a fresh clone) was not run. [Revision 3: it has now been run twice, see section 9.] Only the path through `tools/offline_clean_rebuild.sh` was run. In that run the mirror was cloned from its public address; Mathlib and the other dependencies came from a local checkout, at the pinned revisions and with clean working trees, with their prebuilt compiled files. Mathlib was not recompiled.
 2. The kernel replay covers the declarations of the five modules on top of their imports. The option that replays everything, Mathlib included, from an empty environment was not used. No independent checker was run.
 3. One platform only (macOS, arm64).
 4. Whether A and I are true. Whether the announced Lean statements express the classical statements after which their files are named. The 39 announced files that are not used here.
@@ -124,7 +127,7 @@ The script copies the sources to the new directory, clones the mirror and checks
 
 | File | Content |
 |---|---|
-| `note.tex`, `note.pdf` | The research note of revision 2. |
+| `note.tex`, `note.pdf` | The research note of revision 2. [Revision 3: now the note of revision 3; the note of revision 2 is in the repository history.] |
 | `README.md`, `index.html` | Summary and experiment page. |
 | `audit.md` | Inventory of the 41 announced statements, written for revision 1; a dated note and the record of the referee's report were added at the top, the rest is unchanged and was not audited again. |
 | `lean/lakefile.toml`, `lean/lean-toolchain`, `lean/lake-manifest.json` | Lean package; the mirror of the announced statements is required at the pinned commit. |
@@ -138,8 +141,24 @@ The script copies the sources to the new directory, clones the mirror and checks
 | `lean/verify.sh`, `lean/tools/` | Check script; clean rebuild script; generator and checker of the axiom report; source scan. |
 | `lean/logs/clean_rebuild_rev2_2026-12-09.log` | Log of the clean rebuild, with the SHA-256 values of the sources. |
 | `lean/logs/axioms_rev2_2026-12-09.log` | Output of `Decode/Audit.lean` in that run: axioms, the definitions of A and I as printed by Lean, the statements of the main theorems. |
+| `lean/logs/verify_rev2_fresh_clone_2026-12-09.log`, `lean/logs/verify_rev2_fresh_clone_empty_cache_2026-12-09.log` | Revision 3: output of `lean/verify.sh` in two fresh clones, the second with an empty Mathlib cache. |
+| `code/check_uniqueness.py`, `logs/check_uniqueness_output.txt` | Revision 3: brute-force test of Remark 6.9(i) of the note, and its output. |
+| `VERIFICATION.md` | Revision 3: report of the check after publication. |
 | `code/check_sharp.py`, `logs/check_sharp_output.txt` | Test of the exact inequalities and of every step of the proof on small cases; output. |
 | `code/check_improved.py`, `logs/check_improved_output.txt` | First test of the sharper argument; output. |
 | `code/check.py`, `logs/check_output.txt` | Test program of revision 1, unchanged; output. |
 | `code/Domino.lean`, `logs/domino_compile.log` | Lean draft of revision 1, unchanged. It does not compile and is kept only as the record of revision 1; compiler output. |
 | `SHA256SUMS` | SHA-256 of every file of this directory except itself. |
+
+## 9. Revision 3: check after publication
+
+Made on 9 December 2026 by Claude Opus 5.5 (`claude-opus-5-5`) in the Claude Code session that had produced revision 2 with Claude Fable 5.2, at the request of the human researcher to check the experiment from a fresh checkout. This check had the earlier context of the session and is not independent of the authoring process. Times UTC. The full record is [VERIFICATION.md](VERIFICATION.md).
+
+1. **06:22, fresh clone.** The public repository was cloned into an empty directory (`main` at `b97f8493c11cb5be8c7c5156227e832cf079dc82de6cdd754c4923a63527d3bd`; experiment 007 as in commit `18ceec10980ef9184a580f830072277d0780cdccade47d56e0b9fd176f69a26d`). `shasum -a 256 -c SHA256SUMS` passed for all 31 files.
+2. **06:22, test programs.** `check_sharp.py`, `check_improved.py` and `check.py` were run in the clone; their outputs agree byte for byte with the files in `logs/`.
+3. **06:22:35 to 06:24:51, first run of `lean/verify.sh`** in the clone: passed. All git dependencies were cloned from their public addresses; the prebuilt Mathlib files came from a cache directory that existed on the machine.
+4. **06:27:40 to 06:30:00, second run of `lean/verify.sh`** in a second new clone, with an empty Mathlib cache directory (`MATHLIB_CACHE_DIR`): passed; all 8,690 prebuilt Mathlib files were downloaded from the public Mathlib cache. A first attempt to start this run failed before the script started, because of a syntax error in the calling shell command.
+5. **Comparison of the note with the Lean statements** and of Section 2 of the note with the two statement files: they agree. The question which uniqueness follows from A alone led to a false sentence of revision 2 (section 10 of the note and the README): it said that three-term abc gives uniqueness of the preimage only for z of height small compared with 2^(n/2). A short argument (Remark 6.9 of the note) shows that A gives uniqueness for odd n whenever 2^(n−6) · B(z)^2 ≤ n^(n−6), which allows much larger heights. It was found by hand and tested with a draft program from about 06:27; the draft became `code/check_uniqueness.py`. In its first version the summary line printed the largest tested exponent instead of the largest exponent with a coincidence (the assertions were not affected); this was corrected before the recorded run, whose output is `logs/check_uniqueness_output.txt`.
+6. **06:32, upstream.** Through the GitHub API: the mirror was still at the pinned commit (last push 8 December 00:58), with no issue and no pull request.
+7. **Corrections** (from about 06:33): the note (new Remark 6.9; corrected sentences in the abstract, the introduction, Remark 5.6, Sections 8, 10, 11, 12 and 13, and the date), the README, the experiment page and this log. The list is in section 5 of [VERIFICATION.md](VERIFICATION.md). The Lean package, the three test programs of revision 2 and their outputs, and `audit.md` are unchanged.
+8. **About 06:38 to 06:52, review.** A second AI model instance, started with a fresh context and given the changed note, its difference from revision 2, the Lean files and the new test program, read the corrections. It found no mathematical error and made nine points on references, consistency and wording in the note and three outside it, among them that `lean/verify.sh` exits with status 0 when `leanchecker` is missing. All were addressed. About 06:56 to 07:10 the same instance read the changed texts a second time: no mathematical error, all points addressed, eight further small points on accuracy and consistency, which were addressed before publication without a third reading (section 6 of [VERIFICATION.md](VERIFICATION.md)).

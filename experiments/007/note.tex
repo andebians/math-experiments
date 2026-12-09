@@ -1,8 +1,8 @@
 % A Conditional Height Bound for Preimages of (x,y) -> x^n + 3y^n
 % (revision 1 had the title: Conditional Effective Decoding of Rational Polynomial Injections)
-% Research note, revision 2 (9 December 2026).  Experiment 007 of the Math Experiments archive
+% Research note, revision 3 (9 December 2026; a check of revision 2 after publication, with corrections).  Experiment 007 of the Math Experiments archive
 % (repository github.com/andebians/math-experiments, directory experiments/007).  Not peer-reviewed.
-% Revision 1 (8 December 2026) was a Markdown note; it is preserved in the repository history.
+% Revision 1 (8 December 2026) was a Markdown note; it is preserved in the repository history, as is revision 2.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -51,7 +51,7 @@ $(x,y)\mapsto x^n+3y^n$}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and Section 13.
 \author{Math Experiments, Experiment 007}
-\date{9 December 2026 (revision 2; revision 1 is dated 8 December 2026)}
+\date{9 December 2026 (revision 3; revision 1 is dated 8 December 2026, revision 2 also 9 December 2026)}
 
 \begin{abstract}
 Two Lean statements that were announced without proof in December 2026 are taken as hypotheses:
@@ -68,12 +68,14 @@ $n\ge 10+2^{2^{90}}+2L$ a number of height less than $2^L$ is a value if and onl
 of the integers $-4,\dots,4$ ($n$ odd) or one of $0,1,3,4$ ($n$ even); for odd $n$ its
 preimage is then unique under \hypA{} alone, so that \hypI{} is needed only for numbers of larger
 height.  All these statements were checked by the
-Lean kernel, with \hypA{} and \hypI{} as explicit hypotheses and no further axioms.  The proof is
+Lean kernel, with \hypA{} and \hypI{} as explicit hypotheses and no axioms other than the three standard axioms of Lean.  The proof is
 the routine abc computation for a three-term equation; no new idea is claimed.  The constants are
 astronomically large, so that no algorithm that can be run, no complexity statement and no
-cryptographic application follows.  This revision replaces revision~1, whose bound
+cryptographic application follows.  Revision~2 replaced revision~1, whose bound
 $M^{n-6}\le 27\cdot T_3(90)\cdot H^6$ for $n\ge7$ was correct but weaker and whose Lean draft did
-not compile.
+not compile.  Revision~3 corrects a sentence on the uniqueness that \hypA{} alone gives, and adds
+Remark~\ref{rem:uniq} (checked by hand, not in Lean), by which \hypA{} alone gives uniqueness for
+much larger heights.
 \end{abstract}
 
 \maketitle
@@ -119,8 +121,12 @@ finite box of integer triples $(a,b,q)$, with explicit side length, contains a t
 $(a/q)^n+3(b/q)^n=z$; every preimage of $z$ is represented in the box
 (Theorems~\ref{thm:box} and~\ref{thm:box4}).
 \item Under \hypA{} and \hypI, for odd $n\ge T_6(421)$, the preimage found in the box is the only
-preimage (Theorem~\ref{thm:decode}).  Hypothesis \hypI{} is needed for this only when the height
-of $z$ is at least about $2^{n/2}$ (Remark~\ref{rem:roleI}).
+preimage (Theorem~\ref{thm:decode}).  For this, \hypI{} is not needed when $H<2^L$ with
+$L=\lfloor(n-10-T_2(90))/2\rfloor$ (Theorem~\ref{thm:tailunique}, Remark~\ref{rem:roleI}), nor,
+by an argument that is checked by hand and not in Lean, when
+$2\,(9\,T_3(90)\,H^2)^{2/(n-6)}\le n$ (Remark~\ref{rem:uniq}); for these $n$ the second condition
+allows heights with about $\frac n4\log_2n$ binary digits.  For a fixed $n$ neither condition covers
+all $z$.
 \item If $n\ge 10+2^{2^{90}}+2L$, then all preimages of numbers $z$ of height less than $2^L$
 have coordinates in $\{-1,0,1\}$.  A number of height less than $2^L$ is then a value if and
 only if it is one of the integers from $-4$ to $4$ ($n$ odd) or one of $0,1,3,4$ ($n$ even)
@@ -128,9 +134,10 @@ only if it is one of the integers from $-4$ to $4$ ($n$ odd) or one of $0,1,3,4$
 under \hypA{} alone (Theorem~\ref{thm:tailunique}).  These statements concern the values of
 bounded height.  The image itself is infinite for every $n$, since it contains all $n$-th powers.
 \end{enumerate}
-All numbered statements of Sections~\ref{sec:bound}--\ref{sec:tail} have been formalised in
-Lean~4 and checked by its kernel; the names of the Lean theorems are given with each statement,
-and Section~\ref{sec:formal} says exactly what was checked and what was not.
+All theorems, propositions, corollaries and lemmas of Sections~\ref{sec:bound}--\ref{sec:tail}
+have been formalised in Lean~4 and checked by its kernel; the names of the Lean theorems are given
+with each statement.  Of the remarks, only the parts that name a Lean theorem, in their text or in
+Table~\ref{tab:lean}, are formalised.  Section~\ref{sec:formal} says exactly what was checked and what was not.
 
 \subsection*{What is new}
 The proof of the height bound is the standard computation that derives, from the abc conjecture,
@@ -138,7 +145,8 @@ a bound for the solutions of a three-term equation $Ax^n+By^n=Cz^n$.  We claim n
 (Section~\ref{sec:novelty}).  Compared with revision~1 of this note, the bound is sharper
 ($H^2$ instead of $H^6$, the constant $9$ instead of $27$), it is stated for every level $j$ of
 \hypA{} and gives a bound for every $n\ge4$ instead of $n\ge7$, the consequences are stated as
-theorems, and everything is machine-checked.  Section~\ref{sec:corr} lists the corrections to
+theorems, and all theorems, propositions, corollaries and lemmas of
+Sections~\ref{sec:bound}--\ref{sec:tail} are machine-checked.  Section~\ref{sec:corr} lists the corrections to
 revision~1.
 
 \subsection*{Title and vocabulary}
@@ -151,8 +159,11 @@ statements and numbers, not procedures.  In the names of the Lean files and theo
 the exponents nor for the factors $3^{j+2}$, $9$ and $243$.
 
 \subsection*{Caveats}
-All results are conditional on \hypA, and Theorems~\ref{thm:unique} and~\ref{thm:decode} also on
-\hypI.  The constant $T_3(90)=2^{2^{2^{90}}}$ has $2^{2^{90}}$ binary digits.  The ``finite box''
+Every theorem, proposition, corollary and lemma assumes \hypA, except Theorem~\ref{thm:unique},
+which assumes only \hypI, and Lemmas~\ref{lem:rad}--\ref{lem:three}, \ref{lem:prim}
+and~\ref{lem:sb} and Proposition~\ref{prop:restricted}, which assume neither;
+Theorem~\ref{thm:decode} assumes both.  Remark~\ref{rem:uniq}(i) needs no hypothesis either.  The
+constant $T_3(90)=2^{2^{2^{90}}}$ has $2^{2^{90}}+1$ binary digits.  The ``finite box''
 and the ``threshold'' of the results above are mathematical statements.  None of them is an
 algorithm that could be run, and we make no statement on running times
 (Section~\ref{sec:limits}).
@@ -632,7 +643,8 @@ Lemma~\ref{lem:sb} this covers every $z$ with $H(z)<2^L$, where
 $L=\lfloor(n-10-T_2(90))/2\rfloor$; this is the second statement of
 Theorem~\ref{thm:tailunique}.  So \hypI{} is used in Theorem~\ref{thm:decode} only for $z$
 of height at least $2^L$, that is, for numbers whose numerator or denominator has more than $L$
-binary digits; and $L$ is about $n/2$.
+binary digits; and $L$ is about $n/2$.  Remark~\ref{rem:uniq} gives, by an argument that is not
+in Lean, a much larger range of heights in which \hypI{} is not needed.
 \end{remark}
 
 \begin{remark}\label{rem:boxes}
@@ -772,6 +784,48 @@ digits unless $\lambda$ is astronomically large.  The words ``polynomial time'' 
 withdrawn.  Theorem~\ref{thm:lam} is an inequality and we make no statement on running times.
 \end{remark}
 
+\begin{remark}[uniqueness under \hypA{} in a larger range; checked by hand, not in
+Lean]\label{rem:uniq}
+Theorem~\ref{thm:tailunique} is not the limit of what \hypA{} gives for uniqueness.
+
+(i) \emph{No hypothesis.}  Let $n$ be odd, and let $(a,b,q)$ and $(a',b',q')$ be primitive
+representations of two different pairs $(x,y)\ne(x',y')$ with $x^n+3y^n=x'^{\,n}+3y'^{\,n}$.  Then
+$n<2MM'$, where $M=\max(|a|,|b|,q)$ and $M'=\max(|a'|,|b'|,q')$.
+
+(ii) \emph{Under \hypA.}  Let $n\ge7$ be odd, and let $z\in\Q$ with
+$2^{\,n-6}B(z)^2\le n^{\,n-6}$, that is, $2B(z)^{2/(n-6)}\le n$.  Then $z$ has at most one
+preimage.
+
+For $n\ge8$ the hypothesis of (ii) follows from $B(z)<2^{\,n-6}$, the hypothesis of
+Theorem~\ref{thm:tailunique}.  Since $\log_2B(z)=\log_29+T_2(90)+2\log_2H(z)$, the
+hypothesis of (ii) is equivalent to $2\log_2H(z)\le\frac{n-6}2\log_2\frac n2-T_2(90)-\log_29$.  For odd $n\ge T_6(421)$ this allows
+heights with about $\frac n4\log_2n$ binary digits, where Theorem~\ref{thm:tailunique} allows about
+$\frac n2$.  For a fixed $n$ the range of (ii) is still bounded, so (ii) does not give injectivity.
+We have not determined how far uniqueness for a fixed $n$ follows from \hypA{} alone.
+
+\emph{Proof.}  (i) Put $\alpha=aq'$, $\beta=bq'$, $\gamma=a'q$ and $\delta=b'q$.  Multiplying the equation by
+$q^nq'^{\,n}$ gives $\alpha^n+3\beta^n=\gamma^n+3\delta^n$.  If $\alpha=\gamma$ and $\beta=\delta$, then $x=x'$ and $y=y'$; so
+$(\alpha,\beta)\ne(\gamma,\delta)$.  All four numbers have absolute value at most $MM'$, and they are not all zero; let $S\ge1$ be
+the largest of their absolute values.  As $n$ is odd, $t\mapsto t^n$ is injective on $\Z$ and preserves signs.
+If $\beta=\delta$, then $\alpha^n=\gamma^n$ and $\alpha=\gamma$; hence $\beta\ne\delta$, and then also $\alpha\ne\gamma$, because
+$\alpha^n-\gamma^n=3(\delta^n-\beta^n)\ne0$.  Suppose first that $\max(|\beta|,|\delta|)=S$.  If $\beta$ and $\delta$ are not both
+non-zero of the same sign, then $|\delta^n-\beta^n|\ge S^n$; otherwise the one of smaller absolute value has
+absolute value at most $S-1$.  In both cases $|\delta^n-\beta^n|\ge S^n-(S-1)^n$.  As
+$|\alpha^n-\gamma^n|\le2S^n$, we get $3(S^n-(S-1)^n)\le2S^n$, that is, $S^n\le3(S-1)^n$.  Suppose now that
+$|\beta|,|\delta|\le S-1$.  Then $|\alpha^n-\gamma^n|=3|\delta^n-\beta^n|\le6(S-1)^n$ and $\max(|\alpha|,|\gamma|)=S$.  If
+$|\alpha|=|\gamma|=S$, then $\gamma=-\alpha$ and $|\alpha^n-\gamma^n|=2S^n$; otherwise $|\alpha^n-\gamma^n|\ge S^n-(S-1)^n$.  So in all
+cases $S^n\le7(S-1)^n$.  This is impossible for $S=1$.  For $S\ge2$ it gives
+$n\ln\frac S{S-1}\le\ln7$, and since $\ln\frac S{S-1}\ge\frac1S$ and $\ln7<2$, we get
+$n\le S\ln7<2S\le2MM'$.
+
+(ii) Let $(x,y)$ and $(x',y')$ be preimages of $z$, with primitive representations of sizes $M$
+and $M'$.  By \eqref{eq:nine}, $M^{\,n-6}\le B(z)$ and $M'^{\,n-6}\le B(z)$.  Hence
+$(2MM')^{n-6}\le2^{\,n-6}B(z)^2\le n^{\,n-6}$, so $2MM'\le n$, and (i) shows that the two pairs
+are equal.  \qed
+
+The program \lean{code/check_uniqueness.py} tests (i) by brute force (Section~\ref{sec:formal}).
+\end{remark}
+
 \section{An unconditional restricted case}\label{sec:restricted}
 
 Revision~1 contained the following observation, which needs neither \hypA{} nor \hypI.  It was
@@ -859,8 +913,8 @@ in the directory \texttt{lean/Decode/}).}\label{tab:lean}
 \end{table}
 
 \subsection*{Checks that were made}
-All checks were run on one machine (macOS, arm64), on 9 December 2026 between 00:34 and 00:37
-UTC; the log is \lean{lean/logs/clean_rebuild_rev2_2026-12-09.log}.  This run was made after the
+For revision~2 all checks were run on one machine (macOS, arm64), on 9 December 2026 between 00:34
+and 00:37 UTC; the log is \lean{lean/logs/clean_rebuild_rev2_2026-12-09.log}.  This run was made after the
 referee's report (Section~\ref{sec:prov}).  A run of the same checks on 8 December 2026, 23:46 to
 23:49 UTC, had passed for the 65 theorems that existed then.  Two theorems
 (Theorem~\ref{thm:tailunique}) and one comment were added afterwards, and the earlier log is
@@ -887,19 +941,31 @@ compiled modules through the Lean kernel, on top of the environment given by the
 \item \emph{Source scan.}  A script found none of the words \lean{sorry}, \lean{admit},
 \lean{axiom}, \lean{native_decide}, \lean{unsafe}, \lean{implemented_by}, \lean{extern},
 \lean{opaque} and a few similar ones in the sources, outside comments and strings.
+\item \emph{Runs after publication.}  On 9 December 2026, between 06:22 and 06:30 UTC, the script
+\lean{lean/verify.sh} was run twice on the same machine, each time in a fresh clone of the public
+repository.  It builds the package and makes the axiom check, the kernel replay and the source
+scan described above (not the one-time test of the axiom script on altered copies), but takes all
+dependencies from their public addresses at the pinned revisions.  In the first run the prebuilt Mathlib files came from a
+cache directory that existed on the machine.  In the second run that directory was empty, so that
+all of them were downloaded from the public Mathlib cache.  Both runs passed, and both logs
+contain the line \code{leanchecker: OK} of the kernel replay.  The logs are
+\lean{lean/logs/verify_rev2_fresh_clone_2026-12-09.log} and
+\lean{lean/logs/verify_rev2_fresh_clone_empty_cache_2026-12-09.log}.
 \end{itemize}
 
 \subsection*{Checks that were not made}
 The kernel replay did not use the option that also replays Mathlib from an empty environment, and
-no independent checker was run.  Only one platform was used.  The script \lean{lean/verify.sh},
-which downloads all dependencies and the Mathlib cache, was not run in that form; the run
-described above took the dependencies from a local checkout.
+no independent checker was run.  Only one platform was used, also for the runs after publication.
+In no run was Mathlib compiled from source.  For revision~2 the script \lean{lean/verify.sh},
+which downloads all dependencies and the Mathlib cache, was not run; the run of revision~2 took
+the dependencies from a local checkout.
 
 \subsection*{Not formalised}
 \begin{itemize}
 \item Remark~\ref{rem:notlean}, Remark~\ref{rem:cons} (except its reference to
-Theorem~\ref{thm:tailunique}), the paragraph on Faltings's theorem in Section~\ref{sec:novelty},
-and Proposition~\ref{prop:restricted}.
+Theorem~\ref{thm:tailunique}), Remark~\ref{rem:uniq}, the paragraph on Faltings's theorem in
+Section~\ref{sec:novelty}, and Proposition~\ref{prop:restricted}; in general, every part of a
+remark that does not name a Lean theorem, in its text or in Table~\ref{tab:lean}.
 \item Any algorithm and any statement on running times.  In particular the procedures and the
 words ``polynomial time'' of revision~1 are not formalised; the latter are withdrawn
 (Remark~\ref{rem:cons}).
@@ -930,7 +996,16 @@ Lemma~\ref{lem:prim}, Theorem~\ref{thm:tail}, Lemma~\ref{lem:sb} and Theorem~\re
 last two with a small number in place of $T_2(90)$), and Remark~\ref{rem:notlean} and
 Proposition~\ref{prop:restricted} (27,210 cases with $1\le n\le6$).
 The programs \lean{code/check_improved.py} (17,836 cases) and \lean{code/check.py} (the program of
-revision~1, unchanged; 2,685 cases) pass as well.  The outputs are in \lean{logs/}.
+revision~1, unchanged; 2,685 cases) pass as well.  The program \lean{code/check_uniqueness.py},
+added in revision~3, tests Remark~\ref{rem:uniq}(i): for odd $n\le121$, all 255,790 unordered pairs of different
+integer pairs $(\alpha,\beta)$, $(\gamma,\delta)$ with $\alpha^n+3\beta^n=\gamma^n+3\delta^n$ and
+absolute values at most $60$ satisfy
+$S^n\le7(S-1)^n$ and $n<2S$, where $S$ is the largest of the four absolute values, and for odd
+$n\le289$ all 45,034 coincidences between different pairs whose primitive representations have
+size at most $12$ satisfy $n<2MM'$.  Within these bounds the inequalities allow coincidences only
+for $n\le115$ and $n\le287$ respectively, and the tested ranges contain these exponents.
+Coincidences at larger exponents, which would contradict Remark~\ref{rem:uniq}(i) or the
+inequalities of its proof, were not searched for.  All coincidences found have $n=1$ or $n=3$, where the inequalities say little.  The outputs are in \lean{logs/}.
 
 \section{Upstream status of the hypotheses}\label{sec:upstream}
 
@@ -1013,10 +1088,14 @@ derives the announced injectivity statement \hypI{} from another one of the 41 a
 statements.  We found in it no bound for the height of preimages and no decoding statement.
 The same holds for a second repository~\cite{ao}, which audits the 41 files: the polynomial
 occurs there only in a file on variants of \hypI.
-Three-term abc bounds the height of preimages.  It gives uniqueness of the preimage only for $z$
-of height small compared with $2^{n/2}$, where all preimages lie in $\{-1,0,1\}^2$
-(Theorem~\ref{thm:tailunique}, Remark~\ref{rem:roleI}).  Injectivity in general remains a
-separate hypothesis.
+Three-term abc bounds the height of preimages, and for a given height this forces uniqueness of
+the preimage once the odd exponent $n$ is large enough: Theorem~\ref{thm:tailunique} (in Lean)
+shows this when $B(z)<2^{\,n-6}$, where all preimages lie in $\{-1,0,1\}^2$, and
+Remark~\ref{rem:uniq} (checked by hand) when $2B(z)^{2/(n-6)}\le n$.  For a fixed $n$ both ranges
+of heights are bounded, so these arguments do not give injectivity; it remains a separate
+hypothesis.  Revision~2 said here that three-term abc gives uniqueness only for $z$ of height small
+compared with $2^{n/2}$.  That was not proved, and Remark~\ref{rem:uniq} shows that it is not
+true.
 
 \emph{Finiteness is not new either; this paragraph is not formalised.}  For $n\ge4$ and $z\ne0$
 the solutions of $x^n+3y^n=z$ are rational points of the smooth plane curve $X^n+3Y^n=zW^n$,
@@ -1048,9 +1127,10 @@ The searches were not exhaustive, and ``not found'' is not a claim of priority.
 \section{Limitations}\label{sec:limits}
 
 \begin{itemize}
-\item \emph{Conditional results.}  Every result of Sections~\ref{sec:bound}--\ref{sec:tail}
-except Lemmas~\ref{lem:rad}--\ref{lem:three}, \ref{lem:prim} and~\ref{lem:sb} assumes \hypA{} or
-\hypI.  These are announced statements without published proofs.  If \hypA{} is false, the
+\item \emph{Conditional results.}  Every theorem, proposition, corollary and lemma of
+Sections~\ref{sec:bound}--\ref{sec:tail} except Lemmas~\ref{lem:rad}--\ref{lem:three},
+\ref{lem:prim} and~\ref{lem:sb} assumes \hypA{} or \hypI, and so does
+Remark~\ref{rem:uniq}(ii).  These are announced statements without published proofs.  If \hypA{} is false, the
 results that assume it are vacuous.
 \item \emph{Size of the constants.}  $T_3(90)=2^{2^{2^{90}}}$.  The side $B(z)$ of the box of
 Theorem~\ref{thm:box} is at least $9\,T_3(90)$, and the threshold of Theorem~\ref{thm:tailexp}
@@ -1078,7 +1158,7 @@ and a table of possible applications, written for revision~1) was not audited ag
 Revision~1 of 8 December 2026 consisted of a Markdown note (\lean{README.md}), a Lean draft
 (\lean{code/Domino.lean}, which does not compile and is kept only as the record of revision~1)
 and a test program (\lean{code/check.py}).  It is preserved in the
-history of the repository.  The following points are corrected in this revision.
+history of the repository.  The following points were corrected in revision~2.
 \begin{enumerate}
 \item \emph{The Lean draft does not compile.}  The file \lean{code/Domino.lean} fails against
 the pinned mirror.  In the theorem \lean{normalized_bound} the tactic \lean{change} fails: the
@@ -1132,6 +1212,7 @@ referee's report; they are listed in Section~\ref{sec:prov}.
 Generated primarily by AI under human direction; not reviewed by a human expert.
 Revision~1: its \lean{README.md} does not name the model that produced it.
 Revision~2: Claude Fable~5.2 (\lean{claude-fable-5-2}) in Claude Code.
+Revision~3: Claude Opus~5.5 (\lean{claude-opus-5-5}) in Claude Code.
 The human researcher selected the problem, priorities, budgets and verification requirements.
 
 For revision~2 the AI system audited revision~1, derived the sharper bound, wrote the Lean
@@ -1156,6 +1237,48 @@ Cornelissen, Poonen and Faltings in Section~\ref{sec:novelty} and the remark on 
 tests can show (Section~\ref{sec:formal}) were rewritten or added.  All Lean checks were then
 repeated (Section~\ref{sec:formal}).  The referee's files are not part of this directory.  This
 was a review by an AI system, not by a human expert.
+
+\emph{Check after publication (revision~3).}  On 9 December 2026 revision~2 was checked again,
+in the same Claude Code session that had published it, now running the model Claude Opus~5.5.
+This check had access to the earlier context of the session and is therefore not independent of
+the authoring process.  It ran \lean{lean/verify.sh} from two fresh clones of the public
+repository, the second time with an empty Mathlib cache, so that every dependency and the cache
+were downloaded from their public sources; both runs passed (Section~\ref{sec:formal}).  It ran
+the three test programs, whose outputs agreed byte for byte with the files in \lean{logs/}.  It
+compared every theorem, proposition, corollary and lemma of
+Sections~\ref{sec:bound}--\ref{sec:tail} with its Lean statement, and the description of \hypA{}
+and \hypI{} in Section~\ref{sec:hyp} with the downloaded statement files; they agree.  The main
+error it found was a false claim about what \hypA{} gives: Section~\ref{sec:novelty} said that
+three-term abc gives uniqueness of the preimage only for heights small compared with $2^{n/2}$.
+That was not proved, and Remark~\ref{rem:uniq} shows that it is not true.  The sentence was
+corrected, and Remark~\ref{rem:uniq} and the program \lean{code/check_uniqueness.py} were added.
+Smaller errors and imprecisions were corrected as well: the abstract said ``no further axioms'',
+although the three standard axioms of Lean are used; the introduction said that all numbered
+statements of Sections~\ref{sec:bound}--\ref{sec:tail} are formalised and that everything is
+machine-checked, which holds neither for all remarks nor for Proposition~\ref{prop:restricted}; the caveats in
+Section~\ref{sec:intro} said that all results assume \hypA, although Theorem~\ref{thm:unique}
+assumes only \hypI{} and several lemmas and Proposition~\ref{prop:restricted} assume neither
+hypothesis; the same paragraph gave $2^{2^{90}}$ instead of $2^{2^{90}}+1$ as the number of binary
+digits of $T_3(90)$; and the statement on the role of \hypI{} in Section~\ref{sec:intro} was made
+precise.  At 06:32 UTC the mirror~\cite{ann} was still at the pinned commit, with no issue and no
+pull request.
+
+Before publication a second AI model instance, started with a fresh context, read the changed
+note, its difference from revision~2, the Lean files and the new test program.  It found no
+mathematical error.  It confirmed the proof of Remark~\ref{rem:uniq} and the lists of hypotheses,
+and it recounted the numbers of the new test.  It pointed out references to files that were added
+to the directory only after its reading, the place in Section~\ref{sec:formal} where the runs
+after publication were reported, the phrase ``everything is machine-checked'' in the
+introduction, the rule for which remarks are formalised, the summary of the corrections in the
+previous paragraph, and points of wording in Remark~\ref{rem:uniq} and in
+Section~\ref{sec:formal}; these were corrected.  It also noted that \lean{lean/verify.sh} exits
+with status~$0$ when the program \lean{leanchecker} is not installed, after skipping the kernel
+replay with a message; both logs contain the line of a successful replay.  After these
+corrections the same instance read the changed texts a second time.  It confirmed that its points
+were addressed, found no mathematical error, and made further small points on accuracy and
+consistency, which were also addressed.  The report of the check after publication, including
+this review, is the file \lean{VERIFICATION.md}.  These were
+checks by AI systems, not by a human expert.
 
 The experiment page (\lean{index.html}) records any review made before publication.
 
