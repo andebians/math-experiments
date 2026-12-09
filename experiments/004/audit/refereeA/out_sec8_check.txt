@@ -1,0 +1,19 @@
+(486, 103) distinct individualised profiles: 5
+(486, 236) distinct individualised profiles: 5
+(486, 105) distinct individualised profiles: 7
+(486, 177) distinct individualised profiles: 7
+(486, 238) distinct individualised profiles: 7
+(486, 165) distinct individualised profiles: 9
+(486, 166) distinct individualised profiles: 8
+(432, 95) distinct individualised profiles: 26
+(432, 96) distinct individualised profiles: 20
+(288, 610) distinct individualised profiles: 23
+(288, 621) distinct individualised profiles: 29
+  (288, 610) vs (288, 621): individualisation-refinement profiles equal: False  => NOT ~2 (proved)
+  (432, 95) vs (432, 96): individualisation-refinement profiles equal: False  => NOT ~2 (proved)
+  (486, 165) vs (486, 166): individualisation-refinement profiles equal: False  => NOT ~2 (proved)
+  (486, 103) vs (486, 236): individualisation-refinement profiles equal: False  => NOT ~2 (proved)
+  (486, 105) vs (486, 177): individualisation-refinement profiles equal: False  => NOT ~2 (proved)
+  (486, 105) vs (486, 238): individualisation-refinement profiles equal: False  => NOT ~2 (proved)
+  (486, 177) vs (486, 238): individualisation-refinement profiles equal: True  => no obstruction found
+python3 sec8_check.py  8.21s user 0.01s system 99% cpu 8.228 total

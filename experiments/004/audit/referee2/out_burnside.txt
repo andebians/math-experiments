@@ -1,0 +1,12 @@
+elab_orbits_3_2_30.log: levels 1..30 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (9215, 0) = sum Burnside 9215: True
+elab_orbits_3_3_24.log: levels 1..24 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (87272, 0) = sum Burnside 87272: True
+elab_orbits_3_4_19.log: levels 1..19 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (329724, 0) = sum Burnside 329724: True
+elab_orbits_3_5_14.log: levels 1..14 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (81928, 0) = sum Burnside 81928: True
+elab_orbits_3_6_10.log: levels 1..10 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (3422, 0) = sum Burnside 3422: True
+elab_orbits_5_2_30.log: levels 1..30 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (9215, 0) = sum Burnside 9215: True
+elab_orbits_5_3_20.log: levels 1..20 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (28652, 0) = sum Burnside 28652: True
+elab_orbits_5_4_16.log: levels 1..16 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (63062, 0) = sum Burnside 63062: True
+elab_orbits_5_5_12.log: levels 1..12 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (14384, 0) = sum Burnside 14384: True
+elab_orbits_7_3_20.log: levels 1..20 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (28652, 0) = sum Burnside 28652: True
+elab_orbits_7_4_14.log: levels 1..14 present True; orbit counts = Burnside True []; #~5 classes = #orbits and 0 collisions at every level True; total (19690, 0) = sum Burnside 19690: True
+ALL AGREE: True

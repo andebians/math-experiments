@@ -1,0 +1,19 @@
+r = 9 (p = 3), q = 2: |S| = 9565938, claimed exponent 6; delta = 4, zeta = 2
+  S_0: orders [(1, 1), (2, 59049), (3, 4782968), (6, 4723920)]; as claimed: True  [18s]
+  S_0: multiset n(u) (value: multiplicity) = [(0, 4776488), (729, 6480), (59049, 1)]; as claimed: True
+  S_0: #y of order q = 59049; |N(y)| distribution {81: 729}; class sizes of 'N(y)=N(y')' (size: number of classes) = {81: 729}
+  S_1: orders [(1, 1), (2, 59049), (3, 4782968), (6, 4723920)]; as claimed: True  [38s]
+  S_1: multiset n(u) (value: multiplicity) = [(0, 4776488), (729, 6480), (59049, 1)]; as claimed: True
+  S_1: #y of order q = 59049; |N(y)| distribution {81: 81}; class sizes of 'N(y)=N(y')' (size: number of classes) = {729: 81}
+  multisets n(u) equal for beta_0, beta_1: True
+  class sizes: beta_0 {81: 729} (claimed all 81), beta_1 {729: 81} (claimed all 729)
+    t = 0: components 1/1, distinct types 1; isomorphic: True  [42s]
+    t = 1: components 9565938/9565938, distinct types 1; isomorphic: True  [50s]
+    t = 2: components 2391485/2391485, distinct types 3; isomorphic: True  [56s]
+    t = 3: components 59050/59050, distinct types 2; isomorphic: True  [59s]
+    t = 4: components 4782969/4782969, distinct types 3; isomorphic: True  [64s]
+    t = 5: components 4812494/4812494, distinct types 2; isomorphic: True  [73s]
+  Gamma_t(S_0) ~ Gamma_t(S_1) for all t mod 6: YES
+  done in 73s
+python3 fam2.py 9 2  72.89s user 0.21s system 99% cpu 1:13.13 total
+DONE

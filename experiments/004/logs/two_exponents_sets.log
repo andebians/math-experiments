@@ -1,0 +1,12 @@
+(288, 610) / (288, 621): exponent 12 divisible by 4, test not applicable (see two_exponents.py)
+(432, 95) / (432, 96): exponent 12 divisible by 4, test not applicable (see two_exponents.py)
+(486, 165) / (486, 166): exponents (e, e') = (9, 10); differing invariants: none
+    |N(y)|: [(9, 27)] vs [(9, 27)]; class sizes: [(9, 3)] vs [(9, 3)]
+(486, 103) / (486, 236): exponents (e, e') = (3, 4); differing invariants: ['class sizes', 'pairwise intersections', 'intersection profiles']
+    |N(y)|: [(9, 27)] vs [(9, 27)]; class sizes: [(9, 3)] vs [(3, 9)]
+(486, 105) / (486, 177): exponents (e, e') = (9, 10); differing invariants: ['class sizes', 'pairwise intersections', 'intersection profiles']
+    |N(y)|: [(9, 27)] vs [(9, 27)]; class sizes: [(9, 3)] vs [(3, 9)]
+(486, 105) / (486, 238): exponents (e, e') = (9, 10); differing invariants: ['class sizes', 'pairwise intersections', 'intersection profiles']
+    |N(y)|: [(9, 27)] vs [(9, 27)]; class sizes: [(9, 3)] vs [(3, 9)]
+(486, 177) / (486, 238): exponents (e, e') = (9, 10); differing invariants: none
+    |N(y)|: [(9, 27)] vs [(9, 27)]; class sizes: [(3, 9)] vs [(3, 9)]

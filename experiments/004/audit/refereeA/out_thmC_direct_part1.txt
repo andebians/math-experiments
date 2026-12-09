@@ -1,0 +1,105 @@
+A = [ 3, 9 ], b = 2 (order 54): 4 actions, 4 order-multiset classes (sizes 
+[ 1, 1, 1, 1 ]), bijections verified: 0 of 0; failures: 0; 16 ms
+A = [ 3, 9 ], b = 4 (order 108): 4 actions, 4 order-multiset classes (sizes 
+[ 1, 1, 1, 1 ]), bijections verified: 0 of 0; failures: 0; 14 ms
+A = [ 3, 9 ], b = 8 (order 216): 4 actions, 4 order-multiset classes (sizes 
+[ 1, 1, 1, 1 ]), bijections verified: 0 of 0; failures: 0; 23 ms
+A = [ 9, 9 ], b = 2 (order 162): 3 actions, 3 order-multiset classes (sizes 
+[ 1, 1, 1 ]), bijections verified: 0 of 0; failures: 0; 34 ms
+A = [ 9, 9 ], b = 4 (order 324): 4 actions, 4 order-multiset classes (sizes 
+[ 1, 1, 1, 1 ]), bijections verified: 0 of 0; failures: 0; 41 ms
+A = [ 9, 9 ], b = 8 (order 648): 6 actions, 5 order-multiset classes (sizes 
+[ 1, 1, 1, 1, 2 ]), bijections verified: 1 of 1; failures: 0; 134 ms
+A = [ 9, 9 ], b = 16 (order 1296): 6 actions, 5 order-multiset classes (sizes 
+[ 1, 1, 1, 1, 2 ]), bijections verified: 1 of 1; failures: 0; 280 ms
+A = [ 3, 3 ], b = 8 (order 72): 6 actions, 5 order-multiset classes (sizes 
+[ 1, 1, 1, 1, 2 ]), bijections verified: 1 of 1; failures: 0; 21 ms
+A = [ 3, 3 ], b = 16 (order 144): 6 actions, 5 order-multiset classes (sizes 
+[ 1, 1, 1, 1, 2 ]), bijections verified: 1 of 1; failures: 0; 34 ms
+A = [ 5, 5 ], b = 24 (order 600): 20 actions, 
+11 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4 
+ ]), bijections verified: 9 of 9; failures: 0; 654 ms
+A = [ 5, 5 ], b = 48 (order 1200): 20 actions, 
+11 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4 
+ ]), bijections verified: 9 of 9; failures: 0; 2013 ms
+A = [ 7, 7 ], b = 6 (order 294): 21 actions, 10 order-multiset classes (sizes 
+[ 1, 1, 1, 2, 2, 2, 2, 3, 3, 4 ]), bijections verified: 11 of 11; failures: 
+0; 215 ms
+A = [ 7, 7 ], b = 48 (order 2352): 42 actions, 
+16 order-multiset classes (sizes [ 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 
+  4, 8 ]), bijections verified: 26 of 26; failures: 0; 14200 ms
+A = [ 4, 4 ], b = 3 (order 48): 2 actions, 2 order-multiset classes (sizes 
+[ 1, 1 ]), bijections verified: 0 of 0; failures: 0; 12 ms
+A = [ 4, 4 ], b = 9 (order 144): 2 actions, 2 order-multiset classes (sizes 
+[ 1, 1 ]), bijections verified: 0 of 0; failures: 0; 15 ms
+A = [ 2, 2, 4, 4 ], b = 3 (order 192): 4 actions, 
+4 order-multiset classes (sizes [ 1, 1, 1, 1 ]), bijections verified: 0 of 
+0; failures: 0; 65 ms
+A = [ 2, 2, 2, 2 ], b = 15 (order 240): 6 actions, 
+5 order-multiset classes (sizes [ 1, 1, 1, 1, 2 ]), bijections verified: 1 of 
+1; failures: 0; 53 ms
+A = [ 2, 2, 2, 2 ], b = 45 (order 720): 6 actions, 
+5 order-multiset classes (sizes [ 1, 1, 1, 1, 2 ]), bijections verified: 1 of 
+1; failures: 0; 174 ms
+A = [ 3, 3, 3 ], b = 26 (order 702): 12 actions, 
+6 order-multiset classes (sizes [ 1, 1, 1, 1, 4, 4 ]), bijections verified: 
+6 of 6; failures: 0; 437 ms
+A = [ 3, 3, 3 ], b = 8 (order 216): 10 actions, 
+8 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 1, 2, 2 
+ ]), bijections verified: 2 of 2; failures: 0; 83 ms
+A = [ 3, 3, 3 ], b = 104 (order 2808): 18 actions, 
+10 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 1, 2, 2, 4, 4 
+ ]), bijections verified: 8 of 8; failures: 0; 6415 ms
+A = [ 2, 2, 2, 2, 2, 2 ], b = 3 (order 192): 4 actions, 
+4 order-multiset classes (sizes [ 1, 1, 1, 1 ]), bijections verified: 0 of 
+0; failures: 0; 306 ms
+A = [ 2, 2, 2, 2, 2, 2 ], b = 7 (order 448): 6 actions, 
+3 order-multiset classes (sizes [ 1, 2, 3 ]), bijections verified: 3 of 
+3; failures: 0; 345 ms
+A = [ 2, 2, 2, 2, 2, 2 ], b = 9 (order 576): 5 actions, 
+5 order-multiset classes (sizes [ 1, 1, 1, 1, 1 ]), bijections verified: 0 of 
+0; failures: 0; 583 ms
+A = [ 2, 2, 2, 2, 2, 2 ], b = 21 (order 1344): 13 actions, 
+8 order-multiset classes (sizes [ 1, 1, 1, 1, 2, 2, 2, 3 
+ ]), bijections verified: 5 of 5; failures: 0; 725 ms
+A = [ 2, 2, 2, 2, 2, 2 ], b = 63 (order 4032): 20 actions, 
+10 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 2, 2, 2, 3, 6 
+ ]), bijections verified: 10 of 10; failures: 0; 6084 ms
+A = [ 3, 3, 3, 3 ], b = 2 (order 162): 5 actions, 
+5 order-multiset classes (sizes [ 1, 1, 1, 1, 1 ]), bijections verified: 0 of 
+0; failures: 0; 232 ms
+A = [ 3, 3, 3, 3 ], b = 4 (order 324): 9 actions, 
+9 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 1, 1, 1, 1 
+ ]), bijections verified: 0 of 0; failures: 0; 266 ms
+A = [ 3, 3, 3, 3 ], b = 8 (order 648): 20 actions, 
+14 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3 
+ ]), bijections verified: 6 of 6; failures: 0; 493 ms
+A = [ 3, 3, 3, 3 ], b = 16 (order 1296): 22 actions, 
+15 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 
+  3 ]), bijections verified: 7 of 7; failures: 0; 942 ms
+A = [ 3, 3, 3, 3 ], b = 5 (order 405): 2 actions, 
+2 order-multiset classes (sizes [ 1, 1 ]), bijections verified: 0 of 
+0; failures: 0; 317 ms
+A = [ 3, 3, 3, 3 ], b = 10 (order 810): 7 actions, 
+7 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 1, 1 
+ ]), bijections verified: 0 of 0; failures: 0; 339 ms
+A = [ 3, 3, 3, 3 ], b = 20 (order 1620): 13 actions, 
+12 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 
+ ]), bijections verified: 1 of 1; failures: 0; 585 ms
+A = [ 3, 3, 3, 3 ], b = 40 (order 3240): 28 actions, 
+18 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 
+  2, 2, 3, 4 ]), bijections verified: 10 of 10; failures: 0; 3789 ms
+A = [ 3, 3, 3, 3 ], b = 80 (order 6480): 38 actions, 
+20 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 
+  2, 2, 2, 3, 4, 8 ]), bijections verified: 18 of 18; failures: 0; 25857 ms
+A = [ 5, 5, 5 ], b = 4 (order 500): 20 actions, 
+10 order-multiset classes (sizes [ 1, 1, 1, 1, 2, 2, 2, 3, 3, 4 
+ ]), bijections verified: 10 of 10; failures: 0; 295 ms
+A = [ 5, 5, 5 ], b = 8 (order 1000): 28 actions, 
+13 order-multiset classes (sizes [ 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4 
+ ]), bijections verified: 15 of 15; failures: 0; 818 ms
+A = [ 5, 5, 5 ], b = 24 (order 3000): 60 actions, 
+25 order-multiset classes (sizes [ 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 
+  2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 8 ]), bijections verified: 35 of 
+35; failures: 0; 9964 ms
+(job [5,5,5], b = 124 stopped by the referee after ~4 min: too slow; not completed)

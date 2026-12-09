@@ -1,0 +1,7 @@
+p=3 k=3 n<=13: 203489 labelled configurations, 2655 ~5 classes, separating classes: 0
+p=5 k=3 n<=11: 75581 labelled configurations, 1172 ~5 classes, separating classes: 0
+p=7 k=3 n<=11: 75581 labelled configurations, 1172 ~5 classes, separating classes: 0
+p=3 k=4 n<=7: 245156 labelled configurations, 239 ~5 classes, separating classes: 0
+p=5 k=4 n<=6: 74612 labelled configurations, 122 ~5 classes, separating classes: 0
+p=7 k=4 n<=6: 74612 labelled configurations, 122 ~5 classes, separating classes: 0
+finished

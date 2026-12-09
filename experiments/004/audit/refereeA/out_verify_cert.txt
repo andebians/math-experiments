@@ -1,0 +1,5 @@
+bijections in the certificate: 683; representatives (blocks): 1304; equalities f(x^k)=f(x)^k checked: 1142041
+groups covered: 1987 of 1987 ; all bijections valid and classes as recomputed: True
+pairs of representatives in a common class: 3517; not separated by any Gamma_t: 0
+MINIMALITY CERTIFICATE INDEPENDENTLY CONFIRMED
+python3 verify_cert.py  2.78s user 0.02s system 99% cpu 2.807 total

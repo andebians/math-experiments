@@ -11,37 +11,115 @@
 <p>Experiment 004</p>
 <p><strong>The mathematical content was generated primarily by AI. It has not been independently reviewed by a human expert. Correctness and novelty claims remain provisional.</strong></p>
 <h2>Date</h2>
-<p>8 December 2026.</p>
+<p>8 December 2026 (revision 1), 9 December 2026 (revision 2; see the revision history at the end of this page).</p>
 <h2>Original research question and reference</h2>
-<p>Problem 6.1 of A. Fernandes, C. Qureshi, L. Reis, S. Ribas, <a href="https://arxiv.org/abs/2609.20516">On a class of combinatorial group invariants</a>, arXiv:2609.20516. It asks: do there exist finite groups G, H such that, for every integer t, the functional digraphs of x &rarr; x<sup>t</sup> are isomorphic (G ~<sub>5</sub> H), although no single bijection f satisfies f(x<sup>t</sup>) = f(x)<sup>t</sup> for all x and t (G not ~<sub>2</sub> H)?</p>
+<p>Problem 6.1 of A. Fernandes, C. Qureshi, L. Reis, S. Ribas, <a href="https://arxiv.org/abs/2609.20516">On a class of combinatorial group invariants</a>, arXiv:2609.20516. It asks: do there exist finite groups G, H such that, for every integer t, the functional digraphs of x &rarr; x<sup>t</sup> are isomorphic (G ~<sub>5</sub> H), although no single bijection f satisfies f(x<sup>t</sup>) = f(x)<sup>t</sup> for all x and t (G not ~<sub>2</sub> H)? Call such a pair separating. Revision 2 asks in addition: why do separating pairs exist, are there infinitely many essentially different ones, which classes of groups contain none, and what is the smallest order? The last three questions touch Problems 6.3 and 6.4 of the same paper.</p>
 <h2>Abstract</h2>
-<p>SmallGroup(288,610) and SmallGroup(288,621) form such a pair. Non-equivalence is proved by a counting invariant: the number of elements x of order 12 such that x<sup>6</sup> has exactly 84 square roots of order 4 and x<sup>4</sup> has exactly 19 fourth roots of order 6. This number is 24 for the first group and 0 for the second, and every simultaneous power-preserving bijection preserves it. Isomorphism of the power-map digraphs is certified by explicit bijections for all exponents mod 12. A search of all groups of order up to 500 finds no such pair of smaller order. The minimality result is conditional on Theorems 1.7 and 1.8 of the source paper.</p>
+<p>The first separating pair, of order 4374, was published by another group in November 2026, together with a proof in Lean (see Related discussions). Revision 1 exhibited a separating pair of order 288, SmallGroup(288,610) and SmallGroup(288,621), found by computer search. Revision 2 explains the phenomenon and proves the following.</p>
+<ol>
+<li>For every abelian group B of odd order m &gt; 1 there is an explicit separating pair G<sub>B</sub>, H<sub>B</sub> of order 32m<sup>2</sup>, of the form (B &times; B) &#8906; Q with Q of order 32. Already the two maps x &rarr; x<sup>2</sup> and x &rarr; x<sup>u</sup>, where u is the exponent of B, admit no common bijection. For B = C<sub>3</sub> this is the pair of order 288.</li>
+<li>A second family, of order q&middot;r<sup>7</sup> for every odd prime power r and every prime q dividing r &minus; 1, generalises the example of order 4374. Hence for any two distinct primes there is a separating pair whose order is divisible by exactly these primes, and there are separating pairs of odd order.</li>
+<li>In the other direction: for groups A &#8906; B with A abelian, B cyclic and coprime orders, equality of the multisets of element orders already implies the existence of a power-preserving bijection. In particular no separating pair contains a group with all Sylow subgroups cyclic, none has squarefree order, and none contains a group all of whose elements have prime power order.</li>
+<li>288 is the smallest order of a separating pair. For orders up to 192 a computer search by the other group had found none. In revision 1 the statement depended on two theorems of the source paper and on certificates of an external graph-isomorphism program; it now rests on short proofs in the note and on a certificate of 683 explicit bijections that a GAP program checks in about ten seconds.</li>
+<li>For each of the five separating pairs of order at most 500 listed in revision 1, two exponents suffice to exclude a common bijection.</li>
+</ol>
+<p>For cyclic B the existence statement in 1 (G<sub>B</sub> ~<sub>5</sub> H<sub>B</sub> and not G<sub>B</sub> ~<sub>2</sub> H<sub>B</sub>) is machine-checked in Lean 4; the refinement to two maps is not formalised.</p>
+<p>Section 9 of the note lists open questions. The main one is whether separating pairs exist among groups with abelian Sylow subgroups. As a first case the note treats the groups F<sub>p</sub><sup>n</sup> &#8906; C<sub>2</sub><sup>k</sup> with p odd: for them it gives explicit criteria for both relations (Proposition 23) and proves that a power-preserving bijection exists only between isomorphic groups (Proposition 24). A search through all isomorphism types in the ranges listed below found no separating pair of this kind.</p>
 <h2>Verification status</h2>
 <ul>
-<li><strong>Classification:</strong> new result, not independently verified. The question itself was answered earlier by another group (an example of order 4374, see Related discussions). The order-288 pair, the counting proof and the minimality are, as far as we found, new.</li>
-<li>Main theorem (b), non-equivalence: short proof (Lemma 3 of the note), using counts computed independently in GAP (code/invariant.g) and in Python from exported power tables (code/invariant_check.py).</li>
-<li>Main theorem (a), power-map digraph isomorphism: explicit bijections (certificates/cert_288_610_621.g), checked in GAP against the group multiplication (code/verify_cert.g).</li>
-<li>Minimality (no pair below order 288): computer-assisted. It depends on Theorems 1.7 and 1.8 of arXiv:2609.20516 (formalised without sorry in google-deepmind/formal-papers-2026; we did not build that formalisation), on the completeness of the GAP SmallGroups library, and on nauty certificates for 1203 pairs. A GAP-only audit separates every remaining pair below 288 by an explicit invariant (logs/audit_min.log, logs/audit_192.log).</li>
-<li>Further pairs up to order 500: (432,95)/(432,96), (486,165)/(486,166), (486,103)/(486,236), (486,105)/(486,177); each certified in the same way.</li>
-<li>Limitations: not reviewed by a human expert. No conceptual explanation of why these groups behave this way. The search stops at order 500.</li>
-<li>Model: Claude Opus 5.5 (claude-opus-5-5) in Claude Code. The human researcher chose the problems, priorities, budgets and verification standards; the AI wrote the code, ran the computations and drafted the text. GAP 4.16.1, nauty 2.9.3, pynauty 2.8.8.1, Python 3.15.2, networkx 3.7. About 30 CPU-minutes on one laptop.</li>
+<li><strong>Classification:</strong> new results, formally verified in part, minimality computer-assisted, not independently reviewed. The question itself was answered earlier by another group: one example of order 4374 with a proof in Lean, and a computer search up to order 192 (see Related discussions). As far as the searches of 8 and 9 December 2026 show, the following are new: the pair of order 288, the fact that no smaller order occurs (new part: the orders 193 to 287), the two infinite families, the explanation of the mechanism, and statement 3 except its last sentence, which follows from the source paper. The searches were not exhaustive.</li>
+<li>Statement 1 (Theorem 1 of the note): written proof, Sections 3.3 and 3.4. Machine-checked for B = Z/m and every odd m &ge; 3: Lean 4.33.1 with Mathlib v4.33.1, theorems <code>PowerMaps.main</code>, <code>PowerMaps.card_G</code>, <code>PowerMaps.card_H</code> and <code>PowerMaps.problem_6_1</code> in <a href="lean/PowerMaps/Main.lean">lean/PowerMaps/Main.lean</a>; no <code>sorry</code>; axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; kernel replay passed (<a href="lean/logs/clean_rebuild_2026-12-09.log">build log</a>, <a href="lean/logs/audit_output.txt">axiom report</a>, <a href="lean/logs/verify_fresh_checkout_2026-12-09.log">run from a fresh checkout</a>, <a href="lean/logs/verify_after_fix_2026-12-09.log">run of the corrected script</a>). The definitions of the two relations are copied from the Lean formalisation of the source paper. Not in Lean: non-cyclic B, the two-exponent refinement, and the identification of the case m = 3 with SmallGroup(288,610) and SmallGroup(288,621), which is a GAP computation (<a href="logs/family_a_ids.log">logs/family_a_ids.log</a>). Exhaustive computations for m = 3, 5, 7, 9, 15 agree (<a href="logs/family_a.log">logs/family_a.log</a>, <a href="logs/explicit_bijections.log">logs/explicit_bijections.log</a>). For the two-exponent statement, the invariant used in its proof was computed on all elements for B = Z/m with m = 3, 5, 7, 9, 15 and for B = C<sub>3</sub> &times; C<sub>3</sub>, with u = exp B and u = 3 exp B, which represent every admissible u modulo the exponent 4 exp B of the groups (<a href="logs/family_a_b.log">logs/family_a_b.log</a>); since every bijection that commutes with the two maps preserves this invariant, the different values exclude every such bijection. For SmallGroup(288,610) and SmallGroup(288,621) themselves, colour refinement of the structure with the maps x &rarr; x<sup>2</sup> and x &rarr; x<sup>3</sup> separates the two groups (<a href="logs/two_exponents.log">logs/two_exponents.log</a>). For other non-cyclic B there are only the runs of referee A (<a href="audit/refereeA/README.md">audit/refereeA/</a>). Both statements for the pair of order 288 were checked again separately before publication, and AUDIT.md (section 4) explains why the exponents checked cover every integer and why the arguments exclude every bijection.</li>
+<li>Statement 2 (Theorem 2 and Corollary 3): written proof, Section 4. Confirmed by exhaustive computation for (r, q) = (3, 2), (5, 2), (7, 3) (<a href="logs/family_b_3_2.log">logs/family_b_3_2.log</a>, <a href="logs/family_b_5_2.log">logs/family_b_5_2.log</a>, <a href="logs/family_b_7_3.log">logs/family_b_7_3.log</a>). Not formalised.</li>
+<li>Statement 3 (Theorem 4): written proof, Section 5. The bijection of the proof was constructed and checked for all 2907 metacyclic presentations of order at most 400 with coprime orders of the two cyclic groups (<a href="logs/zgroups_check_400.log">logs/zgroups_check_400.log</a>). This tests the construction more than the statement, because only four of the 931 classes of equal order multisets contain two non-isomorphic groups (<a href="logs/zgroups_isotypes.log">logs/zgroups_isotypes.log</a>). The statement was also compared with the minimality certificate (<a href="logs/classA_crosscheck.log">logs/classA_crosscheck.log</a>), which covers three pairs with non-cyclic A. Referee A ran the construction with its own programs for the groups of this form in the SmallGroups library up to order 2000, apart from 17 orders, and for the products A &#8906; C<sub>b</sub> of 49 further pairs (A, b) with A non-cyclic, one for each conjugacy class of elements of Aut(A) of order dividing b (292 bijections), without failure (<a href="audit/refereeA/README.md">audit/refereeA/</a>). Not formalised.</li>
+<li>Statement 4 (Theorem 5): computer-assisted. Three lemmas with written proofs (Section 6) reduce it to the 3475 non-nilpotent groups of non-prime-power order below 288. For these, <a href="minimality/README.md">the certificate in minimality/</a> gives 683 explicit power-preserving bijections and the verifier finds, for each of the remaining 3517 pairs of representatives, an exponent t with non-isomorphic digraphs. The verifier uses GAP 4.16.1 only (<a href="minimality/logs/verify.log">log</a>); it rejects 15 deliberately damaged certificates (<a href="minimality/logs/mutation_tests.log">log</a>). Assumptions: GAP computes correctly and its SmallGroups library is complete below order 288.</li>
+<li>Statement 5 (Remark 21): computation (<a href="logs/two_exponents.log">logs/two_exponents.log</a>, <a href="logs/two_exponents_sets.log">logs/two_exponents_sets.log</a>).</li>
+<li>Section 9 (Propositions 23 and 24): written proofs; Proposition 24 was added after the first referee report and was checked in the second review round, by hand and, in small cases, with the referee's own programs (<a href="audit/referee2/README.md">audit/referee2/</a>). Checks in small cases: <a href="logs/elab_consistency.log">logs/elab_consistency.log</a> (criteria against brute force), <a href="logs/elab_iso_check.log">logs/elab_iso_check.log</a> (Proposition 24). Search for separating pairs F<sub>p</sub><sup>n</sup> &#8906; C<sub>2</sub><sup>k</sup> over all isomorphism types, none found: k = 3 with p = 3, n &le; 24 and p = 5, 7, n &le; 20; k = 4 with p = 3, n &le; 19, p = 5, n &le; 16 and p = 7, n &le; 14; k = 5 with p = 3, n &le; 14 and p = 5, n &le; 12; k = 6 with p = 3, n &le; 10 (logs/elab_orbits_*.log). In these ranges the two multisets of Proposition 23 determine the group up to isomorphism among the groups of this shape with the same p, n and k. This is a bounded search, not a proof.</li>
+<li>From revision 1, unchanged: explicit bijections for every exponent for the pairs (288,610)/(288,621), (432,95)/(432,96), (486,165)/(486,166), (486,103)/(486,236), (486,105)/(486,177), checked in GAP (certificates/, code/verify_cert.g). The statement that these are all separating pairs of order at most 500 up to ~<sub>2</sub> rests, for orders 288 to 500, on the search programs of revision 1 and on two theorems of the source paper; it was not re-certified.</li>
+<li>Review: the note of revision 2 was read by three AI referee instances, each with a context separate from the instance that wrote the note. In a first round, one checked the mathematics of Sections 2 to 6 and one the account of prior work; in a second round, one checked the changes made after the first round, the parts added afterwards, and the two statements on the pair of order 288. The first found no error in a statement; it found three one-line gaps in proofs and wording that claimed too much, among them the description of what the Lean proof covers. The second found that the first draft's account of earlier work was wrong in several points; these are corrected and listed under Revision history. The third found no error and no gap; it confirmed both statements on the pair of order 288 by hand and with its own programs, and pointed out five minor points: imprecise or out-of-date descriptions of checks, a wrong file path and unfinished texts of the package. These were corrected. The same instance then read the corrections again; it asked for further precision in the texts and found, by reading the script lean/verify.sh, that it would have reported success had the kernel replay failed (every recorded run printed leanchecker: OK). Both were corrected before publication, and a final check by the same instance confirmed the corrections. All findings and the changes made are in <a href="AUDIT.md">AUDIT.md</a>; the programs of the referees are in audit/refereeA/ and audit/referee2/. In addition, the reproduction commands, except those listed in the log as not run again, were run from a fresh checkout before publication, with the same results as the published logs (<a href="logs/fresh_checkout_2026-12-09.txt">logs/fresh_checkout_2026-12-09.txt</a>).</li>
+<li>Limitations: not reviewed by a human expert. The searches for prior work are not exhaustive. Bounded searches for separating pairs with abelian Sylow subgroups found none; whether such pairs exist is open (Question 22 of the note). The completeness of the list of pairs between orders 288 and 500 still rests on revision 1.</li>
+<li>Models: revision 1 by Claude Opus 5.5 (claude-opus-5-5); revision 2 by Claude Fable 5.2 (claude-fable-5-2), with the second review round, the run from a fresh checkout and the last corrections by Claude Opus 5.5; all in Claude Code. The referees of the first round were instances of Claude Fable 5.2, the referee of the second round an instance of Claude Opus 5.5. The human researcher chose the problems, priorities, budgets and verification standards; the AI wrote the proofs and programs, ran the computations and drafted the text. Software: GAP 4.16.1 with SmallGrp 1.7.0, Python 3.15.2, Lean 4.33.1 with Mathlib v4.33.1, nauty 2.9.3 (generation of certificates only).</li>
 </ul>
 <h2>PDF</h2>
 <p><a href="note.pdf">note.pdf</a></p>
 <h2>LaTeX source</h2>
 <p><a href="note.tex">note.tex</a></p>
 <h2>Code and proof files</h2>
-<p>Research log and reproduction instructions: <a href="NOTES.md">NOTES.md</a>. To reproduce the main theorem with GAP 4.16.1, run from this directory <code>gap -q code/invariant.g</code> (counting invariant), and in a GAP session <code>Read("certificates/cert_288_610_621.g"); Read("code/verify_cert.g");</code> (isomorphism certificates). The full search exports (about 500 MB) are regenerable with code/export.g and are not included.</p>
+<p>Overview: <a href="README.md">README.md</a>. Research log and reproduction instructions for both revisions: <a href="NOTES.md">NOTES.md</a>. Audit and prior work: <a href="AUDIT.md">AUDIT.md</a>. Checksums of all files: <a href="SHA256SUMS">SHA256SUMS</a>.</p>
+<p>To reproduce: Lean, with elan, <code>(cd lean &amp;&amp; ./verify.sh)</code>, whose output must contain <code>leanchecker: OK</code> (if <code>leanchecker</code> is missing from the toolchain, the script skips the replay and still exits with status 0); minimality, with GAP 4.16.1, <code>(cd minimality &amp;&amp; gap -q -A -b verify_minimality.g | tail -1)</code>, expected output <code>FINAL RESULT: PASS</code>; families, with Python 3, <code>python3 code/family_a.py 3 5 7 9</code> and <code>python3 code/family_b.py 3 2</code>. The full list of commands is in NOTES.md.</p>
+<p>Lean package (statement 1). The file lean/PowerMaps/Defs.lean contains declarations copied from google-deepmind/formal-papers-2026 under the Apache License 2.0; the licence text is lean/LICENSE-APACHE-2.0.</p>
 <ul>
+<li><a href="lean/.gitignore">lean/.gitignore</a></li>
+<li><a href="lean/LICENSE-APACHE-2.0">lean/LICENSE-APACHE-2.0</a></li>
+<li><a href="lean/PowerMaps.lean">lean/PowerMaps.lean</a></li>
+<li><a href="lean/lake-manifest.json">lean/lake-manifest.json</a></li>
+<li><a href="lean/lakefile.toml">lean/lakefile.toml</a></li>
+<li><a href="lean/lean-toolchain">lean/lean-toolchain</a></li>
+<li><a href="lean/verify.sh">lean/verify.sh</a></li>
+<li><a href="lean/PowerMaps/Audit.lean">lean/PowerMaps/Audit.lean</a></li>
+<li><a href="lean/PowerMaps/Defs.lean">lean/PowerMaps/Defs.lean</a></li>
+<li><a href="lean/PowerMaps/Family.lean">lean/PowerMaps/Family.lean</a></li>
+<li><a href="lean/PowerMaps/Main.lean">lean/PowerMaps/Main.lean</a></li>
+<li><a href="lean/PowerMaps/NotRelTwo.lean">lean/PowerMaps/NotRelTwo.lean</a></li>
+<li><a href="lean/PowerMaps/Presentation.lean">lean/PowerMaps/Presentation.lean</a></li>
+<li><a href="lean/PowerMaps/Q32.lean">lean/PowerMaps/Q32.lean</a></li>
+<li><a href="lean/PowerMaps/RelFive.lean">lean/PowerMaps/RelFive.lean</a></li>
+<li><a href="lean/logs/audit_output.txt">lean/logs/audit_output.txt</a></li>
+<li><a href="lean/logs/clean_rebuild_2026-12-09.log">lean/logs/clean_rebuild_2026-12-09.log</a></li>
+<li><a href="lean/logs/scan_forbidden.log">lean/logs/scan_forbidden.log</a></li>
+<li><a href="lean/logs/verify_after_fix_2026-12-09.log">lean/logs/verify_after_fix_2026-12-09.log</a></li>
+<li><a href="lean/logs/verify_fresh_checkout_2026-12-09.log">lean/logs/verify_fresh_checkout_2026-12-09.log</a></li>
+<li><a href="lean/tools/CrossCheck.lean">lean/tools/CrossCheck.lean</a></li>
+<li><a href="lean/tools/check_axioms.py">lean/tools/check_axioms.py</a></li>
+<li><a href="lean/tools/compare_defs.py">lean/tools/compare_defs.py</a></li>
+<li><a href="lean/tools/crosscheck.py">lean/tools/crosscheck.py</a></li>
+<li><a href="lean/tools/offline_clean_rebuild.sh">lean/tools/offline_clean_rebuild.sh</a></li>
+<li><a href="lean/tools/scan_forbidden.py">lean/tools/scan_forbidden.py</a></li>
+</ul>
+<p>Minimality certificate (statement 4). The 25 certificate files minimality/cert/o&lt;n&gt;.txt are listed in <a href="minimality/cert/INDEX.txt">minimality/cert/INDEX.txt</a> and in <a href="minimality/SHA256SUMS">minimality/SHA256SUMS</a>.</p>
+<ul>
+<li><a href="minimality/README.md">minimality/README.md</a></li>
+<li><a href="minimality/SHA256SUMS">minimality/SHA256SUMS</a></li>
+<li><a href="minimality/compare_previous_audit.py">minimality/compare_previous_audit.py</a></li>
+<li><a href="minimality/direct_check.g">minimality/direct_check.g</a></li>
+<li><a href="minimality/export_powers.g">minimality/export_powers.g</a></li>
+<li><a href="minimality/gen_cert.py">minimality/gen_cert.py</a></li>
+<li><a href="minimality/test_verifier.py">minimality/test_verifier.py</a></li>
+<li><a href="minimality/verify_minimality.g">minimality/verify_minimality.g</a></li>
+<li><a href="minimality/cert/INDEX.txt">minimality/cert/INDEX.txt</a></li>
+<li><a href="minimality/control/o288_class610.txt">minimality/control/o288_class610.txt</a></li>
+<li><a href="minimality/logs/compare_previous_audit.log">minimality/logs/compare_previous_audit.log</a></li>
+<li><a href="minimality/logs/direct_check.log">minimality/logs/direct_check.log</a></li>
+<li><a href="minimality/logs/export_002_191.log">minimality/logs/export_002_191.log</a></li>
+<li><a href="minimality/logs/export_192_192.log">minimality/logs/export_192_192.log</a></li>
+<li><a href="minimality/logs/export_193_287_and_control.log">minimality/logs/export_193_287_and_control.log</a></li>
+<li><a href="minimality/logs/generator.log">minimality/logs/generator.log</a></li>
+<li><a href="minimality/logs/generator_sep.txt">minimality/logs/generator_sep.txt</a></li>
+<li><a href="minimality/logs/mutation_tests.log">minimality/logs/mutation_tests.log</a></li>
+<li><a href="minimality/logs/sha256_first_generation.txt">minimality/logs/sha256_first_generation.txt</a></li>
+<li><a href="minimality/logs/verify.log">minimality/logs/verify.log</a></li>
+</ul>
+<p>Programs. Revision 2 added family_a.py, family_a_b.py, family_a_ids.g, explicit_bijections.py, family_b.py, zgroups_check.py, zgroups_isotypes.g, classA_crosscheck.py, two_exponents_export.g, two_exponents.py, two_exponents_sets.py, elab_search.py, elab_orbits.py, elab_iso_check.py, elab_consistency.py and agroup_search.py; the other files are those of revision 1.</p>
+<ul>
+<li><a href="code/agroup_search.py">code/agroup_search.py</a></li>
 <li><a href="code/analyze.py">code/analyze.py</a></li>
 <li><a href="code/analyze2.py">code/analyze2.py</a></li>
 <li><a href="code/audit_192.g">code/audit_192.g</a></li>
 <li><a href="code/audit_192_pairs.g">code/audit_192_pairs.g</a></li>
 <li><a href="code/audit_min.g">code/audit_min.g</a></li>
+<li><a href="code/classA_crosscheck.py">code/classA_crosscheck.py</a></li>
 <li><a href="code/ctrl_dread.py">code/ctrl_dread.py</a></li>
 <li><a href="code/dre_hash.py">code/dre_hash.py</a></li>
 <li><a href="code/dread.py">code/dread.py</a></li>
+<li><a href="code/elab_consistency.py">code/elab_consistency.py</a></li>
+<li><a href="code/elab_iso_check.py">code/elab_iso_check.py</a></li>
+<li><a href="code/elab_orbits.py">code/elab_orbits.py</a></li>
+<li><a href="code/elab_search.py">code/elab_search.py</a></li>
+<li><a href="code/explicit_bijections.py">code/explicit_bijections.py</a></li>
 <li><a href="code/export.g">code/export.g</a></li>
+<li><a href="code/family_a.py">code/family_a.py</a></li>
+<li><a href="code/family_a_b.py">code/family_a_b.py</a></li>
+<li><a href="code/family_a_ids.g">code/family_a_ids.g</a></li>
+<li><a href="code/family_b.py">code/family_b.py</a></li>
 <li><a href="code/fg_iso.py">code/fg_iso.py</a></li>
 <li><a href="code/invariant.g">code/invariant.g</a></li>
 <li><a href="code/invariant2.g">code/invariant2.g</a></li>
@@ -54,8 +132,15 @@
 <li><a href="code/run2.g">code/run2.g</a></li>
 <li><a href="code/test_fgcanon.py">code/test_fgcanon.py</a></li>
 <li><a href="code/test_lamcert.py">code/test_lamcert.py</a></li>
+<li><a href="code/two_exponents.py">code/two_exponents.py</a></li>
+<li><a href="code/two_exponents_export.g">code/two_exponents_export.g</a></li>
+<li><a href="code/two_exponents_sets.py">code/two_exponents_sets.py</a></li>
 <li><a href="code/verify_cert.g">code/verify_cert.g</a></li>
-</ul><ul>
+<li><a href="code/zgroups_check.py">code/zgroups_check.py</a></li>
+<li><a href="code/zgroups_isotypes.g">code/zgroups_isotypes.g</a></li>
+</ul>
+<p>Bijection certificates of revision 1.</p>
+<ul>
 <li><a href="certificates/cert_288_610_621.g">certificates/cert_288_610_621.g</a></li>
 <li><a href="certificates/cert_288_610_621.json">certificates/cert_288_610_621.json</a></li>
 <li><a href="certificates/cert_432_95_96.g">certificates/cert_432_95_96.g</a></li>
@@ -68,20 +153,147 @@
 <li><a href="certificates/cert_486_105_238.json">certificates/cert_486_105_238.json</a></li>
 <li><a href="certificates/cert_486_165_166.g">certificates/cert_486_165_166.g</a></li>
 <li><a href="certificates/cert_486_165_166.json">certificates/cert_486_165_166.json</a></li>
-</ul><ul>
+</ul>
+<p>Logs.</p>
+<ul>
+<li><a href="logs/agroup2_13_2_4_3.log">logs/agroup2_13_2_4_3.log</a></li>
+<li><a href="logs/agroup2_3_5_2_2_2.log">logs/agroup2_3_5_2_2_2.log</a></li>
+<li><a href="logs/agroup2_5_2_4_4.log">logs/agroup2_5_2_4_4.log</a></li>
+<li><a href="logs/agroup2_5_3_4_2.log">logs/agroup2_5_3_4_2.log</a></li>
+<li><a href="logs/agroup2_7_3_3_3.log">logs/agroup2_7_3_3_3.log</a></li>
+<li><a href="logs/agroup2_7_3_6_2.log">logs/agroup2_7_3_6_2.log</a></li>
+<li><a href="logs/agroup_p3_2222_n4.log">logs/agroup_p3_2222_n4.log</a></li>
 <li><a href="logs/audit_192.log">logs/audit_192.log</a></li>
 <li><a href="logs/audit_min.log">logs/audit_min.log</a></li>
+<li><a href="logs/classA_crosscheck.log">logs/classA_crosscheck.log</a></li>
+<li><a href="logs/elab_consistency.log">logs/elab_consistency.log</a></li>
+<li><a href="logs/elab_iso_check.log">logs/elab_iso_check.log</a></li>
+<li><a href="logs/elab_orbits_3_2_30.log">logs/elab_orbits_3_2_30.log</a></li>
+<li><a href="logs/elab_orbits_3_3_24.log">logs/elab_orbits_3_3_24.log</a></li>
+<li><a href="logs/elab_orbits_3_4_19.log">logs/elab_orbits_3_4_19.log</a></li>
+<li><a href="logs/elab_orbits_3_5_14.log">logs/elab_orbits_3_5_14.log</a></li>
+<li><a href="logs/elab_orbits_3_6_10.log">logs/elab_orbits_3_6_10.log</a></li>
+<li><a href="logs/elab_orbits_5_2_30.log">logs/elab_orbits_5_2_30.log</a></li>
+<li><a href="logs/elab_orbits_5_3_20.log">logs/elab_orbits_5_3_20.log</a></li>
+<li><a href="logs/elab_orbits_5_4_16.log">logs/elab_orbits_5_4_16.log</a></li>
+<li><a href="logs/elab_orbits_5_5_12.log">logs/elab_orbits_5_5_12.log</a></li>
+<li><a href="logs/elab_orbits_7_3_20.log">logs/elab_orbits_7_3_20.log</a></li>
+<li><a href="logs/elab_orbits_7_4_14.log">logs/elab_orbits_7_4_14.log</a></li>
+<li><a href="logs/elab_search.log">logs/elab_search.log</a></li>
+<li><a href="logs/elab_search_v2.log">logs/elab_search_v2.log</a></li>
+<li><a href="logs/explicit_bijections.log">logs/explicit_bijections.log</a></li>
+<li><a href="logs/family_a.log">logs/family_a.log</a></li>
+<li><a href="logs/family_a_b.log">logs/family_a_b.log</a></li>
+<li><a href="logs/family_a_ids.log">logs/family_a_ids.log</a></li>
+<li><a href="logs/family_b_3_2.log">logs/family_b_3_2.log</a></li>
+<li><a href="logs/family_b_5_2.log">logs/family_b_5_2.log</a></li>
+<li><a href="logs/family_b_7_3.log">logs/family_b_7_3.log</a></li>
+<li><a href="logs/fresh_checkout_2026-12-09.txt">logs/fresh_checkout_2026-12-09.txt</a></li>
 <li><a href="logs/gap_201_500.log">logs/gap_201_500.log</a></li>
 <li><a href="logs/run_201_500.log">logs/run_201_500.log</a></li>
 <li><a href="logs/run_2_200.log">logs/run_2_200.log</a></li>
+<li><a href="logs/two_exponents.log">logs/two_exponents.log</a></li>
+<li><a href="logs/two_exponents_sets.log">logs/two_exponents_sets.log</a></li>
+<li><a href="logs/zgroups_check_400.log">logs/zgroups_check_400.log</a></li>
+<li><a href="logs/zgroups_isotypes.log">logs/zgroups_isotypes.log</a></li>
+</ul>
+<p>Programs and outputs of the referees of revision 2 (see <a href="audit/refereeA/README.md">audit/refereeA/README.md</a> and <a href="audit/referee2/README.md">audit/referee2/README.md</a>).</p>
+<ul>
+<li><a href="audit/referee2/FINAL_CHECK.md">audit/referee2/FINAL_CHECK.md</a></li>
+<li><a href="audit/referee2/README.md">audit/referee2/README.md</a></li>
+<li><a href="audit/referee2/REPORT.md">audit/referee2/REPORT.md</a></li>
+<li><a href="audit/referee2/REREAD.md">audit/referee2/REREAD.md</a></li>
+<li><a href="audit/referee2/burnside.py">audit/referee2/burnside.py</a></li>
+<li><a href="audit/referee2/check_b_only.py">audit/referee2/check_b_only.py</a></li>
+<li><a href="audit/referee2/check_lib.py">audit/referee2/check_lib.py</a></li>
+<li><a href="audit/referee2/check_model.py">audit/referee2/check_model.py</a></li>
+<li><a href="audit/referee2/classA_cyclic.g">audit/referee2/classA_cyclic.g</a></li>
+<li><a href="audit/referee2/export_lib.g">audit/referee2/export_lib.g</a></li>
+<li><a href="audit/referee2/fg.py">audit/referee2/fg.py</a></li>
+<li><a href="audit/referee2/gap_iso_test.py">audit/referee2/gap_iso_test.py</a></li>
+<li><a href="audit/referee2/glcycles.g">audit/referee2/glcycles.g</a></li>
+<li><a href="audit/referee2/glcycles.txt">audit/referee2/glcycles.txt</a></li>
+<li><a href="audit/referee2/glorbits.py">audit/referee2/glorbits.py</a></li>
+<li><a href="audit/referee2/ident.g">audit/referee2/ident.g</a></li>
+<li><a href="audit/referee2/lib_bij.g">audit/referee2/lib_bij.g</a></li>
+<li><a href="audit/referee2/model.py">audit/referee2/model.py</a></li>
+<li><a href="audit/referee2/out_burnside.txt">audit/referee2/out_burnside.txt</a></li>
+<li><a href="audit/referee2/out_check_b_only_9.txt">audit/referee2/out_check_b_only_9.txt</a></li>
+<li><a href="audit/referee2/out_check_lib.txt">audit/referee2/out_check_lib.txt</a></li>
+<li><a href="audit/referee2/out_check_model_3.txt">audit/referee2/out_check_model_3.txt</a></li>
+<li><a href="audit/referee2/out_check_model_3x3.txt">audit/referee2/out_check_model_3x3.txt</a></li>
+<li><a href="audit/referee2/out_check_model_5.txt">audit/referee2/out_check_model_5.txt</a></li>
+<li><a href="audit/referee2/out_classA_cyclic.txt">audit/referee2/out_classA_cyclic.txt</a></li>
+<li><a href="audit/referee2/out_export_lib.txt">audit/referee2/out_export_lib.txt</a></li>
+<li><a href="audit/referee2/out_gap_iso_a.txt">audit/referee2/out_gap_iso_a.txt</a></li>
+<li><a href="audit/referee2/out_gap_iso_b.txt">audit/referee2/out_gap_iso_b.txt</a></li>
+<li><a href="audit/referee2/out_gap_iso_c.txt">audit/referee2/out_gap_iso_c.txt</a></li>
+<li><a href="audit/referee2/out_glcycles.txt">audit/referee2/out_glcycles.txt</a></li>
+<li><a href="audit/referee2/out_ident.txt">audit/referee2/out_ident.txt</a></li>
+<li><a href="audit/referee2/out_rerun_elab_3_4_12.txt">audit/referee2/out_rerun_elab_3_4_12.txt</a></li>
+<li><a href="audit/referee2/out_rerun_elab_3_5_9.txt">audit/referee2/out_rerun_elab_3_5_9.txt</a></li>
+<li><a href="audit/referee2/out_rerun_elab_3_6_7.txt">audit/referee2/out_rerun_elab_3_6_7.txt</a></li>
+<li><a href="audit/referee2/out_rerun_elab_5_3_14.txt">audit/referee2/out_rerun_elab_5_3_14.txt</a></li>
+<li><a href="audit/referee2/out_test_elab_a.txt">audit/referee2/out_test_elab_a.txt</a></li>
+<li><a href="audit/referee2/out_test_elab_b.txt">audit/referee2/out_test_elab_b.txt</a></li>
+<li><a href="audit/referee2/out_verify_lib_bij.txt">audit/referee2/out_verify_lib_bij.txt</a></li>
+<li><a href="audit/referee2/rerun_family_a_b.txt">audit/referee2/rerun_family_a_b.txt</a></li>
+<li><a href="audit/referee2/test_elab.py">audit/referee2/test_elab.py</a></li>
+<li><a href="audit/referee2/verify_lib_bij.g">audit/referee2/verify_lib_bij.g</a></li>
+<li><a href="audit/refereeA/README.md">audit/refereeA/README.md</a></li>
+<li><a href="audit/refereeA/REPORT.md">audit/refereeA/REPORT.md</a></li>
+<li><a href="audit/refereeA/count5.py">audit/refereeA/count5.py</a></li>
+<li><a href="audit/refereeA/export_pw.g">audit/refereeA/export_pw.g</a></li>
+<li><a href="audit/refereeA/extra.g">audit/refereeA/extra.g</a></li>
+<li><a href="audit/refereeA/extra.py">audit/refereeA/extra.py</a></li>
+<li><a href="audit/refereeA/extra2.g">audit/refereeA/extra2.g</a></li>
+<li><a href="audit/refereeA/fam1.py">audit/refereeA/fam1.py</a></li>
+<li><a href="audit/refereeA/fam2.py">audit/refereeA/fam2.py</a></li>
+<li><a href="audit/refereeA/gap_counts.g">audit/refereeA/gap_counts.g</a></li>
+<li><a href="audit/refereeA/gap_ids.g">audit/refereeA/gap_ids.g</a></li>
+<li><a href="audit/refereeA/ids_min.g">audit/refereeA/ids_min.g</a></li>
+<li><a href="audit/refereeA/out_count5.txt">audit/refereeA/out_count5.txt</a></li>
+<li><a href="audit/refereeA/out_extra2_gap.txt">audit/refereeA/out_extra2_gap.txt</a></li>
+<li><a href="audit/refereeA/out_extra_gap.txt">audit/refereeA/out_extra_gap.txt</a></li>
+<li><a href="audit/refereeA/out_extra_py.txt">audit/refereeA/out_extra_py.txt</a></li>
+<li><a href="audit/refereeA/out_fam1_3.txt">audit/refereeA/out_fam1_3.txt</a></li>
+<li><a href="audit/refereeA/out_fam1_more.txt">audit/refereeA/out_fam1_more.txt</a></li>
+<li><a href="audit/refereeA/out_fam1_more2.txt">audit/refereeA/out_fam1_more2.txt</a></li>
+<li><a href="audit/refereeA/out_fam2_3_2.txt">audit/refereeA/out_fam2_3_2.txt</a></li>
+<li><a href="audit/refereeA/out_fam2_5_2.txt">audit/refereeA/out_fam2_5_2.txt</a></li>
+<li><a href="audit/refereeA/out_fam2_7_3.txt">audit/refereeA/out_fam2_7_3.txt</a></li>
+<li><a href="audit/refereeA/out_fam2_9_2.txt">audit/refereeA/out_fam2_9_2.txt</a></li>
+<li><a href="audit/refereeA/out_gap_counts.txt">audit/refereeA/out_gap_counts.txt</a></li>
+<li><a href="audit/refereeA/out_gap_ids.txt">audit/refereeA/out_gap_ids.txt</a></li>
+<li><a href="audit/refereeA/out_pair_search.txt">audit/refereeA/out_pair_search.txt</a></li>
+<li><a href="audit/refereeA/out_sec8_check.txt">audit/refereeA/out_sec8_check.txt</a></li>
+<li><a href="audit/refereeA/out_thmC_direct.txt">audit/refereeA/out_thmC_direct.txt</a></li>
+<li><a href="audit/refereeA/out_thmC_direct2.txt">audit/refereeA/out_thmC_direct2.txt</a></li>
+<li><a href="audit/refereeA/out_thmC_direct_part1.txt">audit/refereeA/out_thmC_direct_part1.txt</a></li>
+<li><a href="audit/refereeA/out_thmC_negctl.txt">audit/refereeA/out_thmC_negctl.txt</a></li>
+<li><a href="audit/refereeA/out_thmC_run1.txt">audit/refereeA/out_thmC_run1.txt</a></li>
+<li><a href="audit/refereeA/out_thmC_run2.txt">audit/refereeA/out_thmC_run2.txt</a></li>
+<li><a href="audit/refereeA/out_verify_cert.txt">audit/refereeA/out_verify_cert.txt</a></li>
+<li><a href="audit/refereeA/pair_search.py">audit/refereeA/pair_search.py</a></li>
+<li><a href="audit/refereeA/sec8_check.py">audit/refereeA/sec8_check.py</a></li>
+<li><a href="audit/refereeA/thmC.g">audit/refereeA/thmC.g</a></li>
+<li><a href="audit/refereeA/thmC_direct.g">audit/refereeA/thmC_direct.g</a></li>
+<li><a href="audit/refereeA/thmC_direct2.g">audit/refereeA/thmC_direct2.g</a></li>
+<li><a href="audit/refereeA/thmC_negctl.g">audit/refereeA/thmC_negctl.g</a></li>
+<li><a href="audit/refereeA/thmC_run1.g">audit/refereeA/thmC_run1.g</a></li>
+<li><a href="audit/refereeA/thmC_run2.g">audit/refereeA/thmC_run2.g</a></li>
+<li><a href="audit/refereeA/verify_cert.py">audit/refereeA/verify_cert.py</a></li>
 </ul>
 <h2>Related discussions</h2>
 <ul>
-<li>Earlier answer to Problem 6.1 (order 4374): <a href="https://github.com/the-omega-institute/trureturing-source-theories/blob/HEAD/docs/develop/theory/FINITE_GROUP_POWER_MAP_SEPARATION.md">the-omega-institute/trureturing-source-theories</a>. Not verified by us.</li>
-<li>Lean formalisation of the source paper: <a href="https://github.com/google-deepmind/formal-papers-2026/tree/HEAD/arxiv/2609.20516">google-deepmind/formal-papers-2026</a>.</li>
+<li>Earlier answer to Problem 6.1 by the-omega-institute: one pair of order 4374. Note: <a href="https://github.com/the-omega-institute/trureturing-source-theories/blob/HEAD/docs/develop/theory/FINITE_GROUP_POWER_MAP_SEPARATION.md">FINITE_GROUP_POWER_MAP_SEPARATION.md</a>, first published on 2 November 2026 (<a href="https://github.com/the-omega-institute/trureturing/pull/25548">pull request 25548</a>). Lean 4 proof for that pair: <a href="https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/FiniteGroups/PowerMaps/PowerMapSeparation.lean">PowerMapSeparation.lean</a>, merged on 19 November 2026; we read its final statement and did not build it. Revision 2 rebuilt the pair and confirmed both properties by computation; it is the case r = 3, q = 2 of the second family.</li>
+<li>Earlier search by the same organisation: <a href="https://github.com/the-omega-institute/trureturing/issues/8578">issue 8578</a> of 18 September 2026 reports that no two non-nilpotent groups of the same order at most 192 form a separating pair. We did not examine its certificates.</li>
+<li>Lean formalisation of the source paper: <a href="https://github.com/google-deepmind/formal-papers-2026/tree/HEAD/arxiv/2609.20516">google-deepmind/formal-papers-2026</a>. The definitions of the two relations in lean/PowerMaps/Defs.lean are taken from it. We did not build that formalisation.</li>
 </ul>
 <h2>Revision history</h2>
-<p>8 December 2026: first version.</p>
+<p>8 December 2026: first version (revision 1). It is preserved in the repository at commit <a href="https://github.com/andebians/math-experiments/tree/8130545ccbf344a80b99dfa56edc2c33c6986ee1c88631bee0a414fc92aa8731/experiments/004">8130545c</a>; the file README.md of the directory was added on the same day, in commit <a href="https://github.com/andebians/math-experiments/tree/f94299758d6c07638c47fadab3bc857a60b6243e9aa98d22091d360fdde5d13b/experiments/004">f9429975</a>.</p>
+<p>9 December 2026, revision 2: the note was rewritten. New: Theorems 1 to 4 (two infinite families, their mechanism, classes without separating pairs), an unconditional form of the minimality statement with a new certificate (directory minimality/), a Lean package for the first family (directory lean/), Remark 21 on two exponents, Propositions 23 and 24 on the groups F<sub>p</sub><sup>n</sup> &#8906; C<sub>2</sub><sup>k</sup>, three open questions, and the programs and logs listed above. All files of revision 1 are kept unchanged except this page, README.md, note.tex and note.pdf, which were replaced, and NOTES.md, to which the notes of revision 2 were prepended. The referee reports led to the corrections listed in AUDIT.md. Before publication, a second review round and a run of the reproduction commands from a fresh checkout led to the last of them: several descriptions of checks were made precise, a file path in the note was corrected, code/family_a_b.py now also checks u = 3 exp B, and lean/verify.sh now stops with an error when the kernel replay fails.</p>
+<p>Corrections to revision 1 made in revision 2: revision 1 described the minimality of 288 as new without qualification and gave no date for the earlier example. A search by another group had already covered the orders up to 192 (18 September 2026), the earlier example dates from 2 November 2026, and it had been formalised in Lean on 19 November 2026; revision 1 did not know the search and the formalisation.</p>
 <hr>
 <p><a href="../../index.html">Back to Math Experiments</a></p>
 </body>

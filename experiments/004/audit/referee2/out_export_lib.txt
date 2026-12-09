@@ -1,0 +1,46 @@
+SmallGroup(288,610): exponent 12, order statistics 
+[ [ 1, 1 ], [ 2, 19 ], [ 3, 8 ], [ 4, 108 ], [ 6, 80 ], [ 12, 72 ] ]
+  invariant of the proof of Theorem 1(b), u = 3: rec(
+  R := [ [ 20, 2 ] ],
+  centralw0 := true,
+  nrmax := 1,
+  ordw0 := 2,
+  rmax := 84,
+  sizeS := 2 )
+  invariant of the proof of Theorem 1(b), u = 9: rec(
+  R := [ [ 20, 2 ] ],
+  centralw0 := true,
+  nrmax := 1,
+  ordw0 := 2,
+  rmax := 84,
+  sizeS := 2 )
+  invariant of the proof of Theorem 1(b), u = -3: rec(
+  R := [ [ 20, 2 ] ],
+  centralw0 := true,
+  nrmax := 1,
+  ordw0 := 2,
+  rmax := 84,
+  sizeS := 2 )
+SmallGroup(288,621): exponent 12, order statistics 
+[ [ 1, 1 ], [ 2, 19 ], [ 3, 8 ], [ 4, 108 ], [ 6, 80 ], [ 12, 72 ] ]
+  invariant of the proof of Theorem 1(b), u = 3: rec(
+  R := [ [ 8, 2 ] ],
+  centralw0 := true,
+  nrmax := 1,
+  ordw0 := 2,
+  rmax := 84,
+  sizeS := 2 )
+  invariant of the proof of Theorem 1(b), u = 9: rec(
+  R := [ [ 8, 2 ] ],
+  centralw0 := true,
+  nrmax := 1,
+  ordw0 := 2,
+  rmax := 84,
+  sizeS := 2 )
+  invariant of the proof of Theorem 1(b), u = -3: rec(
+  R := [ [ 8, 2 ] ],
+  centralw0 := true,
+  nrmax := 1,
+  ordw0 := 2,
+  rmax := 84,
+  sizeS := 2 )

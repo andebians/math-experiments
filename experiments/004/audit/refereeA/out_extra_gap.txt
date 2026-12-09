@@ -1,0 +1,13 @@
+SmallGroup(273,3): C7 : (C13 : C3); |C_S3(S7)| = 1, |C_S3(S13)| = 
+1; order multiset [ [ 1, 1 ], [ 3, 182 ], [ 7, 6 ], [ 13, 12 ], [ 91, 72 ] ]
+SmallGroup(273,4): C7 : (C13 : C3); |C_S3(S7)| = 1, |C_S3(S13)| = 
+1; order multiset [ [ 1, 1 ], [ 3, 182 ], [ 7, 6 ], [ 13, 12 ], [ 91, 72 ] ]
+isomorphic: false
+order-multiset class of SmallGroup(288,610) among the 
+1045 groups of order 288: [ 228, 607, 609, 610, 617, 620, 621 ]
+order 384 not enumerated (20169 groups)
+groups with cyclic Sylow subgroups of order <= 400 (384 excluded): 
+933; order-multiset classes: 929; classes with >= 2 groups: 
+[ [ 260, [ 9, 10 ] ], [ 273, [ 3, 4 ] ], [ 340, [ 9, 10 ] ], 
+  [ 399, [ 3, 4 ] ] ]
+gap -q -A -b extra.g  5.08s user 0.07s system 97% cpu 5.252 total

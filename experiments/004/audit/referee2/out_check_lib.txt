@@ -1,0 +1,22 @@
+SmallGroup(288,610): table is a group (full associativity) True; table powers = GAP powers for t = 0..11: True; x^12 = 1 for all x: True
+SmallGroup(288,621): table is a group (full associativity) True; table powers = GAP powers for t = 0..11: True; x^12 = 1 for all x: True
+order statistics equal: True
+  t =  0: canonical forms equal True; explicit isomorphism verified True
+  t =  1: canonical forms equal True; explicit isomorphism verified True
+  t =  2: canonical forms equal True; explicit isomorphism verified True
+  t =  3: canonical forms equal True; explicit isomorphism verified True
+  t =  4: canonical forms equal True; explicit isomorphism verified True
+  t =  5: canonical forms equal True; explicit isomorphism verified True
+  t =  6: canonical forms equal True; explicit isomorphism verified True
+  t =  7: canonical forms equal True; explicit isomorphism verified True
+  t =  8: canonical forms equal True; explicit isomorphism verified True
+  t =  9: canonical forms equal True; explicit isomorphism verified True
+  t = 10: canonical forms equal True; explicit isomorphism verified True
+  t = 11: canonical forms equal True; explicit isomorphism verified True
+(S1) on the library groups, t = 0..11: True
+colour refinement of (x^2, x^3): 52 colours, 7 rounds; histograms equal: False
+colour refinement of (x^2, x^9): 52 colours, 7 rounds; histograms equal: False
+SmallGroup(288,610): r_max = 84 at 1 element(s); |S| = 2; multiset r(w^2), w in S: [(20, 2)]
+   Phi (Remark 11) = 24
+SmallGroup(288,621): r_max = 84 at 1 element(s); |S| = 2; multiset r(w^2), w in S: [(8, 2)]
+   Phi (Remark 11) = 0

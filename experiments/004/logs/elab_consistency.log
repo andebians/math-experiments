@@ -1,0 +1,5 @@
+p=3 k=3 n=1 m0=0: 7 labelled configurations, 1 ~5 classes, 1 ~2 classes
+p=3 k=3 n=2 m0=0: 28 labelled configurations, 2 ~5 classes, 2 ~2 classes
+p=3 k=3 n=3 m0=0: 84 labelled configurations, 4 ~5 classes, 4 ~2 classes
+p=3 k=3 n=4 m0=0: 210 labelled configurations, 7 ~5 classes, 7 ~2 classes
+p=3 k=3 n=5 m0=0: 462 labelled configurations, 11 ~5 classes, 11 ~2 classes

@@ -1,0 +1,5 @@
+p=3 B=[2, 2, 2, 2] n=1: 15 character multisets, 1 ~5 classes, separating classes: 0
+p=3 B=[2, 2, 2, 2] n=2: 120 character multisets, 2 ~5 classes, separating classes: 0
+p=3 B=[2, 2, 2, 2] n=3: 680 character multisets, 4 ~5 classes, separating classes: 0
+p=3 B=[2, 2, 2, 2] n=4: 3060 character multisets, 8 ~5 classes, separating classes: 0
+done: 3875 groups, separating ~5 classes found: 0

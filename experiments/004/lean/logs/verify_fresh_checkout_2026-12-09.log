@@ -1,0 +1,401 @@
+== environment ==
+2026-12-09T12:12:35Z
+Darwin arm64
+lean-toolchain: leanprover/lean4:v4.33.1
+LEAN_NUM_THREADS=4
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== sources (sha256) ==
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+3c7e184b9eed41a4f3f0eb78c84a76ca804a6a53751e35a5f841ea6110d046a9  lakefile.toml
+5a6f7d5aed235d69913ea0605f3b148a5fa9efcab6eeabfbf9c6fe298b87ac1b  lake-manifest.json
+5d2f3a8a27382f99ec85dfeecdbd97a636c79cae148509c3a0462374089e0f5c  PowerMaps.lean
+00602d1bdb2f3acce8d7ae11c7fb187f929e97a574076a7d0fdcda725ce72d7d  PowerMaps/Defs.lean
+2efdd28757ddd366e07ac883679bebd389506e939295a23f1905dcf4301dae6a  PowerMaps/Q32.lean
+14a69d041815cdde5e679340e28629f56f5b299d026b98c14931050e5b79653d  PowerMaps/Family.lean
+47ff8feb05ab5f569c3e788c136648fc5372dae999f4e1ed437513798eab17eb  PowerMaps/Presentation.lean
+6d2a0250021d7672685aa66daba822bdc97a6a0a30bfafba82dffb417d5c3ccf  PowerMaps/NotRelTwo.lean
+40c2604227a471b7bc6cd0a3147437dc2cf8b656c92747efe86532e0e2652382  PowerMaps/RelFive.lean
+4cd1cfd30dc839ac7ecfde00572f74bee660496277bed3296070d1bf26f512ef  PowerMaps/Main.lean
+93a1b3bd2f2cbe1669c81eceff38737260279ca355a8918fdb4144eee64442e5  PowerMaps/Audit.lean
+fbe569c7300023a3ef4504ebae8d82d477ac60917304d9317b7d68f5216c7c39  tools/scan_forbidden.py
+14aa01567bf7609fdaaf0e05c2b31918ad5ceb1a970c1ec0ca919b0270d981f7  tools/check_axioms.py
+852670c3b610294f70148a6d308ffab0185c394ccb7a6c5259fa1080bd133b6b  tools/compare_defs.py
+faf51ca6f4c7a16cf892b34294d09c0cd1dccbe4812ffdbd3afbf3d17d5f5716  tools/CrossCheck.lean
+a45490fe38c671434a8cea418f0b125806b3d33477584c48b5b3b617fc5a02bd  tools/crosscheck.py
+aef38b7c83786692b18071e50a600b53ab187cd43ee17ee70832c8e51e116682  tools/offline_clean_rebuild.sh
+f5f812361019430bd4f08a5984aba0c263f009725741eefc113e8faf33720c57  verify.sh
+== scan for forbidden constructs ==
+scanned 10 file(s): no forbidden constructs
+== fetching dependencies and Mathlib cache ==
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [3/27] Built Cache.Cli (296ms)
+✔ [4/27] Built Cache.Lean (326ms)
+✔ [7/27] Built Cache.Cli:c.o (245ms)
+✔ [8/27] Built Cache.Lean:c.o (245ms)
+✔ [9/27] Built Cache.Infra (291ms)
+✔ [10/27] Built Cache.Infra:c.o (102ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (536ms)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (509ms)
+✔ [13/27] Built Cache.IO (729ms)
+✔ [14/27] Built Cache.Hashing (486ms)
+✔ [15/27] Built Cache.IO:c.o (648ms)
+✔ [16/27] Built Cache.Hashing:c.o (200ms)
+✔ [17/27] Built Cache.Requests (967ms)
+✔ [18/27] Built Cache.Marker (395ms)
+✔ [19/27] Built Cache.Marker:c.o (72ms)
+✔ [20/27] Built Cache.Query (436ms)
+✔ [21/27] Built Cache.Query:c.o (145ms)
+✔ [22/27] Built Cache.Requests:c.o (1.2s)
+✔ [23/27] Built Cache.Warning (424ms)
+✔ [24/27] Built Cache.Warning:c.o (131ms)
+✔ [25/27] Built Cache.Main (639ms)
+✔ [26/27] Built Cache.Main:c.o (418ms)
+✔ [27/27] Built cache:exe (1000ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 8689 already-cached file(s) (1 already decompressed)
+No files to download
+Decompressed 8689 already-cached file(s)
+Completed successfully in 9364 ms!
+== pinned dependencies actually used (revision in .lake/packages vs lake-manifest.json) ==
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f ok
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 ok
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 ok
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e ok
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d ok
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118 ok
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 ok
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb ok
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 ok
+== build (lake build) ==
+✔ [1217/1226] Built PowerMaps.Defs (2.5s)
+✔ [1218/1226] Built PowerMaps.Q32 (43s)
+✔ [1219/1226] Built PowerMaps.Family (1.3s)
+✔ [1220/1226] Built PowerMaps.Presentation (1.4s)
+✔ [1221/1226] Built PowerMaps.NotRelTwo (1.4s)
+✔ [1222/1226] Built PowerMaps.RelFive (1.0s)
+✔ [1223/1226] Built PowerMaps.Main (1.1s)
+ℹ [1224/1226] Built PowerMaps.Audit (1.1s)
+info: PowerMaps/Audit.lean:16:0: @[reducible] def Digraph.Iso.{u_1, u_2} : {V : Type u_1} →
+  {W : Type u_2} → Digraph V → Digraph W → Type (max u_2 u_1) :=
+fun {V} {W} D E => D.Adj ≃r E.Adj
+info: PowerMaps/Audit.lean:17:0: def PowerMaps.powerMapDigraph.{u_1} : (G : Type u_1) → [Group G] → ℤ → Digraph G :=
+fun G [Group G] t => { Adj := fun g h => h = g ^ t }
+info: PowerMaps/Audit.lean:18:0: def PowerMaps.Rel₂.{u_1, u_2} : (G : Type u_1) → (H : Type u_2) → [Group G] → [Group H] → Prop :=
+fun G H [Group G] [Group H] => ∃ φ, ∀ (g : G) (t : ℤ), φ (g ^ t) = φ g ^ t
+info: PowerMaps/Audit.lean:19:0: def PowerMaps.Rel₅.{u_1, u_2} : (G : Type u_1) → (H : Type u_2) → [Group G] → [Group H] → Prop :=
+fun G H [Group G] [Group H] => ∀ (t : ℤ), Nonempty ((powerMapDigraph G t).Iso (powerMapDigraph H t))
+info: PowerMaps/Audit.lean:20:0: inductive PowerMaps.Variant : Type
+number of parameters: 0
+constructors:
+PowerMaps.Variant.G : Variant
+PowerMaps.Variant.H : Variant
+info: PowerMaps/Audit.lean:21:0: structure PowerMaps.Q32 (v : Variant) : Type
+number of parameters: 1
+fields:
+  PowerMaps.Q32.i : Fin 4
+  PowerMaps.Q32.j1 : Fin 2
+  PowerMaps.Q32.j2 : Fin 2
+  PowerMaps.Q32.e : Fin 2
+constructor:
+  PowerMaps.Q32.mk {v : Variant} (i : Fin 4) (j1 j2 e : Fin 2) : Q32 v
+info: PowerMaps/Audit.lean:22:0: def PowerMaps.Q32.tw : Variant → Fin 4 × Fin 2 × Fin 2 → Fin 4 × Fin 2 × Fin 2 :=
+fun x x_1 =>
+  match x, x_1 with
+  | Variant.G, (i, j1, j2) => (i + Q32.dbl j2, j1 + Q32.par i, j2)
+  | Variant.H, (i, j1, j2) => (i, j1 + j2, j2)
+info: PowerMaps/Audit.lean:23:0: def PowerMaps.Q32.twPow : Variant → Fin 2 → Fin 4 × Fin 2 × Fin 2 → Fin 4 × Fin 2 × Fin 2 :=
+fun v e k => if e = 0 then k else Q32.tw v k
+info: PowerMaps/Audit.lean:24:0: protected def PowerMaps.Q32.mul : {v : Variant} → Q32 v → Q32 v → Q32 v :=
+fun {v} q r =>
+  have k := Q32.twPow v q.e (r.i, r.j1, r.j2);
+  { i := q.i + k.1, j1 := q.j1 + k.2.1, j2 := q.j2 + k.2.2, e := q.e + r.e }
+info: PowerMaps/Audit.lean:25:0: def PowerMaps.Q32.neg₁ : {v : Variant} → Q32 v → Bool :=
+fun {v} q => ↑q.i % 2 == 1
+info: PowerMaps/Audit.lean:26:0: def PowerMaps.Q32.neg₂ : {v : Variant} → Q32 v → Bool :=
+fun {v} q => (↑q.i + ↑q.e) % 2 == 1
+info: PowerMaps/Audit.lean:27:0: def PowerMaps.act : {m : ℕ} → Bool → ZMod m → ZMod m :=
+fun {m} b x => if b = true then -x else x
+info: PowerMaps/Audit.lean:28:0: structure PowerMaps.Grp (v : Variant) (m : ℕ) : Type
+number of parameters: 2
+fields:
+  PowerMaps.Grp.x1 : ZMod m
+  PowerMaps.Grp.x2 : ZMod m
+  PowerMaps.Grp.q : Q32 v
+constructor:
+  PowerMaps.Grp.mk {v : Variant} {m : ℕ} (x1 x2 : ZMod m) (q : Q32 v) : Grp v m
+info: PowerMaps/Audit.lean:29:0: @[reducible] def PowerMaps.G : ℕ → Type :=
+fun m => Grp Variant.G m
+info: PowerMaps/Audit.lean:30:0: @[reducible] def PowerMaps.H : ℕ → Type :=
+fun m => Grp Variant.H m
+info: PowerMaps/Audit.lean:31:0: def PowerMaps.Grp.Nc : Bool → ℕ → ℕ :=
+fun b n => if b = true then n % 2 else n
+info: PowerMaps/Audit.lean:32:0: def PowerMaps.Psi.{u_3} : ℕ → (K : Type u_3) → [Group K] → Prop :=
+fun m K [Group K] =>
+  ∃ u a j b v,
+    u ^ 4 = 1 ∧
+      u ^ 2 ≠ 1 ∧
+        a ≠ 1 ∧
+          a ^ m = 1 ∧
+            Commute u a ∧
+              j ≠ 1 ∧
+                j ^ 2 = 1 ∧
+                  Commute j a ∧ b ^ m = 1 ∧ ¬Commute j b ∧ v ^ 2 = u ^ 2 ∧ ∀ (d : K), d ^ m = 1 → Commute v d → d = 1
+info: PowerMaps/Audit.lean:36:0: @nonempty_powerMapDigraph_iso_iff : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H] (t : ℤ),
+  Nonempty ((powerMapDigraph G t).Iso (powerMapDigraph H t)) ↔ ∃ f, ∀ (g : G), f (g ^ t) = f g ^ t
+info: PowerMaps/Audit.lean:37:0: @rel₅_iff_forall_equiv_zpow : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H],
+  Rel₅ G H ↔ ∀ (t : ℤ), ∃ f, ∀ (g : G), f (g ^ t) = f g ^ t
+info: PowerMaps/Audit.lean:38:0: @rel₂_imp_rel₅ : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H], Rel₂ G H → Rel₅ G H
+info: PowerMaps/Audit.lean:39:0: @Grp.mul_def : ∀ {v : Variant} {m : ℕ} (x y : Grp v m),
+  x * y = { x1 := x.x1 + (-1) ^ ↑x.q.i * y.x1, x2 := x.x2 + (-1) ^ (↑x.q.i + ↑x.q.e) * y.x2, q := x.q * y.q }
+info: PowerMaps/Audit.lean:40:0: @Grp.pow_eq : ∀ {v : Variant} {m : ℕ} (x : Grp v m) (n : ℕ),
+  x ^ n = { x1 := ↑(Grp.Nc x.q.neg₁ n) * x.x1, x2 := ↑(Grp.Nc x.q.neg₂ n) * x.x2, q := x.q ^ n }
+info: PowerMaps/Audit.lean:41:0: @Q32.pow_four : ∀ {v : Variant} (q : Q32 v), q ^ 4 = 1
+info: PowerMaps/Audit.lean:42:0: @Grp.pow_four_mul : ∀ {v : Variant} {m : ℕ} (x : Grp v m), x ^ (4 * m) = 1
+info: PowerMaps/Audit.lean:43:0: card_G : ∀ (m : ℕ) [inst : NeZero m], Fintype.card (G m) = 32 * m ^ 2
+info: PowerMaps/Audit.lean:44:0: card_H : ∀ (m : ℕ) [inst : NeZero m], Fintype.card (H m) = 32 * m ^ 2
+info: PowerMaps/Audit.lean:45:0: natCard_G : ∀ (m : ℕ), Nat.card (G m) = 32 * m ^ 2
+info: PowerMaps/Audit.lean:46:0: natCard_H : ∀ (m : ℕ), Nat.card (H m) = 32 * m ^ 2
+info: PowerMaps/Audit.lean:47:0: @Q32.eq_prod : ∀ {v : Variant} (q : Q32 v), q = Q32.c ^ ↑q.i * Q32.k1 ^ ↑q.j1 * Q32.k2 ^ ↑q.j2 * Q32.τ ^ ↑q.e
+info: PowerMaps/Audit.lean:48:0: @Q32.gens : ∀ {v : Variant},
+  Q32.c ^ 4 = 1 ∧
+    Q32.c ^ 2 ≠ 1 ∧
+      Q32.k1 ^ 2 = 1 ∧
+        Q32.k2 ^ 2 = 1 ∧
+          Q32.τ ^ 2 = 1 ∧
+            Q32.c * Q32.k1 = Q32.k1 * Q32.c ∧ Q32.c * Q32.k2 = Q32.k2 * Q32.c ∧ Q32.k1 * Q32.k2 = Q32.k2 * Q32.k1
+info: PowerMaps/Audit.lean:49:0: Q32.relations_G : Q32.τ * Q32.c * Q32.τ = Q32.c * Q32.k1 ∧
+  Q32.τ * Q32.k1 * Q32.τ = Q32.k1 ∧ Q32.τ * Q32.k2 * Q32.τ = Q32.k2 * Q32.c ^ 2
+info: PowerMaps/Audit.lean:50:0: Q32.relations_H : Q32.τ * Q32.c * Q32.τ = Q32.c ∧
+  Q32.τ * Q32.k1 * Q32.τ = Q32.k1 ∧ Q32.τ * Q32.k2 * Q32.τ = Q32.k2 * Q32.k1
+info: PowerMaps/Audit.lean:51:0: @Grp.ofA_mul : ∀ {v : Variant} {m : ℕ} (a1 a2 b1 b2 : ZMod m),
+  { x1 := a1, x2 := a2, q := 1 } * { x1 := b1, x2 := b2, q := 1 } = { x1 := a1 + b1, x2 := a2 + b2, q := 1 }
+info: PowerMaps/Audit.lean:52:0: @Grp.ofQ_mul : ∀ {v : Variant} {m : ℕ} (q r : Q32 v),
+  { x1 := 0, x2 := 0, q := q } * { x1 := 0, x2 := 0, q := r } = { x1 := 0, x2 := 0, q := q * r }
+info: PowerMaps/Audit.lean:53:0: @Grp.eq_ofA_mul_ofQ : ∀ {v : Variant} {m : ℕ} (x : Grp v m),
+  x = { x1 := x.x1, x2 := x.x2, q := 1 } * { x1 := 0, x2 := 0, q := x.q }
+info: PowerMaps/Audit.lean:54:0: @Grp.conj_A : ∀ {v : Variant} {m : ℕ} (q : Q32 v) (a1 a2 : ZMod m),
+  { x1 := 0, x2 := 0, q := q } * { x1 := a1, x2 := a2, q := 1 } * { x1 := 0, x2 := 0, q := q }⁻¹ =
+    { x1 := (-1) ^ ↑q.i * a1, x2 := (-1) ^ (↑q.i + ↑q.e) * a2, q := 1 }
+info: PowerMaps/Audit.lean:55:0: @Psi.of_rel₂ : ∀ {K : Type u_1} {L : Type u_2} [inst : Group K] [inst_1 : Group L] {m : ℕ},
+  Odd m → Rel₂ K L → Psi m K → Psi m L
+info: PowerMaps/Audit.lean:56:0: @psi_G : ∀ {m : ℕ}, Odd m → 3 ≤ m → Psi m (G m)
+info: PowerMaps/Audit.lean:57:0: @not_psi_H : ∀ {m : ℕ}, Odd m → 3 ≤ m → ¬Psi m (H m)
+info: PowerMaps/Audit.lean:58:0: @not_rel₂ : ∀ {m : ℕ}, Odd m → 3 ≤ m → ¬Rel₂ (G m) (H m)
+info: PowerMaps/Audit.lean:59:0: exists_equiv_pow : ∀ (m n : ℕ), ∃ f, ∀ (g : G m), f (g ^ n) = f g ^ n
+info: PowerMaps/Audit.lean:60:0: @rel₅_of_ne_zero : ∀ {m : ℕ}, m ≠ 0 → Rel₅ (G m) (H m)
+info: PowerMaps/Audit.lean:61:0: @rel₅ : ∀ {m : ℕ}, Odd m → Rel₅ (G m) (H m)
+info: PowerMaps/Audit.lean:62:0: main : ∀ (m : ℕ), Odd m → 3 ≤ m → Rel₅ (G m) (H m) ∧ ¬Rel₂ (G m) (H m)
+info: PowerMaps/Audit.lean:63:0: not_isomorphic : ∀ (m : ℕ), Odd m → 3 ≤ m → IsEmpty (G m ≃* H m)
+info: PowerMaps/Audit.lean:64:0: problem_6_1 : ∃ G H x x_1 x_2 x_3, Fintype.card G = 288 ∧ Fintype.card H = 288 ∧ Rel₅ G H ∧ ¬Rel₂ G H
+info: PowerMaps/Audit.lean:68:0: 'PowerMaps.nonempty_powerMapDigraph_iso_iff' depends on axioms: [propext, Quot.sound]
+info: PowerMaps/Audit.lean:69:0: 'PowerMaps.rel₅_iff_forall_equiv_zpow' depends on axioms: [propext, Quot.sound]
+info: PowerMaps/Audit.lean:70:0: 'PowerMaps.rel₂_imp_rel₅' depends on axioms: [propext, Quot.sound]
+info: PowerMaps/Audit.lean:71:0: 'PowerMaps.Grp.mul_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:72:0: 'PowerMaps.Grp.pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:73:0: 'PowerMaps.Q32.pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:74:0: 'PowerMaps.Grp.pow_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:75:0: 'PowerMaps.card_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:76:0: 'PowerMaps.card_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:77:0: 'PowerMaps.natCard_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:78:0: 'PowerMaps.natCard_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:79:0: 'PowerMaps.Q32.eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:80:0: 'PowerMaps.Q32.gens' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:81:0: 'PowerMaps.Q32.relations_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:82:0: 'PowerMaps.Q32.relations_H' depends on axioms: [propext]
+info: PowerMaps/Audit.lean:83:0: 'PowerMaps.Grp.ofA_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:84:0: 'PowerMaps.Grp.ofQ_mul' depends on axioms: [propext, Quot.sound]
+info: PowerMaps/Audit.lean:85:0: 'PowerMaps.Grp.eq_ofA_mul_ofQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:86:0: 'PowerMaps.Grp.conj_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:87:0: 'PowerMaps.Q32.group_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:88:0: 'PowerMaps.Grp.group_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:89:0: 'PowerMaps.Psi.of_rel₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:90:0: 'PowerMaps.psi_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:91:0: 'PowerMaps.not_psi_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:92:0: 'PowerMaps.not_rel₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:93:0: 'PowerMaps.exists_equiv_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:94:0: 'PowerMaps.rel₅_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:95:0: 'PowerMaps.rel₅' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:96:0: 'PowerMaps.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:97:0: 'PowerMaps.not_isomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Audit.lean:98:0: 'PowerMaps.problem_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1225/1226] Built PowerMaps (1.1s)
+Build completed successfully (1226 jobs).
+== definitions, statements and axioms (PowerMaps/Audit.lean) ==
+@[reducible] def Digraph.Iso.{u_1, u_2} : {V : Type u_1} →
+  {W : Type u_2} → Digraph V → Digraph W → Type (max u_2 u_1) :=
+fun {V} {W} D E => D.Adj ≃r E.Adj
+def PowerMaps.powerMapDigraph.{u_1} : (G : Type u_1) → [Group G] → ℤ → Digraph G :=
+fun G [Group G] t => { Adj := fun g h => h = g ^ t }
+def PowerMaps.Rel₂.{u_1, u_2} : (G : Type u_1) → (H : Type u_2) → [Group G] → [Group H] → Prop :=
+fun G H [Group G] [Group H] => ∃ φ, ∀ (g : G) (t : ℤ), φ (g ^ t) = φ g ^ t
+def PowerMaps.Rel₅.{u_1, u_2} : (G : Type u_1) → (H : Type u_2) → [Group G] → [Group H] → Prop :=
+fun G H [Group G] [Group H] => ∀ (t : ℤ), Nonempty ((powerMapDigraph G t).Iso (powerMapDigraph H t))
+inductive PowerMaps.Variant : Type
+number of parameters: 0
+constructors:
+PowerMaps.Variant.G : Variant
+PowerMaps.Variant.H : Variant
+structure PowerMaps.Q32 (v : Variant) : Type
+number of parameters: 1
+fields:
+  PowerMaps.Q32.i : Fin 4
+  PowerMaps.Q32.j1 : Fin 2
+  PowerMaps.Q32.j2 : Fin 2
+  PowerMaps.Q32.e : Fin 2
+constructor:
+  PowerMaps.Q32.mk {v : Variant} (i : Fin 4) (j1 j2 e : Fin 2) : Q32 v
+def PowerMaps.Q32.tw : Variant → Fin 4 × Fin 2 × Fin 2 → Fin 4 × Fin 2 × Fin 2 :=
+fun x x_1 =>
+  match x, x_1 with
+  | Variant.G, (i, j1, j2) => (i + Q32.dbl j2, j1 + Q32.par i, j2)
+  | Variant.H, (i, j1, j2) => (i, j1 + j2, j2)
+def PowerMaps.Q32.twPow : Variant → Fin 2 → Fin 4 × Fin 2 × Fin 2 → Fin 4 × Fin 2 × Fin 2 :=
+fun v e k => if e = 0 then k else Q32.tw v k
+protected def PowerMaps.Q32.mul : {v : Variant} → Q32 v → Q32 v → Q32 v :=
+fun {v} q r =>
+  have k := Q32.twPow v q.e (r.i, r.j1, r.j2);
+  { i := q.i + k.1, j1 := q.j1 + k.2.1, j2 := q.j2 + k.2.2, e := q.e + r.e }
+def PowerMaps.Q32.neg₁ : {v : Variant} → Q32 v → Bool :=
+fun {v} q => ↑q.i % 2 == 1
+def PowerMaps.Q32.neg₂ : {v : Variant} → Q32 v → Bool :=
+fun {v} q => (↑q.i + ↑q.e) % 2 == 1
+def PowerMaps.act : {m : ℕ} → Bool → ZMod m → ZMod m :=
+fun {m} b x => if b = true then -x else x
+structure PowerMaps.Grp (v : Variant) (m : ℕ) : Type
+number of parameters: 2
+fields:
+  PowerMaps.Grp.x1 : ZMod m
+  PowerMaps.Grp.x2 : ZMod m
+  PowerMaps.Grp.q : Q32 v
+constructor:
+  PowerMaps.Grp.mk {v : Variant} {m : ℕ} (x1 x2 : ZMod m) (q : Q32 v) : Grp v m
+@[reducible] def PowerMaps.G : ℕ → Type :=
+fun m => Grp Variant.G m
+@[reducible] def PowerMaps.H : ℕ → Type :=
+fun m => Grp Variant.H m
+def PowerMaps.Grp.Nc : Bool → ℕ → ℕ :=
+fun b n => if b = true then n % 2 else n
+def PowerMaps.Psi.{u_3} : ℕ → (K : Type u_3) → [Group K] → Prop :=
+fun m K [Group K] =>
+  ∃ u a j b v,
+    u ^ 4 = 1 ∧
+      u ^ 2 ≠ 1 ∧
+        a ≠ 1 ∧
+          a ^ m = 1 ∧
+            Commute u a ∧
+              j ≠ 1 ∧
+                j ^ 2 = 1 ∧
+                  Commute j a ∧ b ^ m = 1 ∧ ¬Commute j b ∧ v ^ 2 = u ^ 2 ∧ ∀ (d : K), d ^ m = 1 → Commute v d → d = 1
+@nonempty_powerMapDigraph_iso_iff : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H] (t : ℤ),
+  Nonempty ((powerMapDigraph G t).Iso (powerMapDigraph H t)) ↔ ∃ f, ∀ (g : G), f (g ^ t) = f g ^ t
+@rel₅_iff_forall_equiv_zpow : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H],
+  Rel₅ G H ↔ ∀ (t : ℤ), ∃ f, ∀ (g : G), f (g ^ t) = f g ^ t
+@rel₂_imp_rel₅ : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : Group H], Rel₂ G H → Rel₅ G H
+@Grp.mul_def : ∀ {v : Variant} {m : ℕ} (x y : Grp v m),
+  x * y = { x1 := x.x1 + (-1) ^ ↑x.q.i * y.x1, x2 := x.x2 + (-1) ^ (↑x.q.i + ↑x.q.e) * y.x2, q := x.q * y.q }
+@Grp.pow_eq : ∀ {v : Variant} {m : ℕ} (x : Grp v m) (n : ℕ),
+  x ^ n = { x1 := ↑(Grp.Nc x.q.neg₁ n) * x.x1, x2 := ↑(Grp.Nc x.q.neg₂ n) * x.x2, q := x.q ^ n }
+@Q32.pow_four : ∀ {v : Variant} (q : Q32 v), q ^ 4 = 1
+@Grp.pow_four_mul : ∀ {v : Variant} {m : ℕ} (x : Grp v m), x ^ (4 * m) = 1
+card_G : ∀ (m : ℕ) [inst : NeZero m], Fintype.card (G m) = 32 * m ^ 2
+card_H : ∀ (m : ℕ) [inst : NeZero m], Fintype.card (H m) = 32 * m ^ 2
+natCard_G : ∀ (m : ℕ), Nat.card (G m) = 32 * m ^ 2
+natCard_H : ∀ (m : ℕ), Nat.card (H m) = 32 * m ^ 2
+@Q32.eq_prod : ∀ {v : Variant} (q : Q32 v), q = Q32.c ^ ↑q.i * Q32.k1 ^ ↑q.j1 * Q32.k2 ^ ↑q.j2 * Q32.τ ^ ↑q.e
+@Q32.gens : ∀ {v : Variant},
+  Q32.c ^ 4 = 1 ∧
+    Q32.c ^ 2 ≠ 1 ∧
+      Q32.k1 ^ 2 = 1 ∧
+        Q32.k2 ^ 2 = 1 ∧
+          Q32.τ ^ 2 = 1 ∧
+            Q32.c * Q32.k1 = Q32.k1 * Q32.c ∧ Q32.c * Q32.k2 = Q32.k2 * Q32.c ∧ Q32.k1 * Q32.k2 = Q32.k2 * Q32.k1
+Q32.relations_G : Q32.τ * Q32.c * Q32.τ = Q32.c * Q32.k1 ∧
+  Q32.τ * Q32.k1 * Q32.τ = Q32.k1 ∧ Q32.τ * Q32.k2 * Q32.τ = Q32.k2 * Q32.c ^ 2
+Q32.relations_H : Q32.τ * Q32.c * Q32.τ = Q32.c ∧
+  Q32.τ * Q32.k1 * Q32.τ = Q32.k1 ∧ Q32.τ * Q32.k2 * Q32.τ = Q32.k2 * Q32.k1
+@Grp.ofA_mul : ∀ {v : Variant} {m : ℕ} (a1 a2 b1 b2 : ZMod m),
+  { x1 := a1, x2 := a2, q := 1 } * { x1 := b1, x2 := b2, q := 1 } = { x1 := a1 + b1, x2 := a2 + b2, q := 1 }
+@Grp.ofQ_mul : ∀ {v : Variant} {m : ℕ} (q r : Q32 v),
+  { x1 := 0, x2 := 0, q := q } * { x1 := 0, x2 := 0, q := r } = { x1 := 0, x2 := 0, q := q * r }
+@Grp.eq_ofA_mul_ofQ : ∀ {v : Variant} {m : ℕ} (x : Grp v m),
+  x = { x1 := x.x1, x2 := x.x2, q := 1 } * { x1 := 0, x2 := 0, q := x.q }
+@Grp.conj_A : ∀ {v : Variant} {m : ℕ} (q : Q32 v) (a1 a2 : ZMod m),
+  { x1 := 0, x2 := 0, q := q } * { x1 := a1, x2 := a2, q := 1 } * { x1 := 0, x2 := 0, q := q }⁻¹ =
+    { x1 := (-1) ^ ↑q.i * a1, x2 := (-1) ^ (↑q.i + ↑q.e) * a2, q := 1 }
+@Psi.of_rel₂ : ∀ {K : Type u_1} {L : Type u_2} [inst : Group K] [inst_1 : Group L] {m : ℕ},
+  Odd m → Rel₂ K L → Psi m K → Psi m L
+@psi_G : ∀ {m : ℕ}, Odd m → 3 ≤ m → Psi m (G m)
+@not_psi_H : ∀ {m : ℕ}, Odd m → 3 ≤ m → ¬Psi m (H m)
+@not_rel₂ : ∀ {m : ℕ}, Odd m → 3 ≤ m → ¬Rel₂ (G m) (H m)
+exists_equiv_pow : ∀ (m n : ℕ), ∃ f, ∀ (g : G m), f (g ^ n) = f g ^ n
+@rel₅_of_ne_zero : ∀ {m : ℕ}, m ≠ 0 → Rel₅ (G m) (H m)
+@rel₅ : ∀ {m : ℕ}, Odd m → Rel₅ (G m) (H m)
+main : ∀ (m : ℕ), Odd m → 3 ≤ m → Rel₅ (G m) (H m) ∧ ¬Rel₂ (G m) (H m)
+not_isomorphic : ∀ (m : ℕ), Odd m → 3 ≤ m → IsEmpty (G m ≃* H m)
+problem_6_1 : ∃ G H x x_1 x_2 x_3, Fintype.card G = 288 ∧ Fintype.card H = 288 ∧ Rel₅ G H ∧ ¬Rel₂ G H
+'PowerMaps.nonempty_powerMapDigraph_iso_iff' depends on axioms: [propext, Quot.sound]
+'PowerMaps.rel₅_iff_forall_equiv_zpow' depends on axioms: [propext, Quot.sound]
+'PowerMaps.rel₂_imp_rel₅' depends on axioms: [propext, Quot.sound]
+'PowerMaps.Grp.mul_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Grp.pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Grp.pow_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.card_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.card_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.natCard_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.natCard_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.gens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.relations_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.relations_H' depends on axioms: [propext]
+'PowerMaps.Grp.ofA_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Grp.ofQ_mul' depends on axioms: [propext, Quot.sound]
+'PowerMaps.Grp.eq_ofA_mul_ofQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Grp.conj_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Q32.group_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Grp.group_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.Psi.of_rel₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.psi_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.not_psi_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.not_rel₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.exists_equiv_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.rel₅_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.rel₅' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.not_isomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerMaps.problem_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom lines: 31 (expected 31); lines with non-standard axioms: 0
+== kernel replay of the compiled modules (leanchecker) ==
+leanchecker: OK
+== cross-check of the Lean definitions against the Python reference ==
+1f2930152a94f8a7c858662063db84eb35c33e32b4e72872b17b024efadd6cd7  family_a.py
+793f3774e2ad62af6c9fa79aa3e125e5ae7e8c9dad9253dd81b92c0fa1f3d41a  explicit_bijections.py
+wrote 319712 lines
+lines per kind: {'B': 32, 'F': 112768, 'I': 64, 'M': 165888, 'P': 38912, 'Q': 2048}
+expected      : {'B': 32, 'F': 112768, 'I': 64, 'M': 165888, 'P': 38912, 'Q': 2048}
+all expected lines present: True
+mismatches: 0
+== copied definitions vs. the upstream Defs.lean of the formalisation of arXiv:2609.20516 ==
+upstream Defs.lean not found; skipped
+== done: all checks passed ==
+./verify.sh  150.86s user 104.90s system 137% cpu 3:06.58 total
+exit=0

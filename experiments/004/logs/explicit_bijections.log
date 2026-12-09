@@ -1,0 +1,5 @@
+m=3: explicit F_t is a bijection commuting with the t-th power for all t mod 12: True
+m=5: explicit F_t is a bijection commuting with the t-th power for all t mod 20: True
+m=7: explicit F_t is a bijection commuting with the t-th power for all t mod 28: True
+m=9: explicit F_t is a bijection commuting with the t-th power for all t mod 36: True
+m=15: explicit F_t is a bijection commuting with the t-th power for all t mod 60: True

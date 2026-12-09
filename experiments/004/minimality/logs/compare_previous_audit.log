@@ -1,0 +1,9 @@
+previous audit (audit_min.log): 1250 pairs announced, 1250 pairs parsed
+previous audit (audit_192_pairs.g): 47 pairs of order 192 with non-isomorphic posets
+certificate: 1203 pairs inside a common ~2-class, 9659 pairs in different ~2-classes of one order-multiset class
+  the 47 pairs are among the 1250:                                                                yes
+  1250 - 47 = 1203 pairs remain:                                                                  yes
+  the 1203 remaining pairs are exactly the pairs inside a common ~2-class of the certificate:     yes
+  the 47 pairs lie in different ~2-classes of the certificate:                                    yes
+  every other pair in different ~2-classes was already separated by the in-degree invariant:      yes
+NO DISCREPANCY WITH THE PREVIOUS AUDIT

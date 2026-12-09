@@ -1,0 +1,21 @@
+r = 3 (p = 3), q = 2: |S| = 4374, claimed exponent 6; delta = 2, zeta = 2
+  S_0: orders [(1, 1), (2, 243), (3, 2186), (6, 1944)]; as claimed: True  [0s]
+  S_0: multiset n(u) (value: multiplicity) = [(0, 2114), (27, 72), (243, 1)]; as claimed: True
+  S_0: n(u) recomputed by literal commutation test for all (u,y): agrees: True
+  S_0: #y of order q = 243; |N(y)| distribution {9: 27}; class sizes of 'N(y)=N(y')' (size: number of classes) = {9: 27}
+  S_1: orders [(1, 1), (2, 243), (3, 2186), (6, 1944)]; as claimed: True  [0s]
+  S_1: multiset n(u) (value: multiplicity) = [(0, 2114), (27, 72), (243, 1)]; as claimed: True
+  S_1: n(u) recomputed by literal commutation test for all (u,y): agrees: True
+  S_1: #y of order q = 243; |N(y)| distribution {9: 9}; class sizes of 'N(y)=N(y')' (size: number of classes) = {27: 9}
+  multisets n(u) equal for beta_0, beta_1: True
+  class sizes: beta_0 {9: 27} (claimed all 9), beta_1 {27: 9} (claimed all 27)
+    t = 0: components 1/1, distinct types 1; isomorphic: True  [1s]
+    t = 1: components 4374/4374, distinct types 1; isomorphic: True  [1s]
+    t = 2: components 1094/1094, distinct types 3; isomorphic: True  [1s]
+    t = 3: components 244/244, distinct types 2; isomorphic: True  [1s]
+    t = 4: components 2187/2187, distinct types 3; isomorphic: True  [1s]
+    t = 5: components 2309/2309, distinct types 2; isomorphic: True  [1s]
+  Gamma_t(S_0) ~ Gamma_t(S_1) for all t mod 6: YES
+  colour refinement for (x^3, x^4): 5 colours, histograms equal: True  => not separated by refinement
+  done in 1s
+python3 fam2.py 3 2  0.75s user 0.01s system 99% cpu 0.766 total

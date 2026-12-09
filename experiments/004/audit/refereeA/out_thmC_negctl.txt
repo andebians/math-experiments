@@ -1,0 +1,14 @@
+order 100: 
+8 non-abelian-type candidates; pairs with different order multisets rejected: 
+27, wrongly accepted: 0; pairs with equal multisets (accepted): 1
+order 147: 
+4 non-abelian-type candidates; pairs with different order multisets rejected: 
+5, wrongly accepted: 0; pairs with equal multisets (accepted): 1
+order 200: 
+9 non-abelian-type candidates; pairs with different order multisets rejected: 
+35, wrongly accepted: 0; pairs with equal multisets (accepted): 1
+order 294: 
+20
+  non-abelian-type candidates; pairs with different order multisets rejected: 
+59, wrongly accepted: 0; pairs with equal multisets (accepted): 3
+gap -q -A -b thmC_negctl.g  0.50s user 0.03s system 99% cpu 0.536 total

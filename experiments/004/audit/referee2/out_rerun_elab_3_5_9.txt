@@ -1,0 +1,12 @@
+p=3 k=5 nmax=9: 374 subspaces
+  n=1: 2 orbits, 2 ~5 classes, collisions: 0
+  n=2: 4 orbits, 4 ~5 classes, collisions: 0
+  n=3: 8 orbits, 8 ~5 classes, collisions: 0
+  n=4: 16 orbits, 16 ~5 classes, collisions: 0
+  n=5: 32 orbits, 32 ~5 classes, collisions: 0
+  n=6: 67 orbits, 67 ~5 classes, collisions: 0
+  n=7: 140 orbits, 140 ~5 classes, collisions: 0
+  n=8: 301 orbits, 301 ~5 classes, collisions: 0
+  n=9: 664 orbits, 664 ~5 classes, collisions: 0
+p=3 k=5 n<=9: 1234 orbits in total, collisions: 0
+python3 $CODE/elab_orbits.py 3 5 9  25.09s user 0.09s system 99% cpu 25.218 total

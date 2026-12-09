@@ -1,0 +1,34 @@
+r = 7 (p = 7), q = 3: |S| = 2470629, claimed exponent 21; delta = 3, zeta = 2
+  S_0: orders [(1, 1), (3, 33614), (7, 823542), (21, 1613472)]; as claimed: True  [17s]
+  S_0: multiset n(u) (value: multiplicity) = [(0, 821190), (686, 2352), (33614, 1)]; as claimed: True
+  S_0: #y of order q = 33614; |N(y)| distribution {49: 343}; class sizes of 'N(y)=N(y')' (size: number of classes) = {98: 343}
+  S_1: orders [(1, 1), (3, 33614), (7, 823542), (21, 1613472)]; as claimed: True  [36s]
+  S_1: multiset n(u) (value: multiplicity) = [(0, 821190), (686, 2352), (33614, 1)]; as claimed: True
+  S_1: #y of order q = 33614; |N(y)| distribution {49: 49}; class sizes of 'N(y)=N(y')' (size: number of classes) = {686: 49}
+  multisets n(u) equal for beta_0, beta_1: True
+  class sizes: beta_0 {98: 343} (claimed all 98), beta_1 {686: 49} (claimed all 686)
+    t = 0: components 1/1, distinct types 1; isomorphic: True  [37s]
+    t = 1: components 2470629/2470629, distinct types 1; isomorphic: True  [39s]
+    t = 2: components 560234/560234, distinct types 4; isomorphic: True  [41s]
+    t = 3: components 137258/137258, distinct types 3; isomorphic: True  [43s]
+    t = 4: components 845953/845953, distinct types 2; isomorphic: True  [45s]
+    t = 5: components 422977/422977, distinct types 3; isomorphic: True  [47s]
+    t = 6: components 411772/411772, distinct types 3; isomorphic: True  [48s]
+    t = 7: components 33615/33615, distinct types 2; isomorphic: True  [49s]
+    t = 8: components 1647086/1647086, distinct types 2; isomorphic: True  [51s]
+    t = 9: components 274515/274515, distinct types 3; isomorphic: True  [52s]
+    t = 10: components 439784/439784, distinct types 2; isomorphic: True  [54s]
+    t = 11: components 560234/560234, distinct types 4; isomorphic: True  [57s]
+    t = 12: components 137258/137258, distinct types 3; isomorphic: True  [58s]
+    t = 13: components 1252122/1252122, distinct types 2; isomorphic: True  [60s]
+    t = 14: components 16808/16808, distinct types 2; isomorphic: True  [61s]
+    t = 15: components 823543/823543, distinct types 3; isomorphic: True  [62s]
+    t = 16: components 845953/845953, distinct types 2; isomorphic: True  [64s]
+    t = 17: components 422977/422977, distinct types 3; isomorphic: True  [66s]
+    t = 18: components 274515/274515, distinct types 3; isomorphic: True  [67s]
+    t = 19: components 439784/439784, distinct types 2; isomorphic: True  [69s]
+    t = 20: components 1235315/1235315, distinct types 2; isomorphic: True  [72s]
+  Gamma_t(S_0) ~ Gamma_t(S_1) for all t mod 21: YES
+  done in 72s
+python3 fam2.py 7 3  71.60s user 0.14s system 99% cpu 1:11.76 total
+DONE

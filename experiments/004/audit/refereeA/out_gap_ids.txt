@@ -1,0 +1,63 @@
+Syntax warning: Unbound global variable in gap_ids.g:32
+      ns := Filtered(NormalSubgroups(P), N -> Size(N) > 1 and Size(N) < Size(P\
+));
+                                                                             ^
+G_B, B = Z/1: order 32 (expected 32), IdGroup = [ 32, 30 ], exponent 4
+H_B, B = Z/1: order 32 (expected 32), IdGroup = [ 32, 25 ], exponent 4
+G_B, B = Z/3: order 288 (expected 288), IdGroup = [ 288, 610 ], exponent 12
+   structure: (C3 x C3) : ((C4 x C2 x C2) : C2); derived length 
+2; supersolvable: true
+   non-trivial direct decompositions (orders of the factors): [  ]
+H_B, B = Z/3: order 288 (expected 288), IdGroup = [ 288, 621 ], exponent 12
+   structure: (C3 x C3) : (C4 x D8); derived length 2; supersolvable: true
+   non-trivial direct decompositions (orders of the factors): [  ]
+G_B, B = Z/5: order 800 (expected 800), IdGroup = [ 800, 739 ], exponent 20
+H_B, B = Z/5: order 800 (expected 800), IdGroup = [ 800, 750 ], exponent 20
+G_B, B = Z/7: order 1568 (expected 1568), IdGroup = [ 1568, 562 ], exponent 28
+H_B, B = Z/7: order 1568 (expected 1568), IdGroup = [ 1568, 572 ], exponent 28
+Q_H = C4 x D8 ?  IdGroup(C4 x D8) = [ 32, 25 ]
+SmallGroup(288,610) ~ SmallGroup(288,621) ? false
+260,1: C13 x (C5 : C4); Sylow 2 cyclic: true; |C_S2(S5)| = 2, |C_S2(S13)| = 
+4; ou = [ [ 1, 1 ], [ 2, 1 ], [ 4, 10 ], [ 5, 4 ], [ 10, 4 ], [ 13, 12 ], 
+  [ 26, 12 ], [ 52, 120 ], [ 65, 48 ], [ 130, 48 ] ]
+260,2: C5 x (C13 : C4); Sylow 2 cyclic: true; |C_S2(S5)| = 4, |C_S2(S13)| = 
+2; ou = [ [ 1, 1 ], [ 2, 1 ], [ 4, 26 ], [ 5, 4 ], [ 10, 4 ], [ 13, 12 ], 
+  [ 20, 104 ], [ 26, 12 ], [ 65, 48 ], [ 130, 48 ] ]
+260,3: C5 : (C13 : C4); Sylow 2 cyclic: true; |C_S2(S5)| = 2, |C_S2(S13)| = 
+2; ou = [ [ 1, 1 ], [ 2, 1 ], [ 4, 130 ], [ 5, 4 ], [ 10, 4 ], [ 13, 12 ], 
+  [ 26, 12 ], [ 65, 48 ], [ 130, 48 ] ]
+260,4: C260; Sylow 2 cyclic: true; |C_S2(S5)| = 4, |C_S2(S13)| = 4; ou = 
+[ [ 1, 1 ], [ 2, 1 ], [ 4, 2 ], [ 5, 4 ], [ 10, 4 ], [ 13, 12 ], [ 20, 8 ], 
+  [ 26, 12 ], [ 52, 24 ], [ 65, 48 ], [ 130, 48 ], [ 260, 96 ] ]
+260,5: C5 x (C13 : C4); Sylow 2 cyclic: true; |C_S2(S5)| = 4, |C_S2(S13)| = 
+1; ou = [ [ 1, 1 ], [ 2, 13 ], [ 4, 26 ], [ 5, 4 ], [ 10, 52 ], [ 13, 12 ], 
+  [ 20, 104 ], [ 65, 48 ] ]
+260,6: C5 : (C13 : C4); Sylow 2 cyclic: true; |C_S2(S5)| = 2, |C_S2(S13)| = 
+1; ou = [ [ 1, 1 ], [ 2, 13 ], [ 4, 130 ], [ 5, 4 ], [ 10, 52 ], [ 13, 12 ], 
+  [ 65, 48 ] ]
+260,7: C13 x (C5 : C4); Sylow 2 cyclic: true; |C_S2(S5)| = 1, |C_S2(S13)| = 
+4; ou = [ [ 1, 1 ], [ 2, 5 ], [ 4, 10 ], [ 5, 4 ], [ 13, 12 ], [ 26, 60 ], 
+  [ 52, 120 ], [ 65, 48 ] ]
+260,8: C5 : (C13 : C4); Sylow 2 cyclic: true; |C_S2(S5)| = 1, |C_S2(S13)| = 
+2; ou = [ [ 1, 1 ], [ 2, 5 ], [ 4, 130 ], [ 5, 4 ], [ 13, 12 ], [ 26, 60 ], 
+  [ 65, 48 ] ]
+260,9: C5 : (C13 : C4); Sylow 2 cyclic: true; |C_S2(S5)| = 1, |C_S2(S13)| = 
+1; ou = [ [ 1, 1 ], [ 2, 65 ], [ 4, 130 ], [ 5, 4 ], [ 13, 12 ], [ 65, 48 ] ]
+260,10: C5 : (C13 : C4); Sylow 2 cyclic: true; |C_S2(S5)| = 1, |C_S2(S13)| = 
+1; ou = [ [ 1, 1 ], [ 2, 65 ], [ 4, 130 ], [ 5, 4 ], [ 13, 12 ], [ 65, 48 ] ]
+260,11: D10 x D26; Sylow 2 cyclic: false; |C_S2(S5)| = 2, |C_S2(S13)| = 
+2; ou = [ [ 1, 1 ], [ 2, 83 ], [ 5, 4 ], [ 10, 52 ], [ 13, 12 ], [ 26, 60 ], 
+  [ 65, 48 ] ]
+260,12: C10 x D26; Sylow 2 cyclic: false; |C_S2(S5)| = 4, |C_S2(S13)| = 
+2; ou = [ [ 1, 1 ], [ 2, 27 ], [ 5, 4 ], [ 10, 108 ], [ 13, 12 ], [ 26, 12 ], 
+  [ 65, 48 ], [ 130, 48 ] ]
+260,13: C26 x D10; Sylow 2 cyclic: false; |C_S2(S5)| = 2, |C_S2(S13)| = 
+4; ou = [ [ 1, 1 ], [ 2, 11 ], [ 5, 4 ], [ 10, 4 ], [ 13, 12 ], [ 26, 132 ], 
+  [ 65, 48 ], [ 130, 48 ] ]
+260,14: D260; Sylow 2 cyclic: false; |C_S2(S5)| = 2, |C_S2(S13)| = 2; ou = 
+[ [ 1, 1 ], [ 2, 131 ], [ 5, 4 ], [ 10, 4 ], [ 13, 12 ], [ 26, 12 ], 
+  [ 65, 48 ], [ 130, 48 ] ]
+260,15: C130 x C2; Sylow 2 cyclic: false; |C_S2(S5)| = 4, |C_S2(S13)| = 
+4; ou = [ [ 1, 1 ], [ 2, 3 ], [ 5, 4 ], [ 10, 12 ], [ 13, 12 ], [ 26, 36 ], 
+  [ 65, 48 ], [ 130, 144 ] ]
+gap -q -A -b gap_ids.g  0.68s user 0.04s system 87% cpu 0.823 total

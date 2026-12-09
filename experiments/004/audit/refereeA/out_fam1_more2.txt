@@ -1,0 +1,91 @@
+=== fam1.py 1
+B = trivial  m = 1  |G_B| = |H_B| = 32  exp B = 1
+  Q_G: rho by type: {'+1+1': {'1': 8}, '+1-1': {'1': 4, 'z0': 4}, '-1+1': {'z2': 4, 'z1': 4}, '-1-1': {'z0': 8}}
+  Q_G: #(q = q^-1) by type: {'+1+1': 8, '+1-1': 4, '-1+1': 0, '-1-1': 0}
+  Q_H: rho by type: {'+1+1': {'1': 8}, '+1-1': {'1': 4, 'z1': 4}, '-1+1': {'z0': 4, 'z2': 4}, '-1-1': {'z0': 8}}
+  Q_H: #(q = q^-1) by type: {'+1+1': 8, '+1-1': 4, '-1+1': 0, '-1-1': 0}
+  G_B: exponent = 4 (claimed 4); order statistics: [(1, 1), (2, 11), (4, 20)]
+  H_B: exponent = 4 (claimed 4); order statistics: [(1, 1), (2, 11), (4, 20)]
+  group axioms (sample), exponent and power formula: OK
+  order multisets equal: True
+  (a) Gamma_t(G_B) ~ Gamma_t(H_B) for all t mod 4: YES
+  (b) not applicable for m = 1 (2-groups: ~5 implies ~2)
+  Case 3 of the proof of (a): n_G(w) = n_H(F(w)) for all w in X and all t = 2 mod 4: True
+=== fam1.py 3 3
+B = [3, 3]  m = 9  |G_B| = |H_B| = 2592  exp B = 3
+  Q_G: rho by type: {'+1+1': {'1': 8}, '+1-1': {'1': 4, 'z0': 4}, '-1+1': {'z2': 4, 'z1': 4}, '-1-1': {'z0': 8}}
+  Q_G: #(q = q^-1) by type: {'+1+1': 8, '+1-1': 4, '-1+1': 0, '-1-1': 0}
+  Q_H: rho by type: {'+1+1': {'1': 8}, '+1-1': {'1': 4, 'z1': 4}, '-1+1': {'z0': 4, 'z2': 4}, '-1-1': {'z0': 8}}
+  Q_H: #(q = q^-1) by type: {'+1+1': 8, '+1-1': 4, '-1+1': 0, '-1-1': 0}
+  G_B: exponent = 12 (claimed 12); order statistics: [(1, 1), (2, 43), (3, 80), (4, 756), (6, 848), (12, 864)]
+  H_B: exponent = 12 (claimed 12); order statistics: [(1, 1), (2, 43), (3, 80), (4, 756), (6, 848), (12, 864)]
+  group axioms (sample), exponent and power formula: OK
+  order multisets equal: True
+  (a) Gamma_t(G_B) ~ Gamma_t(H_B) for all t mod 12: YES
+  (b) u = 9
+      G_B: distribution of r: [(0, 2484), (8, 72), (36, 26), (44, 9), (684, 1)]
+      G_B: |S| = 8, S consists of {('b1!=0', 'b2=0', 'z0'): 8}, values r(w^2) for w in S: {44: 8}
+      H_B: distribution of r: [(0, 2484), (8, 72), (36, 26), (44, 9), (684, 1)]
+      H_B: |S| = 8, S consists of {('b1=0', 'b2!=0', 'z0'): 8}, values r(w^2) for w in S: {8: 8}
+      invariant argument of the note confirmed: r(w^2) = 8+4m on S_G and 8 on S_H
+      colour refinement for (x^2, x^9): 52 colours; histograms equal: False  => no common bijection (proved)
+      pairs (t1,t2), 0<=t1<t2<12, separated by colour refinement: [(2, 3), (2, 6), (2, 9), (3, 10), (4, 6), (6, 8), (6, 10), (9, 10)]
+  Case 3 of the proof of (a): n_G(w) = n_H(F(w)) for all w in X and all t = 2 mod 4: True
+=== fam1.py 3 9
+B = [3, 9]  m = 27  |G_B| = |H_B| = 23328  exp B = 9
+  Q_G: rho by type: {'+1+1': {'1': 8}, '+1-1': {'1': 4, 'z0': 4}, '-1+1': {'z2': 4, 'z1': 4}, '-1-1': {'z0': 8}}
+  Q_G: #(q = q^-1) by type: {'+1+1': 8, '+1-1': 4, '-1+1': 0, '-1-1': 0}
+  Q_H: rho by type: {'+1+1': {'1': 8}, '+1-1': {'1': 4, 'z1': 4}, '-1+1': {'z0': 4, 'z2': 4}, '-1-1': {'z0': 8}}
+  Q_H: #(q = q^-1) by type: {'+1+1': 8, '+1-1': 4, '-1+1': 0, '-1-1': 0}
+  G_B: exponent = 36 (claimed 36); order statistics: [(1, 1), (2, 115), (3, 80), (4, 6156), (6, 1424), (9, 648), (12, 2592), (18, 6480), (36, 5832)]
+  H_B: exponent = 36 (claimed 36); order statistics: [(1, 1), (2, 115), (3, 80), (4, 6156), (6, 1424), (9, 648), (12, 2592), (18, 6480), (36, 5832)]
+  group axioms (sample), exponent and power formula: OK
+  order multisets equal: True
+  (a) Gamma_t(G_B) ~ Gamma_t(H_B) for all t mod 36: YES
+  (b) u = 9
+      G_B: distribution of r: [(0, 22518), (8, 702), (108, 80), (116, 27), (5940, 1)]
+      G_B: |S| = 26, S consists of {('b1!=0', 'b2=0', 'z0'): 26}, values r(w^2) for w in S: {116: 26}
+      H_B: distribution of r: [(0, 22518), (8, 702), (108, 80), (116, 27), (5940, 1)]
+      H_B: |S| = 26, S consists of {('b1=0', 'b2!=0', 'z0'): 26}, values r(w^2) for w in S: {8: 26}
+      invariant argument of the note confirmed: r(w^2) = 8+4m on S_G and 8 on S_H
+      colour refinement for (x^2, x^9): 52 colours; histograms equal: False  => no common bijection (proved)
+  Case 3 of the proof of (a): n_G(w) = n_H(F(w)) for all w in X and all t = 2 mod 4: True
+=== fam1.py 3 3 3
+B = [3, 3, 3]  m = 27  |G_B| = |H_B| = 23328  exp B = 3
+  Q_G: rho by type: {'+1+1': {'1': 8}, '+1-1': {'1': 4, 'z0': 4}, '-1+1': {'z2': 4, 'z1': 4}, '-1-1': {'z0': 8}}
+  Q_G: #(q = q^-1) by type: {'+1+1': 8, '+1-1': 4, '-1+1': 0, '-1-1': 0}
+  Q_H: rho by type: {'+1+1': {'1': 8}, '+1-1': {'1': 4, 'z1': 4}, '-1+1': {'z0': 4, 'z2': 4}, '-1-1': {'z0': 8}}
+  Q_H: #(q = q^-1) by type: {'+1+1': 8, '+1-1': 4, '-1+1': 0, '-1-1': 0}
+  G_B: exponent = 12 (claimed 12); order statistics: [(1, 1), (2, 115), (3, 728), (4, 6156), (6, 7904), (12, 8424)]
+  H_B: exponent = 12 (claimed 12); order statistics: [(1, 1), (2, 115), (3, 728), (4, 6156), (6, 7904), (12, 8424)]
+  group axioms (sample), exponent and power formula: OK
+  order multisets equal: True
+  (a) Gamma_t(G_B) ~ Gamma_t(H_B) for all t mod 12: YES
+  (b) u = 9
+      G_B: distribution of r: [(0, 22518), (8, 702), (108, 80), (116, 27), (5940, 1)]
+      G_B: |S| = 26, S consists of {('b1!=0', 'b2=0', 'z0'): 26}, values r(w^2) for w in S: {116: 26}
+      H_B: distribution of r: [(0, 22518), (8, 702), (108, 80), (116, 27), (5940, 1)]
+      H_B: |S| = 26, S consists of {('b1=0', 'b2!=0', 'z0'): 26}, values r(w^2) for w in S: {8: 26}
+      invariant argument of the note confirmed: r(w^2) = 8+4m on S_G and 8 on S_H
+      colour refinement for (x^2, x^9): 52 colours; histograms equal: False  => no common bijection (proved)
+  Case 3 of the proof of (a): n_G(w) = n_H(F(w)) for all w in X and all t = 2 mod 4: True
+=== fam1.py 5 5
+B = [5, 5]  m = 25  |G_B| = |H_B| = 20000  exp B = 5
+  Q_G: rho by type: {'+1+1': {'1': 8}, '+1-1': {'1': 4, 'z0': 4}, '-1+1': {'z2': 4, 'z1': 4}, '-1-1': {'z0': 8}}
+  Q_G: #(q = q^-1) by type: {'+1+1': 8, '+1-1': 4, '-1+1': 0, '-1-1': 0}
+  Q_H: rho by type: {'+1+1': {'1': 8}, '+1-1': {'1': 4, 'z1': 4}, '-1+1': {'z0': 4, 'z2': 4}, '-1-1': {'z0': 8}}
+  Q_H: #(q = q^-1) by type: {'+1+1': 8, '+1-1': 4, '-1+1': 0, '-1-1': 0}
+  G_B: exponent = 20 (claimed 20); order statistics: [(1, 1), (2, 107), (4, 5300), (5, 624), (10, 6768), (20, 7200)]
+  H_B: exponent = 20 (claimed 20); order statistics: [(1, 1), (2, 107), (4, 5300), (5, 624), (10, 6768), (20, 7200)]
+  group axioms (sample), exponent and power formula: OK
+  order multisets equal: True
+  (a) Gamma_t(G_B) ~ Gamma_t(H_B) for all t mod 20: YES
+  (b) u = 5
+      G_B: distribution of r: [(0, 19300), (8, 600), (100, 74), (108, 25), (5100, 1)]
+      G_B: |S| = 24, S consists of {('b1!=0', 'b2=0', 'z0'): 24}, values r(w^2) for w in S: {108: 24}
+      H_B: distribution of r: [(0, 19300), (8, 600), (100, 74), (108, 25), (5100, 1)]
+      H_B: |S| = 24, S consists of {('b1=0', 'b2!=0', 'z0'): 24}, values r(w^2) for w in S: {8: 24}
+      invariant argument of the note confirmed: r(w^2) = 8+4m on S_G and 8 on S_H
+      colour refinement for (x^2, x^5): 52 colours; histograms equal: False  => no common bijection (proved)
+  Case 3 of the proof of (a): n_G(w) = n_H(F(w)) for all w in X and all t = 2 mod 4: True
+DONE

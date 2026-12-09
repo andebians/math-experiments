@@ -1,0 +1,5 @@
+F_3, q=2: order 4374 = 2*3^7, exponent 6
+  variant 0: elements of order 2: 243;  |N(y)| histogram [(9, 243)];  sizes of classes of equal N(y): [(9, 27)]
+  variant 1: elements of order 2: 243;  |N(y)| histogram [(9, 243)];  sizes of classes of equal N(y): [(27, 9)]
+  Gamma_t isomorphic for all t mod 6: True  (failures [])
+  simultaneous obstruction (class sizes differ): True

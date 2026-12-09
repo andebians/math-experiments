@@ -1,0 +1,57 @@
+=== B = Z/3 x Z/3, m = 9, exp B = 3
+tau_G is an automorphism of K0 of order 2: True
+tau_H is an automorphism of K0 of order 2: True
+Q_G: group axioms True; s1, s2 homomorphisms True
+Q_H: group axioms True; s1, s2 homomorphisms True
+Lemma 9, Q_G: K = <c^2,k1,k2> and squares of K trivial: True; all squares in Z: True; q^4 = 1: True; type sizes {(1, 1): 8, (1, -1): 8, (-1, -1): 8, (-1, 1): 8}
+   rho: (+,-) {'1': 4, 'z0': 4}   (-,+) {'z1': 4, 'z2': 4}   (-,-) {'z0': 8}
+Lemma 9, Q_H: K = <c^2,k1,k2> and squares of K trivial: True; all squares in Z: True; q^4 = 1: True; type sizes {(1, 1): 8, (1, -1): 8, (-1, -1): 8, (-1, 1): 8}
+   rho: (+,-) {'1': 4, 'z1': 4}   (-,+) {'z0': 4, 'z2': 4}   (-,-) {'z0': 8}
+Lemma 9 table as in the note: True
+G_B: order 2592 (32 m^2 = 2592); associative True; every element invertible True (43.6s)
+H_B: order 2592 (32 m^2 = 2592); associative True; every element invertible True (43.2s)
+Lemma 10 (power formula) in G_B for all x and -30 <= n <= 30: True
+Lemma 10 (power formula) in H_B for all x and -30 <= n <= 30: True
+G_B: x^12 = 1 for all x: True; max element order 12; exponent 12; x^t = x^(t mod 12) for all x and -24 <= t < 0: True
+H_B: x^12 = 1 for all x: True; max element order 12; exponent 12; x^t = x^(t mod 12) for all x and -24 <= t < 0: True
+order statistics equal: True [(1, 1), (2, 43), (3, 80), (4, 756), (6, 848), (12, 864)]
+G_B: formula (1) holds: True; table of r holds: True; max r = 684 (8m^2+4m = 684) attained 1 time(s) at ((0, 0), (0, 0), ((2, 0, 0), 0))
+H_B: formula (1) holds: True; table of r holds: True; max r = 684 (8m^2+4m = 684) attained 1 time(s) at ((0, 0), (0, 0), ((2, 0, 0), 0))
+  t =  0: canonical forms equal True; explicit isomorphism found and verified True; 1 components
+  t =  1: canonical forms equal True; explicit isomorphism found and verified True; 2592 components
+  t =  2: canonical forms equal True; explicit isomorphism found and verified True; 41 components
+  t =  3: canonical forms equal True; explicit isomorphism found and verified True; 422 components
+  t =  4: canonical forms equal True; explicit isomorphism found and verified True; 81 components
+  t =  5: canonical forms equal True; explicit isomorphism found and verified True; 1696 components
+  t =  6: canonical forms equal True; explicit isomorphism found and verified True; 1 components
+  t =  7: canonical forms equal True; explicit isomorphism found and verified True; 1782 components
+  t =  8: canonical forms equal True; explicit isomorphism found and verified True; 41 components
+  t =  9: canonical forms equal True; explicit isomorphism found and verified True; 800 components
+  t = 10: canonical forms equal True; explicit isomorphism found and verified True; 81 components
+  t = 11: canonical forms equal True; explicit isomorphism found and verified True; 1318 components
+Theorem 1(a) for all t mod 12 (hence all t in Z): True
+beta: bijection, type preserving, beta(1)=1, beta(q^-1)=beta(q)^-1: True
+  proof bijection, t =  0 (case 2): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t =  1 (case 1): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t =  2 (case 3): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t =  3 (case 1): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t =  4 (case 2): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t =  5 (case 1): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t =  6 (case 3): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t =  7 (case 1): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t =  8 (case 2): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t =  9 (case 1): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t = 10 (case 3): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+  proof bijection, t = 11 (case 1): n_G(w) = n_H(F(w)) True; bijective and commutes with x^t True
+bijections of the proof of Theorem 1(a) valid for all t mod 12 : True
+  u = -9: S_G: 8 elements, r(w^2) multiset [(44, 8)];  S_H: 8 elements, r(w^2) multiset [(8, 8)]; different: True
+  u = -3: S_G: 8 elements, r(w^2) multiset [(44, 8)];  S_H: 8 elements, r(w^2) multiset [(8, 8)]; different: True
+  u = 3: S_G: 8 elements, r(w^2) multiset [(44, 8)];  S_H: 8 elements, r(w^2) multiset [(8, 8)]; different: True
+  u = 9: S_G: 8 elements, r(w^2) multiset [(44, 8)];  S_H: 8 elements, r(w^2) multiset [(8, 8)]; different: True
+  u = 15: S_G: 8 elements, r(w^2) multiset [(44, 8)];  S_H: 8 elements, r(w^2) multiset [(8, 8)]; different: True
+  u = 21: S_G: 8 elements, r(w^2) multiset [(44, 8)];  S_H: 8 elements, r(w^2) multiset [(8, 8)]; different: True
+colour refinement of (G; x^2, x^3) on G_B and H_B jointly: 52 colours after 7 rounds; histograms equal: False; colours present in one group only: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+colour refinement of (G; x^2, x^9) on G_B and H_B jointly: 52 colours after 7 rounds; histograms equal: False; colours present in one group only: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+pairs (t1, t2) mod exp separated by colour refinement: [(2, 3), (2, 6), (2, 9), (3, 10), (4, 6), (6, 8), (6, 10), (9, 10)]
+all power maps together: 52 colours; histograms equal: False
+wrote perm_3x3.g

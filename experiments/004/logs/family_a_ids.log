@@ -1,0 +1,22 @@
+m=3 variant G: order 288 (32m^2 = 288)  IdGroup = 
+[ 288, 610 ]  metabelian: true  supersolvable: true  derived length 
+2  |Z(G)| = 4
+m=3 variant H: order 288 (32m^2 = 288)  IdGroup = 
+[ 288, 621 ]  metabelian: true  supersolvable: true  derived length 
+2  |Z(G)| = 4
+m=5 variant G: order 800 (32m^2 = 
+800)  metabelian: true  supersolvable: true  derived length 2  |Z(G)| = 4
+m=5 variant H: order 800 (32m^2 = 
+800)  metabelian: true  supersolvable: true  derived length 2  |Z(G)| = 4
+m=7 variant G: order 1568 (32m^2 = 
+1568)  metabelian: true  supersolvable: true  derived length 2  |Z(G)| = 4
+m=7 variant H: order 1568 (32m^2 = 
+1568)  metabelian: true  supersolvable: true  derived length 2  |Z(G)| = 4
+m=9 variant G: order 2592 (32m^2 = 
+2592)  metabelian: true  supersolvable: true  derived length 2  |Z(G)| = 4
+m=9 variant H: order 2592 (32m^2 = 
+2592)  metabelian: true  supersolvable: true  derived length 2  |Z(G)| = 4
+m=15 variant G: order 7200 (32m^2 = 
+7200)  metabelian: true  supersolvable: true  derived length 2  |Z(G)| = 4
+m=15 variant H: order 7200 (32m^2 = 
+7200)  metabelian: true  supersolvable: true  derived length 2  |Z(G)| = 4

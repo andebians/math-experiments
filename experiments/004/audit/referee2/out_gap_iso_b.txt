@@ -1,0 +1,12 @@
+p=3 k=5 n=2: 528 functions, 4 GL(5,2)-orbits, 4 isomorphism types (IdGroup); partitions equal: True
+real 6.58
+user 6.42
+sys 0.06
+p=3 k=4 n=3: 816 functions, 8 GL(4,2)-orbits, 8 isomorphism types (IdGroup); partitions equal: True
+real 12.75
+user 12.67
+sys 0.06
+p=3 k=3 n=4: 330 functions, 15 GL(3,2)-orbits, 15 isomorphism types (IdGroup); partitions equal: True
+real 10.50
+user 10.44
+sys 0.05

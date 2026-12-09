@@ -1,0 +1,6 @@
+F_7, q=3: order 2470629 = 3*7^7, exponent 21
+  variant 0: elements of order 3: 33614;  |N(y)| histogram [(49, 33614)];  sizes of classes of equal N(y): [(98, 343)]
+  variant 1: elements of order 3: 33614;  |N(y)| histogram [(49, 33614)];  sizes of classes of equal N(y): [(686, 49)]
+  Gamma_t isomorphic for all t mod 21: True  (failures [])
+  simultaneous obstruction (class sizes differ): True
+python3 family_b.py 7 3  282.58s user 2.02s system 99% cpu 4:45.87 total

@@ -1,0 +1,4 @@
+p=7 B=[3, 3] n=1: 8 character multisets, 1 ~5 classes, separating classes: 0
+p=7 B=[3, 3] n=2: 36 character multisets, 2 ~5 classes, separating classes: 0
+p=7 B=[3, 3] n=3: 120 character multisets, 3 ~5 classes, separating classes: 0
+done: 164 groups, separating ~5 classes found: 0

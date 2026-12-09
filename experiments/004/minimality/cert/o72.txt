@@ -1,0 +1,6 @@
+# order 72: partition of the order-multiset classes of non-nilpotent groups into ~2-classes
+ORDER 72 CLASSES 1 GROUPS 2
+CLASS 1 GROUPS 2 P2CLASSES 2
+REP 35
+REP 40
+END 72

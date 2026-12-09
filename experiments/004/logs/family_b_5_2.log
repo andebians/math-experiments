@@ -1,0 +1,5 @@
+F_5, q=2: order 156250 = 2*5^7, exponent 10
+  variant 0: elements of order 2: 3125;  |N(y)| histogram [(25, 3125)];  sizes of classes of equal N(y): [(25, 125)]
+  variant 1: elements of order 2: 3125;  |N(y)| histogram [(25, 3125)];  sizes of classes of equal N(y): [(125, 25)]
+  Gamma_t isomorphic for all t mod 10: True  (failures [])
+  simultaneous obstruction (class sizes differ): True

@@ -1,0 +1,6 @@
+cert/: 683 bijections valid, 0 invalid (10791698 equalities f(x^t) = f(x)^t, t in [-exp..2exp], on group elements)
+control/: 1 bijections valid, 0 invalid (10656 equalities)
+DIRECT CHECK: PASS
+real 9.56
+user 9.51
+sys 0.04

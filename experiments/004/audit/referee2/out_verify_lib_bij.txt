@@ -1,0 +1,21 @@
+element lists reconstructed: true
+Syntax warning: Unbound global variable in verify_lib_bij.g:13
+  comm := ForAll([1 .. 288], i -> eH[f[Position(eG, eG[i]^t)]] = eH[f[i]]^t);
+                                     ^
+Syntax warning: Unbound global variable in verify_lib_bij.g:13
+  comm := ForAll([1 .. 288], i -> eH[f[Position(eG, eG[i]^t)]] = eH[f[i]]^t);
+                                                                    ^
+t = 0: bijective true, f(x^t) = f(x)^t for all x: true
+t = 1: bijective true, f(x^t) = f(x)^t for all x: true
+t = 2: bijective true, f(x^t) = f(x)^t for all x: true
+t = 3: bijective true, f(x^t) = f(x)^t for all x: true
+t = 4: bijective true, f(x^t) = f(x)^t for all x: true
+t = 5: bijective true, f(x^t) = f(x)^t for all x: true
+t = 6: bijective true, f(x^t) = f(x)^t for all x: true
+t = 7: bijective true, f(x^t) = f(x)^t for all x: true
+t = 8: bijective true, f(x^t) = f(x)^t for all x: true
+t = 9: bijective true, f(x^t) = f(x)^t for all x: true
+t = 10: bijective true, f(x^t) = f(x)^t for all x: true
+t = 11: bijective true, f(x^t) = f(x)^t for all x: true
+x^t = x^(t mod 12) for all x in both groups and -36 <= t <= 36: true
+RESULT: true

@@ -1,0 +1,11 @@
+groups read: 1987  classes: 438  orders: 25
+number of ~5-classes among these groups: 1304
+pairs of distinct ~5-classes inside a common order-multiset class: 3517  smallest separating t (t: count): {2: 3510, 3: 4, 6: 3}
+  (288, 610) vs (288, 621): Gamma_t isomorphic for all t mod exponent: True; colour refinement on the full power structure: SEPARATED => not ~2 (52 colours)
+  (432, 95) vs (432, 96): Gamma_t isomorphic for all t mod exponent: True; colour refinement on the full power structure: SEPARATED => not ~2 (46 colours)
+  (486, 165) vs (486, 166): Gamma_t isomorphic for all t mod exponent: True; colour refinement on the full power structure: SEPARATED => not ~2 (17 colours)
+  (486, 103) vs (486, 236): Gamma_t isomorphic for all t mod exponent: True; colour refinement on the full power structure: NOT separated (5 colours)
+  (486, 105) vs (486, 177): Gamma_t isomorphic for all t mod exponent: True; colour refinement on the full power structure: NOT separated (7 colours)
+  (486, 105) vs (486, 238): Gamma_t isomorphic for all t mod exponent: True; colour refinement on the full power structure: NOT separated (7 colours)
+  (486, 177) vs (486, 238): Gamma_t isomorphic for all t mod exponent: True; colour refinement on the full power structure: NOT separated (7 colours)
+python3 count5.py  3.82s user 0.01s system 99% cpu 3.838 total

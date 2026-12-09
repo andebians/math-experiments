@@ -1,0 +1,36 @@
+test  0: unchanged certificate                                      expected PASS, got 'FINAL RESULT: PASS' -> ok
+         PART 1 RESULT: PASS -- every pair of non-nilpotent groups of equal non-prime-power order < 288 with equal order multisets is either joined by verified
+test  1: two images of a bijection exchanged (order 192)            expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         BIJECTION ERROR: order 192: the stored map SmallGroup(192,6) -> SmallGroup(192,5) is not a power-preserving bijection
+test  2: a value repeated in a bijection (order 160)                expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         BIJECTION ERROR: order 160: the stored map SmallGroup(160,5) -> SmallGroup(160,4) is not a power-preserving bijection
+test  3: file cert/o72.txt deleted                                  expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         COMPLETENESS ERROR: order 72 has 1 classes to be covered, but there is no file cert/o72.txt
+test  4: last class of order 96 dropped                             expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         COMPLETENESS ERROR: order 96: the classes of cert/o96.txt are not the recomputed order-multiset classes
+test  5: one group of order 144 dropped                             expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         COMPLETENESS ERROR: order 144: the classes of cert/o144.txt are not the recomputed order-multiset classes
+test  6: bijection withheld: (48,5) made its own ~2-class           expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         !!!!!!!! NOT SEPARATED: SmallGroup(48,4) and SmallGroup(48,5) have identical Gamma_t invariants for all t in [0..23] and the certificate contains no p
+test  7: false bijection between the two groups of order 72         expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         BIJECTION ERROR: order 72: the stored map SmallGroup(72,40) -> SmallGroup(72,35) is not a power-preserving bijection
+test  8: bogus file cert/o6.txt                                     expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         COMPLETENESS ERROR: order 6: the classes of cert/o6.txt are not the recomputed order-multiset classes
+test  9: INDEX.txt altered                                          expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         ERROR: cert/INDEX.txt does not agree with the recomputed counts
+test 10: BIJ line with a target that is not its representative      expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         CERTIFICATE FORMAT ERROR in cert/o48.txt, line 5: bad BIJ line
+test 11: non-numeric entry in a BIJ line (order 224)                expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         CERTIFICATE FORMAT ERROR in cert/o224.txt, line 5: non-numeric entry in BIJ line
+test 12: a group listed twice (order 72)                            expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         COMPLETENESS ERROR: order 72: the classes of cert/o72.txt are not the recomputed order-multiset classes
+test 13: a group moved to another order-multiset class (order 216)  expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         COMPLETENESS ERROR: order 216: the classes of cert/o216.txt are not the recomputed order-multiset classes
+test 14: control: false bijection between (288,610) and (288,621)   expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         BIJECTION ERROR: order 288: the stored map SmallGroup(288,621) -> SmallGroup(288,610) is not a power-preserving bijection
+test 15: control file deleted                                       expected FAIL, got 'FINAL RESULT: FAIL' -> ok
+         PART 2 RESULT: NOT AS EXPECTED (expected the single unseparated pair [ 288, 610, 621 ], found [  ], ok = false)
+ALL 16 TESTS BEHAVED AS EXPECTED
+real 75.52
+user 149.59
+sys 1.14

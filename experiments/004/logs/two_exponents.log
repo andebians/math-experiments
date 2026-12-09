@@ -1,0 +1,7 @@
+(288, 610) / (288, 621): exponent 12; single exponents separated by refinement: []; pairs (t1,t2) separated by refinement: 8 of 66, first: [(2, 3), (2, 6), (2, 9), (3, 10), (4, 6), (6, 8)]; all exponents together separated by refinement: True
+(432, 95) / (432, 96): exponent 12; single exponents separated by refinement: []; pairs (t1,t2) separated by refinement: 8 of 66, first: [(2, 3), (2, 6), (2, 9), (3, 10), (4, 6), (6, 8)]; all exponents together separated by refinement: True
+(486, 165) / (486, 166): exponent 18; single exponents separated by refinement: []; pairs (t1,t2) separated by refinement: 24 of 153, first: [(2, 3), (2, 6), (2, 12), (2, 15), (3, 4), (3, 8)]; all exponents together separated by refinement: True
+(486, 103) / (486, 236): exponent 6; single exponents separated by refinement: []; pairs (t1,t2) separated by refinement: 0 of 15; all exponents together separated by refinement: False
+(486, 105) / (486, 177): exponent 18; single exponents separated by refinement: []; pairs (t1,t2) separated by refinement: 0 of 153; all exponents together separated by refinement: False
+(486, 105) / (486, 238): exponent 18; single exponents separated by refinement: []; pairs (t1,t2) separated by refinement: 0 of 153; all exponents together separated by refinement: False
+(486, 177) / (486, 238): exponent 18; single exponents separated by refinement: []; pairs (t1,t2) separated by refinement: 0 of 153; all exponents together separated by refinement: False

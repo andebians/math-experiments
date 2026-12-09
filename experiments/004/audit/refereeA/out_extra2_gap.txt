@@ -1,0 +1,7 @@
+groups of the certificate: 
+1987; of the form A x| B (A abelian, B cyclic, coprime): 49
+order-multiset classes containing >= 2 of them: 
+[ [ [ 100, 11 ], [ 100, 12 ] ], [ [ 147, 4 ], [ 147, 5 ] ], 
+  [ [ 200, 20 ], [ 200, 21 ] ], [ [ 260, 9 ], [ 260, 10 ] ], 
+  [ [ 273, 3 ], [ 273, 4 ] ] ]
+gap -q -A -b extra2.g  1.30s user 0.07s system 92% cpu 1.481 total

@@ -1,0 +1,230 @@
+  order 340: class [ 9, 10 ]  A = [ 5, 17 ], b = 4
+  order 399: class [ 3, 4 ]  A = [ 7, 19 ], b = 3
+  order 400: class [ 58, 59 ]  A = [ 5, 5 ], b = 16
+  order 441: class [ 6, 7 ]  A = [ 7, 7 ], b = 9
+  order 448: class [ 1393, 1394 ]  A = [ 2, 2, 2, 2, 2, 2 ], b = 7
+  order 500: class [ 22, 24 ]  A = [ 5, 25 ], b = 4
+  order 500: class [ 43, 44 ]  A = [ 5, 5, 5 ], b = 4
+  order 500: class [ 46, 47 ]  A = [ 5, 5, 5 ], b = 4
+  order 500: class [ 48, 49 ]  A = [ 5, 5, 5 ], b = 4
+  order 507: class [ 4, 5 ]  A = [ 13, 13 ], b = 3
+  order 520: class [ 9, 10 ]  A = [ 5, 13 ], b = 8
+  order 546: class [ 5, 6 ]  A = [ 7, 13 ], b = 6
+  order 546: class [ 9, 10 ]  A = [ 7, 13 ], b = 6
+  order 546: class [ 11, 12 ]  A = [ 7, 13 ], b = 6
+  order 546: class [ 15, 16 ]  A = [ 2, 7, 13 ], b = 3
+  order 580: class [ 7, 8 ]  A = [ 5, 29 ], b = 4
+  order 588: class [ 20, 21 ]  A = [ 7, 7 ], b = 12
+  order 588: class [ 22, 23 ]  A = [ 7, 7 ], b = 12
+  order 588: class [ 25, 26 ]  A = [ 4, 7, 7 ], b = 3
+  order 588: class [ 55, 56 ]  A = [ 2, 2, 7, 7 ], b = 3
+  order 588: class [ 59, 60 ]  A = [ 2, 2, 7, 7 ], b = 3
+  order 600: class [ 74, 75 ]  A = [ 3, 5, 5 ], b = 8
+  order 600: class [ 78, 79 ]  A = [ 3, 5, 5 ], b = 8
+  order 605: class [ 4, 5, 6 ]  A = [ 11, 11 ], b = 5
+  order 648: class [ 711, 712 ]  A = [ 3, 3, 3, 3 ], b = 8
+  order 651: class [ 3, 4 ]  A = [ 7, 31 ], b = 3
+  order 676: class [ 10, 11 ]  A = [ 13, 13 ], b = 4
+  order 680: class [ 9, 10 ]  A = [ 5, 17 ], b = 8
+  order 680: class [ 37, 38 ]  A = [ 5, 17 ], b = 8
+  order 700: class [ 20, 22 ]  A = [ 5, 5, 7 ], b = 4
+  order 700: class [ 21, 23 ]  A = [ 5, 5, 7 ], b = 4
+  order 735: class [ 4, 5 ]  A = [ 5, 7, 7 ], b = 3
+  order 740: class [ 7, 8 ]  A = [ 5, 37 ], b = 4
+  order 741: class [ 3, 4 ]  A = [ 13, 19 ], b = 3
+  order 777: class [ 3, 4 ]  A = [ 7, 37 ], b = 3
+  order 780: class [ 16, 17 ]  A = [ 5, 13 ], b = 12
+  order 780: class [ 26, 27 ]  A = [ 3, 5, 13 ], b = 4
+  order 780: class [ 32, 33 ]  A = [ 3, 5, 13 ], b = 4
+  order 798: class [ 5, 6 ]  A = [ 7, 19 ], b = 6
+  order 798: class [ 9, 10 ]  A = [ 7, 19 ], b = 6
+  order 798: class [ 11, 12 ]  A = [ 7, 19 ], b = 6
+  order 798: class [ 15, 16 ]  A = [ 2, 7, 19 ], b = 3
+  order 800: class [ 239, 240 ]  A = [ 5, 5 ], b = 32
+  order 819: class [ 3, 4 ]  A = [ 7, 13 ], b = 9
+  order 820: class [ 12, 13 ]  A = [ 5, 41 ], b = 4
+  order 882: class [ 21, 22 ]  A = [ 7, 7 ], b = 18
+  order 882: class [ 23, 24 ]  A = [ 7, 7 ], b = 18
+  order 882: class [ 26, 27 ]  A = [ 2, 7, 7 ], b = 9
+  order 884: class [ 7, 8 ]  A = [ 13, 17 ], b = 4
+  order 900: class [ 53, 54 ]  A = [ 5, 5, 9 ], b = 4
+  order 900: class [ 57, 58 ]  A = [ 5, 5, 9 ], b = 4
+  order 900: class [ 105, 106 ]  A = [ 3, 3, 5, 5 ], b = 4
+  order 900: class [ 109, 110 ]  A = [ 3, 3, 5, 5 ], b = 4
+  order 900: class [ 113, 114 ]  A = [ 3, 3, 5, 5 ], b = 4
+  order 900: class [ 119, 120 ]  A = [ 3, 3, 5, 5 ], b = 4
+  order 903: class [ 5, 6 ]  A = [ 7, 43 ], b = 3
+  order 1000: class [ 31, 33 ]  A = [ 5, 25 ], b = 8
+  order 1000: class [ 122, 123 ]  A = [ 5, 5, 5 ], b = 8
+  order 1000: class [ 125, 126 ]  A = [ 5, 5, 5 ], b = 8
+  order 1000: class [ 127, 128 ]  A = [ 5, 5, 5 ], b = 8
+  order 1000: class [ 163, 164 ]  A = [ 5, 5, 5 ], b = 8
+SUMMARY orders 301..1000: groups in class (i): 
+3637; classes with >= 2 groups: 61; bijections built and verified: 62 of 62 (
+37 with A non-cyclic); failures: 0; skipped orders (too many groups): 
+[ 384, 576, 640, 768, 896, 960 ]; time 58667 ms
+  order 1014: class [ 9, 10 ]  A = [ 13, 13 ], b = 6
+  order 1014: class [ 11, 12 ]  A = [ 13, 13 ], b = 6
+  order 1014: class [ 16, 17 ]  A = [ 2, 13, 13 ], b = 3
+  order 1020: class [ 12, 13 ]  A = [ 3, 5, 17 ], b = 4
+  order 1020: class [ 18, 19 ]  A = [ 3, 5, 17 ], b = 4
+  order 1029: class [ 9, 10 ]  A = [ 7, 49 ], b = 3
+  order 1029: class [ 15, 16 ]  A = [ 7, 7, 7 ], b = 3
+  order 1029: class [ 17, 18 ]  A = [ 7, 7, 7 ], b = 3
+  order 1040: class [ 9, 10 ]  A = [ 5, 13 ], b = 16
+  order 1060: class [ 7, 8 ]  A = [ 5, 53 ], b = 4
+  order 1083: class [ 4, 5 ]  A = [ 19, 19 ], b = 3
+  order 1092: class [ 5, 6 ]  A = [ 7, 13 ], b = 12
+  order 1092: class [ 9, 10 ]  A = [ 7, 13 ], b = 12
+  order 1092: class [ 11, 12 ]  A = [ 7, 13 ], b = 12
+  order 1092: class [ 15, 16 ]  A = [ 4, 7, 13 ], b = 3
+  order 1092: class [ 29, 30 ]  A = [ 7, 13 ], b = 12
+  order 1092: class [ 32, 33 ]  A = [ 7, 13 ], b = 12
+  order 1092: class [ 63, 64 ]  A = [ 2, 2, 7, 13 ], b = 3
+  order 1092: class [ 68, 69 ]  A = [ 2, 2, 7, 13 ], b = 3
+  order 1100: class [ 35, 37 ]  A = [ 5, 5, 11 ], b = 4
+  order 1100: class [ 36, 38 ]  A = [ 5, 5, 11 ], b = 4
+  order 1156: class [ 10, 11 ]  A = [ 17, 17 ], b = 4
+  order 1160: class [ 7, 8 ]  A = [ 5, 29 ], b = 8
+  order 1176: class [ 61, 62 ]  A = [ 7, 7 ], b = 24
+  order 1176: class [ 63, 64 ]  A = [ 7, 7 ], b = 24
+  order 1176: class [ 66, 67 ]  A = [ 7, 7, 8 ], b = 3
+  order 1176: class [ 174, 177 ]  A = [ 2, 4, 7, 7 ], b = 3
+  order 1176: class [ 268, 269 ]  A = [ 2, 2, 2, 7, 7 ], b = 3
+  order 1176: class [ 272, 273 ]  A = [ 2, 2, 2, 7, 7 ], b = 3
+  order 1197: class [ 3, 4 ]  A = [ 7, 19 ], b = 9
+  order 1197: class [ 7, 8 ]  A = [ 7, 19 ], b = 9
+  order 1200: class [ 262, 263 ]  A = [ 3, 5, 5 ], b = 16
+  order 1200: class [ 266, 267 ]  A = [ 3, 5, 5 ], b = 16
+  order 1209: class [ 3, 4 ]  A = [ 13, 31 ], b = 3
+  order 1210: class [ 9, 10, 11 ]  A = [ 11, 11 ], b = 10
+  order 1210: class [ 12, 13, 14, 15 ]  A = [ 11, 11 ], b = 10
+  order 1210: class [ 19, 20, 21 ]  A = [ 2, 11, 11 ], b = 5
+  order 1220: class [ 12, 13 ]  A = [ 5, 61 ], b = 4
+  order 1224: class [ 124, 125 ]  A = [ 3, 3, 17 ], b = 8
+  order 1281: class [ 3, 4 ]  A = [ 7, 61 ], b = 3
+  order 1296: class [ 3097, 3098 ]  A = [ 3, 3, 3, 3 ], b = 16
+  order 1300: class [ 9, 10 ]  A = [ 13, 25 ], b = 4
+  order 1300: class [ 24, 25 ]  A = [ 5, 5, 13 ], b = 4
+  order 1300: class [ 28, 32 ]  A = [ 5, 5, 13 ], b = 4
+  order 1300: class [ 29, 30, 33 ]  A = [ 5, 5, 13 ], b = 4
+  order 1300: class [ 31, 34 ]  A = [ 5, 5, 13 ], b = 4
+  order 1300: class [ 36, 37 ]  A = [ 5, 5, 13 ], b = 4
+  order 1302: class [ 5, 6 ]  A = [ 7, 31 ], b = 6
+  order 1302: class [ 9, 10 ]  A = [ 7, 31 ], b = 6
+  order 1302: class [ 11, 12 ]  A = [ 7, 31 ], b = 6
+  order 1302: class [ 15, 16 ]  A = [ 2, 7, 31 ], b = 3
+  order 1323: class [ 13, 14 ]  A = [ 7, 7 ], b = 27
+  order 1352: class [ 19, 20 ]  A = [ 13, 13 ], b = 8
+  order 1360: class [ 9, 10 ]  A = [ 5, 17 ], b = 16
+  order 1360: class [ 93, 94 ]  A = [ 5, 17 ], b = 16
+  order 1360: class [ 221, 222 ]  A = [ 5, 17 ], b = 16
+  order 1365: class [ 3, 4 ]  A = [ 5, 7, 13 ], b = 3
+  order 1400: class [ 49, 51 ]  A = [ 5, 5, 7 ], b = 8
+  order 1400: class [ 50, 52 ]  A = [ 5, 5, 7 ], b = 8
+  order 1407: class [ 3, 4 ]  A = [ 7, 67 ], b = 3
+  order 1443: class [ 3, 4 ]  A = [ 13, 37 ], b = 3
+  order 1460: class [ 7, 8 ]  A = [ 5, 73 ], b = 4
+  order 1470: class [ 16, 17 ]  A = [ 5, 7, 7 ], b = 6
+  order 1470: class [ 18, 19 ]  A = [ 5, 7, 7 ], b = 6
+  order 1470: class [ 24, 25 ]  A = [ 5, 7, 7 ], b = 6
+  order 1470: class [ 26, 27 ]  A = [ 5, 7, 7 ], b = 6
+  order 1470: class [ 29, 30 ]  A = [ 5, 7, 7 ], b = 6
+  order 1470: class [ 33, 34 ]  A = [ 2, 5, 7, 7 ], b = 3
+  order 1480: class [ 7, 8 ]  A = [ 5, 37 ], b = 8
+  order 1482: class [ 5, 6 ]  A = [ 13, 19 ], b = 6
+  order 1482: class [ 9, 10 ]  A = [ 13, 19 ], b = 6
+  order 1482: class [ 11, 12 ]  A = [ 13, 19 ], b = 6
+  order 1482: class [ 15, 16 ]  A = [ 2, 13, 19 ], b = 3
+  order 1500: class [ 47, 49 ]  A = [ 3, 5, 25 ], b = 4
+  order 1500: class [ 58, 60 ]  A = [ 3, 5, 25 ], b = 4
+  order 1500: class [ 118, 119 ]  A = [ 5, 5, 5 ], b = 12
+  order 1500: class [ 135, 136 ]  A = [ 3, 5, 5, 5 ], b = 4
+  order 1500: class [ 138, 139 ]  A = [ 3, 5, 5, 5 ], b = 4
+  order 1500: class [ 140, 141 ]  A = [ 3, 5, 5, 5 ], b = 4
+  order 1500: class [ 144, 145 ]  A = [ 3, 5, 5, 5 ], b = 4
+  order 1500: class [ 147, 148 ]  A = [ 3, 5, 5, 5 ], b = 4
+  order 1500: class [ 149, 150 ]  A = [ 3, 5, 5, 5 ], b = 4
+  order 1508: class [ 7, 8 ]  A = [ 13, 29 ], b = 4
+  order 1521: class [ 6, 7 ]  A = [ 13, 13 ], b = 9
+  order 1533: class [ 3, 4 ]  A = [ 7, 73 ], b = 3
+  order 1554: class [ 5, 6 ]  A = [ 7, 37 ], b = 6
+  order 1554: class [ 9, 10 ]  A = [ 7, 37 ], b = 6
+  order 1554: class [ 11, 12 ]  A = [ 7, 37 ], b = 6
+  order 1554: class [ 15, 16 ]  A = [ 2, 7, 37 ], b = 3
+  order 1560: class [ 16, 17 ]  A = [ 5, 13 ], b = 24
+  order 1560: class [ 44, 45 ]  A = [ 3, 5, 13 ], b = 8
+  order 1560: class [ 50, 51 ]  A = [ 3, 5, 13 ], b = 8
+  order 1596: class [ 5, 6 ]  A = [ 7, 19 ], b = 12
+  order 1596: class [ 9, 10 ]  A = [ 7, 19 ], b = 12
+  order 1596: class [ 11, 12 ]  A = [ 7, 19 ], b = 12
+  order 1596: class [ 15, 16 ]  A = [ 4, 7, 19 ], b = 3
+  order 1596: class [ 50, 51 ]  A = [ 2, 2, 7, 19 ], b = 3
+  order 1596: class [ 55, 56 ]  A = [ 2, 2, 7, 19 ], b = 3
+  order 1617: class [ 4, 5 ]  A = [ 7, 7, 11 ], b = 3
+  order 1624: class [ 48, 49 ]  A = [ 2, 2, 2, 29 ], b = 7
+  order 1638: class [ 5, 6 ]  A = [ 7, 13 ], b = 18
+  order 1638: class [ 9, 10 ]  A = [ 7, 13 ], b = 18
+  order 1638: class [ 11, 12 ]  A = [ 7, 13 ], b = 18
+  order 1638: class [ 15, 16 ]  A = [ 2, 7, 13 ], b = 9
+  order 1640: class [ 18, 19 ]  A = [ 5, 41 ], b = 8
+  order 1640: class [ 51, 52 ]  A = [ 5, 41 ], b = 8
+  order 1659: class [ 3, 4 ]  A = [ 7, 79 ], b = 3
+  order 1677: class [ 3, 4 ]  A = [ 13, 43 ], b = 3
+  order 1700: class [ 9, 10 ]  A = [ 17, 25 ], b = 4
+  order 1700: class [ 24, 25 ]  A = [ 5, 5, 17 ], b = 4
+  order 1700: class [ 28, 32 ]  A = [ 5, 5, 17 ], b = 4
+  order 1700: class [ 29, 30, 33 ]  A = [ 5, 5, 17 ], b = 4
+  order 1700: class [ 31, 34 ]  A = [ 5, 5, 17 ], b = 4
+  order 1700: class [ 36, 37 ]  A = [ 5, 5, 17 ], b = 4
+  order 1705: class [ 3, 4, 5, 6 ]  A = [ 11, 31 ], b = 5
+  order 1740: class [ 12, 13 ]  A = [ 3, 5, 29 ], b = 4
+  order 1740: class [ 18, 19 ]  A = [ 3, 5, 29 ], b = 4
+  order 1764: class [ 51, 52 ]  A = [ 7, 7 ], b = 36
+  order 1764: class [ 53, 54 ]  A = [ 7, 7 ], b = 36
+  order 1764: class [ 56, 57 ]  A = [ 4, 7, 7 ], b = 9
+  order 1764: class [ 86, 87 ]  A = [ 2, 2, 7, 7 ], b = 9
+  order 1764: class [ 90, 91 ]  A = [ 2, 2, 7, 7 ], b = 9
+  order 1767: class [ 3, 4 ]  A = [ 19, 31 ], b = 3
+  order 1768: class [ 7, 8 ]  A = [ 13, 17 ], b = 8
+  order 1768: class [ 37, 38 ]  A = [ 13, 17 ], b = 8
+  order 1780: class [ 7, 8 ]  A = [ 5, 89 ], b = 4
+  order 1800: class [ 145, 146 ]  A = [ 5, 5, 9 ], b = 8
+  order 1800: class [ 149, 150 ]  A = [ 5, 5, 9 ], b = 8
+  order 1800: class [ 391, 392 ]  A = [ 3, 3, 5, 5 ], b = 8
+  order 1800: class [ 395, 396 ]  A = [ 3, 3, 5, 5 ], b = 8
+  order 1800: class [ 399, 400 ]  A = [ 3, 3, 5, 5 ], b = 8
+  order 1800: class [ 405, 406 ]  A = [ 3, 3, 5, 5 ], b = 8
+  order 1800: class [ 597, 598 ]  A = [ 3, 3, 5, 5 ], b = 8
+  order 1806: class [ 11, 12 ]  A = [ 7, 43 ], b = 6
+  order 1806: class [ 15, 16 ]  A = [ 7, 43 ], b = 6
+  order 1806: class [ 17, 18 ]  A = [ 7, 43 ], b = 6
+  order 1806: class [ 21, 22 ]  A = [ 2, 7, 43 ], b = 3
+  order 1815: class [ 5, 6, 7 ]  A = [ 3, 11, 11 ], b = 5
+  order 1820: class [ 12, 13 ]  A = [ 5, 7, 13 ], b = 4
+  order 1820: class [ 16, 17 ]  A = [ 5, 7, 13 ], b = 4
+  order 1900: class [ 20, 22 ]  A = [ 5, 5, 19 ], b = 4
+  order 1900: class [ 21, 23 ]  A = [ 5, 5, 19 ], b = 4
+  order 1911: class [ 3, 4 ]  A = [ 13, 49 ], b = 3
+  order 1911: class [ 8, 9 ]  A = [ 7, 7, 13 ], b = 3
+  order 1911: class [ 10, 13 ]  A = [ 7, 7, 13 ], b = 3
+  order 1911: class [ 11, 12, 14 ]  A = [ 7, 7, 13 ], b = 3
+  order 1924: class [ 7, 8 ]  A = [ 13, 37 ], b = 4
+  order 1940: class [ 7, 8 ]  A = [ 5, 97 ], b = 4
+  order 1944: class [ 3888, 3889 ]  A = [ 3, 3, 3, 3, 3 ], b = 8
+  order 1944: class [ 3890, 3891 ]  A = [ 3, 3, 3, 3, 3 ], b = 8
+  order 1953: class [ 3, 4 ]  A = [ 7, 31 ], b = 9
+  order 1972: class [ 7, 8 ]  A = [ 17, 29 ], b = 4
+  order 1995: class [ 3, 4 ]  A = [ 5, 7, 19 ], b = 3
+  order 2000: class [ 69, 71 ]  A = [ 5, 25 ], b = 16
+  order 2000: class [ 513, 514 ]  A = [ 5, 5, 5 ], b = 16
+  order 2000: class [ 516, 517 ]  A = [ 5, 5, 5 ], b = 16
+  order 2000: class [ 518, 519 ]  A = [ 5, 5, 5 ], b = 16
+  order 2000: class [ 626, 627 ]  A = [ 5, 5, 5 ], b = 16
+SUMMARY orders 1001..2000: groups in class (i): 
+6083; classes with >= 2 groups: 158; bijections built and verified: 168 of 
+168 (92 with A non-cyclic); failures: 0; skipped orders (too many groups): 
+[ 1152, 1280, 1344, 1408, 1440, 1536, 1600, 1664, 1728, 1792, 1920 ]; time 
+263023 ms
+gap -q -A -b thmC_run2.g  321.99s user 1.00s system 99% cpu 5:23.15 total
+DONE

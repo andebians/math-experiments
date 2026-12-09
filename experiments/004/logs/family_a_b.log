@@ -1,0 +1,24 @@
+B = Z/3: order 288; exponent 4*exp(B) = 12: confirmed; unique w0 with r(w0) = 8m^2+4m = 84: yes
+  u = 3 (u mod 4 = 3): |S| = 2 and 2; values r(w^2) on S, with multiplicities: G_B [(20, 2)], H_B [(8, 2)]; expected [(20, 2)] and [(8, 2)]; different: no common bijection for (2, 3)
+  u = 9 (u mod 4 = 1): |S| = 2 and 2; values r(w^2) on S, with multiplicities: G_B [(20, 2)], H_B [(8, 2)]; expected [(20, 2)] and [(8, 2)]; different: no common bijection for (2, 9)
+  result: as stated in the theorem
+B = Z/5: order 800; exponent 4*exp(B) = 20: confirmed; unique w0 with r(w0) = 8m^2+4m = 220: yes
+  u = 5 (u mod 4 = 1): |S| = 4 and 4; values r(w^2) on S, with multiplicities: G_B [(28, 4)], H_B [(8, 4)]; expected [(28, 4)] and [(8, 4)]; different: no common bijection for (2, 5)
+  u = 15 (u mod 4 = 3): |S| = 4 and 4; values r(w^2) on S, with multiplicities: G_B [(28, 4)], H_B [(8, 4)]; expected [(28, 4)] and [(8, 4)]; different: no common bijection for (2, 15)
+  result: as stated in the theorem
+B = Z/7: order 1568; exponent 4*exp(B) = 28: confirmed; unique w0 with r(w0) = 8m^2+4m = 420: yes
+  u = 7 (u mod 4 = 3): |S| = 6 and 6; values r(w^2) on S, with multiplicities: G_B [(36, 6)], H_B [(8, 6)]; expected [(36, 6)] and [(8, 6)]; different: no common bijection for (2, 7)
+  u = 21 (u mod 4 = 1): |S| = 6 and 6; values r(w^2) on S, with multiplicities: G_B [(36, 6)], H_B [(8, 6)]; expected [(36, 6)] and [(8, 6)]; different: no common bijection for (2, 21)
+  result: as stated in the theorem
+B = Z/9: order 2592; exponent 4*exp(B) = 36: confirmed; unique w0 with r(w0) = 8m^2+4m = 684: yes
+  u = 9 (u mod 4 = 1): |S| = 8 and 8; values r(w^2) on S, with multiplicities: G_B [(44, 8)], H_B [(8, 8)]; expected [(44, 8)] and [(8, 8)]; different: no common bijection for (2, 9)
+  u = 27 (u mod 4 = 3): |S| = 8 and 8; values r(w^2) on S, with multiplicities: G_B [(44, 8)], H_B [(8, 8)]; expected [(44, 8)] and [(8, 8)]; different: no common bijection for (2, 27)
+  result: as stated in the theorem
+B = Z/3 x Z/3: order 2592; exponent 4*exp(B) = 12: confirmed; unique w0 with r(w0) = 8m^2+4m = 684: yes
+  u = 3 (u mod 4 = 3): |S| = 8 and 8; values r(w^2) on S, with multiplicities: G_B [(44, 8)], H_B [(8, 8)]; expected [(44, 8)] and [(8, 8)]; different: no common bijection for (2, 3)
+  u = 9 (u mod 4 = 1): |S| = 8 and 8; values r(w^2) on S, with multiplicities: G_B [(44, 8)], H_B [(8, 8)]; expected [(44, 8)] and [(8, 8)]; different: no common bijection for (2, 9)
+  result: as stated in the theorem
+B = Z/15: order 7200; exponent 4*exp(B) = 60: confirmed; unique w0 with r(w0) = 8m^2+4m = 1860: yes
+  u = 15 (u mod 4 = 3): |S| = 14 and 14; values r(w^2) on S, with multiplicities: G_B [(68, 14)], H_B [(8, 14)]; expected [(68, 14)] and [(8, 14)]; different: no common bijection for (2, 15)
+  u = 45 (u mod 4 = 1): |S| = 14 and 14; values r(w^2) on S, with multiplicities: G_B [(68, 14)], H_B [(8, 14)]; expected [(68, 14)] and [(8, 14)]; different: no common bijection for (2, 45)
+  result: as stated in the theorem

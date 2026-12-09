@@ -1,0 +1,4 @@
+groups in order-multiset classes below 288: 1987; in the class A: 49; with all Sylow subgroups cyclic: 4
+order-multiset classes containing at least two groups of the class A: 5 (5 pairs of non-isomorphic groups)
+classes in which the groups of the class A meet more than one ~2-class: 0
+examples (order, ids of the class-A members of one order-multiset class): [(100, [11, 12]), (147, [4, 5]), (200, [20, 21]), (260, [9, 10]), (273, [3, 4])]

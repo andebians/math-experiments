@@ -1,0 +1,7 @@
+non-prime-power orders below 288: 209
+groups of these orders: 4429; non-nilpotent: 3475
+order-multiset classes with >= 2 non-nilpotent groups: 438 in 
+25 orders, containing 1987 groups
+orders: [ 48, 54, 72, 80, 96, 100, 108, 112, 144, 147, 160, 162, 176, 189, 
+  192, 200, 208, 216, 224, 240, 250, 260, 270, 272, 273 ]
+gap -q -A -b gap_counts.g  3.31s user 0.04s system 99% cpu 3.346 total

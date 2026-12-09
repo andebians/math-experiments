@@ -1,0 +1,8 @@
+(288, 607) vs (288, 617): power-preserving bijection FOUND and verified => ~2 (91 nodes)
+(486, 177) vs (486, 238): node limit reached, undecided (2000001 nodes)
+(288, 610) vs (288, 621): search exhausted, no bijection => NOT ~2 (0 nodes)
+(486, 105) vs (486, 177): node limit reached, undecided (2000001 nodes)
+(486, 103) vs (486, 236): node limit reached, undecided (2000001 nodes)
+(486, 165) vs (486, 166): search exhausted, no bijection => NOT ~2 (0 nodes)
+(432, 95) vs (432, 96): search exhausted, no bijection => NOT ~2 (0 nodes)
+python3 pair_search.py  162.15s user 0.21s system 99% cpu 2:42.40 total

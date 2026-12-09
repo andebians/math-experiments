@@ -1,0 +1,6 @@
+p=3 k=2 n=3: 20 functions, 7 GL(2,2)-orbits, 7 isomorphism types (IdGroup); partitions equal: True
+python3 gap_iso_test.py 3 2 3  0.45s user 0.08s system 45% cpu 1.171 total
+p=3 k=3 n=2: 36 functions, 4 GL(3,2)-orbits, 4 isomorphism types (IdGroup); partitions equal: True
+python3 gap_iso_test.py 3 3 2  0.48s user 0.04s system 98% cpu 0.540 total
+p=3 k=3 n=3: 120 functions, 8 GL(3,2)-orbits, 8 isomorphism types (IdGroup); partitions equal: True
+python3 gap_iso_test.py 3 3 3  2.13s user 0.11s system 99% cpu 2.260 total

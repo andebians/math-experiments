@@ -1,0 +1,37 @@
+p=3 k=3 n=1: 8 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 2, #I5 classes 2, #GL-orbits 2; partitions equal: True
+p=3 k=3 n=2: 36 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 4, #I5 classes 4, #GL-orbits 4; partitions equal: True
+p=3 k=3 n=3: 120 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 8, #I5 classes 8, #GL-orbits 8; partitions equal: True
+p=3 k=3 n=4: 330 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 15, #I5 classes 15, #GL-orbits 15; partitions equal: True
+RESULT: True
+real 2.31
+user 2.29
+sys 0.01
+p=3 k=4 n=1: 16 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 2, #I5 classes 2, #GL-orbits 2; partitions equal: True
+p=3 k=4 n=2: 136 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 4, #I5 classes 4, #GL-orbits 4; partitions equal: True
+p=3 k=4 n=3: 816 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 8, #I5 classes 8, #GL-orbits 8; partitions equal: True
+RESULT: True
+real 3.32
+user 3.29
+sys 0.02
+p=3 k=5 n=1: 32 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 2, #I5 classes 2, #GL-orbits 2; partitions equal: True
+p=3 k=5 n=2: 528 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 4, #I5 classes 4, #GL-orbits 4; partitions equal: True
+RESULT: True
+real 1.42
+user 1.40
+sys 0.01
+p=7 k=3 n=1: 8 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 2, #I5 classes 2, #GL-orbits 2; partitions equal: True
+p=7 k=3 n=2: 36 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 4, #I5 classes 4, #GL-orbits 4; partitions equal: True
+RESULT: True
+real 0.27
+user 0.27
+sys 0.00
+p=3 k=2 n=1: 4 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 2, #I5 classes 2, #GL-orbits 2; partitions equal: True
+p=3 k=2 n=2: 10 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 4, #I5 classes 4, #GL-orbits 4; partitions equal: True
+p=3 k=2 n=3: 20 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 7, #I5 classes 7, #GL-orbits 7; partitions equal: True
+p=3 k=2 n=4: 35 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 11, #I5 classes 11, #GL-orbits 11; partitions equal: True
+p=3 k=2 n=5: 56 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 16, #I5 classes 16, #GL-orbits 16; partitions equal: True
+p=3 k=2 n=6: 84 functions; I5 (package) = my brute-force (n, d, r): True; #~5 classes (canonical forms of all Gamma_t) 23, #I5 classes 23, #GL-orbits 23; partitions equal: True
+RESULT: True
+real 3.48
+user 3.45
+sys 0.02

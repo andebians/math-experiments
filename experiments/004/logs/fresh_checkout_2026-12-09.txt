@@ -1,0 +1,67 @@
+Reproduction of experiment 004, revision 2, from a fresh checkout
+9 December 2026, 12:12 to 12:20 UTC; Darwin arm64; GAP 4.16.1 with SmallGrp 1.7.0; Python 3.15.2;
+Lean 4.33.1, Lake 5.0.0-src+819816b.
+
+Checkout. A fresh clone of andebians/math-experiments at commit
+0d4318d6a4773937b3f688b3718e052226e4243ed1591228ef8822a0ab8439d9 received the prepared revision 2 in
+experiments/004 as a local commit (not pushed); that commit was cloned again, and every command below ran in
+experiments/004 of the second clone. `shasum -a 256 -c SHA256SUMS`: all 206 listed files OK.
+
+After this run the texts were corrected (note.tex, note.pdf, README.md, NOTES.md, AUDIT.md, index.html,
+audit/refereeA/README.md), logs were added, the programs and outputs of the second-round referee were added in
+audit/referee2/, the file lean/.gitignore (one line, /.lake/) was added, and two programs changed.
+code/family_a_b.py now runs u = 3 exp B instead of the smallest multiple of exp B that is 1 mod 4 (the two
+coincide unless exp B = 1 mod 4); its log was regenerated: it gained the lines for u = 15 (B = Z/5) and u = 27
+(B = Z/9) and is otherwise unchanged, so the comparisons for family_a_b.py below still hold. lean/verify.sh now
+stops with a non-zero exit status when leanchecker fails (before, it would have gone on, printed its last line
+and exited with status 0; no recorded run of leanchecker failed); the corrected script was run in the working
+copy (lean/logs/verify_after_fix_2026-12-09.log), not from a fresh checkout. No other program, no certificate
+and no Lean source changed (checked by comparing SHA256SUMS before publication).
+
+"identical" means byte-identical to the published log named in the last column; lines with run times excepted
+where noted.
+
+command                                                     exit  seconds  comparison
+(cd lean && ./verify.sh)                                    0     187      own log: lean/logs/verify_fresh_checkout_2026-12-09.log;
+                                                                           31 axiom lines, all standard; leanchecker: OK;
+                                                                           319712 cross-check values, 0 mismatches;
+                                                                           Audit output identical to lean/logs/audit_output.txt;
+                                                                           Mathlib from the local build cache (8689 files)
+python3 lean/tools/compare_defs.py <upstream Defs.lean>     0     <1       8 of 8 declarations identical; the upstream file
+                                                                           (google-deepmind/formal-papers-2026,
+                                                                           arxiv/2609.20516/Papers/arxiv_2609_20516/Defs.lean)
+                                                                           has git blob d87019305a23b404e1152ec9a3bd57e35629a2d9,
+                                                                           last changed upstream on 5 December 2026; verify.sh
+                                                                           skips this step when the file is not supplied
+(cd minimality && gap -q -A -b verify_minimality.g)         0     10       FINAL RESULT: PASS; identical to
+                                                                           minimality/logs/verify.log except the timing lines
+(cd minimality && GAP=gap python3 test_verifier.py)         0     78       identical to minimality/logs/mutation_tests.log
+                                                                           except the timing lines
+gap -q -A -b code/family_a_ids.g                            0     1        identical to logs/family_a_ids.log:
+                                                                           IdGroup [288,610] and [288,621]
+gap -q code/invariant.g (revision 1)                        0     1        Phi = 24 and 0, as in revision 1
+Read cert_288_610_621.g, then verify_cert.g (revision 1)    0     <1       "~5 certificate valid: true"
+python3 code/family_a.py 3 5 7 9                            0     1        identical to logs/family_a.log
+python3 code/family_a_b.py 3                                0     <1       identical to the B = Z/3 part of logs/family_a_b.log
+python3 code/family_a_b.py 3 3                              0     <1       identical to the B = Z/3 x Z/3 part of logs/family_a_b.log
+python3 code/explicit_bijections.py 3 5 7 9 15              0     1        identical to logs/explicit_bijections.log
+python3 code/family_b.py 3 2                                0     <1       identical to logs/family_b_3_2.log
+python3 code/family_b.py 5 2                                0     7        identical to logs/family_b_5_2.log
+python3 code/zgroups_check.py 400                           0     29       identical to logs/zgroups_check_400.log
+python3 code/classA_crosscheck.py minimality/cert gap       0     1        identical to logs/classA_crosscheck.log
+gap -q -A -b code/two_exponents_export.g > powers.txt       0     <1
+python3 code/two_exponents.py powers.txt                    0     4        identical to logs/two_exponents.log
+python3 code/two_exponents_sets.py powers.txt               0     <1       identical to logs/two_exponents_sets.log
+(cd code && python3 elab_consistency.py)                    0     1        identical to logs/elab_consistency.log
+python3 code/elab_iso_check.py 3 3 8                        0     <1       identical to the line for p=3, k=3 of logs/elab_iso_check.log
+python3 code/elab_orbits.py 3 4 12                          0     12       numbers of orbits and classes for n <= 12 identical to
+                                                                           logs/elab_orbits_3_4_19.log; collisions: 0
+tectonic note.tex                                           0     <1       no overfull boxes or undefined references; the text
+                                                                           of the new PDF (pdftotext) is identical to that of the
+                                                                           committed note.pdf
+
+Not run again: family_b.py 7 3, zgroups_isotypes.g, elab_search.py, agroup_search.py, the larger ranges of
+elab_orbits.py and elab_iso_check.py, family_a_b.py for B = Z/5, Z/7, Z/9 and Z/15 (run only outside a fresh
+checkout: before the change of the program for the earlier log, after it by the authoring instance and by the
+second-round referee), and verify.sh with an empty Mathlib cache (the download path for this Mathlib revision
+was exercised the same morning for experiment 007).

@@ -1,0 +1,17 @@
+name = "powermaps"
+version = "1.0.0"
+defaultTargets = ["PowerMaps"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Same pinned Mathlib (and therefore the same Lean toolchain, v4.33.1) as the packages
+# math-experiments/experiments/001/lean and experiments/002/lean.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "PowerMaps"

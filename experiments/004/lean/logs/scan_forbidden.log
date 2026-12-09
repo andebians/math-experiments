@@ -1,0 +1,3 @@
+scanned 10 file(s): no forbidden constructs
+--- raw grep for whole words, comments included (grep -n -w -E 'sorry|admit|native_decide|axiom|implemented_by|unsafe') ---
+no occurrence

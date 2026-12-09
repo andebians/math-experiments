@@ -1,0 +1,5 @@
+k = 2: |GL| = 6, classes 3, sum of class sizes 6
+k = 3: |GL| = 168, classes 6, sum of class sizes 168
+k = 4: |GL| = 20160, classes 14, sum of class sizes 20160
+k = 5: |GL| = 9999360, classes 27, sum of class sizes 9999360
+k = 6: |GL| = 20158709760, classes 60, sum of class sizes 20158709760

@@ -1,0 +1,10 @@
+order-multiset class of (288,610): [228, 607, 609, 610, 617, 620, 621] ; classes with equal Gamma_t for all t: [[228], [607, 617], [609], [610, 621], [620]]
+  (288, 610)/(288, 621): colour refinement for (x^2, x^3): 52 colours, histograms equal: False
+  (432, 95)/(432, 96): colour refinement for (x^2, x^3): 46 colours, histograms equal: False
+  (486, 165)/(486, 166): colour refinement for (x^2, x^3): 17 colours, histograms equal: False
+  (486, 103): involutions, classes of N(y) for (t1,t2)=(3,4) as (size, number): (27, [(9, 3)]) ; (486, 236): (27, [(3, 9)])
+      colour refinement for (x^3, x^4): 5 colours, histograms equal: True
+  (486, 105): involutions, classes of N(y) for (t1,t2)=(9,10) as (size, number): (27, [(9, 3)]) ; (486, 177): (27, [(3, 9)])
+      colour refinement for (x^9, x^10): 5 colours, histograms equal: True
+bijections: 683 ; sum of |G| * exp(G) over them: 3555130
+python3 extra.py  0.28s user 0.01s system 98% cpu 0.299 total

@@ -1,0 +1,22 @@
+p=5 k=3 nmax=20: 16 subspaces
+  n=1: 2 orbits, 2 ~5 classes, collisions: 0
+  n=2: 4 orbits, 4 ~5 classes, collisions: 0
+  n=3: 8 orbits, 8 ~5 classes, collisions: 0
+  n=4: 15 orbits, 15 ~5 classes, collisions: 0
+  n=5: 26 orbits, 26 ~5 classes, collisions: 0
+  n=6: 45 orbits, 45 ~5 classes, collisions: 0
+  n=7: 74 orbits, 74 ~5 classes, collisions: 0
+  n=8: 118 orbits, 118 ~5 classes, collisions: 0
+  n=9: 184 orbits, 184 ~5 classes, collisions: 0
+  n=10: 280 orbits, 280 ~5 classes, collisions: 0
+  n=11: 416 orbits, 416 ~5 classes, collisions: 0
+  n=12: 609 orbits, 609 ~5 classes, collisions: 0
+  n=13: 874 orbits, 874 ~5 classes, collisions: 0
+  n=14: 1235 orbits, 1235 ~5 classes, collisions: 0
+  n=15: 1720 orbits, 1720 ~5 classes, collisions: 0
+  n=16: 2363 orbits, 2363 ~5 classes, collisions: 0
+  n=17: 3204 orbits, 3204 ~5 classes, collisions: 0
+  n=18: 4297 orbits, 4297 ~5 classes, collisions: 0
+  n=19: 5698 orbits, 5698 ~5 classes, collisions: 0
+  n=20: 7480 orbits, 7480 ~5 classes, collisions: 0
+p=5 k=3 n<=20: 28652 orbits in total, collisions: 0

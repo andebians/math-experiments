@@ -1,0 +1,24 @@
+m=3 order=288 exponent=12
+  order statistics equal: True  [(1, 1), (2, 19), (3, 8), (4, 108), (6, 80), (12, 72)]
+  Gamma_t(G) ~ Gamma_t(H) for all t mod 12: True  (failures: [])
+  Phi(G)=24 Phi(H)=0  expected 4m(m-1)=24 and 0;  r-max=84,84 (8m^2+4m=84)  s-max=19,19 (7+4m=19)
+  r histogram G [(12, 2), (84, 1)]  H [(12, 2), (84, 1)]
+  stable colourings of (group, all power maps) equal: False  (#colours 23 vs 29)
+m=5 order=800 exponent=20
+  order statistics equal: True  [(1, 1), (2, 27), (4, 260), (5, 24), (10, 248), (20, 240)]
+  Gamma_t(G) ~ Gamma_t(H) for all t mod 20: True  (failures: [])
+  Phi(G)=80 Phi(H)=0  expected 4m(m-1)=80 and 0;  r-max=220,220 (8m^2+4m=220)  s-max=27,27 (7+4m=27)
+  r histogram G [(20, 2), (220, 1)]  H [(20, 2), (220, 1)]
+  stable colourings of (group, all power maps) equal: False  (#colours 23 vs 29)
+m=7 order=1568 exponent=28
+  order statistics equal: True  [(1, 1), (2, 35), (4, 476), (7, 48), (14, 504), (28, 504)]
+  Gamma_t(G) ~ Gamma_t(H) for all t mod 28: True  (failures: [])
+  Phi(G)=168 Phi(H)=0  expected 4m(m-1)=168 and 0;  r-max=420,420 (8m^2+4m=420)  s-max=35,35 (7+4m=35)
+  r histogram G [(28, 2), (420, 1)]  H [(28, 2), (420, 1)]
+  stable colourings of (group, all power maps) equal: False  (#colours 23 vs 29)
+m=9 order=2592 exponent=36
+  order statistics equal: True  [(1, 1), (2, 43), (3, 8), (4, 756), (6, 128), (9, 72), (12, 216), (18, 720), (36, 648)]
+  Gamma_t(G) ~ Gamma_t(H) for all t mod 36: True  (failures: [])
+  Phi(G)=288 Phi(H)=0  expected 4m(m-1)=288 and 0;  r-max=684,684 (8m^2+4m=684)  s-max=43,43 (7+4m=43)
+  r histogram G [(36, 2), (684, 1)]  H [(36, 2), (684, 1)]
+  stable colourings of (group, all power maps) equal: False  (#colours 46 vs 58)

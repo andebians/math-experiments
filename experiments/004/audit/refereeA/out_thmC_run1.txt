@@ -1,0 +1,15 @@
+  order 100: class [ 11, 12 ]  A = [ 5, 5 ], b = 4
+  order 147: class [ 4, 5 ]  A = [ 7, 7 ], b = 3
+  order 200: class [ 20, 21 ]  A = [ 5, 5 ], b = 8
+  order 260: class [ 9, 10 ]  A = [ 5, 13 ], b = 4
+  order 273: class [ 3, 4 ]  A = [ 7, 13 ], b = 3
+  order 294: class [ 11, 12 ]  A = [ 7, 7 ], b = 6
+  order 294: class [ 13, 14 ]  A = [ 7, 7 ], b = 6
+  order 294: class [ 16, 17 ]  A = [ 2, 7, 7 ], b = 3
+  order 300: class [ 30, 31 ]  A = [ 3, 5, 5 ], b = 4
+  order 300: class [ 34, 35 ]  A = [ 3, 5, 5 ], b = 4
+SUMMARY orders 2..300: groups in class (i): 1065; classes with >= 2 groups: 
+10; bijections built and verified: 10 of 10 (8 with A non-cyclic); failures: 
+0; skipped orders (too many groups): [  ]; time 3351 ms
+gap -q -A -b thmC_run1.g  3.64s user 0.06s system 97% cpu 3.809 total
+DONE

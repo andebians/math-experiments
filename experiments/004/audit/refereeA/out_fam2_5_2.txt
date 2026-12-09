@@ -1,0 +1,24 @@
+r = 5 (p = 5), q = 2: |S| = 156250, claimed exponent 10; delta = 2, zeta = 4
+  S_0: orders [(1, 1), (2, 3125), (5, 78124), (10, 75000)]; as claimed: True  [1s]
+  S_0: multiset n(u) (value: multiplicity) = [(0, 77524), (125, 600), (3125, 1)]; as claimed: True
+  S_0: #y of order q = 3125; |N(y)| distribution {25: 125}; class sizes of 'N(y)=N(y')' (size: number of classes) = {25: 125}
+  S_1: orders [(1, 1), (2, 3125), (5, 78124), (10, 75000)]; as claimed: True  [1s]
+  S_1: multiset n(u) (value: multiplicity) = [(0, 77524), (125, 600), (3125, 1)]; as claimed: True
+  S_1: #y of order q = 3125; |N(y)| distribution {25: 25}; class sizes of 'N(y)=N(y')' (size: number of classes) = {125: 25}
+  multisets n(u) equal for beta_0, beta_1: True
+  class sizes: beta_0 {25: 125} (claimed all 25), beta_1 {125: 25} (claimed all 125)
+    t = 0: components 1/1, distinct types 1; isomorphic: True  [1s]
+    t = 1: components 156250/156250, distinct types 1; isomorphic: True  [1s]
+    t = 2: components 19532/19532, distinct types 3; isomorphic: True  [1s]
+    t = 3: components 41407/41407, distinct types 2; isomorphic: True  [2s]
+    t = 4: components 39063/39063, distinct types 3; isomorphic: True  [2s]
+    t = 5: components 3126/3126, distinct types 2; isomorphic: True  [2s]
+    t = 6: components 78125/78125, distinct types 3; isomorphic: True  [2s]
+    t = 7: components 41407/41407, distinct types 2; isomorphic: True  [2s]
+    t = 8: components 19532/19532, distinct types 3; isomorphic: True  [2s]
+    t = 9: components 79688/79688, distinct types 2; isomorphic: True  [2s]
+  Gamma_t(S_0) ~ Gamma_t(S_1) for all t mod 10: YES
+  colour refinement for (x^5, x^6): 5 colours, histograms equal: True  => not separated by refinement
+  done in 3s
+python3 fam2.py 5 2  2.52s user 0.01s system 99% cpu 2.534 total
+DONE

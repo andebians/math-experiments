@@ -1,0 +1,8 @@
+G_B, B = [9]: order 2592; x^36 = 1 for all x: True; max r = 684 (8m^2+4m = 684), attained 1 time(s); 11.0s
+H_B, B = [9]: order 2592; x^36 = 1 for all x: True; max r = 684 (8m^2+4m = 684), attained 1 time(s); 11.1s
+  u = 9 (u mod 36 = 9): S_G (8, [(44, 8)]), S_H (8, [(8, 8)]); different: True; colour refinement of (x^2, x^u): 52 colours, histograms equal: False
+  u = 27 (u mod 36 = 27): S_G (8, [(44, 8)]), S_H (8, [(8, 8)]); different: True; colour refinement of (x^2, x^u): 52 colours, histograms equal: False
+  u = -9 (u mod 36 = 27): S_G (8, [(44, 8)]), S_H (8, [(8, 8)]); different: True; colour refinement of (x^2, x^u): 52 colours, histograms equal: False
+  u = -27 (u mod 36 = 9): S_G (8, [(44, 8)]), S_H (8, [(8, 8)]); different: True; colour refinement of (x^2, x^u): 52 colours, histograms equal: False
+       22.34 real        22.16 user         0.14 sys
+           157220864  maximum resident set size
