@@ -18,7 +18,7 @@ The mathematical content was generated primarily by AI. It has not been independ
 - **Verification and limitations.**
   - Proved by hand in the notes: Theorems 1, 2, 4 and 5 (there is no Theorem 3), Lemmas 1–4, Lemma 4′ and Theorem A. Computer-assisted, in exact rational arithmetic: Theorem 6 (levels up to 9 vertices), the graph searches, the exact level-6 certificates and Theorem B.
   - Cross-checks: the prover's strategies were replayed on explicit realisations of selected graphs (NOTE.md §12.2 and §12.7), and the exact-level search was validated on K₂,₃ and F₇. For Theorem B the construction was re-implemented independently and checked on all non-degenerate integer vectors with |v_i| ≤ 12; the exact case analysis itself was not re-implemented (NOTE_An.md §8).
-  - Nothing is formally verified, and no human expert has reviewed the work.
+  - Nothing is formally verified, and no human expert has reviewed the work. A separate Claude instance checked this README and the page against the notes and logs; its two reports and the responses are in [audit/](audit/responses.md).
   - A level bound concerns one derivation calculus, not the difficulty of the problem. For three or more primes the four- and five-term equations are not known to be effectively solvable.
   - NOTE.md §13 records a possible gap in the proof of Thm 4.1(ii) in the preprint of part II of Győry–Hajdu–Tijdeman. The statement is not affected, and the journal version has not been compared.
   - The notes are in German; there is no English paper yet.
@@ -26,7 +26,7 @@ The mathematical content was generated primarily by AI. It has not been independ
   - `python3 -B code/a5_encoding.py` (Theorem B) and `python3 -B code/a5_encoding_brute.py 12`;
   - `python3 -B code/check_constructions.py`;
   - `python3 -B code/exact_level_validate.py 3 && python3 -B code/level6_lower.py`.
-  - Most commands, with their log files, are listed in NOTE.md §11 and NOTE_An.md §8. Not recorded: the commands of the 9- and 10-vertex searches, the merging of the 11-vertex parts, the second run in `logs/lemma4b_check.log`, and the arguments of the runs behind `logs/t3_*.log` and `logs/w_lower.log`.
+  - All commands, with their log files, are listed in NOTE.md §11 and NOTE_An.md §8 as they were run. On 10 December 2026 every run of the block "Fortsetzung 2 und A_n" in NOTE.md §11 except the 12-vertex search was repeated from the published code: the 9-, 10- and 11-vertex searches with the derived lists, the level-6 replay, and the exact-level, A_n, T3, W and Lemma 4′ runs. All reproduced their logs, apart from run times and the line order of `logs/basic_search_n11_summaries.log`.
   - The 12-vertex search ran in 12 parallel parts for about 2.8 hours; the recorded per-part run times (wall-clock) add up to 23.5 hours.
-- **Artifacts.** [Experiment page](index.html), [main notes](NOTE.md), [notes on A_n](NOTE_An.md), [decision log](logs/DECISIONS.md), [code](code/), [logs](logs/), [checksums](SHA256SUMS).
+- **Artifacts.** [Experiment page](index.html), [main notes](NOTE.md), [notes on A_n](NOTE_An.md), [decision log](logs/DECISIONS.md), [code](code/), [logs](logs/), [review of this summary](audit/responses.md), [checksums](SHA256SUMS).
   - Not included: extracted texts of third-party papers, and the per-part logs of the 11- and 12-vertex searches. Their merged logs are included, the 12-vertex one as `logs/basic_search_n12.log.gz`.

@@ -1,10 +1,10 @@
 # Experiment 009, Zusatznotiz: Die Familie A_n mit höchstens fünf Termen
 
-Arbeitsnotiz (Deutsch), mit NOTE.md als Experiment 009 abgelegt. Stand 2026-12-10, etwa 10:20 CET (Abschnitt 6a neu: Satz B). Sie ergänzt NOTE.md (Bezeichnungen aus §1, Lemma 4 aus §4, Stufe aus §12.1).
+Arbeitsnotiz (Deutsch), mit NOTE.md als Experiment 009 abgelegt. Stand 2026-12-10, etwa 10:20 CET (Abschnitt 6a neu: Satz B); am Nachmittag §0 an §3 angeglichen (n ≥ 3). Sie ergänzt NOTE.md (Bezeichnungen aus §1, Lemma 4 aus §4, Stufe aus §12.1).
 
 ## 0. Ergebnis
 
-- **Satz A.** Für jedes n ≥ 4 und jedes endliche S lassen sich die normierten Realisierungen von A_n effektiv aufzählen, sobald nichtdegenerierte Lösungen von u₁+…+u_k = 0 in U_S für k = 3, 4, 5 effektiv beschränkt sind.
+- **Satz A.** Für jedes n ≥ 3 und jedes endliche S lassen sich die normierten Realisierungen von A_n effektiv aufzählen, sobald nichtdegenerierte Lösungen von u₁+…+u_k = 0 in U_S für k = 3, 4, 5 effektiv beschränkt sind (bei n = 3 genügen k = 3, 4).
   - Es kommen nur diese Gleichungen vor, mit Koeffizienten 1, die schon vor der Rechnung feststehen.
   - Der Beweis gilt für alle n gleichzeitig, ohne Induktion über n.
 - **Korollar (unbedingt).** Hat S höchstens zwei Primzahlen, so ist R_S(A_n) für **jedes** n effektiv berechenbar. Die Schranken liefern Baker (k = 3), Vojta 1983 (k = 4) und Bajpai–Bennett Thm 1 (k = 5).

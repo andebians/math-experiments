@@ -76,3 +76,21 @@
   NOTE.md §11 ergänzt; in NOTE.md korrigiert: 2717 statt 3177 (§12.2), W-Satz ohne Logbeleg, Sätze zu unteren
   Schranken (Schwierigkeit vs. Methode), "Stufe(A_n) ≤ 5 allgemein" (nur vermutet), "Beweiser schließt alle" (meist
   Verklebe-Zertifikate), lokale Pfade (§11, Alpöge-Quelle), Vollständigkeitsargument für basische Graphen in §12.7.
+- ~15:20 Erste Fassung als Experiment 009 veröffentlicht (Commit 53ba3be, ~15:08 CET; Pages-Build geprüft, alle 96 Dateien
+  live per SHA-256 gleich). Nachtrag vorbereitet: Die in NOTE.md §11 fehlenden Befehle stehen im Befehlsverlauf der
+  Sitzung und sind jetzt eingetragen (Suchen mit 9, 10, 11 Knoten, Zusammenführen, abgeleitete Listen, Nachspielen der
+  Stufe 6 mit dem sed-Filter, der in §11 fehlte, A_n-, T3-, W- und Lemma-4′-Läufe); diese Läufe werden mit dem
+  veröffentlichten Code wiederholt. `grep` war in der Sitzung eine Shell-Funktion auf Basis von ripgrep; daher steht die
+  Zeilenreihenfolge der *_summaries.log zufällig. W-Satz in §12.7 präzisiert (erster Lauf mit früherer Codefassung),
+  NOTE_An.md §0 an §3 angeglichen (n ≥ 3), Abstract-Satz der Seite zu Stufe 6 korrigiert. Gutachterbericht, Antworten
+  und zweite Lesung kommen unter audit/.
+- ~15:24 Nachrechnung abgeschlossen: Alle Befehle des Blocks "Fortsetzung 2 und A_n" in NOTE.md §11 außer der Suche mit 12
+  Knoten liefen mit dem veröffentlichten Code in einer frischen Kopie wieder; alle Logs gleich (bis auf Laufzeiten und die
+  Zeilenreihenfolge der n=11-Zusammenfassungen). Die beiden Läufe mit Zeitgrenze enden wie im Original.
+- ~15:37 Nachtrag zum Eintrag ~00:30: Der Auftrag des Nutzers legte die nicht-induzierte Definition schon fest (Nichtkanten
+  ohne Bedingung) und fragte nach Endlichkeit und nach effektiver Aufzählung. Die Entscheidung um ~00:30 hielt diese
+  Variante nach Literatur und Kontrollfällen als Einzelfrage fest. (Ergänzt auf Hinweis der zweiten Gegenlesung; der
+  Auftrag selbst wird nicht veröffentlicht.)
+- ~15:37 Zweite Gegenlesung (audit/referee_report_2.md): alle Befunde erledigt oder zurückgezogen. Rest erledigt: Prüfsummen
+  neu, zwei Arbeitspfade in audit/ durch erklärte Platzhalter ersetzt, ein Markdown-Link in Backticks, Einleitung des
+  Befehlsblocks in NOTE.md §11 ergänzt, Antworten 9 und 10b präzisiert.

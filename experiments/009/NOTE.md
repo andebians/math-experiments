@@ -1,6 +1,6 @@
 # Experiment 009: Welche Graphen erzwingen endlich viele S-Einheiten-Realisierungen?
 
-**Arbeitsnotiz (Deutsch).** Stand: 2026-12-10, etwa 11:20 CET. Erste Fassung 00:12–00:55 CET, Fortsetzung ab 01:03 CET (neu: Abschnitte 12 und 13; geändert: 0, 2, 8, 9, 10, 11). Fortsetzung 2 ab 08:26 CET: Stufe 6 (Abschnitt 12.7, §0 Punkt 8). Ab 09:22 CET: A_n in der Zusatznotiz `NOTE_An.md` (§0 Punkt 9), dort ab 09:50 CET auch Satz B (A₅-Kodierung). Entscheidungen stehen in `logs/DECISIONS.md`. Bis 2026-12-10 privat; am 2026-12-10 gegen 14:40 CET auf Wunsch des Nutzers zur Ablage als Experiment 009 in `andebians/math-experiments` freigegeben, ohne die Fremdtexte aus `lit/`.
+**Arbeitsnotiz (Deutsch).** Stand: 2026-12-10, etwa 11:20 CET; am Nachmittag nach einer Gegenlesung korrigiert und um die Befehle in Abschnitt 11 ergänzt (`logs/DECISIONS.md`). Erste Fassung 00:12–00:55 CET, Fortsetzung ab 01:03 CET (neu: Abschnitte 12 und 13; geändert: 0, 2, 8, 9, 10, 11). Fortsetzung 2 ab 08:26 CET: Stufe 6 (Abschnitt 12.7, §0 Punkt 8). Ab 09:22 CET: A_n in der Zusatznotiz `NOTE_An.md` (§0 Punkt 9), dort ab 09:50 CET auch Satz B (A₅-Kodierung). Entscheidungen stehen in `logs/DECISIONS.md`. Bis 2026-12-10 privat; am 2026-12-10 gegen 14:40 CET auf Wunsch des Nutzers zur Ablage als Experiment 009 in `andebians/math-experiments` freigegeben, ohne die Fremdtexte aus `lit/`.
 
 ## 0. Ergebnis (Stand nach der Fortsetzung)
 
@@ -397,25 +397,55 @@ $VENV -B code/restgraphs_structure.py | tee logs/restgraphs_structure.log
 python3 -B code/realisation_levels.py 5 'DFw' 'F?o~_' 'G?qreW' 'GCR`sw' 'GCpdjo' 'GCZJdg' 'GCXmdo' | tee logs/realisation_levels_S2.log
 ```
 
-Fortsetzung 2 und A_n (`$VENV` = Python mit networkx, siehe oben):
+Fortsetzung 2 und A_n (`$VENV` = Python mit networkx, siehe oben). Die Befehle stehen so da, wie sie in der Sitzung liefen, mit `$VENV` statt des lokalen Pfads. Zeitgrenzen (`timeout`) sind dort angegeben, wo eine die Ausgabe abschneidet (dritter Lauf von `t3_system.py`, zweiter Lauf von `lemma4b_check.py`) oder abschneiden könnte.
+
+Suchen mit 9 und 10 Knoten, Liste der basischen Graphen mit 10 Knoten:
 ```bash
-for i in $(seq 0 13); do (geng -Ctq 11 $i/14 | $VENV -B code/basic_search.py 7 logs/basic_n10.txt > logs/n11parts/part$i.log 2>&1) & done; wait
+geng -Ctq 9 | $VENV -B code/basic_search.py 7 > logs/basic_search_n9.log 2>&1
 ```
 ```bash
-V=$VENV; mkdir -p logs/n12parts; for i in $(seq 0 11); do (geng -Ctq 12 $i/12 | nice -n 10 $V -B code/basic_search.py 7 logs/basic_n10_11.txt > logs/n12parts/part$i.log 2>&1) & done; wait; cat logs/n12parts/part*.log | grep -v summary > logs/basic_search_n12.log; grep -h summary logs/n12parts/part*.log > logs/basic_search_n12_summaries.log
+geng -Ctq 10 | $VENV -B code/basic_search.py 7 > logs/basic_search_n10.log 2>&1; awk '$1=="R" && $5==1{print $2, $6}' logs/basic_search_n10.log > logs/basic_n10.txt
+```
+11 Knoten in 14 Teilen, Zusammenführen, abgeleitete Listen:
+```bash
+mkdir -p logs/n11parts; for i in $(seq 0 13); do (geng -Ctq 11 $i/14 | $VENV -B code/basic_search.py 7 logs/basic_n10.txt > logs/n11parts/part$i.log 2>&1) & done; wait; cat logs/n11parts/part*.log | grep -v summary > logs/basic_search_n11.log; grep -h summary logs/n11parts/part*.log | cut -c1-300 > logs/basic_search_n11_summaries.log
+```
+```bash
+awk '$1=="R" && $6=="6"' logs/basic_search_n11.log > logs/level6_n11.txt; awk '$1=="R" && $5==1{print $2, $6}' logs/basic_search_n11.log > logs/basic_n11.txt; cat logs/basic_n10.txt logs/basic_n11.txt > logs/basic_n10_11.txt
+```
+12 Knoten in 12 Teilen (etwa 2,8 Stunden; die gemessenen Zeiten je Teil, Wanduhr, ergeben zusammen 23,5 Stunden):
+```bash
+mkdir -p logs/n12parts; for i in $(seq 0 11); do (geng -Ctq 12 $i/12 | nice -n 10 $VENV -B code/basic_search.py 7 logs/basic_n10_11.txt > logs/n12parts/part$i.log 2>&1) & done; wait; cat logs/n12parts/part*.log | grep -v summary > logs/basic_search_n12.log; grep -h summary logs/n12parts/part*.log > logs/basic_search_n12_summaries.log
+```
+- Im Repository liegt `logs/basic_search_n12.log` gzip-komprimiert als `logs/basic_search_n12.log.gz`. Die Teil-Logs (`logs/n11parts/`, `logs/n12parts/`) sind nicht veröffentlicht.
+- `grep` war in der Sitzung eine Shell-Funktion auf Basis von ripgrep, die mehrere Dateien parallel durchsucht. Die Zeilen der beiden `*_summaries.log` stehen daher in zufälliger Reihenfolge. Ein gewöhnliches `grep` liefert dieselben Zeilen in fester Reihenfolge.
+- Die Läufe mit 9, 10 und 11 Knoten liefen mit einer früheren Fassung von `code/basic_search.py`. Sie las aus der Datei `argv[2]` nur die graph6-Spalte; `logs/basic_n10.txt` hatte damals nur diese Spalte. Die veröffentlichte Fassung liest Zeilen `<g6> <Stufe>` und zählt für "Z5" nur Bausteine mit Stufe ≤ 5. Für n ≤ 11 ändert das nichts, weil alle basischen Graphen mit höchstens 10 Knoten Stufe ≤ 5 haben.
+
+Stufe 6 und A_n:
+```bash
+timeout 900 python3 -B code/replay_check.py 2 4 'J???FAW`b{?' 'J??E@_KBv`?' 'J?AA@r_u?N?' 'J?AEB?WwG}?' 'J?BDB?WwG}?' 2>&1 | sed 's/ edges \[[^]]*\]//' | tee logs/replay_level6_S2.log
+```
+```bash
+python3 -B code/exact_level_validate.py 3 2>&1 | tee logs/exact_level_validate.log; python3 -B code/level6_lower.py 2>&1 | tee logs/level6_lower.log; python3 -B code/an_lower.py 3 4 5 6 7 2>&1 | tee logs/an_lower.log
+```
+```bash
+python3 -B code/basis_bound.py logs/level_fast_n8.log logs/level_fast_n9.log 2>&1 | tee logs/basis_bound.log; python3 -B code/an_compare.py 7 2>&1 | tee logs/an_compare.log
+```
+```bash
+(timeout 600 python3 -B code/lemma4b_check.py 2 4 3 4 5 6; timeout 600 python3 -B code/lemma4b_check.py 2,3 1 3 4 5) 2>&1 | tee logs/lemma4b_check.log
+```
+T3 und W (Abschnitt 12.7):
+```bash
+python3 -B code/t3_lower.py 2 4 2>&1 | tee logs/t3_lower_S2.log; python3 -B code/t3_example.py | tee logs/t3_example.log
+```
+```bash
+(timeout 500 python3 -B code/t3_system.py 2,3 box 2; timeout 500 python3 -B code/t3_system.py 2,3,5 box 1; timeout 500 python3 -B code/t3_system.py 2,3,5,7 int 64) 2>&1 | tee logs/t3_system.log
+```
+```bash
+python3 -B code/w_lower.py 3 2>&1 | tee logs/w_lower.log
 ```
 
-Nicht festgehalten sind die Befehle der Suchen mit 9 und 10 Knoten, das Zusammenführen der 11-Knoten-Teile, der zweite Lauf in `logs/lemma4b_check.log` (S={2,3}) und die Argumente der Läufe hinter `logs/t3_example.log`, `logs/t3_lower_S2.log`, `logs/t3_system.log` und `logs/w_lower.log`. Der 12-Knoten-Lauf lief in 12 parallelen Teilen etwa 2,8 Stunden; die gemessenen Zeiten je Teil (Wanduhr) ergeben zusammen 23,5 Stunden.
-
-```bash
-python3 -B code/replay_check.py 2 4 'J???FAW`b{?' 'J??E@_KBv`?' 'J?AA@r_u?N?' 'J?AEB?WwG}?' 'J?BDB?WwG}?'
-```
-```bash
-python3 -B code/exact_level_validate.py 3 && python3 -B code/level6_lower.py && python3 -B code/an_lower.py 3 4 5 6 7
-```
-```bash
-python3 -B code/basis_bound.py logs/level_fast_n8.log logs/level_fast_n9.log && python3 -B code/lemma4b_check.py 2 4 3 4 5 6 && python3 -B code/an_compare.py 7
-```
+Nachgerechnet am 2026-12-10 zwischen 15:12 und 15:25 CET mit dem veröffentlichten Code, in einer frischen Kopie des Experimentordners: alle Befehle dieses Blocks außer der Suche mit 12 Knoten. Alle Logs entstehen wieder gleich, abgesehen von den Laufzeiten in den Zusammenfassungszeilen und der Zeilenreihenfolge von `logs/basic_search_n11_summaries.log`. Der dritte Lauf von `t3_system.py` (S={2,3,5,7}) endet an seiner Zeitgrenze ohne Ausgabe, der zweite Lauf von `lemma4b_check.py` (S={2,3}) bei A₅ (NOTE_An.md §8). Beides war schon im ursprünglichen Lauf so.
 
 ## 12. Fortsetzung (2026-12-10, ab 01:03 CET): Stufen und die fünf Restgraphen
 
@@ -613,7 +643,7 @@ Das ist eine Probe, kein Beweis.
 - **Untere Schranken (exakt).** `code/exact_level.py` sucht über **alle** Herleitungen nach 12.1, mit derselben Hülle wie der Beweiser. Validierung: K₂,₃ hat alle 30 S={2}-Realisierungen auf Stufe 4, F₇ hat Maximum 5 (`logs/exact_level_validate.log`).
   - T3: x = (0: −18, 1: −36, 2: 6, 3: −12, 4: −4, 5: −9, 6: −9/2, 7: −30, 8: −16, 9: −27/2, 10: 0). Mit k ≤ 5 gibt es keine Herleitung, mit k = 6 schließt sie (`logs/level6_lower.log`).
   - Für T3′ gilt dasselbe mit umbenannten Werten. **Also Stufe(T3) = Stufe(T3′) = 6.**
-  - W: Ein früherer Lauf, dessen Ausgabe nicht erhalten ist, fand, dass die kleinsten Kandidaten schon mit 5 schließen. Der erhaltene Lauf (`logs/w_lower.log`) schließt Kandidaten mit zufälligen kleinen Relationen aus und lässt keinen übrig. Ein Zeuge fehlt noch.
+  - W: Ein erster Lauf mit einer früheren Fassung von `code/w_lower.py` (Ausgabe nicht im Repository) prüfte die drei kleinsten Kandidaten. Sie haben wiederholte Werte, also zufällige kleine Relationen, und schließen alle schon mit 5. Der veröffentlichte Lauf (`logs/w_lower.log`) schließt solche Kandidaten aus und findet im Suchbereich keinen übrigen. Ein Zeuge fehlt noch.
 - **Folge.** Satz 6(a) lässt sich mit dieser Methode nicht auf 11 Knoten ausdehnen: T3 braucht für S={2,3} eine 6-Term-Gleichung. Ob R_S(T3) für |S| = 2 trotzdem effektiv ist, bleibt offen.
 - **n = 12** (`logs/basic_search_n12.log`, Zusammenfassungen in `logs/basic_search_n12_summaries.log`; 12 Teile, ~08:27–11:14 CET):
   - 524386 Graphen, so viele wie `geng -Ctu 12` zählt; davon 323962 starr.
