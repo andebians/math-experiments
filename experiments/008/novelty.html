@@ -8,7 +8,7 @@
 <body>
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Prior work and novelty assessment</h1>
-<p>Experiment 008, "Rational Distances Between Two Planar Point Sets", revision 6 (9 December 2026). Sections 1 to 7 are those of revision 3; Sections 8 to 10 concern the additions of revisions 4 to 6.</p>
+<p>Experiment 008, "Rational Distances Between Two Planar Point Sets", revision 7 (10 December 2026). Sections 1 to 7 are those of revision 3; Sections 8 to 11 concern the additions of revisions 4 to 7.</p>
 <p>This file records what was searched, what was found, and how each statement of the note relates to it. An unsuccessful search is not a proof of novelty, and no claim of priority is made.</p>
 <p><strong>The assessment of revisions 1 and 2 was wrong in an essential point and has been replaced.</strong> Those revisions said that the classification of curves of genus at most one for anchors not on a line "was not found in the literature". A theorem of Pasten (2017) implies a weaker form of it for at least 47 anchors, and a preprint of November 2026 states its generic case for eight anchors. Section 7 lists every claim that was lowered. The assessment of revision 2 is preserved in the repository at the commit named in the revision history of the experiment page.</p>
 <p>Classification used in Section 4:</p>
@@ -189,11 +189,31 @@
 <tr><td>Lemmas 4.15 to 4.18, Corollary 4.19</td><td>not searched for</td><td>standard techniques (linear algebra over R, a Bezoutian, evaluation of a real polynomial at chosen points) applied to the system of Proposition 4.14; a reduction, not a theorem about B(A)</td></tr>
 </table>
 <h2>10. Revision 6: Subsection 4.4 (the type of Subsection 4.2 does not occur)</h2>
-<p>No literature search was made for revision 6, and no novelty is claimed for its content. The tools are classical; we did not search for the argument or for the statement.</p>
+<p>No literature search was made for revision 6, and no novelty is claimed for its content. The tools are classical; we did not search for the argument or for the statement. Revision 7 searched afterwards for Lemma 4.21 and for applications of the argument to rational distances (Section 11).</p>
 <table border="1" cellpadding="4">
 <tr><th>Result</th><th>Classification</th><th>Remark</th></tr>
 <tr><td>Lemma 4.21</td><td>classical tools, not searched for</td><td>the curve of pairs in the fibres of a map of degree four, its smoothness and genus, the complement involution as a translation</td></tr>
 <tr><td>Theorem 4.22, Corollary 4.23</td><td>not searched for</td><td>an application of Abel's theorem on that cubic to the system of Proposition 4.14; it excludes one type of bidegree (4, 4) for seven anchors</td></tr>
+</table>
+<h2>11. Revision 7: literature for the cubic of pairs; Subsection 4.5</h2>
+<p>The operator asked to check the literature separately for (A) the construction of the cubic from unordered pairs in the fibres of a map of degree four (Lemma 4.21, revision 6) and (B) the application of the nine-point argument to rational distance geometry, and to name precise places and what each covers. One AI subagent searched (web search and page fetches); the main agent then checked the key sources of (A) in their texts. No priority is claimed.</p>
+<p><strong>(A) Sources whose relevant sections were read in their texts.</strong></p>
+<ul>
+<li>R. Donagi, <em>The fibers of the Prym map</em>, Contemp. Math. 136 (1992), arXiv:alg-geom/9206008, §2.4 "The trigonal construction" (pp. 17–22 of the arXiv version): for a map of degree four, the curve of unordered pairs in its fibres, with the involution that passes to the complementary pair, is a double cover of a trigonal curve; when the ramification is simple the double cover is étale (local picture (ii)); Recillas' theorem is Theorem 2.11 there.
+</li>
+<li>H. Lange and A. Ortega, <em>The trigonal construction in the ramified case</em>, arXiv:1902.00251v1, §3: the theorems of Recillas and of Donagi, and the inverse construction as the closure of the relative second symmetric product, with its involution.
+</li>
+<li>I. Dolgachev, <em>Topics in classical algebraic geometry, Part I</em>, lecture notes, draft of 2010, §2.2.2, Theorem 2.2.5: in the plane of binary quadratic forms, the vertices of the polygons of all members of a pencil of binary forms of degree n lie on one curve of degree n − 1; for n = 4, all pairs of roots of all members of a pencil of binary quartic forms lie on one cubic. The book that grew out of these notes (Cambridge University Press, 2012) was not checked. Exercise 2.12 of the draft, read literally, does not fit the situation of the note and is not used.
+</li></ul>
+<p>Not read: S. Recillas, Bol. Soc. Mat. Mexicana (2) 19 (1974), 9–13 (known only through the two sources above); G. Trautmann, <em>Poncelet curves and associated theta characteristics</em>, Expo. Math. 6 (1988), 29–64, the most likely source for the part on points of order two; E. Weyr, Sitzungsber. Akad. Wiss. Wien 81 (the text could not be obtained); the chapter of Birkenhake and Lange on Prym varieties.</p>
+<p><strong>(B) No source was found</strong> that uses, for points at rational distance, a curve of pairs in the fibres of a map, a plane cubic together with its complex conjugate, nine common points, the Cayley–Bacharach theorem or Abel's theorem in this way. The nearest uses of curves of genus one for rational distances construct points instead of excluding them: T. G. Berry, Ann. Sc. Norm. Sup. Pisa (4) 17 (1990), 505–529 (introduction and a keyword search of the whole text); P. Corvaja, A. Turchet and U. Zannier, Geom. Dedicata 219 (2025), Paper 59 (only a summary was read); the preprint of Henriksson of December 2026 (keyword search) uses nine pairs invariant under conjugation with interpolation, not Abel's theorem. Peeples (1954) and Huff (1948) were not read. The search covered few sources and not MathSciNet; this is a negative search result, not a claim of priority.</p>
+<table border="1" cellpadding="4">
+<tr><th>Result</th><th>Classification</th><th>Remark</th></tr>
+<tr><td>Lemma 4.21 (revision 6)</td><td>classical in its parts</td><td>the curve of pairs with the complement involution is the inverse of Recillas' trigonal construction (Donagi, §2.4; Lange–Ortega, §3), and its plane cubic model is the Poncelet (Darboux) curve of a pencil of binary forms (Dolgachev, Theorem 2.2.5); no source read states the lemma as a whole (source curve of genus zero, smooth plane cubic, the complement map a translation by a point of order two)</td></tr>
+<tr><td>Theorem 4.22, Corollary 4.23 (revision 6)</td><td>no source found</td><td>no application of Abel's theorem on such a cubic, or of a count of nine common points, to rational distances was found</td></tr>
+<tr><td>Lemma 4.35 (revision 7)</td><td>classical construction</td><td>the curves and maps are those of the trigonal construction (Donagi, §2.4; Lange–Ortega, §3), here for a curve of genus one with a map of degree four; the note gives elementary proofs of the facts it uses</td></tr>
+<tr><td>Propositions 4.30, 4.32 and 4.37, Theorem 4.24 (revision 7)</td><td>not searched for specifically</td><td>the search of (B) found no application of these curves to rational distances; the facts on curves of genus two used in the proof of Theorem 4.24(b) are standard</td></tr>
+<tr><td>Definition 4.25, Lemma 4.27, Example 4.28 (revision 7)</td><td>elementary, not searched for</td><td>the configurations of seven points in the plane that a Möbius involution exchanges in pairs together with ∞</td></tr>
 </table>
 <hr>
 <p><a href="index.html">Back to the experiment page</a></p>

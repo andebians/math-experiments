@@ -1,12 +1,14 @@
 % Rational distances between two planar point sets
-% Research note, revision 6 (9 December 2026).  Experiment 008 of the Math Experiments archive,
-% https://math-experiments.bernhard.im/experiments/008/ .  Not peer-reviewed.
+% Research note, revision 7 (10 December 2026).  Experiment 008 of the Math Experiments
+% archive, https://math-experiments.bernhard.im/experiments/008/ .  Not peer-reviewed.
 % Revision 1 (8 December 2026) did not contain Theorem 1.7 and Section 10; revision 2 is of the
 % same day.  Revision 3 is the result of an adversarial audit of revision 2, see Section 1.5.
 % Revision 4, of the same day, adds Subsection 4.2 (seven anchors, bidegree (4,4)), see
 % Section 1.6.  Revision 5, of the same day, adds Subsection 4.3 (an algebraic reduction of
 % the system of Proposition 4.14), see Section 1.7.  Revision 6, of the same day, adds
-% Subsection 4.4 (the type of Subsection 4.2 does not occur), see Section 1.8.
+% Subsection 4.4 (the type of Subsection 4.2 does not occur), see Section 1.8.  Revision 7
+% adds Subsection 4.5 (the two types of bidegree (4,4) with all multiplicities 2),
+% see Section 1.9.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -58,8 +60,8 @@ Point Sets}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and the statement on the use of AI at the end.
 \author{Math Experiments, Experiment 008}
-\date{9 December 2026 (revision 6; revisions 3 to 5 of the same day; revisions 1 and 2:
-8 December 2026). Published at
+\date{10 December 2026 (revision 7; revisions 3 to 6: 9 December 2026; revisions 1
+and 2: 8 December 2026). Published at
 \url{https://math-experiments.bernhard.im/experiments/008/}.}
 
 \begin{abstract}
@@ -79,7 +81,9 @@ of eight anchors, or the list of the curves, in the literature.  For seven ancho
 line we prove a partial result: such a curve lies over a line or circle to which $A$ is adapted,
 or the closure of its image in $\PP^1\times\PP^1$ under $(x,y)\mapsto(x+iy,x-iy)$ has
 bidegree $(d,d)$ with $d\ge4$; for $d=4$ one of the three numerical types that remain does not
-occur (added in revision~6).
+occur (added in revision~6); of the other two, a curve of one type passes over no real point of
+the plane other than the anchors, and a curve of the other type exists only if the anchors are
+in an explicit special position of real codimension four (added in revision~7).
 Consequences: unconditionally, every real algebraic curve contains only finitely many points of
 $B(A)$ outside these lines and circles; under the Bombieri--Lang conjecture for surfaces,
 $B(A)$ itself has only finitely many points outside them; and under a uniform version of that
@@ -120,7 +124,10 @@ reduction of one open case for seven anchors, which is not a new theorem about $
 (Section~\ref{ss:rev4}).  Revision~5 adds Subsection~\ref{ss:fourreduce}, an algebraic
 reduction of the system of polynomial equations to which that case was reduced, which left the
 case open (Section~\ref{ss:rev5}).  Revision~6 adds Subsection~\ref{ss:fourexclude}, which
-shows that this case does not occur (Section~\ref{ss:rev6}).
+shows that this case does not occur (Section~\ref{ss:rev6}).  Revision~7 adds Subsection~\ref{ss:alltwo}
+on the two remaining types of bidegree $(4,4)$; it
+excludes neither, but shows that one of them passes over no real point other than the anchors
+and that the other requires a special position of the anchors (Section~\ref{ss:rev7}).
 Section~\ref{sec:formal} says precisely
 which steps were checked by the Lean kernel.  We searched the literature for the results stated
 here (Section~\ref{ss:prior}) and report what we found; we make no claim of priority.
@@ -206,7 +213,18 @@ polynomial equations has a solution with some further properties; revision~4 did
 whether it has one.  Subsection~\ref{ss:fourreduce} (added in revision~5) reduces this system
 further by elementary algebra, and Subsection~\ref{ss:fourexclude} (added in revision~6) shows
 that it has no such solution, so that this type does not occur
-(Corollary~\ref{cor:fourexclude}(a)).  The other two types remain open.
+(Corollary~\ref{cor:fourexclude}(a)).  For the other two types, in which all multiplicities
+equal~$2$, Subsection~\ref{ss:alltwo} (added in revision~7) proves the following
+(Theorem~\ref{thm:alltwo}).  A curve of the type with $g_C=0$ is not invariant under the
+involution $\iota(z,w)=(\bar w,\bar z)$ induced by complex conjugation of the plane, and it
+passes over no real point other than the anchors.  A curve of the type with
+$g_C=1$ can exist only if the anchors are in \emph{pairing position}: some M\"obius
+involution exchanges $\infty$ with an anchor and the other six anchors in three pairs.  These
+configurations have real codimension four, and they exist (Example~\ref{ex:pairing}).  So for
+seven anchors not on a line and not in pairing position, the curves of genus at most one on
+$X_A$ the closure of whose image in $\PP^1\times\PP^1$ has bidegree $(4,4)$ contain no
+distance vector of a point of $B(A)$ other than the anchors.  Whether the two types occur
+remains open.
 
 The following consequences do not depend on any conjecture.  They use Faltings's
 theorem~\cite{F}.
@@ -543,7 +561,22 @@ did not search the literature for them.
 \item Lemma~\ref{lem:paircubic}, Theorem~\ref{thm:fourexclude} and
 Corollary~\ref{cor:fourexclude} (added in revision~6): the facts on plane cubics that they use
 (the curve of pairs in the fibres of a map of degree four, translations, Abel's theorem) are
-classical; we did not search the literature for the argument.
+classical.  A literature check made for revision~7 found the parts of
+Lemma~\ref{lem:paircubic}: the curve of pairs with the involution that passes to the
+complementary pair is the inverse of the trigonal construction of Recillas, as described
+in~\cite[\S2.4]{Do} and~\cite[\S3]{LO}, where the involution is seen to have no fixed point
+when the ramification is simple; and that, in the plane of binary quadratic forms, the pairs of
+roots of all members of a pencil of binary quartic forms lie on one cubic is a case
+of~\cite[Theorem~2.2.5]{Dol}.  We found no source that states the lemma as a whole, and none
+that applies Abel's theorem on such a curve, or a count of nine common points, to rational
+distances.  The search covered few sources, so this is not a claim of priority.
+\item Subsection~\ref{ss:alltwo} (added in revision~7): the curves and maps of
+Lemma~\ref{lem:pairsgenusone} are those of the trigonal construction \cite[\S2.4]{Do},
+\cite[\S3]{LO}, and the facts on curves of genus two used in the proof of
+Theorem~\ref{thm:alltwo}(b) are standard.  We did not search the literature specifically for
+Propositions~\ref{prop:typeonenotreal}, \ref{prop:ninthpoint} and~\ref{prop:twotthreek} or
+for Theorem~\ref{thm:alltwo}; the search of the previous item found no application of these
+curves to rational distances.
 \item Theorem~\ref{thm:uncond}(a): known in substance for rational distance sets.  For a line
 and for points of the line with rational coordinates, the finiteness is contained in the
 proof of \cite[Theorem~2.2]{SdZ}, in \cite[Lemmas~3.2 and~3.3]{ABT} and
@@ -821,6 +854,80 @@ corollary keeps the hypothesis that the anchors are not on a line.  The same ins
 integration into the note; it found no error and no gap, two passages whose wording was out of
 date and optional points of wording and notation, all of which except one point of notation
 were taken into account, and these last changes were checked by the main agent only.
+
+\subsection{Revision 7}\label{ss:rev7}
+Revision~7 (10~December 2026) adds
+Subsection~\ref{ss:alltwo} on the two types of bidegree $(4,4)$ in which all multiplicities equal
+$2$, the types with $g_C=0$, $|\Sigma|=4$ (type~I) and with $g_C=1$, $\Sigma=\emptyset$
+(type~II).  Its consequence for bidegree $(4,4)$ is Theorem~\ref{thm:alltwo}.  Let $A$ be seven
+anchors not on a line and $Z\subset X_A$ an irreducible curve of geometric genus at most one such
+that the closure $C$ of its image in $\PP^1\times\PP^1$ has bidegree $(4,4)$.  If $C$ is of
+type~I, it is not invariant under the involution $\iota(z,w)=(\bar w,\bar z)$, which corresponds
+to complex conjugation of the plane, and $Z$ passes over no real point other than the anchors.
+If $C$ is of type~II,
+the anchors are in \emph{pairing position} (Definition~\ref{def:pairing}): for some anchor $a_j$
+and some $c\ne0$ the map $x\mapsto a_j+c/(x-a_j)$, an inversion about $a_j$ composed with a
+reflection in a line through $a_j$, exchanges the other six anchors in three pairs.  In the space
+of configurations of seven distinct points these configurations form a closed subset of measure
+zero, locally a finite union of submanifolds of real codimension four
+(Lemma~\ref{lem:pairingcodim}), and the condition can be satisfied
+(Example~\ref{ex:pairing}, with the map $1/x$).  So for seven anchors not on a line and not in
+pairing position, no point of $B(A)$ other than the anchors has its distance vector on such a
+curve.  We exclude neither type; whether either occurs remains open, and the statement of
+Theorem~\ref{thm:seven} is unchanged.
+
+The proof for type~I: the fibres of $z$ and of $w$ over the eight values $a_i$ and $\bar a_i$
+contain the four points of $\Sigma$, each over a pair $(a_i,\bar a_j)$ with $i\ne j$; the
+partitions of $\Sigma$ by the values of $z$ and of $w$ differ, since otherwise $C$ would have two
+singular points besides the $p_i$ and its $\delta$-invariants would add up to more than its
+arithmetic genus.  Hence the indices of the two values of $z$ on $\Sigma$ and those of the two
+values of $w$ on $\Sigma$ form disjoint sets, whereas the involution of $\widetilde C$ induced by
+$\iota$, if $\iota(C)$ were $C$, would reverse every edge and make the two sets equal.  So
+$\iota(C)\ne C$, and the eight points $p_i$ exhaust $C\cap\iota(C)$, which contains every point
+of $C$ of the form $(z,\bar z)$.  The two cubics of pairs of
+Lemma~\ref{lem:paircubic}, for $z$ and for $w$, have only eight forced common points, and Abel's
+theorem determines the ninth (Proposition~\ref{prop:ninthpoint}); this is why the method of
+revision~6 does not decide type~I.  The proof for type~II: the curve of pairs of $z$ in the
+symmetric square of the curve $\widetilde C$ of genus one has genus three and is an \'etale double
+cover of the curve $\mathcal Q$ of genus two of partitions of the fibres (the trigonal
+construction); it meets the curve of pairs of $w$ exactly in the eight pairs of points over the
+$p_i$, and the norm of the resulting linear equivalence gives $2\mathfrak t\sim3K_{\mathcal Q}$
+for the class $\mathfrak t$ of the fibres of the map $\mathcal Q\to\PP^1$ of degree three
+(Proposition~\ref{prop:twotthreek}); then the hyperelliptic involution of $\mathcal Q$ induces a
+M\"obius involution that permutes the eight branch values $a_1,\dots,a_7,\infty$ without fixed
+points.
+
+No computer calculation enters the proofs.  Example~\ref{ex:pairing} is checked in exact
+arithmetic by the program \lean{code/alltwo/pairing\_check.py}.  Nothing in
+Subsection~\ref{ss:alltwo} is formalised in Lean, and the Lean package is that of revision~4.
+Revision~7 also reports, in Section~\ref{ss:prior}, the literature found for
+Lemma~\ref{lem:paircubic}.  AI reviewers with separate contexts took part.  The first read, in a
+working note that preceded Subsection~\ref{ss:alltwo}, the arguments for type~I and, for
+type~II, a weaker form of Proposition~\ref{prop:twotthreek}.  It found no false step and found
+gaps, which were closed; it showed that applying the norm map directly gives
+Proposition~\ref{prop:twotthreek} in its present form, and it derived from it the pairing of
+Theorem~\ref{thm:alltwo}(b), which the main agent checked before adopting it.  The second, a
+fresh instance, checked Proposition~\ref{prop:twotthreek} and the step from it to
+Theorem~\ref{thm:alltwo}(b), which, as it reports, it derived itself before reading the main
+agent's version, and searched for exceptional cases; it confirmed the real codimension four of
+Lemma~\ref{lem:pairingcodim} with its own computation of the Jacobian matrix and checked
+Example~\ref{ex:pairing} in exact arithmetic.  It found no false step and reported gaps of
+justification and points of presentation, all of which were taken into account; it did not check
+the argument for type~I.  The text of Subsection~\ref{ss:alltwo} was written afterwards by the main agent.  A third, fresh instance checked Theorem~\ref{thm:alltwo} on the complete
+text of Subsection~\ref{ss:alltwo}.  As it reports, it first derived the theorem itself from the
+preceding results and then compared its hypotheses and quantifiers with the wording of the
+theorem, the abstract and this section.  It found the proof correct for both types: for type~I
+the eight points $p_i$, each with intersection multiplicity at least $4$, account for all $32$
+intersections of $C$ and $\iota(C)$, the point $(\infty,\infty)$ included; for type~II the
+M\"obius involution permutes exactly the eight values $a_1,\dots,a_7,\infty$ without fixed
+points.  It named the configuration space of Lemma~\ref{lem:pairingcodim}, the open set of
+$7$-tuples of distinct points, in which the configurations in pairing position are closed, while
+their closure in $\C^7$ contains $7$-tuples with equal entries.  It found no error and nothing
+that requires a change of a hypothesis or of the scope of the theorem; it reported three small
+gaps of justification and editorial points, among them the wording of the abstract and the space
+in which the configurations are closed, all of which were taken into account except an optional
+sharpening of Theorem~\ref{thm:alltwo}(a).  It did not derive Corollary~\ref{cor:fourexclude}(a)
+again, on which the reduction to the two types rests.  The changes made after this review were checked by the main agent only.
 
 \section{Hypotheses}\label{sec:hyp}
 
@@ -1576,7 +1683,10 @@ Proposition~\ref{prop:threethree}.  The reality argument works whenever
 $\sum_i\mu_i^2>2d^2$, that is for odd $d$ and for the second even type; for the types with all
 $\mu_i=d/2$ it does not show that $C$ is invariant under $\iota$.  Subsection~\ref{ss:fourfour}
 treats the second type for $d=4$, and Subsection~\ref{ss:fourexclude} (added in revision~6)
-shows that it does not occur.
+shows that it does not occur.  Subsection~\ref{ss:alltwo} (added in revision~7) treats the
+other two types for $d=4$: a curve of the first type passes over no real point other than the
+anchors, and a curve of the third type requires the anchors to be in pairing position
+(Theorem~\ref{thm:alltwo}).
 
 In the Lean package (module \lean{SevenAnchors}) the following parts of
 Proposition~\ref{prop:seven} are proved from the fields of \lean{FibreData} for $n=7$ and the
@@ -1969,6 +2079,7 @@ ended with a sum of squares below $10^{-20}$.  A search of this kind can miss so
 The other two types of bidegree $(4,4)$, with all $\mu_i=2$, are untouched by this subsection:
 there $\sum_i\mu_i^2=32=C\cdot\iota(C)$, and the argument of
 Proposition~\ref{prop:fourstruct}(b) does not show that $C$ is invariant under $\iota$.
+They are treated in Subsection~\ref{ss:alltwo} (added in revision~7).
 
 In the Lean package (module \lean{FourFour}) the following parts are proved from the fields of
 \lean{FibreData}~$7$ and the inequality $4g_C+|\Sigma|\le4$ of Lemma~\ref{lem:RH}, which are not
@@ -2363,7 +2474,8 @@ cubic, and Abel's theorem holds on it.  No computer calculation enters the proof
 Theorem~\ref{thm:fourexclude} and Corollary~\ref{cor:fourexclude}(a); part~(b) of the corollary
 concerns the conditions of Corollary~\ref{cor:fourreduced} and uses its proof.  The symbols
 $\mathcal E$, $\mathcal K$, $\Lambda_t$, $\mathcal J$, $\mathbf e$, $\mathcal O$ and $S(\cdot)$
-are used only in this subsection.
+are used only in this subsection and, with the same meaning, in Subsection~\ref{ss:alltwo}
+(added in revision~7).
 
 We identify the symmetric square of $\PP^1$ with $\PP^2$ by sending an unordered pair $\{t,u\}$ of
 points of $\PP^1$ to the class of the binary quadratic form $(X-tY)(X-uY)$, where $X-\infty Y$
@@ -2604,6 +2716,551 @@ multiplicity one, they are different from $\mathrm i$, and (N2) holds at each of
 and (iv), $F_\infty(R_j)\ne0$, $F_0$ and $F_\infty$ are coprime, $\nu$ is birational onto its image
 and $0$, $1$, $z(R_1),\dots,z(R_5)$ are distinct.  This contradicts Theorem~\ref{thm:fourexclude}.
 \end{proof}
+
+\subsection{The two types with all multiplicities \texorpdfstring{$2$}{2} (added in
+revision~7)}\label{ss:alltwo}
+
+We keep $n=7$ and the notation of Subsection~\ref{ss:seven}.  For anchors not on a line,
+Corollary~\ref{cor:fourexclude}(a) leaves two of the three numerical types of bidegree $(4,4)$
+listed after Theorem~\ref{thm:seven}:
+\emph{type~I}, with $g_C=0$, $|\Sigma|=4$ and $\mu_i=2$ for all $i\in I$, and \emph{type~II},
+with $g_C=1$, $\Sigma=\emptyset$ and $\mu_i=2$ for all $i\in I$.  The results from
+Lemma~\ref{lem:typeone} to Proposition~\ref{prop:twotthreek} do not use that the anchors are not
+on a line; this hypothesis enters only in the proof of Theorem~\ref{thm:alltwo}, through
+Lemma~\ref{lem:tri} and Corollary~\ref{cor:fourexclude}(a).  For both types,
+$C\cdot\iota(C)=32=\sum_i\mu_i^2$, so the argument of Proposition~\ref{prop:fourstruct}(b) does
+not show that $C$ is invariant under $\iota$.  We first state the consequence for bidegree
+$(4,4)$ (Theorem~\ref{thm:alltwo}) and the condition on the anchors that it involves; then we
+give the proof for type~I and the proof for type~II separately.  We exclude neither type: we
+show that a curve of type~I is not invariant under $\iota$ and has no points of the form
+$(z,\bar z)$ other than the points $p_i$, and that a curve of type~II can exist only if the
+anchors are in a special position.  No computer calculation enters the proofs.  Notation introduced in this subsection
+applies only within it; $\mathcal E$, $\mathcal K$, $\mathcal J$, $\mathbf e$, $\mathcal O$ and
+$S(\cdot)$ have the meaning of Subsection~\ref{ss:fourexclude}.
+
+\begin{theorem}\label{thm:alltwo}
+Let $A$ be a set of seven points not on a line, let $Z\subset X_A$ be an irreducible curve of
+geometric genus at most one, and suppose that the closure $C$ of the projection of $Z$ to
+$\PP^1\times\PP^1$ has bidegree $(4,4)$.  Then $C$ is of type~I or of type~II, and:
+\begin{enumerate}
+\item[(a)] if $C$ is of type~I, then $\iota(C)\ne C$ for the antiholomorphic involution
+$\iota(z,w)=(\bar w,\bar z)$ of $\PP^1\times\PP^1$, which corresponds to $(x,y)\mapsto(\bar x,\bar
+y)$, and the only points of $C$ of the form $(z,\bar z)$ with $z\in\PP^1$ (where
+$\overline{\infty}=\infty$) are the eight points $p_i$; so $\pi(Z)\cap\R^2\subseteq A$;
+\item[(b)] if $C$ is of type~II, then $A$ is in pairing position
+(Definition~\ref{def:pairing}): for some anchor $a_j$ and some $c\in\C^\times$ the map
+$x\mapsto a_j+c/(x-a_j)$ exchanges the other six anchors in three pairs;
+\item[(c)] consequently, if $A$ is not in pairing position, then $\pi(Z)\cap\R^2\subseteq A$:
+no point of $B(A)$ other than the anchors has its distance vector on $Z$.
+\end{enumerate}
+\end{theorem}
+
+Part~(c) is the precise form of a statement for anchors in general position: by
+Lemma~\ref{lem:pairingcodim} and the remark after it, in the space of configurations of seven
+distinct points the configurations in pairing position form a closed subset of measure zero,
+locally a finite union of submanifolds of real codimension four.  The theorem concerns
+bidegree $(4,4)$ only; curves of bidegree $(d,d)$ with $d\ge5$ are not treated here.
+
+\begin{definition}\label{def:pairing}
+For $j\in\{1,\dots,7\}$ and $c\in\C^\times$ let $h_{j,c}(x)=a_j+c/(x-a_j)$.  A set
+$A=\{a_1,\dots,a_7\}$ of seven anchors, written as complex numbers, is in \emph{pairing
+position} if there are $j$ and $c$ such that $h_{j,c}$ maps $A\setminus\{a_j\}$ onto itself
+without fixed points, that is, exchanges the six other anchors in three pairs.
+\end{definition}
+
+\begin{remark}\label{rem:pairing}
+(i) The map $h_{j,c}$ is a M\"obius involution of $\PP^1$ that exchanges $a_j$ and $\infty$.
+Geometrically it is the inversion in the circle about $a_j$ of radius $|c|^{1/2}$ composed with
+the reflection in the line $\ell$ through $a_j$ that makes the angle $\frac12\arg c$ with the real
+axis (the two commute).  It exchanges $a_k$ and $a_l$ exactly if $(a_k-a_j)(a_l-a_j)=c$, that is,
+if $|a_k-a_j|\,|a_l-a_j|=|c|$ and $\ell$ bisects the angle between the rays from $a_j$ through
+$a_k$ and through $a_l$.  So $A$ is in pairing position exactly if, for some anchor $a_j$, the
+other six anchors split into three pairs with the same product of distances from $a_j$ and the
+same bisecting line through $a_j$.
+
+(ii) A M\"obius involution $g$ of $\PP^1$ that maps the eight values $a_1,\dots,a_7,\infty$ onto
+themselves without fixed points maps $\infty$ to some $a_j$, and $a_j$ to $\infty$.  Writing
+$g(x)=(\alpha x+\beta)/(\gamma x+\delta)$, the first gives $\gamma\ne0$ and $\alpha=\gamma a_j$,
+and the second $\delta=-\gamma a_j$; so $g=h_{j,c}$ with $c=a_j^2+\beta/\gamma$, and $c\ne0$ as
+$\alpha\delta-\beta\gamma=-\gamma^2c$.  Conversely, $h_{j,c}$ exchanges $a_j$ and $\infty$.  So
+$A$ is in pairing position exactly if some M\"obius involution permutes the eight values
+$a_1,\dots,a_7,\infty$ without fixed points.
+
+(iii) The condition does not depend on the numbering, and it is invariant under similarities of
+the plane: conjugating $h_{j,c}$ by $x\mapsto\lambda x+\lambda'$ or by $x\mapsto\lambda\bar
+x+\lambda'$ gives the map of the same form for the image of $a_j$, with $\lambda^2c$ or
+$\lambda^2\bar c$ in place of $c$.
+\end{remark}
+
+\begin{lemma}\label{lem:pairingcodim}
+The value $\infty$ is fixed, and only the anchors vary.  Fix $j$ and a partition of the six other
+indices into three pairs $\{k_m,l_m\}$, $m=1,2,3$.  The $7$-tuples of distinct points
+$(a_1,\dots,a_7)\in\C^7$ for which some $h_{j,c}$ exchanges $a_{k_m}$ and $a_{l_m}$ for $m=1,2,3$
+form a closed complex submanifold of complex codimension $2$ of the open set of $7$-tuples of
+distinct points, that is, of real codimension $4$ when $\C^7=(\R^2)^7$.  The $7$-tuples in pairing
+position form the union of these $7\cdot15=105$ submanifolds, which is closed and nowhere dense in
+the open set of $7$-tuples of distinct points and has measure zero.
+\end{lemma}
+
+\begin{proof}
+$h_{j,c}$ exchanges $a_k$ and $a_l$ exactly if $(a_k-a_j)(a_l-a_j)=c$.  So the condition is that
+the three products $c_m=(a_{k_m}-a_j)(a_{l_m}-a_j)$ are equal, and then $c$ is their common value,
+which is not $0$ as the anchors are distinct; as $a_{k_m}\ne a_{l_m}$, no anchor other than $a_j$ is
+fixed.  The map $(c_1-c_2,c_2-c_3)$ is holomorphic, and its partial derivatives with respect to
+$a_{k_1}$ and $a_{k_3}$ are $(a_{l_1}-a_j,0)$ and $(0,-(a_{l_3}-a_j))$, which are linearly
+independent at every $7$-tuple of distinct points.  So its zero set is a closed complex
+submanifold of codimension $2$.  There are $7$ choices of $j$ and $15$ partitions, and a finite
+union of closed submanifolds of positive codimension is closed and nowhere dense and has measure
+zero.
+\end{proof}
+
+The union is not closed in $\C^7$: as $t\to1$ through real numbers $t\ne1$, the $7$-tuples
+$(0,2,\frac12,t,\frac1t,\mathrm i,-\mathrm i)$, which are not on a line and are in pairing position
+by the map $1/x$ (compare Example~\ref{ex:pairing}), tend to a $7$-tuple with two equal entries.  The set of $7$-tuples in pairing position is invariant under
+permutations of the indices (Remark~\ref{rem:pairing}(iii)), which act freely on the open set
+of $7$-tuples of distinct points; so the sets of seven distinct points in pairing position form a
+closed subset of measure zero of the space of such sets, locally a finite union of submanifolds
+of real codimension four.  The open set of $7$-tuples of distinct points contains those on a
+line, which Theorem~\ref{thm:alltwo} does not concern; the statements hold as well in the open
+subset of $7$-tuples not on a line.
+
+\begin{example}\label{ex:pairing}
+The seven anchors $0$, $2$, $\frac12$, $3$, $\frac13$, $\mathrm i$, $-\mathrm i$ are not on a
+line, and they are in pairing position: $h_{j,1}(x)=1/x$, with $a_j=0$, exchanges $0$ and
+$\infty$, $2$ and $\frac12$, $3$ and $\frac13$, and $\mathrm i$ and $-\mathrm i$, and its fixed
+points $\pm1$ are not anchors.  So the condition of Theorem~\ref{thm:alltwo}(b) can be satisfied.
+We do not know whether there is a curve of type~II for these anchors.  This configuration is also
+symmetric under $x\mapsto\bar x$; pairing position does not require this, as the anchors $0$, $2$,
+$\frac12$, $1+2\mathrm i$, $\frac{1-2\mathrm i}5$, $-1+3\mathrm i$, $\frac{-1-3\mathrm i}{10}$
+show, with the same map $1/x$.
+\end{example}
+
+\medskip\noindent\textbf{The two proof chains.}  For type~I:
+Lemma~\ref{lem:typeone} (the fibres of $z$ and $w$ over the eight values, and the points of
+$\Sigma$) $\Rightarrow$ Proposition~\ref{prop:typeonenotreal} (the partitions of $\Sigma$ by the
+values of $z$ and of $w$ differ, so $\iota(C)\ne C$) $\Rightarrow$
+Corollary~\ref{cor:typeonereal} (no points $(z,\bar z)$ other than the $p_i$), which is
+Theorem~\ref{thm:alltwo}(a).  Proposition~\ref{prop:ninthpoint} and
+Remark~\ref{rem:ninthpoint} explain why the method of Subsection~\ref{ss:fourexclude} does not
+decide whether type~I occurs.  For type~II: Lemma~\ref{lem:typetwo} (nodes and fibres)
+$\Rightarrow$ Lemma~\ref{lem:pairsgenusone} (the curve of pairs of $z$, of genus three, and the
+curve $\mathcal Q$ of partitions, of genus two) $\Rightarrow$ Lemma~\ref{lem:typetwomeet} (the
+curves of pairs of $z$ and of $w$ meet exactly in the eight pairs of points over the $p_i$)
+$\Rightarrow$ Proposition~\ref{prop:twotthreek} (a linear equivalence on $\mathcal Q$, by the norm
+map) $\Rightarrow$ Theorem~\ref{thm:alltwo}(b) (the hyperelliptic involution of $\mathcal Q$
+induces a M\"obius involution that permutes the eight values without fixed points).
+
+\medskip\noindent\textbf{The proof for type~I.}  Let $C$ be of type~I.
+
+\begin{lemma}\label{lem:typeone}
+\begin{enumerate}
+\item[(a)] For every $i\in I$ the points of $\widetilde C$ over $p_i$ are two points $X_i\ne Y_i$;
+they lie outside $\Sigma$ and have $\alpha=\beta=1$.  The $\delta$-invariants of the singular
+points of $C$ add up to $9$, and $\delta_{p_i}(C)\ge1$ for every $i$.
+\item[(b)] There are two indices $U\ne V$ in $I$ such that, with $\Sigma=\{P_1,P_2,P_3,P_4\}$
+suitably numbered, $z^*(a_U)=X_U+Y_U+P_1+P_2$ and $z^*(a_V)=X_V+Y_V+P_3+P_4$, and for each of the
+six other indices $k\in I$ we have $z^*(a_k)=X_k+Y_k+2R_k$ with a point $R_k\notin\Sigma$.  The
+map $z$ is unramified outside these eight fibres.  In particular $z$ has simple ramification over
+six distinct values, and Lemma~\ref{lem:paircubic} applies to $z$.
+\item[(c)] The same holds for $w$, with the values $\bar a_i$, two indices $U'\ne V'$ and points
+$R_k'$.
+\item[(d)] Every $P\in\Sigma$ is an \emph{edge} $i\to j$: $z(P)=a_i$ and $w(P)=\bar a_j$ with
+$i\ne j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Proposition~\ref{prop:seven}(ii), $u_i=u_i'=\mu_i=2$.  The points over $p_i$ are the
+branches of $C$ at $p_i$, at most $\mu_i=2$ in number; so they are the two points counted by
+$u_i$, which are also the two counted by $u_i'$: they lie outside $\Sigma$ and have
+$\alpha=\beta=1$.  By the genus formula recalled in the proof of
+Proposition~\ref{prop:seven}(iii), the $\delta$-invariants add up to $(4-1)(4-1)-g_C=9$, and a
+singular point has $\delta\ge1$.
+
+(b) In the proof of Lemma~\ref{lem:ram} for $z$ the total ramification is $2\cdot4-2=6$, and the
+fibre $z^{-1}(a_i)$ contributes at least $\tfrac12(4-u_i-s_i)=\tfrac12(2-s_i)$, where $s_i$ is the
+number of points of $\Sigma$ in it and $\sum_is_i\le|\Sigma|=4$.  The sum of these bounds is at
+least $6$, so all inequalities are equalities: $\sum_is_i=4$, the fibre $z^{-1}(a_i)$ has exactly
+$2+s_i+\tfrac12(2-s_i)$ points, so that $s_i\in\{0,2\}$, and $z$ is unramified outside the eight
+fibres.  Equality for a fibre means that its points in $\Sigma$ have $\alpha=1$ and its other
+points not over $p_i$ have $\alpha=2$.  So two fibres, over $a_U$ and $a_V$, contain two points of
+$\Sigma$ each and no ramification point, and each of the six others is $X_k+Y_k+2R_k$ with
+$R_k\notin\Sigma$.  The values $a_k$ are distinct, so the six ramification points $R_k$ have
+distinct values.  (c) is the same argument for $w$.
+
+(d) By (b) and (c) every point of $\Sigma$ lies in exactly one fibre $z^{-1}(a_i)$ and in exactly
+one fibre $w^{-1}(\bar a_j)$.  If $i=j$, then $P$ lies over $p_i$, which (a) excludes.
+\end{proof}
+
+\begin{proposition}\label{prop:typeonenotreal}
+Let $C$ be of type~I, with the notation of Lemma~\ref{lem:typeone}.  Then the partitions of
+$\Sigma$ by the values of $z$ and of $w$ are different, $\{U,V\}\cap\{U',V'\}=\emptyset$, and
+$\iota(C)\ne C$.
+\end{proposition}
+
+\begin{proof}
+The partition of $\Sigma$ by the value of $z$ is $\{P_1,P_2\}\cup\{P_3,P_4\}$; the partition by
+the value of $w$ also has two blocks of two points, over $\bar a_{U'}$ and over $\bar a_{V'}$.
+Suppose that the two partitions agree, say $w(P_1)=w(P_2)=\bar a_{U'}$ and
+$w(P_3)=w(P_4)=\bar a_{V'}$.  Then $\nu(P_1)=\nu(P_2)=(a_U,\bar a_{U'})$ and
+$\nu(P_3)=\nu(P_4)=(a_V,\bar a_{V'})$.  By Lemma~\ref{lem:typeone}(d), $U\ne U'$ and $V\ne V'$, so
+neither point is a point $p_i$, and they are distinct as $a_U\ne a_V$.  Each has two preimages,
+so each has $\delta\ge1$, and with the eight points $p_i$ the $\delta$-invariants of $C$ add up to
+at least $10$, contrary to Lemma~\ref{lem:typeone}(a).  So the partitions differ.  Then each block
+of the first meets each block of the second in one point, so each of $U$, $V$ is joined by edges
+to both $U'$ and $V'$; as an edge joins distinct indices, $\{U,V\}\cap\{U',V'\}=\emptyset$.
+
+Suppose that $\iota(C)=C$.  As in the proof of Proposition~\ref{prop:fourstruct}(b), $\iota$
+induces an antiholomorphic involution $\tau$ of $\widetilde C$ with $z\circ\tau=\bar w$ and
+$w\circ\tau=\bar z$; as in the proof of Proposition~\ref{prop:fourstruct}(c), $\tau(\Sigma)=\Sigma$,
+and $\tau$ maps an edge $i\to j$ to an edge $j\to i$.  So the $z$-indices of the four points of
+$\Sigma$, namely $U,U,V,V$, are, with multiplicities, their $w$-indices $U',U',V',V'$, which
+contradicts $\{U,V\}\cap\{U',V'\}=\emptyset$.
+\end{proof}
+
+\begin{corollary}\label{cor:typeonereal}
+Let $C$ be of type~I.  Then $C\cap\iota(C)=\{p_i:i\in I\}$, and the only points of $C$ of the
+form $(z,\bar z)$ are the points $p_i$.
+\end{corollary}
+
+\begin{proof}
+$\iota(C)$ is an irreducible curve of bidegree $(4,4)$ with multiplicity $2$ at every $p_i$, as
+in the proof of Proposition~\ref{prop:fourstruct}(b), and it is not $C$ by
+Proposition~\ref{prop:typeonenotreal}.  So the intersection number $32$ of $C$ and $\iota(C)$ is
+attained by the contributions $\mu_i^2=4$ of the eight points $p_i$ alone, and $C\cap\iota(C)$ has
+no other point.  A point $(z,\bar z)$ of $C$ is fixed by $\iota$, so it lies on $\iota(C)$.
+\end{proof}
+
+The method of Subsection~\ref{ss:fourexclude} applies to the curves of pairs of $z$ and of $w$,
+but it does not decide whether type~I occurs.  Let $\mathcal E_z$ and $\mathcal E_w$ be the
+cubics of Lemma~\ref{lem:paircubic} for $z$ and for $w$; by Lemma~\ref{lem:typeone}(b), (c) both
+are smooth plane cubics in the same plane $\PP^2$ of pairs of points of $\widetilde C=\PP^1$.
+
+\begin{proposition}\label{prop:ninthpoint}
+Let $C$ be of type~I, and number $\Sigma$ so that the partition by the value of $z$ is
+$\{P_1,P_2\}\cup\{P_3,P_4\}$ and that by the value of $w$ is $\{P_1,P_3\}\cup\{P_2,P_4\}$
+(Proposition~\ref{prop:typeonenotreal}).  Let $h_{14|23}$ be the M\"obius involution of
+$\widetilde C=\PP^1$ that exchanges $P_1$ with $P_4$ and $P_2$ with $P_3$, and $F=\{t_1,t_2\}$ the
+pair of its fixed points.  Then
+\[
+\mathcal E_z\cdot\mathcal E_w=\sum_{i\in I}\{X_i,Y_i\}+F .
+\]
+No branch of $C$ is singular, and exactly one of the following holds: either $F$ is none of the
+pairs $\{X_i,Y_i\}$, and $C$ has ordinary nodes at the eight points $p_i$ and at one further
+point $q$, with $\nu^{-1}(q)=F$, and no other singular point; or $F=\{X_i,Y_i\}$ for exactly one
+$i$, the two branches of $C$ at $p_i$ are tangent, $\delta_{p_i}(C)=2$, and $C$ has ordinary nodes
+at the seven other points $p_k$ and no other singular point.
+\end{proposition}
+
+\begin{proof}
+$\mathcal E_z\ne\mathcal E_w$: otherwise two distinct points of $\widetilde C$ with the same value
+of $z$ would always have the same value of $w$, and $\nu$ would not be birational onto $C$.  The
+eight pairs $\{X_i,Y_i\}$ are distinct points of both cubics, so by B\'ezout's theorem
+$\mathcal E_z\cdot\mathcal E_w$ is their sum plus one further point $x_9$, which may coincide with
+one of them.  Let $\mathcal O$ be a point of inflection of $\mathcal E_z$.  As
+$\mathcal E_z\cdot\mathcal E_w$ is the intersection divisor of a cubic, $S(\mathcal
+E_z\cdot\mathcal E_w)=\mathcal O$ by Lemma~\ref{lem:paircubic}(c).  By Lemma~\ref{lem:paircubic}(b),
+(c) the complementary pair of $\{X_k,Y_k\}$ in the fibre $z^*(a_k)=X_k+Y_k+2R_k$ is
+$\{R_k,R_k\}$, so $\{X_k,Y_k\}=\{R_k,R_k\}\oplus\mathbf e$ for the six indices $k\ne U,V$, and
+$\{X_U,Y_U\}=\{P_1,P_2\}\oplus\mathbf e$, $\{X_V,Y_V\}=\{P_3,P_4\}\oplus\mathbf e$.  The six points
+$\{R_k,R_k\}$ form the intersection divisor of $\mathcal E_z$ with the conic $\mathcal K$
+(Lemma~\ref{lem:paircubic}(a)), so their sum is $\mathcal O$, and $8\mathbf e=\mathcal O$.  Hence
+$x_9\oplus\{P_1,P_2\}\oplus\{P_3,P_4\}=\mathcal O$, so by Lemma~\ref{lem:paircubic}(c) these three
+points are the intersection divisor of a line; as $\{P_1,P_2\}\ne\{P_3,P_4\}$, it is the line
+$L_{12|34}$ through these two points.  This line is the pencil of binary quadratic forms spanned
+by the forms with roots $P_1,P_2$ and with roots $P_3,P_4$; it has no base point, so its members
+are the fibres of a map $\PP^1\to\PP^1$ of degree two, that is, the pairs $\{t,h_{12|34}(t)\}$ for
+the M\"obius involution $h_{12|34}$ that exchanges $P_1$ with $P_2$ and $P_3$ with $P_4$ (the pair
+$\{t,t\}$ for a fixed point $t$).  The same argument for $w$, with an inflection point of
+$\mathcal E_w$, gives $x_9\in L_{13|24}$.  The involutions $h_{12|34}$, $h_{13|24}$ and $h_{14|23}$
+commute, and the product of any two of them is the third, as both sides agree at four points.  An
+involution that commutes with $h_{14|23}$ maps $F$ to itself, and if it is not $h_{14|23}$ it does
+not fix both points of $F$, as a M\"obius involution is determined by its two fixed points; so
+$h_{12|34}$ and $h_{13|24}$ exchange $t_1$ and $t_2$, and $F$ lies on $L_{12|34}$ and on
+$L_{13|24}$.  These lines are distinct, as $\{P_1,P_2\}$ lies only on the first, so $x_9=F$.
+
+By Lemma~\ref{lem:paircubic}(a), a point $\{t,t\}$ of $\mathcal K$ lies on $\mathcal E_z$ exactly
+if $t$ is a ramification point of $z$, and on $\mathcal E_w$ exactly if $t$ is one of $w$.  None of
+the nine common points lies on $\mathcal K$, as $F$ and the $\{X_i,Y_i\}$ are pairs of distinct
+points; so no point of $\widetilde C$ is a ramification point of both $z$ and $w$, and no branch
+of $C$ is singular.  At a common point $\{t,u\}$ with $t\ne u$ the two cubics are given, in local
+coordinates $t'$, $u'$ near $t$ and $u$, by $z(t')=z(u')$ and $w(t')=w(u')$, so they meet
+transversally there exactly if $z'(t)w'(u)\ne z'(u)w'(t)$, that is, if the two branches of $C$
+through $\nu(t)=\nu(u)$ have different tangents (in affine coordinates; at $\infty$ use $1/z$ or
+$1/w$).  If $F$ is not one of the pairs $\{X_i,Y_i\}$, then $\nu(t_1)=\nu(t_2)$ is a singular point
+$q$ of $C$ other than the $p_i$, so by Lemma~\ref{lem:typeone}(a) all nine $\delta$-invariants are
+$1$, and a point with $\delta=1$ and two branches is an ordinary node.  If $F=\{X_i,Y_i\}$, this
+point has multiplicity two in $\mathcal E_z\cdot\mathcal E_w$, so the cubics are tangent there,
+the two branches of $C$ at $p_i$ are tangent, and $\delta_{p_i}(C)\ge2$; by
+Lemma~\ref{lem:typeone}(a) it is $2$, the other $\delta_{p_k}(C)$ are $1$, and $C$ has no further
+singular point.
+\end{proof}
+
+\begin{remark}\label{rem:ninthpoint}
+In Subsection~\ref{ss:fourexclude} the pairs of distinct branches at the marked points give
+$3+6=9$ common points of $\mathcal E$ and $\overline{\mathcal E}$, the full intersection, and
+Abel's theorem turns this into a condition that fails.  For type~I there are only $8$ such pairs,
+and Abel's theorem determines the ninth point instead (Proposition~\ref{prop:ninthpoint}).  To
+exclude type~I one would have to show that neither alternative of
+Proposition~\ref{prop:ninthpoint} occurs; we have not decided this.
+\end{remark}
+
+\medskip\noindent\textbf{The proof for type~II.}  Let $C$ be of type~II.  Then
+$\widetilde C$ has genus one.
+
+\begin{lemma}\label{lem:typetwo}
+\begin{enumerate}
+\item[(a)] $C$ has an ordinary node at every $p_i$ and is smooth elsewhere; the points over $p_i$
+are two points $X_i\ne Y_i$ with $\alpha=\beta=1$.
+\item[(b)] For every $i\in I$, $z^*(a_i)=X_i+Y_i+2R_i$ and $w^*(\bar a_i)=X_i+Y_i+2R_i'$ with
+points $R_i$, $R_i'$, and $z$ and $w$ are unramified outside these fibres.
+\item[(c)] $R_i\ne R_j'$ for all $i,j\in I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As in the proof of Lemma~\ref{lem:typeone}(a), the points over $p_i$ are two points $X_i$,
+$Y_i$ with $\alpha=\beta=1$, so $C$ has two branches at $p_i$ and $\delta_{p_i}(C)\ge1$.  The
+$\delta$-invariants add up to $(4-1)(4-1)-g_C=8$, so $\delta_{p_i}(C)=1$ for every $i$ and $C$ is
+smooth elsewhere.  The $\delta$-invariant of a point with two branches is at least the
+intersection multiplicity of the branches, which is $1$ only if both are smooth and transversal;
+so $p_i$ is an ordinary node.  (b) In the proof of Lemma~\ref{lem:ram} the total ramification of
+$z$ is $2\cdot4-2+2g_C=8$, and each of the eight fibres contributes at least
+$\tfrac12(4-u_i-s_i)=1$, as $u_i=2$ and $\Sigma=\emptyset$; so equality holds everywhere, as in
+the proof of Lemma~\ref{lem:typeone}(b).  The same holds for $w$.  (c) A common ramification point
+of $z$ and $w$ would be a point at which the branch of $C$ is singular, which (a) excludes.
+\end{proof}
+
+The curve of pairs of $z$ now lies in the symmetric square of a curve of genus one, and
+Lemma~\ref{lem:paircubic} does not apply.  The curves and maps of the following lemma are those of
+the trigonal construction of Recillas, in the form described by Donagi~\cite[\S2.4]{Do} (see also
+\cite[\S3]{LO}); we give the elementary proofs of the facts that we use.
+
+\begin{lemma}\label{lem:pairsgenusone}
+Let $E$ be a smooth projective curve of genus one with a point $o$, which we use as the origin of
+the group law $\oplus$, $\ominus$ of $E$, and let $\zeta\colon E\to\PP^1$ be a map of degree four
+with simple ramification over eight distinct values $b_1,\dots,b_8$, say
+$\zeta^*(b_i)=X_i+Y_i+2R_i$.  Let $\mathcal P\subset\mathrm{Sym}^2E$ be the closure of the set of
+pairs $\{P,Q\}$ with $P\ne Q$ and $\zeta(P)=\zeta(Q)$, and let
+$\mathrm{add}\colon\mathrm{Sym}^2E\to E$, $\{P,Q\}\mapsto P\oplus Q$.
+\begin{enumerate}
+\item[(a)] $\mathcal P$ is a smooth irreducible curve of genus three.  The map
+$\mathcal P\to\PP^1$, $\{P,Q\}\mapsto\zeta(P)$, has degree six; its fibre over $b_i$ is
+$\{X_i,Y_i\}+\{R_i,R_i\}+2\{X_i,R_i\}+2\{Y_i,R_i\}$, and it is unramified over the other values.
+\item[(b)] Sending a pair to the complementary pair in its fibre extends to an involution
+$\mathrm j$ of $\mathcal P$ without fixed points.  The quotient $\mathcal Q=\mathcal P/\mathrm j$
+is a smooth irreducible curve of genus two, and the quotient map $\mathrm p\colon\mathcal
+P\to\mathcal Q$ is \'etale of degree two.
+\item[(c)] The induced map $\mathrm c\colon\mathcal Q\to\PP^1$ has degree three, it is simply
+ramified exactly at the eight points $\mathfrak q_i'=\mathrm p(\{X_i,R_i\})$, and
+$\mathrm c^*(b_i)=\mathfrak q_i+2\mathfrak q_i'$ with $\mathfrak q_i=\mathrm p(\{X_i,Y_i\})$.  We
+write $\mathfrak t$ for the class of the fibres of $\mathrm c$ and $K_{\mathcal Q}$ for the
+canonical class of $\mathcal Q$.
+\item[(d)] All fibres of $\zeta$ have the same sum $\mathbf b\in E$, and $\mathrm{add}\circ\mathrm
+j=\mathbf b\ominus\mathrm{add}$ on $\mathcal P$.  Let $\mathrm r\colon E\to\PP^1$ be the quotient
+by the involution $x\mapsto\mathbf b\ominus x$.  Then $\mathrm r\circ\mathrm{add}|_{\mathcal
+P}=\mathrm d\circ\mathrm p$ for a map $\mathrm d\colon\mathcal Q\to\PP^1$ of degree two, and for
+every $\mathbf m\in E$ the divisor $\mathrm p_*\bigl(\mathrm{add}|_{\mathcal P}^*(\mathbf m)\bigr)$
+equals $\mathrm d^*(\mathrm r(\mathbf m))$, which has class $K_{\mathcal Q}$.
+\item[(e)] Let $\mathbf x$ be the curve $\{o+Q:Q\in E\}$ and $\mathbf f$ a fibre of
+$\mathrm{add}$.  Every divisor on $\mathrm{Sym}^2E$ is linearly equivalent to
+$N\mathbf x+\mathrm{add}^*(D)$ for an integer $N$ and a divisor $D$ on $E$;
+$\mathbf x^2=\mathbf x\cdot\mathbf f=1$ and $\mathbf f^2=0$; and $\mathcal P\cdot\mathbf x=3$,
+$\mathcal P\cdot\mathbf f=2$.  Hence $\mathcal P\sim2\mathbf x+\mathrm{add}^*(\mathbf m)$ for a
+point $\mathbf m\in E$, and $\mathcal P\cdot\mathcal P'=8$ for the curve of pairs $\mathcal P'$ of
+a second map as in the lemma.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Each fibre of $\zeta$ contains at most one ramification point.  Near a pair $\{P,Q\}$ with
+$P\ne Q$ the surface $\mathrm{Sym}^2E$ is locally $E\times E$, with local coordinates $t$ at $P$
+and $u$ at $Q$, and $\mathcal P$ is given by $\zeta(t)=\zeta(u)$; if $\zeta(P)=\zeta(Q)$, at most
+one of $P$, $Q$ is a ramification point, so this curve is smooth.  Near $\{P,P\}$: if $\zeta$ is
+unramified at $P$, no two distinct points near $P$ have the same value, so
+$\{P,P\}\notin\mathcal P$; if $P=R_i$, choose a coordinate $s$ at $R_i$ with $\zeta=b_i+s^2$; the
+pairs near $\{R_i,R_i\}$ in $\mathcal P$ are the pairs $\{s,-s\}$, which in the coordinates
+$(s_1+s_2,s_1s_2)$ of $\mathrm{Sym}^2$ form the smooth curve $\{(0,v)\}$, $v=-s^2$, on which
+$\zeta=b_i-v$ is unramified.  At $\{X_i,R_i\}$, with a coordinate $x$ at $X_i$, the curve is
+$\zeta(x)=b_i+s^2$ with $\zeta'(X_i)\ne0$, so it is parametrised by $s$ and $\zeta$ is ramified of
+index two on it; the same holds at $\{Y_i,R_i\}$, and the map is unramified at $\{X_i,Y_i\}$.  This
+gives the fibre over $b_i$, of degree $1+1+2+2=6$; over the other values the six pairs are
+distinct.  As $\zeta$ is simply ramified and $E$ is connected, its monodromy group is a transitive
+subgroup of the symmetric group $S_4$ generated by transpositions, hence $S_4$, which is
+transitive on the six pairs; so $\mathcal P$ is irreducible.  By the Riemann--Hurwitz formula,
+$2g_{\mathcal P}-2=6\cdot(-2)+16=4$.
+
+(b) The complementary pair is defined over the values other than the $b_i$, and it extends to an
+automorphism of the smooth projective curve $\mathcal P$, again an involution.  Near $b_i$ the
+four points of a fibre are close to $X_i$, $Y_i$, $R_i$, $R_i$, and following them shows that
+$\mathrm j$ exchanges $\{X_i,Y_i\}$ with $\{R_i,R_i\}$ and $\{X_i,R_i\}$ with $\{Y_i,R_i\}$.  So
+$\mathrm j$ has no fixed point, $\mathrm p$ is \'etale, $\mathcal Q$ is smooth and irreducible,
+and $2\cdot3-2=2(2g_{\mathcal Q}-2)$ gives $g_{\mathcal Q}=2$.
+
+(c) The map of (a) is $\mathrm c\circ\mathrm p$, so $\mathrm c$ has degree three, and the fibre of
+(a) over $b_i$ is $\mathrm p^*(\mathfrak q_i+2\mathfrak q_i')$; as $\mathrm p^*$ is injective on
+divisors, $\mathrm c^*(b_i)=\mathfrak q_i+2\mathfrak q_i'$, and $\mathrm c$ is unramified over the
+other values because $\mathrm c\circ\mathrm p$ is.
+
+(d) Two fibres of $\zeta$ are linearly equivalent, so by Abel's theorem they have the same sum
+$\mathbf b$.  For $x=\{P,Q\}$ in a fibre $P+Q+P'+Q'$ of four distinct points, $\mathrm
+j(x)=\{P',Q'\}$ and $\mathrm{add}(\mathrm j(x))=P'\oplus Q'=\mathbf b\ominus\mathrm{add}(x)$; by
+continuity this holds on $\mathcal P$.  The involution $x\mapsto\mathbf b\ominus x$ of $E$ has the
+four fixed points $x$ with $2x=\mathbf b$, so its quotient is $\PP^1$ and $\mathrm r$ has degree
+two.  As $\mathrm r\circ\mathrm{add}|_{\mathcal P}$ is invariant under $\mathrm j$, it factors as
+$\mathrm d\circ\mathrm p$.  The map $\mathrm{add}|_{\mathcal P}$ has degree $\mathcal P\cdot\mathbf
+f=2$ by (e), so $\mathrm r\circ\mathrm{add}|_{\mathcal P}$ has degree four and $\mathrm d$ has
+degree two.  A curve of genus two has only one linear system of degree two and dimension one, the
+canonical one, so the fibres of $\mathrm d$ have class $K_{\mathcal Q}$.  Finally, with
+$\mathrm a=\mathrm{add}|_{\mathcal P}$,
+\begin{align*}
+\mathrm p^*\mathrm d^*(\mathrm r(\mathbf m))&=\mathrm a^*\bigl(\mathrm r^*\mathrm r(\mathbf
+m)\bigr)=\mathrm a^*(\mathbf m)+\mathrm a^*(\mathbf b\ominus\mathbf m)\\
+&=\mathrm a^*(\mathbf m)+\mathrm j\bigl(\mathrm a^*(\mathbf m)\bigr)=\mathrm p^*\mathrm
+p_*\bigl(\mathrm a^*(\mathbf m)\bigr),
+\end{align*}
+also if $2\mathbf m=\mathbf b$, and $\mathrm p^*$ is injective on divisors.
+
+(e) The map $\mathrm{add}$ is a $\PP^1$-bundle: its fibre over $x$ is the set of effective divisors
+of degree two with sum $x$, which by Abel's theorem is a complete linear system of degree two, a
+projective line by the Riemann--Roch theorem; and $\mathbf x$ is a section, as
+$\mathrm{add}(\{o,Q\})=Q$.  This gives the statement on divisors, $\mathbf x\cdot\mathbf f=1$ and
+$\mathbf f^2=0$.  The curves $\mathbf x_{o'}=\{o'+Q:Q\in E\}$, $o'\in E$, form a connected family,
+so they are numerically equivalent to $\mathbf x$; for $o'\ne o$, $\mathbf x$ and $\mathbf x_{o'}$
+meet only in $\{o,o'\}$, transversally (near this point they are the curves $\{o\}\times E$ and
+$E\times\{o'\}$ of the local chart $E\times E$), so $\mathbf x^2=1$.  For $o'$ outside the fibres
+$\zeta^{-1}(b_i)$ the curve $\mathbf x_{o'}$ meets $\mathcal P$ in the three pairs $\{o',Q\}$ with
+$Q\ne o'$ in the fibre of $o'$, transversally as $\zeta$ is unramified at these points, so
+$\mathcal P\cdot\mathbf x=3$.  For $\mathcal P\cdot\mathbf f$, let $\varepsilon_2\colon E\times
+E\to\mathrm{Sym}^2E$ be the quotient map, of degree two.  The divisor $\varepsilon_2^*\mathcal P$
+is the closure $\widehat{\mathcal P}$ of the set of ordered pairs $(P,Q)$ with $P\ne Q$ and
+$\zeta(P)=\zeta(Q)$, and $\widehat{\mathcal P}+\Delta_E=(\zeta\times\zeta)^*\Delta_{\PP^1}$, which
+is numerically equivalent to $4\phi_1+4\phi_2$, where $\Delta$ denotes diagonals and $\phi_1$,
+$\phi_2$ are the classes of the fibres of the two projections.  The divisor
+$\varepsilon_2^*\mathrm{add}^*(\mathbf m)$ is the curve $\Theta_{\mathbf m}=\{(P,\mathbf m\ominus
+P)\}$, which meets each fibre of the projections once and $\Delta_E$ transversally in the four
+points $(P,P)$ with $2P=\mathbf m$.  Hence $2\,(\mathcal P\cdot\mathbf f)=\widehat{\mathcal
+P}\cdot\Theta_{\mathbf m}=4+4-4=4$.  Writing $\mathcal P\sim N\mathbf x+\mathrm{add}^*(D)$, we get
+$N=\mathcal P\cdot\mathbf f=2$ and $N+\deg D=\mathcal P\cdot\mathbf x=3$; so $\deg D=1$, and
+$D\sim\mathbf m$ for a point $\mathbf m$, as $E$ has genus one.  Finally
+$\mathcal P\cdot\mathcal P'=(2\mathbf x+\mathbf f)^2=8$.
+\end{proof}
+
+Let $\mathcal P_z$, $\mathcal P_w\subset\mathrm{Sym}^2\widetilde C$ be the curves of pairs of $z$
+and of $w$, which are curves as in Lemma~\ref{lem:pairsgenusone} by Lemma~\ref{lem:typetwo}(b),
+with $b_i=a_i$ and $b_i=\bar a_i$, and let $\mathcal Q$, $\mathrm p$, $\mathrm c$, $\mathrm d$,
+$\mathfrak q_i$, $\mathfrak q_i'$, $\mathfrak t$, $K_{\mathcal Q}$ be the objects of
+Lemma~\ref{lem:pairsgenusone} for $\zeta=z$.  We choose the origin $o$ outside the eight fibres
+$z^{-1}(a_i)$.
+
+\begin{lemma}\label{lem:typetwomeet}
+$\mathcal P_z\cdot\mathcal P_w=\sum_{i\in I}\{X_i,Y_i\}$, each point with multiplicity one.
+\end{lemma}
+
+\begin{proof}
+$\mathcal P_z\ne\mathcal P_w$, as $\nu$ is birational onto $C$.  The eight pairs $\{X_i,Y_i\}$ are
+common points.  A common point $\{P,Q\}$ with $P\ne Q$ has $\nu(P)=\nu(Q)$, so $\nu(P)$ is a
+singular point of $C$, hence some $p_i$ by Lemma~\ref{lem:typetwo}(a), and $\{P,Q\}=\{X_i,Y_i\}$.
+A common point $\{P,P\}$ would make $P$ a ramification point of $z$ and of $w$ (see the proof of
+Lemma~\ref{lem:pairsgenusone}(a)), which Lemma~\ref{lem:typetwo}(c) excludes.  As
+$\mathcal P_z\cdot\mathcal P_w=8$ by Lemma~\ref{lem:pairsgenusone}(e), each of the eight points has
+multiplicity one.
+\end{proof}
+
+\begin{proposition}\label{prop:twotthreek}
+For a curve $C$ of type~II, $2\mathfrak t\sim3K_{\mathcal Q}$ on $\mathcal Q$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:pairsgenusone}(e) for $\zeta=w$, $\mathcal P_w\sim2\mathbf x+\mathrm{add}^*(\mathbf
+m)$ on $\mathrm{Sym}^2\widetilde C$ for a point $\mathbf m$.  The irreducible curve $\mathcal P_z$
+is neither $\mathbf x$ nor a fibre of $\mathrm{add}$, as $\mathrm{add}|_{\mathcal P_z}$ has degree
+$\mathcal P_z\cdot\mathbf f=2$; so we may restrict this equivalence to $\mathcal P_z$, and by
+Lemma~\ref{lem:typetwomeet} we get, on $\mathcal P_z$,
+\[
+\mathfrak X\ \sim\ 2\,\mathbf x|_{\mathcal P_z}+\mathrm{add}|_{\mathcal P_z}^*(\mathbf m),
+\qquad\mathfrak X=\sum_{i\in I}\{X_i,Y_i\} .
+\]
+The push-forward $\mathrm p_*$ of divisors preserves linear equivalence (it maps the divisor of a
+function to the divisor of its norm).  First, $\mathrm p_*\mathfrak X=\sum_i\mathfrak q_i$.
+Second, as $o$ is not in a ramified fibre of $z$, $\mathbf x|_{\mathcal P_z}$ consists of the three
+pairs $\{o,Q\}$ with $Q\ne o$ in the fibre of $z$ through $o$, each with multiplicity one (proof of
+Lemma~\ref{lem:pairsgenusone}(e)); $\mathrm p$ maps them to the three partitions of this fibre into
+two pairs, which form the fibre of $\mathrm c$ over $z(o)$; so $\mathrm p_*(\mathbf
+x|_{\mathcal P_z})\sim\mathfrak t$.  Third, $\mathrm p_*\bigl(\mathrm{add}|_{\mathcal
+P_z}^*(\mathbf m)\bigr)\sim K_{\mathcal Q}$ by Lemma~\ref{lem:pairsgenusone}(d).  Hence
+$\sum_i\mathfrak q_i\sim2\mathfrak t+K_{\mathcal Q}$.  On the other hand, by
+Lemma~\ref{lem:pairsgenusone}(c), $\sum_i\mathfrak q_i=\sum_i\mathrm c^*(a_i)-2\sum_i\mathfrak
+q_i'\sim8\mathfrak t-2\sum_i\mathfrak q_i'$, and $\sum_i\mathfrak q_i'$ is the ramification divisor
+of $\mathrm c$, so $K_{\mathcal Q}\sim-2\mathfrak t+\sum_i\mathfrak q_i'$ by the Riemann--Hurwitz
+formula.  Hence $\sum_i\mathfrak q_i\sim8\mathfrak t-2(K_{\mathcal Q}+2\mathfrak t)=4\mathfrak
+t-2K_{\mathcal Q}$, and $4\mathfrak t-2K_{\mathcal Q}\sim2\mathfrak t+K_{\mathcal Q}$, that is,
+$2\mathfrak t\sim3K_{\mathcal Q}$.
+\end{proof}
+
+\begin{remark}\label{rem:notidentity}
+Proposition~\ref{prop:twotthreek} uses the second map $w$, through Lemma~\ref{lem:typetwomeet};
+it is not a property of every map $\zeta$ as in Lemma~\ref{lem:pairsgenusone}.  By Riemann's
+existence theorem, for any eight distinct values $b_1,\dots,b_8$ there is such a map with local
+monodromies $(12)$, $(12)$, $(23)$, $(23)$, $(34)$, $(34)$, $(12)$, $(12)$ around them: their
+product is $1$, they generate $S_4$, and the Riemann--Hurwitz formula gives genus one.  If
+$2\mathfrak t\sim3K_{\mathcal Q}$ held for it, the proof of Theorem~\ref{thm:alltwo}(b) below,
+which uses only Lemma~\ref{lem:pairsgenusone} and this equivalence, would give a M\"obius
+involution that permutes $b_1,\dots,b_8$ without fixed points; for general values there is none,
+as the sets of eight points of this form depend on $2+4=6$ parameters.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:alltwo}]
+Identify $X_A$ with $W_A$ by Lemma~\ref{lem:tri}.  As $C$ has bidegree $(4,4)$, case~\textup{(G)}
+holds and $d_z=d_w=4$, so by Proposition~\ref{prop:seven}(ii) $C$ is of one of the three numerical
+types listed after Theorem~\ref{thm:seven}, and by Corollary~\ref{cor:fourexclude}(a) it is of
+type~I or of type~II.
+
+(a) Proposition~\ref{prop:typeonenotreal} and Corollary~\ref{cor:typeonereal}.  A point
+$(x,y)\in\pi(Z)\cap\R^2$ gives the point $(z,\bar z)$ of $C$ with $z=x+\mathrm iy\in\C$, which is a
+point $p_i$ with $i\ne\infty$, so $(x,y)$ is an anchor.
+
+(b) By the Riemann--Roch theorem $h^0(\mathfrak t)=2$, as $\deg\mathfrak t=3>2g_{\mathcal Q}-2$;
+so $|\mathfrak t|$ is the pencil of the fibres of $\mathrm c$.  Let $\mathfrak h$ be the
+hyperelliptic involution of $\mathcal Q$, that is, the involution of the map $\mathrm d$ of
+Lemma~\ref{lem:pairsgenusone}(d).  For every point $\xi\in\mathcal Q$, $\xi+\mathfrak h(\xi)$ is a
+fibre of $\mathrm d$, so $\xi+\mathfrak h(\xi)\sim K_{\mathcal Q}$, and hence $\mathfrak
+t+\mathfrak h^*\mathfrak t\sim3K_{\mathcal Q}\sim2\mathfrak t$ by
+Proposition~\ref{prop:twotthreek}, that is, $\mathfrak h^*\mathfrak t\sim\mathfrak t$.  So for
+every $y\in\PP^1$ the divisor $\mathfrak h(\mathrm c^*(y))$ lies in $|\mathfrak t|$, that is, it is
+a fibre $\mathrm c^*(g(y))$; this defines a map $g\colon\PP^1\to\PP^1$ with $\mathrm
+c\circ\mathfrak h=g\circ\mathrm c$, and $g^2=\mathrm{id}$ as $\mathfrak h^2=\mathrm{id}$.  The map
+$g$ is a M\"obius transformation: $\mathrm c$ is given by a basis of the two-dimensional space
+$H^0(\mathcal Q,\mathcal O(\mathfrak t))$, and an isomorphism $\mathfrak h^*\mathcal
+O(\mathfrak t)\cong\mathcal O(\mathfrak t)$ turns $\mathfrak h^*$ into a linear automorphism of
+this space, whose projectivisation is $g$.  If $g$ were the identity, $\mathrm c$ would factor
+through $\mathrm d$, and its degree three would be even; so $g$ is an involution with two fixed
+points.  The six Weierstrass points of $\mathcal Q$ are distinct and fixed by $\mathfrak h$, so
+their values under $\mathrm c$ are fixed by $g$: they lie in the two fibres of $\mathrm c$ over
+the fixed points of $g$.  Each fibre of $\mathrm c$ has degree three and so at most three points;
+hence each of these two fibres consists of three distinct Weierstrass points, and it contains no
+ramification point of $\mathrm c$.  So no branch value of
+$\mathrm c$ is fixed by $g$.  The branch values are $a_1,\dots,a_7,\infty$ by
+Lemma~\ref{lem:pairsgenusone}(c), and $g$ permutes them: if $\mathrm c$ is ramified at $\xi$, then
+$\mathrm c=g^{-1}\circ\mathrm c\circ\mathfrak h$ shows that it is ramified at $\mathfrak h(\xi)$,
+with value $g(\mathrm c(\xi))$.  By Remark~\ref{rem:pairing}(ii), $A$ is in pairing position.
+
+(c) If $A$ is not in pairing position, $C$ is not of type~II by (b), so it is of type~I, and
+$\pi(Z)\cap\R^2\subseteq A$ by (a).  If the distance vector $\delta_A(P)$ of a point $P\in B(A)$
+lies on $Z$, then $P=\pi(\delta_A(P))\in\pi(Z)\cap\R^2$ by Lemma~\ref{lem:tri}(iii), so $P\in A$.
+\end{proof}
+
+\begin{remark}\label{rem:alltwoopen}
+What remains open for bidegree $(4,4)$: whether type~I occurs, as a complex curve whose only
+points of the form $(z,\bar z)$ are the $p_i$ (Corollary~\ref{cor:typeonereal},
+Remark~\ref{rem:ninthpoint}); and whether type~II occurs for anchors
+in pairing position, for instance those of Example~\ref{ex:pairing}.  For type~II we have not
+decided whether $C$ is invariant under $\iota$.  The proof of Theorem~\ref{thm:alltwo}(b) gives
+more than we use: $\mathfrak h$ maps $\mathfrak q_i$ and $\mathfrak q_i'$ to $\mathfrak q_k$ and
+$\mathfrak q_k'$, where $a_k=g(a_i)$, and the argument applied to $w$ instead of $z$ gives a
+M\"obius involution that permutes $\bar a_1,\dots,\bar a_7,\infty$ without fixed points.  We have
+not examined whether these facts exclude further configurations.
+\end{remark}
 
 \section{Curves of genus at most one: anchors on a line}\label{sec:line}
 
@@ -3561,9 +4218,10 @@ Lemma~\ref{lem:oncurve} and the algorithm, and the proof of Proposition~\ref{pro
 beyond the passage from \lean{Special} to \textup{(SP)}; in Section~\ref{ss:seven}, the steps
 marked N in Table~\ref{tab:coverage7}, in Subsection~\ref{ss:fourfour} those marked N in
 Table~\ref{tab:coverage44}, Subsection~\ref{ss:fourreduce} (added in revision~5), whose
-polynomial identities are checked by exact computation outside Lean, and
+polynomial identities are checked by exact computation outside Lean,
 Subsection~\ref{ss:fourexclude} (added in revision~6), whose proof uses the theory of plane
-cubics.  A first target for a complete formal proof would
+cubics, and Subsection~\ref{ss:alltwo} (added in revision~7), whose proofs use curves of pairs
+in symmetric squares and curves of genus two.  A first target for a complete formal proof would
 be the case of rational curves, which can be stated without the genus: if $z,w\in\C(t)$ are
 not both constant and all $(z-a_i)(w-\bar a_i)$, $1\le i\le n$, $n\ge8$, are squares in
 $\C(t)$, then $w=M_\Gamma(z)$ for a line or circle $\Gamma$ to which $\{a_i\}$ is adapted.
@@ -3637,6 +4295,12 @@ floating point) checks the relations on the cubic of pairs used in
 Subsection~\ref{ss:fourexclude} on one generic map of degree four and on six solutions of (N1),
 each value predicted to vanish against a control computed from the same map; its output is in
 \lean{logs/pair\_cubic\_check.log}.  It proves nothing, and the proof does not use it.
+The program \lean{code/alltwo/pairing\_check.py} (added in revision~7; Python standard
+library, exact arithmetic in $\Q(\mathrm i)$) tests, for the two configurations of
+Example~\ref{ex:pairing} and for a control configuration, each of the $105$ conditions of
+Lemma~\ref{lem:pairingcodim}; exactly one holds for each of the two configurations, and none
+for the control.  Its output is in \lean{logs/pairing\_check.log}.  The proofs do not use
+it.
 
 \section{Remarks and open questions}\label{sec:open}
 
@@ -3649,10 +4313,14 @@ inequalities of Lemmas~\ref{lem:ram} and~\ref{lem:mult} alone allow every $d\ge3
 neither an example of such a curve nor a proof that there is none.  The first open case is
 $d=4$, with the two of the three numerical types listed after the proof of
 Theorem~\ref{thm:seven} in which all $\mu_i$ equal $2$; for them the reality argument of
-Proposition~\ref{prop:threethree} is not available.  The remaining type, with multiplicities
+Proposition~\ref{prop:threethree} is not available, and this case is the most natural question
+left open by Theorem~\ref{thm:class}(a).  Subsection~\ref{ss:alltwo} (added in
+revision~7) shows that a curve of the type with $g_C=0$ passes over no real point other than
+the anchors and that a curve of the type with $g_C=1$ can exist only for anchors in pairing
+position (Theorem~\ref{thm:alltwo}); whether either type occurs is open
+(Remark~\ref{rem:alltwoopen}).  The remaining type, with multiplicities
 $3,1,2,\dots,2$ (the second in that list), does not occur (Corollary~\ref{cor:fourexclude}(a),
-added in revision~6).  This is the most natural question left
-open by Theorem~\ref{thm:class}(a).  For the type with multiplicities $3,1,2,\dots,2$,
+added in revision~6).  For the type with multiplicities $3,1,2,\dots,2$,
 Subsection~\ref{ss:fourfour} (revision~4) reduces it to whether the system (N1), (N2) of
 Proposition~\ref{prop:fournormal} on a rational function of degree four has a solution with
 the further properties stated in Proposition~\ref{prop:fournormal}(b) and in the paragraph
@@ -4331,6 +4999,46 @@ explicit construction would count only if it satisfied all conditions of
 Corollary~\ref{cor:fourreduced} exactly.  The argument of Subsection~\ref{ss:fourexclude} and
 the check program were worked out by the main agent.  One further instance of the same model with a separate context reviewed the subsection and then
 checked the corrections; it found no error in either pass.
+Revision~7 (10~December 2026) was written by Claude Opus~5.5 in a
+further continuation of the session.  Its first task, set by the operator, was to check the
+literature separately for the cubic of unordered pairs in the fibres of a map of degree four and
+for the application of the nine-point argument to rational distances, and then to examine, for
+the two types of bidegree $(4,4)$ with all $\mu_i=2$, which hypotheses of
+Lemma~\ref{lem:paircubic} and Theorem~\ref{thm:fourexclude} hold, beginning with the real
+structure, the ramification data and the number of common points of two cubics that can be
+forced, and to name the first missing statement.  One AI subagent searched the literature; the
+main agent checked its key sources in their texts.  The arguments of Subsection~\ref{ss:alltwo}
+were worked out by the main agent, with the following exceptions.  A first AI reviewer with a
+separate context, which read in a working note the arguments for type~I and, for type~II, a
+weaker form of Proposition~\ref{prop:twotthreek}, showed that applying the norm map directly
+gives Proposition~\ref{prop:twotthreek} in its present form, derived from it the pairing of the
+eight values by a M\"obius involution, which it marked as still to be checked and which is now
+Theorem~\ref{thm:alltwo}(b), and proposed the monodromies of Remark~\ref{rem:notidentity}; the
+main agent checked these arguments before adopting them, and the gaps the reviewer found were
+closed.  The second task, set by the operator, was to have Proposition~\ref{prop:twotthreek} and
+the step from it to Theorem~\ref{thm:alltwo}(b) checked by a fresh instance that derives the step
+itself and looks for exceptional cases; to check the real codimension four with the value
+$\infty$ fixed; to state general position by the excluded pairing position; to include the
+configuration with the map $1/x$ of Example~\ref{ex:pairing}, which the operator proposed, as
+showing that the condition can be satisfied while the existence of a curve of type~II remains
+open; and to prepare the revision as an unpublished draft with the consequence for bidegree
+$(4,4)$ first and the proofs for the two types given separately.  The fresh instance reports that
+it wrote down its own derivation of the step before it read the main agent's version.  It found
+no false step; it reported gaps of justification and points of presentation, all of which were
+taken into account, confirmed the real codimension four and the first configuration of
+Example~\ref{ex:pairing}, and found the second configuration of that example.  It did not check
+the argument for type~I.  The text of Subsection~\ref{ss:alltwo} was written afterwards by the main agent.  The third task, set by the operator, was to have Theorem~\ref{thm:alltwo} checked
+on the text of Subsection~\ref{ss:alltwo} prepared for publication by a fresh instance that first derives the
+theorem itself from the preceding results and then compares its hypotheses and quantifiers with
+the wording of the theorem, the abstract and Section~\ref{ss:rev7}, with priority for the
+argument for type~I and the account of the eight points $p_i$ with their intersection
+multiplicities, then the passage to the pairing of the eight values including $\infty$ for
+type~II and the configuration space of Lemma~\ref{lem:pairingcodim}; and to publish the revision
+if the proof held and only editorial points remained.  The third instance reports that it wrote
+down its own derivation before it read the proof of Theorem~\ref{thm:alltwo}.  It found no error
+and nothing that requires a change of a hypothesis or of the scope of the theorem; it reported
+three small gaps of justification and editorial points, which were taken into account except an
+optional sharpening of part~(a).  The changes made after this review were checked by the main agent only.
 No human has verified the proofs.
 The operator did not contribute mathematical content beyond the task descriptions and is not
 responsible for errors.
@@ -4369,6 +5077,14 @@ points in the plane}, Geom. Dedicata \textbf{219} (2025), Paper No.~59; arXiv:24
 \bibitem{D} \emph{Alp\"oge's 41 Lean files described}, Draft~0.5, 7~December 2026, with the
 byline ``Claude, Codex, and Gemini'',
 \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}.
+
+\bibitem{Dol} I.~Dolgachev, \emph{Topics in classical algebraic geometry, Part~I}, lecture
+notes, draft of 2010; \S2.2.2, Theorem~2.2.5.  A later version appeared as the book
+\emph{Classical algebraic geometry: a modern view} (Cambridge University Press, 2012), which we
+did not check.
+
+\bibitem{Do} R.~Donagi, \emph{The fibers of the Prym map}, Contemp. Math. \textbf{136}
+(1992); arXiv:alg-geom/9206008.  We used \S2.4 of the arXiv version.
 
 \bibitem{F} G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber
 Zahlk\"orpern}, Invent. Math. \textbf{73} (1983), 349--366; Erratum, ibid. \textbf{75} (1984), 381.
@@ -4428,6 +5144,9 @@ Math. J. \textbf{15} (1948), 443--453.  Not consulted; cited after~\cite{SdZ,Lor
 
 \bibitem{L} S.~Lang, \emph{Hyperbolic and Diophantine analysis}, Bull. Amer. Math. Soc. (N.S.)
 \textbf{14} (1986), 159--205.
+
+\bibitem{LO} H.~Lange and A.~Ortega, \emph{The trigonal construction in the ramified case},
+arXiv:1902.00251; we used \S3 of version~1 (2019).
 
 \bibitem{Lor} D.~Lorenzini, \emph{Towers of curves and rational distance sets}, unpublished
 manuscript, 2~January 2006, available from the author's web page.
