@@ -4,21 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math Experiments</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem; font-family: system-ui, sans-serif; line-height: 1.55; }
+h1 { margin-bottom: .5rem; }
+h2 { margin-top: 2rem; }
+a { text-underline-offset: .16em; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: .8rem .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+thead th { font-size: .85rem; }
+tbody th, td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+tbody th { font-weight: normal; }
+td:nth-child(2) { width: 40%; }
+.note { font-size: .9rem; }
+@media (max-width: 600px) { body { margin: 1.25rem auto; padding: 0 .8rem; } }
+</style>
 </head>
 <body>
 <h1>Math Experiments</h1>
 <p>Experiments in mathematical research using AI. Results are published with their proofs, source code and verification status. They have not been independently reviewed by human experts.</p>
 <h2>Experiments</h2>
-<ol>
-<li><a href="experiments/001/index.html">The Maximum Manhattan Length of Hamiltonian Paths in Multidimensional Grids</a> (formally verified; new in dimension four and higher, rediscovery of prior work in dimension three; not independently reviewed)</li>
-<li><a href="experiments/002/index.html">Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes</a> (new result, formally verified in part, not independently reviewed)</li>
-<li><a href="experiments/003/index.html">Minimum Net-Saturated Graphs on Eight and Ten Vertices</a> (author-confirmed independent replication; no claim of mathematical novelty)</li>
-<li><a href="experiments/004/index.html">Two Groups of Order 288 with Isomorphic Power-Map Digraphs but No Simultaneous Power-Preserving Bijection</a> (new results, formally verified in part, minimality computer-assisted; the question itself had been answered earlier with another example; not independently reviewed)</li>
-<li><a href="experiments/005/index.html">Five Sages in a Row with Three Symbols</a> (unresolved, negative computational evidence)</li>
-<li><a href="experiments/006/index.html">Independent Domination versus Minimum Maximal Matching in Cubic Graphs</a> (rediscovery of prior art; reduction unresolved)</li>
-<li><a href="experiments/007/index.html">A Conditional Height Bound for Preimages of (x, y) &#8614; x<sup>n</sup> + 3y<sup>n</sup></a> (conditional on two unproved announced statements; formally verified relative to them; novelty low; not independently reviewed)</li>
-<li><a href="experiments/008/index.html">Rational Distances Between Two Planar Point Sets</a> (sharpening of a known theorem, with unconditional and conditional consequences; partial result for seven anchors, in which one further type of curve is excluded; parts of the proofs formally verified; not independently reviewed)</li>
-</ol>
+<div class="table-wrap" role="region" aria-label="Experiment overview" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col">No.</th><th scope="col">Experiment</th><th scope="col">Research status</th><th scope="col">CertXiv preprint</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">001</th>
+<td><a href="experiments/001/index.html">The Maximum Manhattan Length of Hamiltonian Paths in Multidimensional Grids</a></td>
+<td>Formally verified; new in dimension four and higher, rediscovery of prior work in dimension three; not independently reviewed</td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00055/the-maximum-manhattan-length-of-hamiltonian-paths-in-multidimensional-grids">2612.00055</a></td>
+</tr>
+<tr>
+<th scope="row">002</th>
+<td><a href="experiments/002/index.html">Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes</a></td>
+<td>New result, formally verified in part, not independently reviewed</td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00057/infinitely-many-squarefree-volumes-with-nonunique-minimum-surface-integral-boxes">2612.00057</a></td>
+</tr>
+<tr>
+<th scope="row">003</th>
+<td><a href="experiments/003/index.html">Minimum Net-Saturated Graphs on Eight and Ten Vertices</a></td>
+<td>Author-confirmed independent replication; no claim of mathematical novelty</td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<th scope="row">004</th>
+<td><a href="experiments/004/index.html">Two Groups of Order 288 with Isomorphic Power-Map Digraphs but No Simultaneous Power-Preserving Bijection</a></td>
+<td>New results, formally verified in part, minimality computer-assisted; the question itself had been answered earlier with another example; not independently reviewed</td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00056/two-groups-of-order-288-with-isomorphic-power-map-digraphs-but-no-simultaneous">2612.00056</a></td>
+</tr>
+<tr>
+<th scope="row">005</th>
+<td><a href="experiments/005/index.html">Five Sages in a Row with Three Symbols</a></td>
+<td>Unresolved, negative computational evidence</td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<th scope="row">006</th>
+<td><a href="experiments/006/index.html">Independent Domination versus Minimum Maximal Matching in Cubic Graphs</a></td>
+<td>Rediscovery of prior art; reduction unresolved</td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<th scope="row">007</th>
+<td><a href="experiments/007/index.html">A Conditional Height Bound for Preimages of (x, y) &#8614; x<sup>n</sup> + 3y<sup>n</sup></a></td>
+<td>Conditional on two unproved announced statements; formally verified relative to them; novelty low; not independently reviewed</td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00058/a-conditional-height-bound-for-preimages-of-x-y-x-n-3y-n">2612.00058</a></td>
+</tr>
+<tr>
+<th scope="row">008</th>
+<td><a href="experiments/008/index.html">Rational Distances Between Two Planar Point Sets</a></td>
+<td>Sharpening of a known theorem, with unconditional and conditional consequences; partial result for seven anchors, in which one further type of curve is excluded; parts of the proofs formally verified; not independently reviewed</td>
+<td>&mdash;</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Publications and verification</h2>
+<p class="note">A dash indicates that no associated CertXiv preprint is listed here. Preprint publication, computational verification, formal verification, author confirmation of replication, and independent peer review are distinct. See the individual experiments for exact hypotheses, verification scope, novelty assessments, and limitations.</p>
 <p>Source: <a href="https://github.com/andebians/math-experiments">github.com/andebians/math-experiments</a></p>
 </body>
 </html>
