@@ -19,7 +19,7 @@ Each numbered directory contains the experiment's research note, verification st
 | [005](experiments/005/) | Five Sages in a Row with Three Symbols | Unresolved; negative computational evidence | — |
 | [006](experiments/006/) | Independent Domination versus Minimum Maximal Matching in Cubic Graphs | Rediscovery of prior art; reduction unresolved | — |
 | [007](experiments/007/) | A Conditional Height Bound for Preimages of (x, y) → xⁿ + 3yⁿ | Formally verified relative to two unproved announced statements; low novelty | [certxiv:2612.00058](https://certxiv.org/abs/certxiv:2612.00058/a-conditional-height-bound-for-preimages-of-x-y-x-n-3y-n) |
-| [008](experiments/008/) | Rational Distances Between Two Planar Point Sets | Sharpening of a known theorem; unconditional and conditional consequences; partial result for seven anchors; partly formally verified | — |
+| [008](experiments/008/) | Rational Distances Between Two Planar Point Sets | Sharpening of a known theorem; unconditional and conditional consequences; partial result for seven anchors; partly formally verified | [certxiv:2612.00060](https://certxiv.org/abs/certxiv:2612.00060/rational-distances-between-two-planar-point-sets) |
 
 ## Publications and verification
 
