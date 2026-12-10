@@ -1,0 +1,69 @@
+n=2: connected=1, rigid=1, tri=0, H=0, closure_tri=1, closure_tri_K23=1, closure_tri_G2=1, closure_tri_G2_K23=1
+n=3: connected=2, rigid=1, tri=1, H=1, closure_tri=1, closure_tri_K23=1, closure_tri_G2=1, closure_tri_G2_K23=1
+n=4: connected=6, rigid=2, tri=2, H=2, closure_tri=2, closure_tri_K23=2, closure_tri_G2=2, closure_tri_G2_K23=2
+n=5: connected=21, rigid=8, tri=6, H=6, closure_tri=6, closure_tri_K23=8, closure_tri_G2=7, closure_tri_G2_K23=8, rigid_not_closure_tri=2, rigid_not_closure_tri_with_K23=2
+n=6: connected=112, rigid=44, tri=27, H=30, closure_tri=30, closure_tri_K23=43, closure_tri_G2=40, closure_tri_G2_K23=44, rigid_not_closure_tri=14, rigid_not_closure_tri_with_K23=13, rigid_not_closure_tri_K23=1
+n=7: connected=853, rigid=392, tri=187, H=228, closure_tri=229, closure_tri_K23=362, closure_tri_G2=366, closure_tri_G2_K23=387, rigid_not_closure_tri=163, rigid_not_closure_tri_with_K23=150, rigid_unexplained_G2_K23=5, rigid_not_closure_tri_K23=30
+rigid graphs not explained by triangle gluing and without K23 subgraph: 14
+   EUZo 6 [(0, 2), (0, 3), (1, 3), (1, 4), (2, 4), (0, 5), (1, 5), (2, 5), (3, 5)]
+   F?o~_ 7 [(0, 4), (1, 4), (2, 5), (3, 5), (4, 5), (0, 6), (1, 6), (2, 6), (3, 6)]
+   FCrbo 7 [(0, 3), (0, 4), (1, 4), (0, 5), (1, 5), (2, 5), (1, 6), (2, 6), (3, 6), (4, 6)]
+   FCpvW 7 [(0, 3), (0, 4), (1, 4), (1, 5), (2, 5), (3, 5), (0, 6), (1, 6), (2, 6), (4, 6), (5, 6)]
+   FCY^_ 7 [(0, 3), (1, 4), (2, 4), (0, 5), (3, 5), (4, 5), (0, 6), (1, 6), (2, 6), (3, 6)]
+   FCvbo 7 [(0, 3), (0, 4), (1, 4), (3, 4), (0, 5), (1, 5), (2, 5), (1, 6), (2, 6), (3, 6), (4, 6)]
+   FCvdg 7 [(0, 3), (0, 4), (1, 4), (3, 4), (0, 5), (1, 5), (2, 5), (0, 6), (2, 6), (3, 6), (5, 6)]
+   FEhfo 7 [(0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5), (0, 6), (1, 6), (2, 6), (3, 6), (4, 6)]
+   FEjbo 7 [(0, 3), (1, 3), (0, 4), (2, 4), (0, 5), (1, 5), (2, 5), (1, 6), (2, 6), (3, 6), (4, 6)]
+   FEhuo 7 [(0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5), (3, 5), (0, 6), (1, 6), (3, 6), (4, 6)]
+   FEhto 7 [(0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5), (3, 5), (0, 6), (2, 6), (3, 6), (4, 6)]
+   FEhtg 7 [(0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5), (3, 5), (0, 6), (2, 6), (3, 6), (5, 6)]
+   FEnbo 7 [(0, 3), (1, 3), (0, 4), (2, 4), (3, 4), (0, 5), (1, 5), (2, 5), (1, 6), (2, 6), (3, 6), (4, 6)]
+   FQjRo 7 [(0, 2), (1, 3), (0, 4), (2, 4), (0, 5), (1, 5), (3, 5), (1, 6), (2, 6), (3, 6), (4, 6)]
+rigid graphs unexplained by triangle classes + rule G2 + K23 pieces: 5
+  U F?o~_ 7 9 noK23 [(0, 4), (1, 4), (2, 5), (3, 5), (4, 5), (0, 6), (1, 6), (2, 6), (3, 6)]
+  U FCrbo 7 10 noK23 [(0, 3), (0, 4), (1, 4), (0, 5), (1, 5), (2, 5), (1, 6), (2, 6), (3, 6), (4, 6)]
+  U FCY^_ 7 10 noK23 [(0, 3), (1, 4), (2, 4), (0, 5), (3, 5), (4, 5), (0, 6), (1, 6), (2, 6), (3, 6)]
+  U FEjbo 7 11 noK23 [(0, 3), (1, 3), (0, 4), (2, 4), (0, 5), (1, 5), (2, 5), (1, 6), (2, 6), (3, 6), (4, 6)]
+  U FQjRo 7 11 noK23 [(0, 2), (1, 3), (0, 4), (2, 4), (0, 5), (1, 5), (3, 5), (1, 6), (2, 6), (3, 6), (4, 6)]
+edge-minimal rigid graphs on 2 vertices: 1
+   |E|=1 A_ K23=False tri_connected=False [(0, 1)]
+edge-minimal rigid graphs on 3 vertices: 1
+   |E|=3 Bw K23=False tri_connected=True [(0, 1), (0, 2), (1, 2)]
+edge-minimal rigid graphs on 4 vertices: 1
+   |E|=5 C^ K23=False tri_connected=True [(0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]
+edge-minimal rigid graphs on 5 vertices: 2
+   |E|=6 DFw K23=True tri_connected=False [(0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4)]
+   |E|=7 DU{ K23=False tri_connected=True [(0, 2), (0, 3), (1, 3), (0, 4), (1, 4), (2, 4), (3, 4)]
+edge-minimal rigid graphs on 6 vertices: 7
+   |E|=8 E?~o K23=True tri_connected=False [(0, 4), (1, 4), (2, 4), (3, 4), (0, 5), (1, 5), (2, 5), (3, 5)]
+   |E|=8 ECzo K23=True tri_connected=False [(0, 3), (0, 4), (1, 4), (2, 4), (0, 5), (1, 5), (2, 5), (3, 5)]
+   |E|=8 EEz_ K23=True tri_connected=False [(0, 3), (1, 3), (0, 4), (1, 4), (2, 4), (0, 5), (1, 5), (2, 5)]
+   |E|=9 EEjw K23=False tri_connected=True [(0, 3), (1, 3), (0, 4), (2, 4), (0, 5), (1, 5), (2, 5), (3, 5), (4, 5)]
+   |E|=9 EElw K23=False tri_connected=True [(0, 3), (1, 3), (0, 4), (2, 4), (3, 4), (1, 5), (2, 5), (3, 5), (4, 5)]
+   |E|=9 EQzW K23=False tri_connected=True [(0, 2), (1, 3), (0, 4), (1, 4), (2, 4), (0, 5), (1, 5), (3, 5), (4, 5)]
+   |E|=9 EUZo K23=False tri_connected=False [(0, 2), (0, 3), (1, 3), (1, 4), (2, 4), (0, 5), (1, 5), (2, 5), (3, 5)]
+edge-minimal rigid graphs on 7 vertices: 24
+   |E|=9 F?o~_ K23=False tri_connected=False [(0, 4), (1, 4), (2, 5), (3, 5), (4, 5), (0, 6), (1, 6), (2, 6), (3, 6)]
+   |E|=10 F?B~o K23=True tri_connected=False [(0, 5), (1, 5), (2, 5), (3, 5), (4, 5), (0, 6), (1, 6), (2, 6), (3, 6), (4, 6)]
+   |E|=10 F?bvo K23=True tri_connected=False [(0, 4), (0, 5), (1, 5), (2, 5), (3, 5), (0, 6), (1, 6), (2, 6), (3, 6), (4, 6)]
+   |E|=10 F?qvo K23=True tri_connected=False [(0, 4), (1, 4), (0, 5), (2, 5), (3, 5), (0, 6), (1, 6), (2, 6), (3, 6), (4, 6)]
+   |E|=10 F?rv_ K23=True tri_connected=False [(0, 4), (1, 4), (0, 5), (1, 5), (2, 5), (3, 5), (0, 6), (1, 6), (2, 6), (3, 6)]
+   |E|=10 F?zPw K23=True tri_connected=False [(0, 4), (1, 4), (2, 4), (0, 5), (1, 5), (3, 5), (2, 6), (3, 6), (4, 6), (5, 6)]
+   |E|=10 F?zV_ K23=True tri_connected=False [(0, 4), (1, 4), (2, 4), (0, 5), (1, 5), (3, 5), (0, 6), (1, 6), (2, 6), (3, 6)]
+   |E|=10 FCRfo K23=True tri_connected=False [(0, 3), (1, 4), (0, 5), (1, 5), (2, 5), (0, 6), (1, 6), (2, 6), (3, 6), (4, 6)]
+   |E|=10 FCRvO K23=True tri_connected=False [(0, 3), (1, 4), (0, 5), (1, 5), (2, 5), (3, 5), (0, 6), (1, 6), (2, 6), (4, 6)]
+   |E|=10 FCY^G K23=True tri_connected=False [(0, 3), (1, 4), (2, 4), (0, 5), (3, 5), (4, 5), (0, 6), (1, 6), (2, 6), (5, 6)]
+   |E|=10 FCZf_ K23=True tri_connected=False [(0, 3), (1, 4), (2, 4), (0, 5), (1, 5), (2, 5), (0, 6), (1, 6), (2, 6), (3, 6)]
+   |E|=10 FCpv_ K23=True tri_connected=False [(0, 3), (0, 4), (1, 4), (1, 5), (2, 5), (3, 5), (0, 6), (1, 6), (2, 6), (3, 6)]
+   |E|=10 FCrf_ K23=True tri_connected=False [(0, 3), (0, 4), (1, 4), (0, 5), (1, 5), (2, 5), (0, 6), (1, 6), (2, 6), (3, 6)]
+   |E|=10 FCxv? K23=True tri_connected=False [(0, 3), (0, 4), (1, 4), (2, 4), (1, 5), (2, 5), (3, 5), (0, 6), (1, 6), (2, 6)]
+   |E|=11 FCZLw K23=False tri_connected=True [(0, 3), (1, 4), (2, 4), (0, 5), (1, 5), (4, 5), (0, 6), (2, 6), (3, 6), (4, 6), (5, 6)]
+   |E|=11 FCZVW K23=False tri_connected=True [(0, 3), (1, 4), (2, 4), (0, 5), (1, 5), (3, 5), (0, 6), (1, 6), (2, 6), (4, 6), (5, 6)]
+   |E|=11 FCpfw K23=False tri_connected=True [(0, 3), (0, 4), (1, 4), (1, 5), (2, 5), (0, 6), (1, 6), (2, 6), (3, 6), (4, 6), (5, 6)]
+   |E|=11 FCpvW K23=False tri_connected=False [(0, 3), (0, 4), (1, 4), (1, 5), (2, 5), (3, 5), (0, 6), (1, 6), (2, 6), (4, 6), (5, 6)]
+   |E|=11 FCvdg K23=False tri_connected=False [(0, 3), (0, 4), (1, 4), (3, 4), (0, 5), (1, 5), (2, 5), (0, 6), (2, 6), (3, 6), (5, 6)]
+   |E|=11 FEhfo K23=False tri_connected=False [(0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5), (0, 6), (1, 6), (2, 6), (3, 6), (4, 6)]
+   |E|=11 FEhtg K23=False tri_connected=False [(0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5), (3, 5), (0, 6), (2, 6), (3, 6), (5, 6)]
+   |E|=11 FEhto K23=False tri_connected=False [(0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5), (3, 5), (0, 6), (2, 6), (3, 6), (4, 6)]
+   |E|=11 FEhuo K23=False tri_connected=False [(0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5), (3, 5), (0, 6), (1, 6), (3, 6), (4, 6)]
+   |E|=11 FQjVG K23=False tri_connected=True [(0, 2), (1, 3), (0, 4), (2, 4), (0, 5), (1, 5), (3, 5), (0, 6), (1, 6), (2, 6), (5, 6)]

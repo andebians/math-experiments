@@ -1,0 +1,24 @@
+H?AFCp{ m 12 edge-minimal rigid: True | contains smaller list graphs: [] | degrees [2, 2, 2, 2, 2, 3, 3, 3, 5] | triangles 0 | 4-cycles 2 | girth 4
+   edges [(0, 5), (0, 6), (0, 7), (1, 6), (1, 8), (2, 6), (2, 8), (3, 7), (3, 8), (4, 7), (4, 8), (5, 8)]
+H?ABvI[ m 13 edge-minimal rigid: True | contains smaller list graphs: [] | degrees [2, 2, 2, 2, 3, 3, 4, 4, 4] | triangles 2 | 4-cycles 3 | girth 3
+   edges [(0, 5), (0, 7), (0, 8), (1, 6), (1, 7), (2, 6), (2, 7), (3, 6), (3, 8), (4, 6), (4, 8), (5, 7), (5, 8)]
+H?B@`zI m 12 edge-minimal rigid: True | contains smaller list graphs: [] | degrees [2, 2, 2, 2, 2, 3, 3, 4, 4] | triangles 0 | 4-cycles 2 | girth 4
+   edges [(0, 5), (0, 8), (1, 5), (1, 8), (2, 6), (2, 7), (3, 6), (3, 7), (4, 7), (4, 8), (5, 7), (6, 8)]
+H?BDeP{ m 13 edge-minimal rigid: False | contains smaller list graphs: ['H?AFCp{'] | degrees [2, 2, 2, 3, 3, 3, 3, 3, 5] | triangles 1 | 4-cycles 3 | girth 3
+   edges [(0, 5), (0, 6), (0, 7), (1, 5), (1, 7), (1, 8), (2, 6), (2, 8), (3, 6), (3, 8), (4, 7), (4, 8), (5, 8)]
+H?BD`zI m 13 edge-minimal rigid: False | contains smaller list graphs: ['H?B@`zI'] | degrees [2, 2, 2, 2, 3, 3, 4, 4, 4] | triangles 1 | 4-cycles 2 | girth 3
+   edges [(0, 5), (0, 6), (0, 8), (1, 5), (1, 8), (2, 6), (2, 7), (3, 6), (3, 7), (4, 7), (4, 8), (5, 7), (6, 8)]
+H?`FAq{ m 13 edge-minimal rigid: False | contains smaller list graphs: ['H?AFCp{'] | degrees [2, 2, 2, 3, 3, 3, 3, 3, 5] | triangles 1 | 4-cycles 2 | girth 3
+   edges [(0, 4), (0, 6), (0, 8), (1, 5), (1, 6), (1, 7), (2, 6), (2, 8), (3, 7), (3, 8), (4, 7), (4, 8), (5, 8)]
+H?`FBqs m 13 edge-minimal rigid: True | contains smaller list graphs: [] | degrees [2, 2, 2, 3, 3, 3, 3, 4, 4] | triangles 0 | 4-cycles 3 | girth 4
+   edges [(0, 4), (0, 6), (0, 8), (1, 5), (1, 6), (1, 7), (2, 6), (2, 7), (2, 8), (3, 7), (3, 8), (4, 7), (5, 8)]
+H?`DeH{ m 13 edge-minimal rigid: False | contains smaller list graphs: ['H?AFCp{'] | degrees [2, 2, 2, 3, 3, 3, 3, 3, 5] | triangles 2 | 4-cycles 2 | girth 3
+   edges [(0, 4), (0, 6), (0, 7), (1, 5), (1, 7), (1, 8), (2, 6), (2, 8), (3, 6), (3, 8), (4, 8), (5, 7), (5, 8)]
+H?bBF_] m 13 edge-minimal rigid: False | contains smaller list graphs: ['H?B@`zI'] | degrees [2, 2, 2, 3, 3, 3, 3, 4, 4] | triangles 0 | 4-cycles 4 | girth 4
+   edges [(0, 4), (0, 5), (0, 7), (1, 5), (1, 6), (1, 7), (2, 6), (2, 7), (3, 7), (3, 8), (4, 8), (5, 8), (6, 8)]
+H?b@f`M m 13 edge-minimal rigid: False | contains smaller list graphs: ['H?B@`zI'] | degrees [2, 2, 2, 3, 3, 3, 3, 4, 4] | triangles 1 | 4-cycles 3 | girth 3
+   edges [(0, 4), (0, 5), (0, 7), (1, 5), (1, 7), (1, 8), (2, 6), (2, 7), (3, 6), (3, 7), (4, 8), (5, 8), (6, 8)]
+H?aJCts m 13 edge-minimal rigid: False | contains smaller list graphs: ['H?B@`zI'] | degrees [2, 2, 2, 3, 3, 3, 3, 4, 4] | triangles 2 | 4-cycles 2 | girth 3
+   edges [(0, 4), (0, 5), (0, 7), (1, 6), (1, 8), (2, 6), (2, 8), (3, 7), (3, 8), (4, 5), (4, 7), (5, 8), (6, 7)]
+H?qbF_] m 14 edge-minimal rigid: False | contains smaller list graphs: ['H?B@`zI', 'H?bBF_]'] | degrees [2, 3, 3, 3, 3, 3, 3, 4, 4] | triangles 0 | 4-cycles 6 | girth 4
+   edges [(0, 4), (0, 5), (0, 7), (1, 4), (1, 6), (1, 7), (2, 5), (2, 6), (2, 7), (3, 7), (3, 8), (4, 8), (5, 8), (6, 8)]

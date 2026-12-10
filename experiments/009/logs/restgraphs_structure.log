@@ -1,0 +1,30 @@
+G?qreW: n=8 |E|=12 cycle rank=5 degrees=[2, 2, 3, 3, 3, 3, 4, 4] |Aut|=2
+   edges: [(0, 4), (1, 4), (0, 5), (2, 5), (3, 5), (1, 6), (2, 6), (3, 6), (0, 7), (1, 7), (4, 7), (5, 7)]
+   triangles: [[0, 4, 7], [0, 5, 7], [4, 1, 7]]
+   closure pieces (>=3 vertices): [[0, 1, 4, 5, 7]]
+   simple cycles: 21; lengths: {3: 3, 4: 3, 5: 3, 6: 6, 7: 6}; circumference 7, girth 3
+   4-cycles: [[0, 4, 1, 7], [0, 4, 7, 5], [5, 2, 6, 3]]
+GCR`sw: n=8 |E|=12 cycle rank=5 degrees=[2, 2, 3, 3, 3, 3, 4, 4] |Aut|=1
+   edges: [(0, 3), (1, 4), (0, 5), (1, 5), (2, 5), (2, 6), (3, 6), (4, 6), (0, 7), (3, 7), (4, 7), (5, 7)]
+   triangles: [[0, 3, 7], [0, 5, 7]]
+   closure pieces (>=3 vertices): [[0, 3, 5, 7]]
+   simple cycles: 23; lengths: {3: 2, 4: 3, 5: 6, 6: 7, 7: 4, 8: 1}; circumference 8, girth 3
+   4-cycles: [[0, 3, 7, 5], [3, 6, 4, 7], [5, 1, 4, 7]]
+GCpdjo: n=8 |E|=13 cycle rank=6 degrees=[3, 3, 3, 3, 3, 3, 4, 4] |Aut|=2
+   edges: [(0, 3), (0, 4), (1, 4), (1, 5), (2, 5), (0, 6), (2, 6), (3, 6), (5, 6), (1, 7), (2, 7), (3, 7), (4, 7)]
+   triangles: [[0, 3, 6], [4, 1, 7], [5, 2, 6]]
+   closure pieces (>=3 vertices): [[0, 3, 6], [1, 4, 7], [2, 5, 6]]
+   simple cycles: 42; lengths: {3: 3, 4: 3, 5: 9, 6: 12, 7: 10, 8: 5}; circumference 8, girth 3
+   4-cycles: [[0, 3, 7, 4], [3, 6, 2, 7], [7, 1, 5, 2]]
+GCZJdg: n=8 |E|=13 cycle rank=6 degrees=[3, 3, 3, 3, 3, 3, 4, 4] |Aut|=1
+   edges: [(0, 3), (1, 4), (2, 4), (0, 5), (1, 5), (4, 5), (1, 6), (2, 6), (3, 6), (0, 7), (2, 7), (3, 7), (5, 7)]
+   triangles: [[0, 3, 7], [0, 5, 7], [1, 4, 5]]
+   closure pieces (>=3 vertices): [[0, 3, 5, 7], [1, 4, 5]]
+   simple cycles: 42; lengths: {3: 3, 4: 4, 5: 7, 6: 12, 7: 11, 8: 5}; circumference 8, girth 3
+   4-cycles: [[0, 3, 7, 5], [3, 6, 2, 7], [5, 4, 2, 7], [6, 1, 4, 2]]
+GCXmdo: n=8 |E|=13 cycle rank=6 degrees=[3, 3, 3, 3, 3, 3, 4, 4] |Aut|=2
+   edges: [(0, 3), (1, 4), (2, 4), (1, 5), (2, 5), (4, 5), (0, 6), (1, 6), (3, 6), (0, 7), (2, 7), (3, 7), (4, 7)]
+   triangles: [[0, 3, 6], [0, 3, 7], [1, 4, 5], [4, 2, 5], [4, 2, 7]]
+   closure pieces (>=3 vertices): [[0, 3, 6, 7], [1, 2, 4, 5, 7]]
+   simple cycles: 37; lengths: {3: 5, 4: 3, 5: 3, 6: 8, 7: 12, 8: 6}; circumference 8, girth 3
+   4-cycles: [[0, 6, 3, 7], [7, 4, 5, 2], [1, 4, 2, 5]]

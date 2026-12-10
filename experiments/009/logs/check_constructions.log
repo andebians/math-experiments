@@ -1,0 +1,9 @@
+p=2 k=4: ordered nondegenerate solutions (u1=1): 12; not realised as cycle a1b1a2b2 of K23: 0
+p=2 k=5: ordered nondegenerate solutions (u1=1): 65; not realised by F7 with both gadgets alternating: 5; all of these have four equal entries: True
+    ['1', '1', '1', '1', '-4']
+    ['1', '1', '1', '-4', '1']
+    ['1', '1', '-4', '1', '1']
+    ['1', '-1/4', '-1/4', '-1/4', '-1/4']
+    ['1', '-4', '1', '1', '1']
+p=3 k=4: ordered nondegenerate solutions (u1=1): 4; not realised as cycle a1b1a2b2 of K23: 0
+p=3 k=5: ordered nondegenerate solutions (u1=1): 0; not realised by F7 with both gadgets alternating: 0; all of these have four equal entries: True

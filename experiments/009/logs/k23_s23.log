@@ -1,0 +1,5 @@
+box 2: w in U_S: 17 values, 3096 realisations; w not in U_S: 31 values, 1820 realisations; max |exponent| in non-unit case: 6 at w, s, w-s = ('10/9', '-6', '64/9')
+box 4: w in U_S: 21 values, 7124 realisations; w not in U_S: 100 values, 6290 realisations; max |exponent| in non-unit case: 9 at w, s, w-s = ('80/81', '-16/3', '512/81')
+box 6: w in U_S: 21 values, 7980 realisations; w not in U_S: 146 values, 9152 realisations; max |exponent| in non-unit case: 9 at w, s, w-s = ('728/729', '8/27', '512/729')
+box 8: w in U_S: 21 values, 7980 realisations; w not in U_S: 159 values, 9758 realisations; max |exponent| in non-unit case: 9 at w, s, w-s = ('728/729', '8/27', '512/729')
+box 10: w in U_S: 21 values, 7980 realisations; w not in U_S: 168 values, 10128 realisations; max |exponent| in non-unit case: 9 at w, s, w-s = ('513/512', '1/512', '1')

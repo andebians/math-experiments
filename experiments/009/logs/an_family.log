@@ -1,0 +1,5 @@
+A_3: 5 vertices, 6 edges, rigid: True, level 4, 0.0s
+A_4: 7 vertices, 9 edges, rigid: True, level 5, 0.0s
+A_5: 9 vertices, 12 edges, rigid: True, level 5, 0.0s
+A_6: 11 vertices, 15 edges, rigid: True, level 5, 0.1s
+A_7: 13 vertices, 18 edges, rigid: True, level 5, 0.5s

@@ -1,0 +1,5 @@
+solutions of u + v = 1 (from Prop. 5.1): 21
+literature-based: valid w: 189  normalised realisations: 18108
+box |e|<=10: valid w: 189  normalised realisations: 18108
+G?qreW: ordered classes 1360; realised 1182; failures on predicted hyperplanes 178; unexplained failures 0; primitive solutions hit by some ordering: 61/62
+GCR`sw: ordered classes 1360; realised 1165; failures on predicted hyperplanes 195; unexplained failures 0; primitive solutions hit by some ordering: 62/62

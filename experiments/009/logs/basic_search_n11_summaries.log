@@ -1,0 +1,14 @@
+summary: {'nonrigid': 1815, 'rigid': 1485, ('basic', '4'): 1, ('basic', '5'): 9, ('other', '4'): 37, ('other', '5'): 3, ('other', 'Z4'): 1122, ('other', 'Z5'): 313} time 59.9s
+summary: {'nonrigid': 1110, 'rigid': 875, ('basic', '5'): 1, ('other', '4'): 15, ('other', '5'): 2, ('other', 'Z4'): 689, ('other', 'Z5'): 168} time 25.4s
+summary: {'nonrigid': 1059, 'rigid': 1416, ('basic', '4'): 1, ('basic', '5'): 1, ('other', '4'): 50, ('other', '6'): 1, ('other', 'Z4'): 1115, ('other', 'Z5'): 248} time 51.6s
+summary: {'nonrigid': 1789, 'rigid': 1484, ('basic', '5'): 2, ('other', '4'): 57, ('other', '5'): 10, ('other', 'Z4'): 1049, ('other', 'Z5'): 366} time 70.9s
+summary: {'nonrigid': 1549, 'rigid': 1784, ('basic', '5'): 4, ('other', '4'): 59, ('other', '5'): 7, ('other', 'Z4'): 1331, ('other', 'Z5'): 383} time 71.0s
+summary: {'nonrigid': 1140, 'rigid': 1403, ('basic', '4'): 1, ('basic', '5'): 1, ('other', '4'): 42, ('other', '5'): 11, ('other', 'Z4'): 1094, ('other', 'Z5'): 254} time 55.7s
+summary: {'nonrigid': 651, 'rigid': 2013, ('basic', '4'): 1, ('basic', '5'): 1, ('other', '4'): 60, ('other', '5'): 6, ('other', 'Z4'): 1706, ('other', 'Z5'): 239} time 56.4s
+summary: {'nonrigid': 635, 'rigid': 761, ('other', '4'): 24, ('other', '5'): 2, ('other', '6'): 1, ('other', 'Z4'): 616, ('other', 'Z5'): 118} time 42.4s
+summary: {'nonrigid': 906, 'rigid': 912, ('basic', '4'): 1, ('other', '4'): 38, ('other', '5'): 12, ('other', 'Z4'): 617, ('other', 'Z5'): 244} time 46.7s
+summary: {'nonrigid': 2305, 'rigid': 2743, ('basic', '5'): 3, ('basic', '6'): 1, ('other', '4'): 74, ('other', '5'): 19, ('other', 'Z4'): 2177, ('other', 'Z5'): 469} time 96.6s
+summary: {'nonrigid': 1096, 'rigid': 972, ('basic', '5'): 1, ('basic', '6'): 2, ('other', '4'): 15, ('other', '5'): 6, ('other', 'Z4'): 728, ('other', 'Z5'): 220} time 37.7s
+summary: {'nonrigid': 1185, 'rigid': 809, ('basic', '5'): 4, ('other', '4'): 28, ('other', 'Z4'): 622, ('other', 'Z5'): 155} time 28.6s
+summary: {'nonrigid': 733, 'rigid': 1291, ('basic', '5'): 2, ('other', '4'): 53, ('other', '5'): 6, ('other', 'Z4'): 915, ('other', 'Z5'): 315} time 55.9s
+summary: {'nonrigid': 494, 'rigid': 1445, ('other', '4'): 23, ('other', '5'): 5, ('other', 'Z4'): 1234, ('other', 'Z5'): 183} time 37.4s

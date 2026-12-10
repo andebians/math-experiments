@@ -1,0 +1,2 @@
+structure: every edge difference is +-2^k * w_i with k in {-1,0,1}; pentagon a x2 y2 y3 x3 carries (w1..w5)
+R=12: 103050 non-degenerate integer vectors; family F fails on 30; failures == c*sigma(1,1,1,1,-4) with |4c| <= R: True (30 such vectors)

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphs with Finitely Many S-Unit Realisations: S-Prime Graphs and Effectivity (Working Notes)</title>
+</head>
+<body>
+<p><a href="../../index.html">Math Experiments</a></p>
+<h1>Graphs with Finitely Many S-Unit Realisations: S-Prime Graphs and Effectivity (Working Notes)</h1>
+<p>Experiment 009</p>
+<p><strong>The mathematical content was generated primarily by AI. It has not been independently reviewed by a human expert. Correctness and novelty claims remain provisional.</strong></p>
+<h2>Date</h2>
+<p>10 December 2026.</p>
+<h2>Original research question and reference</h2>
+<p>Let S be a finite set of primes and U<sub>S</sub> the group of S-units of &#8474;. A realisation of a finite connected graph G is an injective map x: V &#8594; &#8474; with x<sub>u</sub> &#8722; x<sub>v</sub> &#8712; U<sub>S</sub> for every edge uv; non-edges are unconstrained. Realisations are identified up to x &#8614; &#949;x + &#946; with &#949; &#8712; U<sub>S</sub>. Which graphs have only finitely many realisations for every S, and when can the realisations be computed effectively? Gy&#337;ry, Hajdu and Tijdeman treated the induced variant, in which non-edges must not be S-units: <a href="https://arxiv.org/abs/1408.5873">part I</a> (J. Combin. Theory Ser. A 127 (2014) 314&#8211;335) and <a href="https://doi.org/10.1007/s10474-016-0633-y">part II</a> (Acta Math. Hungar. 149 (2016) 423&#8211;447).</p>
+<h2>Abstract</h2>
+<p>A graph has finitely many realisations for every S exactly when it has no rook embedding, that is, when it is S-prime in the sense of graph theory. This follows from a finiteness criterion of Evertse and Gy&#337;ry (1988), and by Hellmuth (2013) deciding it is coNP-complete; this part is essentially known. The notes then study effectivity. Computing the realisations of K<sub>2,3</sub> is equivalent to solving the general four-term S-unit equation, and for the seven-vertex graph F<sub>7</sub> it is equivalent to the five-term equation, given bounds for fewer terms. An S-independent prover bounds the number of terms that a derivation from cycle equations needs, called the level. By a computer-assisted search, every S-prime graph on at most 9 vertices has level at most 5, so its realisations are effectively computable when S has at most two primes. Two graphs on 11 vertices have level exactly 6, and no biconnected triangle-free graph on 12 vertices needs level 7. For the family A<sub>n</sub> of Klav&#382;ar, Lipovec and Petkov&#353;ek, block chains along a cycle basis of four- and five-cycles show that bounds for at most five terms suffice for every n, so its realisations are effectively computable for every n when S has at most two primes. A computer-assisted exact case analysis shows that A<sub>5</sub> carries every non-degenerate solution of the five-term equation, so computing its realisations is at least as hard as solving that equation. The working notes are in German.</p>
+<h2>Verification status</h2>
+<ul>
+<li><strong>Classification:</strong> working notes. The finiteness criterion is a rediscovery of known results. The effectivity results were not found in the literature that was read, but no targeted novelty search for them was made, and the results on A<sub>n</sub> came after that search; the notes call the key lemma for A<sub>n</sub> (Lemma 4&#8242;) standard and probably known. Not independently reviewed.</li>
+<li>Proved by hand in the notes: Theorems 1, 2, 4 and 5 (there is no Theorem 3), Lemmas 1&#8211;4, Lemma 4&#8242; and Theorem A. Computer-assisted, in exact rational arithmetic: Theorem 6 (levels up to 9 vertices), the graph searches, the exact level-6 certificates and Theorem B. Nothing is formally verified.</li>
+<li>Cross-checks: the prover's strategies were replayed on explicit realisations of selected graphs, and the exact-level search was validated on K<sub>2,3</sub> and F<sub>7</sub>. For Theorem B the construction was re-implemented independently and checked on all non-degenerate integer vectors with entries of absolute value at most 12; the exact case analysis itself was not re-implemented.</li>
+<li>Searches: all connected graphs up to 9 vertices; biconnected triangle-free graphs on 10, 11 and 12 vertices (524,386 graphs on 12 vertices, as counted by nauty's geng). A basic S-prime graph other than K<sub>3</sub> is triangle-free and biconnected (NOTE.md &#167;12.7), so the lists of 3, 37 and 143 basic graphs on 10, 11 and 12 vertices are complete if the code is correct. Graphs with triangles on 10 or more vertices were not searched for higher levels.</li>
+<li>Limitations: a level bound concerns one derivation calculus, not the difficulty of the problem. The level of A<sub>n</sub> was computed only for n &#8804; 7. For three or more primes the four- and five-term equations are not known to be effectively solvable. The notes record a possible gap in the proof of Theorem 4.1(ii) in the preprint of part II of Gy&#337;ry&#8211;Hajdu&#8211;Tijdeman; the statement is not affected, and the journal version has not been compared.</li>
+<li>Model: Claude Opus 5.5 (claude-opus-5-5) in Claude Code. The human researcher posed the question and set priorities and budgets; within it, the AI chose the focus (see the decision log), searched the literature, wrote the code, ran the computations and wrote the notes. Feedback from another AI model on an intermediate version was used to set priorities. The recorded run times add up to about 24 hours (wall-clock, summed over parallel parts), almost all of it for the 12-vertex search.</li>
+</ul>
+<h2>PDF</h2>
+<p>None yet. The results are in the working notes listed below.</p>
+<h2>LaTeX source</h2>
+<p>None.</p>
+<h2>Code and proof files</h2>
+<p>Working notes (German): <a href="NOTE.md">NOTE.md</a> and <a href="NOTE_An.md">NOTE_An.md</a> (family A<sub>n</sub>, Theorems A and B). Summary: <a href="README.md">README.md</a>. Decision log: <a href="logs/DECISIONS.md">logs/DECISIONS.md</a>. Checksums: <a href="SHA256SUMS">SHA256SUMS</a>. Extracted texts of third-party papers, used to check the load-bearing statements, are not published. The per-part logs of the 11- and 12-vertex searches are not included; their merged logs are, the 12-vertex one gzip-compressed. Commands are listed in NOTE.md &#167;11 and NOTE_An.md &#167;8; the few that were not recorded are named there and in the README.</p>
+<p>Code:</p>
+<ul>
+<li><a href="code/a5_encoding.py">code/a5_encoding.py</a></li>
+<li><a href="code/a5_encoding_brute.py">code/a5_encoding_brute.py</a></li>
+<li><a href="code/a5_encoding_check2.py">code/a5_encoding_check2.py</a></li>
+<li><a href="code/an_compare.py">code/an_compare.py</a></li>
+<li><a href="code/an_family.py">code/an_family.py</a></li>
+<li><a href="code/an_family_lib.py">code/an_family_lib.py</a></li>
+<li><a href="code/an_lower.py">code/an_lower.py</a></li>
+<li><a href="code/basic_search.py">code/basic_search.py</a></li>
+<li><a href="code/basic_sprime.py">code/basic_sprime.py</a></li>
+<li><a href="code/basis_bound.py">code/basis_bound.py</a></li>
+<li><a href="code/check_constructions.py">code/check_constructions.py</a></li>
+<li><a href="code/encode4_check.py">code/encode4_check.py</a></li>
+<li><a href="code/encode5_check.py">code/encode5_check.py</a></li>
+<li><a href="code/encode5_check2.py">code/encode5_check2.py</a></li>
+<li><a href="code/exact_level.py">code/exact_level.py</a></li>
+<li><a href="code/exact_level_validate.py">code/exact_level_validate.py</a></li>
+<li><a href="code/f7_closure.py">code/f7_closure.py</a></li>
+<li><a href="code/k23_literature_check.py">code/k23_literature_check.py</a></li>
+<li><a href="code/k23_s23.py">code/k23_s23.py</a></li>
+<li><a href="code/lemma4b_check.py">code/lemma4b_check.py</a></li>
+<li><a href="code/level5_noF7.py">code/level5_noF7.py</a></li>
+<li><a href="code/level5_structure.py">code/level5_structure.py</a></li>
+<li><a href="code/level6_lower.py">code/level6_lower.py</a></li>
+<li><a href="code/level_all.py">code/level_all.py</a></li>
+<li><a href="code/level_fast.py">code/level_fast.py</a></li>
+<li><a href="code/level_prover.py">code/level_prover.py</a></li>
+<li><a href="code/realisation_levels.py">code/realisation_levels.py</a></li>
+<li><a href="code/replay_check.py">code/replay_check.py</a></li>
+<li><a href="code/restgraphs_structure.py">code/restgraphs_structure.py</a></li>
+<li><a href="code/rook.py">code/rook.py</a></li>
+<li><a href="code/sunits.py">code/sunits.py</a></li>
+<li><a href="code/t3_example.py">code/t3_example.py</a></li>
+<li><a href="code/t3_lower.py">code/t3_lower.py</a></li>
+<li><a href="code/t3_system.py">code/t3_system.py</a></li>
+<li><a href="code/w_lower.py">code/w_lower.py</a></li>
+</ul>
+<p>Logs and data:</p>
+<ul>
+<li><a href="logs/DECISIONS.md">logs/DECISIONS.md</a></li>
+<li><a href="logs/a5_encoding.log">logs/a5_encoding.log</a></li>
+<li><a href="logs/a5_encoding_brute.log">logs/a5_encoding_brute.log</a></li>
+<li><a href="logs/a5_encoding_check2.log">logs/a5_encoding_check2.log</a></li>
+<li><a href="logs/an_compare.log">logs/an_compare.log</a></li>
+<li><a href="logs/an_family.log">logs/an_family.log</a></li>
+<li><a href="logs/an_lower.log">logs/an_lower.log</a></li>
+<li><a href="logs/basic_n10.txt">logs/basic_n10.txt</a></li>
+<li><a href="logs/basic_n10_11.txt">logs/basic_n10_11.txt</a></li>
+<li><a href="logs/basic_n11.txt">logs/basic_n11.txt</a></li>
+<li><a href="logs/basic_search_n10.log">logs/basic_search_n10.log</a></li>
+<li><a href="logs/basic_search_n11.log">logs/basic_search_n11.log</a></li>
+<li><a href="logs/basic_search_n11_summaries.log">logs/basic_search_n11_summaries.log</a></li>
+<li><a href="logs/basic_search_n12.log.gz">logs/basic_search_n12.log.gz</a></li>
+<li><a href="logs/basic_search_n12_summaries.log">logs/basic_search_n12_summaries.log</a></li>
+<li><a href="logs/basic_search_n9.log">logs/basic_search_n9.log</a></li>
+<li><a href="logs/basic_sprime.log">logs/basic_sprime.log</a></li>
+<li><a href="logs/basis_bound.log">logs/basis_bound.log</a></li>
+<li><a href="logs/check_constructions.log">logs/check_constructions.log</a></li>
+<li><a href="logs/classify_n2-7.log">logs/classify_n2-7.log</a></li>
+<li><a href="logs/classify_n8.log">logs/classify_n8.log</a></li>
+<li><a href="logs/encode4_check.log">logs/encode4_check.log</a></li>
+<li><a href="logs/encode5_check.log">logs/encode5_check.log</a></li>
+<li><a href="logs/encode5_check2.log">logs/encode5_check2.log</a></li>
+<li><a href="logs/exact_level_validate.log">logs/exact_level_validate.log</a></li>
+<li><a href="logs/f7_closure.log">logs/f7_closure.log</a></li>
+<li><a href="logs/k23_literature_check.log">logs/k23_literature_check.log</a></li>
+<li><a href="logs/k23_s23.log">logs/k23_s23.log</a></li>
+<li><a href="logs/lemma4b_check.log">logs/lemma4b_check.log</a></li>
+<li><a href="logs/level5_noF7.log">logs/level5_noF7.log</a></li>
+<li><a href="logs/level5_structure.log">logs/level5_structure.log</a></li>
+<li><a href="logs/level6_lower.log">logs/level6_lower.log</a></li>
+<li><a href="logs/level6_n11.txt">logs/level6_n11.txt</a></li>
+<li><a href="logs/level_fast_n8.log">logs/level_fast_n8.log</a></li>
+<li><a href="logs/level_fast_n9.log">logs/level_fast_n9.log</a></li>
+<li><a href="logs/level_n2.log">logs/level_n2.log</a></li>
+<li><a href="logs/level_n3.log">logs/level_n3.log</a></li>
+<li><a href="logs/level_n4.log">logs/level_n4.log</a></li>
+<li><a href="logs/level_n5.log">logs/level_n5.log</a></li>
+<li><a href="logs/level_n6.log">logs/level_n6.log</a></li>
+<li><a href="logs/level_n7.log">logs/level_n7.log</a></li>
+<li><a href="logs/level_n8.log">logs/level_n8.log</a></li>
+<li><a href="logs/level_rest5.log">logs/level_rest5.log</a></li>
+<li><a href="logs/realisation_levels_S2.log">logs/realisation_levels_S2.log</a></li>
+<li><a href="logs/replay_S2.log">logs/replay_S2.log</a></li>
+<li><a href="logs/replay_S23.log">logs/replay_S23.log</a></li>
+<li><a href="logs/replay_S23_box1.log">logs/replay_S23_box1.log</a></li>
+<li><a href="logs/replay_level6_S2.log">logs/replay_level6_S2.log</a></li>
+<li><a href="logs/restgraphs_structure.log">logs/restgraphs_structure.log</a></li>
+<li><a href="logs/sunits.log">logs/sunits.log</a></li>
+<li><a href="logs/t3_example.log">logs/t3_example.log</a></li>
+<li><a href="logs/t3_lower_S2.log">logs/t3_lower_S2.log</a></li>
+<li><a href="logs/t3_system.log">logs/t3_system.log</a></li>
+<li><a href="logs/w_lower.log">logs/w_lower.log</a></li>
+</ul>
+<h2>Related discussions</h2>
+<p>None.</p>
+<h2>Revision history</h2>
+<p>10 December 2026: first version.</p>
+<hr>
+<p><a href="../../index.html">Back to Math Experiments</a></p>
+</body>
+</html>

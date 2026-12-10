@@ -1,0 +1,2 @@
+F7 = A_4 (S={2}): realisation {0: '0', 1: '-2', 2: '1', 3: '4', 4: '-1', 5: '2', 6: '3'}; pentagon terms ['1', '1', '1', '1', '-4']; left rectangle terms ['-2', '4', '-1', '-1'] non-degenerate 4-block: True
+S=[2, 3, 5], exponents <= 1: 2255 classes; family F realises 2254; not by F: [('-4', '1', '1', '1', '1')]

@@ -1,0 +1,6 @@
+A_3, S=[2], box 4: 30 realisations, basis lengths [4, 4]; disconnected block hypergraphs: 0; block patterns (cycle length, block sizes): {(4, (2, 2)): 20, (4, (4,)): 40}
+A_4, S=[2], box 4: 236 realisations, basis lengths [4, 4, 5]; disconnected block hypergraphs: 0; block patterns (cycle length, block sizes): {(4, (2, 2)): 232, (4, (4,)): 240, (5, (2, 3)): 119, (5, (5,)): 117}
+A_5, S=[2], box 4: 2136 realisations, basis lengths [4, 4, 5, 5]; disconnected block hypergraphs: 0; block patterns (cycle length, block sizes): {(4, (2, 2)): 1968, (4, (4,)): 2304, (5, (2, 3)): 2524, (5, (5,)): 1748}
+A_6, S=[2], box 4: 10878 realisations, basis lengths [4, 4, 5, 5, 5]; disconnected block hypergraphs: 0; block patterns (cycle length, block sizes): {(4, (2, 2)): 11510, (4, (4,)): 10246, (5, (2, 3)): 20074, (5, (5,)): 12560}
+A_3, S=[2, 3], box 1: 916 realisations, basis lengths [4, 4]; disconnected block hypergraphs: 0; block patterns (cycle length, block sizes): {(4, (2, 2)): 212, (4, (4,)): 1620}
+A_4, S=[2, 3], box 1: 54880 realisations, basis lengths [4, 4, 5]; disconnected block hypergraphs: 0; block patterns (cycle length, block sizes): {(4, (2, 2)): 10604, (4, (4,)): 99156, (5, (2, 3)): 20034, (5, (5,)): 34846}
