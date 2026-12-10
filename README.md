@@ -3,3 +3,26 @@
 AI-assisted mathematical research experiments. Not independently reviewed by human experts.
 
 Plain HTML, no build step. One directory per experiment under `experiments/`.
+
+**Website:** [math-experiments.bernhard.im](https://math-experiments.bernhard.im/)
+
+## Experiments
+
+Each numbered directory contains the experiment's research note, verification status, and available reproducibility artifacts (code, data, or formal proofs).
+
+| Experiment | Topic | Research status | CertXiv preprint |
+| --- | --- | --- | --- |
+| [001](experiments/001/) | The Maximum Manhattan Length of Hamiltonian Paths in Multidimensional Grids | Formally verified; new in dimension four and higher according to the experiment; rediscovery in dimension three | [2612.00055](https://certxiv.org/abs/certxiv:2612.00055/the-maximum-manhattan-length-of-hamiltonian-paths-in-multidimensional-grids) |
+| [002](experiments/002/) | Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes | New result; partly formally verified | [2612.00057](https://certxiv.org/abs/certxiv:2612.00057/infinitely-many-squarefree-volumes-with-nonunique-minimum-surface-integral-boxes) |
+| [003](experiments/003/) | Minimum Net-Saturated Graphs on Eight and Ten Vertices | Author-confirmed independent replication; no novelty claim | — |
+| [004](experiments/004/) | Two Groups of Order 288 with Isomorphic Power-Map Digraphs but No Simultaneous Power-Preserving Bijection | New results; partly formally verified, minimality computer-assisted; original question previously answered with another example | [2612.00056](https://certxiv.org/abs/certxiv:2612.00056/two-groups-of-order-288-with-isomorphic-power-map-digraphs-but-no-simultaneous) |
+| [005](experiments/005/) | Five Sages in a Row with Three Symbols | Unresolved; negative computational evidence | — |
+| [006](experiments/006/) | Independent Domination versus Minimum Maximal Matching in Cubic Graphs | Rediscovery of prior art; reduction unresolved | — |
+| [007](experiments/007/) | A Conditional Height Bound for Preimages of (x, y) → xⁿ + 3yⁿ | Formally verified relative to two unproved announced statements; low novelty | [2612.00058](https://certxiv.org/abs/certxiv:2612.00058/a-conditional-height-bound-for-preimages-of-x-y-x-n-3y-n) |
+| [008](experiments/008/) | Rational Distances Between Two Planar Point Sets | Sharpening of a known theorem; unconditional and conditional consequences; partial result for seven anchors; partly formally verified | — |
+
+## Publications and verification
+
+The CertXiv column links the four associated preprints. A dash indicates that no associated CertXiv preprint is listed here.
+
+Preprint publication, computational verification, formal verification, author confirmation of replication, and independent peer review are distinct. Research status is summarized from the individual experiments; see their documentation for exact hypotheses, verification scope, novelty assessments, and limitations.
