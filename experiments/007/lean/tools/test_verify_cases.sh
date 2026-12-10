@@ -1,17 +1,17 @@
 #!/bin/sh
-# Test of verify.sh in three cases (added on 9 December 2026, with the technical correction of
-# verify.sh; adapted from experiments/002/lean/tools/test_verify_cases.sh). Run it after a
-# successful ./verify.sh in this package directory, so that .lake/ holds the dependencies and the
-# build:
+# Test of verify.sh in five runs (revision 4 of experiment 007; adapted from
+# experiments/007/lean/tools/test_verify_cases.sh of andebians/math-experiments, which was added on
+# 9 December 2026 with the technical correction of verify.sh). Run it after a successful
+# ./verify.sh in this repository, so that .lake/ holds the dependencies and the build:
 #
 #   tools/test_verify_cases.sh SCRIPT WORKDIR
 #
 # SCRIPT is the verify.sh to be tested (./verify.sh, or an earlier version taken from git),
-# WORKDIR a new directory outside the package (its parent directory must exist). If an argument
-# is refused, the script exits with status 2 before it creates anything. Each case runs SCRIPT
-# with SKIP_CACHE=1 in its own copy of the package:
+# WORKDIR a new directory outside the repository (its parent directory must exist). If an
+# argument is refused, the script exits with status 2 before it creates anything. Each case runs
+# SCRIPT with SKIP_CACHE=1 in its own copy of the repository:
 #
-#   case 1   the package as it is: every check succeeds
+#   case 1   the repository as it is: every check succeeds
 #   case 2   a theorem `False`, "proved" by `True.intro`, is added to Decode/Tail.lean without
 #            the kernel check (option debug.skipKernelTC, set by a metaprogram that the source
 #            scan does not recognise); the build and the axiom report do not show it, the kernel
@@ -21,16 +21,21 @@
 #            leanchecker as elan installs it, and a PATH without other Lean tools (python3, git
 #            and shasum are linked into WORKDIR/case3_bin)
 #   case 3b  as 3a, without the elan proxy, so that no program leanchecker can be found at all
+#   case 4   a theorem `False` whose proof is `sorryAx False false` is added to Decode/Tail.lean
+#            by a metaprogram (which the source scan does not recognise, and which the generated
+#            axiom report does not list); Lean reports a declaration that uses `sorry`, and the
+#            check of the output of lake build stops the script
 #
 # Expected of a correct verify.sh: in case 1 exit status 0, the line "leanchecker: OK" and the
 # last line "== done: all checks passed =="; in the other runs a non-zero exit status and neither
 # of the two success lines (no line "leanchecker: OK" and no line containing "all checks passed").
-# A run counts only if its output shows that the build succeeded and, in
-# cases 2 and 3, that the defect of the case occurred: the kernel error of the replay (2), the
-# error of elan about the missing leanchecker (3a), or the error of lake that it could not run
-# leanchecker, or the message of the earlier version that leanchecker was not found (3b).
+# A run counts only if its output shows that the build succeeded and, in cases 2 to 4, that the
+# defect of the case occurred: the kernel error of the replay (2), the error of elan about the
+# missing leanchecker (3a), the error of lake that it could not run leanchecker, or the message of
+# an earlier version that leanchecker was not found (3b), Lean's warning that a declaration uses
+# `sorry` (4).
 # For each run the script prints its exit status, whether the output contains a success line,
-# the lines of the output about leanchecker, the kernel and errors, and the last line
+# the lines of the output about leanchecker, the kernel, sorry and errors, and the last line
 # (with the path of WORKDIR printed as WORKDIR), and the verdict; at the end a summary. Exit
 # status 0 if every run was as expected, 1 otherwise.
 #
@@ -38,10 +43,10 @@
 # rebuilds Mathlib. The copies are copy-on-write clones where the file system offers them (cp -c
 # on APFS); otherwise each copy, and the copy of the toolchain in case 3, takes several gigabytes.
 # The script refuses to go on if a copy shares a directory or file that a case changes with the
-# package, or if the copy has a symbolic link under .lake/build or Decode. The package itself
-# is not changed; elan records each copy in its list of known projects. WORKDIR is not removed
-# afterwards; the full output of each run is in WORKDIR/caseN.log, neither abridged nor redacted
-# (it can contain local paths, such as that of WORKDIR).
+# repository, or if the copy has a symbolic link under .lake/build or Decode. The repository
+# itself is not changed; elan records each copy in its list of known projects. WORKDIR is not
+# removed afterwards; the full output of each run is in WORKDIR/caseN.log, neither abridged nor
+# redacted (it can contain local paths, such as that of WORKDIR).
 set -eu
 usage="usage: tools/test_verify_cases.sh SCRIPT WORKDIR"
 [ $# -eq 2 ] || { echo "$usage" >&2; exit 2; }
@@ -91,6 +96,8 @@ run() {  # run SCRIPT for case $1 in the copy $2; further arguments are passed t
   shown=yes
   grep -q 'Build completed successfully' "$log" || shown=no
   case $n in
+    4) grep -qF 'declaration uses `sorry`' "$log" ||
+         grep -qF "declaration uses 'sorry'" "$log" || shown=no ;;
     2) grep -qF "(kernel) declaration type mismatch, 'Decode007.verifyTestIllTyped'" "$log" ||
          shown=no ;;
     3a) grep -qF 'does not have the binary' "$log" || shown=no ;;
@@ -114,8 +121,8 @@ run() {  # run SCRIPT for case $1 in the copy $2; further arguments are passed t
   runs=$((runs + 1))
   [ "$verdict" = "as expected" ] || failed=$((failed + 1))
   echo "case $n: exit status $st; success line (\"leanchecker: OK\" or \"all checks passed\"): $seen"
-  echo "  lines of the output about leanchecker, the kernel and errors, and the last line:"
-  pat='leanchecker|\(kernel\)|could not execute|does not have the binary|^error|stopped'
+  echo "  lines of the output about leanchecker, the kernel, sorry and errors, and the last line:"
+  pat='leanchecker|\(kernel\)|could not execute|does not have the binary|^error|stopped|uses .sorry'
   { grep -E "$pat" "$log" || true
     tail -n 1 "$log" | sed 's/^/last: /'; } |
     W=$WORK awk '{ w = ENVIRON["W"]
@@ -127,7 +134,7 @@ run() {  # run SCRIPT for case $1 in the copy $2; further arguments are passed t
 
 echo "test of a verify.sh with sha256 $(shasum -a 256 < "$SCRIPT" | cut -c1-64)"
 date -u +"%Y-%m-%dT%H:%M:%SZ"
-for n in 1 2 3; do
+for n in 1 2 3 4; do
   copy "$PKG" "$WORK/case$n"
   separate "$WORK/case$n"
   if ! (cd "$WORK/case$n" && lake build --no-build) > "$WORK/case${n}_nobuild.log" 2>&1; then
@@ -174,6 +181,17 @@ EOF
        echo "case 3: not run, the copied toolchain would make lake rebuild (see case3_nobuild2.log)"
        failed=$((failed + 1))
      fi ;;
+  4) cat >> "$WORK/case4/Decode/Tail.lean" <<'EOF'
+
+/-! Test of verify.sh, case 4 (tools/test_verify_cases.sh): a theorem whose proof is `sorryAx`,
+added by a metaprogram. -/
+open Lean in
+run_meta addDecl (.thmDecl { name := `Decode007.verifyTestSorry, levelParams := [],
+                             type := mkConst ``False,
+                             value := mkApp2 (mkConst ``sorryAx [levelZero]) (mkConst ``False)
+                                       (mkConst ``Bool.false) })
+EOF
+     run 4 "$WORK/case4" ;;
   esac
 done
 if [ "$failed" -eq 0 ] && [ "$runs" -gt 0 ]; then

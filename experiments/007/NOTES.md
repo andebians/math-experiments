@@ -6,6 +6,8 @@ The mathematics is in [note.pdf](note.pdf). The short summary is in [README.md](
 
 **Revision 3 (9 December 2026).** Revision 3 is a check of revision 2 after its publication, with corrections. Its record is [VERIFICATION.md](VERIFICATION.md) and section 9 below. Sections 1 to 8 are the log of revision 2; where a statement there is out of date, a note in square brackets says so.
 
+**Revision 4 (10 December 2026).** Revision 4 answers the review of the archive certXiv. The Lean development moved to the repository [andebians/experiment-007-lean](https://github.com/andebians/experiment-007-lean), of which `lean/` is now a copy. Its log is section 10 below. The section "Reproduction" was rewritten for revision 4. Where sections 1 to 9 describe files under `lean/` that no longer exist there (for example `lean/tools/offline_clean_rebuild.sh`) or that have changed (for example `lean/verify.sh` and `lean/tools/test_verify_cases.sh`), those files can be read in the repository history, at commit `0fa68d6e1923998b9ceea402be69581bb25a891e2b9e91d68c8d35d8f2126a14`.
+
 ## 1. Starting point
 
 Revision 1 (8 December 2026) consisted of a Markdown note (the old `README.md`), a Lean draft (`code/Domino.lean`; it does not compile and is kept only as the record of revision 1), a test program (`code/check.py`) and an inventory of the 41 announced statements (`audit.md`). Its main statement was: under the announced abc statement A, every rational solution of x^n + 3y^n = z with n ≥ 7 satisfies M^(n−6) ≤ 27 · T_3(90) · H^6. Its status line said that the Lean draft was unchecked.
@@ -46,7 +48,7 @@ Times on 8 December 2026 unless a date is given.
 - **The sharp inequality is false for u = 0.** In the form with the factor |u| the right-hand side is 0 when z = 0, while the left-hand side is 1. So that form has the hypothesis u ≠ 0 (z ≠ 0), and the form with H^(j+2) is the one that holds for all z.
 - **n = 1.** For n = 1 the case z = 0 has solutions with large M, for example (a, b, q) = (−3, 1, 1). So the step of the proof that treats z = 0 needs n ≥ 2, and the Lean theorems assume n ≥ 2. This is not a restriction of validity: for n ≤ 3 the inequalities are trivially true, and they have content only from n = 4 on. The main case of the proof works for n ≥ 1 and is proved in Lean in that generality (`sharp_main_case`).
 - **Withdrawn.** The words "polynomial time" of revision 1. The inequality behind that item is now a theorem (`preimage_lt_two_pow`); no statement on running times is made. The title of revision 1 was given up as well, because the note contains no algorithm.
-- **A summary sentence that was false.** A draft summary said that for very large exponents the image is a fixed finite set. The image is infinite for every n. The theorems say: a number of height below 2^L is a value if and only if it is one of −4, …, 4 (n odd) or 0, 1, 3, 4 (n even), once n ≥ 10 + T_2(90) + 2L. The referee found this; the published texts use the correct form.
+- **A summary sentence that was false.** A draft summary said that for very large exponents the image is a fixed finite set. The image is infinite for every n. [Revision 4: for every n ≥ 1; for n = 0 the map is the constant 4, with 0^0 = 1 as in Lean.] The theorems say: a number of height below 2^L is a value if and only if it is one of −4, …, 4 (n odd) or 0, 1, 3, 4 (n even), once n ≥ 10 + T_2(90) + 2L. The referee found this; the published texts use the correct form.
 - **Not attempted.** Optimality of the exponents; the case n = 3; other coefficients than 3; a derivation of I from other statements; a formalisation of the unconditional restricted case (section 7 of the note).
 
 ## 4. Upstream status: what was checked, and when
@@ -81,21 +83,32 @@ The searches were not exhaustive. "Not found" is not a claim of priority.
 
 ## Reproduction
 
-All commands are run from the directory of this experiment.
+All commands are run from the directory of this experiment. [Revision 4: this section describes the files of revision 4. The reproduction paths of revisions 2 and 3, among them `lean/tools/offline_clean_rebuild.sh`, are in the repository history, at commit `0fa68d6e1923998b9ceea402be69581bb25a891e2b9e91d68c8d35d8f2126a14`.]
 
-**Lean, full check with downloads** (not run by us in this form for revision 2, see section 7; [revision 3: run twice from fresh clones, see section 9]). Needs `elan`, `git`, `python3` and a network connection; downloads the pinned dependencies and the prebuilt Mathlib files (several gigabytes).
+**Lean, full check with downloads.** Run for revision 4 on 10 December 2026, in a fresh clone of the repository experiment-007-lean with an empty Mathlib cache (`lean/logs/verify_fresh_clone_2026-12-10.log`; 174 seconds; afterwards `.lake/` took 7.6 GiB and the cache 440 MiB), and again, at a later commit of the repository, in 190 seconds (`lean/logs/second_run_2026-12-10/verify.log`). It needs `elan`, `git`, `python3` and a network connection, and it downloads the pinned dependencies and the prebuilt Mathlib files.
 
     cd lean && ./verify.sh
 
-The script scans the sources, checks that `Decode/Audit.lean` is the output of `tools/gen_audit.py`, fetches the dependencies, checks that the two statement files are unmodified, builds, prints and checks the axioms of all 67 theorems, and replays the five modules with `leanchecker`. Exit status 0 and the last line `== done: all checks passed ==` mean success. [Revision 3: for the kernel replay this holds only if `leanchecker` is installed. Otherwise the script prints `leanchecker not found in this toolchain; skipped` and still exits with status 0; look for the line `leanchecker: OK`.] [Technical correction of 9 December 2026: no longer; the script now stops with exit status 1 when `leanchecker` cannot be run or fails.] The build prints two warnings that the upstream theorems `statement` use `sorry`; these theorems are not used.
+The script prints its environment and the SHA-256 of the sources, and then makes nine checks.
+1. It scans the Lean sources for forbidden constructs.
+2. It checks that the generated files `Decode/Audit.lean`, `DecodeUpstream/Audit.lean` and `DecodeUpstream/Bridge.lean` are up to date.
+3. It runs the numerical tests.
+After these it fetches the dependencies and the Mathlib cache.
+4. It checks the pins.
+5. It builds the default library `Decode` and checks the output.
+6. It checks the axiom report of `Decode`.
+7. It builds the library `DecodeUpstream` and checks the output.
+8. It checks the axiom report of the bridge and compares it with revision 2.
+9. It replays seven compiled modules with `leanchecker`.
 
-**Lean, without downloading Mathlib again** (this is the run whose log is in `lean/logs/`; [revision 3: that log is `lean/logs/clean_rebuild_rev2_2026-12-09.log`; the directory now also holds the logs of the two runs of `verify.sh` of revision 3]). Needs a checkout of `google-deepmind/formal-conjectures` at commit `599cfdfc8758de33186b134b3da34563305b7e9c` with its dependencies fetched (`lake exe cache get`).
+It stops with exit status 1 at the first check that fails, also when `leanchecker` cannot be run. The lines `leanchecker: OK` and `== done: all checks passed ==` with exit status 0 mean success. In the build of `DecodeUpstream` Lean warns that the two announced theorems `statement` use `sorry`. These theorems are not used, and the build of the default library does not compile them.
 
-    lean/tools/offline_clean_rebuild.sh /path/to/formal-conjectures /path/to/new-directory
+**The Python checks of the replay of certXiv** (declared in `lean/certxiv.json`; standard library only):
 
-The script copies the sources to the new directory, clones the mirror and checks out the pinned commit, takes the other dependencies from the existing checkout after checking their revisions and that their working trees are clean, and runs `verify.sh` there. On our machine this took a little over two minutes with four threads.
+    python3 lean/verify_generated.py    # the generated files are up to date
+    python3 lean/verify_numerics.py     # the four test programs print their recorded output
 
-**The Lean draft of revision 1** (it does not compile, as recorded in `logs/domino_compile.log`, and is kept only as the record of revision 1): after one of the two builds above, `cd lean && lake env lean ../code/Domino.lean`.
+**The Lean draft of revision 1** does not compile, as recorded in `logs/domino_compile.log`, and is kept only as the record of revision 1. To compile it, run `cd lean && lake env lean ../code/Domino.lean` after the full check. [Revision 4: the draft imports the announced files, which the default build no longer compiles, so run `lake build DecodeUpstream` first; `verify.sh` does this.]
 
 **Python** (Python 3, standard library only; tested with Python 3.15.2):
 
@@ -124,6 +137,8 @@ The script copies the sources to the new directory, clones the mirror and checks
 10. No human has reviewed the proofs, the Lean statements, or this log.
 
 ## 8. Files
+
+[Revision 4: this table describes the files of revisions 2 and 3. The files of revision 4 are listed in section 10.]
 
 | File | Content |
 |---|---|
@@ -163,3 +178,90 @@ Made on 9 December 2026 by Claude Opus 5.5 (`claude-opus-5-5`) in the Claude Cod
 6. **06:32, upstream.** Through the GitHub API: the mirror was still at the pinned commit (last push 8 December 00:58), with no issue and no pull request.
 7. **Corrections** (from about 06:33): the note (new Remark 6.9; corrected sentences in the abstract, the introduction, Remark 5.6, Sections 8, 10, 11, 12 and 13, and the date), the README, the experiment page and this log. The list is in section 5 of [VERIFICATION.md](VERIFICATION.md). The Lean package, the three test programs of revision 2 and their outputs, and `audit.md` are unchanged.
 8. **About 06:38 to 06:52, review.** A second AI model instance, started with a fresh context and given the changed note, its difference from revision 2, the Lean files and the new test program, read the corrections. It found no mathematical error and made nine points on references, consistency and wording in the note and three outside it, among them that `lean/verify.sh` exits with status 0 when `leanchecker` is missing. All were addressed. About 06:56 to 07:10 the same instance read the changed texts a second time: no mathematical error, all points addressed, eight further small points on accuracy and consistency, which were addressed before publication without a third reading (section 6 of [VERIFICATION.md](VERIFICATION.md)).
+
+## 10. Revision 4: answer to the review of certXiv
+
+Made on 10 December 2026 by Claude Opus 5.5 (`claude-opus-5-5`) in a new Claude Code session, started for this task. Times UTC.
+
+1. **Starting point.** Revision 3 was submitted to the archive certXiv on 9 December 2026 at 23:16 (record certxiv:2612.00058), with the repository [andebians/experiment-007-lean](https://github.com/andebians/experiment-007-lean) at commit `37ec772633a6139cc1a13357dd0aa7dbc9a281b6` (made at 23:08). That commit held the Lean sources and the build files of revision 3, without the scripts and the logs.
+   - **The review** (23:50, by an AI model, verdict "Conditional — Major Revisions Needed (50–69)") found no material gap in the conditional theorems and asked for these changes:
+     - the comparison with Granville and Tucker omitted the normalisation with constant 1, and certXiv's resolver had attached the DOI of an unrelated article to this reference;
+     - the note read Poonen's Remark 1.3 as a necessary condition;
+     - the claim that the image is infinite "for every n" is false for n = 0;
+     - some statements confused infeasibility with the absence of an algorithm;
+     - the abstract described I as needed for larger inputs;
+     - the abstract held revision history;
+     - the statements on the runs of `lean/verify.sh` were not reconciled by date and source revision;
+     - several references could not be checked;
+     - the repository contained neither the logs nor the scripts.
+   - **The replay of that commit by certXiv** (job-6ca3c12003a6) failed. `lake build` succeeded, but Lean reported the two announced theorems `statement` as declarations that use `sorry`, and no Python check was declared.
+2. **From about 00:01, the documentation of certXiv** was read: its replay rules, the manifest `certxiv.json`, and the sandbox of the Python checks (Python 3.12, no network, read-only, 512 MB).
+3. **Until 00:31, the Lean package was restructured** (commit `a1e013a7d8e3edc55eef858a852ca7c7496526e7`, 00:31:53).
+   - The default library `Decode` imports only Mathlib. It states A and I in `Decode/Hypotheses.lean` with copies of the announced definitions.
+   - The library `DecodeUpstream` imports the announced files. It proves in `DecodeUpstream/Bridge.lean` that the copies are the announced definitions, and it restates the 67 theorems with the announced statements.
+   - New files: `verify.sh` with nine checks, `certxiv.json`, the Python checks `verify_generated.py` and `verify_numerics.py`, unchanged copies of the test programs (`code/`) and of their recorded outputs (`expected/`), and the axiom report of revision 2 (`reference/`).
+   - No theorem, proposition, corollary or lemma of the note, and no proof, changed; as printed by Lean, the theorem statements are those of revision 3. No axiom and no `sorry` was added.
+4. **00:34 to 00:46, the references were checked again** ([logs/reference_checks_2026-12-10.md](logs/reference_checks_2026-12-10.md)).
+   - Crossref and OpenAlex were consulted for the bibliographic data and DOIs. No DOI was found for Granville and Tucker.
+   - The cover of the issue of the Notices was compared with the cited volume, number and first page.
+   - Cornelissen's Proposition 8 and Remarque 10 were read in the scanned copy, and Poonen's Remark 1.3 in the arXiv version.
+   - The MathOverflow question and answer were read through the Stack Exchange API.
+   - The cited files of the two third-party repositories were read at the cited commits.
+   - The page and the PDF of the description of the 41 files were downloaded, with their size and SHA-256, and so was the archive.
+   - The mirror was checked through the GitHub API.
+   - The Internet Archive was asked for copies.
+5. **00:42:05 to 00:44:59, `verify.sh` was run in a fresh clone** of commit `a1e013a` with an empty Mathlib cache. It passed: 8,690 Mathlib files were downloaded, both builds completed, the 67 theorems of `Decode` and the 79 of the bridge depend only on the three standard axioms, the comparison with revision 2 found 84 identical statements, and `leanchecker` replayed seven modules (`lean/logs/verify_fresh_clone_2026-12-10.log`).
+6. **From 00:45:07, `verify.sh` was tested in five runs** (about seven minutes). All five were as expected.
+7. **00:52:18, the two Python checks** were run in a read-only copy, under a sandbox profile that denies network access. Both passed.
+8. **00:52:25, `tools/test_checkers.py`** tested the checks of the build output, of the axioms and of the comparison: 15 of 15 cases were as expected.
+9. **00:53:27, commit `12dcb66693ed39cb4c6dba1e8bf0f57830d53cb9`** added the logs and `tools/test_checkers.py`. No Lean file changed.
+10. **From about 00:55, the note was revised**, then the README, the experiment page and this log. Every commit id and checksum in the note was compared mechanically with its source.
+11. **About 01:07 to 01:35, review before publication.** A second AI model instance (Claude Opus 5.5), started with a fresh context and not given the reasoning of this session, read the revised note and its difference from revision 3, the review of certXiv, the repository experiment-007-lean at commits `a1e013a` and `12dcb66` with its logs, the package and the logs of revisions 2 and 3, the record of the reference checks and the downloaded references. It made read-only calls to the GitHub API and contacted no other service; it built nothing and ran no program of the repository (it parsed the repository's Python files with Python's parser).
+   - It found no mathematical error. It confirmed the Lean figures, the dated runs and the references wherever it could check them, and recommended publication after corrections.
+   - It made 16 points: one error, seven imprecisions and eight nits. The error: the note said that the source scan covers the commands that define or run metaprograms, but `run_meta`, `run_elab` and `#eval` are not on its list. The imprecisions concerned the description of the 84 comparisons, what A contributes to the search (correctness, not termination), the range n ≥ 4 in the abstract, the scope of a replay by certXiv, the definitions in the restated theorems, the paths in `lean/`, and the undocumented Python 3.12 statements.
+   - All 16 were addressed. [audit/rev4_review/README.md](audit/rev4_review/README.md) lists each point and what was done.
+12. **01:41:18, commit `81fd75fe79ba4ca72378946e6c05c7a9c72824e5`** corrected the docstrings named in the review and the descriptions in the README of the repository, and added `tools/check_py_syntax.py`, a best-effort check against the grammar of Python 3.12. No Lean file and no step of `verify.sh` changed.
+13. **01:42:19 to 01:45:29, `verify.sh` was run again in a fresh clone** of that commit, with an empty Mathlib cache. It passed, with the same results as in item 5 (`lean/logs/second_run_2026-12-10/verify.log`). Afterwards:
+   - the two Python checks passed in a read-only copy without network, under Python 3.15.2 and under Python 3.9.6;
+   - the grammar check found no syntax error in the 15 Python files;
+   - the test of `verify.sh` in five runs was as expected in all five;
+   - the test of the checkers was as expected in 15 of 15 cases.
+14. **01:53:34, commit `15fe6bb5dbe4f705f516de01e99bd2147b9a2056`** added these logs. No Lean file changed.
+15. **About 01:56 to 02:15, second reading.** The same instance, continued with a second brief (its context was summarised once during this reading), read the corrected note and its difference from the first reading, the repository at commit `15fe6bb` with the logs of the second run, the copy in `lean/`, the site texts and a copy of certXiv's submission guide saved on 10 December 2026. It made read-only calls to the GitHub API and once ran `git ls-remote` in the clone of the repository, a read-only contact with GitHub outside the API; it contacted no other service, built nothing and ran no program of either repository.
+   - It confirmed that all 16 points had been addressed correctly, found no error and no change to a theorem, proposition, corollary, lemma or proof, and confirmed that `lean/` is an exact copy of the repository at `15fe6bb` plus the nine logs of revisions 2 and 3.
+   - It made one point on an imprecision (the phrase on what it had run in the first reading, in three places) and eight nits: who identified the file `lean/Mutant_Abc.lean` of the audit repository; the range of the uniqueness statement in the abstract; which Python programs ran under Python 3.9.6; the date of the PDF of the description of the 41 files; details of the review record; the lists and the entry on the audit repository on the experiment page, and the run time in README.md; historical paths under `lean/` whose content changed; and `SHA256SUMS`, to be regenerated.
+   - All were addressed before publication, without a third reading ([audit/rev4_review/REPORT_round2.md](audit/rev4_review/REPORT_round2.md)).
+
+**What failed, and what was corrected before publication.**
+- A draft of the note gave a wrong second half of the commit id `37ec772…`. The mechanical comparison of item 10 found it.
+- The first record of the disk use contained a local path. It was measured again with relative paths, and only that measurement is published.
+- In the first run of the Python checks in the sandbox, the output of `/usr/bin/time -l` was mixed into the log. The run was repeated with that output written to a separate file, and only the repeated run is published.
+- The server of the publisher of Granville and Tucker refused automated requests (HTTP status 403). An attempt to read the copy listed by the Internet Archive was not permitted in this session, so the article was not read again; the note now attributes nothing to it beyond its general subject.
+- The zbMATH interface answered with an error (HTTP status 400) and was not used.
+
+**What was not verified.**
+- The two Python checks of the replay of certXiv, and the programs they run, were run with Python 3.15.2 and 3.9.6, the other Python programs with Python 3.15.2; none was run with Python 3.12. A best-effort check against the grammar of Python 3.12 found no syntax error.
+- certXiv had not replayed the new commits when this log was written.
+- Only one platform was used.
+- Mathlib was used in prebuilt form.
+- No independent checker was run.
+- Granville and Tucker were not read again. Of Hirvensalo only the abstract and the reference list were seen. Elkies was not read.
+- The copies in the Internet Archive were listed, not opened. The content of the announcement was not checked again.
+- No human has reviewed revision 4.
+
+**Files of revision 4** (in `lean/`, a copy of the repository experiment-007-lean at commit `15fe6bb`; its Lean files are those of commit `a1e013a`; `lean/logs/` also keeps the logs of revisions 2 and 3):
+
+| File | Content |
+|---|---|
+| `lean/README.md` | Description of the repository and of its checks. |
+| `lean/lakefile.toml`, `lean/lean-toolchain`, `lean/lake-manifest.json` | Lean package: libraries `Decode` (default) and `DecodeUpstream`; the mirror is pinned at `cf33598912f22fb27710f3dc09dba2623aa1c0af`. |
+| `lean/Decode.lean`, `lean/Decode/Hypotheses.lean` | Root module; A and I as `Decode007.HypA` and `Decode007.HypI`, with copies of the announced definitions. |
+| `lean/Decode/Height.lean`, `Sharp.lean`, `SharpReal.lean`, `Decoding.lean`, `Tail.lean` | The 67 theorems (as in revisions 2 and 3, with the restated hypotheses). |
+| `lean/Decode/Audit.lean`, `lean/DecodeUpstream/Audit.lean` | Generated: `#print axioms` for every theorem, `#check` and `#print` for the main statements and definitions. |
+| `lean/DecodeUpstream.lean`, `lean/DecodeUpstream/Bridge.lean` | Generated bridge: the copies are the announced definitions; the 67 theorems with the announced statements. |
+| `lean/verify.sh`, `lean/tools/` | Check script and its tools: source scan, generators, checks of pins, build output and axioms, comparison with revision 2, tests of the script and of the checkers. |
+| `lean/certxiv.json`, `lean/verify_generated.py`, `lean/verify_numerics.py` | Manifest and Python checks of the replay of certXiv. |
+| `lean/code/`, `lean/expected/`, `lean/reference/` | Unchanged copies of `code/check*.py`, of `logs/*_output.txt` and of `lean/logs/axioms_rev2_2026-12-09.log`. |
+| `lean/logs/README.md` and the files it lists | Logs of the two runs of 10 December 2026. |
+| `logs/reference_checks_2026-12-10.md` | Record of the checks of the references. |
+

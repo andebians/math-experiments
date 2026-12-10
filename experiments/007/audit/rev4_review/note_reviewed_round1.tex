@@ -1,0 +1,1523 @@
+% A Conditional Height Bound for Preimages of (x,y) -> x^n + 3y^n
+% (revision 1 had the title: Conditional Effective Decoding of Rational Polynomial Injections)
+% Research note, revision 4 (10 December 2026; answers the review of the certXiv archive, and the Lean development
+% moves to the repository github.com/andebians/experiment-007-lean).  Experiment 007 of the Math Experiments archive
+% (repository github.com/andebians/math-experiments, directory experiments/007).  Not peer-reviewed.
+% Revision 1 (8 December 2026) was a Markdown note; it is preserved in the repository history, as are revisions 2 and 3.
+%
+% Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
+% pdflatex and lualatex (not tested).
+\documentclass[11pt,reqno]{amsart}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage[letterpaper,margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+% allow line breaks in URLs and in Lean names after underscores and hyphens
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\_\do\-}\makeatother
+% Lean names: typewriter, no escaping of underscores needed
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+% Lean expressions that contain spaces (and no underscores): plain typewriter
+\newcommand{\code}[1]{\texttt{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\hypA}{\textup{(A)}}
+\newcommand{\hypI}{\textup{(I)}}
+% a hexadecimal identifier, printed in pieces so that a line break is possible between them
+\newcommand{\hexid}[1]{\texttt{#1}}
+\emergencystretch=3em
+
+\begin{document}
+
+\title[A conditional height bound for preimages]{A Conditional Height Bound for Preimages of\\
+$(x,y)\mapsto x^n+3y^n$}
+% The author line follows the convention of the archive.  The mathematical content was generated
+% by an AI system; see the notice below the abstract and Section 13.
+\author{Math Experiments, Experiment 007}
+\date{10 December 2026 (revision 4; revision 1 is dated 8 December 2026, revisions 2 and 3 are dated 9 December 2026)}
+
+\begin{abstract}
+Two Lean statements that were announced without proof in December 2026 are taken as hypotheses:
+an abc inequality for coprime natural numbers with explicit constants, called \hypA{} here, and
+the injectivity of $(x,y)\mapsto x^n+3y^n$ on $\Q\times\Q$ for every odd $n$ above an explicit
+threshold, called \hypI.  Under \hypA{} we bound every rational solution of $x^n+3y^n=z$ in terms
+of~$z$: if $x=a/q$, $y=b/q$ with $\gcd(a,b,q)=1$, $M=\max(|a|,|b|,q)$ and $H$ is the height of
+$z$, then $M^{n-6}\le 9\cdot T_3(90)\cdot H^2$ for $n\ge 6$ and
+$M^{4n-15}\le 243\cdot T_3(126)^4\cdot H^5$ for $n\ge 4$, where $T_3(t)=2^{2^{2^t}}$.  Both are
+instances of one inequality that holds at every level of the hypothesis.  Consequences, as formal
+statements: $z$ is a value of the polynomial if and only if an explicit finite box of integer
+triples contains a preimage; under \hypI{} that preimage is unique; and for
+$n\ge 10+2^{2^{90}}+2L$ a number of height less than $2^L$ is a value if and only if it is one
+of the integers $-4,\dots,4$ ($n$ odd) or one of $0,1,3,4$ ($n$ even), and for odd $n$ its
+preimage is then unique under \hypA{} alone.  The uniqueness of the preimage of a value of
+arbitrary height is derived from \hypI; the results on bounded heights only give conditions under
+which \hypI{} is not used.  All these statements were checked by the Lean kernel, with \hypA{}
+and \hypI{} as explicit hypotheses and no axioms other than the three standard axioms of Lean.
+The proof is the routine abc computation for a three-term equation; no new idea is claimed.
+Under \hypA{} the box has computable bounds, so an exhaustive search decides in principle whether
+$z$ is a value and finds its preimages.  The constants are astronomically large: the search
+cannot be carried out at any size of interest, and no complexity statement and no cryptographic
+application follows.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Notice.}  The mathematical content of this note was generated primarily by an AI
+system under human direction.  It has not been reviewed by a human expert.  Both hypotheses are
+unproved announced statements, and nothing in this note supports their truth.  See
+Sections~\ref{sec:formal}, \ref{sec:limits} and~\ref{sec:prov}.
+
+\section{Introduction}\label{sec:intro}
+
+On 7 December 2026 an archive of 41 Lean~4 files was announced by L.~Alp\"oge~\cite{ann}.  Each
+file states one theorem, named \lean{statement}, and replaces its proof by \lean{sorry}; the
+announcement says that the proofs will follow.  When this note was written no proof had been released
+(Section~\ref{sec:upstream}).  We use two of the 41 statements, and only as hypotheses:
+\begin{itemize}
+\item[\hypA] an abc inequality for coprime natural numbers with explicit constants (file
+\lean{AbcInequalityRationals.lean});
+\item[\hypI] the injectivity of $(x,y)\mapsto x^n+3y^n$ on $\Q\times\Q$ for every odd
+$n\ge T_6(421)$ (file \lean{FueterPolyaExplicit.lean}).
+\end{itemize}
+Their exact wording is in Section~\ref{sec:hyp}.
+
+If \hypI{} holds, a pair of rational numbers can be stored in the single rational number
+$z=x^n+3y^n$.  Statement \hypI{} does not say how the pair is recovered from $z$, and it does not
+say which numbers $z$ are values.  We call these two questions the decoding problem.  Hypothesis
+\hypA{} answers them in principle.  It bounds the numerators and the common denominator of every
+solution $(x,y)$ of $x^n+3y^n=z$ by an explicit function of the height of $z$.  This holds for
+every $n\ge4$, even or odd, and does not use \hypI.  The bound reduces both questions to an
+exhaustive search over a finite set of integer triples whose bounds are computable, which is an
+algorithm in principle; it cannot be carried out at any size of interest, and this note implements
+no algorithm.
+
+\subsection*{Results}
+Let $x=a/q$ and $y=b/q$ with integers $a,b,q$, $q>0$, $\gcd(a,b,q)=1$, let $M=\max(|a|,|b|,q)$,
+and let $H$ be the maximum of the absolute value of the numerator and of the denominator of
+$z=x^n+3y^n$.  Assume \hypA.
+\begin{enumerate}
+\item For every $n\ge2$ and every integer $j\ge0$ we have
+$M^{n(j+1)}\le 3^{j+2}\,T_3(12j+90)^{j+1}\,H^{j+2}\,M^{3j+6}$
+(Proposition~\ref{prop:main}).  For $j=0$ this gives $M^{n-6}\le 9\,T_3(90)\,H^2$ when $n\ge6$,
+and for $j=3$ it gives $M^{4n-15}\le243\,T_3(126)^4\,H^5$ when $n\ge4$.
+\item Let $n\ge4$.  A rational number $z$ is a value of $(x,y)\mapsto x^n+3y^n$ if and only if a
+finite box of integer triples $(a,b,q)$, with explicit side length, contains a triple with
+$(a/q)^n+3(b/q)^n=z$; every preimage of $z$ is represented in the box
+(Theorems~\ref{thm:box} and~\ref{thm:box4}).
+\item Under \hypA{} and \hypI, for odd $n\ge T_6(421)$, the preimage found in the box is the only
+preimage (Theorem~\ref{thm:decode}).  For this, \hypI{} is not needed when $H<2^L$ with
+$L=\lfloor(n-10-T_2(90))/2\rfloor$ (Theorem~\ref{thm:tailunique}, Remark~\ref{rem:roleI}), nor,
+by an argument that is checked by hand and not in Lean, when
+$2\,(9\,T_3(90)\,H^2)^{2/(n-6)}\le n$ (Remark~\ref{rem:uniq}); for these $n$ the second condition
+allows heights with about $\frac n4\log_2n$ binary digits.  For a fixed $n$ neither condition covers
+all $z$.  Both are sufficient conditions under which \hypI{} is not used; we do not show that
+\hypI{} is needed for any $z$.
+\item If $n\ge 10+2^{2^{90}}+2L$, then all preimages of numbers $z$ of height less than $2^L$
+have coordinates in $\{-1,0,1\}$.  A number of height less than $2^L$ is then a value if and
+only if it is one of the integers from $-4$ to $4$ ($n$ odd) or one of $0,1,3,4$ ($n$ even)
+(Theorems~\ref{thm:small}--\ref{thm:tailexp}).  For odd $n$ such a value has only one preimage,
+under \hypA{} alone (Theorem~\ref{thm:tailunique}).  These statements concern the values of
+bounded height.  For every $n\ge1$ the image itself is infinite, since it contains all $n$-th
+powers; for $n=0$ the map is constant with value $4$ (with $0^0=1$, as in Lean).
+\end{enumerate}
+All theorems, propositions, corollaries and lemmas of Sections~\ref{sec:bound}--\ref{sec:tail}
+have been formalised in Lean~4 and checked by its kernel; the names of the Lean theorems are given
+with each statement.  Of the remarks, only the parts that name a Lean theorem, in their text or in
+Table~\ref{tab:lean}, are formalised.  Section~\ref{sec:formal} says exactly what was checked and what was not.
+
+\subsection*{What is new}
+The proof of the height bound is the standard computation that derives, from the abc conjecture,
+a bound for the solutions of a three-term equation $Ax^n+By^n=Cz^n$.  We claim no new idea
+(Section~\ref{sec:novelty}).  What we did not find in the literature is the explicit bound, with
+its dependence on the height of $z$ at every level $j$ of \hypA, and its consequences stated as
+theorems; all theorems, propositions, corollaries and lemmas of
+Sections~\ref{sec:bound}--\ref{sec:tail} are machine-checked.  Section~\ref{sec:corr} lists the
+revisions of this note and the corrections they made.
+
+\subsection*{Title and vocabulary}
+Revision~1 had the title ``Conditional Effective Decoding of Rational Polynomial Injections''.
+The title was changed, because the note implements no algorithm and because most of its results
+do not use the injectivity hypothesis \hypI.  The words ``decoding'' and ``box'' and the Lean names
+\lean{decode}, \lean{searchBound} and \lean{searchBound4} are kept for continuity.  They name
+statements and numbers, not implemented procedures; the search that they describe is an algorithm
+only in principle (Section~\ref{sec:limits}).  In the names of the Lean files and theorems the word
+``sharp'' means ``sharpened with respect to revision~1''.  No optimality is claimed, neither for
+the exponents nor for the factors $3^{j+2}$, $9$ and $243$.
+
+\subsection*{Caveats}
+Every theorem, proposition, corollary and lemma assumes \hypA, except Theorem~\ref{thm:unique},
+which assumes only \hypI, and Lemmas~\ref{lem:rad}--\ref{lem:three}, \ref{lem:prim}
+and~\ref{lem:sb} and Proposition~\ref{prop:restricted}, which assume neither;
+Theorem~\ref{thm:decode} assumes both.  Remark~\ref{rem:uniq}(i) needs no hypothesis either.  The
+constant $T_3(90)=2^{2^{2^{90}}}$ has $2^{2^{90}}+1$ binary digits.  The ``finite box''
+and the ``threshold'' of the results above are mathematical statements.  Under \hypA{} the box
+gives an exhaustive search that terminates, but the search cannot be carried out at any size of
+interest, and we make no statement on running times (Section~\ref{sec:limits}).
+
+\section{Hypotheses and notation}\label{sec:hyp}
+
+\subsection*{Towers and radicals}
+Put $T_0(t)=t$ and $T_{k+1}(t)=2^{T_k(t)}$ for natural numbers $k,t$.  Thus
+$T_2(90)=2^{2^{90}}$ and $T_3(90)=2^{2^{2^{90}}}$.  We write
+\[
+K_j=T_3(12j+90)\qquad(j\ge0),
+\]
+so that $K_0=T_3(90)$ and $K_3=T_3(126)$.  For a natural number $m\ge1$, $\rad(m)$ is the product
+of the primes dividing $m$.
+
+\subsection*{Hypothesis \hypA}
+\emph{For every natural number $j$ and all natural numbers $a,b,c$ with $a>0$, $b>0$,
+$\gcd(a,b)=1$ and $a+b=c$,}
+\begin{equation}\label{eq:A}
+c\;\le\;T_3(12j+90)\cdot\rad(abc)^{\,1+\frac1{j+1}} .
+\end{equation}
+This is \lean{AbcInequalityRationals.Statement}.  In the Lean file, \lean{Statement} is defined as
+\lean{AbcStatement.AbcInequality}, which says: for all $n:\N$, the proposition
+\lean{NaturalInequalityAt}~$\varepsilon$~$K$ holds for the real number $\varepsilon=1/(n+1)$ and
+for $K$ equal to the natural number \lean{tower}~$3$~$(12n+90)$, cast to the real numbers.
+Here \lean{NaturalInequalityAt}~$\varepsilon$~$K$ says: for all $a,b,c:\N$ with $0<a$, $0<b$,
+$a$ and $b$ coprime and $a+b=c$, the real number $c$ is at most
+$K\cdot r^{1+\varepsilon}$, where $r$ is \lean{naturalRadical}~$(a\cdot b\cdot c)$ and the power
+is a power of real numbers.  Further, \lean{naturalRadical}~$m$ is the product of the elements of
+the finite set \lean{m.primeFactors}; \lean{tower}~$0$~$x$ is $x$; and \lean{tower}~$(h+1)$~$x$ is
+$2$ to the power \lean{tower}~$h$~$x$.  Our $j$ is the variable $n$ of the Lean file, and
+$T_k(t)$ is \lean{tower}~$k$~$t$.
+
+\subsection*{Hypothesis \hypI}
+\emph{For every odd natural number $n$ with $n\ge T_6(421)$, the map
+$\Q\times\Q\to\Q$, $(x,y)\mapsto x^n+3y^n$, is injective.}
+
+This is \lean{FueterPolyaExplicit.Statement}.  In the Lean file it is defined as
+\code{InjectiveFrom 421}, where \lean{InjectiveFrom}~$z$ says: for all $n:\N$, if $n$ is odd and
+$f^{[6]}(z)\le n$ for $f(x)=2^x$, then the function $p\mapsto p_1^{\,n}+3p_2^{\,n}$ on
+$\Q\times\Q$ is injective.  Here $f^{[6]}$ is the sixth iterate, so that $f^{[6]}(421)=T_6(421)$.
+
+\subsection*{Source}
+Both files were taken from the public mirror~\cite{ann} of the announced archive at commit
+\hexid{cf33598912f22fb27710}\allowbreak\hexid{f3dc09dba2623aa1c0af}.  Their git blob identifiers
+are \hexid{d8cda33add567d0deb86}\allowbreak\hexid{d966a8572eb39fe2c4db} for the first file and
+\hexid{96b2a1b36c424131716e}\allowbreak\hexid{c4b043b78e5b6735cccc} for the second.
+The definitions as printed by Lean are in the file \lean{lean/logs/axioms_rev2_2026-12-09.log},
+and again in the file \lean{lean/logs/run_2026-12-10/axioms_report_upstream.txt} of revision~4.
+Each file also contains a theorem \code{statement : Statement := sorry}.  These two theorems are
+not used.  In this note, and in the Lean development, \hypA{} and \hypI{} occur only as
+hypotheses: every result that depends on one of them says so, and the corresponding Lean theorem
+has the hypothesis as an explicit argument.  Since revision~4 the Lean development states the two
+hypotheses in a file of its own, \lean{Decode/Hypotheses.lean}, as the propositions
+\lean{Decode007.HypA} and \lean{Decode007.HypI}, with copies of the definitions of the two
+announced files;
+a separate part of the development proves that they are equal to
+\lean{AbcInequalityRationals.Statement} and \lean{FueterPolyaExplicit.Statement}
+(Section~\ref{sec:formal}).  The name of the second file suggests the conjecture
+of Fueter and P\'olya; the statement is a different one (this is also noted in~\cite{rub}), and
+we use it only in the form written above.
+
+\subsection*{Data}
+Throughout, $n$ is a natural number.
+\begin{itemize}
+\item A \emph{primitive representation} of a pair $(x,y)\in\Q^2$ is a triple of integers $(a,b,q)$
+with $q>0$, $x=a/q$, $y=b/q$ and $\gcd(a,b,q)=1$.  Every pair has one
+(Lemma~\ref{lem:prim}).  We put $M=\max(|a|,|b|,q)$; this is an integer $\ge1$.
+\item For $z\in\Q$, written in lowest terms with positive denominator, $\num z$ and $\den z$ are
+its numerator and denominator, and $H(z)=\max(|\num z|,\den z)\ge1$ is its \emph{height}.
+\item \emph{Integer data} are integers $a,b,q,u,v$ with $q>0$, $v>0$, $\gcd(a,b,q)=1$ and
+\begin{equation}\label{eq:int}
+v\,(a^n+3b^n)=u\,q^n .
+\end{equation}
+For integer data we put $M=\max(|a|,|b|,q)$ and $H=\max(|u|,v)$.  The fraction $u/v$ need not be
+in lowest terms.  If $(a,b,q)$ is a primitive representation of $(x,y)$ and $z=x^n+3y^n$, then
+\eqref{eq:int} holds with $u=\num z$ and $v=\den z$ (Lean: \lean{rat_equation}), and then
+$H=H(z)$.
+\end{itemize}
+In Lean, $\gcd(a,b,q)=1$ is written \code{Int.gcd (Int.gcd a b) q = 1}, the number $M$ is
+\code{max a.natAbs (max b.natAbs q.natAbs)}, and $H(z)$ is \code{max z.num.natAbs z.den}.
+Subtraction of natural numbers in Lean is truncated at $0$.  In this note a difference of
+exponents such as $n-6$ is written only where it is non-negative, unless we say otherwise.
+All Lean names below are in the namespace \lean{Decode007}.
+
+\section{The height bound}\label{sec:bound}
+
+\begin{proposition}[conditional on \hypA]\label{prop:main}
+Assume \hypA.  Let $n\ge2$ and $j\ge0$ be integers.  Let $x=a/q$ and $y=b/q$ with integers
+$a,b,q$, $q>0$, $\gcd(a,b,q)=1$, and let $z=x^n+3y^n$, $H=H(z)$, $M=\max(|a|,|b|,q)$.  Then
+\begin{equation}\label{eq:main}
+M^{\,n(j+1)}\;\le\;3^{\,j+2}\,K_j^{\,j+1}\,H^{\,j+2}\,M^{\,3j+6}.
+\end{equation}
+In particular,
+\begin{align}
+M^{\,n-6}&\le 9\cdot T_3(90)\cdot H^2 &&\text{for } n\ge6, \label{eq:nine}\\
+M^{\,4n-15}&\le 243\cdot T_3(126)^4\cdot H^5 &&\text{for } n\ge4. \label{eq:four}
+\end{align}
+If $z\ne0$, the factor $H^{j+2}$ in \eqref{eq:main} can be replaced by $|\num z|\cdot H^{j+1}$.
+
+Lean: \lean{sharp_height_bound_all_rat} for \eqref{eq:main}, \lean{height_bound_nine_rat} for
+\eqref{eq:nine}, \lean{height_bound_ge_four_rat} for \eqref{eq:four}, and
+\lean{sharp_height_bound_rat} for the last sentence.
+\end{proposition}
+
+The proposition is the special case $u=\num z$, $v=\den z$ of the following statements about
+integer data, which are what the proof establishes.
+
+\begin{theorem}[integer form]\label{thm:S1}
+Assume \hypA.  Let $n\ge2$ and $j\ge0$, and let $a,b,q,u,v$ be integer data as in
+\eqref{eq:int}, with $u\ne0$.  Then
+\begin{equation}\label{eq:S1}
+M^{\,n(j+1)}\;\le\;3^{\,j+2}\,K_j^{\,j+1}\,|u|\,H^{\,j+1}\,M^{\,3j+6}.
+\end{equation}
+\textup{(Lean: \lean{sharp_height_bound}.)}
+\end{theorem}
+
+\begin{corollary}\label{cor:S2}
+Assume \hypA.  Let $n\ge2$ and $j\ge0$, and let $a,b,q,u,v$ be integer data as in
+\eqref{eq:int}; here $u=0$ is allowed.
+\begin{enumerate}
+\item[(a)] $M^{\,n(j+1)}\le 3^{\,j+2}\,K_j^{\,j+1}\,H^{\,j+2}\,M^{\,3j+6}$.
+\textup{(Lean: \lean{sharp_height_bound_all}.)}
+\item[(b)] If $n(j+1)\ge 3j+6$, then $M^{\,n(j+1)-(3j+6)}\le 3^{\,j+2}\,K_j^{\,j+1}\,H^{\,j+2}$.
+\textup{(Lean: \lean{sharp_height_bound_cancelled}; rational form
+\lean{sharp_height_bound_cancelled_rat}.  In Lean the subtraction is truncated, so that the
+statement is also made, and is trivially true, when $n(j+1)<3j+6$.)}
+\item[(c)] If $n\ge6$, then $M^{\,n-6}\le 9\cdot T_3(90)\cdot H^2$.
+\textup{(Lean: \lean{height_bound_nine}.)}
+\item[(d)] If $n\ge4$, then $M^{\,4n-15}\le 243\cdot T_3(126)^4\cdot H^5$.
+\textup{(Lean: \lean{height_bound_ge_four}.)}
+\end{enumerate}
+\end{corollary}
+
+\begin{proposition}[real exponents]\label{prop:real}
+In the situation of Theorem~\ref{thm:S1} put $\varepsilon=1/(j+1)$.  Then
+\[
+M^{\,n}\;\le\;3^{\,1+\varepsilon}\,K_j\,|u|^{\varepsilon}\,H\,M^{\,3+3\varepsilon}
+\]
+as an inequality of real numbers.
+\textup{(Lean: \lean{sharp_height_bound_real}; the theorem \lean{sharp_height_bound_real_rat} is
+the same statement for rational data with $z\ne0$, $u=\num z$ and $H=H(z)$.)}
+\end{proposition}
+
+The proofs are in Section~\ref{sec:proof}.
+
+\begin{remark}[the case $u=0$]\label{rem:u0}
+Inequality \eqref{eq:S1} is false for $u=0$.  If $u=0$ and $n\ge2$, then $a=b=0$ and $q=1$ (see
+the proof of Corollary~\ref{cor:S2}), so that the left-hand side is $1$ and the right-hand side
+is $0$.  Corollary~\ref{cor:S2}(a) is the form that holds for all $u$.
+\end{remark}
+
+\begin{remark}[where the inequalities have content]\label{rem:content}
+If $n(j+1)\le 3j+6$, then \eqref{eq:main} and \eqref{eq:S1} hold trivially, because $M\ge1$ and
+all other factors on the right are at least $1$.  This is the case for all $j$ when $n\le3$.
+The exponent $n(j+1)-(3j+6)$ in Corollary~\ref{cor:S2}(b) is positive exactly when
+$(n-3)(j+1)\ge4$: for $n\ge7$ and every $j$; for $n=5$ and $n=6$ when $j\ge1$; and for $n=4$ when
+$j\ge3$.  Part~(c) is part~(b) with $j=0$.  For $n=6$ it is the trivial statement
+$1\le 9\,T_3(90)\,H^2$, so that it has content from $n=7$ on.  Part~(d) is part~(b) with $j=3$ and
+has content for every $n\ge4$, since $4n-15\ge1$.  The hypothesis $n\ge2$ is the one made in the
+Lean statements.  It is not a restriction of validity: for $n\le3$, and so also for $n=0$ and
+$n=1$, the inequalities \eqref{eq:main} and \eqref{eq:S1} and Corollary~\ref{cor:S2}(a), (b) are
+trivially true, for the reason just given.  The statements of this section have content only
+from $n=4$ on.
+\end{remark}
+
+\begin{remark}[which part of \hypA{} is used]\label{rem:generic}
+For a given $j$ the proof uses only the inequality \eqref{eq:A} for this one $j$, and only its
+consequence $c^{\,j+1}\le K^{\,j+1}\rad(abc)^{\,j+2}$ with $K=K_j$.  The Lean theorems
+\lean{sharp_bound_ne_zero}, \lean{sharp_bound_all}, \lean{sharp_bound_cancelled},
+\lean{nine_generic} and \lean{four_generic} state Theorem~\ref{thm:S1} and
+Corollary~\ref{cor:S2} with an arbitrary natural number $K\ge1$ in place of $K_j$, under the
+hypothesis that $c^{\,j+1}\le K^{\,j+1}\rad(abc)^{\,j+2}$ for all coprime $a,b>0$ with $a+b=c$
+(Lean: \code{AbcPow j K}).  So \eqref{eq:nine} needs \hypA{} only for $j=0$, which is the
+exponent $2$ on the radical, and \eqref{eq:four} needs it only for $j=3$, the exponent $5/4$.
+\end{remark}
+
+\begin{remark}[the hypotheses on the data]\label{rem:data}
+The numbers $u$ and $v$ are not assumed to be coprime.  The condition $\gcd(a,b,q)=1$ cannot be
+dropped: replacing $(a,b,q)$ by $(ta,tb,tq)$ does not change $z$ and multiplies $M$ by $t$.
+\end{remark}
+
+\begin{remark}[the bound of revision 1]\label{rem:rev1}
+Revision~1 stated: under \hypA, if $n\ge7$, then $M^{\,n-6}\le 27\cdot T_3(90)\cdot H(z)^6$.  This
+is correct.  It follows from \eqref{eq:nine} because $H\ge1$.  It was also formalised directly,
+along the argument of revision~1: Lean theorems \lean{height_bound_rat} (rational data,
+$n\ge7$), \lean{height_bound_of_abc} (integer data, $n\ge7$) and \lean{height_bound_int} (integer
+data, $n\ge6$, with $T_3(90)$ replaced by an arbitrary real number $K\ge1$ such that
+$c\le K\rad(abc)^2$ for all coprime $a,b>0$ with $a+b=c$).  These three are inequalities of real
+numbers.
+\end{remark}
+
+\begin{remark}[statements of this remark are not in Lean]\label{rem:notlean}
+(i) There is a trivial bound in the other direction: $H(z)\le 4M^n$, since $z=(a^n+3b^n)/q^n$
+with $|a^n+3b^n|\le4M^n$ and $q^n\le M^n$.  So $\log M\ge(\log H(z)-\log4)/n$, while
+\eqref{eq:nine} gives $\log M\le(2\log H(z)+\log(9\,T_3(90)))/(n-6)$ for $n\ge7$.
+
+(ii) For $n=2$ no bound for $M$ in terms of $H(z)$ exists.  The numbers
+$x=(1-3t^2)/(1+3t^2)$ and $y=2t/(1+3t^2)$ satisfy $x^2+3y^2=1$ for every $t\in\Q$, so that
+$z=1$ has infinitely many preimages.  We did not examine $n=3$, where for $z\ne0$ the
+equation $x^3+3y^3=z$ defines a curve of genus one.  We make no claim that the exponents of $H$ in
+\eqref{eq:nine} and \eqref{eq:four} are best possible.
+\end{remark}
+
+\section{Proofs of the height bounds}\label{sec:proof}
+
+\begin{lemma}[abc in power form]\label{lem:abc}
+Assume \hypA.  Let $j\ge0$, and let $x,y,t$ be positive integers such that $\gcd(x,y)=1$ and
+one of the three numbers is the sum of the other two.  Then
+\[
+\max(x,y,t)^{\,j+1}\;\le\;K_j^{\,j+1}\,\rad(xyt)^{\,j+2}.
+\]
+\textup{(Lean: \lean{abcPow_of_statement} for the case $x+y=t$, and \lean{abcPow_max}.)}
+\end{lemma}
+
+\begin{proof}
+Suppose first that $x+y=t$, and put $r=\rad(xyt)$.  By \eqref{eq:A} for the given $j$ we have
+$t\le K_j\,r^{1+1/(j+1)}$.  Both sides are non-negative real numbers, so we may raise the
+inequality to the power $j+1$.  Since $\bigl(r^{1+1/(j+1)}\bigr)^{j+1}=r^{\,j+2}$, we get
+$t^{\,j+1}\le K_j^{\,j+1}r^{\,j+2}$, which is an inequality between natural numbers.  Now suppose
+that $y+t=x$.  A common divisor of $y$ and $t$ divides $x$ and
+$y$, so $\gcd(y,t)=1$, and the first case applies to the triple $(y,t,x)$.  The case $x+t=y$ is
+treated in the same way.  In each case the sum is the largest of the three numbers, and the
+product of the three numbers is $xyt$.
+\end{proof}
+
+\begin{lemma}\label{lem:rad}
+Let $m$, $N\ge1$ and $k\ge1$ be natural numbers such that $m$ divides $N^k$.  Then $\rad(m)$
+divides $N$.  In particular $\rad(m)\le N$.
+\textup{(Lean: \lean{naturalRadical_dvd_of_dvd_pow}, \lean{naturalRadical_le_of_dvd_pow}.)}
+\end{lemma}
+
+\begin{proof}
+Every prime that divides $m$ divides $N^k$ and hence $N$.  So $\rad(m)$ is a product of distinct
+primes dividing $N$, and such a product divides $N$.
+\end{proof}
+
+\begin{lemma}[two-term equations]\label{lem:deg}
+Let $n\ge1$, let $c\in\{1,2,3\}$, and let $W,Q,U,V$ be natural numbers with $V\ge1$,
+$\gcd(W,Q)=1$ and $V\,c\,W^n=U\,Q^n$.  Then $W^n\le\max(U,V)$ and $Q^n\le3\max(U,V)$.
+\textup{(Lean: \lean{degenerate}.)}
+\end{lemma}
+
+\begin{proof}
+We have $\gcd(W^n,Q^n)=1$.  If $U=0$, then $W^n=0$ because $Vc\ge1$.  If $U\ge1$, then $W^n$
+divides $U\,Q^n$ and is coprime to $Q^n$, so $W^n$ divides $U$, and $W^n\le U$.  In both cases
+$W^n\le\max(U,V)$.  Next, $Q^n$ divides $V\,c\,W^n$ and is coprime to $W^n$, so $Q^n$ divides
+$Vc$.  As $Vc\ge1$, this gives $Q^n\le Vc\le 3\max(U,V)$.
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+Let $n\ge2$, and let $A$ and $B$ be natural numbers with $B\ge1$.  Then $A^n\ne3B^n$.
+\textup{(Lean: \lean{no_pow_eq_three_mul_pow}.)}
+\end{lemma}
+
+\begin{proof}
+Suppose that $A^n=3B^n$.  Then $B^n$ divides $A^n$, so $B$ divides $A$.  Write $A=Bk$.  Then
+$k^n=3$.  This is impossible, since $k\le1$ gives $k^n\le1$ and $k\ge2$ gives $k^n\ge4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S1}]
+We have $M\ge q\ge1$, $H\ge v\ge1$, $|u|\ge1$ and $K_j\ge1$.
+
+\smallskip\noindent\emph{The degenerate case: $a=0$ or $b=0$}
+(Lean: \lean{degenerate_Mn}, \lean{deg_finish}).
+Let $a=0$.  Then $\gcd(|b|,q)=\gcd(a,b,q)=1$, and taking absolute values in \eqref{eq:int} gives
+$v\cdot3\cdot|b|^n=|u|\,q^n$.  Lemma~\ref{lem:deg} with $c=3$, $W=|b|$, $Q=q$, $U=|u|$, $V=v$
+gives $|b|^n\le H$ and $q^n\le3H$.  Since $M=\max(|b|,q)$, we get $M^n\le3H$.  If $b=0$, the same
+argument with $c=1$ and $W=|a|$ gives $M^n\le3H$ again.  Hence
+\[
+M^{\,n(j+1)}\le 3^{\,j+1}H^{\,j+1}\le 3^{\,j+2}\,K_j^{\,j+1}\,|u|\,H^{\,j+1}\,M^{\,3j+6}.
+\]
+This part of the proof does not use \hypA.  The bound $M^n\le3H$ also does not use $u\ne0$.
+
+\smallskip\noindent\emph{The main case: $a\ne0$ and $b\ne0$}
+(Lean: \lean{sharp_main_case}, \lean{sharp_nat_core}).  Only $n\ge1$ is used here.
+
+\emph{Step 1.}  Let $e=\gcd(a,b)\ge1$ and write $a=a_1e$, $b=b_1e$.  Then $\gcd(a_1,b_1)=1$ and
+$a_1b_1\ne0$.  The hypothesis $\gcd(a,b,q)=1$ says that $\gcd(e,q)=1$.
+
+\emph{Step 2.}  Put $w=a_1^{\,n}+3b_1^{\,n}$.  Equation \eqref{eq:int} reads $v\,e^n\,w=u\,q^n$.
+So $e^n$ divides $u\,q^n$.  Since $\gcd(e^n,q^n)=1$, $e^n$ divides $u$.  Write $|u|=e^n\,u_1$
+with an integer $u_1\ge1$.  Taking absolute values and cancelling $e^n$ gives
+\begin{equation}\label{eq:vw}
+v\,|w|=u_1\,q^n .
+\end{equation}
+In particular $w\ne0$, and $|w|$ divides $u_1q^n$.
+
+\emph{Step 3.}  Let $g=\gcd(a_1^{\,n},3b_1^{\,n})$.  Then $g$ divides
+$\gcd(3a_1^{\,n},3b_1^{\,n})=3\gcd(a_1^{\,n},b_1^{\,n})=3$, so $g\in\{1,3\}$.  Put
+\[
+x=|a_1|^n/g,\qquad y=3|b_1|^n/g,\qquad t=|w|/g .
+\]
+These are positive integers, because $g$ divides $a_1^{\,n}$, $3b_1^{\,n}$ and their sum $w$.
+We have $\gcd(x,y)=1$.  The integers $X=a_1^{\,n}/g$ and $Y=3b_1^{\,n}/g$ satisfy $X+Y=w/g\ne0$,
+and $x=|X|$, $y=|Y|$, $t=|X+Y|$.  According to the signs of $X$ and $Y$, one of $x+y=t$,
+$y+t=x$, $x+t=y$ holds.  Hence $x$, $y$ and $t$ are pairwise coprime: a common divisor of two of
+them divides the third, and $\gcd(x,y)=1$.  So in each of the three cases the two summands are
+coprime, as \hypA{} requires (Lean: \lean{abcPow_max}).
+
+\emph{Step 4 (abc).}  Let $m=\max(x,y,t)$ and $R=\rad(xyt)$.  By Lemma~\ref{lem:abc},
+\begin{equation}\label{eq:abcm}
+m^{\,j+1}\le K_j^{\,j+1}R^{\,j+2}.
+\end{equation}
+This is the only place where \hypA{} is used.
+
+\emph{Step 5 (the radical).}  Let $P=|a_1b_1|\,u_1\,q\ge1$.  We claim that $gR\le3P$.
+If $g=1$, then $x=|a_1|^n$, $y=3|b_1|^n$, and $t=|w|$ divides $u_1q^n$ by \eqref{eq:vw}.  So $xyt$
+divides $|a_1|^n\cdot3|b_1|^n\cdot u_1q^n$, which divides $(3P)^n$ because $n\ge1$.
+Lemma~\ref{lem:rad} gives $R\le3P$.
+If $g=3$, then $x$ divides $|a_1|^n$, $y=|b_1|^n$, and $t$ divides $|w|$, which divides
+$u_1q^n$.  So $xyt$ divides $|a_1|^n\,|b_1|^n\,u_1q^n$, which divides $P^n$.
+Lemma~\ref{lem:rad} gives $R\le P$, that is, $gR\le3P$.
+
+\emph{Step 6 (sizes).}  Let $T=e^n\,g\,m$.  Then
+\begin{align*}
+|a|^n&=e^n|a_1|^n=e^n\,g\,x\le T,\\
+|b|^n&\le3|b|^n=e^n\cdot3|b_1|^n=e^n\,g\,y\le T,\\
+|u|\,q^n&=e^n\,u_1\,q^n=e^n\,v\,|w|=v\,e^n\,g\,t\le v\,T,
+\end{align*}
+where the third line uses \eqref{eq:vw}.
+
+\emph{Step 7 (abc bounds $T$).}  We have $|a|\,|b|\,|u|\,q=(|a_1|e)(|b_1|e)(e^nu_1)\,q=e^{\,n+2}P$.
+Using \eqref{eq:abcm}, then $g\ge1$, then Step~5, and finally $e\ge1$ and $n(j+1)\le(n+2)(j+2)$,
+we get
+\begin{align*}
+T^{\,j+1}=e^{\,n(j+1)}g^{\,j+1}m^{\,j+1}
+&\le e^{\,n(j+1)}\,K_j^{\,j+1}\,g^{\,j+1}R^{\,j+2}
+\le e^{\,n(j+1)}\,K_j^{\,j+1}\,(gR)^{\,j+2}\\
+&\le e^{\,n(j+1)}\,K_j^{\,j+1}\,(3P)^{\,j+2}
+\le 3^{\,j+2}\,K_j^{\,j+1}\,\bigl(e^{\,n+2}P\bigr)^{j+2}\\
+&=3^{\,j+2}\,K_j^{\,j+1}\,\bigl(|a|\,|b|\,|u|\,q\bigr)^{j+2}.
+\end{align*}
+
+\emph{Step 8 (assembly).}  Since $|a|,|b|,q\le M$, Step~7 gives
+\begin{equation}\label{eq:T}
+T^{\,j+1}\le 3^{\,j+2}\,K_j^{\,j+1}\,|u|^{\,j+2}\,M^{\,3j+6}.
+\end{equation}
+If $M=|a|$ or $M=|b|$, then $M^n\le T$ by Step~6, so $M^{\,n(j+1)}\le T^{\,j+1}$, and
+\eqref{eq:S1} follows from \eqref{eq:T} and $|u|^{\,j+2}=|u|\cdot|u|^{\,j+1}\le|u|\,H^{\,j+1}$.
+If $M=q$, then Step~6 and \eqref{eq:T} give
+\[
+|u|^{\,j+1}q^{\,n(j+1)}\le v^{\,j+1}\,T^{\,j+1}
+\le v^{\,j+1}\cdot3^{\,j+2}\,K_j^{\,j+1}\,|u|^{\,j+2}\,M^{\,3j+6}.
+\]
+Dividing by $|u|^{\,j+1}>0$ and using $v\le H$ gives \eqref{eq:S1}.
+\end{proof}
+
+\begin{remark}[where the hypotheses enter]\label{rem:where}
+The condition $\gcd(a,b,q)=1$ is used in Step~1, in the form $\gcd(e,q)=1$, and in the degenerate
+case, in the form $\gcd(b,q)=1$ or $\gcd(a,q)=1$.  Hypothesis \hypA{} is used once, in Step~4,
+for one triple and one value of $j$.  The hypothesis $n\ge2$ is not used in the proof of
+Theorem~\ref{thm:S1}: the proof above works for $n\ge1$.  In Lean the main case
+(\lean{sharp_main_case}) and the bound of the degenerate case (\lean{degenerate_Mn}) are proved
+for $n\ge1$, and the combined theorem \lean{sharp_height_bound} assumes $n\ge2$; for $n\le3$ the
+inequality is trivial anyway.  The hypothesis $n\ge2$ is used in Corollary~\ref{cor:S2} when
+$u=0$.  Coprimality of $u$ and $v$ is not used.
+\end{remark}
+
+\begin{remark}[comparison with revision 1]\label{rem:lost}
+Revision~1 applied abc to the triple $(v\,a^n,\,3v\,b^n,\,u\,q^n)$ divided by its greatest common
+divisor $g'$, and used the bounds $g'\le3|u|v$ and $\rad\le3|u|v\,M^3$.  This gives
+$M^n\le 27\,K_0\,H^6M^6$.  The factors $v$ and $e^n$ are common to all three terms.  Removing them
+first, as in Steps~1 to~3, leaves a triple whose greatest common divisor is $1$ or $3$, and a
+radical bounded by $3|a_1b_1|u_1q/g$.  For $j=0$ this gives $M^n\le9\,K_0\,|u|\,H\,M^6$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:S2}]
+(a) If $u\ne0$, this follows from Theorem~\ref{thm:S1} and $|u|\le H$.  Let $u=0$.  Then
+$a^n+3b^n=0$ by \eqref{eq:int}, because $v\ne0$.  If $a\ne0$ and $b\ne0$, then $|a|^n=3|b|^n$,
+which contradicts Lemma~\ref{lem:three}; this is where $n\ge2$ is used.  So $a=0$ or $b=0$, and
+the degenerate case of the proof of Theorem~\ref{thm:S1} gives $M^n\le3H$.  Hence
+$M^{\,n(j+1)}\le3^{\,j+1}H^{\,j+1}\le3^{\,j+2}K_j^{\,j+1}H^{\,j+2}M^{\,3j+6}$.  (In fact $a=b=0$
+and then $q=\gcd(a,b,q)=1$, so $M=1$.)  Lean: \lean{sharp_bound_all}.
+
+(b) Divide (a) by $M^{\,3j+6}\ge1$.
+
+(c) Take $j=0$ in (b): the exponent is $n-6$, and $3^2K_0=9\,T_3(90)$.
+
+(d) Take $j=3$ in (b): the exponent is $4n-15\ge1$, and $3^5K_3^{\,4}=243\,T_3(126)^4$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:real}]
+Let $\rho$ be the right-hand side.  It is a non-negative real number, and
+$\rho^{\,j+1}=3^{\,j+2}K_j^{\,j+1}|u|\,H^{\,j+1}M^{\,3j+6}$, because
+$(1+\varepsilon)(j+1)=j+2$, $\varepsilon(j+1)=1$ and $(3+3\varepsilon)(j+1)=3j+6$.  By
+Theorem~\ref{thm:S1}, $(M^n)^{j+1}\le\rho^{\,j+1}$.  Hence $M^n\le\rho$.
+(Lean: \lean{real_form_of_nat_form}.)
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:main}]
+Multiplying $z=x^n+3y^n$ by $q^n\den z$ gives $\den z\cdot(a^n+3b^n)=\num z\cdot q^n$
+(Lean: \lean{rat_equation}).  So $a,b,q$, $u=\num z$, $v=\den z$ are integer data, and
+$u\ne0$ if and only if $z\ne0$.  Now apply Corollary~\ref{cor:S2}(a), (c), (d) and
+Theorem~\ref{thm:S1}.
+\end{proof}
+
+\section{Decoding statements}\label{sec:decode}
+
+\begin{lemma}[no hypothesis]\label{lem:prim}
+Every pair $(x,y)\in\Q^2$ has a primitive representation: there are integers $a,b,q$ with $q>0$,
+$x=a/q$, $y=b/q$ and $\gcd(a,b,q)=1$.
+\textup{(Lean: \lean{exists_primitive_rep}.)}
+\end{lemma}
+
+\begin{proof}
+Write $x=x_1/x_2$ and $y=y_1/y_2$ with integers $x_1,y_1$ and positive integers $x_2,y_2$.  Put
+$a_0=x_1y_2$, $b_0=y_1x_2$ and $q_0=x_2y_2>0$, and let $d=\gcd(a_0,b_0,q_0)\ge1$.  Then
+$a=a_0/d$, $b=b_0/d$, $q=q_0/d$ have the required properties.
+\end{proof}
+
+For $z\in\Q$ put
+\[
+B(z)=9\cdot T_3(90)\cdot H(z)^2,\qquad B_4(z)=243\cdot T_3(126)^4\cdot H(z)^5 .
+\]
+These are natural numbers (Lean: \lean{searchBound}, \lean{searchBound4}).  Despite the Lean
+names they are bounds, not implemented procedures.  A search through the boxes below is an
+algorithm in principle; no search is carried out in this note, and none is feasible.  Intervals such as
+$[-B,B]$ and $[1,B]$ below are intervals of integers; in Lean they are the finite sets
+\lean{Finset.Icc}.
+
+\begin{theorem}[finite box, $n\ge7$]\label{thm:box}
+Assume \hypA.  Let $n\ge7$, let $z\in\Q$ and $B=B(z)$.
+\begin{enumerate}
+\item[(a)] If $x,y\in\Q$ satisfy $x^n+3y^n=z$, then there are integers $a,b\in[-B,B]$ and
+$q\in[1,B]$ such that $x=a/q$, $y=b/q$, $\gcd(a,b,q)=1$ and $\max(|a|,|b|,q)^{\,n-6}\le B$.
+\item[(b)] There exist $x,y\in\Q$ with $x^n+3y^n=z$ if and only if there exist integers
+$a,b\in[-B,B]$ and $q\in[1,B]$ with $(a/q)^n+3(b/q)^n=z$.
+\end{enumerate}
+\textup{(Lean: \lean{preimage_in_box} for (a), \lean{image_iff_box} for (b).)}
+\end{theorem}
+
+\begin{proof}
+(a) Let $(a,b,q)$ be a primitive representation of $(x,y)$ (Lemma~\ref{lem:prim}).  By
+\eqref{eq:nine}, $M^{\,n-6}\le B$.  Since $n-6\ge1$ and $M\ge1$, we get $M\le M^{\,n-6}\le B$.
+Hence $|a|\le B$, $|b|\le B$ and $1\le q\le B$.
+(b) One direction is (a).  For the other take $x=a/q$ and $y=b/q$.
+\end{proof}
+
+\begin{theorem}[finite box, $n\ge4$]\label{thm:box4}
+Assume \hypA.  Let $n\ge4$, let $z\in\Q$ and $B=B_4(z)$.  Then \textup{(a)} and \textup{(b)} of
+Theorem~\ref{thm:box} hold with this $B$, and with $\max(|a|,|b|,q)^{\,4n-15}\le B$ in place of
+$\max(|a|,|b|,q)^{\,n-6}\le B$.
+\textup{(Lean: \lean{preimage_in_box_ge_four}, \lean{image_iff_box_ge_four}.)}
+\end{theorem}
+
+\begin{proof}
+As before, with \eqref{eq:four} in place of \eqref{eq:nine} and $4n-15\ge1$.
+\end{proof}
+
+\begin{theorem}[uniqueness]\label{thm:unique}
+Assume \hypI.  Let $n$ be odd with $n\ge T_6(421)$.  If $x,y,x',y'\in\Q$ satisfy
+$x^n+3y^n=x'^{\,n}+3y'^{\,n}$, then $x=x'$ and $y=y'$.
+\textup{(Lean: \lean{preimage_unique}.)}
+\end{theorem}
+
+\begin{proof}
+This is \hypI{} for this $n$, applied to the pairs $(x,y)$ and $(x',y')$.
+\end{proof}
+
+\begin{theorem}[decoding]\label{thm:decode}
+Assume \hypA{} and \hypI.  Let $n$ be odd with $n\ge T_6(421)$, let $z\in\Q$ and $B=B(z)$.  Then
+there exist $x,y\in\Q$ with $x^n+3y^n=z$ if and only if there exist integers $a,b\in[-B,B]$ and
+$q\in[1,B]$ such that $(a/q)^n+3(b/q)^n=z$ and such that every pair $(x,y)\in\Q^2$ with
+$x^n+3y^n=z$ satisfies $x=a/q$ and $y=b/q$.
+\textup{(Lean: \lean{decode}.)}
+\end{theorem}
+
+\begin{proof}
+We have $T_6(421)\ge421\ge7$, because $t<2^t$ for all $t$ (Lean: \lean{seven_le_of_threshold}).
+If $z$ is a value, Theorem~\ref{thm:box}(b) gives a triple in the box with
+$(a/q)^n+3(b/q)^n=z$, and Theorem~\ref{thm:unique} shows that every preimage equals
+$(a/q,b/q)$.  The converse is clear.
+\end{proof}
+
+\begin{remark}[the role of \hypI{} in Theorem~\ref{thm:decode}]\label{rem:roleI}
+Theorem~\ref{thm:decode} is Theorem~\ref{thm:box}(b) combined with Theorem~\ref{thm:unique}; in
+the Lean proof, \hypI{} enters only through \lean{preimage_unique}, and it is used there for
+every $z$.  For $z$ of small height the conclusion follows without \hypI.  Let $n$ be odd with
+$n\ge T_6(421)$.  If $B(z)<2^{\,n-6}$,
+then all preimages of $z$ lie in $\{-1,0,1\}^2$, and the preimage is unique under \hypA{} alone
+(Theorems~\ref{thm:small} and~\ref{thm:tailunique}).  For such $z$ Theorem~\ref{thm:decode} says
+no more than Theorem~\ref{thm:tail}(a) together with Theorem~\ref{thm:tailunique}.  By
+Lemma~\ref{lem:sb} this covers every $z$ with $H(z)<2^L$, where
+$L=\lfloor(n-10-T_2(90))/2\rfloor$ is about $n/2$; this is the second statement of
+Theorem~\ref{thm:tailunique}.  Remark~\ref{rem:uniq} gives, by an
+argument that is not in Lean, a much larger range of heights in which uniqueness follows from
+\hypA{} alone.  These are sufficient conditions under which \hypI{} can be dispensed with.  They
+do not show that \hypI{} is needed for any $z$, and we make no such claim.
+\end{remark}
+
+\begin{remark}\label{rem:boxes}
+In Theorem~\ref{thm:box}(b) and Theorem~\ref{thm:decode} the triples of the box need not be
+primitive.  So the point $(a/q,b/q)$ is unique in Theorem~\ref{thm:decode}, but the triple need
+not be.  The boxes are finite, but the number $B(z)$ is at least $9\cdot2^{2^{2^{90}}}$.  The
+theorems say that membership in the image is equivalent to a statement about finitely many
+triples.  Since $B(z)$ is computable from $z$ and the equation can be tested exactly in rational
+arithmetic, they give, under \hypA, an exhaustive search that decides in principle whether $z$ is
+a value; the search cannot be carried out in practice (Section~\ref{sec:limits}).
+\end{remark}
+
+\section{The constant tail}\label{sec:tail}
+
+When the exponent is large compared with the height of $z$, the bound \eqref{eq:nine} forces
+$M=1$.  The statements of this section concern the values of bounded height.  For every
+$n\ge1$ the image of $(x,y)\mapsto x^n+3y^n$ itself is infinite: it contains all $n$-th powers of
+rational numbers.  (For $n=0$ the map is constant with value $4$, with $0^0=1$ as in Lean.)  What does not depend on $n$, once $n$ is beyond a threshold that depends on
+the height bound, is the set of values of height below that bound.
+
+\begin{theorem}[small preimages]\label{thm:small}
+Assume \hypA.  Let $n\ge6$, let $x,y,z\in\Q$ with $x^n+3y^n=z$, and suppose that
+$B(z)<2^{\,n-6}$.  Then $x$ and $y$ belong to $\{-1,0,1\}$.
+\textup{(Lean: \lean{small_preimage}.)}
+\end{theorem}
+
+\begin{proof}
+Let $(a,b,q)$ be a primitive representation of $(x,y)$.  By \eqref{eq:nine},
+$M^{\,n-6}\le B(z)<2^{\,n-6}$, so $M<2$.  As $M\ge q\ge1$, we get $q=1$ and $|a|,|b|\le1$.
+\end{proof}
+
+\begin{theorem}[constant tail]\label{thm:tail}
+Assume \hypA.  Let $n\ge6$ and $z\in\Q$ with $B(z)<2^{\,n-6}$.
+\begin{enumerate}
+\item[(a)] If $n$ is odd: there exist $x,y\in\Q$ with $x^n+3y^n=z$ if and only if $z$ is an
+integer with $-4\le z\le4$.
+\item[(b)] If $n$ is even: there exist $x,y\in\Q$ with $x^n+3y^n=z$ if and only if
+$z\in\{0,1,3,4\}$.
+\end{enumerate}
+\textup{(Lean: \lean{image_odd_tail} for (a), \lean{image_even_tail} for (b).)}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:small}, $z$ is a value if and only if $z=s^n+3t^n$ for some
+$s,t\in\{-1,0,1\}$ (Lean: \lean{image_iff_small}).  If $n$ is odd, then $s^n=s$ and $t^n=t$, and
+the nine numbers $s+3t$ are the integers from $-4$ to $4$.  If $n$ is even, then $n\ge2$,
+$s^n=s^2\in\{0,1\}$ and $t^n=t^2\in\{0,1\}$, and the values are $0,1,3,4$.
+\end{proof}
+
+\begin{remark}[where Theorems~\ref{thm:small} and~\ref{thm:tail} have content]\label{rem:tailrange}
+The hypothesis $B(z)<2^{\,n-6}$ can hold only if $n\ge10+T_2(90)$, because
+$B(z)\ge9\,T_3(90)>2^{\,3+T_2(90)}$.  So the condition $n\ge6$ is the range in which the two
+theorems are stated and proved, not a range in which they say something: for $6\le n<10+T_2(90)$
+their hypothesis is never satisfied.
+\end{remark}
+
+\begin{lemma}[no hypothesis]\label{lem:sb}
+Let $z\in\Q$ and let $L$ be a natural number with $H(z)<2^L$.  Then
+$B(z)<2^{\,4+T_2(90)+2L}$.
+\textup{(Lean: \lean{searchBound_lt}.)}
+\end{lemma}
+
+\begin{proof}
+$B(z)=9\cdot2^{T_2(90)}\cdot H(z)^2<2^4\cdot2^{T_2(90)}\cdot2^{2L}$.
+\end{proof}
+
+\begin{theorem}[constant tail, explicit threshold]\label{thm:tailexp}
+Assume \hypA.  Let $L$ be a natural number, let $z\in\Q$ with $H(z)<2^L$, and let
+\[
+n\;\ge\;10+T_2(90)+2L,\qquad T_2(90)=2^{2^{90}}.
+\]
+Then \textup{(a)} and \textup{(b)} of Theorem~\ref{thm:tail} hold for $n$ and $z$.
+\textup{(Lean: \lean{image_odd_tail_explicit}, \lean{image_even_tail_explicit}.)}
+\end{theorem}
+
+\begin{proof}
+We have $n\ge6$ and $n-6\ge4+T_2(90)+2L$.  By Lemma~\ref{lem:sb}, $B(z)<2^{\,n-6}$.
+Apply Theorem~\ref{thm:tail}.
+\end{proof}
+
+\begin{theorem}[uniqueness in the tail, without \hypI]\label{thm:tailunique}
+Assume \hypA.  Let $n$ be odd with $n\ge6$, and let $z\in\Q$ with $B(z)<2^{\,n-6}$.  If
+$x,y,x',y'\in\Q$ satisfy $x^n+3y^n=z$ and $x'^{\,n}+3y'^{\,n}=z$, then $x=x'$ and $y=y'$.  In
+particular, this holds if $H(z)<2^L$ for a natural number $L$ and $n$ is odd with
+$n\ge10+T_2(90)+2L$.
+\textup{(Lean: \lean{preimage_unique_tail}, \lean{preimage_unique_tail_explicit}.)}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:small} the four numbers lie in $\{-1,0,1\}$.  As $n$ is odd, $x^n=x$, and
+likewise for the other three, so that $x+3y=x'+3y'$.  Then $x-x'=3(y'-y)$ is a multiple of $3$
+with $|x-x'|\le2$.  So $x=x'$, and then $y=y'$.  The second statement follows from
+Lemma~\ref{lem:sb}, as in the proof of Theorem~\ref{thm:tailexp}.
+\end{proof}
+
+\begin{theorem}[small preimages for large exponents]\label{thm:lam}
+Assume \hypA.  Let $n\ge6$, and let $L$ and $\lambda$ be natural numbers.  Let $x,y,z\in\Q$ with
+$x^n+3y^n=z$ and $H(z)<2^L$, and suppose that
+\[
+(n-6)\,\lambda\;\ge\;4+T_2(90)+2L .
+\]
+Then every primitive representation $(a,b,q)$ of $(x,y)$ satisfies $\max(|a|,|b|,q)<2^{\lambda}$.
+\textup{(Lean: \lean{preimage_lt_two_pow}.)}
+\end{theorem}
+
+\begin{proof}
+Suppose that $M\ge2^\lambda$.  By \eqref{eq:nine} and Lemma~\ref{lem:sb},
+\[
+2^{\lambda(n-6)}\le M^{\,n-6}\le B(z)<2^{\,4+T_2(90)+2L}\le2^{\lambda(n-6)},
+\]
+a contradiction.
+\end{proof}
+
+In the Lean statement of Theorem~\ref{thm:lam} the hypothesis $n\ge6$ is absent and $n-6$ is the
+truncated difference.  The displayed hypothesis then forces $n\ge7$ and $\lambda\ge1$, so the two
+formulations agree.
+
+\begin{remark}[the consequences listed in revision 1; except for the first sentence of (i), the
+statements of this remark are not in Lean]\label{rem:cons}
+(i) \emph{Uniqueness in the tail.}  For odd $n$ in the situation of Theorem~\ref{thm:small}, the
+preimage of $z$ is unique without \hypI; this is Theorem~\ref{thm:tailunique}.  The preimage is
+$(s,t)$ with $s,t\in\{-1,0,1\}$ and $s+3t=z$, the two balanced ternary digits of $z$.  For even
+$n$ the preimage is unique only up to the signs of $x$ and $y$.
+
+(ii) \emph{Unknown exponent.}  Revision~1 proposed, for $z$ outside $\{-4,\dots,4\}$, to enumerate
+the odd exponents between $T_6(421)$ and the threshold of the tail.  With the threshold of
+Theorem~\ref{thm:tailexp} this range of exponents is empty unless
+$10+T_2(90)+2L>T_6(421)$, that is, unless $L>(T_6(421)-10-T_2(90))/2$.  For all $z$ of height
+less than $2^L$ with a smaller $L$, every odd $n\ge T_6(421)$ is in the range of
+Theorem~\ref{thm:tailexp}.  For such $z$ and $n$ the answer under \hypA{} is: $z$ is a value
+exactly when $z\in\{-4,\dots,4\}$.
+
+(iii) \emph{The ``promise regime''.}  Revision~1 considered pairs $(n,z)$ with
+$(n-6)\lfloor\log_2(L+1)\rfloor\ge D+6L$ for a constant $D=5+T_2(90)$, and stated that on this
+promise ``recognition and finding a preimage are polynomial-time''.  Theorem~\ref{thm:lam} is the
+inequality behind that item, with the sharper bound: the hypothesis implies $M<2^\lambda$.  The
+hypothesis forces $n>2^{2^{90}}/\lambda$.  So the exponent $n$ itself has about $2^{90}$ binary
+digits unless $\lambda$ is astronomically large.  The words ``polynomial time'' of revision~1 are
+withdrawn.  Theorem~\ref{thm:lam} is an inequality and we make no statement on running times.
+\end{remark}
+
+\begin{remark}[uniqueness under \hypA{} in a larger range; checked by hand, not in
+Lean]\label{rem:uniq}
+Theorem~\ref{thm:tailunique} is not the limit of what \hypA{} gives for uniqueness.
+
+(i) \emph{No hypothesis.}  Let $n$ be odd, and let $(a,b,q)$ and $(a',b',q')$ be primitive
+representations of two different pairs $(x,y)\ne(x',y')$ with $x^n+3y^n=x'^{\,n}+3y'^{\,n}$.  Then
+$n<2MM'$, where $M=\max(|a|,|b|,q)$ and $M'=\max(|a'|,|b'|,q')$.
+
+(ii) \emph{Under \hypA.}  Let $n\ge7$ be odd, and let $z\in\Q$ with
+$2^{\,n-6}B(z)^2\le n^{\,n-6}$, that is, $2B(z)^{2/(n-6)}\le n$.  Then $z$ has at most one
+preimage.
+
+For $n\ge8$ the hypothesis of (ii) follows from $B(z)<2^{\,n-6}$, the hypothesis of
+Theorem~\ref{thm:tailunique}.  Since $\log_2B(z)=\log_29+T_2(90)+2\log_2H(z)$, the
+hypothesis of (ii) is equivalent to $2\log_2H(z)\le\frac{n-6}2\log_2\frac n2-T_2(90)-\log_29$.  For odd $n\ge T_6(421)$ this allows
+heights with about $\frac n4\log_2n$ binary digits, where Theorem~\ref{thm:tailunique} allows about
+$\frac n2$.  For a fixed $n$ the range of (ii) is still bounded, so (ii) does not give injectivity.
+We have not determined how far uniqueness for a fixed $n$ follows from \hypA{} alone.
+
+\emph{Proof.}  (i) Put $\alpha=aq'$, $\beta=bq'$, $\gamma=a'q$ and $\delta=b'q$.  Multiplying the equation by
+$q^nq'^{\,n}$ gives $\alpha^n+3\beta^n=\gamma^n+3\delta^n$.  If $\alpha=\gamma$ and $\beta=\delta$, then $x=x'$ and $y=y'$; so
+$(\alpha,\beta)\ne(\gamma,\delta)$.  All four numbers have absolute value at most $MM'$, and they are not all zero; let $S\ge1$ be
+the largest of their absolute values.  As $n$ is odd, $t\mapsto t^n$ is injective on $\Z$ and preserves signs.
+If $\beta=\delta$, then $\alpha^n=\gamma^n$ and $\alpha=\gamma$; hence $\beta\ne\delta$, and then also $\alpha\ne\gamma$, because
+$\alpha^n-\gamma^n=3(\delta^n-\beta^n)\ne0$.  Suppose first that $\max(|\beta|,|\delta|)=S$.  If $\beta$ and $\delta$ are not both
+non-zero of the same sign, then $|\delta^n-\beta^n|\ge S^n$; otherwise the one of smaller absolute value has
+absolute value at most $S-1$.  In both cases $|\delta^n-\beta^n|\ge S^n-(S-1)^n$.  As
+$|\alpha^n-\gamma^n|\le2S^n$, we get $3(S^n-(S-1)^n)\le2S^n$, that is, $S^n\le3(S-1)^n$.  Suppose now that
+$|\beta|,|\delta|\le S-1$.  Then $|\alpha^n-\gamma^n|=3|\delta^n-\beta^n|\le6(S-1)^n$ and $\max(|\alpha|,|\gamma|)=S$.  If
+$|\alpha|=|\gamma|=S$, then $\gamma=-\alpha$ and $|\alpha^n-\gamma^n|=2S^n$; otherwise $|\alpha^n-\gamma^n|\ge S^n-(S-1)^n$.  So in all
+cases $S^n\le7(S-1)^n$.  This is impossible for $S=1$.  For $S\ge2$ it gives
+$n\ln\frac S{S-1}\le\ln7$, and since $\ln\frac S{S-1}\ge\frac1S$ and $\ln7<2$, we get
+$n\le S\ln7<2S\le2MM'$.
+
+(ii) Let $(x,y)$ and $(x',y')$ be preimages of $z$, with primitive representations of sizes $M$
+and $M'$.  By \eqref{eq:nine}, $M^{\,n-6}\le B(z)$ and $M'^{\,n-6}\le B(z)$.  Hence
+$(2MM')^{n-6}\le2^{\,n-6}B(z)^2\le n^{\,n-6}$, so $2MM'\le n$, and (i) shows that the two pairs
+are equal.  \qed
+
+The program \lean{code/check_uniqueness.py} tests (i) by brute force (Section~\ref{sec:formal}).
+\end{remark}
+
+\section{An unconditional restricted case}\label{sec:restricted}
+
+Revision~1 contained the following observation, which needs neither \hypA{} nor \hypI.  It was
+\emph{checked by hand, not in Lean}.  It was also tested on small cases by the program
+\lean{code/check_sharp.py} (Section~\ref{sec:formal}).
+
+\begin{proposition}[checked by hand, not in Lean]\label{prop:restricted}
+Let $n\ge1$.  Let $x=a'/q_1$ and $y=b'/q_2$ be rational numbers in lowest terms, with
+$q_1,q_2\ge1$.  Suppose that $\gcd(q_1,q_2)=1$ and that $x^ny^n\ge0$; the second condition is
+automatic for even $n$.  Put $a=a'q_2$, $b=b'q_1$ and $q=q_1q_2$.  Then $(a,b,q)$ is a primitive
+representation of $(x,y)$, and
+\[
+\max(|a|,|b|,q)^n\;\le\;3\,H(x^n+3y^n).
+\]
+\end{proposition}
+
+\begin{proof}
+We have $\gcd(q_1,a)=1$, because $\gcd(q_1,a')=1$ and $\gcd(q_1,q_2)=1$.  In the same way
+$\gcd(q_2,b)=1$.  A prime dividing $q$ divides $q_1$ or $q_2$, hence it does not divide $a$ or it
+does not divide $b$.  So $\gcd(a,b,q)=1$.
+
+Let $N=a^n+3b^n$, so that $z=x^n+3y^n=N/q^n$.  Let $d_1=\gcd(N,q_1^{\,n})$.  Since $q_1^{\,n}$
+divides $b^n$, $d_1$ divides $N-3b^n=a^n$.  But $d_1$ divides $q_1^{\,n}$, which is coprime to
+$a^n$.  So $d_1=1$.  Let $d_2=\gcd(N,q_2^{\,n})$.  Since $q_2^{\,n}$ divides $a^n$, $d_2$ divides
+$N-a^n=3b^n$.  But $d_2$ divides $q_2^{\,n}$, which is coprime to $b^n$.  So $d_2$ divides $3$.
+As $q_1^{\,n}$ and $q_2^{\,n}$ are coprime, $d=\gcd(N,q^n)=d_1d_2$ divides $3$.
+
+Hence $\den z=q^n/d\ge q^n/3$ and $|\num z|=|N|/d\ge|N|/3$.  The condition $x^ny^n\ge0$ says that
+$a^n$ and $b^n$ do not have opposite signs, so $|N|=|a|^n+3|b|^n\ge\max(|a|^n,|b|^n)$.  Together,
+$3H(z)\ge\max(|a|^n,|b|^n,q^n)$.
+\end{proof}
+
+Neither condition can be dropped.  For $x=y=1/2$ and $n=3$ the primitive representation is
+$(1,1,2)$, and $z=1/2$, so that $M^3=8>3H(z)=6$.  For $x=-7$, $y=5$ and $n=3$ we get $z=32$ and
+$M^3=343>3H(z)=96$.  Revision~1 stated the
+proposition for $n\ge2$.
+
+\section{What is and is not formalised}\label{sec:formal}
+
+\subsection*{Formalised}
+Since revision~4 the Lean development is kept in the repository
+\url{https://github.com/andebians/experiment-007-lean}~\cite{art}; the directory \lean{lean/} of
+the experiment holds a copy of it.  The sources described here are those of commit
+\hexid{a1e013a7d8e3edc55eef}\allowbreak\hexid{858a852ca7c7496526e7}; the next commit,
+\hexid{12dcb66693ed39cb4c6d}\allowbreak\hexid{ba1e8bf0f57830d53cb9}, adds the logs of the checks
+below and a test script, and changes no Lean file.  The package uses Lean~4.33.1 and the
+versions of Mathlib and of the mirror~\cite{ann} that are pinned in \lean{lake-manifest.json}; the
+mirror is at the commit named in Section~\ref{sec:hyp}.  It has two libraries.
+\begin{itemize}
+\item The library \lean{Decode}, the default target of \code{lake build}, contains the file
+\lean{Decode/Hypotheses.lean} (77 lines) and five proof files with 67 theorems (1,583 lines).
+Table~\ref{tab:lean} lists the statements of this note and the Lean theorems.  The file
+\lean{Decode/Hypotheses.lean} defines \lean{Decode007.HypA} and \lean{Decode007.HypI} by copies of
+the definitions of the two announced files (\lean{naturalRadical}, \lean{NaturalInequalityAt},
+\lean{tower}, \lean{AbcInequality} and \lean{InjectiveFrom}, in the namespace
+\lean{Decode007.Hyp}).  The library imports Mathlib and nothing else.
+\item The library \lean{DecodeUpstream}, built by \code{lake build DecodeUpstream}, imports the two
+announced files from the mirror without change.  Its file \lean{DecodeUpstream/Bridge.lean}
+proves that the copied definitions agree with the announced ones, in particular
+\code{HypA = AbcInequalityRationals.Statement} and \code{HypI = FueterPolyaExplicit.Statement}
+(by unfolding the definitions, and by induction for \lean{tower}).  It then states each of the 67
+theorems once more, as \lean{Decode007.Upstream.}\textit{name}, with the announced statements as
+hypotheses and with the announced \lean{tower} and \lean{naturalRadical}, and proves it from the
+theorem of \lean{Decode}.  These are the theorems as they were stated up to revision~3, when the
+proof files imported the announced files directly.
+\end{itemize}
+The reason for the two libraries is the archive certXiv, to which this note was submitted.  Its
+replay of a repository rejects a build in which Lean reports a declaration that uses \lean{sorry}.
+Each announced file ends with the theorem \code{statement : Statement := sorry}, so every build
+that compiles the announced files produces two such reports, although no theorem of this note
+uses these two theorems; the replay of the earlier commit
+\hexid{37ec772633a6139cc1a1}\allowbreak\hexid{3357dd0aa7dbc9a281b6} failed for this reason.
+Since revision~4 only the library \lean{DecodeUpstream} compiles the announced files.  The package
+contains no \lean{sorry}, no \lean{axiom} and no \lean{native_decide}.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\hline
+Statement & Lean theorems & File \\
+\hline
+Proposition~\ref{prop:main} & \lean{sharp_height_bound_all_rat}, \lean{height_bound_nine_rat},
+\lean{height_bound_ge_four_rat}, \lean{sharp_height_bound_rat} & \lean{Sharp.lean} \\
+Theorem~\ref{thm:S1} & \lean{sharp_height_bound} & \lean{Sharp.lean} \\
+Corollary~\ref{cor:S2} & \lean{sharp_height_bound_all}, \lean{sharp_height_bound_cancelled},
+\lean{height_bound_nine}, \lean{height_bound_ge_four} & \lean{Sharp.lean} \\
+Proposition~\ref{prop:real} & \lean{sharp_height_bound_real},
+\lean{sharp_height_bound_real_rat} & \lean{SharpReal.lean} \\
+Remark~\ref{rem:generic} & \lean{sharp_bound_ne_zero}, \lean{sharp_bound_all},
+\lean{sharp_bound_cancelled}, \lean{nine_generic}, \lean{four_generic} & \lean{Sharp.lean} \\
+Remark~\ref{rem:rev1} & \lean{height_bound_rat}, \lean{height_bound_of_abc},
+\lean{height_bound_int} & \lean{Height.lean} \\
+Lemmas~\ref{lem:abc}--\ref{lem:three} & \lean{abcPow_of_statement}, \lean{abcPow_max},
+\lean{naturalRadical_le_of_dvd_pow}, \lean{degenerate}, \lean{no_pow_eq_three_mul_pow} &
+\lean{Sharp.lean}, \lean{Height.lean} \\
+Lemma~\ref{lem:prim} & \lean{exists_primitive_rep} & \lean{Decoding.lean} \\
+Theorems~\ref{thm:box}, \ref{thm:box4} & \lean{preimage_in_box}, \lean{image_iff_box},
+\lean{preimage_in_box_ge_four}, \lean{image_iff_box_ge_four} & \lean{Decoding.lean} \\
+Theorems~\ref{thm:unique}, \ref{thm:decode} & \lean{preimage_unique}, \lean{decode} &
+\lean{Decoding.lean} \\
+Theorems~\ref{thm:small}, \ref{thm:tail} & \lean{small_preimage}, \lean{image_iff_small},
+\lean{image_odd_tail}, \lean{image_even_tail} & \lean{Tail.lean} \\
+Lemma~\ref{lem:sb}, Theorem~\ref{thm:tailexp} & \lean{searchBound_lt},
+\lean{image_odd_tail_explicit}, \lean{image_even_tail_explicit} & \lean{Tail.lean} \\
+Theorem~\ref{thm:tailunique} & \lean{preimage_unique_tail},
+\lean{preimage_unique_tail_explicit} & \lean{Tail.lean} \\
+Theorem~\ref{thm:lam} & \lean{preimage_lt_two_pow} & \lean{Tail.lean} \\
+\hline
+\end{tabular}
+\medskip
+\caption{Statements of this note and their Lean versions (namespace \texttt{Decode007}, files
+in the directory \texttt{Decode/} of the repository~\cite{art} and of \texttt{lean/}).  Each
+theorem is restated in \texttt{DecodeUpstream/Bridge.lean} with the prefix
+\texttt{Decode007.Upstream}.}\label{tab:lean}
+\end{table}
+
+\subsection*{Checks that were made}
+\emph{Revision~4.}  On 10 December 2026, from 00:42:05 to 00:44:59 UTC, the script
+\lean{verify.sh} of the repository~\cite{art} was run on one machine (macOS, arm64) in a fresh
+clone of commit \hexid{a1e013a7d8e3edc55eef}\allowbreak\hexid{858a852ca7c7496526e7}, with an
+empty Mathlib cache directory, so that every dependency was cloned from its public address and
+all 8,690 prebuilt Mathlib files were downloaded from the public Mathlib cache.  It passed, with
+exit status~$0$.  Its log and the files named below are in the directory \lean{logs/} of the
+repository and of \lean{lean/}; \lean{logs/README.md} describes them.  The script makes the
+following checks, in this order, and stops with exit status~$1$ at the first that fails.
+\begin{itemize}
+\item \emph{Source scan.}  None of the words \lean{sorry}, \lean{admit}, \lean{axiom},
+\lean{native_decide}, \lean{unsafe}, \lean{implemented_by}, \lean{extern}, \lean{opaque} and
+twelve others, among them the commands that define or run metaprograms (the list is in
+\lean{tools/scan_forbidden.py}), occurs in the Lean sources, outside comments and strings.
+\item \emph{Generated files.}  The axiom reports \lean{Decode/Audit.lean} and
+\lean{DecodeUpstream/Audit.lean} and the file \lean{DecodeUpstream/Bridge.lean} are generated from
+the sources by two scripts; the check is that they are the current output of these scripts.
+\item \emph{Numerical tests.}  The four test programs (see ``Numerical tests'' below) print
+exactly the outputs recorded in revisions~2 and~3 (the files \lean{logs/*_output.txt} of the
+experiment).
+\item \emph{Pins.}  Every dependency is at the commit of \lean{lake-manifest.json}, and the two
+announced files are unmodified; their git blob identifiers are those of Section~\ref{sec:hyp}.
+\item \emph{Build of \lean{Decode}.}  \code{lake build} ended with ``Build completed
+successfully'', and no line of its output mentions \lean{sorry} or an error.
+\item \emph{Axioms of \lean{Decode}.}  For each of the 67 theorems, \code{\#print axioms} shows
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (61 theorems) or a subset of them
+(six auxiliary lemmas), and nothing else.
+\item \emph{Build of \lean{DecodeUpstream}.}  It ended with ``Build completed successfully''; the
+only lines of its output that mention \lean{sorry} are Lean's two warnings about the announced
+theorems \lean{statement} and the two lines that print their axioms, which include
+\lean{sorryAx}.
+\item \emph{Axioms of the bridge, and comparison with revision~2.}  For each of the 79 theorems of
+\lean{DecodeUpstream/Bridge.lean} (the 67 restated theorems and 12 lemmas about the definitions),
+\code{\#print axioms} shows the three standard axioms (70 theorems) or a subset of them (nine),
+and nothing else.  The statements of the 31 main theorems of the bridge, and the announced
+definitions, as printed by Lean, agree up to white space with the axiom report of revision~2,
+\lean{lean/logs/axioms_rev2_2026-12-09.log}; so do the statements of the 31 main theorems of
+\lean{Decode} and the copied definitions, after the copied names are replaced by the announced
+ones (84 comparisons).
+\item \emph{Kernel replay.}  The program \lean{leanchecker} replayed all declarations of the
+compiled modules \lean{Decode.Hypotheses}, the five proof modules and
+\lean{DecodeUpstream.Bridge} through the Lean kernel, on top of the environment given by their
+imports, and printed \code{leanchecker: OK}.  If \lean{leanchecker} cannot be run, the script stops
+with exit status~$1$.
+\end{itemize}
+Afterwards, in the same clone: the two Python checks that the file \lean{certxiv.json} declares
+for the replay of certXiv (the generated files and the numerical tests) passed in a copy without
+write permission and without network access; a test of \lean{verify.sh} in five runs found that
+it passes on the unchanged repository and stops with exit status~$1$ when a theorem that the
+kernel rejects is added without the kernel check, when the toolchain has no \lean{leanchecker}
+(two variants), and when a theorem with the proof \lean{sorryAx} is added by a metaprogram; and a
+test of the checks of the build output, of the axioms and of the comparison found that each
+accepts the outputs of the run and rejects each of 10 altered copies of them.
+
+\emph{Earlier runs, by date (UTC) and source revision.}  The commits named here are commits of the
+repository of the experiments~\cite{site}; earlier revisions of this note can be read there.
+\begin{itemize}
+\item 8 December 2026, 23:46 to 23:49: the checks of revision~2 (clean rebuild, axioms, kernel
+replay, source scan, as in the next item) on the package as it was before the changes made after the
+referee's report, with 65 theorems.  Two theorems (Theorem~\ref{thm:tailunique}) and one comment were added afterwards;
+this run is superseded by the next one.
+\item 9 December 2026, 00:34:10 to 00:36:07, before revision~2 was published at 00:51: the same
+checks on the package of revision~2, by the script \lean{tools/offline_clean_rebuild.sh}, which was in the
+directory \lean{lean/} up to revision~3 (log
+\lean{lean/logs/clean_rebuild_rev2_2026-12-09.log}).  The sources were copied into a new
+directory and the mirror was cloned from its public address; the other dependencies (the package
+formal-conjectures, Mathlib and the packages on which Mathlib depends) were taken from a local
+checkout, after a check that each is at the pinned revision with a clean working tree, and
+Mathlib was not recompiled.  The script \lean{lean/verify.sh}, which takes every dependency and
+the Mathlib cache from their public addresses, was \emph{not} run before revision~2 was published.
+\item 9 December 2026, 06:22 to 06:30, after revision~2 had been published in commit
+\hexid{18ceec10980ef9184a58}\allowbreak\hexid{0f830072277d0780cdcc}\allowbreak\hexid{ade47d56e0b9fd176f69}\allowbreak\hexid{a26d}:
+\lean{lean/verify.sh} was run twice, each time in a fresh clone of the public repository, in
+which the files of this experiment were those of that commit; the second time the Mathlib cache
+directory was empty.  Both runs passed (logs
+\lean{lean/logs/verify_rev2_fresh_clone_2026-12-09.log} and
+\lean{lean/logs/verify_rev2_fresh_clone_empty_cache_2026-12-09.log}).  This was part of the check
+that led to revision~3 (Section~\ref{sec:prov}); the Lean files of revision~3 are those of
+revision~2.
+\item 9 December 2026, from 21:58: technical correction of \lean{lean/verify.sh}, which could
+report success when \lean{leanchecker} was missing.  In a fresh clone of commit
+\hexid{1788386ae2054e8b2538}\allowbreak\hexid{2da89896deba1103f94f}\allowbreak\hexid{71392cdace6df96b405e}\allowbreak\hexid{52db}, in which only
+\lean{lean/verify.sh} had been replaced by the corrected script, and with an empty Mathlib cache
+directory, the corrected script passed from 21:58:20 to 22:00:48 (log
+\lean{lean/logs/verify_technical_correction_2026-12-09.log}).  A test in four runs, started at
+22:00 for the previous script and at 22:05 for the corrected one, found that
+the previous script reports success in one of two variants of a missing \lean{leanchecker}, and
+that the corrected one stops in both and when the kernel rejects a declaration (logs
+\lean{lean/logs/test_verify_cases_previous_2026-12-09.log} and
+\lean{lean/logs/test_verify_cases_2026-12-09.log}).  The corrected script was published unchanged
+in commit \hexid{0fa68d6e1923998b9cee}\allowbreak\hexid{a402be69581bb25a891e}\allowbreak\hexid{2b9e91d68c8d35d8f212}\allowbreak\hexid{6a14} at 22:10.
+\end{itemize}
+In the checks of revision~2 the axiom script rejected two altered copies of its input, one with
+\lean{sorryAx} inserted and one with a line removed; the axiom report of revision~2 also shows
+that the two announced theorems \lean{statement} depend on \lean{sorryAx}.
+
+\subsection*{Checks that were not made}
+The kernel replay did not use the option that also replays Mathlib from an empty environment, and
+no independent checker was run.  Only one platform was used.  In no run was Mathlib compiled from
+source.  The Python programs were run with Python~3.15.2, not with the Python~3.12 of the replay
+of certXiv; their syntax was checked against the grammar of Python~3.12 with the parser of
+Python, and they use only its standard library.  At the time of writing, certXiv had not
+replayed the repository at the commits of revision~4.
+
+\subsection*{Not formalised}
+\begin{itemize}
+\item Remark~\ref{rem:notlean}, Remark~\ref{rem:cons} (except its reference to
+Theorem~\ref{thm:tailunique}), Remark~\ref{rem:uniq}, the paragraph on Faltings's theorem in
+Section~\ref{sec:novelty}, and Proposition~\ref{prop:restricted}; in general, every part of a
+remark that does not name a Lean theorem, in its text or in Table~\ref{tab:lean}.
+\item No algorithm is implemented or verified in Lean, and there is no statement on running
+times.  In particular the procedures of revision~1 are not formalised, and its words
+``polynomial time'' are withdrawn (Remark~\ref{rem:cons}).
+\item Uniqueness of the primitive representation.  It is not needed:
+Theorems~\ref{thm:small} and~\ref{thm:lam} hold for every primitive representation.
+\item The bound for $M$ in the form $\lfloor B^{1/(n-6)}\rfloor$, which revision~1 called a search
+radius.  Theorem~\ref{thm:box} states $M^{\,n-6}\le B$ instead.
+\item The truth of \hypA{} and \hypI, and whether the announced Lean statements express the
+classical conjectures after which their files are named.  We read the definitions that are
+reproduced in Section~\ref{sec:hyp} and did not examine this further.
+\end{itemize}
+
+\subsection*{Numerical tests}
+The program \lean{code/check_sharp.py} tests the exact inequalities of Section~\ref{sec:bound}
+and every intermediate claim of the proof of Theorem~\ref{thm:S1} on 47,915 tuples
+$(n,a,b,q,u,v)$ with $2\le n\le8$, $|a|,|b|\le7$, $1\le q\le7$ and $(u,v)$ equal to $1,2,3,4$ or
+$6$ times the reduced pair, each for $j=0,1,2,3$.  Among these tuples, 35 have $u=0$, 4,900 have
+$a=0$ or $b=0$ with $u\ne0$, and 38,332 have $u$ and $v$ not coprime.  Hypothesis \hypA{} cannot
+be tested.  The tests cannot probe its constants either.  When $K_j$ is replaced by $1$, none of
+the inequalities \eqref{eq:main}, \eqref{eq:nine}, \eqref{eq:four} is violated on the 9,583
+primitive triples with exponent in the range above (a separate short run, not part of the
+programs listed here), and the referee's own test of 205,773 cases found the same
+(Section~\ref{sec:prov}).  By the referee's tests with altered exponents, tests of this size
+detect wrong exponents of $H$, $|u|$ and $M$; they say nothing about the constants.  In the main case the program replaces $K_j^{\,j+1}$ by the exact ratio
+$m^{\,j+1}/R^{\,j+2}$ of the one triple to which the proof applies \hypA, so that all other steps
+are tested exactly.  The program also tests the elementary facts behind
+Lemma~\ref{lem:prim}, Theorem~\ref{thm:tail}, Lemma~\ref{lem:sb} and Theorem~\ref{thm:lam} (the
+last two with a small number in place of $T_2(90)$), and Remark~\ref{rem:notlean} and
+Proposition~\ref{prop:restricted} (27,210 cases with $1\le n\le6$).
+The programs \lean{code/check_improved.py} (17,836 cases) and \lean{code/check.py} (the program of
+revision~1, unchanged; 2,685 cases) pass as well.  The program \lean{code/check_uniqueness.py},
+added in revision~3, tests Remark~\ref{rem:uniq}(i): for odd $n\le121$, all 255,790 unordered pairs of different
+integer pairs $(\alpha,\beta)$, $(\gamma,\delta)$ with $\alpha^n+3\beta^n=\gamma^n+3\delta^n$ and
+absolute values at most $60$ satisfy
+$S^n\le7(S-1)^n$ and $n<2S$, where $S$ is the largest of the four absolute values, and for odd
+$n\le289$ all 45,034 coincidences between different pairs whose primitive representations have
+size at most $12$ satisfy $n<2MM'$.  Within these bounds the inequalities allow coincidences only
+for $n\le115$ and $n\le287$ respectively, and the tested ranges contain these exponents.
+Coincidences at larger exponents, which would contradict Remark~\ref{rem:uniq}(i) or the
+inequalities of its proof, were not searched for.  All coincidences found have $n=1$ or $n=3$, where the inequalities say little.  The outputs are in \lean{logs/}.
+
+\section{Upstream status of the hypotheses}\label{sec:upstream}
+
+As far as the following checks show, neither \hypA{} nor \hypI{} has a published proof, and
+neither has been withdrawn or corrected.  Times are in UTC.
+
+\emph{Checked on 10 December 2026 between 00:34 and 00:46 (revision~4).}  The branch \lean{main}
+of the mirror~\cite{ann} is still at the pinned commit, last pushed on 8 December 2026 at 00:58,
+with no issue and no pull request.  The archive~\cite{ann}, downloaded again, still has 69,913
+bytes and the SHA-256 checksum given below; the description~\cite{rub} records the same size and
+the same first 16 hexadecimal digits of the checksum.  The description~\cite{rub} is still
+Draft~0.5 of 7 December 2026, and the question~\cite{mo} still has one answer.  The Internet
+Archive lists copies of the announcement, of the archive and of the description (see the
+references).  No new search for a release of the proofs was made.  The details are in the file
+\lean{logs/reference_checks_2026-12-10.md}.
+
+\emph{Checked directly on 9 December 2026 at 00:02.}  The branch \lean{main} of the
+mirror~\cite{ann} is still at the pinned commit; its last push was on 8 December 2026 at 00:58.
+The mirror has no issue and no pull request, open or closed.  The archive~\cite{ann} has 69,913 bytes and the SHA-256 checksum
+\begin{center}
+\small\hexid{8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796}.
+\end{center}
+On 8 December 2026 at 23:47 we unpacked it and compared it with the mirror at the pinned commit:
+its 41 files are identical to the files in the directory \lean{Statements} of the mirror.
+
+\emph{Checked on 9 December 2026 at 00:05 and at 00:18.}  The description~\cite{rub} of the 41
+files is a draft dated 7 December 2026 whose author line names three AI systems.  It was read
+through an automated page reader, which saw the first 100,000 of 107,062 characters, and the
+sentences used here were then found in the source of the page.  The description says that the
+archive contains no proofs and that, according to the announcement, the proofs will be released
+later.  It reports no statement that is evidently false or evidently vacuous, and says that it
+did not look for such defects systematically.  It also says that the statement of
+\lean{FueterPolyaExplicit.lean} is not the conjecture of Fueter and P\'olya.
+
+\emph{Read on 9 December 2026 between 00:23 and 00:27.}  A third-party repository~\cite{ao}
+that audits the 41 files was read at the commit named in the reference: its README file, the
+passages of its audit reports on the two statements, and its Lean file on \hypI.  It was not
+built.  It reports that all 41 files
+compile, each with one \lean{sorry}, and that it found no statement that is void because of a
+convention of Mathlib.  It notes that the exponent $1/(n+1)$ of the abc statement is a quotient
+of real numbers, as in Section~\ref{sec:hyp}.  Its Lean files, which we did not check, state
+that variants of the two statements with a condition removed are false.  One of its examples
+shows that the lower bound on $n$ in \hypI{} cannot simply be dropped: the map
+$(x,y)\mapsto x^3+3y^3$ takes the value $-58944$ at $(-39,5)$ and at $(-36,-16)$.  We checked
+this equality by hand.  A question on MathOverflow~\cite{mo} about the abc statement of the
+archive was read at 00:26: the question, its one answer, and the comments displayed by default
+(twelve further comments were not read).  It contains no claim that the statement is false or
+mis-stated.
+
+\emph{Checked on 8 December 2026 between 22:37 and 22:45, through a research sub-agent of the AI
+system, and not opened again since.}  The announcement, posted on 7 December 2026 at 23:21,
+says that the proofs will ``be out soon'' and gives no date.  No arXiv submission of December
+2026 by the author of the announcement was listed.  The discussion of the announcement on the
+Lean Zulip chat, 57 messages at that time, contained no report that one of the two files is
+false, vacuous or mis-stated, and it contained the remark that no Lean proofs were available yet.
+
+Replies to the announcement and other forums were not read.  A web search on 9 December 2026 at
+00:05 found no report that proofs had been released; this is weak evidence.
+
+\section{Novelty and prior work}\label{sec:novelty}
+
+Our assessment of the novelty is: \emph{low}.  The height bound is the standard three-term abc
+computation for a Fermat-type equation with coefficients, here $Ax^n+By^n=Cz^n$ with
+$(A,B,C)=(v,3v,u)$.  For the Fermat equation itself the computation runs as follows.  A solution
+of $x^n+y^n=z^n$ in coprime positive integers gives the coprime triple $(x^n,y^n,z^n)$, whose
+radical is at most $xyz<z^3$.  If every triple of coprime positive integers $a+b=c$ satisfied
+$c<\rad(abc)^2$, that is, abc with exponent $2$ on the radical and constant~$1$, then
+$z^n<z^6$, and there would be no solution for $n\ge6$.  The level $j=0$ of \hypA{} has the
+constant $T_3(90)$ in place of~$1$.  It gives only $z^n\le T_3(90)\rad(abc)^2<T_3(90)\,z^6$,
+which is no contradiction for $n=6$ and for $n\ge7$ is the size bound $z^{\,n-6}<T_3(90)$.  Our
+bound $M^{n-6}\le9\,T_3(90)\,H^2$ is of the second kind.  The deduction with constant~$1$ is a
+standard illustration of the abc conjecture; surveys of the conjecture, such as that of
+Granville and Tucker~\cite{gt}, discuss its consequences for Fermat's equation.  We did not open
+\cite{gt} again for revision~4 (see the end of this section) and attribute to it nothing
+beyond this.  The computation for the Fermat equation from the announced statement \hypA{} is in
+an answer on MathOverflow~\cite{mo} of 8 December 2026, the day of revision~1 of this note; it
+gives $(xyz)^{n-6}\le 2^{3\cdot 2^{2^{90}}}$.  We did not find the bound
+$M^{\,n-6}\le9\,K\,H^2$ with explicit dependence on the coefficients, or the decoding statements,
+in the literature.  They are routine corollaries, and we claim no new mathematical idea.  What is
+new here is the explicit statement and its machine-checked proof.
+
+Cornelissen~\cite{cor} proves (in the proof of his Proposition~8, which states that $K$ admits a
+storing function) that $(x,y)\mapsto x^m+t\,y^m$ is injective on $K\times K$, where $K$ is the function field of a smooth proper curve over a field $k$ of
+characteristic $0$, under side conditions: $t\in K$ is not constant and $K/k(t)$ is separable,
+$m$ is odd and larger than an explicit bound that depends on $t$ and on the genus, $K$ contains
+no $m$-th root of unity other than $1$, and $t$ is not an $m$-th power.  The proof uses a lemma
+of Mason.  In one sentence, without proof (Remarque~10 there), he states that the unproved
+generalised abc hypothesis for $\Q$ would make $x^N+3y^N$ a storing function for $\Q$ when $N$
+is odd and large enough, and he attributes this suggestion to Zagier.  Poonen~\cite{poo}
+(Remark~1.7) reads this as the four-term case of the generalised abc conjecture.  Cornelissen's
+note contains no height bound for preimages and no statement on inversion.  Poonen~\cite{poo}
+proves an existence statement: if the Bombieri--Lang conjecture holds, then for every number
+field $k$ some polynomial induces an injection $k\times k\to k$.  He does not construct such a
+polynomial.  By his Remark~1.3, an algorithm that determines the Zariski closure of the set of
+$k$-rational points on each curve or surface of general type would suffice to construct one
+explicitly; this is a sufficient condition, and Poonen does not claim that it is necessary.
+According to its abstract, Hirvensalo~\cite{hir} shows that for each finite set $\Pi$ of odd
+primes there are a subring $\Lambda_\Pi$ of $\Q$ and an injective polynomial function
+$\Lambda_\Pi\times\Lambda_\Pi\to\Lambda_\Pi$; we could not access the full text.  A third-party Lean
+repository~\cite{cgh}, which we read at the commit named in the reference and did not build,
+derives the announced injectivity statement \hypI{} from another one of the 41 announced
+statements, \lean{EffectiveSubspace.Statement} (theorem
+\lean{fueterPolyaExplicit_of_effectiveSubspace}).  We found in it no bound for the height of preimages and no decoding statement.
+The same holds for a second repository~\cite{ao}, which audits the 41 files: the polynomial
+occurs there only in a file on variants of \hypI.
+Three-term abc bounds the height of preimages, and for a given height this forces uniqueness of
+the preimage once the odd exponent $n$ is large enough: Theorem~\ref{thm:tailunique} (in Lean)
+shows this when $B(z)<2^{\,n-6}$, where all preimages lie in $\{-1,0,1\}^2$, and
+Remark~\ref{rem:uniq} (checked by hand) when $2B(z)^{2/(n-6)}\le n$.  For a fixed $n$ both ranges
+of heights are bounded, so these arguments do not give injectivity; it remains a separate
+hypothesis.  Revision~2 said here that three-term abc gives uniqueness only for $z$ of height small
+compared with $2^{n/2}$.  That was not proved, and Remark~\ref{rem:uniq} shows that it is not
+true.
+
+\emph{Finiteness is not new either; this paragraph is not formalised.}  For $n\ge4$ and $z\ne0$
+the solutions of $x^n+3y^n=z$ are rational points of the smooth plane curve $X^n+3Y^n=zW^n$,
+whose genus $(n-1)(n-2)/2$ is at least $3$.  By Faltings's theorem~\cite{fal} this curve has only
+finitely many rational points, without any hypothesis; for $z=0$ and $n\ge2$ the only solution is
+$(0,0)$.  So every $z$ has finitely many preimages when $n\ge4$, unconditionally, and hypothesis
+\hypA{} contributes only the explicit bound.  That the abc conjecture implies the finiteness of
+rational points on curves of genus at least $2$ is the subject of Elkies~\cite{elk}.  We state
+the genus formula, Faltings's theorem and the content of~\cite{elk} from the general knowledge of
+the AI system; \cite{elk} was not read for this note.
+
+\emph{How this was checked.}  The papers~\cite{cor} and~\cite{poo} were read in full, and the
+passage on Fermat's last theorem was looked up in~\cite{gt}, by a research sub-agent of the AI system on 8 December
+2026.  On 9 December 2026 the statement and the proof of Proposition~8 and Remarque~10
+of~\cite{cor} (in a scanned copy on the author's web page) and the introduction of~\cite{poo}
+with its Remarks~1.2 to~1.8 were read again, after the referee had pointed out imprecise wording.
+Of~\cite{hir} only the abstract and the list of references were seen.  The bibliographic data of~\cite{fal} were compared with a public
+catalogue; for~\cite{elk} the catalogue confirmed author, journal, year, issue and first page,
+and not the title.  In the repository~\cite{cgh} we read the README file and the files
+containing the derivations of \hypI, and we searched the text of all 77 Lean files for a
+combination of the abc statement with the polynomial $x^n+3y^n$, for bounds on preimages and for
+statements on membership in the image.  In the repository~\cite{ao} we searched the text of all
+20 Lean files in the same way.  The bibliographic data
+of~\cite{cor}, \cite{hir} and~\cite{poo} were compared with public catalogues on 9 December 2026.
+The answer in~\cite{mo} was read on 9 December 2026.
+For revision~4, on 10 December 2026, Proposition~8 and Remarque~10 of~\cite{cor} (in the copy
+named in the reference) and Remark~1.3 of~\cite{poo} were read again; the bibliographic data
+of~\cite{cor}, \cite{elk}, \cite{fal}, \cite{hir} and~\cite{poo} and their DOIs were compared with
+Crossref; the files of~\cite{ao} and~\cite{cgh} named in the references were read again at the
+cited commits; and the answer in~\cite{mo} was read again through the Stack Exchange API.  The
+article~\cite{gt} could not be opened, because the server of its publisher refused automated
+access; its volume, number and first page were compared with the front cover of the issue, and we
+found no DOI for it.  These checks are recorded in the file
+\lean{logs/reference_checks_2026-12-10.md} of the experiment.
+The searches were not exhaustive, and ``not found'' is not a claim of priority.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item \emph{Conditional results.}  Every theorem, proposition, corollary and lemma of
+Sections~\ref{sec:bound}--\ref{sec:tail} except Lemmas~\ref{lem:rad}--\ref{lem:three},
+\ref{lem:prim} and~\ref{lem:sb} assumes \hypA{} or \hypI, and so does
+Remark~\ref{rem:uniq}(ii).  These are announced statements without published proofs.  If \hypA{} is false, the
+results that assume it are vacuous.
+\item \emph{Size of the constants.}  $T_3(90)=2^{2^{2^{90}}}$.  The side $B(z)$ of the box of
+Theorem~\ref{thm:box} is at least $9\,T_3(90)$, and the threshold of Theorem~\ref{thm:tailexp}
+exceeds $2^{2^{90}}$.  The threshold $T_6(421)$ of \hypI{} is far larger.
+\item \emph{Decidable in principle, not in practice.}  Under \hypA{} the box of
+Theorem~\ref{thm:box} has bounds computable from $z$, and the equation can be tested exactly, so
+exhaustive search decides in principle whether $z$ is a value.  The boxes cannot be enumerated in
+practice, and every exponent $n$ to which Theorem~\ref{thm:tailexp} applies has more than
+$2^{90}$ binary digits.
+\item \emph{No complexity statement.}  Revision~1 used the words ``polynomial time'' for one of
+its consequences.  These words are withdrawn (Remark~\ref{rem:cons}).
+\item \emph{No cryptographic relevance.}  Nothing here gives a way to compute or to invert the
+map at feasible sizes.
+\item \emph{Verification.}  The limits of the machine check are listed in
+Section~\ref{sec:formal}.  The numerical tests cover small ranges and cannot test \hypA.
+\item \emph{Sources.}  The statements about the literature and about the announcement rest
+partly on reports of research sub-agents (Sections~\ref{sec:upstream} and~\ref{sec:novelty}).
+Of one paper~\cite{hir} only the abstract was read, and the survey~\cite{gt} could not be opened
+again for revision~4.  The third-party repositories~\cite{cgh} and~\cite{ao} were read and not
+built.
+\item \emph{The file \lean{audit.md}} of the experiment (an inventory of the 41 statement files
+and a table of possible applications, written for revision~1) was not audited again.
+\item \emph{No human review.}
+\end{itemize}
+
+\section{Revisions}\label{sec:corr}
+
+\begin{itemize}
+\item Revision~1 (8 December 2026): a Markdown note with a Lean draft that does not compile.
+\item Revision~2 (9 December 2026) replaced it; the corrections are listed below.
+\item Revision~3 (9 December 2026), after a check of revision~2: it corrects a false sentence on
+the uniqueness that \hypA{} alone gives, and adds Remark~\ref{rem:uniq} (checked by hand, not in
+Lean), by which \hypA{} alone gives uniqueness for much larger heights (Section~\ref{sec:prov}).
+\item Revision~4 (10 December 2026) answers the review of the archive certXiv
+(Section~\ref{sec:prov}).  It states the range $n\ge1$ in the remark that the image is infinite,
+distinguishes the decidability in principle of the box statements from their infeasibility,
+describes the use of \hypI{} without suggesting that \hypI{} is needed, corrects the comparisons
+with~\cite{gt} and~\cite{poo}, adds identifiers, commits and file names to the references, takes
+the revision history out of the abstract, and gives the Lean checks by date and source revision.
+The Lean development moves to the repository~\cite{art}, whose default build no longer compiles
+the announced files (Section~\ref{sec:formal}).  No statement of this note changed.  The Lean
+theorems now take the hypotheses in the copied form \lean{HypA}, \lean{HypI}; the bridge states
+them as before, with the announced statements.
+\end{itemize}
+
+\subsection*{Corrections to revision 1}
+Revision~1 of 8 December 2026 consisted of a Markdown note (\lean{README.md}), a Lean draft
+(\lean{code/Domino.lean}, which does not compile and is kept only as the record of revision~1)
+and a test program (\lean{code/check.py}).  It is preserved in the
+history of the repository.  The following points were corrected in revision~2.
+\begin{enumerate}
+\item \emph{The Lean draft does not compile.}  The file \lean{code/Domino.lean} fails against
+the pinned mirror.  In the theorem \lean{normalized_bound} the tactic \lean{change} fails: the
+instantiated hypothesis contains the natural number $0$ cast to the real numbers, where the
+draft wrote the real number $0$.  In \lean{cancel_six} the lemma \lean{mul_le_mul_right} is used
+as an equivalence, which it is not in this version of Mathlib.  Only the theorem
+\lean{unique_decode}, which is an instance of \hypI, compiles.  The draft never contained the argument
+with greatest common divisors.  The file is kept unchanged, only as the record of revision~1; the
+compiler output is in \lean{logs/domino_compile.log}.  It is replaced by the package in
+\lean{lean/}.
+\item \emph{Instructions.}  The instructions of revision~1 for trying the draft end with these
+errors.  New instructions are in \lean{README.md} and \lean{NOTES.md}.
+\item \emph{Status.}  The sentences of revision~1 that the Lean draft is unchecked, that no
+checker was available, that the Lean file is a partial draft, and that a dependency audit is
+outstanding, are obsolete (Section~\ref{sec:formal}).
+\item \emph{Announcement.}  The account that posted the announcement is \lean{__alpoge__}; the
+link in revision~1 named \lean{alpoge}.  The identifier of the post is unchanged.  The README
+file of the mirror links the post under the name \lean{__alpoge__}.
+\item \emph{Archive.}  Revision~1 could not download the archive and said that the identity of
+the mirror was not verified.  The archive can be downloaded, and its 41 files are identical to
+those of the mirror at the pinned commit (Section~\ref{sec:upstream}).
+\item \emph{The Proposition.}  The bound $M^{\,n-6}\le27\,T_3(90)\,H^6$ for $n\ge7$ is correct but
+weaker than what the same argument gives.  It is replaced by Proposition~\ref{prop:main}.  The hypothesis that $u/v$ is in
+lowest terms is not needed.  The hypothesis $n\ge7$ is not needed for validity: \eqref{eq:main}
+holds for $n\ge2$ and \eqref{eq:nine} for $n\ge6$; $n=7$ is where \eqref{eq:nine} begins to have
+content (Remark~\ref{rem:content}).
+\item \emph{Bound for $M$ and tail.}  The bound for $M$, which revision~1 called a search radius,
+becomes
+$\lfloor(9\,T_3(90)\,H^2)^{1/(n-6)}\rfloor$ in place of
+$\lfloor(27\,T_3(90)\,H^6)^{1/(n-6)}\rfloor$.  The threshold of the tail becomes
+$n\ge10+T_2(90)+2L$ in place of $n\ge11+T_2(90)+6L$ (Theorem~\ref{thm:tailexp}).
+\item \emph{Unknown exponent.}  The item is correct, but the range of exponents that it proposes
+to enumerate is empty unless the height of $z$ has more than $(T_6(421)-11-T_2(90))/6$ binary
+digits, and with the new threshold unless it has more than $(T_6(421)-10-T_2(90))/2$.  So the
+range is empty for every $z$ that can be written down (Remark~\ref{rem:cons}(ii)).
+\item \emph{``Promise regime'' and ``polynomial time''.}  The arithmetic of the item is right and
+is now Theorem~\ref{thm:lam}.  The words ``polynomial time'' are withdrawn
+(Remark~\ref{rem:cons}(iii)).
+\item \emph{Prior work.}  The sentence of revision~1 that Cornelissen's note ``already treats
+conditional injectivity of this polynomial using generalized abc'' overstates a remark of one
+sentence without proof.  The sentence that the paper was not read in full is obsolete.  The
+paragraph is replaced by Section~\ref{sec:novelty}.
+\item \emph{Process note.}  The last sentences of revision~1, on a failed attempt to publish, were
+a note on the publication process and are removed.
+\end{enumerate}
+The title was changed as well (Section~\ref{sec:intro}).  Further changes were made after a
+referee's report; they are listed in Section~\ref{sec:prov}.
+
+\section{Provenance and use of AI}\label{sec:prov}
+
+Generated primarily by AI under human direction; not reviewed by a human expert.
+Revision~1: its \lean{README.md} does not name the model that produced it.
+Revision~2: Claude Fable~5.2 (\lean{claude-fable-5-2}) in Claude Code.
+Revisions~3 and~4: Claude Opus~5.5 (\lean{claude-opus-5-5}) in Claude Code.
+The human researcher selected the problem, priorities, budgets and verification requirements.
+
+For revision~2 the AI system audited revision~1, derived the sharper bound, wrote the Lean
+package, the test programs and this note, and ran the checks of Section~\ref{sec:formal}.
+Research sub-agents of the same system did the literature search and the first check of the
+status of the announcement.  No human has verified the proofs.  The Lean kernel has checked the
+statements listed in Table~\ref{tab:lean}, under the limits stated in Section~\ref{sec:formal}.
+
+\emph{Referee.}  Before publication a second AI model instance acted as referee.  It read the
+five Lean proof files and the two upstream statement files, compiled the package again from the
+sources, repeated the axiom check with a file of its own, derived the hand proof of
+Theorem~\ref{thm:S1} again, and ran a numerical test of its own.  It worked from the Lean package
+and from a written summary of the statements and proofs.  It did not read the final text of this
+note.  It reported no error in the theorems, two gaps in the prose and eight minor points.  In
+response the following was changed.  Theorem~\ref{thm:tailunique} was added, with two Lean
+theorems, and Remark~\ref{rem:roleI} on the role of \hypI; the corollary was proposed by the
+referee.  The statements on the tail say explicitly that they concern values of bounded height.
+Remarks~\ref{rem:content} and~\ref{rem:tailrange} say where the statements have content.  Step~3
+of the proof of Theorem~\ref{thm:S1} states the pairwise coprimality.  The title was changed, and
+the words ``sharp'' and ``search'' are explained (Section~\ref{sec:intro}).  The paragraphs on
+Cornelissen, Poonen and Faltings in Section~\ref{sec:novelty} and the remark on what numerical
+tests can show (Section~\ref{sec:formal}) were rewritten or added.  All Lean checks were then
+repeated (Section~\ref{sec:formal}).  The referee's files are not part of this directory.  This
+was a review by an AI system, not by a human expert.
+
+\emph{Check after publication (revision~3).}  On 9 December 2026 revision~2 was checked again,
+in the same Claude Code session that had published it, now running the model Claude Opus~5.5.
+This check had access to the earlier context of the session and is therefore not independent of
+the authoring process.  It ran \lean{lean/verify.sh} from two fresh clones of the public
+repository, the second time with an empty Mathlib cache, so that every dependency and the cache
+were downloaded from their public sources; both runs passed (Section~\ref{sec:formal}).  It ran
+the three test programs, whose outputs agreed byte for byte with the files in \lean{logs/}.  It
+compared every theorem, proposition, corollary and lemma of
+Sections~\ref{sec:bound}--\ref{sec:tail} with its Lean statement, and the description of \hypA{}
+and \hypI{} in Section~\ref{sec:hyp} with the downloaded statement files; they agree.  The main
+error it found was a false claim about what \hypA{} gives: Section~\ref{sec:novelty} said that
+three-term abc gives uniqueness of the preimage only for heights small compared with $2^{n/2}$.
+That was not proved, and Remark~\ref{rem:uniq} shows that it is not true.  The sentence was
+corrected, and Remark~\ref{rem:uniq} and the program \lean{code/check_uniqueness.py} were added.
+Smaller errors and imprecisions were corrected as well: the abstract said ``no further axioms'',
+although the three standard axioms of Lean are used; the introduction said that all numbered
+statements of Sections~\ref{sec:bound}--\ref{sec:tail} are formalised and that everything is
+machine-checked, which holds neither for all remarks nor for Proposition~\ref{prop:restricted}; the caveats in
+Section~\ref{sec:intro} said that all results assume \hypA, although Theorem~\ref{thm:unique}
+assumes only \hypI{} and several lemmas and Proposition~\ref{prop:restricted} assume neither
+hypothesis; the same paragraph gave $2^{2^{90}}$ instead of $2^{2^{90}}+1$ as the number of binary
+digits of $T_3(90)$; and the statement on the role of \hypI{} in Section~\ref{sec:intro} was made
+precise.  At 06:32 UTC the mirror~\cite{ann} was still at the pinned commit, with no issue and no
+pull request.
+
+Before publication a second AI model instance, started with a fresh context, read the changed
+note, its difference from revision~2, the Lean files and the new test program.  It found no
+mathematical error.  It confirmed the proof of Remark~\ref{rem:uniq} and the lists of hypotheses,
+and it recounted the numbers of the new test.  It pointed out references to files that were added
+to the directory only after its reading, the place in Section~\ref{sec:formal} where the runs
+after publication were reported, the phrase ``everything is machine-checked'' in the
+introduction, the rule for which remarks are formalised, the summary of the corrections in the
+previous paragraph, and points of wording in Remark~\ref{rem:uniq} and in
+Section~\ref{sec:formal}; these were corrected.  It also noted that \lean{lean/verify.sh} exits
+with status~$0$ when the program \lean{leanchecker} is not installed, after skipping the kernel
+replay with a message; both logs contain the line of a successful replay.  After these
+corrections the same instance read the changed texts a second time.  It confirmed that its points
+were addressed, found no mathematical error, and made further small points on accuracy and
+consistency, which were also addressed.  The report of the check after publication, including
+this review, is the file \lean{VERIFICATION.md}.  These were
+checks by AI systems, not by a human expert.
+
+\emph{Revision~4.}  On 9 December 2026 revision~3 was submitted to the archive certXiv (record
+certxiv:2612.00058).  Its review, by an AI model, came to the verdict ``major revisions''; it found
+no material gap in the conditional theorems and recommended a revision of the comparisons with the
+literature and of the packaging of the verification, not a new proof.  It pointed out the
+missing normalisation in the comparison with~\cite{gt}, the reading of~\cite{poo}, Remark~1.3, as
+a necessary condition, the claim that the image is infinite for every $n$ (false for $n=0$),
+statements that confused infeasibility with the absence of an algorithm, the description of the
+role of \hypI{} in the abstract, the revision history in the abstract, the unreconciled statements
+on the runs of \lean{lean/verify.sh}, and references that could not be checked; and it noted that
+the submitted repository contained neither the logs nor the verification scripts.  The replay of
+that repository by certXiv failed, because Lean reported the two announced theorems
+\lean{statement} as declarations that use \lean{sorry} (Section~\ref{sec:formal}).  Revision~4 was
+made in a new Claude Code session, started for this task, with access to the review, the note
+and the repositories.  It restructured the Lean package (Section~\ref{sec:formal}), ran the checks
+described there, checked the references again (Section~\ref{sec:novelty}), and revised the text;
+no statement of the note changed.
+% REVIEW-REV4-PLACEHOLDER
+These were checks by AI systems, not by a human expert.
+
+The experiment page (\lean{index.html}) records any review made before publication.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ann} L.~Alp\"oge, announcement of 7 December 2026 (23:21 UTC),
+\url{https://x.com/__alpoge__/status/2130080183470411888}; copy in the Internet Archive of
+9 December 2026,
+\url{https://web.archive.org/web/20261209025606/https://x.com/__alpoge__/status/2130080183470411888}
+(not opened by us).  Archive \url{https://alpo.ge/statements_only.tar.gz}, with a copy in the
+Internet Archive of 10 December 2026,
+\url{https://web.archive.org/web/20261210000236/https://alpo.ge/statements_only.tar.gz} (69,913
+bytes, SHA-256
+\hexid{8320c39d8c43ba74d4ba}\allowbreak\hexid{5d3b2e3bb87a6340764d}\allowbreak\hexid{1c2e5d923d3f99f84863}\allowbreak\hexid{6796}).  Public mirror
+\url{https://github.com/riccardobrasca/statements_12_07}, commit
+\hexid{cf33598912f22fb27710}\allowbreak\hexid{f3dc09dba2623aa1c0af}.
+\bibitem{ao} Repository \url{https://github.com/antoine-olivier/alpoge-statements-audit}, commit
+\hexid{b97ae5f5fcf3f70b278a}\allowbreak\hexid{3c9c53ccc676523cff36} of 8 December 2026; files
+\lean{README.md}, \lean{audit/AUDIT_41_REPORT.md} and \lean{lean/Mutant_FueterPolya.lean}.
+\bibitem{art} Repository \url{https://github.com/andebians/experiment-007-lean}, the Lean
+development of this note since revision~4: commit
+\hexid{a1e013a7d8e3edc55eef}\allowbreak\hexid{858a852ca7c7496526e7} (sources and checks) and commit
+\hexid{12dcb66693ed39cb4c6d}\allowbreak\hexid{ba1e8bf0f57830d53cb9} (logs of 10 December 2026).
+\bibitem{cgh} Repository \url{https://github.com/cghart/alpoge-statements-audit}, commit
+\hexid{56cbe4c897d6823a2f07}\allowbreak\hexid{9928dbbe43e31e00bd84} of 8 December 2026; files
+\lean{README.md} and \lean{Reductions/Diophantine/SubspaceToFueterPolya.lean}.
+\bibitem{cor} G.~Cornelissen, \emph{Stockage diophantien et hypoth\`ese abc g\'en\'eralis\'ee},
+C.~R. Acad. Sci. Paris S\'er.~I Math. \textbf{328} (1999), no.~1, 3--8,
+\url{https://doi.org/10.1016/S0764-4442(99)80002-0}; copy on the author's web page,
+\url{https://webspace.science.uu.nl/~corne102/docs/abc.pdf}, with a copy in the Internet Archive
+of 14 April 2024,
+\url{https://web.archive.org/web/20240414000854/https://webspace.science.uu.nl/~corne102/docs/abc.pdf}.
+\bibitem{elk} N.~D.~Elkies, \emph{ABC implies Mordell}, Internat. Math. Res. Notices 1991, no.~7,
+99--109, \url{https://doi.org/10.1155/S1073792891000144}.  (Not read for this note; see
+Section~\ref{sec:novelty}.)
+\bibitem{fal} G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber
+Zahlk\"orpern}, Invent. Math. 73 (1983), no.~3, 349--366,
+\url{https://doi.org/10.1007/BF01388432}.
+\bibitem{gt} A.~Granville and T.~J.~Tucker, \emph{It's as easy as abc}, Notices Amer. Math. Soc.
+\textbf{49} (2002), no.~10, 1224--1231, \url{https://www.ams.org/notices/200210/fea-granville.pdf};
+the Internet Archive lists a copy of 5 May 2026,
+\url{https://web.archive.org/web/20260505025420/https://www.ams.org/notices/200210/fea-granville.pdf}
+(not opened by us).  We found no DOI for this article.
+\bibitem{hir} M.~Hirvensalo, \emph{On injective multivariate polynomials over rational numbers},
+Theoret. Comput. Sci. \textbf{1082} (2026), article 116158,
+\url{https://doi.org/10.1016/j.tcs.2026.116158}.
+\bibitem{mo} MathOverflow, question 518514, \emph{How do Alp\"oge's claimed bounds for the $abc$
+conjecture compare with Mochizuki's?}, asked on 8 December 2026,
+\url{https://mathoverflow.net/questions/518514}; the answer cited in Section~\ref{sec:novelty} is
+\url{https://mathoverflow.net/a/518517} (posted on 8 December 2026 at 05:07 UTC, last edited at
+14:53 UTC).
+\bibitem{poo} B.~Poonen, \emph{Multivariable polynomial injections on rational numbers}, Acta
+Arith. \textbf{145} (2010), no.~2, 123--127, \url{https://doi.org/10.4064/aa145-2-2};
+arXiv:0902.3961.
+\bibitem{rub} \emph{Alp\"oge's 41 Lean files described}, Draft~0.5, 7 December 2026 (the author
+line names the AI systems Claude, Codex and Gemini),
+\url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}, with the PDF
+\url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/alpoge-statements.pdf}
+(SHA-256 \hexid{133a0c4260b0a4ecd6c1}\allowbreak\hexid{1469d4820332829f8daf}\allowbreak\hexid{5607340187ccbd4b3ea5}\allowbreak\hexid{ef10} on
+10 December 2026; the statements used here are on its pages 1, 2, 21 and~24).  Copies in the
+Internet Archive of 9 December 2026:
+\url{https://web.archive.org/web/20261209065242/https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}
+and
+\url{https://web.archive.org/web/20261209161731/https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/alpoge-statements.pdf}.
+\bibitem{site} Math Experiments, \url{https://github.com/andebians/math-experiments}, directory
+\lean{experiments/007}; it contains this note, the earlier revisions in its history, and the
+programs and logs named here.
+\end{thebibliography}
+
+\end{document}

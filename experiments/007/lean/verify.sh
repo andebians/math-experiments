@@ -1,88 +1,127 @@
 #!/bin/sh
-# Build and check the Lean development of experiment 007 (revision 2).
+# Experiment 007, revision 4: build and check everything in this repository.
 #
 #   ./verify.sh               fetches the pinned dependencies and the Mathlib build cache
-#                             (network needed), then builds and re-checks everything
-#   SKIP_CACHE=1 ./verify.sh  skip the cache download (dependencies already in .lake/packages)
+#                             (network needed), then builds and checks everything
+#   SKIP_CACHE=1 ./verify.sh  skips the cache download (dependencies already in .lake/packages)
 #
-# Success criterion: exit status 0.  This means: the forbidden-construct scan is clean, the
-# generated axiom report is up to date and covers every theorem of the package, every
-# `#print axioms` line of this package shows a subset of [propext, Classical.choice, Quot.sound],
-# and the kernel replay (leanchecker) reports no error.  If leanchecker cannot be run (for
-# instance because the toolchain has none) or reports an error, the script stops with exit
-# status 1 (since 9 December 2026; before, a missing leanchecker was skipped).
+# Success criterion: exit status 0 and the last line "== done: all checks passed ==".  Each step
+# stops the script with exit status 1 (and a line "== stopped: ... ==") if it fails:
+#   1  scan of the Lean sources of this repository for constructs that would weaken a proof
+#      (sorry, axiom, native_decide, ...; comments and strings are skipped)
+#   2  the generated files Decode/Audit.lean, DecodeUpstream/Bridge.lean and
+#      DecodeUpstream/Audit.lean are up to date (verify_generated.py)
+#   3  numerical tests: the four programs in code/ print exactly the outputs in expected/
+#      (verify_numerics.py)
+#   4  the dependencies in .lake/packages are at the commits of lake-manifest.json, and the two
+#      announced statement files are unmodified (tools/check_pins.py)
+#   5  `lake build` (the default target `Decode`, which is what the certXiv replay builds)
+#      succeeds, and its output mentions neither `sorry` nor an error (tools/check_build_log.py)
+#   6  axiom report of the library `Decode`: every theorem of the five proof files depends on a
+#      subset of propext, Classical.choice, Quot.sound (tools/check_axioms.py)
+#   7  `lake build DecodeUpstream` (the bridge to the announced statement files) succeeds; the
+#      only lines of its output that mention `sorry` are Lean's two warnings about the announced
+#      placeholders `statement` and the two lines that print their axioms
+#   8  axiom report of the library `DecodeUpstream`: every theorem of the bridge depends on a
+#      subset of the same three axioms; the 31 main statements in their form up to revision 3
+#      and the announced definitions are printed exactly as in revision 2
+#      (tools/compare_rev3.py, against reference/axioms_rev2_2026-12-09.log)
+#   9  kernel replay of every compiled module that holds declarations (leanchecker); if
+#      leanchecker cannot be run, the script stops with exit status 1
 #
-# The announced statements are imported from the pinned mirror (see lakefile.toml) and are used
-# only as hypotheses.  The upstream declarations `AbcInequalityRationals.statement` and
-# `FueterPolyaExplicit.statement` are `sorry`; the build therefore prints two upstream warnings
-# "declaration uses `sorry`".  The axiom report shows that no theorem of this package depends on
-# them.
-#
-# At most LEAN_NUM_THREADS threads are used (default 4).
+# The outputs of steps 5 to 8 are also kept in logs/run/ (not under version control).  At most
+# LEAN_NUM_THREADS threads are used (default 4).
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 cd "$HERE"
 export PATH="$HOME/.elan/bin:$PATH"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}"
 MODS="Decode/Height.lean Decode/Sharp.lean Decode/SharpReal.lean Decode/Decoding.lean Decode/Tail.lean"
-SRC="Decode.lean $MODS Decode/Audit.lean"
-STATEMENTS="AbcInequalityRationals FueterPolyaExplicit"
-mkdir -p logs
+LEAN_SRC="Decode.lean Decode/Hypotheses.lean $MODS Decode/Audit.lean DecodeUpstream.lean DecodeUpstream/Bridge.lean DecodeUpstream/Audit.lean"
+RUN=logs/run
+mkdir -p "$RUN"
+
+stop() {
+  echo "== stopped: $1 =="
+  exit 1
+}
+
+sha256() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$@"; else shasum -a 256 "$@"; fi
+}
 
 echo "== environment =="
 date -u +"%Y-%m-%dT%H:%M:%SZ"
 uname -sm
+echo "commit: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
 echo "lean-toolchain: $(cat lean-toolchain)"
 echo "LEAN_NUM_THREADS=$LEAN_NUM_THREADS"
+python3 --version
 lake --version
 lean --version
 
 echo "== sources (sha256) =="
-shasum -a 256 lean-toolchain lakefile.toml lake-manifest.json $SRC verify.sh tools/*.py tools/*.sh
+sha256 lean-toolchain lakefile.toml lake-manifest.json certxiv.json $LEAN_SRC verify.sh \
+  verify_generated.py verify_numerics.py tools/*.py tools/*.sh code/*.py expected/*.txt \
+  reference/*.log
 
-echo "== scan for forbidden constructs =="
-python3 tools/scan_forbidden.py $SRC
+echo "== 1. scan for forbidden constructs =="
+python3 tools/scan_forbidden.py $LEAN_SRC || stop "a Lean source contains a forbidden construct"
 
-echo "== the axiom report covers every theorem (Decode/Audit.lean is up to date) =="
-python3 tools/gen_audit.py $MODS | cmp - Decode/Audit.lean
-echo "Decode/Audit.lean is identical to the output of tools/gen_audit.py"
+echo "== 2. generated files =="
+python3 verify_generated.py || stop "a generated file is out of date"
+
+echo "== 3. numerical tests =="
+python3 verify_numerics.py || stop "a numerical test failed"
 
 if [ "${SKIP_CACHE:-0}" != "1" ]; then
   echo "== fetching dependencies and Mathlib cache =="
   lake exe cache get
 fi
 
-echo "== pinned dependencies actually used =="
-for p in .lake/packages/*; do
-  printf "%s %s\n" "$(basename "$p")" "$(git -C "$p" rev-parse HEAD)"
-done
-echo "upstream statement files (sha256, git blob):"
-for s in $STATEMENTS; do
-  shasum -a 256 ".lake/packages/statements_12_07/Statements/$s.lean"
-  git -C .lake/packages/statements_12_07 rev-parse "HEAD:Statements/$s.lean"
-  test -z "$(git -C .lake/packages/statements_12_07 status --porcelain -- "Statements/$s.lean")"
-done
-echo "statement files unmodified with respect to the pinned commit"
+echo "== 4. pinned dependencies =="
+python3 tools/check_pins.py || stop "the dependencies are not those pinned"
 
-echo "== build (lake build) =="
-lake build
+echo "== 5. build of the default target (lake build) =="
+lake build > "$RUN/build.txt" 2>&1 || { cat "$RUN/build.txt"; stop "lake build failed"; }
+cat "$RUN/build.txt"
+python3 tools/check_build_log.py "$RUN/build.txt" ||
+  stop "the output of lake build mentions sorry or an error"
 
-echo "== axioms and statements (Decode/Audit.lean) =="
-lake env lean Decode/Audit.lean > logs/axioms_report.txt 2>&1 || { cat logs/axioms_report.txt; exit 1; }
-cat logs/axioms_report.txt
-python3 tools/check_axioms.py logs/axioms_report.txt $MODS
+echo "== 6. axiom report of the library Decode (Decode/Audit.lean) =="
+lake env lean Decode/Audit.lean > "$RUN/axioms_report.txt" 2>&1 ||
+  { cat "$RUN/axioms_report.txt"; stop "Decode/Audit.lean failed"; }
+cat "$RUN/axioms_report.txt"
+python3 tools/check_axioms.py Decode007 "$RUN/axioms_report.txt" $MODS ||
+  stop "the axiom check of the library Decode failed"
 
-echo "== kernel replay of the compiled modules (leanchecker) =="
+echo "== 7. build of the bridge (lake build DecodeUpstream) =="
+lake build DecodeUpstream > "$RUN/build_upstream.txt" 2>&1 ||
+  { cat "$RUN/build_upstream.txt"; stop "lake build DecodeUpstream failed"; }
+cat "$RUN/build_upstream.txt"
+python3 tools/check_build_log.py --upstream "$RUN/build_upstream.txt" ||
+  stop "the output of lake build DecodeUpstream mentions an unexpected sorry or an error"
+
+echo "== 8. axiom report of the bridge (DecodeUpstream/Audit.lean), comparison with revision 2 =="
+lake env lean DecodeUpstream/Audit.lean > "$RUN/axioms_report_upstream.txt" 2>&1 ||
+  { cat "$RUN/axioms_report_upstream.txt"; stop "DecodeUpstream/Audit.lean failed"; }
+cat "$RUN/axioms_report_upstream.txt"
+python3 tools/check_axioms.py Decode007.Upstream "$RUN/axioms_report_upstream.txt" \
+  DecodeUpstream/Bridge.lean || stop "the axiom check of the library DecodeUpstream failed"
+python3 tools/compare_rev3.py reference/axioms_rev2_2026-12-09.log "$RUN/axioms_report.txt" \
+  "$RUN/axioms_report_upstream.txt" || stop "the statements differ from those of revision 2"
+
+echo "== 9. kernel replay of the compiled modules (leanchecker) =="
 # leanchecker replays every declaration of the listed modules through the kernel, on top of the
-# environment given by their imports (the imports themselves, i.e. Mathlib and the statement
-# files, are loaded and not replayed).  It prints one line per module with -v and exits with a
-# non-zero status on any problem.
-if lake env leanchecker -v Decode.Height Decode.Sharp Decode.SharpReal Decode.Decoding Decode.Tail
+# environment given by their imports (the imports themselves, i.e. Mathlib and the two announced
+# statement files, are loaded and not replayed).  It prints one line per module with -v and
+# exits with a non-zero status on any problem, also if it cannot be run at all.
+if lake env leanchecker -v Decode.Hypotheses Decode.Height Decode.Sharp Decode.SharpReal \
+     Decode.Decoding Decode.Tail DecodeUpstream.Bridge
 then
   echo "leanchecker: OK"
 else
-  echo "== stopped: the kernel replay did not succeed =="
-  exit 1
+  stop "the kernel replay did not succeed"
 fi
 date -u +"%Y-%m-%dT%H:%M:%SZ"
 echo "== done: all checks passed =="

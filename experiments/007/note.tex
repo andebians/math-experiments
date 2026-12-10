@@ -1,8 +1,9 @@
 % A Conditional Height Bound for Preimages of (x,y) -> x^n + 3y^n
 % (revision 1 had the title: Conditional Effective Decoding of Rational Polynomial Injections)
-% Research note, revision 3 (9 December 2026; a check of revision 2 after publication, with corrections).  Experiment 007 of the Math Experiments archive
+% Research note, revision 4 (10 December 2026; answers the review of the certXiv archive, and the Lean development
+% moves to the repository github.com/andebians/experiment-007-lean).  Experiment 007 of the Math Experiments archive
 % (repository github.com/andebians/math-experiments, directory experiments/007).  Not peer-reviewed.
-% Revision 1 (8 December 2026) was a Markdown note; it is preserved in the repository history, as is revision 2.
+% Revision 1 (8 December 2026) was a Markdown note; it is preserved in the repository history, as are revisions 2 and 3.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -51,7 +52,7 @@ $(x,y)\mapsto x^n+3y^n$}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and Section 13.
 \author{Math Experiments, Experiment 007}
-\date{9 December 2026 (revision 3; revision 1 is dated 8 December 2026, revision 2 also 9 December 2026)}
+\date{10 December 2026 (revision 4; revision 1 is dated 8 December 2026, revisions 2 and 3 are dated 9 December 2026)}
 
 \begin{abstract}
 Two Lean statements that were announced without proof in December 2026 are taken as hypotheses:
@@ -62,20 +63,20 @@ of~$z$: if $x=a/q$, $y=b/q$ with $\gcd(a,b,q)=1$, $M=\max(|a|,|b|,q)$ and $H$ is
 $z$, then $M^{n-6}\le 9\cdot T_3(90)\cdot H^2$ for $n\ge 6$ and
 $M^{4n-15}\le 243\cdot T_3(126)^4\cdot H^5$ for $n\ge 4$, where $T_3(t)=2^{2^{2^t}}$.  Both are
 instances of one inequality that holds at every level of the hypothesis.  Consequences, as formal
-statements: $z$ is a value of the polynomial if and only if an explicit finite box of integer
-triples contains a preimage; under \hypI{} that preimage is unique; and for
+statements: for $n\ge4$, $z$ is a value of the polynomial if and only if an explicit finite box
+of integer triples contains a preimage; under \hypI, for the odd $n$ above its threshold, that
+preimage is unique; and for
 $n\ge 10+2^{2^{90}}+2L$ a number of height less than $2^L$ is a value if and only if it is one
-of the integers $-4,\dots,4$ ($n$ odd) or one of $0,1,3,4$ ($n$ even); for odd $n$ its
-preimage is then unique under \hypA{} alone, so that \hypI{} is needed only for numbers of larger
-height.  All these statements were checked by the
-Lean kernel, with \hypA{} and \hypI{} as explicit hypotheses and no axioms other than the three standard axioms of Lean.  The proof is
-the routine abc computation for a three-term equation; no new idea is claimed.  The constants are
-astronomically large, so that no algorithm that can be run, no complexity statement and no
-cryptographic application follows.  Revision~2 replaced revision~1, whose bound
-$M^{n-6}\le 27\cdot T_3(90)\cdot H^6$ for $n\ge7$ was correct but weaker and whose Lean draft did
-not compile.  Revision~3 corrects a sentence on the uniqueness that \hypA{} alone gives, and adds
-Remark~\ref{rem:uniq} (checked by hand, not in Lean), by which \hypA{} alone gives uniqueness for
-much larger heights.
+of the integers $-4,\dots,4$ ($n$ odd) or one of $0,1,3,4$ ($n$ even), and for odd $n$ its
+preimage is then unique under \hypA{} alone.  The uniqueness of the preimage of a value of
+arbitrary height is derived from \hypI; the results on bounded heights only give conditions under
+which \hypI{} is not used.  All these statements were checked by the Lean kernel, with \hypA{}
+and \hypI{} as explicit hypotheses and no axioms other than the three standard axioms of Lean.
+The proof is the routine abc computation for a three-term equation; no new idea is claimed.
+The box has bounds computable from~$z$, so an exhaustive search over it terminates; under \hypA{}
+it decides in principle, for $n\ge4$, whether $z$ is a value and finds its preimages.  The
+constants are astronomically large: the search cannot be carried out for any~$z$, and no
+complexity statement and no cryptographic application follows.
 \end{abstract}
 
 \maketitle
@@ -101,11 +102,13 @@ Their exact wording is in Section~\ref{sec:hyp}.
 
 If \hypI{} holds, a pair of rational numbers can be stored in the single rational number
 $z=x^n+3y^n$.  Statement \hypI{} does not say how the pair is recovered from $z$, and it does not
-say which numbers $z$ are values.  We call these two questions the decoding problem; the word
-names a mathematical question, and this note contains no algorithm.  Hypothesis
+say which numbers $z$ are values.  We call these two questions the decoding problem.  Hypothesis
 \hypA{} answers them in principle.  It bounds the numerators and the common denominator of every
 solution $(x,y)$ of $x^n+3y^n=z$ by an explicit function of the height of $z$.  This holds for
-every $n\ge4$, even or odd, and does not use \hypI.
+every $n\ge4$, even or odd, and does not use \hypI.  The bound reduces both questions to an
+exhaustive search over a finite set of integer triples whose bounds are computable from~$z$.  The
+search terminates in any case, and under \hypA{} its answer is correct, so it is an algorithm in
+principle; it cannot be carried out for any~$z$, and this note implements no algorithm.
 
 \subsection*{Results}
 Let $x=a/q$ and $y=b/q$ with integers $a,b,q$, $q>0$, $\gcd(a,b,q)=1$, let $M=\max(|a|,|b|,q)$,
@@ -126,13 +129,15 @@ $L=\lfloor(n-10-T_2(90))/2\rfloor$ (Theorem~\ref{thm:tailunique}, Remark~\ref{re
 by an argument that is checked by hand and not in Lean, when
 $2\,(9\,T_3(90)\,H^2)^{2/(n-6)}\le n$ (Remark~\ref{rem:uniq}); for these $n$ the second condition
 allows heights with about $\frac n4\log_2n$ binary digits.  For a fixed $n$ neither condition covers
-all $z$.
+all $z$.  Both are sufficient conditions under which \hypI{} is not used; we do not show that
+\hypI{} is needed for any $z$.
 \item If $n\ge 10+2^{2^{90}}+2L$, then all preimages of numbers $z$ of height less than $2^L$
 have coordinates in $\{-1,0,1\}$.  A number of height less than $2^L$ is then a value if and
 only if it is one of the integers from $-4$ to $4$ ($n$ odd) or one of $0,1,3,4$ ($n$ even)
 (Theorems~\ref{thm:small}--\ref{thm:tailexp}).  For odd $n$ such a value has only one preimage,
 under \hypA{} alone (Theorem~\ref{thm:tailunique}).  These statements concern the values of
-bounded height.  The image itself is infinite for every $n$, since it contains all $n$-th powers.
+bounded height.  For every $n\ge1$ the image itself is infinite, since it contains all $n$-th
+powers; for $n=0$ the map is constant with value $4$ (with $0^0=1$, as in Lean).
 \end{enumerate}
 All theorems, propositions, corollaries and lemmas of Sections~\ref{sec:bound}--\ref{sec:tail}
 have been formalised in Lean~4 and checked by its kernel; the names of the Lean theorems are given
@@ -142,19 +147,19 @@ Table~\ref{tab:lean}, are formalised.  Section~\ref{sec:formal} says exactly wha
 \subsection*{What is new}
 The proof of the height bound is the standard computation that derives, from the abc conjecture,
 a bound for the solutions of a three-term equation $Ax^n+By^n=Cz^n$.  We claim no new idea
-(Section~\ref{sec:novelty}).  Compared with revision~1 of this note, the bound is sharper
-($H^2$ instead of $H^6$, the constant $9$ instead of $27$), it is stated for every level $j$ of
-\hypA{} and gives a bound for every $n\ge4$ instead of $n\ge7$, the consequences are stated as
-theorems, and all theorems, propositions, corollaries and lemmas of
-Sections~\ref{sec:bound}--\ref{sec:tail} are machine-checked.  Section~\ref{sec:corr} lists the corrections to
-revision~1.
+(Section~\ref{sec:novelty}).  What we did not find in the literature is the explicit bound, with
+its dependence on the height of $z$ at every level $j$ of \hypA, and its consequences stated as
+theorems; all theorems, propositions, corollaries and lemmas of
+Sections~\ref{sec:bound}--\ref{sec:tail} are machine-checked.  Section~\ref{sec:corr} lists the
+revisions of this note and the corrections they made.
 
 \subsection*{Title and vocabulary}
 Revision~1 had the title ``Conditional Effective Decoding of Rational Polynomial Injections''.
-The title was changed, because the note contains no algorithm and because most of its results do
-not use the injectivity hypothesis \hypI.  The words ``decoding'' and ``box'' and the Lean names
+The title was changed, because the note implements no algorithm and because most of its results
+do not use the injectivity hypothesis \hypI.  The words ``decoding'' and ``box'' and the Lean names
 \lean{decode}, \lean{searchBound} and \lean{searchBound4} are kept for continuity.  They name
-statements and numbers, not procedures.  In the names of the Lean files and theorems the word
+statements and numbers, not implemented procedures; the search that they describe is an algorithm
+only in principle (Section~\ref{sec:limits}).  In the names of the Lean files and theorems the word
 ``sharp'' means ``sharpened with respect to revision~1''.  No optimality is claimed, neither for
 the exponents nor for the factors $3^{j+2}$, $9$ and $243$.
 
@@ -164,8 +169,9 @@ which assumes only \hypI, and Lemmas~\ref{lem:rad}--\ref{lem:three}, \ref{lem:pr
 and~\ref{lem:sb} and Proposition~\ref{prop:restricted}, which assume neither;
 Theorem~\ref{thm:decode} assumes both.  Remark~\ref{rem:uniq}(i) needs no hypothesis either.  The
 constant $T_3(90)=2^{2^{2^{90}}}$ has $2^{2^{90}}+1$ binary digits.  The ``finite box''
-and the ``threshold'' of the results above are mathematical statements.  None of them is an
-algorithm that could be run, and we make no statement on running times
+and the ``threshold'' of the results above are mathematical statements.  The box gives an
+exhaustive search that terminates, and under \hypA{} the search decides whether $z$ is a value;
+but it cannot be carried out for any~$z$, and we make no statement on running times
 (Section~\ref{sec:limits}).
 
 \section{Hypotheses and notation}\label{sec:hyp}
@@ -211,11 +217,18 @@ Both files were taken from the public mirror~\cite{ann} of the announced archive
 \hexid{cf33598912f22fb27710}\allowbreak\hexid{f3dc09dba2623aa1c0af}.  Their git blob identifiers
 are \hexid{d8cda33add567d0deb86}\allowbreak\hexid{d966a8572eb39fe2c4db} for the first file and
 \hexid{96b2a1b36c424131716e}\allowbreak\hexid{c4b043b78e5b6735cccc} for the second.
-The definitions as printed by Lean are in the file \lean{lean/logs/axioms_rev2_2026-12-09.log}.
+The definitions as printed by Lean are in the file \lean{lean/logs/axioms_rev2_2026-12-09.log},
+and again in the file \lean{lean/logs/run_2026-12-10/axioms_report_upstream.txt} of revision~4.
 Each file also contains a theorem \code{statement : Statement := sorry}.  These two theorems are
 not used.  In this note, and in the Lean development, \hypA{} and \hypI{} occur only as
 hypotheses: every result that depends on one of them says so, and the corresponding Lean theorem
-has the statement as an explicit argument.  The name of the second file suggests the conjecture
+has the hypothesis as an explicit argument.  Since revision~4 the Lean development states the two
+hypotheses in a file of its own, \lean{Decode/Hypotheses.lean}, as the propositions
+\lean{Decode007.HypA} and \lean{Decode007.HypI}, with copies of the definitions of the two
+announced files;
+a separate part of the development proves that they are equal to
+\lean{AbcInequalityRationals.Statement} and \lean{FueterPolyaExplicit.Statement}
+(Section~\ref{sec:formal}).  The name of the second file suggests the conjecture
 of Fueter and P\'olya; the statement is a different one (this is also noted in~\cite{rub}), and
 we use it only in the form written above.
 
@@ -573,8 +586,9 @@ For $z\in\Q$ put
 B(z)=9\cdot T_3(90)\cdot H(z)^2,\qquad B_4(z)=243\cdot T_3(126)^4\cdot H(z)^5 .
 \]
 These are natural numbers (Lean: \lean{searchBound}, \lean{searchBound4}).  Despite the Lean
-names they are bounds, not procedures: no search is carried out in this note, and none is claimed
-to be feasible.  Intervals such as
+names they are bounds, not implemented procedures.  A search through the boxes below
+terminates, and under \hypA{} it decides membership in the image (Remark~\ref{rem:boxes}); it is
+an algorithm only in principle: no search is carried out in this note, and none is feasible.  Intervals such as
 $[-B,B]$ and $[1,B]$ below are intervals of integers; in Lean they are the finite sets
 \lean{Finset.Icc}.
 
@@ -634,17 +648,18 @@ $(a/q,b/q)$.  The converse is clear.
 
 \begin{remark}[the role of \hypI{} in Theorem~\ref{thm:decode}]\label{rem:roleI}
 Theorem~\ref{thm:decode} is Theorem~\ref{thm:box}(b) combined with Theorem~\ref{thm:unique}; in
-the Lean proof, \hypI{} enters only through \lean{preimage_unique}.  For every $z$ whose height is
-small compared with $2^{n/2}$, \hypI{} is not needed.  Let $n$ be odd with $n\ge T_6(421)$.  If $B(z)<2^{\,n-6}$,
+the Lean proof, \hypI{} enters only through \lean{preimage_unique}, and it is used there for
+every $z$.  For $z$ of small height the conclusion follows without \hypI.  Let $n$ be odd with
+$n\ge T_6(421)$.  If $B(z)<2^{\,n-6}$,
 then all preimages of $z$ lie in $\{-1,0,1\}^2$, and the preimage is unique under \hypA{} alone
 (Theorems~\ref{thm:small} and~\ref{thm:tailunique}).  For such $z$ Theorem~\ref{thm:decode} says
 no more than Theorem~\ref{thm:tail}(a) together with Theorem~\ref{thm:tailunique}.  By
 Lemma~\ref{lem:sb} this covers every $z$ with $H(z)<2^L$, where
-$L=\lfloor(n-10-T_2(90))/2\rfloor$; this is the second statement of
-Theorem~\ref{thm:tailunique}.  So \hypI{} is used in Theorem~\ref{thm:decode} only for $z$
-of height at least $2^L$, that is, for numbers whose numerator or denominator has more than $L$
-binary digits; and $L$ is about $n/2$.  Remark~\ref{rem:uniq} gives, by an argument that is not
-in Lean, a much larger range of heights in which \hypI{} is not needed.
+$L=\lfloor(n-10-T_2(90))/2\rfloor$ is about $n/2$; this is the second statement of
+Theorem~\ref{thm:tailunique}.  Remark~\ref{rem:uniq} gives, by an
+argument that is not in Lean, a much larger range of heights in which uniqueness follows from
+\hypA{} alone.  These are sufficient conditions under which \hypI{} can be dispensed with.  They
+do not show that \hypI{} is needed for any $z$, and we make no such claim.
 \end{remark}
 
 \begin{remark}\label{rem:boxes}
@@ -652,15 +667,17 @@ In Theorem~\ref{thm:box}(b) and Theorem~\ref{thm:decode} the triples of the box 
 primitive.  So the point $(a/q,b/q)$ is unique in Theorem~\ref{thm:decode}, but the triple need
 not be.  The boxes are finite, but the number $B(z)$ is at least $9\cdot2^{2^{2^{90}}}$.  The
 theorems say that membership in the image is equivalent to a statement about finitely many
-triples.  They are not algorithms (Section~\ref{sec:limits}).
+triples.  Since $B(z)$ is computable from $z$ and the equation can be tested exactly in rational
+arithmetic, they give, under \hypA, an exhaustive search that decides in principle whether $z$ is
+a value; the search cannot be carried out in practice (Section~\ref{sec:limits}).
 \end{remark}
 
 \section{The constant tail}\label{sec:tail}
 
 When the exponent is large compared with the height of $z$, the bound \eqref{eq:nine} forces
-$M=1$.  The statements of this section concern the values of bounded height.  The image of
-$(x,y)\mapsto x^n+3y^n$ itself is infinite for every $n$: it contains all $n$-th powers of
-rational numbers.  What does not depend on $n$, once $n$ is beyond a threshold that depends on
+$M=1$.  The statements of this section concern the values of bounded height.  For every
+$n\ge1$ the image of $(x,y)\mapsto x^n+3y^n$ itself is infinite: it contains all $n$-th powers of
+rational numbers.  (For $n=0$ the map is constant with value $4$, with $0^0=1$ as in Lean.)  What does not depend on $n$, once $n$ is beyond a threshold that depends on
 the height bound, is the set of values of height below that bound.
 
 \begin{theorem}[small preimages]\label{thm:small}
@@ -866,12 +883,53 @@ proposition for $n\ge2$.
 \section{What is and is not formalised}\label{sec:formal}
 
 \subsection*{Formalised}
-The Lean package in the directory \lean{lean/} of the experiment contains five proof files with
-67 theorems (1,579 lines).  Table~\ref{tab:lean} lists the statements of this note and the Lean
-theorems.  The package uses Lean~4.33.1 and the versions of Mathlib and of the mirror~\cite{ann}
-that are pinned in \lean{lean/lake-manifest.json}; the mirror is at the commit named in
-Section~\ref{sec:hyp}.  The two announced statements are imported from the mirror without change.
-The package contains no \lean{sorry}, no \lean{axiom} and no \lean{native_decide}.
+Since revision~4 the Lean development is kept in the repository
+\url{https://github.com/andebians/experiment-007-lean}~\cite{art}.  The Lean files described here
+are those of commit \hexid{a1e013a7d8e3edc55eef}\allowbreak\hexid{858a852ca7c7496526e7}; the
+later commits of revision~4 do not change them.  Commit
+\hexid{12dcb66693ed39cb4c6d}\allowbreak\hexid{ba1e8bf0f57830d53cb9} adds the logs of the first
+run below and a test script; commit
+\hexid{81fd75fe79ba4ca72378}\allowbreak\hexid{946e6c05c7a9c72824e5} corrects docstrings and
+descriptions and adds a check of the Python grammar, and changes no step of \lean{verify.sh}; and
+commit \hexid{15fe6bb5dbe4f705f516}\allowbreak\hexid{de01e99bd2147b9a2056} adds the logs of the
+second run below.  The directory \lean{lean/} of the experiment holds a copy of the repository at
+this last commit, together with the logs of revisions~2 and~3.  The package uses Lean~4.33.1 and the
+versions of Mathlib and of the mirror~\cite{ann} that are pinned in \lean{lake-manifest.json}; the
+mirror is at the commit named in Section~\ref{sec:hyp}.  It has two libraries.
+\begin{itemize}
+\item The library \lean{Decode}, the default target of \code{lake build}, contains the file
+\lean{Decode/Hypotheses.lean} (77 lines) and five proof files with 67 theorems (1,583 lines).
+Table~\ref{tab:lean} lists the statements of this note and the Lean theorems.  The file
+\lean{Decode/Hypotheses.lean} defines \lean{Decode007.HypA} and \lean{Decode007.HypI} by copies of
+the definitions of the two announced files (\lean{naturalRadical}, \lean{NaturalInequalityAt},
+\lean{tower}, \lean{AbcInequality} and \lean{InjectiveFrom}, in the namespace
+\lean{Decode007.Hyp}).  The library imports Mathlib and nothing else.
+\item The library \lean{DecodeUpstream}, built by \code{lake build DecodeUpstream}, imports the two
+announced files from the mirror without change.  Its file \lean{DecodeUpstream/Bridge.lean}
+proves that the copied definitions agree with the announced ones, in particular
+\code{HypA = AbcInequalityRationals.Statement} and \code{HypI = FueterPolyaExplicit.Statement}
+(by unfolding the definitions, and by induction for \lean{tower}).  It then states each of the 67
+theorems once more, as \lean{Decode007.Upstream.}\textit{name}, with the announced statements as
+hypotheses and with the announced \lean{tower} and \lean{naturalRadical}, and proves it from the
+theorem of \lean{Decode}.  The definitions \lean{Abc2}, \lean{AbcPow}, \lean{searchBound} and
+\lean{searchBound4} of \lean{Decode} that occur in some of these statements are written with the
+copies; the bridge proves that they equal their announced forms (\lean{abc2_iff},
+\lean{abcPow_iff}, \lean{searchBound_eq}, \lean{searchBound4_eq}).  As printed by Lean, the
+restated theorems are the theorems as they were stated up to revision~3, when the proof files
+imported the announced files directly.
+\end{itemize}
+The reason for the two libraries is the archive certXiv, to which this note was submitted.  Its
+replay of a repository rejects a build in which Lean reports a declaration that uses \lean{sorry}.
+Each announced file ends with the theorem \code{statement : Statement := sorry}, so every build
+that compiles the announced files produces two such reports, although no theorem of this note
+uses these two theorems; the replay of the earlier commit
+\hexid{37ec772633a6139cc1a1}\allowbreak\hexid{3357dd0aa7dbc9a281b6} failed for this reason.
+Since revision~4 only the library \lean{DecodeUpstream} compiles the announced files.  A replay
+by certXiv builds only the default library \lean{Decode}, in which \hypA{} and \hypI{} are the
+copies \lean{HypA} and \lean{HypI}; that the copies are the announced statements, and the
+restated theorems, are checked by the script \lean{verify.sh} described below, not by such a
+replay.  The package
+contains no \lean{sorry}, no \lean{axiom} and no \lean{native_decide}.
 
 \begin{table}[ht]
 \small
@@ -909,56 +967,138 @@ Theorem~\ref{thm:lam} & \lean{preimage_lt_two_pow} & \lean{Tail.lean} \\
 \end{tabular}
 \medskip
 \caption{Statements of this note and their Lean versions (namespace \texttt{Decode007}, files
-in the directory \texttt{lean/Decode/}).}\label{tab:lean}
+in the directory \texttt{Decode/} of the repository~\cite{art} and of \texttt{lean/}).  Each
+theorem is restated in \texttt{DecodeUpstream/Bridge.lean} with the prefix
+\texttt{Decode007.Upstream}.}\label{tab:lean}
 \end{table}
 
 \subsection*{Checks that were made}
-For revision~2 all checks were run on one machine (macOS, arm64), on 9 December 2026 between 00:34
-and 00:37 UTC; the log is \lean{lean/logs/clean_rebuild_rev2_2026-12-09.log}.  This run was made after the
-referee's report (Section~\ref{sec:prov}).  A run of the same checks on 8 December 2026, 23:46 to
-23:49 UTC, had passed for the 65 theorems that existed then.  Two theorems
-(Theorem~\ref{thm:tailunique}) and one comment were added afterwards, and the earlier log is
-superseded by the one named here.
+\emph{Revision~4.}  On 10 December 2026 the script \lean{verify.sh} of the repository~\cite{art}
+was run twice on one machine (macOS, arm64), each time in a fresh clone and with an empty Mathlib
+cache directory, so that every dependency was cloned from its public address and all 8,690
+prebuilt Mathlib files were downloaded from the public Mathlib cache: from 00:42:05 to 00:44:59
+UTC at commit \hexid{a1e013a7d8e3edc55eef}\allowbreak\hexid{858a852ca7c7496526e7}, and from 01:42:19 to 01:45:29 at
+commit \hexid{81fd75fe79ba4ca72378}\allowbreak\hexid{946e6c05c7a9c72824e5}.  Both runs passed, with exit status~$0$.
+Their logs and the files named below are in the directory \lean{logs/} of the repository and of
+\lean{lean/}; \lean{logs/README.md} describes them.  The script makes the
+following checks, in this order, and stops with exit status~$1$ at the first that fails.
 \begin{itemize}
-\item \emph{Clean rebuild.}  The sources were copied into a new directory.  The mirror was cloned
-from its public address and checked out at the pinned commit, and it was checked that the two
-statement files are unmodified.  The other dependencies (the package formal-conjectures, Mathlib
-and the packages on which Mathlib depends) were taken from an existing local checkout, after a
-check that each is at the pinned revision with a clean working tree.  The statement files and
-the five proof files were compiled from source.  Mathlib was not recompiled: its prebuilt
-compiled files were used.  The build ended without error.  Its only warnings are the two
-upstream warnings that the unused theorems \lean{statement} use \lean{sorry}.
-\item \emph{Axioms.}  The file \lean{lean/Decode/Audit.lean} is generated from the sources and
-contains a \code{\#print axioms} command for each of the 67 theorems.  A script checks that every
-theorem occurs in the output and depends only on the three standard axioms \lean{propext},
-\lean{Classical.choice} and \lean{Quot.sound}.  For 61 theorems the output shows exactly these
-three; for six auxiliary lemmas it shows a subset.  The script rejected two altered copies of
-the output, one with \lean{sorryAx} inserted and one with a line removed.  The output is
-\lean{lean/logs/axioms_rev2_2026-12-09.log}.  It also shows, for comparison, that the two
-upstream theorems \lean{statement} depend on \lean{sorryAx}.
-\item \emph{Kernel replay.}  The program \lean{leanchecker} replayed all declarations of the five
-compiled modules through the Lean kernel, on top of the environment given by their imports.
-\item \emph{Source scan.}  A script found none of the words \lean{sorry}, \lean{admit},
-\lean{axiom}, \lean{native_decide}, \lean{unsafe}, \lean{implemented_by}, \lean{extern},
-\lean{opaque} and a few similar ones in the sources, outside comments and strings.
-\item \emph{Runs after publication.}  On 9 December 2026, between 06:22 and 06:30 UTC, the script
-\lean{lean/verify.sh} was run twice on the same machine, each time in a fresh clone of the public
-repository.  It builds the package and makes the axiom check, the kernel replay and the source
-scan described above (not the one-time test of the axiom script on altered copies), but takes all
-dependencies from their public addresses at the pinned revisions.  In the first run the prebuilt Mathlib files came from a
-cache directory that existed on the machine.  In the second run that directory was empty, so that
-all of them were downloaded from the public Mathlib cache.  Both runs passed, and both logs
-contain the line \code{leanchecker: OK} of the kernel replay.  The logs are
-\lean{lean/logs/verify_rev2_fresh_clone_2026-12-09.log} and
-\lean{lean/logs/verify_rev2_fresh_clone_empty_cache_2026-12-09.log}.
+\item \emph{Source scan.}  None of the words \lean{sorry}, \lean{admit}, \lean{axiom},
+\lean{native_decide}, \lean{unsafe}, \lean{implemented_by}, \lean{extern}, \lean{opaque} and
+twelve others, among them several commands that define or run metaprograms (\lean{elab},
+\lean{macro}, \lean{syntax}, \lean{run_cmd}, \lean{initialize} and others; the list is in
+\lean{tools/scan_forbidden.py}), occurs in the Lean sources, outside comments and strings.  The
+list does not contain every command that runs a metaprogram (\lean{run_meta}, \lean{run_elab} and
+\code{\#eval} are not on it).  The scan is a first filter; the checks below are the ones that
+count, and the test of \lean{verify.sh} described below adds declarations with \lean{run_meta}
+and shows that they catch them.
+\item \emph{Generated files.}  The axiom reports \lean{Decode/Audit.lean} and
+\lean{DecodeUpstream/Audit.lean} and the file \lean{DecodeUpstream/Bridge.lean} are generated from
+the sources by two scripts; the check is that they are the current output of these scripts.
+\item \emph{Numerical tests.}  The four test programs (see ``Numerical tests'' below) print
+exactly the outputs recorded in revisions~2 and~3 (the files \lean{logs/*_output.txt} of the
+experiment).
+\item \emph{Pins.}  Every dependency is at the commit of \lean{lake-manifest.json}, and the two
+announced files are unmodified; their git blob identifiers are those of Section~\ref{sec:hyp}.
+\item \emph{Build of \lean{Decode}.}  \code{lake build} ended with ``Build completed
+successfully'', and no line of its output mentions \lean{sorry} or an error.
+\item \emph{Axioms of \lean{Decode}.}  For each of the 67 theorems, \code{\#print axioms} shows
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (61 theorems) or a subset of them
+(six auxiliary lemmas), and nothing else.
+\item \emph{Build of \lean{DecodeUpstream}.}  It ended with ``Build completed successfully''; the
+only lines of its output that mention \lean{sorry} are Lean's two warnings about the announced
+theorems \lean{statement} and the two lines that print their axioms, which include
+\lean{sorryAx}.
+\item \emph{Axioms of the bridge, and comparison with revision~2.}  For each of the 79 theorems of
+\lean{DecodeUpstream/Bridge.lean} (the 67 restated theorems and 12 lemmas about the definitions),
+\code{\#print axioms} shows the three standard axioms (70 theorems) or a subset of them (nine),
+and nothing else.  The printed statements agree up to white space with the axiom report of
+revision~2, of which the file \lean{reference/axioms_rev2_2026-12-09.log} of the repository is an
+unchanged copy (in the experiment it is \lean{lean/logs/axioms_rev2_2026-12-09.log}).  The script
+\lean{tools/compare_rev3.py} makes 84 comparisons.  It compares the statements of the 31 main
+theorems of the bridge and the 7 announced definitions, as printed by Lean; the statements of the
+31 main theorems of \lean{Decode}, its 7 copied definitions and its 4 definitions \lean{Abc2},
+\lean{AbcPow}, \lean{searchBound} and \lean{searchBound4}, after the copied names are replaced by
+the announced ones; and it checks 4 times that the two announced theorems \lean{statement}
+depend on \lean{sorryAx}, in the report of revision~2 and in that of the bridge.
+\item \emph{Kernel replay.}  The program \lean{leanchecker} replayed all declarations of the
+compiled modules \lean{Decode.Hypotheses}, the five proof modules and
+\lean{DecodeUpstream.Bridge} through the Lean kernel, on top of the environment given by their
+imports, and printed \code{leanchecker: OK}.  If \lean{leanchecker} cannot be run, the script stops
+with exit status~$1$.
 \end{itemize}
+After each run, three further tests were made.  The two Python checks that the file
+\lean{certxiv.json} declares for the replay of certXiv (the generated files and the numerical
+tests) passed in a copy of the commit made with \code{git archive}, without write permission and
+without network access, under Python~3.15.2 and, after the second run, also under Python~3.9.6.
+In the clone, a test of \lean{verify.sh} in five runs found that it passes on the unchanged
+repository and stops with exit status~$1$ when a theorem that the kernel rejects is added without
+the kernel check, when the toolchain has no \lean{leanchecker} (two variants), and when a theorem
+with the proof \lean{sorryAx} is added by a metaprogram.  Also in the clone, a test of the checks
+of the build output, of the axioms and of the comparison found that each accepted the unaltered
+outputs of the run (5 cases) and rejected every altered copy made for it (10 in all).
+
+\emph{Earlier runs, by date (UTC) and source revision.}  The commits named here are commits of the
+repository of the experiments~\cite{site}; earlier revisions of this note can be read there.  In
+these commits \lean{lean/verify.sh} is the script of revisions~2 and~3; since revision~4 the
+directory \lean{lean/} holds a copy of the repository~\cite{art}, and \lean{lean/verify.sh} is its
+script.
+\begin{itemize}
+\item 8 December 2026, 23:46 to 23:49: the checks of revision~2 (clean rebuild, axioms, kernel
+replay, source scan, as in the next item) on the package as it was before the changes made after the
+referee's report, with 65 theorems.  Two theorems (Theorem~\ref{thm:tailunique}) and one comment were added afterwards;
+this run is superseded by the next one.
+\item 9 December 2026, 00:34:10 to 00:36:07, before revision~2 was published at 00:51: the same
+checks on the package of revision~2, by the script \lean{tools/offline_clean_rebuild.sh}, which was in the
+directory \lean{lean/} up to revision~3 (log
+\lean{lean/logs/clean_rebuild_rev2_2026-12-09.log}).  The sources were copied into a new
+directory and the mirror was cloned from its public address; the other dependencies (the package
+formal-conjectures, Mathlib and the packages on which Mathlib depends) were taken from a local
+checkout, after a check that each is at the pinned revision with a clean working tree, and
+Mathlib was not recompiled.  The script \lean{verify.sh} of revision~2 (the file
+\lean{lean/verify.sh} of the commit named in the next item), which takes every dependency and the
+Mathlib cache from their public addresses, was \emph{not} run before revision~2 was published.
+\item 9 December 2026, 06:22 to 06:30, after revision~2 had been published in commit
+\hexid{18ceec10980ef9184a58}\allowbreak\hexid{0f830072277d0780cdcc}\allowbreak\hexid{ade47d56e0b9fd176f69}\allowbreak\hexid{a26d}:
+the script \lean{verify.sh} of revision~2 (the file \lean{lean/verify.sh} of that commit) was run
+twice, each time in a fresh clone of the public repository, in which the files of this experiment
+were those of that commit; the second time the Mathlib cache
+directory was empty.  Both runs passed (logs
+\lean{lean/logs/verify_rev2_fresh_clone_2026-12-09.log} and
+\lean{lean/logs/verify_rev2_fresh_clone_empty_cache_2026-12-09.log}).  This was part of the check
+that led to revision~3 (Section~\ref{sec:prov}); the Lean files of revision~3 are those of
+revision~2.
+\item 9 December 2026, from 21:58: technical correction of that script (\lean{lean/verify.sh} of
+revisions~2 and~3), which could report success when \lean{leanchecker} was missing.  In a fresh clone of commit
+\hexid{1788386ae2054e8b2538}\allowbreak\hexid{2da89896deba1103f94f}\allowbreak\hexid{71392cdace6df96b405e}\allowbreak\hexid{52db}, in which only
+\lean{lean/verify.sh} had been replaced by the corrected script, and with an empty Mathlib cache
+directory, the corrected script passed from 21:58:20 to 22:00:48 (log
+\lean{lean/logs/verify_technical_correction_2026-12-09.log}).  A test in four runs, started at
+22:00 for the previous script and at 22:05 for the corrected one, found that
+the previous script reports success in one of two variants of a missing \lean{leanchecker}, and
+that the corrected one stops in both and when the kernel rejects a declaration (logs
+\lean{lean/logs/test_verify_cases_previous_2026-12-09.log} and
+\lean{lean/logs/test_verify_cases_2026-12-09.log}).  The corrected script was published unchanged
+in commit \hexid{0fa68d6e1923998b9cee}\allowbreak\hexid{a402be69581bb25a891e}\allowbreak\hexid{2b9e91d68c8d35d8f212}\allowbreak\hexid{6a14} at 22:10.
+\end{itemize}
+In the checks of revision~2 the axiom script rejected two altered copies of its input, one with
+\lean{sorryAx} inserted and one with a line removed; the axiom report of revision~2 also shows
+that the two announced theorems \lean{statement} depend on \lean{sorryAx}.
 
 \subsection*{Checks that were not made}
 The kernel replay did not use the option that also replays Mathlib from an empty environment, and
-no independent checker was run.  Only one platform was used, also for the runs after publication.
-In no run was Mathlib compiled from source.  For revision~2 the script \lean{lean/verify.sh},
-which downloads all dependencies and the Mathlib cache, was not run; the run of revision~2 took
-the dependencies from a local checkout.
+no independent checker was run.  Only one platform was used.  In no run was Mathlib compiled from
+source.  The two Python checks of the replay, and the programs they run, were run with Python~3.15.2
+and~3.9.6, and the other Python programs of the repository with Python~3.15.2; none was run with
+Python~3.12, under which certXiv runs such checks according to its submission guide
+(\url{https://certxiv.org/submit}, read on 10 December 2026).  In the clone of the second run, the script
+\lean{tools/check_py_syntax.py} parsed the 15 Python files of the repository with the parser of
+Python~3.15.2, restricted to the grammar of Python~3.12, and found no syntax error; the modules
+they import are all in the standard library (log
+\lean{logs/second_run_2026-12-10/python312_syntax.log}).  Python's documentation calls this
+restriction a best-effort attempt, so the check does not show that Python~3.12 accepts the
+files.  At the time of writing, certXiv had not
+replayed the repository at the commits of revision~4.
 
 \subsection*{Not formalised}
 \begin{itemize}
@@ -966,9 +1106,9 @@ the dependencies from a local checkout.
 Theorem~\ref{thm:tailunique}), Remark~\ref{rem:uniq}, the paragraph on Faltings's theorem in
 Section~\ref{sec:novelty}, and Proposition~\ref{prop:restricted}; in general, every part of a
 remark that does not name a Lean theorem, in its text or in Table~\ref{tab:lean}.
-\item Any algorithm and any statement on running times.  In particular the procedures and the
-words ``polynomial time'' of revision~1 are not formalised; the latter are withdrawn
-(Remark~\ref{rem:cons}).
+\item No algorithm is implemented or verified in Lean, and there is no statement on running
+times.  In particular the procedures of revision~1 are not formalised, and its words
+``polynomial time'' are withdrawn (Remark~\ref{rem:cons}).
 \item Uniqueness of the primitive representation.  It is not needed:
 Theorems~\ref{thm:small} and~\ref{thm:lam} hold for every primitive representation.
 \item The bound for $M$ in the form $\lfloor B^{1/(n-6)}\rfloor$, which revision~1 called a search
@@ -1012,6 +1152,18 @@ inequalities of its proof, were not searched for.  All coincidences found have $
 As far as the following checks show, neither \hypA{} nor \hypI{} has a published proof, and
 neither has been withdrawn or corrected.  Times are in UTC.
 
+\emph{Checked on 10 December 2026 between 00:34 and 00:46 (revision~4).}  The branch \lean{main}
+of the mirror~\cite{ann} is still at the pinned commit, last pushed on 8 December 2026 at 00:58,
+with no issue and no pull request.  The archive~\cite{ann}, downloaded again, still has 69,913
+bytes and the SHA-256 checksum given below; the description~\cite{rub} records the same size and
+the same first 16 hexadecimal digits of the checksum.  The description~\cite{rub} is still
+labelled Draft~0.5 of 7 December 2026 (its page was last modified on 9 December 2026 at 20:31),
+and the statements used here were found again in its PDF, downloaded on 10 December 2026; the
+question~\cite{mo} still has one answer.  The Internet
+Archive lists copies of the announcement, of the archive and of the description (see the
+references).  No new search for a release of the proofs was made.  The details are in the file
+\lean{logs/reference_checks_2026-12-10.md}.
+
 \emph{Checked directly on 9 December 2026 at 00:02.}  The branch \lean{main} of the
 mirror~\cite{ann} is still at the pinned commit; its last push was on 8 December 2026 at 00:58.
 The mirror has no issue and no pull request, open or closed.  The archive~\cite{ann} has 69,913 bytes and the SHA-256 checksum
@@ -1032,12 +1184,15 @@ did not look for such defects systematically.  It also says that the statement o
 
 \emph{Read on 9 December 2026 between 00:23 and 00:27.}  A third-party repository~\cite{ao}
 that audits the 41 files was read at the commit named in the reference: its README file, the
-passages of its audit reports on the two statements, and its Lean file on \hypI.  It was not
+passages of its audit report on the two statements, and its Lean file on \hypI.  It was not
 built.  It reports that all 41 files
 compile, each with one \lean{sorry}, and that it found no statement that is void because of a
 convention of Mathlib.  It notes that the exponent $1/(n+1)$ of the abc statement is a quotient
 of real numbers, as in Section~\ref{sec:hyp}.  Its Lean files, which we did not check, state
-that variants of the two statements with a condition removed are false.  One of its examples
+that variants of the two statements with a condition removed are false.  (The variants of
+\hypI{} are in its file \lean{lean/Mutant_FueterPolya.lean}.  Those of the abc statement are in
+its file \lean{lean/Mutant_Abc.lean}, to which the review of revision~4 pointed (it was looked up
+on 10 December 2026), and in item~4 of the summary of its audit report.)  One of its examples
 shows that the lower bound on $n$ in \hypI{} cannot simply be dropped: the map
 $(x,y)\mapsto x^3+3y^3$ takes the value $-58944$ at $(-39,5)$ and at $(-36,-16)$.  We checked
 this equality by hand.  A question on MathOverflow~\cite{mo} about the abc statement of the
@@ -1059,17 +1214,26 @@ Replies to the announcement and other forums were not read.  A web search on 9 D
 
 Our assessment of the novelty is: \emph{low}.  The height bound is the standard three-term abc
 computation for a Fermat-type equation with coefficients, here $Ax^n+By^n=Cz^n$ with
-$(A,B,C)=(v,3v,u)$.  Compare Granville and Tucker~\cite{gt}, where abc with exponent $2$ on the
-radical gives Fermat's last theorem for $n\ge6$.  The same computation for the Fermat equation
-$x^n+y^n=z^n$, from the same announced statement, is in an answer on MathOverflow~\cite{mo} of
-8 December 2026, the day of revision~1 of this note; it gives
-$(xyz)^{n-6}\le 2^{3\cdot 2^{2^{90}}}$.  We did not find the bound
+$(A,B,C)=(v,3v,u)$.  For the Fermat equation itself the computation runs as follows.  A solution
+of $x^n+y^n=z^n$ in coprime positive integers gives the coprime triple $(x^n,y^n,z^n)$, whose
+radical is at most $xyz<z^3$.  If every triple of coprime positive integers $a+b=c$ satisfied
+$c<\rad(abc)^2$, that is, abc with exponent $2$ on the radical and constant~$1$, then
+$z^n<z^6$, and there would be no solution for $n\ge6$.  The level $j=0$ of \hypA{} has the
+constant $T_3(90)$ in place of~$1$.  It gives only $z^n\le T_3(90)\rad(abc)^2<T_3(90)\,z^6$,
+which is no contradiction for $n=6$ and for $n\ge7$ is the size bound $z^{\,n-6}<T_3(90)$.  Our
+bound $M^{n-6}\le9\,T_3(90)\,H^2$ is of the second kind.  The deduction with constant~$1$ is a
+standard illustration of the abc conjecture; surveys of the conjecture, such as that of
+Granville and Tucker~\cite{gt}, discuss its consequences for Fermat's equation.  We did not open
+\cite{gt} again for revision~4 (see the end of this section) and attribute to it nothing
+beyond this.  The computation for the Fermat equation from the announced statement \hypA{} is in
+an answer on MathOverflow~\cite{mo} of 8 December 2026, the day of revision~1 of this note; it
+gives $(xyz)^{n-6}\le 2^{3\cdot 2^{2^{90}}}$.  We did not find the bound
 $M^{\,n-6}\le9\,K\,H^2$ with explicit dependence on the coefficients, or the decoding statements,
 in the literature.  They are routine corollaries, and we claim no new mathematical idea.  What is
 new here is the explicit statement and its machine-checked proof.
 
-Cornelissen~\cite{cor} proves (Proposition~8 there) that $(x,y)\mapsto x^m+t\,y^m$ is injective
-on $K\times K$, where $K$ is the function field of a smooth proper curve over a field $k$ of
+Cornelissen~\cite{cor} proves (in the proof of his Proposition~8, which states that $K$ admits a
+storing function) that $(x,y)\mapsto x^m+t\,y^m$ is injective on $K\times K$, where $K$ is the function field of a smooth proper curve over a field $k$ of
 characteristic $0$, under side conditions: $t\in K$ is not constant and $K/k(t)$ is separable,
 $m$ is odd and larger than an explicit bound that depends on $t$ and on the genus, $K$ contains
 no $m$-th root of unity other than $1$, and $t$ is not an $m$-th power.  The proof uses a lemma
@@ -1080,12 +1244,16 @@ is odd and large enough, and he attributes this suggestion to Zagier.  Poonen~\c
 note contains no height bound for preimages and no statement on inversion.  Poonen~\cite{poo}
 proves an existence statement: if the Bombieri--Lang conjecture holds, then for every number
 field $k$ some polynomial induces an injection $k\times k\to k$.  He does not construct such a
-polynomial; by his Remark~1.3 a construction would need an algorithm that determines the Zariski
-closure of the rational points of curves and surfaces of general type.  Hirvensalo~\cite{hir} treats
-polynomial injections on subrings of $\Q$; we could not access the full text.  A third-party Lean
+polynomial.  By his Remark~1.3, an algorithm that determines the Zariski closure of the set of
+$k$-rational points on each curve or surface of general type would suffice to construct one
+explicitly; this is a sufficient condition, and Poonen does not claim that it is necessary.
+According to its abstract, Hirvensalo~\cite{hir} shows that for each finite set $\Pi$ of odd
+primes there are a subring $\Lambda_\Pi$ of $\Q$ and an injective polynomial function
+$\Lambda_\Pi\times\Lambda_\Pi\to\Lambda_\Pi$; we could not access the full text.  A third-party Lean
 repository~\cite{cgh}, which we read at the commit named in the reference and did not build,
 derives the announced injectivity statement \hypI{} from another one of the 41 announced
-statements.  We found in it no bound for the height of preimages and no decoding statement.
+statements, \lean{EffectiveSubspace.Statement} (theorem
+\lean{fueterPolyaExplicit_of_effectiveSubspace}).  We found in it no bound for the height of preimages and no decoding statement.
 The same holds for a second repository~\cite{ao}, which audits the 41 files: the polynomial
 occurs there only in a file on variants of \hypI.
 Three-term abc bounds the height of preimages, and for a given height this forces uniqueness of
@@ -1108,12 +1276,11 @@ the genus formula, Faltings's theorem and the content of~\cite{elk} from the gen
 the AI system; \cite{elk} was not read for this note.
 
 \emph{How this was checked.}  The papers~\cite{cor} and~\cite{poo} were read in full, and the
-quoted fact was looked up in~\cite{gt}, by a research sub-agent of the AI system on 8 December
+passage on Fermat's last theorem was looked up in~\cite{gt}, by a research sub-agent of the AI system on 8 December
 2026.  On 9 December 2026 the statement and the proof of Proposition~8 and Remarque~10
 of~\cite{cor} (in a scanned copy on the author's web page) and the introduction of~\cite{poo}
 with its Remarks~1.2 to~1.8 were read again, after the referee had pointed out imprecise wording.
-The paper~\cite{gt} was not opened again.  Of~\cite{hir} only the abstract and the list
-of references were seen.  The bibliographic data of~\cite{fal} were compared with a public
+Of~\cite{hir} only the abstract and the list of references were seen.  The bibliographic data of~\cite{fal} were compared with a public
 catalogue; for~\cite{elk} the catalogue confirmed author, journal, year, issue and first page,
 and not the title.  In the repository~\cite{cgh} we read the README file and the files
 containing the derivations of \hypI, and we searched the text of all 77 Lean files for a
@@ -1122,6 +1289,17 @@ statements on membership in the image.  In the repository~\cite{ao} we searched 
 20 Lean files in the same way.  The bibliographic data
 of~\cite{cor}, \cite{hir} and~\cite{poo} were compared with public catalogues on 9 December 2026.
 The answer in~\cite{mo} was read on 9 December 2026.
+For revision~4, on 10 December 2026, Proposition~8 and Remarque~10 of~\cite{cor} (in the copy
+named in the reference) and Remark~1.3 of~\cite{poo} were read again; the bibliographic data
+of~\cite{cor}, \cite{elk}, \cite{fal}, \cite{hir} and~\cite{poo} and their DOIs were compared with
+Crossref; the files of~\cite{ao} and~\cite{cgh} named in the references were read again at the
+cited commits (except \lean{lean/Mutant_Abc.lean} of~\cite{ao}, which was added to the reference
+after the review of revision~4 and of which only the comments and the statements of the theorems
+were read); and the answer in~\cite{mo} was read again through the Stack Exchange API.  The
+article~\cite{gt} could not be opened, because the server of its publisher refused automated
+access; its volume, number and first page were compared with the front cover of the issue, and we
+found no DOI for it.  These checks are recorded in the file
+\lean{logs/reference_checks_2026-12-10.md} of the experiment.
 The searches were not exhaustive, and ``not found'' is not a claim of priority.
 
 \section{Limitations}\label{sec:limits}
@@ -1135,9 +1313,11 @@ results that assume it are vacuous.
 \item \emph{Size of the constants.}  $T_3(90)=2^{2^{2^{90}}}$.  The side $B(z)$ of the box of
 Theorem~\ref{thm:box} is at least $9\,T_3(90)$, and the threshold of Theorem~\ref{thm:tailexp}
 exceeds $2^{2^{90}}$.  The threshold $T_6(421)$ of \hypI{} is far larger.
-\item \emph{No algorithm that can be run.}  The finite boxes cannot be enumerated in practice,
-and every exponent $n$ to which Theorem~\ref{thm:tailexp} applies has more than $2^{90}$ binary
-digits.
+\item \emph{Decidable in principle, not in practice.}  The box of
+Theorem~\ref{thm:box} has bounds computable from $z$, and the equation can be tested exactly, so
+an exhaustive search over the box terminates; under \hypA{} it decides in principle whether $z$
+is a value.  The boxes cannot be enumerated for any~$z$, and every exponent $n$ to which
+Theorem~\ref{thm:tailexp} applies has more than $2^{90}$ binary digits.
 \item \emph{No complexity statement.}  Revision~1 used the words ``polynomial time'' for one of
 its consequences.  These words are withdrawn (Remark~\ref{rem:cons}).
 \item \emph{No cryptographic relevance.}  Nothing here gives a way to compute or to invert the
@@ -1146,15 +1326,36 @@ map at feasible sizes.
 Section~\ref{sec:formal}.  The numerical tests cover small ranges and cannot test \hypA.
 \item \emph{Sources.}  The statements about the literature and about the announcement rest
 partly on reports of research sub-agents (Sections~\ref{sec:upstream} and~\ref{sec:novelty}).
-One paper~\cite{hir} was not read.  The third-party repositories~\cite{cgh} and~\cite{ao}
-were read and not built.
+Of one paper~\cite{hir} only the abstract and the list of references were seen, and the
+survey~\cite{gt} could not be opened again for revision~4.  The third-party repositories~\cite{cgh} and~\cite{ao} were read and not
+built.
 \item \emph{The file \lean{audit.md}} of the experiment (an inventory of the 41 statement files
 and a table of possible applications, written for revision~1) was not audited again.
 \item \emph{No human review.}
 \end{itemize}
 
-\section{Corrections to revision 1}\label{sec:corr}
+\section{Revisions}\label{sec:corr}
 
+\begin{itemize}
+\item Revision~1 (8 December 2026): a Markdown note with a Lean draft that does not compile.
+\item Revision~2 (9 December 2026) replaced it; the corrections are listed below.
+\item Revision~3 (9 December 2026), after a check of revision~2: it corrects a false sentence on
+the uniqueness that \hypA{} alone gives, and adds Remark~\ref{rem:uniq} (checked by hand, not in
+Lean), by which \hypA{} alone gives uniqueness for much larger heights (Section~\ref{sec:prov}).
+\item Revision~4 (10 December 2026) answers the review of the archive certXiv
+(Section~\ref{sec:prov}).  It states the range $n\ge1$ in the remark that the image is infinite,
+distinguishes the decidability in principle of the box statements from their infeasibility,
+describes the use of \hypI{} without suggesting that \hypI{} is needed, corrects the comparisons
+with~\cite{gt} and~\cite{poo}, adds identifiers, commits and file names to the references, takes
+the revision history out of the abstract, and gives the Lean checks by date and source revision.
+The Lean development moves to the repository~\cite{art}, whose default build no longer compiles
+the announced files (Section~\ref{sec:formal}).  No theorem, proposition, corollary or lemma,
+and no proof, changed.  The Lean
+theorems now take the hypotheses in the copied form \lean{HypA}, \lean{HypI}; the bridge states
+them as before, with the announced statements.
+\end{itemize}
+
+\subsection*{Corrections to revision 1}
 Revision~1 of 8 December 2026 consisted of a Markdown note (\lean{README.md}), a Lean draft
 (\lean{code/Domino.lean}, which does not compile and is kept only as the record of revision~1)
 and a test program (\lean{code/check.py}).  It is preserved in the
@@ -1212,7 +1413,7 @@ referee's report; they are listed in Section~\ref{sec:prov}.
 Generated primarily by AI under human direction; not reviewed by a human expert.
 Revision~1: its \lean{README.md} does not name the model that produced it.
 Revision~2: Claude Fable~5.2 (\lean{claude-fable-5-2}) in Claude Code.
-Revision~3: Claude Opus~5.5 (\lean{claude-opus-5-5}) in Claude Code.
+Revisions~3 and~4: Claude Opus~5.5 (\lean{claude-opus-5-5}) in Claude Code.
 The human researcher selected the problem, priorities, budgets and verification requirements.
 
 For revision~2 the AI system audited revision~1, derived the sharper bound, wrote the Lean
@@ -1241,8 +1442,8 @@ was a review by an AI system, not by a human expert.
 \emph{Check after publication (revision~3).}  On 9 December 2026 revision~2 was checked again,
 in the same Claude Code session that had published it, now running the model Claude Opus~5.5.
 This check had access to the earlier context of the session and is therefore not independent of
-the authoring process.  It ran \lean{lean/verify.sh} from two fresh clones of the public
-repository, the second time with an empty Mathlib cache, so that every dependency and the cache
+the authoring process.  It ran the script \lean{verify.sh} of revision~2 (then \lean{lean/verify.sh})
+from two fresh clones of the public repository, the second time with an empty Mathlib cache, so that every dependency and the cache
 were downloaded from their public sources; both runs passed (Section~\ref{sec:formal}).  It ran
 the three test programs, whose outputs agreed byte for byte with the files in \lean{logs/}.  It
 compared every theorem, proposition, corollary and lemma of
@@ -1271,46 +1472,133 @@ to the directory only after its reading, the place in Section~\ref{sec:formal} w
 after publication were reported, the phrase ``everything is machine-checked'' in the
 introduction, the rule for which remarks are formalised, the summary of the corrections in the
 previous paragraph, and points of wording in Remark~\ref{rem:uniq} and in
-Section~\ref{sec:formal}; these were corrected.  It also noted that \lean{lean/verify.sh} exits
-with status~$0$ when the program \lean{leanchecker} is not installed, after skipping the kernel
-replay with a message; both logs contain the line of a successful replay.  After these
+Section~\ref{sec:formal}; these were corrected.  It also noted that this script exited
+with status~$0$ when the program \lean{leanchecker} was not installed, after skipping the kernel
+replay with a message (corrected on 9 December 2026, Section~\ref{sec:formal}); both logs contain
+the line of a successful replay.  After these
 corrections the same instance read the changed texts a second time.  It confirmed that its points
 were addressed, found no mathematical error, and made further small points on accuracy and
 consistency, which were also addressed.  The report of the check after publication, including
 this review, is the file \lean{VERIFICATION.md}.  These were
 checks by AI systems, not by a human expert.
 
+\emph{Revision~4.}  On 9 December 2026 revision~3 was submitted to the archive certXiv (record
+certxiv:2612.00058).  Its review, by an AI model, came to the verdict ``Conditional --- Major Revisions Needed (50--69)''; it found
+no material gap in the conditional theorems and recommended a revision of the comparisons with the
+literature and of the packaging of the verification, not a new proof.  It pointed out the
+missing normalisation in the comparison with~\cite{gt}, the reading of~\cite{poo}, Remark~1.3, as
+a necessary condition, the claim that the image is infinite for every $n$ (false for $n=0$),
+statements that confused infeasibility with the absence of an algorithm, the description of the
+role of \hypI{} in the abstract, the revision history in the abstract, the unreconciled statements
+on the runs of the script \lean{verify.sh} of revision~2, and references that could not be
+checked; and it noted that
+the submitted repository contained neither the logs nor the verification scripts.  The replay of
+that repository by certXiv failed, because Lean reported the two announced theorems
+\lean{statement} as declarations that use \lean{sorry} (Section~\ref{sec:formal}).  Revision~4 was
+made in a new Claude Code session, started for this task, with access to the review, the note
+and the repositories.  It restructured the Lean package (Section~\ref{sec:formal}), ran the checks
+described there, checked the references again (Section~\ref{sec:novelty}), and revised the text;
+no theorem, proposition, corollary or lemma of the note, and no proof, changed.
+Before publication a second AI model instance (Claude Opus~5.5), started with a fresh context and
+not given the reasoning of that session, reviewed revision~4.  It read the revised note and its
+difference from revision~3, the review of certXiv, the repository~\cite{art} at its first two
+commits of revision~4 with their logs, the Lean package and the logs of revisions~2 and~3, the
+record of the reference checks and the downloaded references; it made read-only calls to the
+GitHub API, contacted no other service, built nothing, and ran no program of the repository (it
+parsed the repository's Python files with Python's parser).
+It found no mathematical error, confirmed the Lean figures, the dated runs and the references
+wherever it could check them, and recommended publication after corrections.  It made 16 points:
+one error, seven imprecisions and eight nits.  The error was the statement that the source scan
+of \lean{verify.sh} covers the commands that define or run metaprograms; some of them are not on
+its list (Section~\ref{sec:formal}).  The imprecisions concerned the description of the 84
+comparisons, the attribution of the termination of the search to \hypA{} (which gives its
+correctness), the range $n\ge4$ in the abstract, the scope of a replay by certXiv, the definitions
+that occur in the restated theorems, the meaning of paths in \lean{lean/}, and the undocumented
+statements on Python~3.12.  All points were addressed; in particular the docstrings of the
+repository were corrected and \lean{verify.sh} was run a second time (Section~\ref{sec:formal}).
+After these corrections the same instance read the corrected texts a second time, with the
+repository at its last commit, the logs of the second run, the copy in \lean{lean/} and a copy of
+the submission guide of certXiv saved on 10 December 2026; it made read-only calls to the GitHub
+API and once ran \code{git ls-remote}, also a read-only contact with GitHub, contacted no other
+service, built nothing and ran no program of the repository.  It confirmed that all 16 points had been addressed correctly, and found no error
+and no change to a theorem, proposition, corollary, lemma or proof.  It made one point on an
+imprecise phrase in this paragraph (on what it had run) and eight small points, among them the
+range of the uniqueness statement in the abstract, which Python programs had been run under
+Python~3.9.6, and the file of checksums; they were addressed before publication, without a third
+reading.
+The review, and what was done with each point, are in the directory \lean{audit/rev4_review/} of
+the experiment.
+These were checks by AI systems, not by a human expert.
+
 The experiment page (\lean{index.html}) records any review made before publication.
 
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{ann} L.~Alp\"oge, announcement of 7 December 2026 (23:21 UTC),
-\url{https://x.com/__alpoge__/status/2130080183470411888}; archive
-\url{https://alpo.ge/statements_only.tar.gz}; public mirror
+\url{https://x.com/__alpoge__/status/2130080183470411888}; copy in the Internet Archive of
+9 December 2026,
+\url{https://web.archive.org/web/20261209025606/https://x.com/__alpoge__/status/2130080183470411888}
+(not opened by us).  Archive \url{https://alpo.ge/statements_only.tar.gz}, with a copy in the
+Internet Archive of 10 December 2026,
+\url{https://web.archive.org/web/20261210000236/https://alpo.ge/statements_only.tar.gz} (69,913
+bytes, SHA-256
+\hexid{8320c39d8c43ba74d4ba}\allowbreak\hexid{5d3b2e3bb87a6340764d}\allowbreak\hexid{1c2e5d923d3f99f84863}\allowbreak\hexid{6796}).  Public mirror
 \url{https://github.com/riccardobrasca/statements_12_07}, commit
 \hexid{cf33598912f22fb27710}\allowbreak\hexid{f3dc09dba2623aa1c0af}.
 \bibitem{ao} Repository \url{https://github.com/antoine-olivier/alpoge-statements-audit}, commit
-\hexid{b97ae5f5fcf3f70b278a}\allowbreak\hexid{3c9c53ccc676523cff36} of 8 December 2026.
+\hexid{b97ae5f5fcf3f70b278a}\allowbreak\hexid{3c9c53ccc676523cff36} of 8 December 2026; files
+\lean{README.md}, \lean{audit/AUDIT_41_REPORT.md}, \lean{lean/Mutant_Abc.lean} and
+\lean{lean/Mutant_FueterPolya.lean}.
+\bibitem{art} Repository \url{https://github.com/andebians/experiment-007-lean}, the Lean
+development of this note since revision~4: commits
+\hexid{a1e013a7d8e3edc55eef}\allowbreak\hexid{858a852ca7c7496526e7} (sources and checks),
+\hexid{12dcb66693ed39cb4c6d}\allowbreak\hexid{ba1e8bf0f57830d53cb9} (logs of the first run of 10 December 2026),
+\hexid{81fd75fe79ba4ca72378}\allowbreak\hexid{946e6c05c7a9c72824e5} (corrected descriptions, a check of the Python
+grammar) and \hexid{15fe6bb5dbe4f705f516}\allowbreak\hexid{de01e99bd2147b9a2056} (logs of the second run).
 \bibitem{cgh} Repository \url{https://github.com/cghart/alpoge-statements-audit}, commit
-\hexid{56cbe4c897d6823a2f07}\allowbreak\hexid{9928dbbe43e31e00bd84} of 8 December 2026.
+\hexid{56cbe4c897d6823a2f07}\allowbreak\hexid{9928dbbe43e31e00bd84} of 8 December 2026; files
+\lean{README.md} and \lean{Reductions/Diophantine/SubspaceToFueterPolya.lean}.
 \bibitem{cor} G.~Cornelissen, \emph{Stockage diophantien et hypoth\`ese abc g\'en\'eralis\'ee},
-C.~R. Acad. Sci. Paris S\'er.~I Math. \textbf{328} (1999), no.~1, 3--8.
+C.~R. Acad. Sci. Paris S\'er.~I Math. \textbf{328} (1999), no.~1, 3--8,
+\url{https://doi.org/10.1016/S0764-4442(99)80002-0}; copy on the author's web page,
+\url{https://webspace.science.uu.nl/~corne102/docs/abc.pdf}, with a copy in the Internet Archive
+of 14 April 2024,
+\url{https://web.archive.org/web/20240414000854/https://webspace.science.uu.nl/~corne102/docs/abc.pdf}.
 \bibitem{elk} N.~D.~Elkies, \emph{ABC implies Mordell}, Internat. Math. Res. Notices 1991, no.~7,
-99--109.  (Not read for this note; see Section~\ref{sec:novelty}.)
+99--109, \url{https://doi.org/10.1155/S1073792891000144}.  (Not read for this note; see
+Section~\ref{sec:novelty}.)
 \bibitem{fal} G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber
-Zahlk\"orpern}, Invent. Math. 73 (1983), no.~3, 349--366.
+Zahlk\"orpern}, Invent. Math. 73 (1983), no.~3, 349--366,
+\url{https://doi.org/10.1007/BF01388432}.
 \bibitem{gt} A.~Granville and T.~J.~Tucker, \emph{It's as easy as abc}, Notices Amer. Math. Soc.
-\textbf{49} (2002), no.~10, 1224--1231.
+\textbf{49} (2002), no.~10, 1224--1231, \url{https://www.ams.org/notices/200210/fea-granville.pdf};
+the Internet Archive lists a copy of 5 May 2026,
+\url{https://web.archive.org/web/20260505025420/https://www.ams.org/notices/200210/fea-granville.pdf}
+(not opened by us).  We found no DOI for this article.
 \bibitem{hir} M.~Hirvensalo, \emph{On injective multivariate polynomials over rational numbers},
-Theoret. Comput. Sci. \textbf{1082} (2026), 116158.
+Theoret. Comput. Sci. \textbf{1082} (2026), article 116158,
+\url{https://doi.org/10.1016/j.tcs.2026.116158}.
 \bibitem{mo} MathOverflow, question 518514, \emph{How do Alp\"oge's claimed bounds for the $abc$
-conjecture compare with Mochizuki's?}, 8 December 2026,
-\url{https://mathoverflow.net/questions/518514}.
+conjecture compare with Mochizuki's?}, asked on 8 December 2026,
+\url{https://mathoverflow.net/questions/518514}; the answer cited in Section~\ref{sec:novelty} is
+\url{https://mathoverflow.net/a/518517} (posted on 8 December 2026 at 05:07 UTC, last edited at
+14:53 UTC).
 \bibitem{poo} B.~Poonen, \emph{Multivariable polynomial injections on rational numbers}, Acta
-Arith. \textbf{145} (2010), no.~2, 123--127; arXiv:0902.3961.
+Arith. \textbf{145} (2010), no.~2, 123--127, \url{https://doi.org/10.4064/aa145-2-2};
+arXiv:0902.3961.
 \bibitem{rub} \emph{Alp\"oge's 41 Lean files described}, Draft~0.5, 7 December 2026 (the author
 line names the AI systems Claude, Codex and Gemini),
-\url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}.
+\url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}, with the PDF
+\url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/alpoge-statements.pdf}
+(SHA-256 \hexid{133a0c4260b0a4ecd6c1}\allowbreak\hexid{1469d4820332829f8daf}\allowbreak\hexid{5607340187ccbd4b3ea5}\allowbreak\hexid{ef10} on
+10 December 2026; the statements used here are on its pages 1, 2, 21 and~24).  Copies in the
+Internet Archive of 9 December 2026:
+\url{https://web.archive.org/web/20261209065242/https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}
+and
+\url{https://web.archive.org/web/20261209161731/https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/alpoge-statements.pdf}.
+\bibitem{site} Math Experiments, \url{https://github.com/andebians/math-experiments}, directory
+\lean{experiments/007}; it contains this note, the earlier revisions in its history, and the
+programs and logs named here.
 \end{thebibliography}
 
 \end{document}
