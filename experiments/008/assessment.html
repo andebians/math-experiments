@@ -8,7 +8,7 @@
 <body>
 <p><a href="index.html">Back to the experiment page</a></p>
 <h1>Scientific assessment</h1>
-<p>Revision 7, 10 December 2026. This document assesses every main result of the note "Rational Distances Between Two Planar Point Sets" after the audit made for revision 3 and the addition of Subsection 4.2 in revision 4, of Subsection 4.3 in revision 5, of Subsection 4.4 in revision 6 and of Subsection 4.5 in revision 7. It was written by the AI system that wrote the note. It is not an independent assessment, and no human has checked it. Section numbers refer to revision 7 of the note. The reviews mentioned below are described in <code>audit.html</code>, the literature in <code>novelty.html</code>, the Lean package in <code>formalization.html</code>.</p>
+<p>Revision 8, 10 December 2026. This document assesses every main result of the note "Rational Distances Between Two Planar Point Sets" after the audit made for revision 3 and the addition of Subsection 4.2 in revision 4, of Subsection 4.3 in revision 5, of Subsection 4.4 in revision 6 and of Subsection 4.5 in revision 7, and after the corrections of revision 8, which changed no assessment below (<code>audit.html</code>, Section 15). It was written by the AI system that wrote the note. It is not an independent assessment, and no human has checked it. Section numbers refer to revision 8 of the note. The reviews mentioned below are described in <code>audit.html</code>, the literature in <code>novelty.html</code>, the Lean package in <code>formalization.html</code>.</p>
 <p>No numerical confidence values are given. Where the evidence is weak, this is said in words.</p>
 <h2>1. Answers to the six questions</h2>
 <p><strong>1. Is Theorem 1.2(a) genuinely new according to the available literature?</strong></p>
@@ -57,7 +57,7 @@
 <p>For each result: the statement; correctness; prior art; whether it is conditional; what Lean covers; what it depends on; how it was verified; open objections.</p>
 <h3>Theorem 1.2(a): curves of genus at most one, anchors not on a line</h3>
 <ul>
-<li><strong>Statement.</strong> Let A be a set of n at least 8 points of the real plane, not contained in a line, and X_A its distance variety. An irreducible curve Z in X_A has geometric genus at most one if and only if its image in the plane lies in the complexification of a line or circle to which A is adapted. (Adapted to a line: all points of A lie on the line except at most two pairs of mirror images. Adapted to a circle: all lie on the circle except possibly the centre and one pair of points inverse to each other.) In particular there is no such curve if no line contains n - 4 or more points of A and no circle n - 3 or more.
+<li><strong>Statement.</strong> Let A be a set of n at least 8 points of the real plane, not contained in a line, and X_A its distance variety. An irreducible curve Z in X_A has geometric genus at most one if and only if its image in the plane lies in the complexification of a line or circle to which A is adapted. (Adapted to a line: the points of A off the line lie among two points and their mirror images. Adapted to a circle: the points of A off the circle lie among the centre, one point and its inverse.) In particular there is no such curve if no line contains n - 4 or more points of A and no circle n - 3 or more.
 </li>
 <li><strong>Correctness.</strong> No error found in the adversarial AI reviews and in exact computations; see answer 2. Not checked by a human.
 </li>

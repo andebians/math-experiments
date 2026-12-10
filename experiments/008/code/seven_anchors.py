@@ -11,8 +11,12 @@ Python standard library only (fractions, integers).  Nothing is floating point.
       d_z = d_w = d, eps = 0, s = 4 d, and the multiplicities are of the types listed in
       Proposition 4.8(ii); every listed type occurs.  The data with max(d_z, d_w) <= 2 that pass
       the inequalities are printed: bidegrees (2, 1), (1, 2) and (2, 2) are excluded in the note
-      by a count of fibres, not by these inequalities.  (The general statements are proved in
-      the Lean file CrossDist/SevenAnchors.lean; this is a finite check of the same arithmetic.)
+      by a count of fibres, not by these inequalities.  (The Lean module
+      CrossDist/SevenAnchors.lean proves, from the fields of FibreData and the hypothesis
+      4 g_C + |Sigma| <= 4, neither of which is derived in Lean, that the bidegree is (1, 1) or
+      (d, d) with d >= 3, and for (d, d) with d >= 3 that eps = 0 and s = 4 d, with the
+      multiplicities for odd d; the two types for even d are not formalised (row 3 of Table 2
+      of the note).  This program checks the arithmetic only for d_z, d_w <= DMAX.)
   [2] The example after Lemma 4.9: phi(t) = t + A/(t - i) + B/(t - i)^2 with A = -12 - 4 sqrt3,
       B = -(16 + 8 sqrt3) i.  Exact arithmetic in Q(r)(i), r^4 = 12 (r = sqrt(2 sqrt3),
       sqrt3 = r^2 / 2).  Checked: the three roots v of v^3 - A v - 2 B are (2 + 2 sqrt3) i and

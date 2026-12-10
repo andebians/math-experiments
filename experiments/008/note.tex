@@ -1,5 +1,5 @@
 % Rational distances between two planar point sets
-% Research note, revision 7 (10 December 2026).  Experiment 008 of the Math Experiments
+% Research note, revision 8 (10 December 2026).  Experiment 008 of the Math Experiments
 % archive, https://math-experiments.bernhard.im/experiments/008/ .  Not peer-reviewed.
 % Revision 1 (8 December 2026) did not contain Theorem 1.7 and Section 10; revision 2 is of the
 % same day.  Revision 3 is the result of an adversarial audit of revision 2, see Section 1.5.
@@ -8,7 +8,8 @@
 % the system of Proposition 4.14), see Section 1.7.  Revision 6, of the same day, adds
 % Subsection 4.4 (the type of Subsection 4.2 does not occur), see Section 1.8.  Revision 7
 % adds Subsection 4.5 (the two types of bidegree (4,4) with all multiplicities 2),
-% see Section 1.9.
+% see Section 1.9.  Revision 8, of the same day, corrects five passages after the review of
+% revision 7 on certXiv, see Section 1.10.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -60,8 +61,8 @@ Point Sets}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and the statement on the use of AI at the end.
 \author{Math Experiments, Experiment 008}
-\date{10 December 2026 (revision 7; revisions 3 to 6: 9 December 2026; revisions 1
-and 2: 8 December 2026). Published at
+\date{10 December 2026 (revision 8; revision 7: 10 December 2026; revisions 3 to 6:
+9 December 2026; revisions 1 and 2: 8 December 2026). Published at
 \url{https://math-experiments.bernhard.im/experiments/008/}.}
 
 \begin{abstract}
@@ -69,9 +70,9 @@ For a finite set $A$ of points of the Euclidean plane let $B(A)$ be the set of p
 distance from every point of $A$; nothing is assumed about the distances inside $A$.  We classify
 the curves of geometric genus at most one on the distance surface of $A$ when $|A|\ge 8$: they are
 exactly the curves lying over the lines and circles $\Gamma$ to which $A$ is \emph{adapted},
-meaning that all points of $A$ lie on $\Gamma$ except at most two pairs of mirror images (for a
-line), respectively the centre and one pair of inverse points (for a circle).  For anchors on a
-line this is a theorem of Vojta and Pasten.  For anchors not on a line, a theorem of Pasten
+meaning that the points of $A$ off $\Gamma$ lie among two points and their mirror images in
+$\Gamma$ (for a line), respectively among the centre, one point and its inverse in $\Gamma$ (for
+a circle).  For anchors on a line this is a theorem of Vojta and Pasten.  For anchors not on a line, a theorem of Pasten
 (2017) implies that for at least $47$ anchors all such curves lie over one plane curve of
 degree at most nine, which is not determined there; and a preprint of November 2026, which
 has not been verified, states a hyperbolicity property that excludes such curves for eight
@@ -84,22 +85,24 @@ bidegree $(d,d)$ with $d\ge4$; for $d=4$ one of the three numerical types that r
 occur (added in revision~6); of the other two, a curve of one type passes over no real point of
 the plane other than the anchors, and a curve of the other type exists only if the anchors are
 in an explicit special position of real codimension four (added in revision~7).
-Consequences: unconditionally, every real algebraic curve contains only finitely many points of
-$B(A)$ outside these lines and circles; under the Bombieri--Lang conjecture for surfaces,
+Consequences for $|A|\ge8$: unconditionally, every real algebraic curve contains only
+finitely many points of $B(A)$ outside the lines and circles to which $A$ is adapted; under the
+Bombieri--Lang conjecture for surfaces,
 $B(A)$ itself has only finitely many points outside them; and under a uniform version of that
 conjecture, in particular under the statement \lean{UniformBombieriLang} that was announced in
 Lean form, without proof, in December 2026, the number of such points is at most $\Ack(23,9)$ for
 eight anchors not on a line.  As an application we obtain a two-set version of the
-Erd\H{o}s--Ulam problem: if all distances between two sufficiently large (conditionally) or
+Erdős--Ulam problem: if all distances between two sufficiently large (conditionally) or
 infinite (under Bombieri--Lang) sets $A$ and $B$ are rational, then $A$ and $B$ lie on a common
 line or circle, up to at most four, respectively three, points of each set.  No condition is
 imposed inside $A$ or inside $B$.  An example on a circle shows that the distances inside both
 sets can all be irrational.  Under two further statements of the same announcement, which give
 explicit height bounds, the points of $B(A)$ outside these lines and circles can be computed
-when the anchors have rational coordinates and do not lie on a line; under a third one their
+when there are at least eight anchors, with rational coordinates and not all on a line; under a
+third one their
 heights are bounded by an explicit value of the Ackermann function.  Parts of the argument
 are checked in Lean~4: the irreducibility of the distance surface, the classification of the
-graphs of M\"obius transformations, the counting argument that bounds the bidegree and its
+graphs of Möbius transformations, the counting argument that bounds the bidegree and its
 analogue for seven anchors, two lemmas on adapted sets, two of the examples, and the reductions to the announced statements.  The
 classification theorem itself is not machine-verified: Mathlib has no theory of the genus of
 a curve.
@@ -128,6 +131,9 @@ shows that this case does not occur (Section~\ref{ss:rev6}).  Revision~7 adds Su
 on the two remaining types of bidegree $(4,4)$; it
 excludes neither, but shows that one of them passes over no real point other than the anchors
 and that the other requires a special position of the anchors (Section~\ref{ss:rev7}).
+Revision~8 corrects five passages that the review of revision~7 on certXiv found false as
+written or imprecise, and a sixth found by the review of its draft; no statement of a theorem,
+proposition, lemma or corollary changed (Section~\ref{ss:rev8}).
 Section~\ref{sec:formal} says precisely
 which steps were checked by the Lean kernel.  We searched the literature for the results stated
 here (Section~\ref{ss:prior}) and report what we found; we make no claim of priority.
@@ -136,7 +142,7 @@ here (Section~\ref{ss:prior}) and report what we found; we make no claim of prio
 
 \subsection{The question}
 A \emph{rational distance set} is a subset of the Euclidean plane $\R^2$ all of whose mutual
-distances are rational.  The Erd\H{o}s--Ulam problem asks whether a rational distance set can be
+distances are rational.  The Erdős--Ulam problem asks whether a rational distance set can be
 dense in the plane.  Solymosi and de~Zeeuw~\cite[Theorems~2.1 and~2.2]{SdZ} proved that a
 rational distance set has only finitely many points on an irreducible algebraic curve that is
 not a line or a circle, and that if it has infinitely many points on a line (on a circle), then
@@ -218,7 +224,7 @@ equal~$2$, Subsection~\ref{ss:alltwo} (added in revision~7) proves the following
 (Theorem~\ref{thm:alltwo}).  A curve of the type with $g_C=0$ is not invariant under the
 involution $\iota(z,w)=(\bar w,\bar z)$ induced by complex conjugation of the plane, and it
 passes over no real point other than the anchors.  A curve of the type with
-$g_C=1$ can exist only if the anchors are in \emph{pairing position}: some M\"obius
+$g_C=1$ can exist only if the anchors are in \emph{pairing position}: some Möbius
 involution exchanges $\infty$ with an anchor and the other six anchors in three pairs.  These
 configurations have real codimension four, and they exist (Example~\ref{ex:pairing}).  So for
 seven anchors not on a line and not in pairing position, the curves of genus at most one on
@@ -267,7 +273,7 @@ then the conclusion of Corollary~\ref{cor:two-uncond} holds.
 \end{enumerate}
 \end{theorem}
 
-For $A=B$ part~(b) is the known conditional answer to the Erd\H{o}s--Ulam problem together with
+For $A=B$ part~(b) is the known conditional answer to the Erdős--Ulam problem together with
 the structure theorem of~\cite{SdZ}.  For at least $47$ anchors that have coordinates in a real
 number field and do not lie on a line, the conclusion of part~(a) also follows from the $abc$
 conjecture for number fields, by a theorem of Pasten~\cite{P17} and
@@ -338,7 +344,7 @@ number defined in Section~\ref{ss:cover}, which measures the number and the size
 points are found by a search up to an explicit height.
 
 \subsection{Prior work and what is new}\label{ss:prior}
-The following is known.  Theorem numbers of \cite{ABT,CTZ,GFU,P12} refer to the arXiv versions
+The following is known.  Theorem numbers of \cite{ABT,CTZ,GFU,GJX,P12} refer to the arXiv versions
 and those of~\cite{P17} to the version on its author's web page.
 \begin{itemize}
 \item \emph{The closest published result} is a theorem of Pasten~\cite[Theorem~1.7]{P17}.  Let $k$
@@ -364,8 +370,11 @@ genus at most one on $W_A$ lie over one plane curve of degree at most nine}; in 
 there are only finitely many such curves.  The plane curve is not determined in~\cite{P17}:
 in the proof, $P$ is a non-zero
 polynomial of low degree that vanishes at the points $(a_j,\bar a_j)$.
-Theorem~\ref{thm:class}(a) lowers the number of points to eight and determines the curve: it
-is the union of the lines and circles of $\cG(A)$.  Pasten also proves an arithmetic analogue
+Theorem~\ref{thm:class}(a) lowers the number of points to eight and determines the plane
+curves over which these curves lie: they are the lines and circles of $\cG(A)$, and there are
+none if $\cG(A)$ is empty.  It does not determine the curve $P=0$ of the proof in~\cite{P17}:
+that curve passes through the points $(a_j,\bar a_j)$ even when $\cG(A)$ is empty.  Pasten
+also proves an arithmetic analogue
 under the $abc$ conjecture for number fields \cite[Theorems~1.8 and~7.1]{P17} and deduces from
 it that, under this conjecture, an infinite rational distance set is contained in a plane
 algebraic curve \cite[Theorem~8.1]{P17} and therefore has the line or circle structure
@@ -417,11 +426,11 @@ implies that the rational points of the surface are not Zariski dense
 \cite[Proposition~7.1]{CTZ}.  Tao~\cite{Tao} had used this for four generic points of a
 rational distance set (generic in the sense that they avoid a certain proper hypersurface; see
 the description in \cite[Section~3]{Pri}) to deduce from \textup{(BL)} a negative answer to the
-Erd\H{o}s--Ulam problem, and~\cite{CTZ} describes its own argument as a different proof of that
+Erdős--Ulam problem, and~\cite{CTZ} describes its own argument as a different proof of that
 result.
-\item For anchors on a line, $X_A$ is the affine part of a generalised B\"uchi surface.
+\item For anchors on a line, $X_A$ is the affine part of a generalised Büchi surface.
 Theorem~\ref{thm:class}(b) is due to Pasten~\cite[Theorem~5.9]{P12}, who adapted the method of
-Vojta~\cite{V} for the B\"uchi surfaces, the case $\alpha_i=i$; we did not have access
+Vojta~\cite{V} for the Büchi surfaces, the case $\alpha_i=i$; we did not have access
 to~\cite{V} and rely on~\cite{P12} for this attribution.  Pasten deduced, assuming Bombieri's
 conjecture for surfaces, that for eight elements $a_1,\dots,a_8$ of a number field $K$ all but
 finitely many polynomials $f=x^2+ax+b\in K[x]$ for which all $f(a_i)$ are squares in $K$ are
@@ -432,7 +441,7 @@ anchors with rational coordinates on a line the $\alpha_i$ lie in $\sqrt d\,\Q$ 
 and Bombieri's conjecture over $\Q(\sqrt d)$ is needed.  We include a short proof of~(b)
 by a different argument.
 \item Vojta's method was developed further by Garcia-Fritz~\cite{GF} and by Garcia-Fritz and
-Urz\'ua~\cite{GFU}.  In~\cite{GFU} it is shown that a tower of $n\ge3$ cyclic covers of degree
+Urzúa~\cite{GFU}.  In~\cite{GFU} it is shown that a tower of $n\ge3$ cyclic covers of degree
 $m>2$ of $\PP^1\times\PP^1$, each branched along $m$ vertical and $m$ horizontal fibres, contains
 no curve of geometric genus at most one \cite[Corollary~2.6]{GFU}, and it is pointed out that
 the theorem behind this statement fails for $m=2$ \cite[Remark~2.7]{GFU}.  For $m=2$ that paper
@@ -468,17 +477,21 @@ unpublished manuscript of Lorenzini~\cite[Remark~3]{Lor} considers an integral d
 with $m$ points on a line and at least five points off it: the points on the line have
 rational abscissae, and three points off the line at pairwise different distances from it
 give a smooth curve of genus five, defined over $\Q$, with at least $m$ rational points; so
-$m$ is bounded uniformly under Lang's conjecture.  For three points that are not collinear,
-no two of them mirror images in the line, Lemma~\ref{lem:overGamma} gives the finiteness of
-the set of all points of the line at rational distance from them, without the assumption
-that these points have rational coordinates; for three collinear
-points this assumption cannot be dropped (Example~\ref{ex:collinear}).
+$m$ is bounded uniformly under Lang's conjecture.  For three points off the line that are
+not collinear, no two of them mirror images in the line, Lemma~\ref{lem:overGamma} gives the
+finiteness of the set of all points of the line at rational distance from them, without the
+assumption that these points have rational coordinates; for three such points that are
+collinear this assumption cannot be dropped (Example~\ref{ex:collinear}).  The three points
+must lie off the line: $(1,0)$, $(0,7)$ and $(0,24)$ are not collinear and no two of them are
+mirror images in the $x$-axis, but the set they form is adapted to it, and by
+Example~\ref{ex:line} there are infinitely many $\xi\in\Q$ for which $(\xi,0)$ is at rational
+distance from $(0,7)$ and $(0,24)$, hence from all three points.
 \item For \emph{integral} distances the corresponding questions are classical and need no
 conjecture.  For three or more distinct lattice points, the set of points of the plane at
 integral distance from all of them is finite and effectively computable, unless the given
 points are collinear with integral mutual distances; in that case all but finitely many of
 these points lie on the line through the given points \cite[Proposition~1.1 and
-Remark~1.2]{Z}.  This goes back to Anning and Erd\H{o}s; see~\cite{Sol} for the history.  In
+Remark~1.2]{Z}.  This goes back to Anning and Erdős; see~\cite{Sol} for the history.  In
 the study of integer distance sets, lifts of plane curves, among them lines and circles, to
 surfaces of the present kind are shown to be irreducible under conditions on the position of
 the chosen points.  By \cite[Lemma~4.3]{GIP}, for a line or circle $\Gamma$ through the
@@ -500,7 +513,7 @@ Remark~\ref{rem:graphs} gives conditional examples of a different kind.
 consequences of the announced statements were derived with AI systems.  In~\cite{CRX} a bound
 for the number of rationals $x$ for which four given shifts $x+s_j$ are all squares, a
 statement about a curve, is deduced in Lean.  Geiger~\cite[Theorem~6.1]{Gei} applies the
-component \lean{Lang} of \lean{UniformBombieriLang.Statement} to B\"uchi's problem for
+component \lean{Lang} of \lean{UniformBombieriLang.Statement} to Büchi's problem for
 $r$-th powers, $r\ge3$: by results of Pasten and Wang every irreducible subvariety of
 positive dimension of the corresponding varieties that does not lie in the trivial lines
 admits a dominant rational map to a variety of general type, and together with the announced
@@ -513,7 +526,7 @@ genus at least two, and a procedure that lists them, from the component \lean{Hy
 of the announced file \lean{BombieriLangHeights.lean}; another component of that file is
 used in Section~\ref{ss:special}.  An algorithm for the rational points of a curve of genus
 at least two that terminates under the conjectures of Hodge, Tate and Fontaine--Mazur is
-due to Alp\"oge and Lawrence~\cite{AL}.  A report on the status of the Erd\H{o}s--Ulam
+due to Alpöge and Lawrence~\cite{AL}.  A report on the status of the Erdős--Ulam
 problem after the announcement~\cite{Pri} records the known conditional results for rational
 distance sets; we found no statement on a fixed set of anchors or on two sets in it.
 \item A preprint of 8~December 2026~\cite{Hex}, which according to its page is primarily
@@ -551,7 +564,7 @@ elementary statement on rational functions of degree three.  We did not search f
 specifically, and it may well be known.
 \item Lemma~\ref{lem:inversive} and Propositions~\ref{prop:fourstruct}
 and~\ref{prop:fournormal} (added in revision~4): Lemma~\ref{lem:inversive} is an elementary
-statement about M\"obius transformations and is presumably known in some form.  The two
+statement about Möbius transformations and is presumably known in some form.  The two
 propositions are steps in a case of the question of this note that
 Subsection~\ref{ss:fourexclude} (added in revision~6) excludes; we did not search the
 literature for them.
@@ -628,7 +641,7 @@ Guy).  \cite[Proposition~3.4]{ABT} is the precursor
 of the terms $C(4)$ and of part~(b), and for $A=B$ part~(c) is a form of
 \cite[Theorem~1.1]{ABT} with the constants of the announced statement.  A similar application of the
 announced statement, with a property of all subvarieties in place of a classification of the
-curves of low genus, was made a few hours earlier for B\"uchi's problem
+curves of low genus, was made a few hours earlier for Büchi's problem
 \cite[Theorem~6.1]{Gei}.  Not
 found: bounds for a fixed set of anchors and for two sets.  The explicit constants are those of the announced statement and have no
 significance of their own.
@@ -687,7 +700,7 @@ of $C$ to be highly ramified over the $n+1$ points $a_i,\infty$, and the ramific
 come from branches through the $n+1$ points $(a_i,\bar a_i)$, $(\infty,\infty)$.  Comparing the
 resulting multiplicities with the genus formula bounds the bidegree of $C$ by $(2,2)$ when
 $n\ge 8$, and a count of fibres excludes degree two.  Curves of bidegree $(1,1)$ are graphs of
-M\"obius transformations and are handled directly.  For anchors on a line the plane is replaced
+Möbius transformations and are handled directly.  For anchors on a line the plane is replaced
 by its quotient by the reflection, $\PP^1\times\PP^1$ by $\PP^2$, and the $2n+2$ lines by $n+1$
 tangents of a conic; the multiplicity count is replaced by a count on the dual curve.
 
@@ -751,7 +764,7 @@ presentation (the multiplicities in the proof of Lemma~\ref{lem:cubic}, now fill
 points, which were corrected.  The counting part and the algebra of Lemma~\ref{lem:cubic} are
 formalised (Table~\ref{tab:coverage7}).
 \item \emph{Formalisation.}  The Lean package now contains the irreducibility of the distance
-surface, the classification of the graphs of M\"obius transformations by adapted lines and
+surface, the classification of the graphs of Möbius transformations by adapted lines and
 circles, the counting argument of Proposition~\ref{prop:bidegree} for every $n\ge8$,
 Lemmas~\ref{lem:G} and~\ref{lem:witness}, and Examples~\ref{ex:circle}
 and~\ref{ex:collinear}.  Theorem~\ref{thm:class} is \emph{not} verified in Lean; the
@@ -888,13 +901,13 @@ of $C$ of the form $(z,\bar z)$.  The two cubics of pairs of
 Lemma~\ref{lem:paircubic}, for $z$ and for $w$, have only eight forced common points, and Abel's
 theorem determines the ninth (Proposition~\ref{prop:ninthpoint}); this is why the method of
 revision~6 does not decide type~I.  The proof for type~II: the curve of pairs of $z$ in the
-symmetric square of the curve $\widetilde C$ of genus one has genus three and is an \'etale double
+symmetric square of the curve $\widetilde C$ of genus one has genus three and is an étale double
 cover of the curve $\mathcal Q$ of genus two of partitions of the fibres (the trigonal
 construction); it meets the curve of pairs of $w$ exactly in the eight pairs of points over the
 $p_i$, and the norm of the resulting linear equivalence gives $2\mathfrak t\sim3K_{\mathcal Q}$
 for the class $\mathfrak t$ of the fibres of the map $\mathcal Q\to\PP^1$ of degree three
 (Proposition~\ref{prop:twotthreek}); then the hyperelliptic involution of $\mathcal Q$ induces a
-M\"obius involution that permutes the eight branch values $a_1,\dots,a_7,\infty$ without fixed
+Möbius involution that permutes the eight branch values $a_1,\dots,a_7,\infty$ without fixed
 points.
 
 No computer calculation enters the proofs.  Example~\ref{ex:pairing} is checked in exact
@@ -919,7 +932,7 @@ preceding results and then compared its hypotheses and quantifiers with the word
 theorem, the abstract and this section.  It found the proof correct for both types: for type~I
 the eight points $p_i$, each with intersection multiplicity at least $4$, account for all $32$
 intersections of $C$ and $\iota(C)$, the point $(\infty,\infty)$ included; for type~II the
-M\"obius involution permutes exactly the eight values $a_1,\dots,a_7,\infty$ without fixed
+Möbius involution permutes exactly the eight values $a_1,\dots,a_7,\infty$ without fixed
 points.  It named the configuration space of Lemma~\ref{lem:pairingcodim}, the open set of
 $7$-tuples of distinct points, in which the configurations in pairing position are closed, while
 their closure in $\C^7$ contains $7$-tuples with equal entries.  It found no error and nothing
@@ -928,6 +941,72 @@ gaps of justification and editorial points, among them the wording of the abstra
 in which the configurations are closed, all of which were taken into account except an optional
 sharpening of Theorem~\ref{thm:alltwo}(a).  It did not derive Corollary~\ref{cor:fourexclude}(a)
 again, on which the reduction to the two types rests.  The changes made after this review were checked by the main agent only.
+
+\subsection{Revision 8}\label{ss:rev8}
+Revision~8 (10~December 2026) answers the review of revision~7 written by an AI reviewer of the
+archive certXiv, where revision~7 appeared as version~1 of this note
+(certxiv:2612.00060v1, \url{https://certxiv.org/abs/certxiv:2612.00060v1}).  The main agent
+checked each point of that review against the text of revision~7, the local copies of the
+sources and the Lean files, and checked the two counterexamples of the review in exact
+arithmetic (the program \lean{code/rev8/check\_counterexamples.py}, Section~\ref{sec:formal}).
+No point concerns the statement or the proof of a theorem, proposition, lemma or corollary.
+Three sentences were false as written; they are corrected.
+\begin{itemize}
+\item Remark~\ref{rem:seven} described the result of~\cite{GJX} with the symmetry as a property
+of the polynomial; it is a property of the block of consecutive integers, $f(r)=f(r+N-1)$.  As
+written, the sentence contradicted itself: a polynomial with square values at eight consecutive
+integers has square values at seven consecutive integers.
+\item Section~\ref{ss:prior} said that Lemma~\ref{lem:overGamma} gives the finiteness for three
+points that are not collinear, no two of them mirror images in the line; the three points must
+also lie off the line.  The counterexample of the review, the points $(1,0)$, $(0,7)$, $(0,24)$
+and the $x$-axis, is now given there.
+\item In Section~\ref{sec:open}, the item on constants said that the proof of
+Theorem~\ref{thm:UL}(a) applies to the points whose distances to the eight anchors lie in a
+field of degree at most eight.  It applies to each fixed such field, not to all of them at
+once.  The counterexample of the
+review, eight anchors with $\cG(A)=\emptyset$ and infinitely many points whose distances lie in
+varying fields of degree at most eight, is now given there.
+\end{itemize}
+Two passages were imprecise and are reworded: the comparison with~\cite[Theorem~1.7]{P17} in
+Section~\ref{ss:prior}, which did not distinguish the curve $P=0$ of Pasten's proof from the
+plane curves over which the curves of genus at most one lie; and the abstract, which did not
+restate the hypothesis $|A|\ge8$ for the consequences and described adapted sets in words that
+suggested that both points of each pair belong to $A$.  A comment in the program
+\lean{code/seven\_anchors.py} said that the Lean module \lean{SevenAnchors} proves the general
+statements of its first check; it now states what that module proves, as
+Section~\ref{sec:formal} does.  The output of the program is unchanged.
+
+Two further points of the review concern the material submitted to certXiv and the records of
+the sources there, not the text.  The repository submitted with version~1 contained no Lean
+sources, no logs and not the numerical search of Subsection~\ref{ss:fourfour}; all of these are
+published with this note (Section~\ref{sec:formal}), and the repository for the next version on
+certXiv adds the logs and the programs \lean{code/four\_four\_search.py},
+\lean{code/exclusion/pair\_cubic\_check.py} and \lean{code/rev8/check\_counterexamples.py} and
+refers to the Lean package.  The review also found that the records of several cited works
+on certXiv identify the work but not the theorem used, in particular for the comparison
+with~\cite{He1} and the thresholds quoted from~\cite{He2,He3}, and that the reference registry
+there matched some entries with other works; it says that these matches are no evidence of a
+misquotation.  Our account of~\cite{He1,He2,He3} is unchanged; these preprints have not been
+verified.
+
+Smaller changes: the sentence on theorem numbers in Section~\ref{ss:prior} now includes
+\cite{GJX}; the entry~\cite{He1} gives the title of the Zenodo record together with that of
+the deposited preprint; and accented letters are written as Unicode characters instead of TeX
+accent commands (for instance in Möbius and Erdős), which does not change the compiled text but
+makes the rendering of the source on certXiv readable.  No statement of a theorem, proposition,
+lemma or corollary changed; of the remarks only Remark~\ref{rem:seven} changed, as described
+above; no number of a numbered statement changed, and the Lean package was not changed.
+
+A further instance of the same model with a separate context checked the draft of this
+revision, with programs of its own in exact arithmetic.  It found the mathematics of the
+corrections right and confirmed both counterexamples.  It found three further errors, which are
+corrected: the closing sentence of this subsection said that no remark had changed; the comment
+in \lean{code/seven\_anchors.py} named the wrong table; and the sentence of the abstract on the
+computability of the exceptional points did not state the hypothesis $|A|\ge8$ of
+Theorem~\ref{thm:eff} and Proposition~\ref{prop:special}, as already in revision~7.  It also
+made eight points of wording, among them a qualification of the result of Bremner in
+Remark~\ref{rem:seven} that the draft had lost; all were taken into account.  The changes made
+after this review were checked by the main agent only.
 
 \section{Hypotheses}\label{sec:hyp}
 
@@ -991,7 +1070,7 @@ $\UL(C)$ are points and curves of genus at most one.
 \end{proof}
 
 \subsection{The announced statement}\label{ss:announced}
-In December 2026 L.~Alp\"oge made public a collection of $41$ statements written in Lean~4
+In December 2026 L.~Alpöge made public a collection of $41$ statements written in Lean~4
 against Mathlib, without proofs~\cite{A}; for this attribution we rely on the mirror~\cite{M}
 and on the description~\cite{D}, and we did not consult the original announcement.  Each file
 defines a proposition \lean{Statement} and ends with a theorem \lean{statement : Statement}
@@ -1320,7 +1399,7 @@ $\mu(\mu-1)/2$.
 
 \begin{proposition}\label{prop:bidegree}
 Let $n\ge8$ and $g_Z\le1$.  Then case \textup{(G)} holds and $d_z=d_w=1$: the curve $C$ is the
-graph of a M\"obius transformation.
+graph of a Möbius transformation.
 \end{proposition}
 
 \begin{proof}
@@ -1368,7 +1447,7 @@ and~\ref{lem:ram} are proved from them (\lean{FibreData.parity\_z},
 \lean{degree\_le\_two} and \lean{no\_degree\_two} of revision~1.
 
 \begin{lemma}\label{lem:mobius}
-Let $C$ be the graph $w=M(z)$ of a M\"obius transformation $M$, and identify $\widetilde C$ with
+Let $C$ be the graph $w=M(z)$ of a Möbius transformation $M$, and identify $\widetilde C$ with
 $\PP^1$ by the coordinate $z$.  Put $e=M^{-1}(\infty)$ and $b_i=M^{-1}(\bar a_i)$.  Then
 \[
 \divi(f_i)=[a_i]+[b_i]-[\infty]-[e]\qquad(1\le i\le n).
@@ -1392,7 +1471,7 @@ $\divi(f_i)$, so $a_i\in\Sigma\setminus\{\infty,e\}$, a set with at most two ele
 $a_i=b_i$ for at least $n-3\ge4$ indices.  Finally $a_i=b_i$ means $M(a_i)=\bar a_i$.
 \end{proof}
 
-For a line or circle $\Gamma$ let $M_\Gamma$ be the M\"obius transformation with
+For a line or circle $\Gamma$ let $M_\Gamma$ be the Möbius transformation with
 $M_\Gamma(\zeta)=\bar\zeta$ for $\zeta\in\Gamma$: for the line $\zeta_0+\R v$ it is
 $M_\Gamma(z)=\bar\zeta_0+(\bar v/v)(z-\zeta_0)$, and for the circle $|\zeta-c|=\varrho$ it is
 $M_\Gamma(z)=\bar c+\varrho^2/(z-c)$.  In the coordinates $z,w$ the equation of $\Gamma$ reads
@@ -1402,7 +1481,7 @@ $M_\Gamma$.
 \begin{proposition}[Lines and circles]\label{prop:real}
 Let $\Gamma$ be a line or a circle and $n\ge2$.
 \begin{enumerate}
-\item[(i)] A M\"obius transformation $M$ with $M(a_i)=\bar a_i$ for three distinct anchors
+\item[(i)] A Möbius transformation $M$ with $M(a_i)=\bar a_i$ for three distinct anchors
 lying on $\Gamma$ equals $M_\Gamma$.
 \item[(ii)] For $C=C_\Gamma$ we have $b_i=\sigma_\Gamma(a_i)$ (to be read as $\infty$ if
 $a_i$ is the centre of the circle $\Gamma$), and $e=\infty$ if $\Gamma$ is a line, $e=c$ if
@@ -1417,7 +1496,7 @@ one if $A$ is adapted to $\Gamma$, and genus at least two otherwise.
 \end{proposition}
 
 \begin{proof}
-(i) Two M\"obius transformations that agree at three points are equal.
+(i) Two Möbius transformations that agree at three points are equal.
 (ii) We have $\overline{M_\Gamma(\zeta)}=\sigma_\Gamma(\zeta)$ for all $\zeta$.  Indeed, for
 the line $\zeta_0+\R v$ the left side is $\zeta_0+(v/\bar v)\,\overline{(\zeta-\zeta_0)}$,
 which is the reflection in the line; for the circle $|\zeta-c|=\varrho$ it is
@@ -1438,7 +1517,7 @@ $g_C=0$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:class}(a)]
 After renumbering, $P_1,P_2,P_3$ are not collinear; identify $X_A$ with $W_A$ by
-Lemma~\ref{lem:tri}.  Let $Z$ be an irreducible curve with $g_Z\le1$.  By Proposition~\ref{prop:bidegree}, $C$ is the graph of a M\"obius transformation
+Lemma~\ref{lem:tri}.  Let $Z$ be an irreducible curve with $g_Z\le1$.  By Proposition~\ref{prop:bidegree}, $C$ is the graph of a Möbius transformation
 $M$, and $|\Sigma|\le4$ by Lemma~\ref{lem:RH}.  By Lemma~\ref{lem:mobius}, $M(a_i)=\bar a_i$
 for three anchors; let $\Gamma$ be the line or circle through them.  Then $M=M_\Gamma$ by
 Proposition~\ref{prop:real}(i), so $\pi(Z)\subseteq\Gamma_\C$, and $A$ is adapted to $\Gamma$
@@ -1450,7 +1529,7 @@ $\cG(A)=\emptyset$.
 
 In the Lean package, Lemma~\ref{lem:mobius} and Proposition~\ref{prop:real} are combined in
 the theorem \lean{moebius\_classification}: for $n\ge7$ distinct complex numbers $a_i$ and a
-M\"obius transformation $M$, the set $\Sigma$ of the graph of $M$ has at most four elements if
+Möbius transformation $M$, the set $\Sigma$ of the graph of $M$ has at most four elements if
 and only if $M=M_\Gamma$ for a line or circle $\Gamma$ to which $\{a_i\}$ is adapted.  There
 $\Sigma$ is defined through the orders, at the points of $\PP^1$, of the rational functions
 $f_i(z,M(z))$, and lines, circles, reflections, inversions and adapted sets are defined as in
@@ -1665,7 +1744,7 @@ Proposition~\ref{prop:seven}\textup{(ii)}.
 Identify $X_A$ with $W_A$ by Lemma~\ref{lem:tri}.  By Lemma~\ref{lem:RH} case~\textup{(G)}
 holds, and by Propositions~\ref{prop:seven}(i) and~\ref{prop:threethree} either $d_z=d_w=1$ or
 $d_z=d_w\ge4$.  In the first case $z\colon\widetilde C\to\PP^1$ is an isomorphism and $C$ is the
-graph of the M\"obius transformation $w\circ z^{-1}$, and the proof of
+graph of the Möbius transformation $w\circ z^{-1}$, and the proof of
 Theorem~\ref{thm:class}(a) applies from there on: Lemma~\ref{lem:mobius} needs only $n\ge7$,
 and Proposition~\ref{prop:real} holds for all $n$.  In the second case
 Proposition~\ref{prop:seven}(ii) applies.
@@ -1789,7 +1868,7 @@ $j\ne k$, and the square roots of these generate the same field as
 $\sqrt{f'_1},\dots,\sqrt{f'_n}$.
 
 (iv) A circle does not pass through $\infty$, so $A\cup\{\infty\}$ lies on a line or circle of
-the Riemann sphere if and only if $A$ is contained in a line; M\"obius transformations map lines
+the Riemann sphere if and only if $A$ is contained in a line; Möbius transformations map lines
 and circles to lines and circles, and $M$ maps $A\cup\{\infty\}$ onto $A'\cup\{\infty\}$.
 
 For the consequences, note that $C'$ is irreducible, that $z$ and $w$ are not constant on it,
@@ -1811,7 +1890,7 @@ $\widetilde\Phi\circ\tau$ and $\tau'\circ\widetilde\Phi$ from $\widetilde C$ to 
 lift $\Phi\circ\iota=\iota\circ\Phi$, so they agree on a dense open set and hence everywhere.
 \end{proof}
 
-Given $i_0\in I$, a M\"obius transformation $M$ with $M(a_{i_0})=\infty$ satisfies the hypothesis
+Given $i_0\in I$, a Möbius transformation $M$ with $M(a_{i_0})=\infty$ satisfies the hypothesis
 of Lemma~\ref{lem:inversive}.  So any one of the eight marked points may be moved to
 $(\infty,\infty)$, without changing the bidegree, the multiplicities, $g_C$, $|\Sigma|$, $g_Z$ and
 $[\C(Z):\C(C)]$, and $A'$ is contained in a line if and only if $A$ is.  (The proofs of
@@ -1925,7 +2004,7 @@ modulo $2$, which has order $4$, and by Kummer theory $[\C(Z):\C(C)]=4$.
 \begin{proposition}\label{prop:fournormal}
 \begin{enumerate}
 \item[(a)] Under the hypotheses of Proposition~\ref{prop:fourstruct}, after replacing the
-anchors by their images under a suitable M\"obius transformation (Lemma~\ref{lem:inversive}) and
+anchors by their images under a suitable Möbius transformation (Lemma~\ref{lem:inversive}) and
 changing the coordinate $t$ of Proposition~\ref{prop:fourstruct}(b) by an element of
 $\mathrm{PGL}_2(\R)$, we have $a_T=0$, $a_S=1$, $a_{D^*}=\infty$, $Q_S=\infty$ and $R_S=\mathrm
 i$, where $\mathrm i=\sqrt{-1}$, and
@@ -1970,7 +2049,7 @@ $(1,1)$ and $2$ at the other six.
 \end{proposition}
 
 \begin{proof}
-(a) The points $a_T$, $a_S$, $a_{D^*}$ are distinct, so a M\"obius transformation $M$ maps them
+(a) The points $a_T$, $a_S$, $a_{D^*}$ are distinct, so a Möbius transformation $M$ maps them
 to $0$, $1$, $\infty$.  By Lemma~\ref{lem:inversive} and the remark after it, the new anchors,
 which lie on a line if and only if the old ones do, carry the curve $C'=\Phi(C)$ with the same
 data, the indices $\sigma(T)$, $\sigma(S)$, $\sigma(D^*)$ taking the roles of $T$, $S$, $D^*$; by
@@ -2411,7 +2490,7 @@ Q(R_j)=0\quad\text{and}\quad
 
 \begin{proof}
 Suppose that there is such a curve.  By Proposition~\ref{prop:fournormal}(a) and the paragraph
-after Proposition~\ref{prop:fournormal}, after a M\"obius transformation of the anchors there is a
+after Proposition~\ref{prop:fournormal}, after a Möbius transformation of the anchors there is a
 solution of (N1) and (N2) that satisfies the conditions in Proposition~\ref{prop:fournormal}(b),
 and $0$, $1$, $z(R^{(1)}),\dots,z(R^{(5)})$ are the anchors.  It is admissible, so (i) and the
 hypotheses of Lemma~\ref{lem:n1lin} hold by Lemma~\ref{lem:nondeg}, and Lemma~\ref{lem:n1lin}(e)
@@ -2645,7 +2724,7 @@ the conjugates of those of an equation of $\mathcal E$, so it is an irreducible 
 $\overline{\mathcal E}=\mathcal E$, then $\{\bar t,\bar u\}\in\mathcal E$ for any two distinct
 points $t,u$ of a fibre of $z$, so $z(\bar t)=z(\bar u)$, that is $w(t)=w(u)$; then $\nu$ maps
 every fibre of $z$ to a single point and is not birational onto its image.  So $\mathcal E$ and
-$\overline{\mathcal E}$ are distinct irreducible cubics, and by B\'ezout's theorem their
+$\overline{\mathcal E}$ are distinct irreducible cubics, and by Bézout's theorem their
 intersection divisor on $\mathcal E$ has degree nine.  It contains the nine distinct points above,
 so it equals $\mathfrak D=x_{12}+x_{13}+x_{23}+y_\infty+y_1+\dots+y_5$.  The intersection divisor of
 the cubic $\overline{\mathcal E}$ is linearly equivalent to three times that of a line, so
@@ -2694,7 +2773,7 @@ Corollary~\ref{cor:fourreduced}.
 
 \begin{proof}
 (a) Suppose that there is such a curve.  By Proposition~\ref{prop:fournormal}(a) and the paragraph
-after Proposition~\ref{prop:fournormal}, after a M\"obius transformation of the anchors and a change
+after Proposition~\ref{prop:fournormal}, after a Möbius transformation of the anchors and a change
 of the coordinate $t$ there is a solution $(\eta_0,\eta_1,\kappa,E_1,E_2)\in\R^2\times\C^\times
 \times(\C\setminus\R)^2$ of (N1) and (N2) that satisfies the conditions in
 Proposition~\ref{prop:fournormal}(b): $F_0$ and $F_\infty$ are coprime, $\nu$ is birational onto
@@ -2769,7 +2848,7 @@ without fixed points, that is, exchanges the six other anchors in three pairs.
 \end{definition}
 
 \begin{remark}\label{rem:pairing}
-(i) The map $h_{j,c}$ is a M\"obius involution of $\PP^1$ that exchanges $a_j$ and $\infty$.
+(i) The map $h_{j,c}$ is a Möbius involution of $\PP^1$ that exchanges $a_j$ and $\infty$.
 Geometrically it is the inversion in the circle about $a_j$ of radius $|c|^{1/2}$ composed with
 the reflection in the line $\ell$ through $a_j$ that makes the angle $\frac12\arg c$ with the real
 axis (the two commute).  It exchanges $a_k$ and $a_l$ exactly if $(a_k-a_j)(a_l-a_j)=c$, that is,
@@ -2778,12 +2857,12 @@ $a_k$ and through $a_l$.  So $A$ is in pairing position exactly if, for some anc
 other six anchors split into three pairs with the same product of distances from $a_j$ and the
 same bisecting line through $a_j$.
 
-(ii) A M\"obius involution $g$ of $\PP^1$ that maps the eight values $a_1,\dots,a_7,\infty$ onto
+(ii) A Möbius involution $g$ of $\PP^1$ that maps the eight values $a_1,\dots,a_7,\infty$ onto
 themselves without fixed points maps $\infty$ to some $a_j$, and $a_j$ to $\infty$.  Writing
 $g(x)=(\alpha x+\beta)/(\gamma x+\delta)$, the first gives $\gamma\ne0$ and $\alpha=\gamma a_j$,
 and the second $\delta=-\gamma a_j$; so $g=h_{j,c}$ with $c=a_j^2+\beta/\gamma$, and $c\ne0$ as
 $\alpha\delta-\beta\gamma=-\gamma^2c$.  Conversely, $h_{j,c}$ exchanges $a_j$ and $\infty$.  So
-$A$ is in pairing position exactly if some M\"obius involution permutes the eight values
+$A$ is in pairing position exactly if some Möbius involution permutes the eight values
 $a_1,\dots,a_7,\infty$ without fixed points.
 
 (iii) The condition does not depend on the numbering, and it is invariant under similarities of
@@ -2848,7 +2927,7 @@ curve $\mathcal Q$ of partitions, of genus two) $\Rightarrow$ Lemma~\ref{lem:typ
 curves of pairs of $z$ and of $w$ meet exactly in the eight pairs of points over the $p_i$)
 $\Rightarrow$ Proposition~\ref{prop:twotthreek} (a linear equivalence on $\mathcal Q$, by the norm
 map) $\Rightarrow$ Theorem~\ref{thm:alltwo}(b) (the hyperelliptic involution of $\mathcal Q$
-induces a M\"obius involution that permutes the eight values without fixed points).
+induces a Möbius involution that permutes the eight values without fixed points).
 
 \medskip\noindent\textbf{The proof for type~I.}  Let $C$ be of type~I.
 
@@ -2939,7 +3018,7 @@ are smooth plane cubics in the same plane $\PP^2$ of pairs of points of $\wideti
 \begin{proposition}\label{prop:ninthpoint}
 Let $C$ be of type~I, and number $\Sigma$ so that the partition by the value of $z$ is
 $\{P_1,P_2\}\cup\{P_3,P_4\}$ and that by the value of $w$ is $\{P_1,P_3\}\cup\{P_2,P_4\}$
-(Proposition~\ref{prop:typeonenotreal}).  Let $h_{14|23}$ be the M\"obius involution of
+(Proposition~\ref{prop:typeonenotreal}).  Let $h_{14|23}$ be the Möbius involution of
 $\widetilde C=\PP^1$ that exchanges $P_1$ with $P_4$ and $P_2$ with $P_3$, and $F=\{t_1,t_2\}$ the
 pair of its fixed points.  Then
 \[
@@ -2955,7 +3034,7 @@ at the seven other points $p_k$ and no other singular point.
 \begin{proof}
 $\mathcal E_z\ne\mathcal E_w$: otherwise two distinct points of $\widetilde C$ with the same value
 of $z$ would always have the same value of $w$, and $\nu$ would not be birational onto $C$.  The
-eight pairs $\{X_i,Y_i\}$ are distinct points of both cubics, so by B\'ezout's theorem
+eight pairs $\{X_i,Y_i\}$ are distinct points of both cubics, so by Bézout's theorem
 $\mathcal E_z\cdot\mathcal E_w$ is their sum plus one further point $x_9$, which may coincide with
 one of them.  Let $\mathcal O$ be a point of inflection of $\mathcal E_z$.  As
 $\mathcal E_z\cdot\mathcal E_w$ is the intersection divisor of a cubic, $S(\mathcal
@@ -2970,12 +3049,12 @@ points are the intersection divisor of a line; as $\{P_1,P_2\}\ne\{P_3,P_4\}$, i
 $L_{12|34}$ through these two points.  This line is the pencil of binary quadratic forms spanned
 by the forms with roots $P_1,P_2$ and with roots $P_3,P_4$; it has no base point, so its members
 are the fibres of a map $\PP^1\to\PP^1$ of degree two, that is, the pairs $\{t,h_{12|34}(t)\}$ for
-the M\"obius involution $h_{12|34}$ that exchanges $P_1$ with $P_2$ and $P_3$ with $P_4$ (the pair
+the Möbius involution $h_{12|34}$ that exchanges $P_1$ with $P_2$ and $P_3$ with $P_4$ (the pair
 $\{t,t\}$ for a fixed point $t$).  The same argument for $w$, with an inflection point of
 $\mathcal E_w$, gives $x_9\in L_{13|24}$.  The involutions $h_{12|34}$, $h_{13|24}$ and $h_{14|23}$
 commute, and the product of any two of them is the third, as both sides agree at four points.  An
 involution that commutes with $h_{14|23}$ maps $F$ to itself, and if it is not $h_{14|23}$ it does
-not fix both points of $F$, as a M\"obius involution is determined by its two fixed points; so
+not fix both points of $F$, as a Möbius involution is determined by its two fixed points; so
 $h_{12|34}$ and $h_{13|24}$ exchange $t_1$ and $t_2$, and $F$ lies on $L_{12|34}$ and on
 $L_{13|24}$.  These lines are distinct, as $\{P_1,P_2\}$ lies only on the first, so $x_9=F$.
 
@@ -3050,7 +3129,7 @@ $\{X_i,Y_i\}+\{R_i,R_i\}+2\{X_i,R_i\}+2\{Y_i,R_i\}$, and it is unramified over t
 \item[(b)] Sending a pair to the complementary pair in its fibre extends to an involution
 $\mathrm j$ of $\mathcal P$ without fixed points.  The quotient $\mathcal Q=\mathcal P/\mathrm j$
 is a smooth irreducible curve of genus two, and the quotient map $\mathrm p\colon\mathcal
-P\to\mathcal Q$ is \'etale of degree two.
+P\to\mathcal Q$ is étale of degree two.
 \item[(c)] The induced map $\mathrm c\colon\mathcal Q\to\PP^1$ has degree three, it is simply
 ramified exactly at the eight points $\mathfrak q_i'=\mathrm p(\{X_i,R_i\})$, and
 $\mathrm c^*(b_i)=\mathfrak q_i+2\mathfrak q_i'$ with $\mathfrak q_i=\mathrm p(\{X_i,Y_i\})$.  We
@@ -3094,7 +3173,7 @@ $2g_{\mathcal P}-2=6\cdot(-2)+16=4$.
 automorphism of the smooth projective curve $\mathcal P$, again an involution.  Near $b_i$ the
 four points of a fibre are close to $X_i$, $Y_i$, $R_i$, $R_i$, and following them shows that
 $\mathrm j$ exchanges $\{X_i,Y_i\}$ with $\{R_i,R_i\}$ and $\{X_i,R_i\}$ with $\{Y_i,R_i\}$.  So
-$\mathrm j$ has no fixed point, $\mathrm p$ is \'etale, $\mathcal Q$ is smooth and irreducible,
+$\mathrm j$ has no fixed point, $\mathrm p$ is étale, $\mathcal Q$ is smooth and irreducible,
 and $2\cdot3-2=2(2g_{\mathcal Q}-2)$ gives $g_{\mathcal Q}=2$.
 
 (c) The map of (a) is $\mathrm c\circ\mathrm p$, so $\mathrm c$ has degree three, and the fibre of
@@ -3205,7 +3284,7 @@ existence theorem, for any eight distinct values $b_1,\dots,b_8$ there is such a
 monodromies $(12)$, $(12)$, $(23)$, $(23)$, $(34)$, $(34)$, $(12)$, $(12)$ around them: their
 product is $1$, they generate $S_4$, and the Riemann--Hurwitz formula gives genus one.  If
 $2\mathfrak t\sim3K_{\mathcal Q}$ held for it, the proof of Theorem~\ref{thm:alltwo}(b) below,
-which uses only Lemma~\ref{lem:pairsgenusone} and this equivalence, would give a M\"obius
+which uses only Lemma~\ref{lem:pairsgenusone} and this equivalence, would give a Möbius
 involution that permutes $b_1,\dots,b_8$ without fixed points; for general values there is none,
 as the sets of eight points of this form depend on $2+4=6$ parameters.
 \end{remark}
@@ -3230,7 +3309,7 @@ Proposition~\ref{prop:twotthreek}, that is, $\mathfrak h^*\mathfrak t\sim\mathfr
 every $y\in\PP^1$ the divisor $\mathfrak h(\mathrm c^*(y))$ lies in $|\mathfrak t|$, that is, it is
 a fibre $\mathrm c^*(g(y))$; this defines a map $g\colon\PP^1\to\PP^1$ with $\mathrm
 c\circ\mathfrak h=g\circ\mathrm c$, and $g^2=\mathrm{id}$ as $\mathfrak h^2=\mathrm{id}$.  The map
-$g$ is a M\"obius transformation: $\mathrm c$ is given by a basis of the two-dimensional space
+$g$ is a Möbius transformation: $\mathrm c$ is given by a basis of the two-dimensional space
 $H^0(\mathcal Q,\mathcal O(\mathfrak t))$, and an isomorphism $\mathfrak h^*\mathcal
 O(\mathfrak t)\cong\mathcal O(\mathfrak t)$ turns $\mathfrak h^*$ into a linear automorphism of
 this space, whose projectivisation is $g$.  If $g$ were the identity, $\mathrm c$ would factor
@@ -3258,7 +3337,7 @@ in pairing position, for instance those of Example~\ref{ex:pairing}.  For type~I
 decided whether $C$ is invariant under $\iota$.  The proof of Theorem~\ref{thm:alltwo}(b) gives
 more than we use: $\mathfrak h$ maps $\mathfrak q_i$ and $\mathfrak q_i'$ to $\mathfrak q_k$ and
 $\mathfrak q_k'$, where $a_k=g(a_i)$, and the argument applied to $w$ instead of $z$ gives a
-M\"obius involution that permutes $\bar a_1,\dots,\bar a_7,\infty$ without fixed points.  We have
+Möbius involution that permutes $\bar a_1,\dots,\bar a_7,\infty$ without fixed points.  We have
 not examined whether these facts exclude further configurations.
 \end{remark}
 
@@ -3383,7 +3462,7 @@ degree $d$ whose ramification index at $P$ is $m_P$ if $O\notin T_P$ and $m_P+c_
 and $\sum_{P:\,O\in T_P}c_P$ is the intersection number $d^*$ of $C^*$ with the line $O^*$,
 because for general $O$ this line is tangent to no branch of $C^*$.  The formula is therefore
 the Riemann--Hurwitz formula.  The $n+1$ points $L_i^*$ lie on the dual conic $Q^*$, and
-$C^*\ne Q^*$.  By B\'ezout's theorem
+$C^*\ne Q^*$.  By Bézout's theorem
 \[
 \sum_{i\in I}\ \sum_{P:\,T_P=L_i}c_P\ \le\ C^*\cdot Q^*=2d^* .
 \]
@@ -3407,7 +3486,7 @@ then for $k=1$ this number is $3m+c-4\ge0$, and for $k=2$ both $m$ and $m+c$ are
 by~\eqref{eq:even}, so $m,c\ge2$ and the number is $2m+c-4\ge2$.  This
 proves~\eqref{eq:lower}.
 
-By B\'ezout's theorem $\sum_P\iota_i(P)=d$ for each $i\in I$.  Summing~\eqref{eq:lower} over
+By Bézout's theorem $\sum_P\iota_i(P)=d$ for each $i\in I$.  Summing~\eqref{eq:lower} over
 $P$ and comparing with~\eqref{eq:upper} we get
 \[
 \tfrac12(n+1)d-|\Sigma|\ \le\ 4d-4+4g_C,\qquad\text{that is}\qquad
@@ -3426,7 +3505,7 @@ one of the lines has $\tau(\delta_A(P))\in Q$, that is $y=0$.
 \end{proof}
 
 \begin{remark}\label{rem:buechi}
-For $\alpha_i=i$ the surface $X_A$ is B\"uchi's surface.  Proposition~\ref{prop:line} is
+For $\alpha_i=i$ the surface $X_A$ is Büchi's surface.  Proposition~\ref{prop:line} is
 Theorem~5.9 of~\cite{P12} (arXiv version), which is proved there by Vojta's method: one exhibits
 a symmetric differential form that vanishes on every curve of genus at most one and determines
 its integral curves.  The proof given here is a different one, parallel to that of
@@ -3445,14 +3524,18 @@ which one of them has odd order are these three zeros and the point at infinity.
 Lemma~\ref{lem:RH}(i), with $k=3$ and four points of odd order, $Z$ has genus one, and $Z$ is
 not a line.  The reason is that the distances from a point of a circle to two points that are
 inverse in the circle have a constant ratio, here $6/\alpha$.  A related phenomenon is known
-for square values of quadratic polynomials at consecutive integers: among the quadratic
-polynomials with integer coefficients that are not squares and whose values are symmetric
-about an axis, infinitely many take square values at $N$ consecutive integers if $N\le6$ or
-$N=8$, and none does if $N=7$ or $N\ge9$ (Gonz\'alez-Jim\'enez and Xarles~\cite{GJX};
-according to~\cite{GJX} the examples with eight values are due to Allison, and the case of
-seven values with an integral axis to Bremner).  Those results concern polynomials
-that need not be monic and do not contain the example above; we did not find it in the
-literature.
+for square values of quadratic polynomials at consecutive integers.  Among the quadratic
+polynomials $f$ with integer coefficients that are not squares, infinitely many take square
+values at $N$ consecutive integers $r,r+1,\dots,r+N-1$ that lie symmetrically about the axis
+of $f$, that is, with $f(r)=f(r+N-1)$, if $N\le6$ or $N=8$, and none does if $N=7$ or
+$N\ge9$ (González-Jiménez and Xarles~\cite[Theorem~1]{GJX}).  The symmetry is a condition
+on the block of integers, not only on the polynomial: a polynomial with square values on a
+symmetric block of eight integers also takes square values at seven consecutive integers,
+which do not lie symmetrically about its axis.  According to~\cite{GJX} the examples with
+eight values are due to Allison; Bremner found further examples with seven consecutive square
+values and showed that there is none on a symmetric block of seven integers, whose centre is
+then an integer.  Those results concern polynomials that need not be monic and do not contain
+the example above; we did not find it in the literature.
 \end{remark}
 
 \section{Points at rational distance: proofs}\label{sec:proofs}
@@ -3613,7 +3696,7 @@ infinite, the anchors can be chosen in general position with respect to a given 
 done for rational distance sets in~\cite{SdZ}.  We sketch this.  Let $C\subset\PP^1\times\PP^1$ be an irreducible curve that contains the points
 $(\zeta,\bar\zeta)$ for infinitely many $\zeta\in B$; such a curve exists if infinitely many
 points of $B$ lie on the zero set of a non-zero polynomial, and it is not a fibre.  If $C$ has
-bidegree $(1,1)$, it is the graph of a M\"obius transformation $M$ with $M(\zeta)=\bar\zeta$
+bidegree $(1,1)$, it is the graph of a Möbius transformation $M$ with $M(\zeta)=\bar\zeta$
 for infinitely many $\zeta$; so $C=C_\Gamma$ for the line or circle $\Gamma$ through three of
 them (the proof of Proposition~\ref{prop:real}(i) applies to any three distinct points $\zeta$
 of $\Gamma$ with $M(\zeta)=\bar\zeta$), and Theorem~\ref{thm:uncond}(a) applies to $\Gamma$ and
@@ -3916,7 +3999,7 @@ Riemann--Hurwitz formula, the ramification of a Kummer extension at a place of a
 field, and the genus formula for curves on $\PP^1\times\PP^1$ with the contribution of
 multiple points.  We searched Mathlib at the commit above for these notions (genus of a curve
 or of a function field, the theorems of Riemann--Roch and Riemann--Hurwitz, intersection
-multiplicities and B\'ezout's theorem for plane curves, canonical sheaves and Kodaira
+multiplicities and Bézout's theorem for plane curves, canonical sheaves and Kodaira
 dimension, Faltings's theorem) and found none of them.  The package therefore verifies those
 parts of the proof that can be stated with the present library, and for the others it proves
 the deductions from explicitly listed hypotheses.  Table~\ref{tab:coverage} shows the
@@ -4073,14 +4156,14 @@ $X_A$ is irreducible; that $X_A$ itself is closed is proved when three anchors a
 collinear (\lean{mem\_distSet\_iff}).  That $K_A$ has degree $2^n$ follows from
 \lean{sqIndep\_sqDistPoly} and \lean{finrank\_intermediateField\_adjoin\_sqrt}; this
 combination is not stated as a theorem.  That $W_A$ has dimension two is not formalised.
-\item \emph{M\"obius transformations} (\lean{Moebius}, \lean{RealCircles},
+\item \emph{Möbius transformations} (\lean{Moebius}, \lean{RealCircles},
 \lean{MoebiusCount}, \lean{Links}).  A line or circle is given by an equation
 $c_3|\zeta|^2+2\re(\overline B\zeta)+c_0=0$ with real $c_3,c_0$ and $c_3c_0<|B|^2$
 (\lean{LineOrCircle}); its point set, the map $\sigma_\Gamma$, the transformation $M_\Gamma$
 and the notion ``adapted'' are defined as in the note, and it is proved that the point sets are
 exactly the lines and the circles of positive radius and that $\sigma_\Gamma$ is the reflection,
 respectively the inversion (\lean{exists\_line}, \lean{carrier\_of\_line},
-\lean{exists\_circle}, \lean{carrier\_of\_circle}, \lean{sigma\_line}).  For a M\"obius
+\lean{exists\_circle}, \lean{carrier\_of\_circle}, \lean{sigma\_line}).  For a Möbius
 transformation $M$ the set $\Sigma$ is defined as the set of points of $\PP^1$ at which one of
 the rational functions $(z-a_i)(M(z)-\bar a_i)$ has odd order (\lean{oddSet}); that these are
 the functions $f_i$ on the graph of $M$ is \lean{eval\_numF\_div\_eval\_denF}, and that the
@@ -4300,7 +4383,16 @@ library, exact arithmetic in $\Q(\mathrm i)$) tests, for the two configurations 
 Example~\ref{ex:pairing} and for a control configuration, each of the $105$ conditions of
 Lemma~\ref{lem:pairingcodim}; exactly one holds for each of the two configurations, and none
 for the control.  Its output is in \lean{logs/pairing\_check.log}.  The proofs do not use
-it.
+it.  The program \lean{code/rev8/check\_counterexamples.py} (added in revision~8; Python
+standard library, exact rational arithmetic) checks the two counterexamples of
+Section~\ref{ss:rev8}: for the eight anchors of the item on constants in
+Section~\ref{sec:open}, that no line and no circle is adapted to them, that for three rational
+values of $t$ the distances from $(t,0)$ to the anchors on the $x$-axis are rational, and that
+the fields generated by the three other distances have degree eight and are pairwise
+different; for the points $(1,0)$, $(0,7)$ and $(0,24)$, that they are not collinear, that no
+two of them are mirror images in the $x$-axis, that the set they form is adapted to it, and that
+the points $(\xi,0)$ of Example~\ref{ex:line} with $\xi=\pm\frac{693}{20},\pm\frac{160}{33}$ are
+at rational distance from all three.  Its output is in \lean{logs/check\_counterexamples.log}.
 
 \section{Remarks and open questions}\label{sec:open}
 
@@ -4339,9 +4431,17 @@ is infinite.
 \item \emph{Constants.}  The bound $\Ack(23,9)$ is the one given by the announced statement and
 has no geometric meaning.  The argument uses the statement only for $\sigma=8$ and
 $\sigma=4$, for the field $\Q$.  The statement allows fields $K$ of degree at most $\sigma$
-over $\Q$, or over a purely transcendental extension of $\Q$, in place of $\Q$; the proof of
-Theorem~\ref{thm:UL}(a) then applies to the points whose distances to the eight anchors lie in
-a field of degree at most eight.  We have not written this out.
+over $\Q$, or over a purely transcendental extension of $\Q$, in place of $\Q$, with the same
+bound; for each fixed field $K$ of degree at most eight over $\Q$ the proof of
+Theorem~\ref{thm:UL}(a) then applies to the points whose distances to the eight anchors lie
+in $K$.  We have not written this out.  The field must be fixed: the points whose distances lie
+in \emph{some} field of degree at most eight can form an infinite set outside the lines and
+circles of $\cG(A)$.  For the eight anchors $(j,0)$, $0\le j\le4$, and $(0,k)$, $1\le k\le3$,
+the set $\cG(A)$ is empty: a line other than the two axes contains at most two of the anchors
+and a circle at most four, and the anchors off the $x$-axis, respectively off the $y$-axis,
+lie in three, respectively four, different pairs of mirror images.  Yet for every $t\in\Q$ the
+distances from $(t,0)$ to the anchors lie in $\Q(\sqrt{t^2+1},\sqrt{t^2+4},\sqrt{t^2+9})$, a
+field of degree at most eight that depends on $t$.
 \item \emph{Uniformity in $|A|$.}  Theorem~\ref{thm:UL}(c) needs $|A|>E+24$ and $|B|>E$, and
 $E>2\,\Ack(23,9)$ for the announced constants.  Whether a common line or circle is forced for sets of moderate size is a
 question about the true number of points on the distance surfaces, to which this note
@@ -4869,7 +4969,7 @@ conventional proof that depends on Theorem~\ref{thm:class}(a).
 This note, the programs and the Lean files were written by Claude (Anthropic), running as an
 autonomous agent, on 8~December 2026.  The task was set by the operator of this archive, who
 passed on the results of an earlier AI session: the idea of a two-set version of the
-Erd\H{o}s--Ulam problem as a consequence of the announced statement, and a sketch of a proof
+Erdős--Ulam problem as a consequence of the announced statement, and a sketch of a proof
 for ten anchors based on the Riemann--Hurwitz formula and the genus formula on
 $\PP^1\times\PP^1$.  In the present session the argument was worked out and changed where the
 sketch did not hold as stated (branching at infinity, the points of odd order, curves of
@@ -5012,7 +5112,7 @@ were worked out by the main agent, with the following exceptions.  A first AI re
 separate context, which read in a working note the arguments for type~I and, for type~II, a
 weaker form of Proposition~\ref{prop:twotthreek}, showed that applying the norm map directly
 gives Proposition~\ref{prop:twotthreek} in its present form, derived from it the pairing of the
-eight values by a M\"obius involution, which it marked as still to be checked and which is now
+eight values by a Möbius involution, which it marked as still to be checked and which is now
 Theorem~\ref{thm:alltwo}(b), and proposed the monodromies of Remark~\ref{rem:notidentity}; the
 main agent checked these arguments before adopting them, and the gaps the reviewer found were
 closed.  The second task, set by the operator, was to have Proposition~\ref{prop:twotthreek} and
@@ -5039,23 +5139,30 @@ down its own derivation before it read the proof of Theorem~\ref{thm:alltwo}.  I
 and nothing that requires a change of a hypothesis or of the scope of the theorem; it reported
 three small gaps of justification and editorial points, which were taken into account except an
 optional sharpening of part~(a).  The changes made after this review were checked by the main agent only.
+Revision~8 (10~December 2026) was written by Claude Opus~5.5 in a further continuation of the
+session.  The operator passed on the public review of revision~7 on certXiv and asked for an
+assessment of its points, and after the assessment asked for the corrected version to be
+published.  The main agent checked the points of the review and wrote the corrections
+(Section~\ref{ss:rev8}).  One further instance of Claude Opus~5.5 with a separate context reviewed the draft of
+revision~8; its findings, described in Section~\ref{ss:rev8}, were all taken into account, and
+the changes made after its review were checked by the main agent only.
 No human has verified the proofs.
 The operator did not contribute mathematical content beyond the task descriptions and is not
 responsible for errors.
 
 \begin{thebibliography}{99}
 
-\bibitem{A} L.~Alp\"oge, announcement and archive \texttt{statements\_only.tar.gz} of $41$ Lean
+\bibitem{A} L.~Alpöge, announcement and archive \texttt{statements\_only.tar.gz} of $41$ Lean
 files, December 2026.  Cited after~\cite{D} and~\cite{M}; not consulted.
 
-\bibitem{AL} L.~Alp\"oge and B.~Lawrence, \emph{Conditional algorithmic Mordell}, preprint,
+\bibitem{AL} L.~Alpöge and B.~Lawrence, \emph{Conditional algorithmic Mordell}, preprint,
 arXiv:2408.11653.  Only the abstract was consulted.
 
-\bibitem{ABT} K.~Ascher, L.~Braune and A.~Turchet, \emph{The Erd\H{o}s--Ulam problem, Lang's
+\bibitem{ABT} K.~Ascher, L.~Braune and A.~Turchet, \emph{The Erdős--Ulam problem, Lang's
 conjecture and uniformity}, Bull. Lond. Math. Soc. \textbf{52} (2020), 1053--1063;
 arXiv:1901.02616.
 
-\bibitem{BW} T.~Becker and V.~Weispfenning, in cooperation with H.~Kredel, \emph{Gr\"obner
+\bibitem{BW} T.~Becker and V.~Weispfenning, in cooperation with H.~Kredel, \emph{Gröbner
 Bases. A Computational Approach to Commutative Algebra}, Graduate Texts in Mathematics~141,
 Springer, 1993.  Cited as a general reference for the algorithms; not consulted beyond its
 table of contents.
@@ -5074,7 +5181,7 @@ the author's web page,
 \bibitem{CTZ} P.~Corvaja, A.~Turchet and U.~Zannier, \emph{Rational distances from given rational
 points in the plane}, Geom. Dedicata \textbf{219} (2025), Paper No.~59; arXiv:2403.02030.
 
-\bibitem{D} \emph{Alp\"oge's 41 Lean files described}, Draft~0.5, 7~December 2026, with the
+\bibitem{D} \emph{Alpöge's 41 Lean files described}, Draft~0.5, 7~December 2026, with the
 byline ``Claude, Codex, and Gemini'',
 \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}.
 
@@ -5086,26 +5193,26 @@ did not check.
 \bibitem{Do} R.~Donagi, \emph{The fibers of the Prym map}, Contemp. Math. \textbf{136}
 (1992); arXiv:alg-geom/9206008.  We used \S2.4 of the arXiv version.
 
-\bibitem{F} G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber
-Zahlk\"orpern}, Invent. Math. \textbf{73} (1983), 349--366; Erratum, ibid. \textbf{75} (1984), 381.
+\bibitem{F} G.~Faltings, \emph{Endlichkeitssätze für abelsche Varietäten über
+Zahlkörpern}, Invent. Math. \textbf{73} (1983), 349--366; Erratum, ibid. \textbf{75} (1984), 381.
 
 \bibitem{GF} N.~Garcia-Fritz, \emph{Curves of low genus on surfaces and applications to
 Diophantine problems}, PhD thesis, Queen's University, 2015.  Not consulted; cited
 after~\cite{GFU}.
 
-\bibitem{GFU} N.~Garcia-Fritz and G.~Urz\'ua, \emph{Families of explicit quasi-hyperbolic and
+\bibitem{GFU} N.~Garcia-Fritz and G.~Urzúa, \emph{Families of explicit quasi-hyperbolic and
 hyperbolic surfaces}, Math. Z. \textbf{296} (2020), 573--593; arXiv:1804.07671.
 
 \bibitem{Gei} L.~Geiger, \emph{Automorphic, arithmetic, and dynamical corollaries of
-Alp\"oge's 41 statements: even icosahedral Maass automorphy, sublogarithmic Selmer bounds, and
+Alpöge's 41 statements: even icosahedral Maass automorphy, sublogarithmic Selmer bounds, and
 explicit KAM small divisors}, preprint, Zenodo, 8~December 2026,
 \url{https://doi.org/10.5281/zenodo.24978036}.  Only Section~6 was read.
 
-\bibitem{GTZ} P.~Gianni, B.~Trager and G.~Zacharias, \emph{Gr\"obner bases and primary
+\bibitem{GTZ} P.~Gianni, B.~Trager and G.~Zacharias, \emph{Gröbner bases and primary
 decomposition of polynomial ideals}, J. Symbolic Comput. \textbf{6} (1988), 149--167.  Not
 consulted.
 
-\bibitem{GJX} E.~Gonz\'alez-Jim\'enez and X.~Xarles, \emph{On symmetric square values of
+\bibitem{GJX} E.~González-Jiménez and X.~Xarles, \emph{On symmetric square values of
 quadratic polynomials}, Acta Arith. \textbf{149} (2011), 145--159; arXiv:1001.4710.
 
 \bibitem{GIP} R.~Greenfeld, M.~Iliopoulou and S.~Peluse, \emph{On integer distance sets},
@@ -5114,12 +5221,12 @@ preprint, arXiv:2401.10821.
 \bibitem{CRX} M.~Guillabert, \texttt{crx-erdos-782}, GitHub repository, 8~December 2026,
 \url{https://github.com/max-otc/crx-erdos-782}.
 
-\bibitem{He1} A.~Henriksson, \emph{Genus-two heights and hyperbolic surfaces in the
-Erd\H{o}s--Ulam problem}, preprint, Zenodo, 26~November 2026,
-\url{https://doi.org/10.5281/zenodo.24557126}.  Marked by its author as an AI-generated draft
-that requires further verification.
+\bibitem{He1} A.~Henriksson, \emph{Erdos Ulam v1}, preprint, Zenodo, 26~November 2026,
+\url{https://doi.org/10.5281/zenodo.24557126}.  The deposited preprint is titled
+\emph{Genus-two heights and hyperbolic surfaces in the Erdős--Ulam problem}.
+Marked by its author as an AI-generated draft that requires further verification.
 
-\bibitem{He2} A.~Henriksson, \emph{Nine anchors on a genus-four curve in the Erd\H{o}s--Ulam
+\bibitem{He2} A.~Henriksson, \emph{Nine anchors on a genus-four curve in the Erdős--Ulam
 problem}, preprint, Zenodo, 2~December 2026, \url{https://doi.org/10.5281/zenodo.24751573}.
 Marked in the same way.
 
@@ -5155,7 +5262,7 @@ manuscript, 2~January 2006, available from the author's web page.
 (1992), 33--51.  Not consulted (we could not obtain it); cited after~\cite{Sol}.
 
 \bibitem{Maz} B.~Mazur, \emph{Modular curves and the Eisenstein ideal}, Publ. Math. Inst. Hautes
-\'Etudes Sci. \textbf{47} (1977), 33--186.
+Études Sci. \textbf{47} (1977), 33--186.
 
 \bibitem{P12} H.~Pasten, \emph{Representation of squares by monic second degree polynomials in
 the field of $p$-adic meromorphic functions}, Trans. Amer. Math. Soc. \textbf{364} (2012),
@@ -5174,22 +5281,22 @@ announced Lean statements), \url{https://github.com/riccardobrasca/statements_12
 \bibitem{Pe} W.~D.~Peeples~Jr., \emph{Elliptic curves and rational distance sets}, Proc. Amer.
 Math. Soc. \textbf{5} (1954), 29--33.  Not consulted; cited after~\cite{SdZ,Lor,Sh}.
 
-\bibitem{Pri} M.~V.~Prizmic, \emph{Erd\H{o}s Problem \#212 (Erd\H{o}s--Ulam) under
-Bombieri--Lang and abc: conditional status after Alp\"oge's December 2026 announcement, with a
+\bibitem{Pri} M.~V.~Prizmic, \emph{Erdős Problem \#212 (Erdős--Ulam) under
+Bombieri--Lang and abc: conditional status after Alpöge's December 2026 announcement, with a
 Lean check of the final step}, preprint, Zenodo, 8~December 2026,
 \url{https://doi.org/10.5281/zenodo.24974526}.  Looked through, not read in full.
 
-\bibitem{Sh} J.~Shaffaf, \emph{A solution of the Erd\H{o}s--Ulam problem on rational distance
+\bibitem{Sh} J.~Shaffaf, \emph{A solution of the Erdős--Ulam problem on rational distance
 sets assuming the Bombieri--Lang conjecture}, Discrete Comput. Geom. \textbf{60} (2018),
 283--293; arXiv:1501.00159.
 
 \bibitem{Sol} J.~Solymosi, \emph{Integral and rational graphs in the plane}, Graphs Combin.
 \textbf{40} (2024), Paper No.~107; arXiv:2402.08215.
 
-\bibitem{SdZ} J.~Solymosi and F.~de~Zeeuw, \emph{On a question of Erd\H{o}s and Ulam}, Discrete
+\bibitem{SdZ} J.~Solymosi and F.~de~Zeeuw, \emph{On a question of Erdős and Ulam}, Discrete
 Comput. Geom. \textbf{43} (2010), 393--401; arXiv:0806.3095.
 
-\bibitem{Tao} T.~Tao, \emph{The Erd\H{o}s--Ulam problem, varieties of general type, and the
+\bibitem{Tao} T.~Tao, \emph{The Erdős--Ulam problem, varieties of general type, and the
 Bombieri--Lang conjecture}, blog post, 20~December 2014,
 \url{https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/}.
 
