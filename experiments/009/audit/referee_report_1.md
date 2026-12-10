@@ -2,7 +2,7 @@
 
 Written on 10 December 2026 by a separate Claude instance, a sub-agent started for this check without the conversation history of the work. It was asked to check every factual claim of the drafts of `README.md` and `index.html` against `NOTE.md`, `NOTE_An.md`, the code and the logs, to look for private data, to change no files, and to report. The drafts it read were never published. Line numbers and SHA-256 prefixes below refer to those drafts and to the versions of the notes at that time, not to the published files. What was done about each finding is in [responses.md](responses.md).
 
-The report is reproduced verbatim with these declared edits, the last three made after referee report 2 (its points 3b and 3c): a local directory path in the last line was replaced by [local scratch directory]; the two workspace paths it quotes from the notes (findings 5 and 7) were replaced by [working directory] and [path in the local Lean build of experiment 008]; and the markdown link quoted in finding 6 was set in backticks, so that it is not rendered as a link.
+The report is reproduced verbatim with these declared edits. A local directory path in the last line was replaced by [local scratch directory]. After referee report 2 (its points 3b and 3c), the two workspace paths it quotes from the notes (findings 5 and 7) were replaced by [working directory] and [path in the local Lean build of experiment 008], and the markdown link quoted in finding 6 was set in backticks, so that it is not rendered as a link. Later, at the researcher's request, the quotations of the researcher's chat messages in finding 7 were replaced by [quotations removed].
 
 ---
 
@@ -59,7 +59,7 @@ Referee report on experiment 009's README.md and index.html. I changed no files.
 - NOTE.md l.244: "lokale Kopie `[path in the local Lean build of experiment 008]`, Commit cf33598". This is a path into the private workspace. Cite the public package and commit instead.
 - NOTE.md l.323: "Aus `[working directory]`". Change to "Aus diesem Verzeichnis".
 - Harmless but internal: l.347 "nur lokal unter `lit/`" and l.623 "Scratchpad der Sitzung". These two also contradict each other.
-- DECISIONS.md quotes the user's chat replies word for word ("ja untersuchen!", "Ja, suchen", "Ja, A₅ beweisen") and internal workflow ("Sperre 'Noch nichts veröffentlichen'", certXiv/Mails). This is not personal data, but the user should decide whether to keep it.
+- DECISIONS.md quotes the user's chat replies word for word ([quotations removed]) and internal workflow ([quotations removed], certXiv/Mails). This is not personal data, but the user should decide whether to keep it.
 - No e-mail addresses, absolute paths or personal names other than cited authors appear. Alpöge is cited; `andebians/math-experiments` is the target repo; `teal-sea/zeta-lab` is a cited third-party repo. A grep of code/ and logs/, including the .gz log, found nothing private.
 
 **8. Run time is recorded as wall-clock time, not CPU time.**

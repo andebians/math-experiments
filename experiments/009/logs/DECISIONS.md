@@ -8,7 +8,7 @@
   (b) erstes echtes Effektivitätshindernis: K_{2,3} <=> allgemeine 4-Term-S-Einheitengleichung;
       Prüfung von Alpöges FourTermEquation genau dort; F?o~_ (7 Knoten) als 5-Term-Fall.
   Nicht verfolgt: induzierte Variante (GHT I/II), Komplexität der Turm-Einbettung.
-- 2026-12-10 ~01:03 CET Fortsetzung auf Wunsch des Nutzers ("ja untersuchen!"): die fünf unerklärten
+- 2026-12-10 ~01:03 CET Fortsetzung auf Wunsch des Nutzers: die fünf unerklärten
   8-Knoten-Graphen. Externes Feedback (anderes Modell) nannte Neuheit als Priorität 1 -> Neuheitsprüfung
   parallel durch einen Hintergrund-Agenten (Arithmetik: Evertse–Győry 2015, Győry 1980–2008, Zitate von GHT;
   Graphentheorie: Teilgraphen von Turmgraphen, achsenparallele Richtungsnetze; KI-Repos).
@@ -34,7 +34,7 @@
   mit Exponenten ≤ 1 neu: G?qreW 255936, GCR`sw 210920, GCpdjo 106905 Realisierungen ohne Befund; danach Zeitgrenze.
   Rest nur mit S={2} geprüft. In NOTE.md §12.2 eingetragen.
 - ~01:50 Abschluss der Fortsetzung. Nichts veröffentlicht, nichts committet.
-- 2026-12-10 ~08:26 CET Fortsetzung auf Wunsch des Nutzers ("Ja, suchen"): basische S-prime Graphen mit 10/11 Knoten
+- 2026-12-10 ~08:26 CET Fortsetzung auf Wunsch des Nutzers: basische S-prime Graphen mit 10/11 Knoten
   auf Stufe 6 durchsucht (code/basic_search.py: geng -Ct, Turm-Test, Kanten-Minimalität, Zertifikate durch Verkleben).
 - ~08:30 n=10: 3 basische Graphen (Stufen 4, 5, 4), keine Stufe 6. n=11: 19393 starre, 37 basische; Beweiser-Stufe 6 bei
   5 Graphen (3 basisch: J???FAW`b{?, J??E@_KBv`?, J?AA@r_u?N?). Fehler im Zertifikat korrigiert (nur Bausteine mit
@@ -54,7 +54,7 @@
   Zählung n ≤ 9: c_B nie kleiner als die Beweiser-Stufe. Methodenbezogene Untergrenze: exakte Stufe-5-Zeugen für A4–A7.
   A5-Kodierung (Ausweichstrecke) nicht bearbeitet, da nicht nötig; als offen notiert. NOTE_An.md neu; NOTE.md §0 (Punkt 5
   korrigiert: "A_n Stufe ≤ 5 für alle n" war nur für n ≤ 7 gerechnet), §10, §11, §12.7 ergänzt. Nichts veröffentlicht.
-- ~09:50 A5-Kodierung (Nutzerauftrag "Ja, A₅ beweisen"): statt Handfallanalyse eine Konstruktionsfamilie F (Lösung auf
+- ~09:50 A5-Kodierung (Nutzerauftrag): statt Handfallanalyse eine Konstruktionsfamilie F (Lösung auf
   Z(2,3), Z(1,2) alternierend, vier rechte Ergänzungen) und eine exakte Hyperebenen-Rekursion über alle 480 Wahlen
   (code/a5_encoding.py). Gegenproben: unabhängige Nachprogrammierung über alle ganzzahligen |v_i| ≤ 12; Klassen für
   S={2,3} und S={2,3,5}. Befund: F scheitert genau auf (1,1,1,1,−4), aber A₅ trägt diese Klasse mit anderer Ergänzung
@@ -65,7 +65,7 @@
   K??ED@_uDgL_, K?AA@agUF_?u), 26 nicht basische mit Stufe 6. Nur eingetragen (NOTE.md §0 Punkt 8, §10, §12.7);
   exakte Stufe der zwei neuen Stufe-6-Basisgraphen nicht berechnet (nicht beauftragt). Nichts veröffentlicht.
 - ~14:40 Nutzerauftrag: alles als Experiment 009 in andebians/math-experiments/experiments ablegen. Damit ist die
-  Sperre "Noch nichts veröffentlichen" für diese Ablage aufgehoben; certXiv, ein eigenes Repo und Mails sind nicht
+  Veröffentlichungssperre aus dem Auftrag für diese Ablage aufgehoben; certXiv, ein eigenes Repo und Mails sind nicht
   beauftragt. Abgelegt werden NOTE.md, NOTE_An.md, code/, logs/ (ohne die Teillogs n11parts/ und n12parts/, das
   12-Knoten-Log gzip-komprimiert), nicht lit/ (Fremdtexte). Private Pfade in NOTE.md ersetzt, Vermerke "private"
   im Code entfernt. Englische Seite und README fassen zusammen; eine englische Notiz (PDF) gibt es noch nicht.
@@ -94,3 +94,6 @@
 - ~15:37 Zweite Gegenlesung (audit/referee_report_2.md): alle Befunde erledigt oder zurückgezogen. Rest erledigt: Prüfsummen
   neu, zwei Arbeitspfade in audit/ durch erklärte Platzhalter ersetzt, ein Markdown-Link in Backticks, Einleitung des
   Befehlsblocks in NOTE.md §11 ergänzt, Antworten 9 und 10b präzisiert.
+- ~15:38 Nachtrag veröffentlicht: Commit f1009ff (~15:37 CET); Pages-Build geprüft, alle 99 Dateien live per SHA-256 gleich.
+- ~16:50 Auf Wunsch des Nutzers wörtliche Zitate seiner Chat-Nachrichten aus diesem Protokoll entfernt (vier Stellen,
+  neutral umformuliert) und ebenso aus audit/referee_report_1.md.

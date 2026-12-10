@@ -22,7 +22,7 @@ The findings are numbered as in [referee_report_1.md](referee_report_1.md). Unle
    - NOTE.md: the local path of the Lean statement was replaced by the package name, the file and the commit.
    - The opening of §11, which named the local working directory, became "Aus dem Experimentordner".
    - The two sentences about downloads and `lit/` now agree.
-   - The quoted chat replies and workflow notes in `logs/DECISIONS.md` were kept for now. They contain no personal data; the researcher is asked whether to keep them.
+   - The quoted chat replies and workflow notes in `logs/DECISIONS.md` were kept at first, and the researcher was asked. At the researcher's request the verbatim quotations of the researcher's chat messages were then removed from the log (four places, replaced by neutral wording) and from finding 7 of report 1. The workflow notes stay.
 8. **Run time is wall-clock time.** Adopted.
    - README: "ran in 12 parallel parts for about 2.8 hours; the recorded per-part run times (wall-clock) add up to 23.5 hours".
    - Page: "about 24 hours (wall-clock, summed over parallel parts)".
@@ -49,7 +49,7 @@ The referee read the corrections again ([referee_report_2.md](referee_report_2.m
 - Section 2, item 10b: the response above now says which part came later.
 - Section 2, item 6, and 3a: `SHA256SUMS` was regenerated after report 2 had been added; all local links resolve.
 - Section 2, item 9: the response above now says what the decision log records, and the log has a dated addendum on the brief.
-- Section 2, items 5 and 7: the reruns cover every run of the block "Fortsetzung 2 und A_n" in NOTE.md §11 except the 12-vertex search. That includes the graph searches and the time-limited runs, which the referee did not repeat (NOTE.md §11 gives the outcome). The researcher is asked whether to keep the quoted replies.
+- Section 2, items 5 and 7: the reruns cover every run of the block "Fortsetzung 2 und A_n" in NOTE.md §11 except the 12-vertex search. That includes the graph searches and the time-limited runs, which the referee did not repeat (NOTE.md §11 gives the outcome). The researcher was asked about the quoted replies and had them removed (see item 7).
 - 3b: the two workspace paths in `referee_report_1.md` and in item 7 above were replaced by placeholders, declared in the header of `referee_report_1.md`.
 - 3c: the markdown link quoted in finding 6 of `referee_report_1.md` is now set in backticks (also declared there).
 - 3d: the opening sentence of the block in NOTE.md §11 now names both runs that end at their time limits.
