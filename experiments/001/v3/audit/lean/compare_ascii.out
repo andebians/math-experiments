@@ -1,0 +1,21 @@
+note sha256: e64da5e5e5519c79af00b93bdc48da0e6e17d346d1f620d8d3cb0198508c2ff5
+3 verbatim blocks in the note
+order of the items in the note: ['variable {r', 'def X', 'def W', 'def dist1', 'def E', 'def cls', 'def S', 'def excess', 'def lengths', 'def loss2', 'theorem exact_formula', 'theorem optimal_iff_even', 'theorem optimal_iff_odd', 'theorem optimal_iff_two_odd']
+variable {r                  Upper.lean:103         identical token sequences ( 14 tokens); same line breaks: True
+def X                        Upper.lean:106         identical token sequences ( 46 tokens); same line breaks: True
+def W                        Upper.lean:109         identical token sequences ( 26 tokens); same line breaks: True
+def dist1                    Upper.lean:112         identical token sequences ( 44 tokens); same line breaks: True
+def E                        Upper.lean:115         identical token sequences ( 18 tokens); same line breaks: True
+def cls                      Upper.lean:163-164     identical token sequences ( 61 tokens); same line breaks: True
+def S                        Upper.lean:357         identical token sequences ( 27 tokens); same line breaks: True
+def excess                   Main.lean:31-34        identical token sequences ( 66 tokens); same line breaks: True
+def lengths                  Main.lean:37-39        identical token sequences ( 57 tokens); same line breaks: True
+def loss2                    Extremal.lean:45       identical token sequences ( 32 tokens); same line breaks: True
+theorem exact_formula        Main.lean:352-353      identical token sequences ( 37 tokens); same line breaks: True
+theorem optimal_iff_even     Extremal.lean:259-269  identical token sequences (259 tokens); same line breaks: True
+theorem optimal_iff_odd      Extremal.lean:349-353  identical token sequences (127 tokens); same line breaks: True
+theorem optimal_iff_two_odd  Extremal.lean:428-433  identical token sequences (143 tokens); same line breaks: True
+ALL ITEMS TOKEN-IDENTICAL
+tokens in the verbatim blocks: 957 ; tokens covered by the 14 items: 957 ; text before the first item: ''
+non-ASCII symbols in the 14 source items: ¬ ℕ ℤ → ↔ ∀ ∃ ∏ ∑ ∧ ≠ ≤
+non-ASCII characters in the verbatim blocks of the note: []

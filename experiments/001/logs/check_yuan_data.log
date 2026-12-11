@@ -1,0 +1,34 @@
+0. the archive
+  yuan-checks-2026-12-11.zip: 12528 bytes, SHA-256 78000b965468b63261957d5e65548f5a15b26d5c45b473f194cef13a6d4aeabb: as stated in his message: True
+  files/: 19 files, byte-identical to the 19 entries of the archive: True
+1. results_upto24.txt against the formula and the exact optima of this experiment
+  47 lines with a value (44 boxes up to the order of the sides, at most 27 points), 27 lines 'too large', each naming a box with more than 27 points (these numbers as stated on the experiment page: True); 47 values compared with an exact optimum of this experiment; all values, and his S, k and c, agree with the formula and with these optima: True
+2. path235.txt
+  path235.txt: box 2x3x5, 30 vertices, every vertex exactly once: True; length 141, S - c = 141, stated in the file 141; conditions of Theorem 10: (True, True, True, True)  ok
+  compared with the ordering that code/construct_v2.py outputs for 2x3x5, after each of the 8 reflections of the box and reversal: at most 10 of 30 positions agree; a different ordering: True
+  the list written into verify235.py is the same ordering, 0-based: True
+3. ord_*.txt
+  ord_6x6.txt: byte-identical to the output of code/construct_v2.py --box 6 6: True
+  ord_6x6.txt: box 6x6, 36 vertices, every vertex exactly once: True; length 213, S - c = 213, stated in the file 213; conditions of Theorem 10: (True, True, True, True)  ok
+  ord_7x7.txt: byte-identical to the output of code/construct_v2.py --box 7 7: True
+  ord_7x7.txt: box 7x7, 49 vertices, every vertex exactly once: True; length 335, S - c = 335, stated in the file 335; conditions of Theorem 10: (True, True)  ok
+  ord_3x4x5.txt: byte-identical to the output of code/construct_v2.py --box 3 4 5: True
+  ord_3x4x5.txt: box 3x4x5, 60 vertices, every vertex exactly once: True; length 343, S - c = 343, stated in the file 343; conditions of Theorem 10: (True, True, True, True)  ok
+  ord_4x4x4.txt: byte-identical to the output of code/construct_v2.py --box 4 4 4: True
+  ord_4x4x4.txt: box 4x4x4, 64 vertices, every vertex exactly once: True; length 378, S - c = 378, stated in the file 378; conditions of Theorem 10: (True, True, True, True)  ok
+  ord_5x5x5.txt: byte-identical to the output of code/construct_v2.py --box 5 5 5: True
+  ord_5x5x5.txt: box 5x5x5, 125 vertices, every vertex exactly once: True; length 899, S - c = 899, stated in the file 899; conditions of Theorem 10: (True, True)  ok
+  ord_2x3x4x5.txt: byte-identical to the output of code/construct_v2.py --box 2 3 4 5: True
+  ord_2x3x4x5.txt: box 2x3x4x5, 120 vertices, every vertex exactly once: True; length 805, S - c = 805, stated in the file 805; conditions of Theorem 10: (True, True, True, True)  ok
+  ord_3x3x3x3.txt: byte-identical to the output of code/construct_v2.py --box 3 3 3 3: True
+  ord_3x3x3x3.txt: box 3x3x3x3, 81 vertices, every vertex exactly once: True; length 431, S - c = 431, stated in the file 431; conditions of Theorem 10: (True, True)  ok
+  ord_2x3x4x5x6.txt: byte-identical to the output of code/construct_v2.py --box 2 3 4 5 6: True
+  ord_2x3x4x5x6.txt: box 2x3x4x5x6, 720 vertices, every vertex exactly once: True; length 7002, S - c = 7002, stated in the file 7002; conditions of Theorem 10: (True, True, True, True)  ok
+  8 files (as stated on the experiment page: True)
+4. counts of optimal orderings reported in his README against logs/char_check.log
+  2x2: reported maximum 5, 8 optimal orderings; this experiment: [(5, 8)]  ok
+  2x3: reported maximum 12, 8 optimal orderings; this experiment: [(12, 8)]  ok
+  2x4: reported maximum 21, 28 optimal orderings; this experiment: [(21, 28)]  ok
+  3x3: reported maximum 23, 464 optimal orderings; this experiment: [(23, 464)]  ok
+  2x2x2: reported maximum 18, 48 optimal orderings; this experiment: [(18, 48)]  ok
+ALL OK

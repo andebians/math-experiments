@@ -1,0 +1,13 @@
+21 N=21 DP=219 S=220 c=1 formula=219 OK
+3x7 N=21 DP=99 S=100 c=1 formula=99 OK
+22 N=22 DP=241 S=242 c=1 formula=241 OK
+2x11 N=22 DP=140 S=142 c=2 formula=140 OK
+23 N=23 DP=263 S=264 c=1 formula=263 OK
+24 N=24 DP=287 S=288 c=1 formula=287 OK
+2x12 N=24 DP=165 S=168 c=3 formula=165 OK
+3x8 N=24 DP=127 S=128 c=1 formula=127 OK
+4x6 N=24 DP=117 S=120 c=3 formula=117 OK
+2x2x6 N=24 DP=114 S=120 c=6 formula=114 OK
+2x3x4 N=24 DP=101 S=104 c=3 formula=101 OK
+2x2x2x3 N=24 DP=98 S=104 c=6 formula=98 OK
+boxes: 12, mismatches: 0, time 20.5s

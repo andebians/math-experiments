@@ -1,0 +1,7 @@
+3x3 text-only construction (sides in natural order): 22,31,13,32,12,33,11,23,21
+   equals the ordering printed in Example 9: True
+2x3x4 text-only construction (sides in natural order): 223,131,214,132,213,121,224,122,234,111,233,112,133,212,134,211,123,221,124,232,113,231,114,222
+   equals the ordering printed in Example 9: True
+2x3x4: number of distinct orderings the construction can produce: 2
+    223,131,214,132,213,121,224,122,234,111,233,112,133,212,134,211,123,221,124,232,113,231,114,222 (= Example 9)
+    223,131,214,132,213,121,224,122,234,111,233,112,232,113,231,114,222,124,221,133,212,134,211,123 

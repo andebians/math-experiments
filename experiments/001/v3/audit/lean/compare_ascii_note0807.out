@@ -1,0 +1,59 @@
+3 verbatim blocks in the note
+def S: identical token sequences (27 tokens)
+def excess: identical token sequences (66 tokens)
+def lengths: identical token sequences (57 tokens)
+theorem exact_formula: identical token sequences (37 tokens)
+theorem optimal_iff_even: identical token sequences (259 tokens)
+non-ASCII symbols in the five source items: ¬ ℕ ℤ → ↔ ∀ ∃ ∏ ∑ ∧ ≠ ≤
+--- note blocks ---
+def S : N := sum i, (prod j, n j) / n i * (n i ^ 2 / 2)
+def excess : Z :=
+  if (E n).card = 0 then 1
+  else if r = 2 /\ (E n).card = 1 /\ exists i, n i = 2 then 2
+  else ((E n).card : Z) + 2 ^ ((E n).card - 1) - 1
+def lengths : Set Z :=
+  {L | exists (m : N) (p : Fin (m + 1) -> forall i, Fin (n i)),
+        Function.Bijective p /\ L = sum t : Fin m, dist1 n (p t.castSucc) (p t.succ)}
+
+theorem exact_formula (hr : 0 < r) (hn : forall i, 2 <= n i) :
+    IsGreatest (lengths n) ((S n : Z) - excess n)
+
+theorem optimal_iff_even (hn : forall i, 2 <= n i) (i0 : Fin r) (hi0 : Even (n i0))
+    (hex : Not (r = 2 /\ (E n).card = 1 /\ exists i, n i = 2))
+    (m : N) (p : Fin (m + 1) -> forall i, Fin (n i)) (hp : Function.Bijective p) :
+    sum t : Fin m, dist1 n (p t.castSucc) (p t.succ) = (S n : Z) - excess n <->
+      W n (p 0) = (E n).card /\ W n (p (Fin.last m)) = (E n).card /\
+      (forall t : Fin m, cls n i0 (p t.castSucc) = cls n i0 (p t.succ) ->
+          loss2 n (p t.castSucc) (p t.succ) = 0) /\
+      (forall t : Fin m, cls n i0 (p t.castSucc) != cls n i0 (p t.succ) ->
+          loss2 n (p t.castSucc) (p t.succ) = 2) /\
+      (univ.filter fun t : Fin m => cls n i0 (p t.castSucc) != cls n i0 (p t.succ)).card
+          = 2 ^ ((E n).card - 1) - 1
+
+--- source items ---
+def S : ℕ := ∑ i, (∏ j, n j) / n i * (n i ^ 2 / 2)
+
+def excess : ℤ :=
+  if (E n).card = 0 then 1
+  else if r = 2 ∧ (E n).card = 1 ∧ ∃ i, n i = 2 then 2
+  else ((E n).card : ℤ) + 2 ^ ((E n).card - 1) - 1
+
+def lengths : Set ℤ :=
+  {L | ∃ (m : ℕ) (p : Fin (m + 1) → ∀ i, Fin (n i)), Function.Bijective p ∧
+        L = ∑ t : Fin m, dist1 n (p t.castSucc) (p t.succ)}
+
+theorem exact_formula (hr : 0 < r) (hn : ∀ i, 2 ≤ n i) :
+    IsGreatest (lengths n) ((S n : ℤ) - excess n)
+
+theorem optimal_iff_even (hn : ∀ i, 2 ≤ n i) (i0 : Fin r) (hi0 : Even (n i0))
+    (hex : ¬ (r = 2 ∧ (E n).card = 1 ∧ ∃ i, n i = 2))
+    (m : ℕ) (p : Fin (m + 1) → ∀ i, Fin (n i)) (hp : Function.Bijective p) :
+    ∑ t : Fin m, dist1 n (p t.castSucc) (p t.succ) = (S n : ℤ) - excess n ↔
+      W n (p 0) = (E n).card ∧ W n (p (Fin.last m)) = (E n).card ∧
+      (∀ t : Fin m, cls n i0 (p t.castSucc) = cls n i0 (p t.succ) →
+          loss2 n (p t.castSucc) (p t.succ) = 0) ∧
+      (∀ t : Fin m, cls n i0 (p t.castSucc) ≠ cls n i0 (p t.succ) →
+          loss2 n (p t.castSucc) (p t.succ) = 2) ∧
+      (univ.filter fun t : Fin m => cls n i0 (p t.castSucc) ≠ cls n i0 (p t.succ)).card
+          = 2 ^ ((E n).card - 1) - 1
+

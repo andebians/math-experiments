@@ -3,11 +3,12 @@
 note, directly from the Lean sources, and (with --check FILE.tex) verify that the verbatim blocks
 of the note between the markers %%LEAN:<name>:BEGIN / %%LEAN:<name>:END are identical to them.
 
-Usage:  python3 lean_ascii.py LEAN_DIR                 print the three blocks
+Usage:  python3 lean_ascii.py LEAN_DIR                 print the four blocks
         python3 lean_ascii.py LEAN_DIR --check NOTE    compare with the note (exit code 1 if different)
         python3 lean_ascii.py LEAN_DIR --write NOTE    replace the blocks in the note
 
-LEAN_DIR is the directory that contains Upper.lean, Main.lean and Extremal.lean.
+LEAN_DIR is the directory that contains Upper.lean, Main.lean, Extremal.lean and Consecutive.lean
+(the last one and the block "cons" were added in version 3).
 Only the unicode symbols are transliterated; nothing else is changed, and proofs are cut off at
 the final ":= by" of each statement.
 """
@@ -25,7 +26,9 @@ DEFS = [("Upper.lean", "variable", None), ("Upper.lean", "def", "X"), ("Upper.le
 MAIN = [("Main.lean", "theorem", "exact_formula")]
 EXT = [("Extremal.lean", "theorem", "optimal_iff_even"), ("Extremal.lean", "theorem", "optimal_iff_odd"),
        ("Extremal.lean", "theorem", "optimal_iff_two_odd")]
-BLOCKS = [("defs", DEFS), ("main", MAIN), ("ext", EXT)]
+CONS = [("Consecutive.lean", "theorem", "card_classes_eq"),
+        ("Consecutive.lean", "theorem", "changes_eq_iff_consecutive")]
+BLOCKS = [("defs", DEFS), ("main", MAIN), ("ext", EXT), ("cons", CONS)]
 
 
 def ascii_of(text):

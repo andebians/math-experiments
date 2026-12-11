@@ -26,13 +26,14 @@
 
 \title{The Maximum Manhattan Length of Hamiltonian Paths\\ in Multidimensional Grids}
 \author{Math Experiments, Experiment 001\thanks{%
-  Version~2. Permanent address of this version:
+  Version~3. Permanent address of this version:
+  \url{https://math-experiments.bernhard.im/experiments/001/v3/}; version~2 (9~December 2026):
   \url{https://math-experiments.bernhard.im/experiments/001/v2/}; version~1 (8~December 2026):
   \url{https://math-experiments.bernhard.im/experiments/001/v1/}; latest version:
   \url{https://math-experiments.bernhard.im/experiments/001/}. Version~1 was generated primarily by
-  Claude Fable~5.2 (Anthropic) under human direction, version~2 was prepared by Claude Opus~5.5;
-  not independently reviewed by a human expert. See Section~\ref{sec:ai}.}}
-\date{Version 2, 9 December 2026}
+  Claude Fable~5.2 (Anthropic) under human direction, versions~2 and~3 were prepared by Claude
+  Opus~5.5; not independently reviewed by a human expert. See Section~\ref{sec:ai}.}}
+\date{Version 3, 11 December 2026}
 
 \begin{document}
 \maketitle
@@ -107,17 +108,23 @@ hypotheses, does not give~$M$.\footnote{Pointed out by J.~Yuan in comments on ve
 note. For instance, the formula gives $13$ for $2\times3$ and $33$ for $2\times5$, where $M$ is
 $12$ and~$32$. The comparison of the closed forms is in \texttt{code/check\_r2\_formulas.py}.}
 Fried~\cite{fried} determined $M$ for rectangles up to an additive error of~$1$, and
-Yuan~\cite{yuan} proved the exact value for all rectangles; compared with Jiang's theorem, the
-rectangles added are the ladders $2\times n$, and~\cite{yuan} gives a form of the cut-counting
-bound for multisets that is valid for every multiplicity (Fried~\cite[Lemma~2; Lemma~3 in arXiv version~4]{fried} states that
-bound for multiplicities at least two). The case
+Yuan~\cite{yuan} proved the exact value for all rectangles. Compared with Jiang's theorem this adds
+a proof for the ladders $2\times n$; by the preceding remark, the value differs from Jiang's formula
+only for $2\times\mathrm{odd}$, the case $c(D)=2$. The upper bounds of Jiang, Fried and Yuan all use
+the largest total variation $\sum_t\abs{\tau_t-\tau_{t+1}}$ of an arrangement~$\tau$ of the multiset
+that contains each of $1,\dots,d$ ($d\ge 2$) exactly $\mu$ times. Jiang~\cite[Lemma~3.2]{jiang}
+determines it for the multisets of his theorem ($d,\mu\ge 3$), Fried~\cite[Lemma~2; Lemma~3 in arXiv
+version~4]{fried} for $\mu\ge 2$; \cite[Theorem~2.3]{yuan} gives it for every $\mu\ge 1$, with a
+correction term: for $\mu=1$ and odd~$d$ it is one less than Fried's expression. The case
 $r=2$ of Theorem~\ref{thm:main} agrees with~\cite{jiang} and~\cite{yuan}. For boxes of any dimension, Yuan
 proved the upper bound
 \begin{equation}\label{eq:U}
 M(D)\le U_r(D)=S(D)-k \qquad (r\ge 2),
 \end{equation}
 the sum of the maxima of the $r$ coordinate sums (formula~(6) of~\cite{yuan}, simplified for
-sides $\ge 2$), defined the gap
+sides $\ge 2$; then every multiplicity $N/n_i$ is at least~$2$, so its correction term does not
+occur; it matters only when sides of length~$1$ are admitted~\cite[Remark~2.5]{yuan}), defined the
+gap
 $\kappa_r(D)=U_r(D)-M(D)$, showed $\kappa_r\ge 1$ if $k\ge 2$ or $k=0$, and computed six values in
 dimension three ($N\le 20$; two of the six boxes differ only in the order of the sides). In~\cite[Section~6.1]{yuan} it is noted that these six values are
 consistent with $\kappa_3=2^{k-1}-1$, with the comment that the author could neither prove nor refute
@@ -185,9 +192,9 @@ orthants, and an ordering has to pay at least one unit each of the $2^{k-1}-1$ t
 new pair. The endpoints pay their distance to the centre, at least $k/2$ each. For $k\ge 1$ this
 gives $M(D)\le S(D)-(k+2^{k-1}-1)$. A bound that treats the
 coordinates one at a time sees the term $k$ but not the term $2^{k-1}-1$, which is a connectivity
-obstruction that exists only in the product. Odd sides create no further obstruction, because the
-points of a middle layer are compatible with everything, with two boundary effects: without even
-sides the two endpoints cannot both be the centre, and in a $2\times\mathrm{odd}$ box the middle
+obstruction that exists only in the product. Odd sides create no further obstruction: a point of the
+middle layer of an odd side sits at the centre in that coordinate, which is harmless whatever the
+other point of the step. There are two boundary effects: without even sides the two endpoints cannot both be the centre, and in a $2\times\mathrm{odd}$ box the middle
 layer consists of only two points, one too few to serve both as endpoints and as connector.
 For the box $2\times3\times4$ the argument with the antipodal pairs of orthants is
 in~\cite{lumina}; for three-dimensional boxes the argument of this section is stated in the
@@ -609,10 +616,31 @@ theorem optimal_iff_two_odd (n : Fin 2 -> N) (a b : Fin 2) (hab : a != b) (ha : 
 and the statement holds for every even side $i_0$; in \lean{optimal\_iff\_two\_odd}, $2$ is the
 value of \lean{excess n}. The lemmas \lean{W\_eq\_card\_iff}, \lean{loss2\_eq\_zero\_iff} and
 \lean{loss2\_eq\_two\_iff} translate `central', `loss-free' and `loss~$1$' into the conditions
-on coordinates of Section~\ref{sec:cost}.
+on coordinates of Section~\ref{sec:cost}. Since $w(v)\ge k$ for every vertex (\lean{W\_ge}), with
+equality exactly for the central vertices, (E1) says that both endpoints have the least possible
+weight; the same inequality is the first step of the proof of Proposition~\ref{prop:upper}(b)
+(a remark of J.~Yuan). In \lean{optimal\_iff\_even}, (E2) appears in its first form. The module
+\lean{Consecutive}, added in version~3 at the suggestion of J.~Yuan, proves that there are exactly
+$2^{k-1}$ classes and that the two forms of (E2) are equivalent for every ordering:
+{\footnotesize
+%%LEAN:cons:BEGIN
+\begin{verbatim}
+theorem card_classes_eq (hn : forall i, 2 <= n i) (i0 : Fin r) (hi0 : Even (n i0)) :
+    (univ.image (cls n i0)).card = 2 ^ ((E n).card - 1)
+theorem changes_eq_iff_consecutive (hn : forall i, 2 <= n i) (i0 : Fin r) (hi0 : Even (n i0))
+    (m : N) (p : Fin (m + 1) -> forall i, Fin (n i)) (hp : Function.Bijective p) :
+    (univ.filter fun t : Fin m => cls n i0 (p t.castSucc) != cls n i0 (p t.succ)).card
+        = 2 ^ ((E n).card - 1) - 1 <->
+      forall s t u : Fin (m + 1), s <= t -> t <= u -> cls n i0 (p s) = cls n i0 (p u) ->
+        cls n i0 (p t) = cls n i0 (p s)
+\end{verbatim}
+%%LEAN:cons:END
+}
+\noindent Its theorem \lean{optimal\_iff\_even\_consecutive} is \lean{optimal\_iff\_even} with the
+last condition replaced by the right-hand side of \lean{changes\_eq\_iff\_consecutive}.
 
 No proof uses \lean{sorry}, and the statements named in this section depend only on the axioms
-\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The development (about 3{,}600
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The development (about 3{,}800
 lines) consists of the following modules:
 \begin{itemize}[nosep]
 \item \lean{Upper}: Proposition~\ref{prop:upper}(a),(b);
@@ -623,6 +651,8 @@ lines) consists of the following modules:
       doubled centred coordinates, with the even sides first;
 \item \lean{Main}: transfer from lists to the box, and \lean{exact\_formula};
 \item \lean{Extremal}: Lemma~\ref{lem:cost} (\lean{key\_identity}) and Theorem~\ref{thm:ext};
+\item \lean{Consecutive} (added in version~3): the exact number of classes and the two forms
+      of~(E2);
 \item \lean{Audit.Statements}, \lean{Audit.Lists}: written during the audit of the formal
       statements (Section~\ref{sec:ai}) to connect the definitions with the wording of this note:
       Lemma~\ref{lem:step} for $\lambda$ as defined in Section~\ref{sec:cost} (\lean{lam},
@@ -666,21 +696,39 @@ The Lean files, the programs, their logs and build instructions are in the direc
 \texttt{experiments/001} of the repository \url{https://github.com/andebians/math-experiments}.
 The script \texttt{lean/verify.sh}, added in version~2, fetches the pinned dependencies and the
 prebuilt Mathlib files, scans the sources for \lean{sorry}, \lean{axiom} and other forbidden words,
-builds the development, checks that the ten statements listed in \lean{GridHP.lean} depend exactly
-on the three axioms above, and replays the fourteen modules in the kernel with \lean{leanchecker}. On
-9~December 2026 it was run in an empty directory with an empty Mathlib cache, so that all
-dependencies were downloaded as in a first installation (only the Lean toolchain was already
-installed), and all checks passed; the log, with the starting time of every step, is
-\texttt{logs/verify\_fresh.log}.
+builds the development, checks that the thirteen statements listed in \lean{GridHP.lean} depend
+exactly on the three axioms above, and replays the fifteen modules in the kernel with
+\lean{leanchecker}. For version~3 it was run on 10~December 2026 in an empty directory with an empty
+Mathlib cache, so that all dependencies were downloaded as in a first installation (only the Lean
+toolchain was already installed), and all checks passed; the log, with the starting time of every
+step, is \texttt{logs/verify\_fresh.log}. The run for version~2 (9~December 2026; ten statements,
+fourteen modules) is kept with version~2.
+
+\paragraph{Checks by J.~Yuan.}
+Jiajun Yuan, the author of~\cite{yuan}, checked parts of these results after reading version~2 and
+allowed us to publish his files unchanged (directory \texttt{yuan\_checks}). According to his
+README, independent of the code of this experiment are an ordering of $2\times3\times5$ of length
+$141=S(D)-c(D)$, found by simulated annealing on the length, which differs from the one of the
+construction of Section~\ref{sec:constr}; the numbers of optimal orderings of
+Remark~\ref{rem:indep}, from his enumeration of all orderings; and comparisons of closed forms for
+rectangles with Theorem~\ref{thm:main}. His exact maxima for $44$ boxes with at most $27$ points
+were computed with his programme \texttt{hk.c}, which is adapted from \texttt{code/heldkarp.c}, so
+they are a re-computation with an adaptation of that program, not an independent confirmation; and
+his programs check the lengths of the orderings that \texttt{code/construct\_v2.py} outputs for
+eight further boxes up to $2\times3\times4\times5\times6$. His programs were not run here. \texttt{code/check\_yuan\_data.py} checks the data in his files against the results of this
+note and of the computations above: all maxima equal $S(D)-c(D)$ and the exact values computed
+here, his ordering of $2\times3\times5$ satisfies the conditions of Theorem~\ref{thm:ext}, and the
+reported numbers agree with Remark~\ref{rem:indep}. In his message he describes his checks as a
+consistency check by an interested reader, not as refereeing; the note has not been reviewed by a
+human expert.
 
 \section{Limitations and the role of AI}\label{sec:ai}
 
 \paragraph{Limitations.}
 Theorems~\ref{thm:main} and~\ref{thm:ext} are formalised in the form displayed in
-Section~\ref{sec:lean}, for $r\ge 1$ and all sides $\ge 2$. Not formalised are: the
-reformulation of (E2) in terms of consecutive vertices, and the exact number $2^{k-1}$ of classes
-(the formal proofs use only that there are at least $2^{k-1}$); the geometric descriptions of the
-endpoints after `that is' in Theorem~\ref{thm:ext}(b),(c); the remark that sides of length~$1$
+Section~\ref{sec:lean}, for $r\ge 1$ and all sides $\ge 2$; the second form of (E2) and the
+exact number $2^{k-1}$ of classes have been formalised since version~3. Not formalised are: the
+geometric descriptions of the endpoints after `that is' in Theorem~\ref{thm:ext}(b),(c); the remark that sides of length~$1$
 can be deleted; Corollary~\ref{cor:kappa}, which is arithmetic once $U_r$ is identified; and
 Example~\ref{ex:constr} and Remark~\ref{rem:indep}, which were checked by evaluation and
 enumeration only.
@@ -715,8 +763,9 @@ passages by the first auditor was cut short in the same way. The rewritten accou
 work was then checked against the sources by a fourth instance, whose corrections were adopted.
 The reports and the changes made in response are in the repository. The human operator set the goals, required the formal
 verification, the audits and
-the documentation of limitations, and instructed that the result be published; no human check of
-the mathematics is recorded. Correctness of Theorems~\ref{thm:main} and~\ref{thm:ext} therefore
+the documentation of limitations, and instructed that the result be published; no review of the
+mathematics by a human expert is recorded (the comments of J.~Yuan and his checks described in
+Section~\ref{sec:lean} are not a review). Correctness of Theorems~\ref{thm:main} and~\ref{thm:ext} therefore
 rests on the Lean kernel and on the reader's inspection of the formal statements, not on the
 judgement of the AI system.
 
@@ -726,8 +775,18 @@ passages were checked against the sources by a further instance of the model tha
 written them; its findings and the changes made in response are listed in Section~5 of the audit
 page of the experiment (\texttt{audit.html}).
 
+Version~3 was prepared in the same way, after comments of the author of~\cite{yuan} on version~2.
+It adds the module \lean{Consecutive}, the account of his checks and a more precise description
+of what~\cite{yuan} adds to the work of Jiang and Fried. The changes were reviewed by a further
+instance of the model that had not written them, which then read the corrections and the account
+of his checks a second time; its findings and the changes made in response are listed in Section~6
+of the audit page. The changes made after the second reading were checked by the main session
+only.
+
 \paragraph{Versions.}
-Version~1 (8~December 2026) remains available unchanged at the address given on the first page.
+Versions~1 (8~December 2026) and~2 (9~December 2026) remain available at the addresses given on
+the first page; their files are as published, except the page of version~1, which carries an archive
+notice and two adjusted links, and the line for that page in the checksum file of version~1.
 Version~2 (9~December 2026) changes only the following: the date and the footnote on the first
 page; in Section~1 the description of the problem under its other names and the paragraph on
 earlier results (Jiang's formula for the ladders $2\times n$, the contribution of~\cite{yuan}
@@ -736,10 +795,23 @@ this section the description of the searches, of the sources read and of the wor
 and this paragraph; the acknowledgement; two references, so that the references are numbered
 anew. Statements, proofs and the numbering of theorems, sections and equations are the same as in
 version~1.
+Version~3 (11~December 2026) changes only the following: the date and the footnote on the first
+page; in Section~1 the sentences on the upper bounds of Jiang, Fried and Yuan and on what~\cite{yuan}
+adds to Jiang's theorem and to Fried's lemma, and the remark on the correction term of formula~(6)
+of~\cite{yuan}; in Section~\ref{sec:idea} the sentence on odd sides; in Section~\ref{sec:lean} the
+remark on \lean{W\_ge}, the module \lean{Consecutive} with its statements, the numbers of
+statements and modules checked by the script, its new run, and the paragraph on the checks of
+J.~Yuan; in this section the limitations, the statement on human review in the account of the role
+of AI, the paragraph on version~3 and this paragraph; the acknowledgement. Statements, proofs, the references and the numbering of theorems, sections and
+equations are the same as in version~2.
 
 \paragraph{Acknowledgement.}
-We thank Jiajun Yuan for comments on version~1, in particular for the remark on Jiang's formula for
-the ladders $2\times n$ and for pointing to the maximum scatter travelling salesman problem.
+We thank Jiajun Yuan for comments on versions~1 and~2, in particular for the remark on Jiang's
+formula for the ladders $2\times n$, for pointing to the maximum scatter travelling salesman problem,
+for comments on the correction term of his bound and on the formal statement of
+Theorem~\ref{thm:ext}(a), which led to the module \lean{Consecutive} and to the remark on
+\lean{W\_ge}, and for his checks of the results, among them an optimal ordering of
+$2\times3\times5$ that differs from the one of the construction.
 
 {\footnotesize
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}

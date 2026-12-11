@@ -1,0 +1,98 @@
+Working notes of the instance that made the later check (see ../RECHECK.md), as it wrote them, with two
+GitHub login names removed. File names such as audit/novelty/dl/... and line numbers refer to saved copies
+of third-party sources, which are not redistributed.
+
+NOTES of independent checker (audit/novelty2), started 2026-12-08
+=================================================================
+(appended as work proceeds)
+
+[ITEM 3: Yuan arXiv:2611.19908v1 -- read completely from audit/novelty/yuan_v1.txt]
+- Title/author/date: "The maximum length of a Hamiltonian path in the grid graph P_m x P_n", Jiajun Yuan, arXiv:2611.19908v1 [math.CO] 15 Nov 2026 (yuan_v1.txt l.108-114). OK.
+- r=2 solved: Theorem 1.1 (l.229-245) all m,n>=2. My hand check: the 4 lines equal S-c of note's Thm 1 (both even c=3; both odd c=1; odd/even>=3 c=1; min=2: (n+1)^2-4 for n even c=3 and n odd c=2). OK.
+- [2, Theorem 8] of BGV cited for M(P_n)=floor(n^2/2)-1: l.181-186. OK.
+- Bound (6): l.699-707: U_r(D) = sum_i [mu_i floor(d_i^2/2) - 1[d_i even] - 1[mu_i=1 and d_i odd]]; for sides>=2, r>=2 all mu_i>=2 so U_r = S - k. OK. It is sum of exact coordinatewise maxima A(d_i;mu_i) by Thm 2.3 (l.328-335). OK.
+- kappa_r defined l.712-713; Prop 6.1 (l.715-726): r>=2, mu_i>=2: (a) >=2 even => kappa>=1; (b) all odd => kappa>=1. OK.
+- six values l.751-798: 2x2x2,2x2x3,2x2x4,2x2x5,2x3x3,3x3x2 ; N<=20; last two differ only in order. OK. All six agree with S-c (hand check).
+- "consistent with kappa_3=2^(k-1)-1 ... unable to prove or refute" l.800-804. OK.
+- Section 6.3 three problems l.820-838; "smallest unresolved case is 2x3x4 (N=24)". OK (NB Yuan's own sentence "reduces the question to boxes with exactly one even side" is inconsistent with 2x3x4 having two even sides; the note does not repeat that.)
+- labelling sigma: V->[N], v_t = sigma^{-1}(t) (l.154-156): "labelling is the inverse of an ordering" OK.
+- Yuan's refs (l.848-883): Arkin et al, BGV, Fried, Gutin-Punnen, Itai et al, OEIS. No Jiang, no Okamoto-Zhang-Saenpholphat. => "yuan does not cite jiang" CONFIRMED.
+
+[ITEM 1: OZS 2008 -- audit/novelty/dl/ozs2008/paper.txt]
+- header l.1-35: Futaba Okamoto; Ping Zhang; Varaporn Saenpholphat, "The upper traceable number of a graph", Czechoslovak Mathematical Journal, Vol. 58 (2008), No. 1, 271-287 (dml.cz/dmlcz/128257). Bib entry OK.
+- definition (abstract l.43-47): t+(G) = max d(s) over linear orderings s of V(G), d(s)=sum d(v_i,v_{i+1}) graph distance. => M(G)=t+(G). OK.
+- Prop 2.3 (l.237-239): for n>=2, t+(Q_n) = 2^(n-1)(2n-1) - n + 1 = n2^n - 2^(n-1) - n + 1 = note's r2^r - r - 2^(r-1) + 1. OK (stated for n>=2 only; n=1 trivially also true).
+- Prop 4.3 (l.508-510): for n>=2, t+(P_n) = floor(n^2/2) - 1. OK.
+
+[ITEM 2: Jiang arXiv:1401.6583 -- paper.txt + PDF pp.4-7 viewed]
+- header: "THE RADIO NUMBER OF GRID GRAPHS", Tian-Shun Allan Jiang, NCSSM; arXiv:1401.6583v1 [math.CO] 25 Jan 2014; keywords include "upper traceable number". Bib entry OK.
+- Theorem 3.1 (PDF p.4): for a,b>2: t+(G_{a,b}) = (a^2b+b^2a)/2 - 3 [both even]; (a^2b+b^2a-a)/2 - 1 [a even, b odd]; (a^2b+b^2a-a-b)/2 - 1 [both odd]. (the txt extraction misplaces the "-1" of case 3; PDF shows it outside the fraction).
+  Algebra: S = b*floor(a^2/2)+a*floor(b^2/2): both even S=(a^2b+ab^2)/2, c=3; a even b odd S=(a^2b+ab^2-a)/2, c=1; both odd S=(a^2b+ab^2-a-b)/2, c=1. => equal to S-c. (numeric check to follow)
+- Lemma 3.2 (PDF p.5): max d_x(s) = a^2b/2 - 1 (a even), (a^2-1)b/2 (a odd) = Yuan's A(a;b) for mu>=2. So sum of coordinatewise maxima = S-k = U_2. OK.
+- A proof of Thm 3.1 IS given (Cases A, B, C, pp.6-8), sketchy (constructions described in words, "we may verify"); the note says "states the value" (hedged) while for Yuan it says "proved". Jiang's Section 7 itself says "we also determined the upper traceable number on all grid graphs".
+- Section 7 (txt l.741-742): "We conjecture that on an n-dimensional grid graph, t+(G_{d1,...,dn}) = sum_{i=1}^n max(d_{d_i}(s)) if we can suitably place u_1 and u_n and at least one of d_i is odd."
+  Note's paraphrase in the Introduction is faithful.
+  ISSUE (Section 7 of note): "fails for all others, wherever the endpoints are placed": for the all-odd boxes the proviso "if we can suitably place u_1 and u_n" is exactly what Jiang's own Case C (2D, both odd: "condition (1) cannot be satisfied as there is only 1 vertex in the intersection of the medians") shows to be unsatisfiable; so for k=0 the conjecture is arguably vacuous, not false. For k>=2 with an odd side the endpoint conditions CAN be met (opposite central values on even sides, median on odd sides) and the equality fails -> genuine counterexamples; the smallest, 2x2x3 (M=37<U=38) and 2x2x5, are already in Yuan's table, and Yuan Prop 6.1(a) already gives kappa>=1 for all k>=2. So the negative half is not new with this note; the positive half (k=1, r>=3) is.
+- Fried (mc, v1, v3, v4 texts) : grep "Jiang|radio|traceable|Okamoto" -> no hits in any version; refs of published version: BGV, MJD (MSE 2013), OEIS, Turan thesis; v4 refs: BGV, OEIS; v1 refs: Applegate.., BGV, Dominus, Dvorak-Gregor, Entringer.., Harary, Makhorin, O'Rourke, Wiener, Yeh-Gutman. => "fried does not cite jiang" CONFIRMED (v2 text not at hand; v2 is 4 days after v1 with same title/size).
+
+[ITEM 4: Fried]
+- Published: "On a conjecture of McNeil", Sela Fried, Math. Commun. 31 (2026), 1-10, DOI 10.64785/mc.31.1.1 (fried_mc/paper.txt l.1-6); abstract: "We determine the maximum length of a walk on the grid graph P_m x P_n, up to an additive error of 1." Theorem 1: P_2 x P_n in {r,r+1}; m,n>=3: both even {r,r+1}, both odd {r,r+1}, m odd n even exact. OK.
+- arXiv abs pages: v1 (7 Aug 2022), v2 (11 Aug 2022), v3 (15 Aug 2022) title "The disorder number of a graph"; v4 (28 Nov 2023) "On a conjecture of McNeil". OK.
+- MINOR: the published version ALSO proposes the name: Section 3 "We propose to call M(G) the disorder number of G" (fried_mc l.643). Note says only "the first arXiv versions of [fried] call it the disorder number" -> incomplete, not wrong.
+- Fried v1 Thm 3.2 and published Example 1 attribute hypercube value to Dominus 2013: M(Q_n) = (2^(n-1)-1)(2n-1)+n (same number as OZS Prop 2.3). OZS (2008) is earlier -> note's attribution to OZS with "see also dominus" is right.
+- OEIS A179094 (saved record, rev #51 Nov 21 2026): name "Disorder number of the n X n grid graph."; McNeil Aug 26 2010 "A possible formula: ... n^3-n-1 for odd n>1, n^3-3 for even n?" ; links Fried and Yuan. OK.
+- MSE 315544: MJD, 2013-02-27, "Anti-Gray codes"; OEIS A271771 (Dominus 2016) a(n)=n2^n-2^(n-1)-n+1. OK.
+
+[OWN ARITHMETIC: audit/novelty2/check_formulas.py -- all passed]
+- OZS Prop 4.3 (n=2..199), Prop 2.3 = Dominus formula (r=1..24) = S-c.
+- Jiang Thm 3.1 = S-c for all 3<=a,b<=120 (0 mismatches). (Jiang's formula does NOT extend to 2 x odd: would give S-1, true value S-2; Jiang excludes a,b=2.)
+- Jiang Lemma 3.2 sum = Yuan U_2 = S-k.
+- Yuan Thm 1.1 = S-c for all 2<=m,n<=120; Yuan's six 3D values = S-c; U_r=S-k (r>=2), U_1=S-1.
+- Corollary 2 arithmetic (kappa=c-k; r>=3: kappa=0 iff k=1) OK.
+- Examples in note: M(2x3x4)=104-3=101, M(3x3x3)=108-1=107, M(4x4x4)=384-6=378 OK.
+
+[ITEM 5: LuminaBench solves/manhattan-box-24 -- all files read]
+- paper.tex: title "The longest Manhattan path through the $2\times3\times4$ box", author Luke Michael Ayre, date 1 December 2026; README "Proof . Verified 2026-12-01"; meta.json verified_date 2026-12-01; driver gpt-6.2-astra, referee gemini-4-neon-high.
+- Lean theorem `result`: (exists p bijective, boxLength p = 101) and (forall p bijective, boxLength p <= 101), p : Fin 24 -> Fin 2 x Fin 3 x Fin 4. verification.txt: "Lean kernel: exit 0", axioms propext, Classical.choice, Quot.sound. (I did not compile it.)
+- Argument: paper.tex "If length 102 were attained, every step would cross both the cut between the two x-levels and the central cut between the two pairs of z-levels. The exclusive-or of the two side indicators would stay constant along the entire path. Each of its two values occurs at twelve vertices." Lean: wt = twice Manhattan distance to centre; side = xor(x=0, z<2); penalty 1 for change of side; localEdge: 2*edge+2*penalty <= wt u + wt v; endpoint: 2 <= wt v; total = 104. => exactly the note's Section-2 argument for k=2 (XOR class = pair of antipodal quadrants). "antipodal pairs of orthants" is the note's wording, not lumina's, but the content matches.
+- Ordering checked by own arithmetic: permutation, tex list == Lean path, length 101, 1 class change, endpoints central.
+- paper.tex last line: "Determining the deficit for all higher-dimensional boxes remains open."
+
+[ITEM 6: armchair entry 28 -- both programs read completely (as text), plus verdicts/stdout/report/README]
+(a) Upper-bound argument in comments: YES.
+  script 1 (k28_script.md) comment before tight_path: "Let R(v) be twice the L1 distance to the box center, and let e(u,v) = R(u) + R(v) - 2*dist(u,v) >= 0. Every path has 2*length = 2*sum(R) - R(first) - R(last) - sum(e). Summing on each axis gives sum(R) = sum((N//s)*(s*s//2) for s in d). On the even axes, group sign strings into complementary pairs. All 2**(k-1) classes occur. An edge changing class agrees in sign on at least one even axis, contributing at least 2 to e. Each endpoint has R >= k. Thus target(d) is an upper bound, and attaining it requires central endpoints and an edge-loss budget of exactly 2*(2**(k-1)-1)."
+  target(d) = S - k - (2^(k-1)-1) = S - c (script 1 only handles abc even, i.e. k>=1).
+  script 2 comment in upper(): "Sum_v 2R(v) is U+k. Distinct endpoints cost at least k in total, or at least 1 if the center is a single vertex. Moving between different even-sign classes modulo negation fails to cross at least one even midpoint and costs at least one more unit. Every class occurs."; upper(d,classes) = U - [all odd] - (classes-1) = S - c for every 3D box (incl. k=0).
+  => this is the complete upper-bound argument of the note's Sect. 2/4 (cost identity, endpoints, classes), incl. the all-odd case. Nothing in it is specific to dimension 3 except the code around it.
+(b) Construction: YES. docstring: "A seed box has side 2 on each even axis and 3 on each odd axis: one vertex per sign vector. Search for a tight seed path, then inflate its sign cells to arbitrary sizes." search_seed = DFS with loss budget classes-1, central endpoints (all-odd: reflected pairs then the centre); insertion_sites + lift = inflation.
+  Recorded output (k28_round2_stdout.txt / verdict): "all boxes with exactly 1 even sides, up to axis permutation, by a tight sign-cell lift (2M minus twice the predicted M = 0); ... 2 even sides ... = 0; ... 3 even sides ... = 0; all boxes with exactly 0 even sides ... (2M minus twice the predicted M = -3)"; status "counterexample", witness 3x3x3, U3=108, M=107, note "The literal all-odd formula predicts gap -1/2, but the verified gap is 1."
+  Translation: proposed_twice_M = 2U - (2^k - 2). k>=1: 2M = 2U - 2^k + 2 -> M = U - (2^(k-1)-1) = S - c. k=0: 2M - (2U+1) = -3 -> M = U - 1 = S - 1 = S - c. So output asserts M = S - c for every 3D box, incl. all-odd. CONFIRMED. (The program also `require`s lifted_score == upper(d) = S - c.)
+  Script 1 verdict: "none_found", "290 boxes: all integer 2<=a<=b<=c with abc even and (abc,a,b,c)<=(256, 4, 8, 8)", note "Every checked box attained the proved upper bound."
+(c) Completeness (reading only):
+  - polynomial-identity step: lifted_score(q) (mass = sum over cells of prod(h) * sum(h+odd)) and upper(2q+p) are polynomials of degree <=2 in each q_i; 3 nodes {1,2,3} per variable determine them (tensor interpolation) -> identity for ALL q>=1, i.e. all sides >=2 of the given parities; axis order by symmetry. VALID, but it proves only "closed-form score == upper bound"; that the closed form is the true length of the inflated ordering rests on the comment "All inserted edges are lossless, and the endpoints and costly edges stay anchored", which the program checks directly only for q=(1,1,1) and q=(2,3,4) per parity class (direct_check).
+  - my reading of lift()/insertion_sites(): the claim is TRUE for all sizes: cells partition the box; anchor of each cell emitted once at its index; all non-anchor vertices of s and -s emitted once at the single site of the pair {s,-s} (reflection maps cell s onto cell -s, anchor to anchor); inserted steps are s<->-s (lossless) or use the lossless seed edge s->t (any vertex of cell s to any vertex of cell t is lossless when sign vectors share no nonzero sign); site "after" impossible at a costly edge's tail, "before" impossible at its head, so costly edges join anchors with the seed's constant loss; index 0 cannot be "before", last index cannot be "after", so endpoints are anchors (central; all-odd: neighbour of centre and centre). Hence permutation + length S-c for every 3D box, GIVEN a seed with the required properties (found at run time; `require`d; the seeds for k=1,2,3 are NOT recorded in the output, only the 27-point 3x3x3 ordering is).
+  - So: the source contains, in code and comments, every ingredient of a correct proof for r=3 (complete upper-bound argument; a seed-and-inflate construction that is correct on inspection), but no written proof, no recorded seeds for k=1,2,3, the key structural claims only asserted in comments and spot-checked, never run/checked by a human as far as the repo says.
+(d) Repo's own status: report.md l.3: "A claim counts only if an independent checker (a separate GPT-6.2 Astra call) confirms it; even then it is a lead for human review, not a result." sweeps_README: "`counterexample` means the search reported a witness, and `none_found` applies only to the range searched"; leads.md: "Nothing here is a published result." Entry 28 is not among the leads / triage / red-team / paper-check lists in the saved files; report.md row 28 = "none_found | 290 boxes ...". Note's sentence CONFIRMED.
+(e) Commits (gh api, saved in gh_armchair_commits.txt, gh_armchair_tree28.txt):
+  3aa67c94e508d2eca29b0160b52823bc4dcb2ab3  2026-12-01T04:17:38Z  "Move the AI rediscovery experiment and the arXiv sweeps here" -> kill/28/{related.md,script.md,script.py,verdict.json}, round2/{script.md,script.py}
+  24f479710a9c1dbe8efbc6c4504b99bead759224  2026-12-01T11:25:15Z  "arXiv sweeps: verdicts for all 300 conjectures, ..." -> adds round2/{stdout.txt,verdict.json}
+  git blob hashes of the six saved local copies equal those on GitHub (authentic copies).
+  LuminaBench: 940c54db9b4a2618f02073466224df326cd640c5  2026-12-01T12:17:40Z "Add verified solve manhattan-box-24" (gh_lumina_commits.txt).
+  => armchair program 1 + its verdict (290 boxes incl. 2x3x4, "Every checked box attained the proved upper bound") were public 8 h BEFORE the LuminaBench commit. leads.md: "State on November 30, 2026, 6:30 PM, for the first 50 conjectures" (entry 28 is one of them).
+  => note Sect. 7 "M(2x3x4)=101, as first shown in [lumina]" : "first" NOT SUPPORTED.
+(own checks) check_inflation_idea.py: my own re-implementation of seed+inflation (from my reading of the method): seeds exist for all 8 parity patterns; inflated orderings are permutations of length S-c for all 512 boxes with sides 2..9. Recorded 3x3x3 witness: permutation, length 107, ends (1,2,2) and centre (2,2,2).
+  own enumeration: 290 boxes with 2<=a<=b<=c, abc<=256, abc even, last (256,4,8,8), includes 2x3x4 -> matches the recorded "290 boxes".
+
+[ITEM 7: searches]
+- gh search code "2611.19908": only LuminaBench/solved-conjectures and incrediblecrab/armchair-mathematics (+2 numeric coincidences). gh search repos (4 queries): nothing.
+- arXiv abs 2611.19908 fetched 8 Dec 2026 ~18:3x: only v1 (15 Nov 2026 09:46:58 UTC); v2 -> 404.
+- 5 web searches (upper traceable number grids; 2611.19908; radio k-labeling multidimensional grid; disorder number 3D/Lean; max TSP Manhattan d-dim grid box): no determination of M(D) for r>=3 (non-hypercube) other than the two repositories; no r>=4 result.
+- Candidates for additional citation found in the SAVED material:
+  (i) Kchikech-Khennoufa-Togni, Radio k-labelings for Cartesian products of graphs, Discuss. Math. Graph Theory 28 (2008) 165-178 (dl/kkt2008): Lemma 2: t+(H_n) = 2^(n-1)(2n-1)-(n-1) for n>=2 (same hypercube value as OZS Prop 2.3, same year; an extended abstract with the same title is ENDM 22 (2005) 347-352, content not at hand); Lemma 3: h+(M_{2p,2p}) <= 8p^3 hence t+ <= 8p^3-1; Theorem 1 (from their ref [6]): radio k-chromatic number = (n-1)(k+1) - t+(G) for k >= 2 diam - 2.
+  (ii) lefttosolve2/open-math-agents: statements/oeis-a354529.lean (commit d0acbcaa98, 2026-11-28T21:28:53-05:00) and proofs/oeis-a354529.lean (date not obtained: GitHub 429/500/502 on 4 attempts; saved copy exists since 8 Dec 08:33): Lean proof that the disorder number of P_3 x P_n equals OEIS A354529 for all n>=1 (= S-c for 3 x n), by the same centre-distance method; proofs/oeis-a358035.lean (commit cbed1655e5, 2026-11-29T04:44:09-05:00): Aztec diamond. r=2 / non-box only; no conflict with r>=4 claim, but earlier machine-checked special cases of Theorem 1 not mentioned in the note.
+  (iii) Chao-Liang, Europ. J. Combin. 13 (1992) 325-334 (only metadata saved): classical r=1 source (max total variation on a line); relevant to "well known" and to Theorem 3 for r=1.
+
+[ITEM 8: bibliography vs saved records] all entries agree (Crossref: lean4 pp.625-635 2021; mathlib CPP 2020 pp.367-381; BFJTWW J.ACM 50 (2003) 641-664; Fried Math. Commun. 31 (2026) 1-10; DataCite BGV LIPIcs 191 no.11, 11:1-11:15; DML OZS 58 (2008) 271-287; arXiv Jiang v1 25 Jan 2014 (single version); arXiv Yuan v1). Not verifiable from saved records: Fekete end page 345 (text starts p.337, last page marker seen 344 + references page), LNCS volume number 12699.
+
+[NOTE CHANGED DURING AUDIT] paper/gridhp.tex mtime 18:21 when first read -> 18:31:45 (713 lines). Changes seen: (1) "the OEIS and Fried call it the disorder number"; (2) Jiang "gives the value, with a proof"; (3) Section 7 Jiang sentence rewritten (holds for exactly one even side; fails for >=2 even sides "which follows already from kappa_r>=1 [yuan, Prop 6.1]"; all-odd: proviso presumably not met). A file audit/novelty/REPORT.md (18:26) appeared during my work; I did not create or read it.
+Chronology: lean/full/GridHP/*.lean mtimes 07:10-07:51 on 8 Dec, final build log 07:53; lumina/armchair files downloaded 08:06-08:09; Audit/*.lean 08:50. Consistent with "found after proofs complete" (timestamps only).

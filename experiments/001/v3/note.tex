@@ -1,0 +1,853 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.05cm]{geometry}
+\usepackage[compact]{titlesec}
+\emergencystretch=2em
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\wa}{\approx}
+\newcommand{\opp}{\perp}
+\newcommand{\rev}[1]{\overline{#1}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{The Maximum Manhattan Length of Hamiltonian Paths\\ in Multidimensional Grids}
+\author{Math Experiments, Experiment 001\thanks{%
+  Version~3. Permanent address of this version:
+  \url{https://math-experiments.bernhard.im/experiments/001/v3/}; version~2 (9~December 2026):
+  \url{https://math-experiments.bernhard.im/experiments/001/v2/}; version~1 (8~December 2026):
+  \url{https://math-experiments.bernhard.im/experiments/001/v1/}; latest version:
+  \url{https://math-experiments.bernhard.im/experiments/001/}. Version~1 was generated primarily by
+  Claude Fable~5.2 (Anthropic) under human direction, versions~2 and~3 were prepared by Claude
+  Opus~5.5; not independently reviewed by a human expert. See Section~\ref{sec:ai}.}}
+\date{Version 3, 11 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the box $D=[n_1]\times\dots\times[n_r]$ with the Manhattan metric, let $M(D)$ be the largest
+total length of a path that visits every point of $D$ exactly once (the upper traceable number of
+the grid graph). We prove
+$M(D)=S(D)-c(D)$, where $S(D)=\sum_i (N/n_i)\floor{n_i^2/2}$, $N=\abs{D}$, and, with $k$ the number
+of even sides, $c(D)=1$ if $k=0$ and $c(D)=k+2^{k-1}-1$ if $k\ge 1$, except that $c(D)=2$ for the
+boxes $2\times n$ with $n$ odd. For $r\le 2$ and for hypercubes this is known. For $r\ge 3$ the
+determination of $M(D)$ was posed as an open problem by J.~Yuan in November 2026. For $r=3$ the
+formula, the argument for the upper bound and a construction found by computer search are
+contained in the source and the recorded output of programs published by an automated search
+project one week before this note, and the box
+$2\times3\times4$ was settled with a formal proof by another such project; we learned of both
+after our proofs were complete. This note gives a complete proof in every dimension, explicit
+optimal orderings for every box, and a characterisation of all optimal orderings. The formula and
+the characterisation are formalised in Lean~4 with Mathlib; the explicit orderings are the
+witnesses used in the formal proof.
+\end{abstract}
+
+\section{Introduction}
+
+Throughout, $r\ge 1$ and $n_1,\dots,n_r\ge 2$ are integers, $[n]=\{1,\dots,n\}$,
+$D=[n_1]\times\dots\times[n_r]$, $N=\abs{D}=n_1\cdots n_r$, and
+$d(u,v)=\sum_{i}\abs{u_i-v_i}$ is the Manhattan distance on $D$, that is, the graph distance of the
+grid graph $P_{n_1}\mathbin{\square}\cdots\mathbin{\square}P_{n_r}$. An \emph{ordering} of $D$ is a
+sequence $\pi=(v_1,\dots,v_N)$ in which every point of $D$ occurs exactly once. Its \emph{length} is
+$\ell(\pi)=\sum_{t=1}^{N-1}d(v_t,v_{t+1})$, and
+\[ M(D)=\max_{\pi}\ell(\pi). \]
+So $M(D)$ is the maximum weight of a Hamiltonian path in the complete graph on $D$ with edge
+weights $d$, that is, the optimal value of the path version of the maximum travelling salesman
+problem for the point set $D$ in the $\ell_1$ metric (for the tour version under $\ell_1$ and other
+polyhedral norms see~\cite{fekete,bfjtww}). This is the quantity
+studied by Yuan~\cite{yuan} under the name ``maximum length of a
+Hamiltonian path in the grid graph''. It is the \emph{upper traceable number} $t^+$ of the grid
+graph in the sense of Okamoto, Zhang and Saenpholphat~\cite{ozs}; the OEIS~\cite{oeis} and
+Fried~\cite{fried} call it the disorder number. The maximum scatter travelling salesman
+problem~\cite{acmsy} maximises another objective over the same orderings, the length of the
+shortest step; for tours of two-dimensional grids with Euclidean distances see~\cite{hkr}.
+A side of length $1$ can be deleted without changing $M(D)$, so the assumption $n_i\ge 2$ is no
+restriction as long as $N\ge 2$; all formulas below refer to the box without such sides.
+
+\begin{theorem}\label{thm:main}
+Let $k$ be the number of even sides of $D$ and $S(D)=\sum_{i=1}^{r}\frac{N}{n_i}\floor{n_i^2/2}$.
+Then
+\[ M(D)=S(D)-c(D),\qquad
+c(D)=\begin{cases}
+1 & \text{if } k=0,\\
+2 & \text{if } r=2 \text{ and } \{n_1,n_2\}=\{2,n\} \text{ with } n \text{ odd},\\
+k+2^{k-1}-1 & \text{otherwise.}
+\end{cases}\]
+\end{theorem}
+
+We call the boxes of the second line \emph{$2\times\mathrm{odd}$}. For example
+$M(2\times3\times4)=104-3=101$, $M(3\times3\times3)=108-1=107$ and $M(4\times4\times4)=384-6=378$.
+
+\paragraph{Earlier results.}
+For $r=1$ the theorem reads $M=\floor{n^2/2}-1$, which is well known
+(\cite[Proposition~4.3]{ozs}; \cite{yuan} cites \cite[Theorem~8]{bgv}). For the hypercube
+($n_i=2$) it reads $M=r2^r-r-2^{r-1}+1$, which is \cite[Proposition~2.3]{ozs} and \cite[Lemma~2]{kkt}; see
+also~\cite{dominus}. For squares the value was conjectured by McNeil~\cite{oeis}.
+Jiang~\cite[Theorem~3.1]{jiang}, in a preprint on radio labellings that \cite{fried}
+and~\cite{yuan} do not cite, gives the value, with a proof, for all rectangles with both sides
+greater than~$2$. For one even and one odd side his construction needs at least four vertices in
+the middle row, which, as he notes, is why ladders $2\times n$ are a special case. Read for
+$2\times n$, his formula gives the correct value $n^2+2n-3$ if $n$ is even, and
+$n^2+2n-2=M(2\times n)+1$ if $n$ is odd. So the boxes $2\times\mathrm{odd}$, the exceptional case of
+Theorem~\ref{thm:main}, are exactly the rectangles for which Jiang's formula, read beyond its
+hypotheses, does not give~$M$.\footnote{Pointed out by J.~Yuan in comments on version~1 of this
+note. For instance, the formula gives $13$ for $2\times3$ and $33$ for $2\times5$, where $M$ is
+$12$ and~$32$. The comparison of the closed forms is in \texttt{code/check\_r2\_formulas.py}.}
+Fried~\cite{fried} determined $M$ for rectangles up to an additive error of~$1$, and
+Yuan~\cite{yuan} proved the exact value for all rectangles. Compared with Jiang's theorem this adds
+a proof for the ladders $2\times n$; by the preceding remark, the value differs from Jiang's formula
+only for $2\times\mathrm{odd}$, the case $c(D)=2$. The upper bounds of Jiang, Fried and Yuan all use
+the largest total variation $\sum_t\abs{\tau_t-\tau_{t+1}}$ of an arrangement~$\tau$ of the multiset
+that contains each of $1,\dots,d$ ($d\ge 2$) exactly $\mu$ times. Jiang~\cite[Lemma~3.2]{jiang}
+determines it for the multisets of his theorem ($d,\mu\ge 3$), Fried~\cite[Lemma~2; Lemma~3 in arXiv
+version~4]{fried} for $\mu\ge 2$; \cite[Theorem~2.3]{yuan} gives it for every $\mu\ge 1$, with a
+correction term: for $\mu=1$ and odd~$d$ it is one less than Fried's expression. The case
+$r=2$ of Theorem~\ref{thm:main} agrees with~\cite{jiang} and~\cite{yuan}. For boxes of any dimension, Yuan
+proved the upper bound
+\begin{equation}\label{eq:U}
+M(D)\le U_r(D)=S(D)-k \qquad (r\ge 2),
+\end{equation}
+the sum of the maxima of the $r$ coordinate sums (formula~(6) of~\cite{yuan}, simplified for
+sides $\ge 2$; then every multiplicity $N/n_i$ is at least~$2$, so its correction term does not
+occur; it matters only when sides of length~$1$ are admitted~\cite[Remark~2.5]{yuan}), defined the
+gap
+$\kappa_r(D)=U_r(D)-M(D)$, showed $\kappa_r\ge 1$ if $k\ge 2$ or $k=0$, and computed six values in
+dimension three ($N\le 20$; two of the six boxes differ only in the order of the sides). In~\cite[Section~6.1]{yuan} it is noted that these six values are
+consistent with $\kappa_3=2^{k-1}-1$, with the comment that the author could neither prove nor refute
+this. The determination of $\kappa_r(D)$ for $r\ge 3$ is the first of three open problems
+in~\cite[Section~6.3]{yuan}. Jiang~\cite[Section~7]{jiang} had conjectured that the bound
+\eqref{eq:U} is attained in every dimension if at least one side is odd and the two endpoints can
+be placed suitably.
+
+\paragraph{Two recent sources for $r=3$.}
+Two public repositories of machine-generated mathematics, both dated 1~December 2026, treat Yuan's
+problem. The first~\cite{lumina} contains a Lean proof that $M(2\times3\times4)=101$. The
+second~\cite{armchair} contains, among other things, a collection of automated searches for
+counterexamples to conjectures in recent preprints; its entry for~\cite{yuan} consists of two
+programs. Their comments give the argument of Section~\ref{sec:idea} for the upper bound in full;
+it is stated for three-dimensional boxes and does not depend on the dimension. The first program
+reports that the bound is attained for the $290$ boxes of even volume at most $256$ (sides
+sorted). The second constructs such orderings for all side lengths: it searches for an optimal
+ordering of the box with sides $2$ and~$3$ that has the same parities, and inflates it; that the
+inflated orderings have the required length is asserted in a comment and checked by the program
+for two boxes of each parity type. Its recorded output asserts, in our notation,
+$M(D)=S(D)-c(D)$ for every three-dimensional box, including the boxes without even sides. The
+repository describes the outcomes of these searches as leads for human review, not as results,
+and no proof is written out. So for $r=3$ the statement of Theorem~\ref{thm:main} is not new,
+and neither is the substance of a proof. We found both sources in the literature check made before
+publication, after the proofs and the formalisation presented below were complete.
+
+Since $\kappa_r(D)=c(D)-k$, Theorem~\ref{thm:main} gives:
+
+\begin{corollary}\label{cor:kappa}
+For $r\ge 2$: $\kappa_r(D)=2^{k-1}-1$ if $k\ge 1$ and $D$ is not $2\times\mathrm{odd}$, and
+$\kappa_r(D)=1$ if $k=0$ or $D$ is $2\times\mathrm{odd}$. In particular, for $r\ge 3$ the bound
+\eqref{eq:U} is attained if and only if exactly one side is even.
+\end{corollary}
+
+\paragraph{What is new.}
+For $r\le 2$, for hypercubes and, in the form just described, for $r=3$, the formula of
+Theorem~\ref{thm:main} was known. To our knowledge the following are new: the formula for
+$r\ge 4$ (other than for hypercubes), where the upper bound is obtained by the argument just mentioned
+and the orderings that attain it are new; a complete written proof for $r\ge 3$, with explicit optimal
+orderings in every dimension that do not depend on a computer search; the description of all
+optimal orderings (Theorem~\ref{thm:ext}), which addresses the second open problem
+of~\cite{yuan} (for paths the optimal orderings are well known, and the comments
+in~\cite{armchair} note that an optimal ordering must have central endpoints and a prescribed
+total loss); and machine-checked proofs of Theorems~\ref{thm:main} and~\ref{thm:ext} for all
+boxes (Section~\ref{sec:lean}; formal proofs of special cases are in~\cite{lumina} for
+$2\times3\times4$ and, for the grids $3\times n$, in the GitHub repository
+\texttt{lefttosolve2/open-math-agents}). The method is the standard device for maximum travelling salesman
+problems in the $\ell_1$ metric of measuring distances from a central point, as
+in~\cite{fekete,bfjtww}; we make no claim of methodological novelty. Section~\ref{sec:yuan} relates
+the results to the three open problems of~\cite{yuan}.
+
+\section{The idea}\label{sec:idea}
+
+Measure every step against the centre of the box. For real numbers $a,b$ we have
+$\abs{a-b}=\abs{a}+\abs{b}$ if $ab\le 0$ and $\abs{a-b}=\abs{a}+\abs{b}-2\min(\abs{a},\abs{b})$ if
+$ab>0$. Hence a step $u\to v$ is at most as long as the sum of the distances of $u$ and $v$ to the
+centre, with equality exactly if $u$ and $v$ lie on opposite sides of the centre \emph{in every
+coordinate}; a coordinate that sits exactly at the centre is harmless. Summing over a path, its
+length is $S(D)$ minus the centre distances of its two endpoints minus the losses of its steps.
+
+On an even side no point sits at the centre, so a loss-free step must reverse the sign of every even
+coordinate: with respect to the $k$ even coordinates it leads from an orthant to the antipodal
+orthant. The loss-free steps therefore fall into $2^{k-1}$ groups, one for each antipodal pair of
+orthants, and an ordering has to pay at least one unit each of the $2^{k-1}-1$ times it moves to a
+new pair. The endpoints pay their distance to the centre, at least $k/2$ each. For $k\ge 1$ this
+gives $M(D)\le S(D)-(k+2^{k-1}-1)$. A bound that treats the
+coordinates one at a time sees the term $k$ but not the term $2^{k-1}-1$, which is a connectivity
+obstruction that exists only in the product. Odd sides create no further obstruction: a point of the
+middle layer of an odd side sits at the centre in that coordinate, which is harmless whatever the
+other point of the step. There are two boundary effects: without even sides the two endpoints cannot both be the centre, and in a $2\times\mathrm{odd}$ box the middle
+layer consists of only two points, one too few to serve both as endpoints and as connector.
+For the box $2\times3\times4$ the argument with the antipodal pairs of orthants is
+in~\cite{lumina}; for three-dimensional boxes the argument of this section is stated in the
+program comments of~\cite{armchair}.
+
+\section{Notation and the cost identity}\label{sec:cost}
+
+For $v\in D$ let $x_i(v)=2v_i-n_i-1$ be the \emph{doubled centred coordinates} and
+$w(v)=\sum_i\abs{x_i(v)}$ the \emph{weight} of $v$. On an even side $x_i$ runs through the odd
+integers $\pm1,\pm3,\dots,\pm(n_i-1)$, on an odd side through the even integers
+$0,\pm2,\dots,\pm(n_i-1)$. Hence $w(v)\equiv k \pmod 2$ and $w(v)\ge k$. A vertex with $w(v)=k$ is
+called \emph{central}: $\abs{x_i(v)}=1$ on the even sides and $x_i(v)=0$ on the odd sides.
+
+For $u,v\in D$ a coordinate $i$ is a \emph{clash} if $x_i(u)x_i(v)>0$. The \emph{loss} of the pair is
+\[ \lambda(u,v)=\sum_{i\text{ clash}}\min\bigl(\abs{x_i(u)},\abs{x_i(v)}\bigr). \]
+
+\begin{lemma}\label{lem:step}
+$d(u,v)=\tfrac12\bigl(w(u)+w(v)\bigr)-\lambda(u,v)$. A clash on an even side contributes an odd
+integer $\ge 1$ to $\lambda(u,v)$, a clash on an odd side an even integer $\ge 2$. In particular
+$\lambda(u,v)=0$ if and only if there is no clash, and $\lambda(u,v)=1$ if and only if there is
+exactly one clash $i$, the side $i$ is even, and $\min(\abs{x_i(u)},\abs{x_i(v)})=1$.
+\end{lemma}
+
+\begin{proof}
+$2d(u,v)=\sum_i\abs{x_i(u)-x_i(v)}$; apply the two identities of Section~\ref{sec:idea} in each
+coordinate.
+\end{proof}
+
+\begin{lemma}[Cost identity]\label{lem:cost}
+For every ordering $\pi=(v_1,\dots,v_N)$ of $D$,
+\[ \ell(\pi)=S(D)-\cost(\pi),\qquad
+\cost(\pi)=\tfrac12\bigl(w(v_1)+w(v_N)\bigr)+\sum_{t=1}^{N-1}\lambda(v_t,v_{t+1}). \]
+\end{lemma}
+
+\begin{proof}
+Sum Lemma~\ref{lem:step} over the steps; every vertex except $v_1,v_N$ is counted twice, so
+$\ell(\pi)=\sum_{v\in D}w(v)-\frac12(w(v_1)+w(v_N))-\sum_t\lambda(v_t,v_{t+1})$. Finally
+$\sum_{x=1}^{n}\abs{2x-n-1}=\floor{n^2/2}$, hence $\sum_{v\in D}w(v)=S(D)$.
+\end{proof}
+
+Thus Theorem~\ref{thm:main} says that the minimum of $\cost(\pi)$ is $c(D)$. Note that
+$\cost(\pi)$ is an integer. We call a step with $\lambda=0$ \emph{loss-free}.
+
+\section{The upper bound}\label{sec:upper}
+
+Let $\sigma(v)\in\{+,-\}^k$ be the vector of signs of $v$ on the even sides. The \emph{class} of $v$
+is the unordered pair $\{\sigma(v),-\sigma(v)\}$; there are $2^{k-1}$ classes if $k\ge 1$, and each
+of them contains vertices.
+
+\begin{proposition}\label{prop:upper}
+Let $\pi=(v_1,\dots,v_N)$ be an ordering of $D$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item If $k=0$, then $\cost(\pi)\ge 1$.
+\item If $k\ge 1$, then $\cost(\pi)\ge k+2^{k-1}-1$.
+\item If $D$ is $2\times\mathrm{odd}$, then $\cost(\pi)\ge 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) All weights are even and only the centre has weight $0$; since $v_1\ne v_N$,
+$\frac12(w(v_1)+w(v_N))\ge 1$.
+
+(b) First, $\frac12(w(v_1)+w(v_N))\ge k$. Secondly, if $u$ and $v$ belong to different classes,
+then $\sigma(v)\ne-\sigma(u)$, so some even side is a clash and $\lambda(u,v)\ge 1$ by
+Lemma~\ref{lem:step}. The ordering meets all $2^{k-1}$ classes, so at least $2^{k-1}-1$ of its steps
+join different classes.
+
+(c) Let the first side be the one of length $2$ and $n_2=n\ge 3$ odd. By (b), $\cost(\pi)\ge 1$.
+Suppose $\cost(\pi)=1$. Then $w(v_1)=w(v_N)=1$ and all steps are loss-free. The only vertices of
+weight $1$ are the two vertices with $x_2=0$, so these are the endpoints and $x_2(v_t)\ne 0$ for
+$1<t<N$. For two consecutive interior vertices $u,v$ we get $x_1(u)x_1(v)<0$ and $x_2(u)x_2(v)<0$,
+so the product $x_1x_2$ has the same sign at $u$ and at $v$. Hence $x_1x_2$ has constant sign on
+the interior vertices. But the vertices with $(x_1,x_2)=(1,2)$ and $(-1,2)$ are both interior, a
+contradiction. As $\cost(\pi)$ is an integer, $\cost(\pi)\ge 2$.
+\end{proof}
+
+\section{Optimal orderings}\label{sec:constr}
+
+It remains to construct orderings of cost $c(D)$. We permute the sides so that $n_1,\dots,n_k$ are
+even and $n_{k+1},\dots,n_r$ are odd, put $q=r-k$, and identify a vertex with its vector of doubled
+centred coordinates. So $D=C(n_1)\times\dots\times C(n_r)$ with
+$C(n)=\{-(n-1),-(n-3),\dots,n-1\}$, and $B=C(n_{k+1})\times\dots\times C(n_r)$ is the \emph{odd
+box}, with centre $0$. Let $P(n)=(n-1,n-3,\dots)$ be the decreasing sequence of the positive
+elements of $C(n)$; its last term is $1$ if $n$ is even and $2$ if $n$ is odd.
+
+Two integer vectors $u,v$ of the same length are \emph{opposite}, $u\opp v$, if $u_iv_i\le 0$ for
+all $i$, and they \emph{weakly agree}, $u\wa v$, if $u_iv_i\ge 0$ for all $i$. So $u\opp v$ means
+$\lambda(u,v)=0$, and
+\begin{equation}\label{eq:rules}
+u\opp -v \iff u\wa v,\qquad u\opp -u,\qquad 0\opp v,\qquad 0\wa v .
+\end{equation}
+A sequence is a \emph{$\wa$-chain} (\emph{$\opp$-chain}) if consecutive terms weakly agree (are
+opposite); sequences with at most one term are chains. Note that $\wa$ is not transitive. By Lemma~\ref{lem:cost}, an ordering $(v_1,\dots,v_N)$ of $D$ that is an $\opp$-chain
+has cost $\frac12(w(v_1)+w(v_N))$. For a sequence $Z=(z^1,\dots,z^s)$ let $-Z=(-z^1,\dots,-z^s)$,
+let $\rev{Z}$ be the reversed sequence, and
+\[ Z^{\pm}=(z^1,-z^1,z^2,-z^2,\dots,z^s,-z^s),\qquad Z^{\mp}=(-Z)^{\pm}=(-z^1,z^1,\dots,-z^s,z^s). \]
+By \eqref{eq:rules},
+\begin{equation}\label{eq:pairs}
+\text{if $Z$ is a $\wa$-chain, then $Z^{\pm}$ and $Z^{\mp}$ are $\opp$-chains.}
+\end{equation}
+
+\begin{lemma}[Representatives]\label{lem:reps}
+Let $B=C(m_1)\times\dots\times C(m_q)$ with all $m_j$ odd, $q\ge 0$. There are $\wa$-chains $R(B)$
+and $R^*(B)$ without repeated terms, each consisting of exactly one vector from every pair
+$\{v,-v\}$, $v\in B\setminus\{0\}$, such that for $q\ge 1$ the last term of $R(B)$ is
+$(0,\dots,0,2)$, and for $q\ge 2$ the last term of $R^*(B)$ weakly agrees with the negative of the
+first term of $R^*(B)$.
+\end{lemma}
+
+\begin{proof}
+For $q=0$ both are empty. Let $B=C(m)\times B'$ and $R'=R(B')=(\rho^1,\dots,\rho^p)$. For a
+sequence $Z$ in $B'$ let $\Phi(Z)$ be obtained by replacing each term $z$ by the block
+$(m-1,z),(m-3,z),\dots,(2,z)$. Put
+\begin{align*}
+R(B)&=\Phi\bigl(-R',\,0,\,\rev{R'}\bigr),\ (0,\rho^1),\dots,(0,\rho^p),\\
+R^*(B)&=\Phi\bigl(-R',\,0,\,R'\bigr),\ (0,\rho^p),\dots,(0,\rho^1).
+\end{align*}
+The sequences $-R',0,\rev{R'}$ and $-R',0,R'$ are $\wa$-chains (by induction and
+\eqref{eq:rules}) through all of $B'$, so their images under $\Phi$ are $\wa$-chains through all
+vectors of $B$ with positive first coordinate. If $p\ge 1$, the last term of
+$\Phi(-R',0,\rev{R'})$ is $(2,\rho^1)$, which weakly agrees with $(0,\rho^1)$, and the last term
+of $\Phi(-R',0,R')$ is $(2,\rho^p)$, which weakly agrees with $(0,\rho^p)$. Hence $R(B)$ and $R^*(B)$ are $\wa$-chains.
+Their terms are the vectors of $B$ whose first non-zero coordinate is positive (by induction the
+$\rho^j$ have this property), each once; this is one vector from each pair $\{v,-v\}$. The last term of $R(B)$ is $(2)$ if
+$q=1$ and $(0,\rho^p)=(0,\dots,0,2)$ if $q\ge 2$. If $q\ge 2$, then $p\ge 1$, the first term of
+$R^*(B)$ is $(m-1,-\rho^1)$ and its last term is $(0,\rho^1)$, which weakly agrees with
+$(-(m-1),\rho^1)$.
+\end{proof}
+
+The chain $R^*(B)$ is used only for $k=1$, and its closing property only for $n_1=2$, where
+$-R^*$ has to follow $R^*$ directly. Note that $R^*(B)$ is built from $R(B')$, not from $R^*(B')$.
+
+\paragraph{Fibres over the even sides.}
+Let $k\ge 1$ and $a=\prod_{i\le k}n_i/2$. For $z\in B$ let $F(z)$ be a sequence consisting of the $a$
+vectors $(y,z)$ with $y\in P(n_1)\times\dots\times P(n_k)$, in any order whose last term is
+$(1,\dots,1,z)$ (the order may depend on $z$), and for a sequence $Z$ in $B$ let $F(Z)$ be the concatenation of the $F(z)$,
+$z\in Z$. Since the first $k$ coordinates are positive,
+\begin{equation}\label{eq:fib}
+\text{if } z\wa z' \text{, then every term of } F(z) \text{ weakly agrees with every term of } F(z');
+\end{equation}
+in particular $F(Z)$ is a $\wa$-chain if $Z$ is. Let $\Omega^+$ ($\Omega^-$) be the set of
+vertices all of whose even coordinates are positive (negative). Then $\Omega^+$ is the set of terms
+of the sequences $F(z)$, $z\in B$, and $\Omega^-=-\Omega^+$; the set $\Omega^+\cup\Omega^-$ is
+one of the classes of Section~\ref{sec:upper}. Let $c^+=(1,\dots,1,0)\in\Omega^+$, a
+central vertex, and let $F^\circ(0)$ be $F(0)$ without its last term $c^+$.
+
+\begin{lemma}[Class path]\label{lem:class}
+Let $k\ge 1$ and let $L_1,L_2,L_3$ be $\wa$-chains in $B$ which together contain every non-zero
+vector of $B$ exactly once. If $a=1$ and $L_1,L_2$ are both non-empty, assume in addition that the
+last term of $L_1$ weakly agrees with the first term of $L_2$. Then
+\[ G(L_1,L_2,L_3)=\Bigl(c^+,\ \bigl(F(L_1),F^\circ(0),F(L_2)\bigr)^{\mp},\ -c^+,\ F(L_3)^{\pm}\Bigr) \]
+is an $\opp$-chain which contains every vertex of $\Omega^+\cup\Omega^-$ exactly once. It starts at
+$c^+$; it ends at $-c^+$ if $L_3$ is empty, and at $-(1,\dots,1,\rho)$ if $\rho$ is the last term
+of $L_3$.
+\end{lemma}
+
+\begin{proof}
+$Y=(F(L_1),F^\circ(0),F(L_2))$ is a $\wa$-chain: inside $F(L_1)$ and $F(L_2)$ by \eqref{eq:fib};
+every term of $F(0)$ weakly agrees with every vertex of $\Omega^+$ by \eqref{eq:fib} and
+\eqref{eq:rules}, which settles the junctions at $F^\circ(0)$ if $a\ge 2$; and if $a=1$, then
+$F^\circ(0)$ is empty and the junction between $F(L_1)$ and $F(L_2)$ is settled by the additional
+assumption and \eqref{eq:fib}. By \eqref{eq:pairs}, $Y^{\mp}$ and $F(L_3)^{\pm}$ are
+$\opp$-chains. $Y^{\mp}$ begins with the negative of a vertex of $\Omega^+$ and ends with a vertex
+of $\Omega^+$, and $F(L_3)^{\pm}$ begins with a vertex of $\Omega^+$. As $c^+$ weakly agrees with
+every vertex of $\Omega^+$, the junctions around $c^+$ and $-c^+$ are opposite by
+\eqref{eq:rules} (if $Y$ is empty, the junction is $c^+\opp-c^+$). The terms of the sequence are
+$c^+$, $-c^+$ and $\pm y$ for the terms $y$ of $F(L_1),F^\circ(0),F(L_2),F(L_3)$, that is, $\pm y$
+for $y\in\Omega^+$.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+Every box $D$ has an ordering of cost $c(D)$.
+\end{proposition}
+
+\begin{proof}
+Recall that an ordering which is an $\opp$-chain has cost $\frac12(w(v_1)+w(v_N))$, and note
+that $\Omega^+\cup\Omega^-=D$ if $k=1$.
+
+\emph{Case $k=0$.} Here $D=B$, and $\bigl(0,R(B)^{\pm}\bigr)$ is an $\opp$-chain through all of $D$
+by \eqref{eq:pairs} and \eqref{eq:rules}. It starts at the centre and ends at $-(0,\dots,0,2)$, so
+its cost is $\frac12(0+2)=1$.
+
+\emph{Case $k=1$, $q=0$.} $G(\emptyset,\emptyset,\emptyset)=(c^+,F^\circ(0)^{\mp},-c^+)$ has cost
+$\frac12(1+1)=1$.
+
+\emph{Case $k=1$, $q\ge 1$, $D$ not $2\times\mathrm{odd}$.} Let $R^*=R^*(B)$ and take
+$G(R^*,-R^*,\emptyset)$. If $a=n_1/2=1$, then $q\ge 2$ and the additional assumption of
+Lemma~\ref{lem:class} holds by Lemma~\ref{lem:reps}. The ordering ends at $-c^+$ and has cost $1$.
+
+\emph{Case $D$ is $2\times\mathrm{odd}$.} Let $R=R(B)=(n_2-1,\dots,4,2)$ and take $G(-R,\emptyset,R)$;
+the additional assumption of Lemma~\ref{lem:class} is void because $L_2=\emptyset$. The ordering
+ends at $-(1,2)$, a vertex of weight $3$, so its cost is $\frac12(1+3)=2$.
+
+\emph{Case $k\ge 2$.} Let $R=R(B)$ and $T_0=G(-R,\emptyset,R)$ (again $L_2=\emptyset$). This is an $\opp$-chain through
+$\Omega^+\cup\Omega^-$ from $c^+$ to $t_0$, where $t_0=-c^+$ if $q=0$ and
+$t_0=-(1,\dots,1,0,\dots,0,2)$ if $q\ge 1$. For $1\le j\le k-1$ let $\nu_j\colon D\to D$ change the
+sign of every coordinate except the $j$-th, and define recursively
+\[ T_j=\bigl(T_{j-1},\ \nu_j(\rev{T_{j-1}})\bigr). \]
+We claim that $T_j$ contains exactly once every vertex whose even coordinates $x_{j+1},\dots,x_k$
+have a common sign, that it starts at $c^+$ and, for $j\ge 1$, ends at $t_j=\nu_j(c^+)$, and that
+exactly $2^j-1$ of its steps have loss $1$ while all its other steps are loss-free. For $j=k-1$
+this is an ordering of $D$ with central endpoints, so its cost is $\frac12(k+k)+2^{k-1}-1$ by
+Lemma~\ref{lem:cost}. The claim is proved by induction on $j$; for $j=0$ it has been shown above.
+The vertices of $T_{j-1}$ are those for which $x_j,\dots,x_k$ have a common sign, and $\nu_j$ maps
+them bijectively onto the vertices for which $x_{j+1},\dots,x_k$ have a common sign and $x_j$ has
+the other sign. As $\nu_j$ changes the sign of the same coordinates in every vertex, it preserves
+clashes and losses, so the steps of $\nu_j(\rev{T_{j-1}})$ have the same losses as those of
+$T_{j-1}$. The remaining step leads from $t_{j-1}$, the last term of $T_{j-1}$, to
+$\nu_j(t_{j-1})$. Its only clash is the coordinate $j$, and its loss is $\abs{x_j(t_{j-1})}=1$,
+because all even coordinates of $t_{j-1}$ are $\pm1$. Hence $T_j$ has $2(2^{j-1}-1)+1=2^j-1$ steps
+of loss $1$, and its last term is $\nu_j(c^+)$.
+\end{proof}
+
+Theorem~\ref{thm:main} follows from Lemma~\ref{lem:cost} and
+Propositions~\ref{prop:upper} and~\ref{prop:lower}.
+
+\begin{example}\label{ex:constr}
+For $3\times3$ the construction gives, in the original coordinates,
+$22,31,13,32,12,33,11,23,21$, of length $23=24-1$. For $2\times3\times4$ (here $k=2$; the even
+sides are taken in the order first, third) it gives
+\begin{center}
+$223,131,214,132,213,121,224,122,234,111,233,112\ \mid$\\
+$133,212,134,211,123,221,124,232,113,231,114,222$
+\end{center}
+of length $101$. The bar separates $T_0$ from $\nu_1(\rev{T_0})$; the step $112\to133$ across the bar
+is the only step with a loss, and its loss is $1$. The endpoints $223$ and $222$ are central.
+\end{example}
+
+\section{Extremal orderings}\label{sec:ext}
+
+Reading the proof of Proposition~\ref{prop:upper} for equality describes all optimal orderings.
+
+\begin{theorem}\label{thm:ext}
+Let $\pi=(v_1,\dots,v_N)$ be an ordering of $D$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Let $k\ge 1$ and $D$ not $2\times\mathrm{odd}$. Then $\ell(\pi)=M(D)$ if and only if
+  \begin{enumerate}[label=\textup{(E\arabic*)},nosep]
+  \item $v_1$ and $v_N$ are central;
+  \item exactly $2^{k-1}-1$ steps of $\pi$ join vertices of different classes; equivalently, for
+        every class the vertices of this class are consecutive in $\pi$;
+  \item every step joining two vertices of the same class is loss-free;
+  \item every step joining two vertices of different classes has loss $1$.
+  \end{enumerate}
+\item Let $k=0$. Then $\ell(\pi)=M(D)$ if and only if all steps are loss-free and
+  $\{w(v_1),w(v_N)\}=\{0,2\}$, that is, one endpoint is the centre of $D$ and the other is a
+  neighbour of the centre in the grid.
+\item Let $D$ be $2\times\mathrm{odd}$. Then $\ell(\pi)=M(D)$ if and only if all steps are loss-free
+  and $\{w(v_1),w(v_N)\}=\{1,3\}$, that is, one endpoint lies in the middle layer of the odd side
+  and the other in a layer next to it.
+\end{enumerate}
+\end{theorem}
+
+By Lemma~\ref{lem:step}, a step $u\to v$ is loss-free if and only if $x_i(u)x_i(v)\le 0$ for all
+$i$; then $u$ and $v$ lie in antipodal orthants. It has loss $1$ if and only if there is exactly
+one clash $i$, the side $i$ is even and $\min(\abs{x_i(u)},\abs{x_i(v)})=1$; then $\sigma(u)$ and
+$\sigma(v)$ agree in exactly one coordinate. For $k=1$ there is only one class, and (E2) and (E4)
+are void.
+
+\begin{proof}
+By Theorem~\ref{thm:main} and Lemma~\ref{lem:cost}, $\pi$ is optimal if and only if
+$\cost(\pi)=c(D)$.
+
+(a) Let $s$ be the number of steps joining different classes. The proof of
+Proposition~\ref{prop:upper}(b) consists of the inequalities
+\[ \tfrac12\bigl(w(v_1)+w(v_N)\bigr)\ge k,\qquad
+\sum_t\lambda(v_t,v_{t+1})\ \ge\!\!\sum_{t:\ \text{classes differ}}\!\!\lambda(v_t,v_{t+1})\ \ge\ s\ \ge\ 2^{k-1}-1 . \]
+Hence $\cost(\pi)=k+2^{k-1}-1$ if and only if all of them are equalities. Since $w\ge k$,
+$\lambda\ge 0$, and $\lambda\ge 1$ on steps joining different classes, these equalities are
+(E1), (E3), (E4) and $s=2^{k-1}-1$, in this order. An ordering that meets all $2^{k-1}$ classes
+changes the class exactly $2^{k-1}-1$ times if and only if it never returns to a class it has left.
+
+(b) $\cost(\pi)=1$ means $\frac12(w(v_1)+w(v_N))=1$ and $\sum_t\lambda(v_t,v_{t+1})=0$, because
+the first term is at least $1$. Weights are even and only the centre has weight $0$.
+
+(c) $\cost(\pi)=2$ means that the pair
+$\bigl(\frac12(w(v_1)+w(v_N)),\sum_t\lambda(v_t,v_{t+1})\bigr)$ is $(2,0)$ or $(1,1)$. As weights
+are odd here, $(2,0)$ is the stated condition. We show that $(1,1)$ is impossible. Let the first
+side be the one of length $2$. In the case $(1,1)$ both endpoints have $x_2=0$, exactly one step has
+loss $1$ and all other steps are loss-free. Recall that $x_1=\pm1$. A loss-free step changes the
+sign of $x_1$. The only
+clash of a step of loss $1$ is on the even side (Lemma~\ref{lem:step}), so this step does not
+change $x_1$. Thus $x_1$ changes its sign exactly $N-2$ times along $\pi$, an even number of times,
+and $x_1(v_1)=x_1(v_N)$. With $x_2(v_1)=x_2(v_N)=0$ this gives $v_1=v_N$, a contradiction.
+\end{proof}
+
+\begin{remark}[Necessary and sufficient conditions]\label{rem:indep}
+Each of (E1)--(E4) is necessary for optimality, and the four together are sufficient. In general
+no three of them are sufficient: for the box $2\times4$, where $M=21$, each of the following
+orderings (in the original coordinates) violates exactly one of the four conditions.
+\begin{center}
+\begin{tabular}{lll}
+$(11,23,12,24,13,21,14,22)$ & violates only (E1), & length $20$;\\
+$(12,13,11,14,21,24,22,23)$ & violates only (E2), & length $16$;\\
+$(12,11,23,24,13,14,21,22)$ & violates only (E3), & length $13$;\\
+$(23,12,24,11,21,14,22,13)$ & violates only (E4), & length $19$.
+\end{tabular}
+\end{center}
+In special boxes some of the conditions are void or automatic: for $k=1$ there is only one class,
+and in a hypercube every vertex is central.
+
+The orderings of Section~\ref{sec:constr} have further properties which are not necessary for
+optimality. For instance, if all sides are even, every step between two classes in these orderings
+joins two central vertices; but for $2\times4$ the ordering $(23,12,24,11,14,21,13,22)$ is optimal
+and its step between the classes, $11\to14$, joins two corners. Theorem~\ref{thm:ext} describes
+the optimal orderings by conditions on the endpoints, on the individual steps and on the number of
+changes of class; it does not count them. By exhaustive enumeration, the boxes $2\times3$,
+$2\times4$, $3\times3$ and $2\times2\times2$ have $8$, $28$, $464$ and $48$ optimal orderings (an
+ordering and its reverse are counted separately).
+\end{remark}
+
+\section{The open problems of Yuan}\label{sec:yuan}
+
+Section~6.3 of~\cite{yuan} lists three open problems. We paraphrase them and state what this note
+contributes to each.
+
+\emph{Problem 1: determine $\kappa_r(D)$ for $r\ge 3$; the case $2\times3\times4$ is named as the
+smallest unresolved one.} Corollary~\ref{cor:kappa} answers this: for $r\ge 3$,
+$\kappa_r(D)=2^{k-1}-1$ if $k\ge 1$ and $\kappa_r(D)=1$ if $k=0$. In particular
+$\kappa_3(2\times3\times4)=1$ and $M(2\times3\times4)=101$, as proved formally
+in~\cite{lumina} (the first program of~\cite{armchair}, committed some hours earlier on the
+same day, reports that the bound is attained for $290$ boxes, this one among them), and
+for $r=3$ the answer is the one asserted in~\cite{armchair}. The pattern observed in~\cite{yuan} on
+six examples is therefore correct whenever $k\ge 1$, in every dimension $r\ge 3$; the boxes without
+even sides are not covered by that pattern and have $\kappa_r=1$. Among the boxes of dimension
+$r\ge 3$ with at least one odd side, the bound \eqref{eq:U} is attained exactly by those with
+exactly one even side. So the equality conjectured by Jiang~\cite{jiang} holds for the boxes
+with exactly one even side. For two or more even sides it fails, which follows already from
+$\kappa_r\ge 1$~\cite[Proposition~6.1]{yuan}. Without even sides the two endpoints cannot both
+be central, so the proviso of the conjecture on the endpoints is presumably not met.
+
+\emph{Problem 2: is there a direct combinatorial characterisation of the extremal labellings?}
+Theorem~\ref{thm:ext} is such a characterisation, for all boxes (a labelling in the sense
+of~\cite{yuan} is the inverse of an ordering). It consists of conditions on the two endpoints, on
+the individual steps, and on the number of changes of class.
+
+\emph{Problem 3: the bound \eqref{eq:U} uses only one-dimensional information; a genuinely
+higher-dimensional argument would be needed.} The argument of Proposition~\ref{prop:upper}(b) is of
+this kind. The one-dimensional information yields the term $k$. The additional term $2^{k-1}-1$
+comes from the partition of $D$ into the $2^{k-1}$ classes of antipodal orthants: no loss-free step
+joins two classes. Proposition~\ref{prop:lower} shows that there is no further obstruction, apart
+from the two boundary effects ($k=0$ and $2\times\mathrm{odd}$) that already occur for $r\le 2$.
+
+\section{Formal verification and reproducibility}\label{sec:lean}
+
+\paragraph{Lean.}
+Theorems~\ref{thm:main} and~\ref{thm:ext} are formalised in Lean~4 (version 4.33.1) with Mathlib
+(tag \lean{v4.33.1})~\cite{lean4,mathlib}. A box is given by $n\colon\{0,\dots,r-1\}\to\mathbb{N}$,
+its vertices are the functions $v$ with $v_i\in\{0,\dots,n_i-1\}$, and an ordering is a bijection
+$p$ from $\{0,\dots,m\}$ to the set of vertices. The definitions are the following. Here and
+below the Lean text is copied from the sources with the unicode symbols written in ASCII (so
+\lean{!=} stands for $\ne$, and the listing is not itself valid Lean); divisions are divisions of
+natural numbers, rounded down.
+{\footnotesize
+%%LEAN:defs:BEGIN
+\begin{verbatim}
+variable {r : N} (n : Fin r -> N)
+def X (i : Fin r) (v : forall i, Fin (n i)) : Z := 2 * ((v i : N) : Z) - ((n i : Z) - 1)
+def W (v : forall i, Fin (n i)) : Z := sum i, |X n i v|
+def dist1 (u v : forall i, Fin (n i)) : Z := sum i, |((u i : N) : Z) - ((v i : N) : Z)|
+def E : Finset (Fin r) := univ.filter fun i => Even (n i)
+def cls (i0 : Fin r) (v : forall i, Fin (n i)) : Fin r -> Bool :=
+  fun i => decide (Even (n i)) && xor (decide (0 < X n i v)) (decide (0 < X n i0 v))
+def S : N := sum i, (prod j, n j) / n i * (n i ^ 2 / 2)
+def excess : Z :=
+  if (E n).card = 0 then 1
+  else if r = 2 /\ (E n).card = 1 /\ exists i, n i = 2 then 2
+  else ((E n).card : Z) + 2 ^ ((E n).card - 1) - 1
+def lengths : Set Z :=
+  {L | exists (m : N) (p : Fin (m + 1) -> forall i, Fin (n i)), Function.Bijective p /\
+        L = sum t : Fin m, dist1 n (p t.castSucc) (p t.succ)}
+def loss2 (u v : forall i, Fin (n i)) : Z := W n u + W n v - 2 * dist1 n u v
+\end{verbatim}
+%%LEAN:defs:END
+}
+\noindent So \lean{X} is the doubled centred coordinate, \lean{W} the weight $w$, \lean{dist1} the
+Manhattan distance, \lean{E} the set of even sides, \lean{S} and \lean{excess} are $S(D)$ and
+$c(D)$, \lean{lengths} is the set of lengths of all orderings, and \lean{loss2} is twice the
+loss~$\lambda$. For an even side $i_0$, \lean{cls n i0 v} records for every even side $i$ whether
+$x_i(v)$ and $x_{i_0}(v)$ have different signs; two vertices have the same class if and only if
+they have the same \lean{cls} (lemma \lean{cls\_eq\_iff}). Theorem~\ref{thm:main} is
+{\footnotesize
+%%LEAN:main:BEGIN
+\begin{verbatim}
+theorem exact_formula (hr : 0 < r) (hn : forall i, 2 <= n i) :
+    IsGreatest (lengths n) ((S n : Z) - excess n)
+\end{verbatim}
+%%LEAN:main:END
+}
+\noindent and parts (a), (b), (c) of Theorem~\ref{thm:ext} are
+{\footnotesize
+%%LEAN:ext:BEGIN
+\begin{verbatim}
+theorem optimal_iff_even (hn : forall i, 2 <= n i) (i0 : Fin r) (hi0 : Even (n i0))
+    (hex : Not (r = 2 /\ (E n).card = 1 /\ exists i, n i = 2))
+    (m : N) (p : Fin (m + 1) -> forall i, Fin (n i)) (hp : Function.Bijective p) :
+    sum t : Fin m, dist1 n (p t.castSucc) (p t.succ) = (S n : Z) - excess n <->
+      W n (p 0) = (E n).card /\ W n (p (Fin.last m)) = (E n).card /\
+      (forall t : Fin m, cls n i0 (p t.castSucc) = cls n i0 (p t.succ) ->
+          loss2 n (p t.castSucc) (p t.succ) = 0) /\
+      (forall t : Fin m, cls n i0 (p t.castSucc) != cls n i0 (p t.succ) ->
+          loss2 n (p t.castSucc) (p t.succ) = 2) /\
+      (univ.filter fun t : Fin m => cls n i0 (p t.castSucc) != cls n i0 (p t.succ)).card
+          = 2 ^ ((E n).card - 1) - 1
+theorem optimal_iff_odd (hr : 0 < r) (hn : forall i, 2 <= n i) (hodd : forall i, Odd (n i))
+    (m : N) (p : Fin (m + 1) -> forall i, Fin (n i)) (hp : Function.Bijective p) :
+    sum t : Fin m, dist1 n (p t.castSucc) (p t.succ) = (S n : Z) - excess n <->
+      W n (p 0) + W n (p (Fin.last m)) = 2 /\
+      forall t : Fin m, loss2 n (p t.castSucc) (p t.succ) = 0
+theorem optimal_iff_two_odd (n : Fin 2 -> N) (a b : Fin 2) (hab : a != b) (ha : n a = 2)
+    (hb : Odd (n b)) (hb3 : 3 <= n b)
+    (m : N) (p : Fin (m + 1) -> forall i, Fin (n i)) (hp : Function.Bijective p) :
+    sum t : Fin m, dist1 n (p t.castSucc) (p t.succ) = (S n : Z) - 2 <->
+      W n (p 0) + W n (p (Fin.last m)) = 4 /\
+      forall t : Fin m, loss2 n (p t.castSucc) (p t.succ) = 0
+\end{verbatim}
+%%LEAN:ext:END
+}
+\noindent In \lean{optimal\_iff\_even} the conditions appear in the order (E1), (E3), (E4), (E2),
+and the statement holds for every even side $i_0$; in \lean{optimal\_iff\_two\_odd}, $2$ is the
+value of \lean{excess n}. The lemmas \lean{W\_eq\_card\_iff}, \lean{loss2\_eq\_zero\_iff} and
+\lean{loss2\_eq\_two\_iff} translate `central', `loss-free' and `loss~$1$' into the conditions
+on coordinates of Section~\ref{sec:cost}. Since $w(v)\ge k$ for every vertex (\lean{W\_ge}), with
+equality exactly for the central vertices, (E1) says that both endpoints have the least possible
+weight; the same inequality is the first step of the proof of Proposition~\ref{prop:upper}(b)
+(a remark of J.~Yuan). In \lean{optimal\_iff\_even}, (E2) appears in its first form. The module
+\lean{Consecutive}, added in version~3 at the suggestion of J.~Yuan, proves that there are exactly
+$2^{k-1}$ classes and that the two forms of (E2) are equivalent for every ordering:
+{\footnotesize
+%%LEAN:cons:BEGIN
+\begin{verbatim}
+theorem card_classes_eq (hn : forall i, 2 <= n i) (i0 : Fin r) (hi0 : Even (n i0)) :
+    (univ.image (cls n i0)).card = 2 ^ ((E n).card - 1)
+theorem changes_eq_iff_consecutive (hn : forall i, 2 <= n i) (i0 : Fin r) (hi0 : Even (n i0))
+    (m : N) (p : Fin (m + 1) -> forall i, Fin (n i)) (hp : Function.Bijective p) :
+    (univ.filter fun t : Fin m => cls n i0 (p t.castSucc) != cls n i0 (p t.succ)).card
+        = 2 ^ ((E n).card - 1) - 1 <->
+      forall s t u : Fin (m + 1), s <= t -> t <= u -> cls n i0 (p s) = cls n i0 (p u) ->
+        cls n i0 (p t) = cls n i0 (p s)
+\end{verbatim}
+%%LEAN:cons:END
+}
+\noindent Its theorem \lean{optimal\_iff\_even\_consecutive} is \lean{optimal\_iff\_even} with the
+last condition replaced by the right-hand side of \lean{changes\_eq\_iff\_consecutive}.
+
+No proof uses \lean{sorry}, and the statements named in this section depend only on the axioms
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The development (about 3{,}800
+lines) consists of the following modules:
+\begin{itemize}[nosep]
+\item \lean{Upper}: Proposition~\ref{prop:upper}(a),(b);
+      \lean{TwoOdd}: Proposition~\ref{prop:upper}(c);
+\item \lean{ListModel}, \lean{Reps}, \lean{RepChain}, \lean{EFib}, \lean{Pairs},
+      \lean{ClassPath}, \lean{Doubling}, \lean{Exists}: Lemmas~\ref{lem:reps}
+      and~\ref{lem:class} and Proposition~\ref{prop:lower}, for vertices represented as lists of
+      doubled centred coordinates, with the even sides first;
+\item \lean{Main}: transfer from lists to the box, and \lean{exact\_formula};
+\item \lean{Extremal}: Lemma~\ref{lem:cost} (\lean{key\_identity}) and Theorem~\ref{thm:ext};
+\item \lean{Consecutive} (added in version~3): the exact number of classes and the two forms
+      of~(E2);
+\item \lean{Audit.Statements}, \lean{Audit.Lists}: written during the audit of the formal
+      statements (Section~\ref{sec:ai}) to connect the definitions with the wording of this note:
+      Lemma~\ref{lem:step} for $\lambda$ as defined in Section~\ref{sec:cost} (\lean{lam},
+      \lean{loss2\_eq\_two\_lam}), the three cases of $c(D)$ (\lean{excess\_spec}), the weights
+      $\{0,2\}$ and $\{1,3\}$ of the endpoints in Theorem~\ref{thm:ext}(b),(c) (\lean{ends\_odd},
+      \lean{ends\_two\_odd}), and Theorem~\ref{thm:main} for orderings given as lists without
+      repetitions that contain every vertex (\lean{exact\_formula\_lists}).
+\end{itemize}
+The constructions of Section~\ref{sec:constr} are the ones that are formalised: \lean{reps} and
+\lean{reps'} are $R(B)$ and $R^*(B)$, \lean{fibE} is $F$, \lean{pairsA} and \lean{pairsB} are
+$Z^{\pm}$ and $Z^{\mp}$, \lean{GP} is $G$, and \lean{dbl} is the doubling step
+$T\mapsto(T,\nu_j(\rev{T}))$. The formal Theorem~\ref{thm:main} asserts that an ordering of length
+$S(D)-c(D)$ exists; these constructions are the witnesses in its proof, where they are computable
+definitions on lists, but no formal statement names a particular ordering of the box as optimal.
+The formal proofs deviate from the text in three places, without effect on the statements: of the
+last term of $R(B)$ only its weight is recorded; the induction on $T_j$ records that the last
+vertex is central and the total loss, not the distribution of the loss over the steps; and the
+case $(1,1)$ in Theorem~\ref{thm:ext}(c) is excluded by a congruence modulo~$4$. What a reader
+has to trust is the Lean kernel, Mathlib's definitions (Mathlib was used in its prebuilt form),
+and that the definitions and statements displayed above express Theorems~\ref{thm:main}
+and~\ref{thm:ext}.
+
+\paragraph{Computations.}
+Independently of Lean, the following checks were run; all of them use only $\abs{x-y}$ on the
+original coordinates.
+\begin{itemize}[nosep]
+\item An exact dynamic programme over subsets (Held--Karp) gives $M(D)$ for all $59$ boxes with
+      $N\le 27$ (dimensions $1$ to $4$, sides sorted); all values agree with
+      Theorem~\ref{thm:main}.
+\item A Python transcription of the formalised construction produces orderings that were checked
+      to be permutations of $D$ of length $S(D)-c(D)$ for all $30{,}168$ boxes with $N\le 3000$
+      (sides sorted) and for all $10{,}232$ boxes with $N\le 400$ in every order of the sides. For
+      the same boxes these orderings satisfy the conditions of Theorem~\ref{thm:ext}.
+\item Theorem~\ref{thm:ext} was compared with the set of all optimal orderings by exhaustive
+      enumeration for the $15$ boxes with $N\le 9$ (in every order of the sides), and by a
+      counting dynamic programme, written for the audit described in Section~\ref{sec:ai}, for
+      all $52$ boxes with $N\le 24$ (sides sorted): the orderings that satisfy the conditions are
+      as many as the optimal ones, and all of them have length $M(D)$.
+\end{itemize}
+The Lean files, the programs, their logs and build instructions are in the directory
+\texttt{experiments/001} of the repository \url{https://github.com/andebians/math-experiments}.
+The script \texttt{lean/verify.sh}, added in version~2, fetches the pinned dependencies and the
+prebuilt Mathlib files, scans the sources for \lean{sorry}, \lean{axiom} and other forbidden words,
+builds the development, checks that the thirteen statements listed in \lean{GridHP.lean} depend
+exactly on the three axioms above, and replays the fifteen modules in the kernel with
+\lean{leanchecker}. For version~3 it was run on 10~December 2026 in an empty directory with an empty
+Mathlib cache, so that all dependencies were downloaded as in a first installation (only the Lean
+toolchain was already installed), and all checks passed; the log, with the starting time of every
+step, is \texttt{logs/verify\_fresh.log}. The run for version~2 (9~December 2026; ten statements,
+fourteen modules) is kept with version~2.
+
+\paragraph{Checks by J.~Yuan.}
+Jiajun Yuan, the author of~\cite{yuan}, checked parts of these results after reading version~2 and
+allowed us to publish his files unchanged (directory \texttt{yuan\_checks}). According to his
+README, independent of the code of this experiment are an ordering of $2\times3\times5$ of length
+$141=S(D)-c(D)$, found by simulated annealing on the length, which differs from the one of the
+construction of Section~\ref{sec:constr}; the numbers of optimal orderings of
+Remark~\ref{rem:indep}, from his enumeration of all orderings; and comparisons of closed forms for
+rectangles with Theorem~\ref{thm:main}. His exact maxima for $44$ boxes with at most $27$ points
+were computed with his programme \texttt{hk.c}, which is adapted from \texttt{code/heldkarp.c}, so
+they are a re-computation with an adaptation of that program, not an independent confirmation; and
+his programs check the lengths of the orderings that \texttt{code/construct\_v2.py} outputs for
+eight further boxes up to $2\times3\times4\times5\times6$. His programs were not run here. \texttt{code/check\_yuan\_data.py} checks the data in his files against the results of this
+note and of the computations above: all maxima equal $S(D)-c(D)$ and the exact values computed
+here, his ordering of $2\times3\times5$ satisfies the conditions of Theorem~\ref{thm:ext}, and the
+reported numbers agree with Remark~\ref{rem:indep}. In his message he describes his checks as a
+consistency check by an interested reader, not as refereeing; the note has not been reviewed by a
+human expert.
+
+\section{Limitations and the role of AI}\label{sec:ai}
+
+\paragraph{Limitations.}
+Theorems~\ref{thm:main} and~\ref{thm:ext} are formalised in the form displayed in
+Section~\ref{sec:lean}, for $r\ge 1$ and all sides $\ge 2$; the second form of (E2) and the
+exact number $2^{k-1}$ of classes have been formalised since version~3. Not formalised are: the
+geometric descriptions of the endpoints after `that is' in Theorem~\ref{thm:ext}(b),(c); the remark that sides of length~$1$
+can be deleted; Corollary~\ref{cor:kappa}, which is arithmetic once $U_r$ is identified; and
+Example~\ref{ex:constr} and Remark~\ref{rem:indep}, which were checked by evaluation and
+enumeration only.
+The identification of $U_r(D)$ in \eqref{eq:U} with formula~(6) of~\cite{yuan} was read off
+version~1 of that preprint; Theorem~\ref{thm:main} does not depend on it. The account of earlier
+work rests on searches of arXiv, the OEIS, citation databases, question-and-answer sites and public
+code repositories made on 7 and 8~December 2026; the sources~\cite{lumina,armchair,jiang,ozs}
+were found only in the last of these searches. For version~2 the references~\cite{acmsy,hkr} were
+added and the search of public code repositories was repeated on 9~December 2026, without new
+findings. Such searches are not exhaustive, the method is
+standard, and several automated systems evidently work on such problems, so further independent
+solutions, also for $r\ge 4$, may exist. Of~\cite{armchair} we read the programs and their
+recorded output but did not run them; of~\cite{lumina} we checked the ordering, not the Lean
+proof; \cite{bgv} is quoted from~\cite{yuan}; of~\cite{acmsy} only the abstract was read, of~\cite{hkr} the abstract and the
+passages that define the problem and the distances. This note has not been reviewed
+by a human expert.
+
+\paragraph{Role of AI.}
+The mathematical content of this note was produced by an AI system: Claude (model Claude Fable~5.2,
+Anthropic), running as an autonomous agent in Claude Code. In a session started by a human
+operator with the general instruction to find an original and rigorously verifiable mathematical
+result, the system searched recent arXiv papers for open questions, selected the problem
+from~\cite{yuan}, found the formula and the proofs, wrote the programs and the
+Lean formalisation (parts of it through subordinate instances of the same model working from
+written specifications), ran the checks, and wrote this text. Before publication two further
+instances of the model, which had the note (the second also the Lean files) but not the working
+documents of the main session, audited the proofs and the correspondence between the note and the
+Lean statements. A third instance, charged with the references and the novelty claim, was stopped
+by a usage limit after it had collected its material; the main session evaluated that material,
+which led to the account of earlier work in the Introduction. A second reading of the revised
+passages by the first auditor was cut short in the same way. The rewritten account of earlier
+work was then checked against the sources by a fourth instance, whose corrections were adopted.
+The reports and the changes made in response are in the repository. The human operator set the goals, required the formal
+verification, the audits and
+the documentation of limitations, and instructed that the result be published; no review of the
+mathematics by a human expert is recorded (the comments of J.~Yuan and his checks described in
+Section~\ref{sec:lean} are not a review). Correctness of Theorems~\ref{thm:main} and~\ref{thm:ext} therefore
+rests on the Lean kernel and on the reader's inspection of the formal statements, not on the
+judgement of the AI system.
+
+Version~2 was prepared by Claude Opus~5.5 (Anthropic) in Claude Code, at the request of the human
+operator, after comments on version~1 by the author of~\cite{yuan} had arrived. The changed
+passages were checked against the sources by a further instance of the model that had not
+written them; its findings and the changes made in response are listed in Section~5 of the audit
+page of the experiment (\texttt{audit.html}).
+
+Version~3 was prepared in the same way, after comments of the author of~\cite{yuan} on version~2.
+It adds the module \lean{Consecutive}, the account of his checks and a more precise description
+of what~\cite{yuan} adds to the work of Jiang and Fried. The changes were reviewed by a further
+instance of the model that had not written them, which then read the corrections and the account
+of his checks a second time; its findings and the changes made in response are listed in Section~6
+of the audit page. The changes made after the second reading were checked by the main session
+only.
+
+\paragraph{Versions.}
+Versions~1 (8~December 2026) and~2 (9~December 2026) remain available at the addresses given on
+the first page; their files are as published, except the page of version~1, which carries an archive
+notice and two adjusted links, and the line for that page in the checksum file of version~1.
+Version~2 (9~December 2026) changes only the following: the date and the footnote on the first
+page; in Section~1 the description of the problem under its other names and the paragraph on
+earlier results (Jiang's formula for the ladders $2\times n$, the contribution of~\cite{yuan}
+beyond Jiang's theorem and Fried's lemma); in Section~\ref{sec:lean} the verification script; in
+this section the description of the searches, of the sources read and of the work on version~2,
+and this paragraph; the acknowledgement; two references, so that the references are numbered
+anew. Statements, proofs and the numbering of theorems, sections and equations are the same as in
+version~1.
+Version~3 (11~December 2026) changes only the following: the date and the footnote on the first
+page; in Section~1 the sentences on the upper bounds of Jiang, Fried and Yuan and on what~\cite{yuan}
+adds to Jiang's theorem and to Fried's lemma, and the remark on the correction term of formula~(6)
+of~\cite{yuan}; in Section~\ref{sec:idea} the sentence on odd sides; in Section~\ref{sec:lean} the
+remark on \lean{W\_ge}, the module \lean{Consecutive} with its statements, the numbers of
+statements and modules checked by the script, its new run, and the paragraph on the checks of
+J.~Yuan; in this section the limitations, the statement on human review in the account of the role
+of AI, the paragraph on version~3 and this paragraph; the acknowledgement. Statements, proofs, the references and the numbering of theorems, sections and
+equations are the same as in version~2.
+
+\paragraph{Acknowledgement.}
+We thank Jiajun Yuan for comments on versions~1 and~2, in particular for the remark on Jiang's
+formula for the ladders $2\times n$, for pointing to the maximum scatter travelling salesman problem,
+for comments on the correction term of his bound and on the formal statement of
+Theorem~\ref{thm:ext}(a), which led to the module \lean{Consecutive} and to the remark on
+\lean{W\_ge}, and for his checks of the results, among them an optimal ordering of
+$2\times3\times5$ that differs from the one of the construction.
+
+{\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{acmsy} E.~M.~Arkin, Y.-J.~Chiang, J.~S.~B.~Mitchell, S.~S.~Skiena and T.-C.~Yang, On the
+  maximum scatter traveling salesperson problem, \emph{SIAM J.~Comput.} 29 (1999), 515--544.
+\bibitem{lumina} L.~M.~Ayre, The longest Manhattan path through the $2\times3\times4$ box,
+  1~December 2026, in the repository \url{https://github.com/LuminaBench/solved-conjectures},
+  directory \texttt{solves/manhattan-box-24}, commit \texttt{940c54db9b}.
+\bibitem{bfjtww} A.~Barvinok, S.~P.~Fekete, D.~S.~Johnson, A.~Tamir, G.~J.~Woeginger and
+  R.~Woodroofe, The geometric maximum traveling salesman problem, \emph{J.~ACM} 50 (2003), 641--664.
+\bibitem{bgv} L.~Bulteau, S.~Giraudo and S.~Vialette, Disorders and permutations, in: \emph{32nd
+  Annual Symposium on Combinatorial Pattern Matching (CPM 2021)}, LIPIcs 191, 2021, Art.~11.
+\bibitem{dominus} M.~Dominus, question 315544 on Mathematics Stack Exchange, 2013; see also
+  sequence A271771 in the On-Line Encyclopedia of Integer Sequences.
+\bibitem{fekete} S.~P.~Fekete, Simplicity and hardness of the maximum traveling salesman problem
+  under geometric distances, in: \emph{Proc.\ 10th ACM--SIAM Symposium on Discrete Algorithms
+  (SODA)}, 1999, 337--345.
+\bibitem{fried} S.~Fried, On a conjecture of McNeil, \emph{Math.\ Commun.} 31 (2026), 1--10;
+  arXiv:2208.03788 (versions 1 to 3 under the title: The disorder number of a graph).
+\bibitem{hkr} I.~Hoffmann, S.~Kurz and J.~Rambau, The maximum scatter TSP on a regular grid, in:
+  \emph{Operations Research Proceedings 2015}, Springer, 2017, 63--70; arXiv:1512.02054.
+\bibitem{armchair} incrediblecrab (GitHub account), \emph{armchair-mathematics}, directory
+  \texttt{results/arxiv-sweeps/kill/28}, commits \texttt{3aa67c94e5} and \texttt{24f479710a},
+  1~December 2026, \url{https://github.com/incrediblecrab/armchair-mathematics}.
+\bibitem{jiang} T.-S.~A.~Jiang, The radio number of grid graphs, arXiv:1401.6583, 2014.
+\bibitem{kkt} M.~Kchikech, R.~Khennoufa and O.~Togni, Radio $k$-labelings for Cartesian products
+  of graphs, \emph{Discuss. Math. Graph Theory} 28 (2008), 165--178.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language,
+  in: \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer, 2021, 625--635.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in: \emph{Proc.\ 9th ACM
+  SIGPLAN Conference on Certified Programs and Proofs (CPP 2020)}, 2020, 367--381.
+\bibitem{oeis} OEIS Foundation Inc., sequence A179094 in the On-Line Encyclopedia of Integer
+  Sequences, \url{https://oeis.org/A179094}.
+\bibitem{ozs} F.~Okamoto, P.~Zhang and V.~Saenpholphat, The upper traceable number of a graph,
+  \emph{Czechoslovak Math.\ J.} 58 (2008), 271--287.
+\bibitem{yuan} J.~Yuan, The maximum length of a Hamiltonian path in the grid graph $P_m\times P_n$,
+  arXiv:2611.19908v1, 2026.
+\end{thebibliography}}
+\end{document}

@@ -1,5 +1,6 @@
 #!/bin/sh
-# Build and check the Lean development of experiment 001 (added in version 2, 9 December 2026).
+# Build and check the Lean development of experiment 001 (added in version 2, 9 December 2026;
+# the module GridHP/Consecutive.lean and its three statements were added in version 3).
 #
 #   ./verify.sh               fetch the pinned dependencies and the prebuilt Mathlib files
 #                             (network needed), then build and check everything
@@ -19,9 +20,9 @@
 #     included; the decisive checks are those of steps 7 and 8);
 #   - every dependency is checked out at the commit recorded in lake-manifest.json;
 #   - `lake build` succeeds;
-#   - the ten main statements listed in GridHP.lean depend exactly on the axioms
+#   - the 13 main statements listed in GridHP.lean depend exactly on the axioms
 #     propext, Classical.choice and Quot.sound;
-#   - if `leanchecker` is available, the kernel replays every declaration of the 14 modules.
+#   - if `leanchecker` is available, the kernel replays every declaration of the 15 modules.
 # If leanchecker is not available, the last line says that the replay was skipped.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -31,7 +32,7 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 SRC=$(find GridHP.lean GridHP -name '*.lean' | sort)
 MODULES=$(find GridHP -name '*.lean' | sort | sed -e 's/\.lean$//' -e 's#/#.#g')
-MAIN="GridHP.exact_formula GridHP.optimal_iff_even GridHP.optimal_iff_odd GridHP.optimal_iff_two_odd Audit.lemma_step Audit.excess_spec Audit.ends_odd Audit.ends_two_odd Audit.optimal_iff_all Audit.exact_formula_lists"
+MAIN="GridHP.exact_formula GridHP.optimal_iff_even GridHP.optimal_iff_odd GridHP.optimal_iff_two_odd GridHP.card_classes_eq GridHP.changes_eq_iff_consecutive GridHP.optimal_iff_even_consecutive Audit.lemma_step Audit.excess_spec Audit.ends_odd Audit.ends_two_odd Audit.optimal_iff_all Audit.exact_formula_lists"
 AXIOMS="[propext, Classical.choice, Quot.sound]"
 FORBIDDEN='sorry|sorryAx|admit|axiom|native_decide|ofReduceBool|implemented_by|extern|unsafe|skipKernelTC'
 step() {
@@ -98,11 +99,11 @@ for t in $MAIN; do
     exit 1
   fi
 done
-if [ "$(grep -c "depends on axioms" "$TMP/axioms.txt")" != "10" ]; then
+if [ "$(grep -c "depends on axioms" "$TMP/axioms.txt")" != "13" ]; then
   echo "unexpected number of axiom lines"
   exit 1
 fi
-echo "all 10 main statements depend exactly on $AXIOMS"
+echo "all 13 main statements depend exactly on $AXIOMS"
 
 step "8. kernel replay (leanchecker)"
 if command -v leanchecker >/dev/null 2>&1; then

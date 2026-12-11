@@ -1,0 +1,74 @@
+2  N=2  DP=1  S=2 k=1 c=1 pred=1  MATCH
+3  N=3  DP=3  S=4 k=0 c=1 pred=3  MATCH
+4  N=4  DP=7  S=8 k=1 c=1 pred=7  MATCH
+5  N=5  DP=11  S=12 k=0 c=1 pred=11  MATCH
+6  N=6  DP=17  S=18 k=1 c=1 pred=17  MATCH
+7  N=7  DP=23  S=24 k=0 c=1 pred=23  MATCH
+8  N=8  DP=31  S=32 k=1 c=1 pred=31  MATCH
+9  N=9  DP=39  S=40 k=0 c=1 pred=39  MATCH
+10  N=10  DP=49  S=50 k=1 c=1 pred=49  MATCH
+11  N=11  DP=59  S=60 k=0 c=1 pred=59  MATCH
+12  N=12  DP=71  S=72 k=1 c=1 pred=71  MATCH
+13  N=13  DP=83  S=84 k=0 c=1 pred=83  MATCH
+2x2  N=4  DP=5  S=8 k=2 c=3 pred=5  MATCH
+2x3  N=6  DP=12  S=14 k=1 c=2 pred=12  MATCH
+2x4  N=8  DP=21  S=24 k=2 c=3 pred=21  MATCH
+2x5  N=10  DP=32  S=34 k=1 c=2 pred=32  MATCH
+2x6  N=12  DP=45  S=48 k=2 c=3 pred=45  MATCH
+2x7  N=14  DP=60  S=62 k=1 c=2 pred=60  MATCH
+2x8  N=16  DP=77  S=80 k=2 c=3 pred=77  MATCH
+2x9  N=18  DP=96  S=98 k=1 c=2 pred=96  MATCH
+2x10  N=20  DP=117  S=120 k=2 c=3 pred=117  MATCH
+2x11  N=22  DP=140  S=142 k=1 c=2 pred=140  MATCH
+2x12  N=24  DP=165  S=168 k=2 c=3 pred=165  MATCH
+2x13  N=26  DP=192  S=194 k=1 c=2 pred=192  MATCH
+3x3  N=9  DP=23  S=24 k=0 c=1 pred=23  MATCH
+3x4  N=12  DP=39  S=40 k=1 c=1 pred=39  MATCH
+3x5  N=15  DP=55  S=56 k=0 c=1 pred=55  MATCH
+3x6  N=18  DP=77  S=78 k=1 c=1 pred=77  MATCH
+3x7  N=21  DP=99  S=100 k=0 c=1 pred=99  MATCH
+3x8  N=24  DP=127  S=128 k=1 c=1 pred=127  MATCH
+3x9  N=27  DP=155  S=156 k=0 c=1 pred=155  MATCH
+3x10  N=30 too large (max 27)
+3x11  N=33 too large (max 27)
+3x12  N=36 too large (max 27)
+3x13  N=39 too large (max 27)
+4x4  N=16  DP=61  S=64 k=2 c=3 pred=61  MATCH
+4x5  N=20  DP=87  S=88 k=1 c=1 pred=87  MATCH
+4x6  N=24  DP=117  S=120 k=2 c=3 pred=117  MATCH
+4x7  N=28 too large (max 27)
+4x8  N=32 too large (max 27)
+4x9  N=36 too large (max 27)
+4x10  N=40 too large (max 27)
+4x11  N=44 too large (max 27)
+4x12  N=48 too large (max 27)
+4x13  N=52 too large (max 27)
+5x5  N=25  DP=119  S=120 k=0 c=1 pred=119  MATCH
+5x6  N=30 too large (max 27)
+5x7  N=35 too large (max 27)
+5x8  N=40 too large (max 27)
+5x9  N=45 too large (max 27)
+5x10  N=50 too large (max 27)
+5x11  N=55 too large (max 27)
+5x12  N=60 too large (max 27)
+5x13  N=65 too large (max 27)
+6x6  N=36 too large (max 27)
+6x7  N=42 too large (max 27)
+6x8  N=48 too large (max 27)
+6x9  N=54 too large (max 27)
+6x10  N=60 too large (max 27)
+6x11  N=66 too large (max 27)
+6x12  N=72 too large (max 27)
+6x13  N=78 too large (max 27)
+2x2x2  N=8  DP=18  S=24 k=3 c=6 pred=18  MATCH
+2x2x3  N=12  DP=37  S=40 k=2 c=3 pred=37  MATCH
+2x2x4  N=16  DP=58  S=64 k=3 c=6 pred=58  MATCH
+2x2x5  N=20  DP=85  S=88 k=2 c=3 pred=85  MATCH
+2x2x6  N=24  DP=114  S=120 k=3 c=6 pred=114  MATCH
+2x3x3  N=18  DP=65  S=66 k=1 c=1 pred=65  MATCH
+2x3x4  N=24  DP=101  S=104 k=2 c=3 pred=101  MATCH
+2x4x3  N=24  DP=101  S=104 k=2 c=3 pred=101  MATCH
+3x3x2  N=18  DP=65  S=66 k=1 c=1 pred=65  MATCH
+2x2x2x2  N=16  DP=53  S=64 k=4 c=11 pred=53  MATCH
+2x2x2x3  N=24  DP=98  S=104 k=3 c=6 pred=98  MATCH
+2x2x3x2  N=24  DP=98  S=104 k=3 c=6 pred=98  MATCH
