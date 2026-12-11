@@ -2,6 +2,8 @@
 
 The mathematical content was generated primarily by AI. It has not been independently reviewed by a human expert. Correctness and novelty claims remain provisional.
 
+**Follow-up, 11 December 2026.** [Separate proof drafts and checks](checkpoint-2026-12-11/) address the A_n family, unbounded levels and exponential growth. The sharp exponent remains open. The summary below records the original study.
+
 - **Research question.** Let S be a finite set of primes. A realisation of a finite connected graph G is an injective map x: V → ℚ such that x_u − x_v is an S-unit for every edge uv; non-edges are unconstrained. Realisations are identified up to x ↦ εx + β with ε an S-unit. Which graphs have only finitely many realisations for every S, and when can the realisations be computed effectively? Győry, Hajdu and Tijdeman treated the induced variant, in which non-edges must not be S-units ([part I](https://arxiv.org/abs/1408.5873), J. Combin. Theory Ser. A 127 (2014); [part II](https://doi.org/10.1007/s10474-016-0633-y), Acta Math. Hungar. 149 (2016)).
 - **Result.**
   - G has finitely many realisations for every S exactly when it has no rook embedding, that is, when it is S-prime in the sense of Klavžar, Lipovec and Petkovšek (2002). Deciding this is coNP-complete (Hellmuth 2013).

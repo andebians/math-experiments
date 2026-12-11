@@ -1,0 +1,23 @@
+# Experiment 009 · Research checkpoint, 11 December 2026
+
+These German working notes extend [the original notes](../NOTE.md) and [the A_n supplement](../NOTE_An.md). They are AI-generated proof drafts. They have not been formally verified or reviewed by a human expert. The original results and audit remain separate.
+
+| Question | Draft result | Reproduction |
+| --- | --- | --- |
+| [What does A_n encode?](009_A_n.md) | For n ≥ 4 the five-term list suffices in both directions. The level is five. | [check_009.py](check_009.py) |
+| [Which levels occur?](009_levels.md) | Two cubes joined at antipodes realise every level k ≥ 3. | [check_levels.py](check_levels.py) |
+| [How many vertices does level k require?](009_growth.md) | A hypergraph lower bound and a three-arm upper bound give exponential growth. | [check_growth.py](check_growth.py) |
+| [Is the exponent 1/2?](009_rank.md) | Conditional bounds using the rank of the cycle vectors. The general case is open. | [check_rank.py](check_rank.py) |
+
+The level refers to the derivation rules in §12.1 of the original notes. The lower bounds do not establish hardness for arbitrary algorithms. The notes discuss related work on diagonalized Cartesian products and hypergraph colouring. A systematic priority search is pending.
+
+Run from this directory with Python 3.10 or newer, using only the standard library. Keep assertions enabled.
+
+```sh
+python3 -B check_009.py
+python3 -B check_levels.py
+python3 -B check_growth.py
+python3 -B check_rank.py
+```
+
+The first three checks cover explicit constructions and selected finite instances. The last check enumerates affine support patterns for three-arm examples through k = 8 and checks the counting recurrence. None certifies the general proofs.
