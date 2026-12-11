@@ -1,5 +1,5 @@
 % Rational distances between two planar point sets
-% Research note, revision 8 (10 December 2026).  Experiment 008 of the Math Experiments
+% Research note, revision 9 (11 December 2026).  Experiment 008 of the Math Experiments
 % archive, https://math-experiments.bernhard.im/experiments/008/ .  Not peer-reviewed.
 % Revision 1 (8 December 2026) did not contain Theorem 1.7 and Section 10; revision 2 is of the
 % same day.  Revision 3 is the result of an adversarial audit of revision 2, see Section 1.5.
@@ -9,7 +9,8 @@
 % Subsection 4.4 (the type of Subsection 4.2 does not occur), see Section 1.8.  Revision 7
 % adds Subsection 4.5 (the two types of bidegree (4,4) with all multiplicities 2),
 % see Section 1.9.  Revision 8, of the same day, corrects five passages after the review of
-% revision 7 on certXiv, see Section 1.10.
+% revision 7 on certXiv, see Section 1.10.  Revision 9 shows, after the review of revision 8 on
+% certXiv, that type I of Subsection 4.5 does not occur and that type II occurs, see Section 1.11.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -61,7 +62,7 @@ Point Sets}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and the statement on the use of AI at the end.
 \author{Math Experiments, Experiment 008}
-\date{10 December 2026 (revision 8; revision 7: 10 December 2026; revisions 3 to 6:
+\date{11 December 2026 (revision 9; revisions 7 and 8: 10 December 2026; revisions 3 to 6:
 9 December 2026; revisions 1 and 2: 8 December 2026). Published at
 \url{https://math-experiments.bernhard.im/experiments/008/}.}
 
@@ -81,10 +82,12 @@ certain determinants and resultants and not described geometrically.  We did not
 of eight anchors, or the list of the curves, in the literature.  For seven anchors not on a
 line we prove a partial result: such a curve lies over a line or circle to which $A$ is adapted,
 or the closure of its image in $\PP^1\times\PP^1$ under $(x,y)\mapsto(x+iy,x-iy)$ has
-bidegree $(d,d)$ with $d\ge4$; for $d=4$ one of the three numerical types that remain does not
-occur (added in revision~6); of the other two, a curve of one type passes over no real point of
-the plane other than the anchors, and a curve of the other type exists only if the anchors are
-in an explicit special position of real codimension four (added in revision~7).
+bidegree $(d,d)$ with $d\ge4$; for $d=4$ two of the three numerical types that remain do not
+occur (added in revisions~6 and~9), and a curve of the third type exists only if the anchors are
+in an explicit special position of real codimension four (added in revision~7).  Such a curve
+does exist for some seven anchors in this position, so the number eight in the classification
+cannot be lowered (added in revision~9; this example and the exclusion added in revision~9 were
+proposed by the AI review of revision~8 on certXiv).
 Consequences for $|A|\ge8$: unconditionally, every real algebraic curve contains only
 finitely many points of $B(A)$ outside the lines and circles to which $A$ is adapted; under the
 Bombieri--Lang conjecture for surfaces,
@@ -129,11 +132,16 @@ reduction of the system of polynomial equations to which that case was reduced, 
 case open (Section~\ref{ss:rev5}).  Revision~6 adds Subsection~\ref{ss:fourexclude}, which
 shows that this case does not occur (Section~\ref{ss:rev6}).  Revision~7 adds Subsection~\ref{ss:alltwo}
 on the two remaining types of bidegree $(4,4)$; it
-excludes neither, but shows that one of them passes over no real point other than the anchors
+excluded neither, but showed that one of them passes over no real point other than the anchors
 and that the other requires a special position of the anchors (Section~\ref{ss:rev7}).
 Revision~8 corrects five passages that the review of revision~7 on certXiv found false as
 written or imprecise, and a sixth found by the review of its draft; no statement of a theorem,
 proposition, lemma or corollary changed (Section~\ref{ss:rev8}).
+Revision~9 adds that of the two remaining types one does not occur and the other occurs for some
+seven anchors, so that the number eight in Theorem~\ref{thm:class}(a) cannot be lowered; both
+results were proposed by the AI review of revision~8 on certXiv and checked by the main
+agent and, independently, by a further AI instance with a separate context; no human
+has checked them (Section~\ref{ss:rev9}).
 Section~\ref{sec:formal} says precisely
 which steps were checked by the Lean kernel.  We searched the literature for the results stated
 here (Section~\ref{ss:prior}) and report what we found; we make no claim of priority.
@@ -207,7 +215,9 @@ In particular, if no line contains $n-4$ or more points of $A$ and no circle con
 or more points of $A$, then $X_A$ contains no curve of geometric genus $0$ or $1$.
 \end{theorem}
 
-For seven anchors not on a line we do not know whether part~(a) holds.  Theorem~\ref{thm:seven}
+For seven anchors not on a line part~(a) does not hold in general: by an example added in
+revision~9 (Corollary~\ref{cor:alltwo}(b)), the number eight cannot be lowered.
+Theorem~\ref{thm:seven}
 (added in revision~3) shows that a curve of geometric genus at most one on $X_A$ either lies over
 a line or circle of $\cG(A)$, or lies over a curve of bidegree $(d,d)$ with $d\ge4$ in
 $\PP^1\times\PP^1$, in the coordinates $z=x+iy$, $w=x-iy$, with the multiplicities listed in
@@ -229,8 +239,12 @@ involution exchanges $\infty$ with an anchor and the other six anchors in three 
 configurations have real codimension four, and they exist (Example~\ref{ex:pairing}).  So for
 seven anchors not on a line and not in pairing position, the curves of genus at most one on
 $X_A$ the closure of whose image in $\PP^1\times\PP^1$ has bidegree $(4,4)$ contain no
-distance vector of a point of $B(A)$ other than the anchors.  Whether the two types occur
-remains open.
+distance vector of a point of $B(A)$ other than the anchors.  Revision~9 shows, after the
+review of revision~8 on certXiv, that the type with $g_C=0$ does not occur
+(Proposition~\ref{prop:typeonenone}(a)), so that for these anchors there is no such curve at all,
+and that the type with $g_C=1$ occurs: for the seven anchors of Example~\ref{ex:typetwo}, which
+are in pairing position and not on a line, $X_A$ contains a curve of geometric genus one over a
+curve of bidegree $(4,4)$ (Corollary~\ref{cor:alltwo}).
 
 The following consequences do not depend on any conjecture.  They use Faltings's
 theorem~\cite{F}.
@@ -589,7 +603,13 @@ Lemma~\ref{lem:pairsgenusone} are those of the trigonal construction \cite[\S2.4
 Theorem~\ref{thm:alltwo}(b) are standard.  We did not search the literature specifically for
 Propositions~\ref{prop:typeonenotreal}, \ref{prop:ninthpoint} and~\ref{prop:twotthreek} or
 for Theorem~\ref{thm:alltwo}; the search of the previous item found no application of these
-curves to rational distances.
+curves to rational distances.  Proposition~\ref{prop:typeonenone}(a) and Example~\ref{ex:typetwo}
+(added in revision~9) were proposed by the AI review of revision~8 on certXiv
+(Section~\ref{ss:rev9}) and are not results of this session; part~(b) of the proposition, which
+follows by the same argument, was observed when these claims were checked, and
+Corollary~\ref{cor:alltwo} collects the consequences.  The pencil in the
+proof of the proposition is a Halphen pencil of index two (Remark~\ref{rem:halphen}).  We did not
+search the literature for these results.
 \item Theorem~\ref{thm:uncond}(a): known in substance for rational distance sets.  For a line
 and for points of the line with rational coordinates, the finiteness is contained in the
 proof of \cite[Theorem~2.2]{SdZ}, in \cite[Lemmas~3.2 and~3.3]{ABT} and
@@ -690,14 +710,21 @@ the theorem combines it with Theorem~\ref{thm:class}.  The suggestion to combine
 announced statements was part of the material handed over to this session
 (Remark~\ref{rem:effective}).
 
-\subsection{Method}
+\subsection{Method}\label{ss:method}
 With $z=x+iy$ and $w=x-iy$ one has $(x-x_i)^2+(y-y_i)^2=(z-a_i)(w-\bar a_i)$, where
-$a_i=x_i+iy_i$.  So $X_A$ is a $(\mathbb{Z}/2)^n$-cover of $\PP^1\times\PP^1$ branched along the
-$2n+2$ lines $z=a_i$, $w=\bar a_i$, $z=\infty$, $w=\infty$.  A curve of genus at most one on
-$X_A$ lies over a curve $C\subset\PP^1\times\PP^1$ of genus at most one on which the functions
-$(z-a_i)(w-\bar a_i)$ have odd order at no more than four points.  This forces the projections
-of $C$ to be highly ramified over the $n+1$ points $a_i,\infty$, and the ramification can only
-come from branches through the $n+1$ points $(a_i,\bar a_i)$, $(\infty,\infty)$.  Comparing the
+$a_i=x_i+iy_i$.  So the function field of the surface $W_A$ of Section~\ref{sec:dist},
+which is isomorphic to $X_A$ for anchors not on a line (Lemma~\ref{lem:tri}), is generated over
+$\C(z,w)$ by square roots of the $n$ functions $(z-a_i)(w-\bar a_i)$, and the normalisation of
+$\PP^1\times\PP^1$ in it is a $(\mathbb{Z}/2)^n$-cover branched along the $2n+2$ lines $z=a_i$,
+$w=\bar a_i$, $z=\infty$, $w=\infty$; the surface $X_A$ itself is affine.  For anchors not on a
+line, a curve of genus at most one on $X_A$ lies over a curve $C\subset\PP^1\times\PP^1$ of genus
+at most one on which the functions $(z-a_i)(w-\bar a_i)$ have odd order at no more than four points
+(Lemma~\ref{lem:RH}).  This forces the projections of $C$ to be highly ramified over the $n+1$
+values $a_i$, $\infty$: a point of the fibre of $z$ over $a_i$ at which $z$ is not ramified is
+one of these at most four points or lies on a branch of $C$ through $(a_i,\bar a_i)$, and
+similarly for $\infty$ and for $w$ (Lemma~\ref{lem:parity}).  As the Riemann--Hurwitz formula
+bounds the total ramification of each projection, $C$ has many branches through the $n+1$
+points $(a_i,\bar a_i)$, $(\infty,\infty)$ (Lemma~\ref{lem:ram}).  Comparing the
 resulting multiplicities with the genus formula bounds the bidegree of $C$ by $(2,2)$ when
 $n\ge 8$, and a count of fibres excludes degree two.  Curves of bidegree $(1,1)$ are graphs of
 Möbius transformations and are handled directly.  For anchors on a line the plane is replaced
@@ -724,8 +751,9 @@ new''.  This was too strong, for two reasons.  A theorem of Pasten~\cite{P17}, w
 revision~2 cited for
 another purpose and described inaccurately, implies a weaker form of it for at least $47$
 anchors, by a related argument.  And a preprint of 26~November 2026~\cite{He1}, which we did
-not know, states that there is no such curve for eight anchors in general position, in a
-sense that is not made explicit there (Section~\ref{ss:prior}).
+not know, states that there is no such curve for eight anchors in general position, in the
+sense of an explicit algebraic condition that is not described geometrically there
+(Section~\ref{ss:prior}).
 Theorem~\ref{thm:class}(a) is a sharpening of these statements: it holds for every set of at
 least eight anchors and lists the curves.  The classification of all results was revised
 accordingly.  Corollary~\ref{cor:two-uncond} turned out to be provable without
@@ -798,8 +826,8 @@ solution; it proves nothing.  Revision~4 also corrects one sentence after
 Theorem~\ref{thm:seven}, which suggested more than was shown.  The counting part of
 Proposition~\ref{prop:fourstruct} is formalised as a deduction from stated hypotheses, and
 the identities behind Lemma~\ref{lem:inversive} without hypotheses
-(Table~\ref{tab:coverage44}).  The other two types of bidegree $(4,4)$ and all
-bidegrees $(d,d)$ with $d\ge5$ remain open.  One AI reviewer with a separate context, which was not told the conclusions of the main agent and was asked to find errors, read Subsection~\ref{ss:fourfour}, the module \lean{FourFour} and the search program; it found no mathematical error, and gaps in the presentation, clashes of notation and a cited program that did not yet exist, which were corrected.  It then checked the corrected version: it found no error, two further gaps in justifications and further points of notation, which were corrected as well.  A third check of these corrections found no new error or gap and three points of wording; the changes made for them were checked by the main agent only.
+(Table~\ref{tab:coverage44}).  The other two types of bidegree $(4,4)$ remained open until
+revision~9, which decides whether they occur, and all bidegrees $(d,d)$ with $d\ge5$ remain open.  One AI reviewer with a separate context, which was not told the conclusions of the main agent and was asked to find errors, read Subsection~\ref{ss:fourfour}, the module \lean{FourFour} and the search program; it found no mathematical error, and gaps in the presentation, clashes of notation and a cited program that did not yet exist, which were corrected.  It then checked the corrected version: it found no error, two further gaps in justifications and further points of notation, which were corrected as well.  A third check of these corrections found no new error or gap and three points of wording; the changes made for them were checked by the main agent only.
 
 \subsection{Revision 5}\label{ss:rev5}
 Revision~5 (9~December 2026) adds Subsection~\ref{ss:fourreduce}, an algebraic reduction of
@@ -838,7 +866,8 @@ of Subsection~\ref{ss:fourfour} does not occur: for seven anchors not on a line 
 curve of the type of Proposition~\ref{prop:fourstruct}, of bidegree $(4,4)$ with multiplicities
 $3$, $1$ and six times $2$ (Corollary~\ref{cor:fourexclude}(a)).  So of the three numerical types
 of bidegree $(4,4)$ that Theorem~\ref{thm:seven} leaves open, the two in which all
-multiplicities equal $2$ remain open, as do all bidegrees $(d,d)$ with $d\ge5$; the statement of
+multiplicities equal $2$ remained open until revision~9, which decides whether they occur, and
+all bidegrees $(d,d)$ with $d\ge5$ remain open; the statement of
 Theorem~\ref{thm:seven} is unchanged.  The proof: the closure of the set of unordered pairs of
 distinct points of $\PP^1$ in a common fibre of the rational function $z$, which has degree four
 and simple ramification over six distinct values, is a smooth plane cubic, on which passing to
@@ -886,8 +915,9 @@ zero, locally a finite union of submanifolds of real codimension four
 (Lemma~\ref{lem:pairingcodim}), and the condition can be satisfied
 (Example~\ref{ex:pairing}, with the map $1/x$).  So for seven anchors not on a line and not in
 pairing position, no point of $B(A)$ other than the anchors has its distance vector on such a
-curve.  We exclude neither type; whether either occurs remains open, and the statement of
-Theorem~\ref{thm:seven} is unchanged.
+curve.  Revision~7 excluded neither type, and the statement of Theorem~\ref{thm:seven} is
+unchanged; revision~9 shows that type~I does not occur and that type~II occurs
+(Section~\ref{ss:rev9}).
 
 The proof for type~I: the fibres of $z$ and of $w$ over the eight values $a_i$ and $\bar a_i$
 contain the four points of $\Sigma$, each over a pair $(a_i,\bar a_j)$ with $i\ne j$; the
@@ -1007,6 +1037,109 @@ Theorem~\ref{thm:eff} and Proposition~\ref{prop:special}, as already in revision
 made eight points of wording, among them a qualification of the result of Bremner in
 Remark~\ref{rem:seven} that the draft had lost; all were taken into account.  The changes made
 after this review were checked by the main agent only.
+
+\subsection{Revision 9}\label{ss:rev9}
+Revision~9 (11 December 2026) answers the review of revision~8 on certXiv, where revision~8 appeared as
+version~2 of this note (certxiv:2612.00060v2,
+\url{https://certxiv.org/abs/certxiv:2612.00060v2}).  That review was written by an AI system;
+its record names the model gpt-6.2-astra, run through codex-cli.  It makes two mathematical
+claims about the two types of Subsection~\ref{ss:alltwo}, which revisions~7 and~8 had left
+open, each with an outline of a proof: type~I does not occur, by a pencil of curves of
+arithmetic genus one on the blow-up of $\PP^1\times\PP^1$ at the eight points $p_i$; and
+type~II occurs, by an explicit curve, so that the number eight in Theorem~\ref{thm:class}(a)
+cannot be lowered.  We found both claims correct.  They are now
+Proposition~\ref{prop:typeonenone}(a) and Example~\ref{ex:typetwo}, and their consequences are
+collected in Corollary~\ref{cor:alltwo}.  Part~(a) of the proposition, its method and the curve
+of the example are taken from the review and are not results of this session; on part~(b) see
+below.  The main agent checked
+both outlines against Lemma~\ref{lem:typeone} and Proposition~\ref{prop:typeonenotreal}, on which
+the first rests, and wrote out both proofs.  The outline for the example states the ordinary
+nodes and the uniqueness of the curve of bidegree $(2,2)$ through the eight points without
+proof; the written proof obtains the nodes from the Hessian, the genus from a quotient by a
+group of order four that acts without fixed points, and the uniqueness by a short computation.
+No computer calculation enters the proofs.  The program
+\lean{code/rev9/check\_elliptic\_biquartic.py} checks the polynomial identities used in the proof
+of the example in exact arithmetic, with negative controls, and also the factorisation of the
+discriminant with respect to $w$, which confirms the singularities by a second route; it checks
+the other assertions of the example numerically (Section~\ref{sec:formal}).
+A fresh instance of Claude Opus~5.5 with a separate context checked both claims
+independently.  It was given the two claims of the review verbatim and the text of revision~8, but
+no proofs or programs of the main agent, and was asked to look for errors; it did not use an
+earlier program of the main agent that checks the example and that was in the parent of its
+working directory.  For the first claim it
+identified the results of the note on which the argument rests, derived them again, and supplied
+five routine verifications that the outline leaves out, among them $h^1(\mathcal O_S)=0$ and that
+the three branch values are distinct.  For the second it checked every assertion with programs of
+its own in exact arithmetic in a field that contains $\sqrt2$, $\sqrt3$, $\mathrm i$ and $\sqrt
+T$: the curve before and after one of the eight points is moved to $(\infty,\infty)$, the
+ordinary nodes, the factorisation of the resultant of $G$ and $\partial G/\partial w$, the
+evenness of the divisors of all seven functions $f_k$ (over $z=\infty$ and $w=\infty$ as well),
+that the seven anchors are distinct and not on a line, the pairing position, real points of $C$
+other than the $p_i$, and negative controls; it used numerical computation only as a supplement.
+It found both claims correct, with two small gaps in the outline of the example, which the proof
+of Example~\ref{ex:typetwo} closes: that the eight nodes are the only singular points, and that
+$C$ is not a double curve of bidegree $(2,2)$.  It also observed that the argument of the first
+claim, together with Lemma~\ref{lem:typetwo}, shows that a curve of type~II is invariant under
+$\iota$; the main agent checked this and added it as Proposition~\ref{prop:typeonenone}(b).
+Finally it listed the passages of revision~8 that the new results make false or out of date,
+among them statements in the present tense in the accounts of revisions~4 and~6 that the main
+agent had missed; these are corrected as well.
+
+The review also found that the overview in Section~\ref{ss:method} gave the wrong intuition
+about ramification.  In fact one of its sentences was false as written: it said that the
+ramification of the projections of $C$ can only come from branches through the points
+$(a_i,\bar a_i)$ and $(\infty,\infty)$, whereas by Lemma~\ref{lem:parity} it is the points of the
+fibres at which a projection is \emph{not} ramified that lie on such branches or have odd order.
+The review also noted that the overview called the affine surface $X_A$ a cover of
+$\PP^1\times\PP^1$.  Both passages are corrected.  It found that Section~\ref{ss:rev3} described
+the condition of~\cite{He1} as not made explicit, while Section~\ref{ss:prior} says that it is
+explicit algebraically but not described geometrically; Section~\ref{ss:rev3} now says the
+latter.  A remark of the review on the number of Python checks concerns metadata of the certXiv
+submission, not this text.  Three further remarks need no change of the text.  Some distinctions
+on which the comparison with earlier work depends still require evidence from the primary
+sources, and the reference registry of certXiv identifies some cited works only at the level of
+their abstracts or matches them with other works; the review of revision~7 made the same point
+(Section~\ref{ss:rev8}).  The review describes what the program for pairing position tests, and
+notes that no Python program checks the general classification of the curves of genus at most
+one and that the geometric input of the counting theorem in Lean lies outside its
+kernel-checked deduction; Section~\ref{sec:formal} says the same.  Finally, it remarks that the
+sequence of revisions makes the current results harder to locate; we have not restructured the
+note, but the abstract, the paragraph after Theorem~\ref{thm:class} and the first item of
+Section~\ref{sec:open} state them as they now are.
+
+The passages that the new results make false or incomplete were changed: the abstract, the
+status paragraph, the paragraph after Theorem~\ref{thm:class}, the list of results in
+Section~\ref{ss:prior}, the accounts of revisions~4, 6 and~7 in Sections~\ref{ss:rev4},
+\ref{ss:rev6} and~\ref{ss:rev7}, the paragraph after Theorem~\ref{thm:seven}, the introduction of
+Subsection~\ref{ss:alltwo}, the paragraph after Theorem~\ref{thm:alltwo},
+Example~\ref{ex:pairing}, the summary of the two proof chains, Remarks~\ref{rem:ninthpoint}
+and~\ref{rem:alltwoopen}, the first item of Section~\ref{sec:open}, Section~\ref{sec:formal}, and
+the account of the use of AI at the end of the note (where one sentence on the task of
+revision~7 now says that the existence of a curve of type~II was still open then).  No statement
+of a theorem, proposition, lemma or corollary of revision~8 changed, and none was found false.
+Theorem~\ref{thm:alltwo}(a), Corollary~\ref{cor:typeonereal} and
+Proposition~\ref{prop:ninthpoint}, which concern curves of type~I, are now vacuous; we keep them,
+and Lemma~\ref{lem:typeone} and Proposition~\ref{prop:typeonenotreal} are used in the proof of
+Proposition~\ref{prop:typeonenone}.  Corollary~\ref{cor:alltwo}(a) strengthens part~(c) of
+Theorem~\ref{thm:alltwo}.  The new statements follow Remark~\ref{rem:alltwoopen}, so that no
+number of a numbered statement changed.  The Lean package was not changed.
+
+A further fresh instance of Claude Opus~5.5 with a separate context reviewed the draft of
+this revision against revision~8, the record of the review and the report of the independent
+check.  It derived every step of the new proofs again, checked the example with programs of its
+own in exact arithmetic, with numerical computation as a supplement, and found no false step.
+It found an error of attribution in this subsection, where part~(b) of
+Proposition~\ref{prop:typeonenone} was ascribed to the review; a gap in the proof of
+Corollary~\ref{cor:alltwo}(b), which showed that the curves over subsets of the anchors have
+geometric genus at most one but not that it is one, and which the main agent had closed in the
+meantime; and the missing identification of $X_A$ with $W_A$ in the proof of
+Corollary~\ref{cor:alltwo}(a).  It also made twelve points of wording, among them that
+Example~\ref{ex:typetwo} uses Lemma~\ref{lem:inversive} only through its proof, as the hypothesis
+of the lemma on the anchors does not hold there; that this subsection described the program as
+more exact than it is, and called the overview of Section~\ref{ss:method} false as written where
+the review had said that it gave the wrong intuition; and that it did not mention three remarks
+of the review.  All were taken into account.  The changes made after this review were checked by
+the main agent only.
 
 \section{Hypotheses}\label{sec:hyp}
 
@@ -1751,8 +1884,9 @@ Proposition~\ref{prop:seven}(ii) applies.
 \end{proof}
 
 So for seven anchors not on a line the question of Section~\ref{sec:open} is reduced to curves
-of bidegree $(d,d)$ with $d\ge4$; we have not found such a curve, and only one type of them,
-with $d=4$, is excluded (Subsection~\ref{ss:fourexclude}, added in revision~6).  For $d=4$
+of bidegree $(d,d)$ with $d\ge4$.  Revision~6 excluded one type with $d=4$
+(Subsection~\ref{ss:fourexclude}), and revision~9 excludes a second one and gives a curve of the
+third for some anchors (Proposition~\ref{prop:typeonenone}(a), Example~\ref{ex:typetwo}).  For $d=4$
 Proposition~\ref{prop:seven}(ii) leaves three numerical types: $g_C=0$, $|\Sigma|=4$ and
 $\mu_i=2$ for all $i$; $g_C=0$, $|\Sigma|=4$ and multiplicities $3,1,2,\dots,2$; and $g_C=1$,
 $\Sigma=\emptyset$ and $\mu_i=2$ for all $i$.  For $d=5$ the argument of
@@ -1765,7 +1899,8 @@ treats the second type for $d=4$, and Subsection~\ref{ss:fourexclude} (added in 
 shows that it does not occur.  Subsection~\ref{ss:alltwo} (added in revision~7) treats the
 other two types for $d=4$: a curve of the first type passes over no real point other than the
 anchors, and a curve of the third type requires the anchors to be in pairing position
-(Theorem~\ref{thm:alltwo}).
+(Theorem~\ref{thm:alltwo}).  Revision~9 shows that the first type does not occur and that the
+third occurs (Proposition~\ref{prop:typeonenone}(a), Example~\ref{ex:typetwo}).
 
 In the Lean package (module \lean{SevenAnchors}) the following parts of
 Proposition~\ref{prop:seven} are proved from the fields of \lean{FibreData} for $n=7$ and the
@@ -2806,14 +2941,19 @@ listed after Theorem~\ref{thm:seven}:
 with $g_C=1$, $\Sigma=\emptyset$ and $\mu_i=2$ for all $i\in I$.  The results from
 Lemma~\ref{lem:typeone} to Proposition~\ref{prop:twotthreek} do not use that the anchors are not
 on a line; this hypothesis enters only in the proof of Theorem~\ref{thm:alltwo}, through
-Lemma~\ref{lem:tri} and Corollary~\ref{cor:fourexclude}(a).  For both types,
+Lemma~\ref{lem:tri} and Corollary~\ref{cor:fourexclude}(a), and in Corollary~\ref{cor:alltwo}
+(added in revision~9); Proposition~\ref{prop:typeonenone} does not use it.  For both types,
 $C\cdot\iota(C)=32=\sum_i\mu_i^2$, so the argument of Proposition~\ref{prop:fourstruct}(b) does
 not show that $C$ is invariant under $\iota$.  We first state the consequence for bidegree
 $(4,4)$ (Theorem~\ref{thm:alltwo}) and the condition on the anchors that it involves; then we
-give the proof for type~I and the proof for type~II separately.  We exclude neither type: we
-show that a curve of type~I is not invariant under $\iota$ and has no points of the form
-$(z,\bar z)$ other than the points $p_i$, and that a curve of type~II can exist only if the
-anchors are in a special position.  No computer calculation enters the proofs.  Notation introduced in this subsection
+give the proof for type~I and the proof for type~II separately.  Revision~7 excluded neither
+type: it showed that a curve of type~I is not invariant under $\iota$ and has no points of the
+form $(z,\bar z)$ other than the points $p_i$, and that a curve of type~II can exist only if the
+anchors are in a special position.  Revision~9 adds, at the end of this subsection, that type~I
+does not occur (Proposition~\ref{prop:typeonenone}(a)) and that type~II occurs
+(Example~\ref{ex:typetwo}), with the consequences in Corollary~\ref{cor:alltwo}; both results were
+proposed by the review of revision~8 on certXiv (Section~\ref{ss:rev9}).  No computer calculation
+enters the proofs.  Notation introduced in this subsection
 applies only within it; $\mathcal E$, $\mathcal K$, $\mathcal J$, $\mathbf e$, $\mathcal O$ and
 $S(\cdot)$ have the meaning of Subsection~\ref{ss:fourexclude}.
 
@@ -2838,7 +2978,10 @@ Part~(c) is the precise form of a statement for anchors in general position: by
 Lemma~\ref{lem:pairingcodim} and the remark after it, in the space of configurations of seven
 distinct points the configurations in pairing position form a closed subset of measure zero,
 locally a finite union of submanifolds of real codimension four.  The theorem concerns
-bidegree $(4,4)$ only; curves of bidegree $(d,d)$ with $d\ge5$ are not treated here.
+bidegree $(4,4)$ only; curves of bidegree $(d,d)$ with $d\ge5$ are not treated here.  By
+Proposition~\ref{prop:typeonenone}(a) (added in revision~9) there is no curve of type~I, so part~(a)
+is vacuous, and in part~(c) there is no such curve $Z$ at all (Corollary~\ref{cor:alltwo}(a));
+by Example~\ref{ex:typetwo} the case of part~(b) occurs.
 
 \begin{definition}\label{def:pairing}
 For $j\in\{1,\dots,7\}$ and $c\in\C^\times$ let $h_{j,c}(x)=a_j+c/(x-a_j)$.  A set
@@ -2908,7 +3051,8 @@ The seven anchors $0$, $2$, $\frac12$, $3$, $\frac13$, $\mathrm i$, $-\mathrm i$
 line, and they are in pairing position: $h_{j,1}(x)=1/x$, with $a_j=0$, exchanges $0$ and
 $\infty$, $2$ and $\frac12$, $3$ and $\frac13$, and $\mathrm i$ and $-\mathrm i$, and its fixed
 points $\pm1$ are not anchors.  So the condition of Theorem~\ref{thm:alltwo}(b) can be satisfied.
-We do not know whether there is a curve of type~II for these anchors.  This configuration is also
+We do not know whether there is a curve of type~II for these anchors;
+Example~\ref{ex:typetwo} (added in revision~9) gives one for other anchors in pairing position.  This configuration is also
 symmetric under $x\mapsto\bar x$; pairing position does not require this, as the anchors $0$, $2$,
 $\frac12$, $1+2\mathrm i$, $\frac{1-2\mathrm i}5$, $-1+3\mathrm i$, $\frac{-1-3\mathrm i}{10}$
 show, with the same map $1/x$.
@@ -2921,13 +3065,16 @@ values of $z$ and of $w$ differ, so $\iota(C)\ne C$) $\Rightarrow$
 Corollary~\ref{cor:typeonereal} (no points $(z,\bar z)$ other than the $p_i$), which is
 Theorem~\ref{thm:alltwo}(a).  Proposition~\ref{prop:ninthpoint} and
 Remark~\ref{rem:ninthpoint} explain why the method of Subsection~\ref{ss:fourexclude} does not
-decide whether type~I occurs.  For type~II: Lemma~\ref{lem:typetwo} (nodes and fibres)
+decide whether type~I occurs; Proposition~\ref{prop:typeonenone}(a) (added in revision~9) decides it,
+from Lemma~\ref{lem:typeone} and Proposition~\ref{prop:typeonenotreal}, by a pencil of curves of
+arithmetic genus one on the blow-up of $\PP^1\times\PP^1$ at the eight points $p_i$.  For type~II: Lemma~\ref{lem:typetwo} (nodes and fibres)
 $\Rightarrow$ Lemma~\ref{lem:pairsgenusone} (the curve of pairs of $z$, of genus three, and the
 curve $\mathcal Q$ of partitions, of genus two) $\Rightarrow$ Lemma~\ref{lem:typetwomeet} (the
 curves of pairs of $z$ and of $w$ meet exactly in the eight pairs of points over the $p_i$)
 $\Rightarrow$ Proposition~\ref{prop:twotthreek} (a linear equivalence on $\mathcal Q$, by the norm
 map) $\Rightarrow$ Theorem~\ref{thm:alltwo}(b) (the hyperelliptic involution of $\mathcal Q$
 induces a Möbius involution that permutes the eight values without fixed points).
+Example~\ref{ex:typetwo} (added in revision~9) shows that type~II occurs.
 
 \medskip\noindent\textbf{The proof for type~I.}  Let $C$ be of type~I.
 
@@ -3080,8 +3227,10 @@ In Subsection~\ref{ss:fourexclude} the pairs of distinct branches at the marked 
 $3+6=9$ common points of $\mathcal E$ and $\overline{\mathcal E}$, the full intersection, and
 Abel's theorem turns this into a condition that fails.  For type~I there are only $8$ such pairs,
 and Abel's theorem determines the ninth point instead (Proposition~\ref{prop:ninthpoint}).  To
-exclude type~I one would have to show that neither alternative of
-Proposition~\ref{prop:ninthpoint} occurs; we have not decided this.
+exclude type~I by this method one would have to show that neither alternative of
+Proposition~\ref{prop:ninthpoint} occurs; we did not decide this by this method.
+Proposition~\ref{prop:typeonenone}(a) (added in revision~9) excludes type~I by another argument,
+so that in fact neither alternative occurs.
 \end{remark}
 
 \medskip\noindent\textbf{The proof for type~II.}  Let $C$ be of type~II.  Then
@@ -3330,16 +3479,279 @@ lies on $Z$, then $P=\pi(\delta_A(P))\in\pi(Z)\cap\R^2$ by Lemma~\ref{lem:tri}(i
 \end{proof}
 
 \begin{remark}\label{rem:alltwoopen}
-What remains open for bidegree $(4,4)$: whether type~I occurs, as a complex curve whose only
-points of the form $(z,\bar z)$ are the $p_i$ (Corollary~\ref{cor:typeonereal},
-Remark~\ref{rem:ninthpoint}); and whether type~II occurs for anchors
-in pairing position, for instance those of Example~\ref{ex:pairing}.  For type~II we have not
-decided whether $C$ is invariant under $\iota$.  The proof of Theorem~\ref{thm:alltwo}(b) gives
+In revision~7 this remark listed as open whether type~I occurs, as a complex curve whose only
+points of the form $(z,\bar z)$ are the $p_i$, and whether type~II occurs for anchors in pairing
+position, and it said that for type~II we had not decided whether $C$ is invariant under $\iota$.
+Revision~9 answers all three below: type~I does not occur and a curve of type~II is invariant
+under $\iota$ (Proposition~\ref{prop:typeonenone}), and type~II occurs
+(Example~\ref{ex:typetwo}).  What remains open for bidegree $(4,4)$: for which anchors in
+pairing position type~II occurs, for instance whether it occurs for those of
+Example~\ref{ex:pairing}; and whether a curve of type~II can contain infinitely many
+distance vectors of points of $B(A)$.  The proof of Theorem~\ref{thm:alltwo}(b) gives
 more than we use: $\mathfrak h$ maps $\mathfrak q_i$ and $\mathfrak q_i'$ to $\mathfrak q_k$ and
 $\mathfrak q_k'$, where $a_k=g(a_i)$, and the argument applied to $w$ instead of $z$ gives a
 Möbius involution that permutes $\bar a_1,\dots,\bar a_7,\infty$ without fixed points.  We have
 not examined whether these facts exclude further configurations.
 \end{remark}
+
+\medskip\noindent\textbf{Added in revision~9: type~I does not occur, and type~II occurs.}
+The following results answer the two questions that revision~7 left open, and the question
+whether a curve of type~II is invariant under $\iota$.
+Proposition~\ref{prop:typeonenone}(a) and the curve of Example~\ref{ex:typetwo}, with outlines of
+the proofs, were proposed by the AI review of revision~8 on certXiv (Section~\ref{ss:rev9});
+part~(b) of the proposition was observed by the AI instance that checked these claims for
+revision~9.  The proofs below were written out by the main agent.  We keep the notation of
+Lemma~\ref{lem:typeone}, with $a_\infty=\bar a_\infty=\infty$.
+
+\begin{proposition}\label{prop:typeonenone}
+Let $n=7$, let $Z\subset W_A$ be an irreducible curve with $g_Z\le1$, and suppose that the closure
+$C$ of $\pi(Z)$ has bidegree $(4,4)$.  The anchors may lie on a line.
+\begin{enumerate}
+\item[(a)] $C$ is not of type~I.
+\item[(b)] If $C$ is of type~II, then $\iota(C)=C$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Suppose that $C$ is of type~I, and let $C'=\iota(C)$.  As in the proof of
+Corollary~\ref{cor:typeonereal}, $C'$ is an irreducible curve of bidegree $(4,4)$ with
+multiplicity $2$ at every $p_i$, and $C'\ne C$ by Proposition~\ref{prop:typeonenotreal}.  Let
+$\beta\colon S\to\PP^1\times\PP^1$ be the blow-up of the eight points $p_i$, $i\in I$, with
+exceptional curves $E_i$, and let $F_1$ and $F_2$ be the classes of the pull-backs of the fibres
+$\{z=c\}$ and $\{w=c\}$.  Then $F_1^2=F_2^2=0$, $F_1\cdot F_2=1$, $E_i^2=-1$, the $E_i$ are
+orthogonal to each other and to $F_1$ and $F_2$, and $K_S=-2F_1-2F_2+\sum_iE_i$.  The strict
+transforms $\widehat C$ and $\widehat{C'}$ have the same class $L=4F_1+4F_2-2\sum_iE_i=-2K_S$, and
+$L^2=32-32=0$.  They are distinct irreducible curves, so $\widehat C\cdot\widehat{C'}=0$ shows
+that they are disjoint.
+
+\emph{The pencil.}  As $\widehat{C'}$ is linearly equivalent to $\widehat C$ and disjoint from
+it, the line bundle $\mathcal O_S(\widehat C)$ restricts to the trivial line bundle on $\widehat
+C$.  The exact sequence $0\to\mathcal O_S\to\mathcal O_S(\widehat C)\to\mathcal O_{\widehat
+C}\to0$, together with $h^1(\mathcal O_S)=0$ ($S$ is rational) and $h^0(\mathcal O_{\widehat
+C})=1$ ($\widehat C$ is integral and projective), gives $h^0(\mathcal O_S(L))=2$.  The sections
+with divisors $\widehat C$ and $\widehat{C'}$ have no common zero, so $|L|$ is a pencil without
+base points; it defines a morphism $\varphi\colon S\to\PP^1$, and every effective divisor of
+class $L$ is a fibre of $\varphi$.  Let $c_0$ and $c_1$ be the points with
+$\varphi^*(c_0)=\widehat C$ and $\varphi^*(c_1)=\widehat{C'}$; they are distinct.
+
+\emph{A double fibre.}  The curves of bidegree $(2,2)$ form a linear system of dimension eight,
+so one of them, $B$, passes through the eight points $p_i$.  Let $m_i\ge1$ be its multiplicity at
+$p_i$ and $\widehat B$ its strict transform, of class $2F_1+2F_2-\sum_im_iE_i$.  The effective
+divisor $2\widehat B+2\sum_i(m_i-1)E_i$ has class $L$, so it is a fibre of $\varphi$.  If
+$m_k\ge2$ for some $k$, then $E_k$ lies in a fibre, so $E_k\cdot L=0$; but $E_k\cdot L=2$.  Hence
+$m_i=1$ for all $i$, and $2\widehat B=\varphi^*(c_2)$ for a point $c_2$.  Every component of
+$2\widehat B$ has multiplicity at least two in it, whereas $\widehat C$ and $\widehat{C'}$ are
+reduced, so $c_2\ne c_0,c_1$.
+
+\emph{A bisection with three branch values.}  The sets $\{U,V\}$ and $\{U',V'\}$ have at most
+four elements together, so some $k\in I$ lies in neither.  Let $\widehat N$ be the strict
+transform of the fibre $\{z=a_k\}$.  This fibre passes through $p_k$ and through no other $p_i$,
+as the values $a_i$, $i\in I$, are distinct; so $\widehat N\cong\PP^1$ has class $F_1-E_k$, and
+$\widehat N\cdot L=4-2=2$.  So $\varphi$ restricts to a map $\psi\colon\widehat N\to\PP^1$ of
+degree two, and $\widehat N$ is not a component of a fibre of $\varphi$.  By
+Lemma~\ref{lem:typeone}(a) the two branches of $C$ at $p_k$ are smooth and transversal to
+$\{z=a_k\}$ ($\alpha=1$), so $\widehat C$ and $\widehat N$ do not meet on $E_k$; and by Lemma~\ref{lem:typeone}(b), $z^*(a_k)=X_k+Y_k+2R_k$, so away from $E_k$ they meet
+only at the point over $\nu(R_k)$, with intersection multiplicity two.  So
+$\psi^*(c_0)=\widehat C|_{\widehat N}$ is twice a point, and $\psi$ is ramified over $c_0$.  The
+involution $\iota$ fixes $p_k$ and maps the fibre $\{w=\bar a_k\}$ onto $\{z=a_k\}$.  By
+Lemma~\ref{lem:typeone}(a) and~(c), as $k\notin\{U',V'\}$, the curve $C$ meets $\{w=\bar a_k\}$
+at $p_k$ in two smooth branches transversal to it and otherwise only at $\nu(R'_k)$, with
+intersection multiplicity two; as $\iota$ is an antiholomorphic diffeomorphism, $C'$ meets
+$\{z=a_k\}$ in the same way, at $p_k$ and at $\iota(\nu(R'_k))$.  So $\psi^*(c_1)$ is twice a
+point, and $\psi$ is ramified over $c_1$.  Finally $\widehat B\cdot\widehat N=2-1=1$, so
+$\psi^*(c_2)=2\widehat B|_{\widehat N}$ is twice a point, and $\psi$ is ramified over $c_2$.  By
+the Riemann--Hurwitz formula a map $\PP^1\to\PP^1$ of degree two has exactly two branch values,
+whereas $c_0$, $c_1$, $c_2$ are three distinct ones.  This contradiction proves~(a).
+
+(b) Suppose that $C$ is of type~II and that $C'=\iota(C)$ is not $C$.  By
+Lemma~\ref{lem:typetwo}(a), $C$ has multiplicity $2$ at every $p_i$; as in the proof of
+Proposition~\ref{prop:fourstruct}(b), $C'$ is an irreducible curve of bidegree $(4,4)$ with
+multiplicity $2$ at every $p_i$.  The first two steps of the proof of~(a) use only these facts
+and $C'\ne C$; they give the pencil $\varphi$, the points $c_0\ne c_1$ and the double fibre
+$2\widehat B=\varphi^*(c_2)$ with $c_2\ne c_0,c_1$.  The third step uses
+Lemma~\ref{lem:typeone} only for the chosen $k$: the two branches of $C$ at $p_k$ are smooth and
+transversal to both fibres through $p_k$, $z^*(a_k)=X_k+Y_k+2R_k$ and $w^*(\bar
+a_k)=X_k+Y_k+2R'_k$.  By Lemma~\ref{lem:typetwo}(a) and~(b) this holds for every $k\in I$, so
+the third step applies to any $k$ and gives the same contradiction.  Hence $\iota(C)=C$.
+\end{proof}
+
+\begin{remark}\label{rem:halphen}
+In classical terms: blowing up $(\infty,\infty)$ turns $\PP^1\times\PP^1$ into the plane blown up
+in two points, and as no other $p_i$ lies on a fibre through $(\infty,\infty)$, $S$ is the plane
+blown up in nine distinct points.  Under the hypotheses of the proof, the pencil $|L|=|-2K_S|$
+is a Halphen pencil of index two
+(index two, as $h^0(-K_S)=1$: otherwise $|L|$ would have dimension at least two), and
+$2\widehat B$ is its double fibre.  The proof above uses only the facts it states.
+\end{remark}
+
+\begin{example}\label{ex:typetwo}
+A curve of type~II.  Let $T=\frac{\sqrt6+\sqrt2}2$ and $U=\frac{\sqrt6-\sqrt2}2$, so that $TU=1$,
+$T+U=\sqrt6$, $T-U=\sqrt2$, $T^2=2+\sqrt3$ and $U^2=2-\sqrt3$.  Let
+\[
+g(t)=\sqrt3\,(t^4-1)-4\sqrt2\,(t^3-t),\qquad G(z,w)=z^4+w^4+g(zw),
+\]
+and let $C_0\subset\PP^1\times\PP^1$ be the curve of bidegree $(4,4)$ defined by $G$.  Let
+$e_1,\dots,e_8$ be the roots of $(x^4-T^2)(x^4+U^2)$, numbered so that $e_8=\sqrt T$, and let
+$q_k=(e_k,\bar e_k)$; so $|e_k|^2=T$ if $e_k^4=T^2$ and $|e_k|^2=U$ if $e_k^4=-U^2$.  Let
+$M(x)=1/(x-e_8)$, $\bar M(w)=1/(w-\bar e_8)$ and $\Phi=(M,\bar M)$, an automorphism of
+$\PP^1\times\PP^1$; let $A$ be the set of the seven points of the plane with complex coordinates $a_k=M(e_k)=1/(e_k-e_8)$, $k=1,\dots,7$, and
+let $C=\Phi(C_0)$; so $\Phi(q_k)=p_k$ for $k\le7$ and $\Phi(q_8)=p_\infty$.  Then:
+\begin{enumerate}
+\item[(i)] the seven anchors are distinct and not on a line;
+\item[(ii)] $C$ is irreducible, it has an ordinary node at each of the eight points $p_i$ and no
+other singular point, and $g_C=1$;
+\item[(iii)] there are irreducible curves $Z\subset W_A$ whose projection has closure $C$, and for
+each of them $\Sigma=\emptyset$ and $g_Z=1$; so $C$ is of type~II;
+\item[(iv)] $\iota(C)=C$, and $C$ contains points $(z,\bar z)$ other than the $p_i$; so
+$\pi(Z)\cap\R^2\not\subseteq A$ for these curves $Z$, and part~(c) of Theorem~\ref{thm:alltwo}
+does not extend to anchors in pairing position;
+\item[(v)] $A$ is in pairing position, as Theorem~\ref{thm:alltwo}(b) requires: conjugating
+$x\mapsto-x$ by $M$ gives a Möbius involution that permutes $a_1,\dots,a_7,\infty$ without fixed
+points.
+\end{enumerate}
+\end{example}
+
+\begin{proof}
+\emph{The fibres through the points $q_k$.}  Let $e=e_k$ and write $w=t/e$.  Every monomial
+$z^iw^j$ of $G$ has $i-j\in\{-4,0,4\}$, so $G(e,t/e)=e^4+e^{-4}t^4+g(t)$.  If $e^4=T^2$, then
+$e^{-4}=U^2$, $\bar e=T/e$, and
+\[
+G(e,t/e)=2t^4-4\sqrt2\,t^3+4\sqrt2\,t+2=2(t-T)^2(t+U)^2 ;
+\]
+if $e^4=-U^2$, then $e^{-4}=-T^2$, $\bar e=U/e$, and
+\[
+G(e,t/e)=-2t^4-4\sqrt2\,t^3+4\sqrt2\,t-2=-2(t-U)^2(t+T)^2 ,
+\]
+as $(t-T)(t+U)=t^2-\sqrt2\,t-1$ and $(t-U)(t+T)=t^2+\sqrt2\,t-1$.  So the fibre $\{z=e\}$ meets
+$C_0$ at $q_k$ and at one further point, $(e,-U/e)$ or $(e,-T/e)$, each with intersection
+multiplicity two.  As $G(z,w)=G(w,z)$ and the set of the $e_k$ is closed under conjugation, the
+fibre $\{w=\bar e\}$ meets $C_0$ in the same way, at $q_k$ and at one further point.
+
+\emph{The points $q_k$ are ordinary nodes.}  By the two displayed identities $\partial G/\partial
+w$ vanishes at $q_k$, and by the symmetry so does $\partial G/\partial z$.  The identities also
+give $g(t)=2(t-T)^2(t+U)^2-U^2t^4-T^2=-2(t-U)^2(t+T)^2+T^2t^4+U^2$, hence $g'(T)=-4U^2T^3=-4T$,
+$g''(T)=4(T+U)^2-12U^2T^2=12$, $g'(U)=4T^2U^3=4U$ and $g''(U)=-4(T+U)^2+12T^2U^2=-12$.  With
+$G_{zz}=12z^2+w^2g''(zw)$, $G_{ww}=12w^2+z^2g''(zw)$ and $G_{zw}=g'(zw)+zw\,g''(zw)$ we find at
+$q_k$: if $e^4=T^2$, then $\bar e^2=e^2$, $G_{zz}=G_{ww}=24e^2$ and $G_{zw}=8T$, so the Hessian
+determinant is $576e^4-64T^2=512T^2$; if $e^4=-U^2$, then $\bar e^2=-e^2$,
+$G_{zz}=-G_{ww}=24e^2$ and $G_{zw}=-8U$, so it is $-576e^4-64U^2=512U^2$.  So each $q_k$ is an
+ordinary node, and its two branches are transversal to both fibres through $q_k$, as each of
+these fibres meets $C_0$ at $q_k$ with multiplicity two.
+
+\emph{Irreducibility.}  Let $\sigma(z,w)=(\mathrm iz,-\mathrm iw)$; it preserves $G$, as $i\equiv
+j\pmod4$ for every monomial $z^iw^j$ of $G$.  With $t=zw$ and $u=z^4$,
+\[
+z^4G(z,w)=u^2+g(t)\,u+t^4 ,
+\]
+so $(z,w)\mapsto(zw,z^4)$ maps $C_0$ to the curve $D\colon u^2+g(t)u+t^4=0$, and two points of
+$C_0$ with $z,w\notin\{0,\infty\}$ have the same image exactly if they lie in one orbit of
+$\sigma$.  The discriminant of $D$ over the $t$-line is $g^2-4t^4=(g+2t^2)(g-2t^2)$, and
+expanding shows
+\begin{gather*}
+g(t)+2t^2=(t-T)^2\bigl(\sqrt3\,t^2+2Ut+3-2\sqrt3\bigr),\\
+g(t)-2t^2=(t-U)^2\bigl(\sqrt3\,t^2-2Tt-3-2\sqrt3\bigr).
+\end{gather*}
+The two quadratic factors have the discriminants $16U^2$ and $16T^2$ and the roots
+$U/\sqrt3,-\sqrt3\,U$ and $\sqrt3\,T,-T/\sqrt3$; these four numbers are distinct, and none of
+them is $T$ or $U$.  So $g^2-4t^4=(t-T)^2(t-U)^2q(t)$ with a polynomial $q$ of degree four
+without multiple roots; hence $D$ is irreducible, and its normalisation $\widetilde D$, the curve
+$v^2=q(t)$, has genus one.  No fibre of a projection is a component of $C_0$: the coefficients of
+$w^4$ and of $w^0$ in $G(c,w)$ are $1+\sqrt3\,c^4$ and $c^4-\sqrt3$, which do not vanish
+together, the coefficient of $z^4$ in $G$ is $1+\sqrt3\,w^4\ne0$, and $G$ is symmetric.  So on
+every irreducible component of $C_0$ the function $z^4$ is not constant, the component is mapped
+onto $D$, and its normalisation, which maps onto $\widetilde D$, has genus at least one; in
+particular the component does not have bidegree $(1,d)$ or $(d,1)$, as such a curve is rational.
+The curve $C_0$ has no multiple component, as $G(0,w)=w^4-\sqrt3$ has four simple roots.  If
+$C_0$ were reducible, it would therefore be the union of two distinct curves of bidegree $(2,2)$
+and geometric genus at least one, that is, of two smooth curves of arithmetic genus one, and
+its singular points, among them the eight nodes $q_k$, would lie on both.  But a form
+$H=\sum_{i,j\le2}h_{ij}z^iw^j$ that vanishes at the eight points $q_k$ is a multiple of
+$(zw)^2-\sqrt6\,zw+1=(zw-T)(zw-U)$, which defines a reducible curve.  Indeed, the four points
+with $e_k^4=T^2$ are $(\sqrt T\,\mathrm i^m,\sqrt T\,\mathrm i^{-m})$, $m=0,\dots,3$, and $H$
+vanishes at them exactly if $\sum_{i-j\equiv r}h_{ij}T^{(i+j)/2}=0$ for every residue $r$ modulo
+$4$; the other four are $(\sqrt U\,\epsilon\,\mathrm i^m,\sqrt U\,\bar\epsilon\,\mathrm i^{-m})$
+with $\epsilon=e^{\pi\mathrm i/4}$, and give $\sum_{i-j\equiv r}h_{ij}U^{(i+j)/2}\epsilon^{i-j}=0$.
+For $r=2$ this gives $h_{20}+h_{02}=0$ and $h_{20}-h_{02}=0$; for $r=1$ it gives
+$h_{10}+Th_{21}=h_{10}+Uh_{21}=0$, for $r=3$ the same for $h_{01}$ and $h_{12}$; and for $r=0$
+it gives $h_{00}+Th_{11}+T^2h_{22}=h_{00}+Uh_{11}+U^2h_{22}=0$.  As $T\ne U$, the solutions are
+the multiples of $(h_{00},h_{11},h_{22})=(1,-\sqrt6,1)$ with all other $h_{ij}=0$.  So $C_0$ is
+irreducible.
+
+\emph{The genus.}  The fixed points of $\sigma$, $\sigma^2$ and $\sigma^3$ in
+$\PP^1\times\PP^1$ are $(0,0)$, $(0,\infty)$, $(\infty,0)$ and $(\infty,\infty)$, and none of them
+lies on $C_0$: $G(0,0)=-\sqrt3$, and the coefficients of $w^4$, $z^4$ and $z^4w^4$ in $G$ have the
+constant terms $1$, $1$ and $\sqrt3$.  So the group generated by $\sigma$ acts without fixed
+points on the normalisation $\widetilde C_0$, the quotient is birational to $D$ and hence
+isomorphic to $\widetilde D$, and the Riemann--Hurwitz formula for the unramified map
+$\widetilde C_0\to\widetilde D$ of degree four gives $2g_{C_0}-2=0$, so $g_{C_0}=1$.  The
+arithmetic genus of $C_0$ is $9$, so the $\delta$-invariants of its singular points add up to
+$8$; the eight nodes account for this, and $C_0$ has no other singular point.  As $\Phi$ is an
+automorphism of $\PP^1\times\PP^1$, this proves~(ii).
+
+\emph{The seven anchors.}  The $e_k$ are distinct, four of them lie on the circle $|x|^2=T$ and
+four on the circle $|x|^2=U$, and $T\ne U$; so no circle or line contains all eight.  As $M$
+maps the circles and lines through $e_8$ onto lines, the seven anchors $a_k$ are distinct and not
+on a line.  This is~(i).  For $k\le7$ we have $M(z)-M(e_k)=-(z-e_k)/((z-e_8)(e_k-e_8))$, so
+\[
+\bigl(M(z)-a_k\bigr)\bigl(\bar M(w)-\bar a_k\bigr)
+=\frac{(z-e_k)(w-\bar e_k)}{|e_k-e_8|^2\,(z-e_8)(w-\bar e_8)} ;
+\]
+this is the computation in the proof of Lemma~\ref{lem:inversive}(ii).  By the first two steps
+and~(ii), on
+$\widetilde C_0$ the divisors $z^*(e_k)$ and $w^*(\bar e_k)$ are $X_k+Y_k+2R_k$ and
+$X_k+Y_k+2R'_k$, where $X_k$ and $Y_k$ are the two points over the node $q_k$ and $R_k$, $R'_k$
+are the points over the further points of the two fibres, which are smooth points of $C_0$.  So
+$z^*(e_k)+w^*(\bar e_k)$ is even for every $k$, and so is the divisor of the right-hand side.
+Hence each of the functions $f_1,\dots,f_7$ of $A$ has even order at every point of $\widetilde
+C$, which $\Phi$ identifies with $\widetilde C_0$.  Irreducible curves $Z\subset W_A$ whose
+projection has closure $C$ exist, as $\pi$ is finite and surjective; for each of them
+case~\textup{(G)} holds and $\Sigma=\emptyset$, so $g_Z=1$ by Lemma~\ref{lem:RH}(i), as $g_C=1$.
+All eight multiplicities $\mu_i$ equal $2$ by~(ii).  This is~(iii).
+
+\emph{Reality and pairing.}  $G$ has real coefficients and $G(z,w)=G(w,z)$, so $G(\bar w,\bar
+z)=\overline{G(z,w)}$ and $\iota(C_0)=C_0$; as $\Phi$ commutes with $\iota$ (as in the proof of
+Lemma~\ref{lem:inversive}(i)), $\iota(C)=C$.  With $\zeta=e^{\pi\mathrm i/8}$ we have
+$G(\zeta,\bar\zeta)=\zeta^4+\bar\zeta^4+g(1)=\mathrm i-\mathrm i+0=0$, and $\zeta$ is none of the
+$e_k$, as $|\zeta|=1$.  So $\Phi(\zeta,\bar\zeta)=(M(\zeta),\overline{M(\zeta)})$ is a point of
+$C$ of the form $(z,\bar z)$ other than the $p_i$.  As $\pi$ is finite, hence closed, it maps
+each curve $Z$ of~(iii) onto $C\cap\C^2$, and the point of the plane with complex coordinate $M(\zeta)$ lies in $\pi(Z)\cap\R^2$,
+and it is not an anchor.  This is~(iv).  Finally, $x\mapsto-x$ permutes $e_1,\dots,e_8$ without
+fixed points, as its fixed points are $0$ and $\infty$; conjugating it by $M$ gives a Möbius
+involution that permutes $M(e_1),\dots,M(e_8)$, that is $a_1,\dots,a_7,\infty$, without fixed
+points, and $A$ is in pairing position by Remark~\ref{rem:pairing}(ii).  This is~(v).
+\end{proof}
+
+\begin{corollary}\label{cor:alltwo}
+\begin{enumerate}
+\item[(a)] Let $A$ be a set of seven points not on a line and not in pairing position.  Then no
+irreducible curve $Z\subset X_A$ of geometric genus at most one has a projection to
+$\PP^1\times\PP^1$ whose closure has bidegree $(4,4)$.
+\item[(b)] For the seven anchors $A$ of Example~\ref{ex:typetwo}, which are not on a line, $X_A$
+contains an irreducible curve of geometric genus one that does not lie over a line or circle.
+So Theorem~\ref{thm:class}(a) does not hold for these seven anchors, and the number eight in it
+cannot be lowered.  The same holds for every subset of $A$ of at least three points that is not
+contained in a line.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) By Theorem~\ref{thm:alltwo} the closure would be of type~I or of type~II.  Identify $X_A$
+with $W_A$ by Lemma~\ref{lem:tri}; then type~I does not occur by
+Proposition~\ref{prop:typeonenone}(a), and type~II requires pairing position by
+Theorem~\ref{thm:alltwo}(b).
+
+(b) Identify $X_A$ with $W_A$ by Lemma~\ref{lem:tri}, and let $Z$ be a curve as in
+Example~\ref{ex:typetwo}(iii); its geometric genus is one.  The closure of $\pi(Z)$ is the
+irreducible curve $C$ of bidegree $(4,4)$, while the closure of $\Gamma_\C$ for a line or circle
+$\Gamma$ has bidegree $(1,1)$; so $\pi(Z)\not\subseteq\Gamma_\C$.  Let $A'\subseteq A$ have at
+least three points, not on a line.  The map $W_A\to W_{A'}$ that forgets the square roots of the
+$f_k$ with $a_k\notin A'$ commutes with the projections to $\C^2$, so it maps $Z$ onto an
+irreducible curve $Z'$ with the same projection, and the normalisation of $Z$ maps onto that of
+$Z'$; so $Z'$ has geometric genus at most one.  It has geometric genus at least one, as the
+normalisation of $Z'$ maps onto that of $C$, which has genus one by Example~\ref{ex:typetwo}(ii);
+and $Z'$ does not lie over a line or circle.  By Lemma~\ref{lem:tri}, $W_{A'}$ is isomorphic to
+$X_{A'}$.
+\end{proof}
 
 \section{Curves of genus at most one: anchors on a line}\label{sec:line}
 
@@ -4303,8 +4715,9 @@ marked N in Table~\ref{tab:coverage7}, in Subsection~\ref{ss:fourfour} those mar
 Table~\ref{tab:coverage44}, Subsection~\ref{ss:fourreduce} (added in revision~5), whose
 polynomial identities are checked by exact computation outside Lean,
 Subsection~\ref{ss:fourexclude} (added in revision~6), whose proof uses the theory of plane
-cubics, and Subsection~\ref{ss:alltwo} (added in revision~7), whose proofs use curves of pairs
-in symmetric squares and curves of genus two.  A first target for a complete formal proof would
+cubics, and Subsection~\ref{ss:alltwo} (added in revision~7 and extended in revision~9), whose
+proofs use curves of pairs in symmetric squares, curves of genus two, a pencil of curves of
+arithmetic genus one on a blown-up surface and an explicit curve of genus one.  A first target for a complete formal proof would
 be the case of rational curves, which can be stated without the genus: if $z,w\in\C(t)$ are
 not both constant and all $(z-a_i)(w-\bar a_i)$, $1\le i\le n$, $n\ge8$, are squares in
 $\C(t)$, then $w=M_\Gamma(z)$ for a line or circle $\Gamma$ to which $\{a_i\}$ is adapted.
@@ -4393,6 +4806,20 @@ different; for the points $(1,0)$, $(0,7)$ and $(0,24)$, that they are not colli
 two of them are mirror images in the $x$-axis, that the set they form is adapted to it, and that
 the points $(\xi,0)$ of Example~\ref{ex:line} with $\xi=\pm\frac{693}{20},\pm\frac{160}{33}$ are
 at rational distance from all three.  Its output is in \lean{logs/check\_counterexamples.log}.
+The program \lean{code/rev9/check\_elliptic\_biquartic.py} (added in revision~9; Python standard
+library, exact arithmetic in $\Q(\sqrt2,\sqrt3)$, with a numerical part) checks
+Example~\ref{ex:typetwo}: the relations between $T$ and $U$; the restrictions of $G$ to the fibres
+through the eight points $q_k$; the derivatives of $g$ at $T$ and $U$ and the Hessian
+determinants $512T^2$ and $512U^2$; the factorisations of $g\pm2t^2$ and the roots of their
+quadratic factors; that no fibre of a projection is a component of $C_0$, that $G(0,w)$ has no
+multiple root, and that the fixed points of $\sigma$ do not lie on $C_0$; that the forms of
+bidegree $(2,2)$ through the eight points form a space of dimension one, spanned by
+$(zw)^2-\sqrt6\,zw+1$; and, as a second route to the singularities, that the discriminant of $G$
+with respect to $w$ is a non-zero constant times $(z^4-T^2)^3(z^4+U^2)^3$.  In floating point it
+checks that the seven anchors are distinct and not on a line, the transformation formula for the
+functions $f_k$, the pairing, and the point $(e^{\pi\mathrm i/8},e^{-\pi\mathrm i/8})$.  Two
+perturbations of $g$ serve as negative controls.  Its output is in
+\lean{logs/check\_elliptic\_biquartic.log}.  The proofs do not use it.
 
 \section{Remarks and open questions}\label{sec:open}
 
@@ -4401,26 +4828,29 @@ at rational distance from all three.  Its output is in \lean{logs/check\_counter
 general type (Section~\ref{sec:dist}).  For $n=7$, Theorem~\ref{thm:seven} (added in
 revision~3) reduces the question whether Theorem~\ref{thm:class}(a) still holds to curves $C$ of
 bidegree $(d,d)$ with $d\ge4$ and the multiplicities of Proposition~\ref{prop:seven}(ii); the
-inequalities of Lemmas~\ref{lem:ram} and~\ref{lem:mult} alone allow every $d\ge3$.  We know
-neither an example of such a curve nor a proof that there is none.  The first open case is
-$d=4$, with the two of the three numerical types listed after the proof of
-Theorem~\ref{thm:seven} in which all $\mu_i$ equal $2$; for them the reality argument of
-Proposition~\ref{prop:threethree} is not available, and this case is the most natural question
-left open by Theorem~\ref{thm:class}(a).  Subsection~\ref{ss:alltwo} (added in
-revision~7) shows that a curve of the type with $g_C=0$ passes over no real point other than
-the anchors and that a curve of the type with $g_C=1$ can exist only for anchors in pairing
-position (Theorem~\ref{thm:alltwo}); whether either type occurs is open
-(Remark~\ref{rem:alltwoopen}).  The remaining type, with multiplicities
-$3,1,2,\dots,2$ (the second in that list), does not occur (Corollary~\ref{cor:fourexclude}(a),
-added in revision~6).  For the type with multiplicities $3,1,2,\dots,2$,
+inequalities of Lemmas~\ref{lem:ram} and~\ref{lem:mult} alone allow every $d\ge3$.  The answer
+is negative: for the seven anchors of Example~\ref{ex:typetwo} (added in revision~9), which are
+not on a line, $X_A$ contains a curve of geometric genus one over a curve of bidegree $(4,4)$
+(Corollary~\ref{cor:alltwo}(b)).  Of the three numerical types with $d=4$ listed after the proof
+of Theorem~\ref{thm:seven}, the type with multiplicities $3,1,2,\dots,2$ does not occur
+(Corollary~\ref{cor:fourexclude}(a), added in revision~6), nor does the type with $g_C=0$ and
+all $\mu_i=2$ (Proposition~\ref{prop:typeonenone}(a), added in revision~9); a curve of the type
+with $g_C=1$ requires the anchors to be in pairing position (Theorem~\ref{thm:alltwo}(b), added
+in revision~7), and the curve of Example~\ref{ex:typetwo} is of this type.  For which anchors in
+pairing position it occurs is open (Remark~\ref{rem:alltwoopen}).  So the question becomes
+whether Theorem~\ref{thm:class}(a) holds for seven anchors not on a line and not in pairing
+position; by Corollary~\ref{cor:alltwo}(a) a curve that contradicts it lies over a curve of
+bidegree $(d,d)$ with $d\ge5$, which we have not treated.  For the type with multiplicities $3,1,2,\dots,2$,
 Subsection~\ref{ss:fourfour} (revision~4) reduces it to whether the system (N1), (N2) of
 Proposition~\ref{prop:fournormal} on a rational function of degree four has a solution with
 the further properties stated in Proposition~\ref{prop:fournormal}(b) and in the paragraph
 after it, Subsection~\ref{ss:fourreduce} (revision~5) reduces it to the conditions of
 Corollary~\ref{cor:fourreduced}, and Subsection~\ref{ss:fourexclude} (revision~6) shows that
-they cannot be satisfied.  We have not examined $n\le6$.
+they cannot be satisfied.  Apart from the subsets of the anchors of Example~\ref{ex:typetwo}
+(Corollary~\ref{cor:alltwo}(b)), we have not examined $n\le6$.
 Theorem~\ref{thm:uncond}(a) holds for every number of anchors.  For anchors on a line the number
-eight in Theorem~\ref{thm:class}(b) cannot be lowered (Remark~\ref{rem:seven}).
+eight in Theorem~\ref{thm:class}(b) cannot be lowered (Remark~\ref{rem:seven}), and by
+Corollary~\ref{cor:alltwo}(b) neither can the number eight in Theorem~\ref{thm:class}(a).
 \item \emph{Is $\cG(A)$ the right exceptional set?}  A line or circle of $\cG(A)$ carries
 curves of genus at most one, but these need not have infinitely many rational points.
 Examples~\ref{ex:line} and~\ref{ex:centre} show that each kind of exceptional
@@ -5120,8 +5550,8 @@ the step from it to Theorem~\ref{thm:alltwo}(b) checked by a fresh instance that
 itself and looks for exceptional cases; to check the real codimension four with the value
 $\infty$ fixed; to state general position by the excluded pairing position; to include the
 configuration with the map $1/x$ of Example~\ref{ex:pairing}, which the operator proposed, as
-showing that the condition can be satisfied while the existence of a curve of type~II remains
-open; and to prepare the revision as an unpublished draft with the consequence for bidegree
+showing that the condition can be satisfied while the existence of a curve of type~II was
+still open; and to prepare the revision as an unpublished draft with the consequence for bidegree
 $(4,4)$ first and the proofs for the two types given separately.  The fresh instance reports that
 it wrote down its own derivation of the step before it read the main agent's version.  It found
 no false step; it reported gaps of justification and points of presentation, all of which were
@@ -5146,6 +5576,18 @@ published.  The main agent checked the points of the review and wrote the correc
 (Section~\ref{ss:rev8}).  One further instance of Claude Opus~5.5 with a separate context reviewed the draft of
 revision~8; its findings, described in Section~\ref{ss:rev8}, were all taken into account, and
 the changes made after its review were checked by the main agent only.
+Revision~9 (11 December 2026) was written by Claude Opus~5.5 in a further continuation of the session.  The
+main agent read the public review of revision~8 on certXiv, made a first assessment and proposed
+to check its two mathematical claims completely and to prepare a revision; the operator agreed.
+The exclusion of type~I (Proposition~\ref{prop:typeonenone}(a)) and the curve of type~II
+(Example~\ref{ex:typetwo}) are not results of this session: they were proposed, with outlines of
+their proofs, by the AI system that wrote that review (Section~\ref{ss:rev9}).  The main agent
+checked them, wrote out the proofs and the program that checks the example, and made the changes
+listed in Section~\ref{ss:rev9}.  Part~(b) of Proposition~\ref{prop:typeonenone}, that a curve of
+type~II is invariant under $\iota$, was observed by the AI instance that checked the two claims
+(Section~\ref{ss:rev9}); the main agent checked its argument and wrote out the proof.  One further instance of Claude Opus~5.5 with a separate context reviewed the
+draft of revision~9; its findings, described in Section~\ref{ss:rev9}, were all taken into
+account, and the changes made after its review were checked by the main agent only.
 No human has verified the proofs.
 The operator did not contribute mathematical content beyond the task descriptions and is not
 responsible for errors.

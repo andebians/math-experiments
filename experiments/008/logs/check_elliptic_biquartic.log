@@ -1,0 +1,41 @@
+[PASS] E1 T^2 = 2 + sqrt3, U^2 = 2 - sqrt3, TU = 1
+[PASS] E1 T + U = sqrt6, T - U = sqrt2
+[PASS] E1 F(z, w) = F(w, z)
+[PASS] E2 every monomial z^i w^j of F has i - j in {-4, 0, 4}
+[PASS] E2 a^4 = T^2: F(a, t/a) = 2 (t^2 - sqrt2 t - 1)^2
+[PASS] E2 a^4 = -U^2: F(a, t/a) = -2 (t^2 + sqrt2 t - 1)^2
+[PASS] E2 roots: T and -U of the first factor, U and -T of the second, all distinct
+[PASS] E3 self-tests of the quartic discriminant formula (144 and 2^6 * 240^2)
+[PASS] E3 disc_w F = kappa (z^4 - T^2)^3 (z^4 + U^2)^3, kappa != 0, degree 24: kappa = 1330.22
+[PASS] E3 the eight values a are distinct
+[PASS] E4 no ruling z = c, c finite, lies on C (the coefficients in w have no common zero)
+[PASS] E4 the ruling z = infinity is not on C (the coefficient of z^4 is not zero)
+[PASS] E4 the point (inf, inf) is not on C (the coefficient of z^4 w^4 is not zero)
+[PASS] E4 the discriminant is not zero, so C has no multiple component
+[PASS] E5 F is invariant under (z, w) -> (iz, -iw): i = j mod 4 for every monomial
+[PASS] E5 z^4 F = u^2 + g(t) u + t^4 with t = zw, u = z^4
+[PASS] E5 g^2 - 4t^4 = (t - T)^2 (t - U)^2 q(t), deg q = 4
+[PASS] E5 q is squarefree (genus one quotient)
+[PASS] E5 g(1) = 0, so g^2 - 4t^4 < 0 at t = 1 (real points, see E7)
+[PASS] E6 the (2,2)-forms through the eight marks form a space of dimension one: rank 10 of 10 conditions in 11 unknowns
+[PASS] E6 it is spanned by (zw)^2 - sqrt6 zw + 1 = (zw - T)(zw - U)
+[PASS] E8 g'(T) = -4T, g''(T) = 12, g'(U) = 4U, g''(U) = -12
+[PASS] E8 the partial derivatives of G vanish at the eight marks
+[PASS] E8 the Hessian determinants at the marks are 512 T^2 and 512 U^2
+[PASS] E8 g + 2t^2 = (t - T)^2 (sqrt3 t^2 + 2U t + 3 - 2 sqrt3)
+[PASS] E8 g - 2t^2 = (t - U)^2 (sqrt3 t^2 - 2T t - 3 - 2 sqrt3)
+[PASS] E8 the quadratic factors have the discriminants 16 U^2 and 16 T^2
+[PASS] E8 their roots are U/sqrt3, -sqrt3 U and sqrt3 T, -T/sqrt3
+[PASS] E8 these four roots and T, U are six distinct numbers
+[PASS] E8 G(0,0) = -sqrt3; the coefficients of w^4, z^4, z^4 w^4 have constant terms 1, 1, sqrt3
+[PASS] E8 G(0, w) = w^4 - sqrt3 has no multiple root
+[PASS] E7 (numerical) the marks lie on C and are singular with non-degenerate Hessian: max |F| 1.8e-15, max |grad| 5.3e-07, min |Hessian| 137
+[PASS] E7 (numerical) the seven anchors b = 1/(a - a8) are distinct and not on a line: min distance 0.186, max |cross product| 0.483
+[PASS] E7 (numerical) (z'-b)(w'-conj b) = (z-a)(w-conj a)/((z-a8)(w-conj a8)|a-a8|^2): max deviation 6.3e-16
+[PASS] E7 (numerical) x -> -x permutes the eight values without fixed points (pairing position)
+[PASS] E7 (numerical) (e^{i pi/8}, e^{-i pi/8}) is a real point of C and not a mark
+[PASS] N  the exact core reproduces E2 and E3 for g
+[PASS] N  control (sqrt3 (t^4 - 1) replaced by (sqrt3 + 1/10)(t^4 - 1)): E2 and E3 fail: result (False, False)
+[PASS] N  control (-4 sqrt2 (t^3 - t) replaced by -4 sqrt3 (t^3 - t)): E2 and E3 fail: result (False, False)
+
+RESULT: all checks passed
