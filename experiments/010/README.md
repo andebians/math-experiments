@@ -1,6 +1,6 @@
 # 010 · The hierarchy of simultaneous power maps on finite groups
 
-**Revision 2** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
+**Revision 3** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
 
 Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE.md)
 
@@ -13,6 +13,12 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 **Reproduction.** Run **python3 check.py** here with Python 3.10+ and assertions enabled. The [checker](check.py) needs only the standard library. It constructs four cyclic instances, compares individual functional graphs for all exponent residues, evaluates the joint counts and checks their predicted distinctness up to 20 factors for the first pair. At order 288 expect 12 matching maps and scores 223488 and 202752. Check the [manifest](SHA256SUMS) with **shasum -a 256 -c SHA256SUMS**.
 
 **Limitations.** AI-generated working arguments and finite checks. No independent review, Lean verification of the new arguments or comprehensive novelty audit.
+
+## Exponent 42 census
+
+[Theorem 7 and Appendix A](paper.md) cover all 74 isomorphism types of exponent 42 through order 335. Among 481 same-order comparisons, four individual fixed-point counts already separate 478. The other three pairs have order 294 and pass all powers with a single verified permutation per pair. See the [enumeration proof](census.md) and run **python3 census.py** for the [direct computation](census.py). There is no GAP dependency or claim beyond order 335.
+
+The new [control](local_control.py) has 5,376 states, passes every exponent pair and satisfies the common-neighbour congruences. It fails a Sylow constraint. Run **python3 local_control.py** to check it.
 
 ## Exponent 42
 
@@ -48,8 +54,8 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 
 ## Dependent profiles
 
-[Support reconstruction](supports.md) resolves the entropy control of order 1764 with two pairs and extends to arbitrary powers of the affine factors in that note. With any added factor of exponent dividing 21, [Theorem 4](paper.md) reduces the earlier four pairs to three. The proof uses missing edges to match support labels before conditioning. Run **python3 supports.py** with [entropy.py](entropy.py) for the [finite checks](supports.py). This is an unreviewed sufficient result. General exponent 42 remains open.
+[Support reconstruction](supports.md) resolves the entropy control of order 1764 with two pairs and extends to arbitrary powers of the affine factors in that note. With any added factor of exponent dividing 21, [Theorem 6](paper.md) reduces the earlier four pairs to three. The proof uses missing edges to match support labels before conditioning. Run **python3 supports.py** with [entropy.py](entropy.py) for the [finite checks](supports.py). This is an unreviewed sufficient result. General exponent 42 remains open.
 
 ## Research manuscript
 
-[Reconstructing power maps from exponent pairs](paper.pdf) · [Editable manuscript](paper.md). The reconstruction proofs are self-contained. Section 8 draws on the square-root table and family in 004. [degree.py](degree.py) tests Lemma 3.2 and the nonconstant table of Section 5. [review_check.py](review_check.py) supplies the incidence checks from the [first technical review](review.md). Section 7 summarises the separate structural results with their proofs in the companion notes. This English research draft has no independent review or submission status. To typeset it on macOS, compile [render.swift](render.swift) with **swiftc render.swift -o render** and run **./render** in this directory. Quartz timestamps can change the PDF checksum on rebuilding.
+[Reconstructing power maps from exponent pairs](paper.pdf) · [Editable manuscript](paper.md). The reconstruction proofs are self-contained. The separate order-288 calculation remains in [the opening note](NOTE.md). [degree.py](degree.py) tests Lemma 5 and the nonconstant table of Section 5. [review_check.py](review_check.py) supplies the incidence checks from the [first technical review](review.md). Section 7 summarises the separate structural results with their proofs in the companion notes. This English research draft has no independent review or submission status. To typeset it on macOS, compile [render.swift](render.swift) with **swiftc render.swift -o render** and run **./render** in this directory. Quartz timestamps can change the PDF checksum on rebuilding.

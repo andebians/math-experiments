@@ -38,7 +38,7 @@ for (idx,page) in pages.enumerated(){
   draw(styled("MATH EXPERIMENTS     /     010","HelveticaNeue-Bold",8.6,teal),67,40)
   draw(styled("SIMULTANEOUS POWER MAPS","HelveticaNeue-Medium",8.6,ink),398,40)
   line(52);line(784)
-  draw(styled("Revised draft 2    /     12 December 2026","HelveticaNeue",9,ink),67,804)
+  draw(styled("Revised draft 3    /     12 December 2026","HelveticaNeue",9,ink),67,804)
   draw(styled(String(format:"%02d   /   %02d",idx+1,pages.count),"HelveticaNeue-Bold",9,teal),487,804)
   func layout(_ size:CGFloat,_ paint:Bool)->CGFloat {
     var y:CGFloat=70
@@ -49,6 +49,11 @@ for (idx,page) in pages.enumerated(){
         else if s.hasPrefix("## ") {s=String(s.dropFirst(3));fs=17;font="Georgia-Bold";gap=13;if y>71 {y+=6}}
         else if s.hasPrefix("### ") {s=String(s.dropFirst(4));fs=9.8;font="HelveticaNeue-Bold";c=teal;gap=14}
         else if box {s=String(s.dropFirst(2));fs=size+0.2;gap=6;c=teal}
+        if box && (s.contains("Models") || s.hasPrefix("  ")) {
+            font="Menlo"
+            fs=10.5
+            if s.contains("Models") { s="Order     Models     Pairs     Rejected   Verified" }
+        }
         let a=styled(s,font,fs,c)
         let ts=CTTypesetterCreateWithAttributedString(a)
         var start=0

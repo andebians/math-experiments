@@ -1,25 +1,27 @@
 # Independent review request · Experiment 010
 
-[Revision 2 (PDF)](paper.pdf) · [Manuscript](paper.md) · [Technical self-review of revision 1](review.md)
+[Revision 3 (PDF)](paper.pdf) · [Manuscript](paper.md) · [Technical self-review of revision 1](review.md)
 
 **Question for the referee.** Do the proposed reconstructions actually yield one simultaneous bijection against an arbitrary comparison group of exponent 42, even though each tested pair has a separate witness? Please identify any unsupported inference by theorem and paragraph. A counterexample to a lemma or a suggested repair would be especially useful. The general implication for all groups is left open.
 
 ### Points to examine
 
-1. **Lemma 1 and Theorem 2, pp. 2–3.** Can the origin be reserved in the largest link fibre, and can unit-equivariant choices be made consistently along each base orbit? Does the cut argument handle the indistinguishable supports on faces containing 2?
-2. **Theorem 3, p. 4.** Do the four witnesses transfer the required marginal and joint entropies? In particular, the two odd cuts give unlabelled multiplicities. Does the equality case force an intersection table compatible with the separately chosen labels?
-3. **Lemma 3.2 and examples, pp. 5–6.** Check that the one-row or one-column argument works with different choices on each axis and degree. The order-756 example has a nonconstant table on purpose.
-4. **Theorem 4, pp. 7–8.** Check the probe component count and alignment in a comparison group with no assumed decomposition. Does the Z profile follow from support alone after transfer? The claimed list for an extra odd factor omits the cut at 7.
-5. **Context, pp. 9–13.** Are there earlier results that subsume the pairwise tests or the use of common support? The structural results on p. 9 are related work and do not enter Theorems 2–4.
+1. **Proposition 1 and Theorem 2.** Check both directions of graph reconstruction, especially the origin in the largest link fibre and the choices along a base generator orbit.
+2. **Gluing lemma and Theorem 3.** Do the two endpoint replacements preserve the odd incidence relation? Are the joint sizes transferred without importing a common labelling?
+3. **Lemma 5 and Theorem 6.** Check the one-row case and the probe alignment. Does support determine the entire Z profile after transfer?
+4. **Theorem 7 and Appendix A.** Please check completeness independently, ideally by a SmallGroups census for the six orders 42, 84, 126, 168, 252 and 294. Scrutinise the exceptional order-168 case and the action parameters at 252 and 294. Can you confirm that the four counts suffice through order 335?
+5. **Section 8.** Does the 5,376-state abstract control satisfy all stated congruences? What additional conditions could rule out such systems?
 
-### Changes and evidence
+### Revision 3
 
-The earlier draft used four tests in both affine applications. Revision 2 uses two for the directly indecomposable example and three for the family with an added odd factor. These are sufficient bounds. Section 4 gives an integer check, Section 5 a nonconstant example, and Section 8 the two square-root rows. The text distinguishes prior separation results from the present reconstruction question.
+The graph criterion now opens the argument. The two-sided gluing step is explicit. The manuscript explains the scope of the period method at 30, 42 and nonsquarefree exponents. The new computation compares actual groups and verifies all 42 powers for each positive pair. The prior structural survey and amplification discussion remain in separate notes. No assertion of minimal test counts or priority is intended.
 
 Run the following from experiments/010 with Python 3.10 or later and assertions enabled.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
+python3 census.py
+python3 local_control.py
 python3 nine.py
 python3 entropy.py
 python3 degree.py
