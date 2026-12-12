@@ -19,3 +19,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 ## Group obstruction to the 117-state control
 
 [Cycles and paths](cycles.md) rules out both control graphs as components at exponent 42, even with arbitrary nonempty classes of twins. It proves reconstruction using three pairs of primary projections when each class has at most one neighbouring class of each other colour in both reduced graphs. A counterexample at exponent 42 must therefore branch in at least one graph. The proof uses a published classification and has no independent review or Lean verification. Run **python3 cycles.py** for the [finite checks](cycles.py), including the contrasting example at exponent 30.
+
+## First branching case
+
+[Two neighbours of one colour](branches.md) gives a structural reduction at exponent 42 under a bound of two neighbouring classes per colour, and a sufficient reconstruction test when the attachment data are unique. [Examples](branch-check.md) cover a group of order 84 and two abstract systems with a repeated attachment. Run **python3 branches.py** with [nine.py](nine.py) alongside the [checker](branches.py). A group counterexample remains open. The general arguments are unreviewed and not formalised.

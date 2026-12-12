@@ -26,6 +26,9 @@ footer{border-top:1px solid;margin-top:2rem;padding-top:1rem;font-size:.92rem}
 <h2>Where groups differ</h2>
 <p>Group conjugation rules out both cycles of the 117-state example at exponent 42. When prime-order elements with identical neighbours of other colours are merged within each colour, a counterexample needs at least one class with two distinct neighbouring classes of the same colour. The proof uses a classification of groups in which every nonidentity element has prime order.</p>
 <p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/cycles.md">Read the cycle and path proofs</a> · <a href="cycles.py">Reproduce the finite checks</a></p>
+<h2>When a neighbour branches</h2>
+<p>At exponent 42, two neighbouring classes of the same colour must have nested neighbourhoods if there is no third such neighbour. A reconstruction criterion uses their degrees. A group of order 84 passes the criterion. Two abstract systems on 215 states show how repeated degrees can hide the attachment of an extra leaf.</p>
+<p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/branches.md">Structural proof</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/branch-check.md">Examples</a> · <a href="branches.py">Checker</a></p>
 <h2>What products tell us</h2>
 <p>Take the two groups of order 288 in <a href="../004/index.html">Experiment 004</a>. Their individual power maps agree up to relabelling. Counting solutions of a system involving squares and cubes gives 223,488 for one group and 202,752 for the other.</p>
 <p>These counts multiply on direct products. With <i>n</i> factors we get <i>n</i> + 1 distinguishable classes of order 288<sup><i>n</i></sup>, all agreeing on individual maps. The very same two exponents still separate them. To find a gap between two and three we need a different construction.</p>
