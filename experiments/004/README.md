@@ -26,3 +26,11 @@ The open questions above describe revision 2. Two subsequent arguments are avail
 Both are AI-generated conventional proofs. They have no independent human review, Lean verification or new literature audit.
 
 [Two exponents for coprime abelian-by-abelian split extensions](hall-pair.md) extends the two-exponent conclusion to this class with arbitrarily many prime divisors. The proof uses counts of constrained maps from rooted trees. Run `python3 check_hall.py` to check the counting steps on a group of order 2100. This further addendum has the same review limitations.
+
+### Nonabelian cases and the two-exponent question
+
+- [Colouring the primes](mixed-primes.md) bounds the required number of maps using pairs of primes that admit both commuting and noncommuting primary elements. A two-versus-three gap requires an odd cycle of such pairs.
+- [Mixed triangle search](mixed-search.md) reports the finite diagonal search. Run `python3 mixed.py` with Python 3.10+.
+- [Nonabelian complements](dihedral.md) proves a two-map criterion extending the tested family to arbitrary dimensions under the stated action hypothesis.
+
+These AI-generated arguments have no independent review, formal verification or priority claim. The general question remains open.
