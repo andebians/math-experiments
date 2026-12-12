@@ -29,3 +29,5 @@ The first three checks cover explicit constructions and selected finite instance
 [Wedges and two-terminal graphs](009_arms.md) reduce the upper bounds for levels 7 and 9 to 15 and 31 vertices. They also yield a sharp restricted minimum for separated arms with at least two active coordinates each, plus an asymptotically sharp leading factor at odd levels for rank one. Run [check_arms.py](check_arms.py) with `python3 -B check_arms.py`.
 
 [Contraction and girth](009_girth.md) derive a Moore bound when cycles through singleton frames have few active non-singleton frames. The argument uses three cited graph theorems. Run [check_girth.py](check_girth.py) with `python3 -B check_girth.py` for small tests of the lift and the numerical inequalities.
+
+[Comparable set differences](009_boolean.md) give a proposed exact minimum and two extremal forms for sufficiently large dimensions. This covers the one-active-coordinate exception for separated arms and the rank-one case with a singleton frame. The stability argument adapts ideas of Ellis and Sudakov. [check_boolean.py](check_boolean.py) checks the size formula in dimensions 2 through 6 with `python3 -B check_boolean.py`.
