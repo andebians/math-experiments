@@ -36,3 +36,5 @@ Both are AI-generated conventional proofs. They have no independent human review
 These AI-generated arguments have no independent review, formal verification or priority claim. The general question remains open.
 
 The [rotation family](rotation-family.md) gives unboundedly many two-power classes within a single individual-power class as the order grows. Powers 35 and 36 admit a common bijection while powers 2 and 3 distinguish the groups. Run `python3 rotation_check.py` for the smallest instance of the family and its control. The general proof has no independent review or Lean verification.
+
+The [separate twist theorem](rotation-reconstruction.md) recovers an all-power bijection from powers 35 and 36 for the specified actions with nontrivial rotations when no plane has both central twists. Run `python3 rotation_patterns.py` for finite checks of the reconstruction. This conventional argument has no independent review or Lean verification.
