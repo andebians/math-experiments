@@ -27,3 +27,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 ## Repeated attachments
 
 [Path reconstruction](path-recovery.md) removes the unique-key hypothesis for exponent 42 under the two-neighbour bound when there is no element of order 42. Six tests suffice. The same argument handles triangle components with distinct size signatures and identical repeats as specified in Section 6. Run **python3 paths.py** with [branches.py](branches.py) and [nine.py](nine.py) alongside the [checker](paths.py). The examples have orders 84 and 168. The proof depends on the earlier branching argument and remains unreviewed.
+
+## Repeated triangles
+
+[Triangle reconstruction](triangles.md) removes the remaining signature condition at exponent 42. Under the two-neighbour bound in both groups, six pairs suffice even with elements of order 42. The proof uses a classification of simple groups and the preceding path and branching arguments. It is unreviewed and has no Lean verification. Run **python3 triangles.py** alongside branches.py and nine.py for [local checks](triangles.py) at orders 42, 84, 168 and 1344. Branching into three or more classes of one colour remains open.

@@ -32,6 +32,9 @@ footer{border-top:1px solid;margin-top:2rem;padding-top:1rem;font-size:.92rem}
 <h2>Repeated attachments on paths</h2>
 <p>Under the two-neighbour bound at exponent 42, six pairs suffice when neither group contains an element of order 42. The extra leaf in the 215-state control is incompatible with group conjugation. The remaining ambiguity under this bound requires repeated triangle data.</p>
 <p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/path-recovery.md">Read the reconstruction argument</a> · <a href="paths.py">Check groups of orders 84 and 168</a></p>
+<h2>Repeated triangles</h2>
+<p>The next argument resolves that ambiguity using Sylow 2-subgroups. Six pairs suffice at exponent 42 if every class in each graph has at most two neighbours of each other colour after reduction. The proof relies on classification and awaits independent review.</p>
+<p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/triangles.md">Read the triangle proof</a> · <a href="triangles.py">Check four groups up to order 1344</a></p>
 <h2>What products tell us</h2>
 <p>Take the two groups of order 288 in <a href="../004/index.html">Experiment 004</a>. Their individual power maps agree up to relabelling. Counting solutions of a system involving squares and cubes gives 223,488 for one group and 202,752 for the other.</p>
 <p>These counts multiply on direct products. With <i>n</i> factors we get <i>n</i> + 1 distinguishable classes of order 288<sup><i>n</i></sup>, all agreeing on individual maps. The very same two exponents still separate them. To find a gap between two and three we need a different construction.</p>
