@@ -31,3 +31,5 @@ The first three checks cover explicit constructions and selected finite instance
 [Contraction and girth](009_girth.md) derive a Moore bound when cycles through singleton frames have few active non-singleton frames. The argument uses three cited graph theorems. Run [check_girth.py](check_girth.py) with `python3 -B check_girth.py` for small tests of the lift and the numerical inequalities.
 
 [Comparable set differences](009_boolean.md) give a proposed exact minimum and two extremal forms for sufficiently large dimensions. This covers the one-active-coordinate exception for separated arms and the rank-one case with a singleton frame. The stability argument adapts ideas of Ellis and Sudakov. [check_boolean.py](check_boolean.py) checks the size formula in dimensions 2 through 6 with `python3 -B check_boolean.py`.
+
+[Spanning subgraphs and sparse wedges](009_sparse.md) construct level k with N vertices and 2N−k edges, and prove a matching edge bound under propagation by opposite square edges. Run [check_sparse.py](check_sparse.py) with `python3 -B check_sparse.py` in this directory alongside check_arms.py.
