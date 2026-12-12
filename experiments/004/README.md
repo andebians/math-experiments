@@ -24,3 +24,5 @@ The open questions above describe revision 2. Two subsequent arguments are avail
 - [One exponent per prime](prime-powers.md) proves the two-exponent assertion for orders with two distinct prime divisors and a bound for general orders. The unrestricted two-exponent question remains open.
 
 Both are AI-generated conventional proofs. They have no independent human review, Lean verification or new literature audit.
+
+[Two exponents for coprime abelian-by-abelian split extensions](hall-pair.md) extends the two-exponent conclusion to this class with arbitrarily many prime divisors. The proof uses counts of constrained maps from rooted trees. Run `python3 check_hall.py` to check the counting steps on a group of order 2100. This further addendum has the same review limitations.
