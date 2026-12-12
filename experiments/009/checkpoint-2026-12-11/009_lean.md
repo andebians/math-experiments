@@ -39,6 +39,6 @@ Die beiden letzten Sätze benötigen laut Lean keine Axiome. Die übrigen vier m
 
 Im [arithmetischen Beweis](009_bridge.md) kann man rationale Terme durch Multiplikation mit einem gemeinsamen Nenner und Entfernen eines gemeinsamen Zweierfaktors ganzzahlig machen und einen ungeraden Term als Schlusswert wählen. Eine Halbierung mit anschliessender globaler Verdopplung lässt diesen Wert unverändert und verdoppelt alle alten Richtungen. Genau diesen Schritt iteriert `pad`.
 
-## Offene Formalisierung
+## Fortsetzung
 
-Die rationale Normalisierung, die Gewinnung der Fallunterscheidung samt Umordnung und minimaler vorzeichenbehafteter Relation, die vollständige Induktion über die Lösungslisten und die Höhenabschätzungen sind noch nicht formalisiert. Ebenso fehlen die Rückrichtung über die Kreisbasis, die Stufenbestimmung und die allgemeine untere Schranke [ohne K₄-Minor](009_series.md). Die Lean-Sätze belegen daher noch nicht die gesamte arithmetische Äquivalenz oder die Minimalität der Konstruktion.
+Der [vollständige Lean-Stand](009_verified.md) enthält inzwischen die rationale Höhenübertragung, beide Listenverfahren und deren exakte Korrektheit. Diese Notiz beschreibt nur die ersten drei Module.

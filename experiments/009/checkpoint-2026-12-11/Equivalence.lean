@@ -13,7 +13,7 @@ def QGraphBound (S : QUnits) (k N : Nat) : Prop :=
     (∀ p q, Sparse p q → S.ok (f q - f p)) →
     ∀ p q r s, Sparse p q → Sparse r s → QNear N (f q - f p) (f s - f r)
 
-theorem equation_lattices (hk : 3 ≤ k) :
+theorem equation_lattices (hk : 1 ≤ k) :
     QEqBound S k N ↔ ∀ d, EqBound (lattice S d) k N := by
   constructor
   · intro h d xs len ok hm x hx y hy
@@ -90,11 +90,11 @@ theorem graph_lattices :
 
 theorem rational_graph_to_equation (hk : 3 ≤ k) (pos : N > 0)
     (g : QGraphBound S k N) : QEqBound S k ((4^k * (4*N))^k) :=
-  (equation_lattices hk).mpr (fun d => graph_to_equation pos (graph_lattices.mp g d))
+  (equation_lattices (k := k) (by omega)).mpr (fun d => graph_to_equation pos (graph_lattices.mp g d))
 
 theorem rational_equation_to_graph (hk : 3 ≤ k) (pos : N > 0)
     (e : QEqBound S k N) : QGraphBound S k ((4*N)^edgeCount k) :=
-  graph_lattices.mpr (fun d => equation_to_graph hk pos ((equation_lattices hk).mp e d))
+  graph_lattices.mpr (fun d => equation_to_graph hk pos ((equation_lattices (k := k) (by omega)).mp e d))
 
 theorem rational_equivalence (S : QUnits) (k : Nat) (hk : 3 ≤ k) :
     (∃ N > 0, QEqBound S k N) ↔ (∃ M > 0, QGraphBound S k M) := by

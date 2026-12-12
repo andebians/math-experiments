@@ -156,8 +156,8 @@ theorem mark_mask (f : Int → Bool) (l : List Int) :
       · exact congrArg (@Prod.fst Bool (Mask l)) he
       exact g (congrArg (@Prod.snd Bool (Mask l)) he) y hy
 
-theorem graph_to_equation {U : Units} {k N : Nat} (pos : N > 0)
-    (gb : GraphBound U k N) : EqBound U k ((4^k * (4*N))^k) := by
+theorem graph_to_short {U : Units} {k j N : Nat} (le : j ≤ k) (pos : N > 0)
+    (gb : GraphBound U k N) : EqBound U j ((4^j * (4*N))^j) := by
   intro xs len ok hm
   rw [← len]
   apply chain_bound
@@ -173,12 +173,16 @@ theorem graph_to_equation {U : Units} {k N : Nat} (pos : N > 0)
       obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hb
       rw [List.length_map] at e
       exact agree x hx y hy e
-  have z := gap_balance gb _ (by simp [len]) h (by unfold mass; rw [mark_val]; exact hm.1)
+  have z := gap_balance gb _ (by simpa [len] using le) h (by unfold mass; rw [mark_val]; exact hm.1)
   obtain ⟨t,e,ha,hb⟩ := mark_mask f xs
   intro x hx y hy
   rcases hm.2 t (e.trans z) with a|b
   · exact (ha a x hx).trans (ha a y hy).symm
   exact (hb b x hx).trans (hb b y hy).symm
+
+theorem graph_to_equation {U : Units} {k N : Nat} (pos : N > 0)
+    (gb : GraphBound U k N) : EqBound U k ((4^k * (4*N))^k) :=
+  graph_to_short (Nat.le_refl k) pos gb
 
 #print axioms graph_to_equation
 end Bridge

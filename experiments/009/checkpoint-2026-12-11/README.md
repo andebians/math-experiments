@@ -1,6 +1,6 @@
 # Experiment 009 · Research checkpoint, 11 December 2026
 
-These German working notes extend [the original notes](../NOTE.md) and [the A_n supplement](../NOTE_An.md). They are AI-generated proof drafts. They have not been formally verified or reviewed by a human expert. The original results and audit remain separate.
+These German working notes extend [the original notes](../NOTE.md) and [the A_n supplement](../NOTE_An.md). They are AI-generated proof drafts. The [Lean verification report](009_verified.md) identifies the formally verified results. Independent human review is pending. The original results and audit remain separate.
 
 | Question | Draft result | Reproduction |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ The first three checks cover explicit constructions and selected finite instance
 
 [Arithmetic equivalence](009_bridge.md) reduces nondegenerate rational S-unit equations through length k to one fixed graph without a K₄ minor and conversely when 2 belongs to S. See [prior work and limitations](009_prior.md). Run [check_bridge.py](check_bridge.py) with `python3 -B check_bridge.py` for the bounded tests.
 
-[Lean verification of the integer core](Bridge.lean) of the [arithmetic equivalence](009_bridge.md). Run `lean Bridge.lean` with Lean 4.24.0 and its bundled Std. After clearing denominators and choosing an odd closing term, `padding` preserves minimality and distinct subset sums, `placement` proves injectivity and the edge difference conditions on the full wedge given distinct subset sums, and `collision` finds a shorter minimal block linking a chosen residual term to a doubled term given the partition and equality. The file prints the axioms used. These results do not yet formalize the full rational equivalence, the height bounds or the graph extremal theorem.
+[Lean verification of the integer core](Bridge.lean) of the [arithmetic equivalence](009_bridge.md). Run `lean Bridge.lean` with Lean 4.24.0 and its bundled Std. After clearing denominators and choosing an odd closing term, `padding` preserves minimality and distinct subset sums, `placement` proves injectivity and the edge difference conditions on the full wedge given distinct subset sums, and `collision` finds a shorter minimal block linking a chosen residual term to a doubled term given the partition and equality. The file prints the axioms used. Later modules extend this initial snapshot to rational heights and exact lists. The graph extremal theorem remains outside the formalization.
 
 [Lean reproduction and scope](009_lean.md) covers all three files. [Recovery.lean](Recovery.lean) adds the sparse edge and term recovery proof. [Corners.lean](Corners.lean) verifies the rectangle lemma and S-primality for the whole sparse family without axioms. Compile the modules in dependency order as described in the reproduction note.
 
@@ -65,3 +65,5 @@ The first three checks cover explicit constructions and selected finite instance
 [Quotients](Palette.lean), [normalized rows](Rows.lean) and [explicit edge order](Arcs.lean) give finite candidate generators in both directions. Compile Palette, Rows and Arcs after Fixed. Theorem `Bridge.finite_transfers` proves coverage, not validity of every generated row. The input may use any one pivot per solution. The output bounds are for proofs of effectivity, not practical search sizes.
 
 [Term checks](CheckTerms.lean), [graph decoding](Decode.lean), [row filters](Filters.lean) and [S-unit membership](Smooth.lean) prove exact list transfers for finite prime lists containing 2. [Smoke tests](Smoke.lean) include degenerate equations, invalid placements and edge counts. The earlier provisional enumeration counted both coincident switches in dimension one. The current order lists that edge once, and the corrected height bound uses the resulting M. Rebuild all modules from source.
+
+[Main.lean](Main.lean) proves `Bridge.all_lengths` for every length from 2 through k using one fixed sparse graph. The converse requires only length k. Run `sh verify_lean.sh` with Lean 4.24.0 for a clean build and the smoke tests. The [verification report](009_verified.md) explains the exact hypotheses, the improved bound and the remaining open problems.
