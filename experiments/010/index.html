@@ -20,6 +20,9 @@ footer{border-top:1px solid;margin-top:2rem;padding-top:1rem;font-size:.92rem}
 <h1>The hierarchy of simultaneous power maps on finite groups</h1>
 <aside>Suppose every pair of exponents admits a common bijection between two finite groups that respects both powers. Must one bijection respect all powers?</aside>
 <p>This question is open in our notes. The distinction is whether the bijection can depend on the chosen pair. At exponent 42 there are 861 unordered pairs of distinct residues to consider.</p>
+<h2>From 861 pairs to nine</h2>
+<p>For finite groups whose exponent divides 42, nine specified pairs suffice. The proof sorts powers by which prime components survive. A separate example on 117 states passes all 861 pairs but fails a triple. It is an abstract system outside the class of finite groups.</p>
+<p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/nine.md">Read the nine-test argument</a> · <a href="nine.py">Reproduce the checks</a></p>
 <h2>What products tell us</h2>
 <p>Take the two groups of order 288 in <a href="../004/index.html">Experiment 004</a>. Their individual power maps agree up to relabelling. Counting solutions of a system involving squares and cubes gives 223,488 for one group and 202,752 for the other.</p>
 <p>These counts multiply on direct products. With <i>n</i> factors we get <i>n</i> + 1 distinguishable classes of order 288<sup><i>n</i></sup>, all agreeing on individual maps. The very same two exponents still separate them. To find a gap between two and three we need a different construction.</p>

@@ -11,3 +11,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 **Reproduction.** Run **python3 check.py** here with Python 3.10+ and assertions enabled. The [checker](check.py) needs only the standard library. It constructs four cyclic instances, compares individual functional graphs for all exponent residues, evaluates the joint counts and checks their predicted distinctness up to 20 factors for the first pair. At order 288 expect 12 matching maps and scores 223488 and 202752. Check the [manifest](SHA256SUMS) with **shasum -a 256 -c SHA256SUMS**.
 
 **Limitations.** AI-generated working arguments and finite checks. No independent review, Lean verification of the new arguments or comprehensive novelty audit.
+
+## Exponent 42
+
+[Nine tests](nine.md) suffice to decide whether every exponent pair admits a common witness when the group exponent divides 42. A control on 117 states passes every pair and fails a triple outside the class of groups. The finite group question remains open. Run **python3 nine.py** with assertions enabled to check the [residue classification, order-42 groups and control](nine.py). The proof of the reduction is informal and has not been independently reviewed.
