@@ -49,3 +49,5 @@ The first three checks cover explicit constructions and selected finite instance
 [Orientation codes](009_orientations.md) sharpen the split-colouring bound for proportionality classes of bounded size. Run [check_orientations.py](check_orientations.py) with `python3 -B check_orientations.py` for exact integer inequalities and path tests.
 
 [Two fixed hitting sets](009_pinning.md) give the sharp asymptotic exponent when minimal nonzero cycle supports have subexponential intersection degree. The block version allows repeated pieces. Run [check_pinning.py](check_pinning.py) with `python3 -B check_pinning.py`.
+
+[Arithmetic equivalence](009_bridge.md) reduces nondegenerate rational S-unit equations through length k to one fixed graph without a K₄ minor and conversely when 2 belongs to S. See [prior work and limitations](009_prior.md). Run [check_bridge.py](check_bridge.py) with `python3 -B check_bridge.py` for the bounded tests.
