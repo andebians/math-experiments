@@ -25,3 +25,5 @@ The first three checks cover explicit constructions and selected finite instance
 ## Further bounds, 12 December 2026
 
 [Proportional coordinates](009_parallel.md) give a lower bound for arbitrary rank when the number of active classes on each nonzero simple cycle is sublinear in k. The general exponent remains open. Run [check_parallel.py](check_parallel.py) with `python3 -B check_parallel.py` for small exact tests.
+
+[Wedges and two-terminal graphs](009_arms.md) reduce the upper bounds for levels 7 and 9 to 15 and 31 vertices. They also yield a sharp restricted minimum for separated arms with at least two active coordinates each, plus an asymptotically sharp leading factor at odd levels for rank one. Run [check_arms.py](check_arms.py) with `python3 -B check_arms.py`.
