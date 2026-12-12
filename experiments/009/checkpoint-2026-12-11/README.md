@@ -43,3 +43,5 @@ The first three checks cover explicit constructions and selected finite instance
 [Series and parallel composition](009_series.md) gives a proposed exact order N(k) for every level k ≥ 3 in the entire class of graphs without a K₄ minor. The lower bound only uses a colouring with a nonzero cycle and support at least k on each nonzero cycle.
 
 [Two-terminal structure tests](009_series_tests.md) check the reduced form through nine vertices and give a criterion for iterated replacements of triangle edges through arbitrary depth, tested through eleven vertices. Run `python3 -B check_ab.py` and `python3 -B check_series.py`.
+
+[Local grid projections](009_skeleton.md) prove k ≤ 2 log₂ n + t − 2 when a multigraph on t vertices is expanded by internally disjoint flat networks. The exponent is thus sharp for t = o(k), even with unrestricted minors and cycle image rank.
