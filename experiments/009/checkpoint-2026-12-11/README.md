@@ -37,3 +37,5 @@ The first three checks cover explicit constructions and selected finite instance
 [The rectangle corner lemma](009_corners.md) removes the square-propagation assumption from the construction, reducing the edge count to 3(N−1)/2 at unchanged order and level. Run [check_corners.py](check_corners.py) with `python3 -B check_corners.py` alongside check_arms.py.
 
 [Matching cuts](009_matching.md) settle the edge count at the fixed order of the corner construction via a theorem of Bonsma, Farley and Proskurowski. Minimal order for unrestricted level k remains open.
+
+[Exhaustive small cases](009_finite.md) extend the comparable-difference minimum through dimension eight. This establishes the 23- and 31-vertex minima at levels 8 and 9 for the specified arm and singleton rank-one classes. The note gives Python and C++ reproduction commands.
