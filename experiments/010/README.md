@@ -47,3 +47,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 ## Dependent profiles
 
 [Support reconstruction](supports.md) resolves the entropy control of order 1764 with two pairs and extends to arbitrary powers of the affine factors in that note. With any added factor of exponent dividing 21, four pairs suffice. The proof uses missing edges to match support labels before conditioning. Run **python3 supports.py** with [entropy.py](entropy.py) for the [finite checks](supports.py). This is an unreviewed sufficient result. General exponent 42 remains open.
+
+## Research manuscript
+
+[Reconstructing power maps from exponent pairs](paper.pdf) · [Editable manuscript](paper.md). The central proofs are self-contained apart from the cited order-288 input. Section 7 summarises the separate structural results with their proofs in the companion notes. This English research draft has no independent review or submission status. To typeset it on macOS, compile [render.swift](render.swift) with **swiftc render.swift -o render** and run **./render** in this directory. Quartz timestamps can change the PDF checksum on rebuilding.
