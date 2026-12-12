@@ -1,0 +1,13 @@
+# 010 · The hierarchy of simultaneous power maps on finite groups
+
+Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE.md)
+
+**Question.** Suppose every pair of integer exponents admits a common intertwining bijection between two finite groups. Can one bijection work for every exponent? The hierarchy was posed in [004](../004/note.tex), following the partition questions of Fernandes, Qureshi, Reis and Ribas, [On a class of combinatorial group invariants](https://arxiv.org/abs/2609.20516), §6.
+
+**Result.** At order $288^n$ a single individual-power class contains at least $n+1$ distinct two-power classes. The note gives a four-variable test and explains how direct products amplify any strict adjacent step. A strict step from two to three remains open here.
+
+**Prior work.** [004](../004/README.md) retains the examples, classification and original proofs. This experiment focuses on the hierarchy and reconstruction. The counting method is classical. No priority claim is made for the application or the explicit statistic.
+
+**Reproduction.** Run **python3 check.py** here with Python 3.10+ and assertions enabled. The [checker](check.py) needs only the standard library. It constructs four cyclic instances, compares individual functional graphs for all exponent residues, evaluates the joint counts and checks their predicted distinctness up to 20 factors for the first pair. At order 288 expect 12 matching maps and scores 223488 and 202752. Check the [manifest](SHA256SUMS) with **shasum -a 256 -c SHA256SUMS**.
+
+**Limitations.** AI-generated working arguments and finite checks. No independent review, Lean verification of the new arguments or comprehensive novelty audit.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>010 · The hierarchy of simultaneous power maps</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#123f50,#a2e2e5)}
+body{max-width:46rem;margin:auto;padding:2rem 1.2rem 4rem;font:1.08rem/1.6 system-ui,sans-serif}
+a,h2,nav{color:var(--ink)}nav{font-size:.9rem;letter-spacing:.04em}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.04em}
+h2{font-size:1.3rem;margin-top:2rem}a{text-underline-offset:.15em}
+aside{border-left:.22rem solid var(--ink);padding-left:1rem;font-size:1.2rem}
+footer{border-top:1px solid;margin-top:2rem;padding-top:1rem;font-size:.92rem}
+</style>
+</head>
+<body>
+<nav><a href="../../index.html">Math Experiments</a> / 010 · 12 December 2026</nav>
+<main>
+<h1>The hierarchy of simultaneous power maps on finite groups</h1>
+<aside>Suppose every pair of exponents admits a common bijection between two finite groups that respects both powers. Must one bijection respect all powers?</aside>
+<p>This question is open in our notes. The distinction is whether the bijection can depend on the chosen pair. At exponent 42 there are 861 unordered pairs of distinct residues to consider.</p>
+<h2>What products tell us</h2>
+<p>Take the two groups of order 288 in <a href="../004/index.html">Experiment 004</a>. Their individual power maps agree up to relabelling. Counting solutions of a system involving squares and cubes gives 223,488 for one group and 202,752 for the other.</p>
+<p>These counts multiply on direct products. With <i>n</i> factors we get <i>n</i> + 1 distinguishable classes of order 288<sup><i>n</i></sup>, all agreeing on individual maps. The very same two exponents still separate them. To find a gap between two and three we need a different construction.</p>
+<h2>Research materials</h2>
+<ul>
+<li><a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/NOTE.md">Proofs, notation and open questions</a></li>
+<li><a href="check.py">Python checker</a> · <a href="SHA256SUMS">SHA-256 manifest</a></li>
+<li><a href="https://github.com/andebians/math-experiments/tree/main/experiments/010">Source and reproduction instructions</a></li>
+</ul>
+</main>
+<footer>AI-assisted working notes. The new arguments have no independent review or formal verification. No priority claim.</footer>
+</body>
+</html>
