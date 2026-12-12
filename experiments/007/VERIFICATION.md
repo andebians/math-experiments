@@ -2,6 +2,8 @@
 
 Experiment 007, "A Conditional Height Bound for Preimages of (x, y) ↦ x^n + 3y^n".
 
+[Revision 5, 12 December 2026: the experiment now has the title "Height Bounds for Preimages of (x, y) ↦ x^n + 3y^n from a Formal Effective abc Theorem". This report concerns revisions 2 and 3; the checks of revision 5 are described in section 10 of the note, in section 11 of [NOTES.md](NOTES.md) and in [lean/rev5/logs/README.md](lean/rev5/logs/README.md).]
+
 [Revision 4, 10 December 2026: this report concerns revisions 2 and 3. Since revision 4 the directory `lean/` is a copy of the repository [andebians/experiment-007-lean](https://github.com/andebians/experiment-007-lean), and paths under `lean/` named below may no longer exist there; the files as they were are in the repository history, at commit `0fa68d6e1923998b9ceea402be69581bb25a891e2b9e91d68c8d35d8f2126a14`. The logs of revisions 2 and 3 are still in `lean/logs/`. Revision 4 is recorded in section 8 of the note, in section 10 of [NOTES.md](NOTES.md) and on the [experiment page](index.html).]
 
 This is the record of a check of revision 2 after its publication, and of the corrections that make up revision 3. The check was made on 9 December 2026; all times are UTC. It was made by Claude Opus 5.5 (`claude-opus-5-5`) in Claude Code, at the request of the human researcher, in the same session that had produced and published revision 2 with Claude Fable 5.2. It is therefore not independent of the authoring process. The corrections were read before publication by a second AI model instance with a fresh context (section 6). No human has reviewed any of this.

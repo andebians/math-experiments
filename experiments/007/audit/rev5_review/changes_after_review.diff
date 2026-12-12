@@ -1,0 +1,795 @@
+--- note_reviewed_round1.tex
++++ note.tex
+@@ -2,7 +2,7 @@
+ % (revision 1 had the title: Conditional Effective Decoding of Rational Polynomial Injections;
+ % revisions 2 to 4: A Conditional Height Bound for Preimages of (x,y) -> x^n + 3y^n)
+ % Research note, revision 5 (12 December 2026; uses the formal effective abc theorem released by OpenAI on
+-% 11 December 2026; new Lean files in the directory rev5 of github.com/andebians/experiment-007-lean).
++% 12 December 2026; new Lean files in the directory rev5 of github.com/andebians/experiment-007-lean).
+ % Experiment 007 of the Math Experiments archive (repository github.com/andebians/math-experiments,
+ % directory experiments/007).  Not peer-reviewed.
+ % Revision 1 (8 December 2026) was a Markdown note; it is preserved in the repository history, as are revisions 2 to 4.
+@@ -60,30 +60,38 @@
+ revision 1 is dated 8 December 2026)}
+ 
+ \begin{abstract}
+-On 11 December 2026 OpenAI released a Lean proof of an effective abc inequality of maximum form:
+-for $0<\eta<1/2$, coprime positive integers $a+b=c$ with $\log c$ above an explicit threshold
+-satisfy $(1-\eta)\log c<\log\rad(abc)$.  We compiled this proof at a pinned commit and replayed it
+-in the Lean kernel.  Revision~5 of this note uses it in place of the hypothesis \hypA{} of the
+-earlier revisions, an announced abc inequality with much smaller constants, which the formal
+-theorem neither proves nor refutes.  Let $x=a/q$, $y=b/q$ with $\gcd(a,b,q)=1$, let $M=\max(|a|,|b|,q)$, and let
+-$H$ be the height of $z=x^n+3y^n$.  Without hypothesis, $M^n\le3\Kf_0H$ or $M^{n-6}\le9H^2$ for
+-$n\ge6$, where $\Kf_0=3^{2^{2^{3\cdot2^{9600000}}}}$ is the threshold of the formal theorem for
+-the exponent~$2$; it lies between the constant $T_3(90)=2^{2^{2^{90}}}$ of \hypA{} and the constant
+-$T_6(2\cdot10^{15})$ of OpenAI's Theorem~A.  The same two-branch form holds for every exponent
+-$1+1/(j+1)$; it covers $n=4,5,6$, bounds numerators and denominator separately, and gives
+-exponents of $H$ that tend to $1/(n-3)$ as $H\to\infty$.  Consequences proved in Lean without
+-hypothesis: a finite search box for the preimages of~$z$; the values of bounded height for large
+-$n$, with unique preimages for odd $n$; a verified executable decoder for these values; and, for
+-odd $n\ge T_6(421)$, uniqueness of the preimages of height below $2^{(n-10)/2}$, so that decoding
+-all values needs only the announced injectivity hypothesis \hypI.  The Lean statements depend only
+-on the three standard axioms; Mathlib was not replayed.  Hypothesis \hypI{} is not removed.
+-Conditionally on the effective Vojta inequality of OpenAI's companion manuscript, we show by hand
+-that $x^n+3y^n$ is injective for all odd $n$ above a computable bound; the explicit threshold of
+-\hypI{} would need a bound for the running time of an algorithm, which the manuscript does not
+-give.  Every threshold is a tower: at all heights that can be written down the new bounds are
+-weaker than those of revision~4 under \hypA, and none can be used in a computation.  The results of
+-revision~4 under \hypA{} and \hypI{} are kept.  The proofs are routine abc computations; no new
+-idea is claimed.
++On 12 December 2026 OpenAI added to its public repository twelve manuscripts dated 11 December
++2026, among them manuscripts that claim proofs of an effective abc theorem and of an effective
++Vojta inequality, together with Lean formalisations.  One Lean theorem is an effective abc inequality of maximum form: for
++$0<\eta<1/2$, coprime positive integers $a+b=c$ with $\log c$ above an explicit threshold satisfy
++$(1-\eta)\log c<\log\rad(abc)$.  We compiled this proof at a pinned commit and replayed it in the
++Lean kernel.  Revision~5 of this note uses it in place of the hypothesis \hypA{} of the earlier
++revisions, an announced abc inequality with much smaller constants, which the formal theorem
++neither proves nor refutes.  Let $x=a/q$, $y=b/q$ with $\gcd(a,b,q)=1$, let $M=\max(|a|,|b|,q)$,
++and let $H$ be the height of $z=x^n+3y^n$.  Without hypothesis, $M^n\le3\Kf_0H$ or
++$M^{n-6}\le9H^2$ for $n\ge6$, where $\Kf_0=3^{2^{2^{3\cdot2^{9600000}}}}$ is the threshold of the
++formal theorem for the exponent~$2$; it lies between the constant $T_3(90)=2^{2^{2^{90}}}$ of
++\hypA{} and the constant $T_6(2\cdot10^{15})$ of OpenAI's Theorem~A.  The same two-branch form
++holds for every exponent $1+1/(j+1)$; it covers $n=4,5,6$ and bounds numerators and denominator
++separately.  Consequences proved in Lean without hypothesis: a finite search box for the
++preimages of~$z$; the values of bounded height for large $n$, with unique preimages for odd $n$;
++an executable decoder, whose answers are preimages for every odd $n$, and are all the preimages
++when moreover $2^n>3\Kf_0$ and $H<2^{\lfloor(n-10)/2\rfloor}$, where no exponent that can be
++written down satisfies $2^n>3\Kf_0$; and, for odd $n\ge T_6(421)$, uniqueness of the preimage of
++every value of height below $2^{\lfloor(n-10)/2\rfloor}$, so that decoding all values needs only
++the announced injectivity hypothesis \hypI.  The Lean statements
++depend only on the three standard axioms; Mathlib was not replayed.  Checked by hand: as
++$H\to\infty$, the exponents of $H$ in these bounds can be taken arbitrarily close to $1/(n-3)$.
++Hypothesis \hypI, with its explicit threshold $T_6(421)$, is not removed.  By hand, two further
++Lean theorems of the release on four-term equations, which we also compiled and replayed, give
++the injectivity of $x^n+3y^n$ for all odd $n$ above a threshold that involves a constant which
++their statements only assert to exist; Theorem~A of OpenAI's manuscript on Vojta's conjecture
++would give a computable threshold, if that unrefereed manuscript is correct.  Hypothesis \hypI{}
++as stated would follow from the first argument with an explicit value of that constant, or from the second
++with explicit bounds for the exceptional set of Theorem~A; the release gives neither.  Every threshold is a tower: at all heights and
++exponents that can both be written down, the new bounds are weaker than those of revision~4
++under \hypA, and none can be used in a computation.  The results of revision~4 under \hypA{} and
++\hypI{} are kept.  The proofs are routine abc computations; no new idea is claimed.
+ \end{abstract}
+ 
+ \maketitle
+@@ -91,10 +99,11 @@
+ \noindent\textbf{Notice.}  The mathematical content of this note was generated primarily by an AI
+ system under human direction.  It has not been reviewed by a human expert.  The hypotheses \hypA{}
+ and \hypI{} are unproved announced statements, and nothing in this note supports their truth.  The
+-manuscripts released by OpenAI on 11 December 2026 are proof releases, not refereed publications.
+-The results of Section~\ref{sec:oai} rest on the Lean proof released with them, which we compiled
+-and replayed in the Lean kernel, and not on the manuscripts; Theorem~\ref{thm:N} is conditional on
+-one of the manuscripts.  See Sections~\ref{sec:formal}, \ref{sec:limits} and~\ref{sec:prov}.
++manuscripts that OpenAI released on 12 December 2026 (dated 11 December 2026) are proof releases,
++not refereed publications.  The results of Section~\ref{sec:oai} rest on a Lean proof released
++with them, which we compiled and replayed in the Lean kernel, and not on the manuscripts.
++Theorem~\ref{thm:N} is conditional on one of the manuscripts; Theorem~\ref{thm:four} rests on two
++further Lean theorems of the release.  Both are proved by hand only.  See Sections~\ref{sec:formal}, \ref{sec:limits} and~\ref{sec:prov}.
+ 
+ \section{Introduction}\label{sec:intro}
+ 
+@@ -111,8 +120,9 @@
+ Their exact wording is in Section~\ref{sec:hyp}.
+ 
+ \subsection*{Revision 5}
+-On 11 December 2026 OpenAI released a Lean proof of an effective abc inequality of maximum
+-form~\cite{oairepo,oaiabc}.  Its threshold is larger than the constants of \hypA, so that it does
++On 12 December 2026 OpenAI released a Lean proof of an effective abc inequality of maximum
++form~\cite{oairepo}, with manuscripts dated 11 December 2026, among them~\cite{oaiabc}
++and~\cite{oaivojta}.  Its threshold is larger than the constants of \hypA, so that it does
+ not give \hypA{} (Lemma~\ref{lem:thresholds} and Remark~\ref{rem:least}); but it is a theorem of
+ Lean, which we compiled and replayed in the Lean kernel.
+ Section~\ref{sec:oai} derives from it, without any hypothesis, bounds of the kind that revision~4
+@@ -122,9 +132,13 @@
+ threshold in place of $T_3(90)$ (Theorems~\ref{thm:maxbox}--\ref{thm:rangeI}), and the decoding of
+ values of bounded height is now an executable Lean function with a proof of correctness
+ (Theorem~\ref{thm:decoder}).  Section~\ref{sec:hypI} asks whether \hypI{} can be removed as well.
+-It can be replaced by a threshold that is computable but not explicit, conditionally on OpenAI's
+-companion manuscript~\cite{oaivojta} and by an argument that is checked by hand only
+-(Theorem~\ref{thm:N}); \hypI{} as stated remains a hypothesis.  Table~\ref{tab:compare} compares
++By arguments that are checked by hand only, the injectivity of $x^n+3y^n$ for all odd $n$ above
++some threshold follows from two further Lean theorems of the release on four-term equations,
++which we compiled and replayed (Theorem~\ref{thm:four}; the threshold involves a constant that
++their statements only assert to exist), and, if the unrefereed companion
++manuscript~\cite{oaivojta} is correct, from its Theorem~A (Theorem~\ref{thm:N}; the threshold is
++computable but not explicit).  \hypI{} as stated, with its
++explicit threshold, remains a hypothesis.  Table~\ref{tab:compare} compares
+ the bounds of revisions~4 and~5, and Table~\ref{tab:deps} lists the dependencies before and after.
+ Sections~\ref{sec:hyp}--\ref{sec:restricted} are those of revision~4 and assume \hypA{} or \hypI{}
+ where they did.
+@@ -171,8 +185,8 @@
+ All theorems, propositions, corollaries and lemmas of Sections~\ref{sec:bound}--\ref{sec:tail}
+ and of Section~\ref{sec:oai} have been formalised in Lean~4 and checked by its kernel; the names of
+ the Lean theorems are given with each statement.  Of the remarks, only the parts that name a Lean
+-theorem, in their text or in Table~\ref{tab:lean}, are formalised.  Theorem~\ref{thm:N} and the
+-rest of Section~\ref{sec:hypI} are checked by hand only.  Section~\ref{sec:formal} says exactly
++theorem, in their text or in Table~\ref{tab:lean}, are formalised.  Theorems~\ref{thm:N}
++and~\ref{thm:four} and the rest of Section~\ref{sec:hypI} are checked by hand only.  Section~\ref{sec:formal} says exactly
+ what was checked and what was not.
+ 
+ \subsection*{What is new}
+@@ -185,7 +199,8 @@
+ bounds of Section~\ref{sec:oai} are again the standard computation, now from an abc inequality of
+ maximum form.  What is new there is the use of the maximum form, which removes the constant from
+ one of the two branches, the formal derivation from a released Lean theorem, and the analysis of
+-what remains of \hypI{} in Section~\ref{sec:hypI} (see Section~\ref{sec:novelty}).
++what remains of \hypI{} in Section~\ref{sec:hypI}, which applies known implications to the
++theorems of the release (see Section~\ref{sec:novelty}).
+ Section~\ref{sec:corr} lists the revisions of this note and the corrections they made.
+ 
+ \subsection*{Title and vocabulary}
+@@ -206,7 +221,8 @@
+ Proposition~\ref{prop:restricted}, which assume neither; Theorem~\ref{thm:decode} assumes both.
+ Remark~\ref{rem:uniq}(i) needs no hypothesis either.  The statements of Section~\ref{sec:oai}
+ assume neither hypothesis, except the second part of Theorem~\ref{thm:rangeI}, which assumes
+-\hypI; Theorem~\ref{thm:N} assumes Theorem~A of~\cite{oaivojta}.  The constant
++\hypI; Theorem~\ref{thm:N} assumes Theorem~A of~\cite{oaivojta}, and Theorem~\ref{thm:four} uses
++two further Lean theorems of~\cite{oairepo}.  The constant
+ $T_3(90)=2^{2^{2^{90}}}$ has $2^{2^{90}}+1$ binary digits; the formal threshold $\Kf_0$ has about
+ $1.585\cdot2^{2^{3\cdot2^{9{,}600{,}000}}}$ binary digits.  The ``finite box''
+ and the ``threshold'' of the results above are mathematical statements.  The box gives an
+@@ -929,10 +945,13 @@
+ repository~\cite{art} (Section~\ref{sec:formal5}).
+ 
+ \subsection*{The release}
+-On 11 December 2026 OpenAI released two manuscripts in its public repository
+-\lean{openai/math}~\cite{oairepo}, ``The abc conjecture''~\cite{oaiabc} and ``Vojta's conjecture
+-and strong Bombieri--Lang''~\cite{oaivojta}, together with Lean proofs of some of their
+-statements.  We used the repository at commit
++On 12 December 2026 OpenAI added twelve manuscripts, all dated 11 December 2026, to its public
++repository \lean{openai/math}~\cite{oairepo}, together with Lean formalisations (file
++\lean{history.md}; the commit that adds them is dated 16:59 UTC, its merge 17:28 UTC).  We use two
++of the manuscripts, ``The abc conjecture''~\cite{oaiabc} and ``Vojta's conjecture and strong
++Bombieri--Lang''~\cite{oaivojta}, and three Lean theorems: \lean{log_radical_bound} in this
++section, and \lean{minimal_four_term_exception} and \lean{curve_degree_bound} in
++Section~\ref{sec:hypI}.  We used the repository at commit
+ \hexid{0a7d702ba75db81ba09d}\allowbreak\hexid{e7600adeefcd637588c1}, the head of its default branch
+ when we fetched it on 12 December 2026.  The SHA-256 sums of the two manuscripts (PDF and \TeX{}
+ source) are in the file \lean{rev5/tools/oai_manuscripts.sha256} of~\cite{art}.  Theorem~A
+@@ -960,7 +979,11 @@
+ Here $\mathrm{heightThreshold}(\eta)=2^{d^3}$ with $d=2^{s^{50}}$ and $s=2^{\lceil64000/\eta\rceil}$
+ (file \lean{Statement.lean} of the same directory), and \lean{radical} is the product of the prime
+ factors; it is definitionally equal to our \lean{naturalRadical} (Lean:
+-\lean{Formal.radical_eq_naturalRadical}).  The statement \eqref{eq:lrb} is of \emph{maximum form}:
++\lean{Formal.radical_eq_naturalRadical}).  This theorem is sharper than Theorem~A
++of~\cite{oaiabc} (Lemma~\ref{lem:thresholds}) and is not stated in either manuscript: its
++constants do not occur there, and the comments of \lean{Statement.lean} and \lean{Main.lean}
++attribute them to a manuscript ``Effective abc and exceptional hypersurfaces for higher sums'',
++which is not in the repository.  The statement \eqref{eq:lrb} is of \emph{maximum form}:
+ above a threshold it bounds $c$ by a power of $\rad(abc)$ without a constant.  Among the other
+ seven theorems are the multiplicative form \lean{explicit_abc_bound},
+ $c\le\mathrm{cutoff}(\delta)\rad(abc)^{1+\delta}$ for real $\delta>0$, where
+@@ -1046,11 +1069,14 @@
+ \hexid{d13f23b723b8a846827a}\allowbreak\hexid{245b89c10fc7d3f11612} that the repository pins.  Of
+ the 569 files, none contains \lean{sorry}, \lean{native_decide} or the declaration of an axiom;
+ the word \lean{admit} occurs only in comments, and two files contain an \lean{opaque} definition (a
+-constant whose value is type-checked but not unfolded; it adds no axiom).
++constant whose value is type-checked but not unfolded; it adds no axiom).  The same scan of the
++385 further files of the four-term theorems of Section~\ref{sec:hypI} finds none of these words
++outside comments, and no \lean{opaque} definition.
+ \item \code{\#print axioms} shows for \lean{log_radical_bound}, and for each of our theorems,
+ only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, or a subset of them.
+-\item The Lean kernel replayed all 569 modules (\lean{leanchecker}, 11 minutes, 28~GB of
+-memory).  Mathlib was loaded from its build cache and not replayed.
++\item The Lean kernel replayed all 569 modules (\lean{leanchecker}; the times and the memory of
++the recorded runs are given in Section~\ref{sec:formal5}).  Mathlib was loaded from its build
++cache and not replayed.
+ \item The challenge file, which states six of the eight theorems of \lean{Main.lean} with
+ \lean{sorry}, and the solution module give identical statements and definitions when printed with
+ \code{pp.all}.  OpenAI's own comparator, which runs only on Linux, was not run.
+@@ -1060,8 +1086,11 @@
+ Mathlib.  They do not depend on whether the arguments of the manuscripts are accepted by
+ mathematicians.  We know of no independent mathematical assessment of~\cite{oaiabc}
+ or~\cite{oaivojta} (Section~\ref{sec:upstream}); both are proof releases, not refereed
+-publications.  We read Theorem~A and Section~13.2 of~\cite{oaiabc} and Theorems~A and~C and the
+-corollary ``Three marks'' of~\cite{oaivojta}, and did not check their proofs.
++publications.  Of the manuscripts we read the following parts, and no others: of~\cite{oaiabc},
++Theorem~A and Section~13.2; of~\cite{oaivojta}, Theorem~A with the remarks that follow it (on
++the presentation of the heights, the prescribed constant and the running time), the corollary
++``Three marks'', Theorems~B and~C, and the definitions of $d(F)$, $N^{(1)}_S$, $\tau$ and the
++exceptional set $E(X,D)$.  We checked none of their proofs.
+ 
+ \subsection*{Two branches}
+ For $K\ge1$, \code{AbcMax j K} implies the power form $c^{\,j+1}\le K^{\,j+1}\rad(abc)^{\,j+2}$ of
+@@ -1086,12 +1115,15 @@
+ hypothesis for $K=\Kf_j$.
+ \textup{(Lean: \lean{maxform_main_case}, \lean{maxform_bound}, \lean{maxform_bound_large_n},
+ \lean{maxform_cancelled}, \lean{maxform_cancelled_large_n}, rational form
+-\lean{maxform_cancelled_rat}; with $K=\Kf_j$: \lean{Formal.maxform_cancelled_formal}.)}
++\lean{maxform_cancelled_rat}; with $K=\Kf_j$: \lean{Formal.maxform_main_case_formal},
++\lean{Formal.maxform_bound_formal}, \lean{Formal.maxform_bound_large_n_formal},
++\lean{Formal.maxform_cancelled_formal}, \lean{Formal.maxform_cancelled_large_n_formal},
++\lean{Formal.maxform_cancelled_rat_formal}.)}
+ \end{theorem}
+ 
+ \begin{proof}
+ If $a=0$ or $b=0$, then $M^n\le3H$ without hypothesis (proof of Theorem~\ref{thm:S1}), and $u=0$
+-forces $a=b=0$ when $n\ge2$ (Lean: \lean{ab_zero_of_u_zero}).  Let $a,b,u\ne0$, and use the
++forces $a=0$ or $b=0$ when $n\ge2$ (Lean: \lean{ab_zero_of_u_zero}), hence $a=b=0$.  Let $a,b,u\ne0$, and use the
+ notation of Steps~1--3 of the proof of Theorem~\ref{thm:S1}.  The triple $(x,y,t)$ is coprime and
+ in one of the three additive arrangements, so \code{AbcMax j K} gives $m\le K$ or
+ $m^{\,j+1}\le R^{\,j+2}$, where $m=\max(x,y,t)$ (Lean: \lean{abcMax_max}).  In the second case
+@@ -1237,7 +1269,7 @@
+ \subsection*{Finite search, bounded heights and an executable decoder}
+ 
+ \begin{theorem}[finite box, no hypothesis]\label{thm:maxbox}
+-Let $n\ge7$, $z\in\Q$ and $B=\max\bigl(3\Kf_0H(z),\,9H(z)^2\bigr)$.  Then $z$ is a value of
++Let $n\ge7$ and $z\in\Q$, and put $B=\max\bigl(3\Kf_0H(z),\,9H(z)^2\bigr)$.  Then $z$ is a value of
+ $(x,y)\mapsto x^n+3y^n$ if and only if there are integers $a,b,q$ with $|a|,|b|\le B$,
+ $1\le q\le B$ and $(a/q)^n+3(b/q)^n=z$.  Every preimage has a primitive representation in this
+ box, and it satisfies the bound of Corollary~\ref{cor:epsone}(a).
+@@ -1250,11 +1282,14 @@
+ second condition reads $n\ge2L+10$.  Let $z\in\Q$ with $H(z)<2^L$.  Then every preimage of $z$
+ lies in $\{-1,0,1\}^2$; so $z$ is a value if and only if $z\in\{-4,\dots,4\}$ ($n$ odd) or
+ $z\in\{0,1,3,4\}$ ($n$ even); and for odd $n$ the preimage of a value is unique.
+-\textup{(Lean, for a generic $K$: \lean{small_preimage_explicit}, \lean{small_preimage_explicit_j},
+-\lean{image_odd_explicit}, \lean{image_even_explicit}, \lean{preimage_unique_explicit},
+-\lean{preimage_unique_explicit_j}; with the formal thresholds: \lean{Formal.image_odd_formal},
+-\lean{Formal.image_even_formal}, \lean{Formal.preimage_unique_formal},
+-\lean{Formal.preimage_unique_formal_j}.)}
++\textup{(Lean, for a generic $K$, at every level $j$: \lean{small_preimage_explicit_j},
++\lean{image_odd_explicit_j}, \lean{image_even_explicit_j}, \lean{preimage_unique_explicit_j};
++for $j=0$ with the condition $n\ge2L+10$: \lean{small_preimage_explicit},
++\lean{image_odd_explicit}, \lean{image_even_explicit}, \lean{preimage_unique_explicit}; with the
++formal thresholds, at every level: \lean{Formal.small_preimage_formal_j},
++\lean{Formal.image_odd_formal_j}, \lean{Formal.image_even_formal_j},
++\lean{Formal.preimage_unique_formal_j}; for $j=0$: \lean{Formal.image_odd_formal},
++\lean{Formal.image_even_formal}, \lean{Formal.preimage_unique_formal}.)}
+ \end{theorem}
+ 
+ \begin{proof}
+@@ -1285,13 +1320,14 @@
+ x^n+3y^n=z\iff\text{\lean{tailDecode}}(z)=(x,y).
+ \]
+ \textup{(Lean: \lean{tailDecode_sound}, \lean{tailDecode_complete}, \lean{tailDecode_spec} and
+-\lean{Formal.tailDecode_formal}; the axiom report evaluates the function at
+-$-5,\dots,5$.)}
++\lean{Formal.tailDecode_formal}.)}
+ \end{theorem}
+ 
+-This is a verified decoder that actually runs.  Its range of exponents is $n>\log_2(3\Kf_0)$, a
+-number with more than $2^{3\cdot2^{9{,}600{,}000}}$ binary digits, so it does not replace the
+-search of Theorem~\ref{thm:maxbox} for any exponent that can be written down.
++The decoder is a function that actually runs, and the theorems above are kernel-checked
++statements about it; the axiom report also evaluates it at $-5,\dots,5$, by compiled code that
++the kernel does not check.  Its guarantee needs $n>\log_2(3\Kf_0)$, a number with more than
++$2^{3\cdot2^{9{,}600{,}000}}$ binary digits, so it does not replace the search of
++Theorem~\ref{thm:maxbox} for any exponent that can be written down.
+ 
+ \begin{theorem}[the range of \hypI]\label{thm:rangeI}
+ Let $n\ge T_6(421)$ be odd.  Without hypothesis: $3\Kf_0<2^n$, and every $z$ with
+@@ -1336,11 +1372,18 @@
+ which cannot be carried out; it neither proves nor refutes \hypA.
+ \end{remark}
+ 
+-\section{Hypothesis \hypI{} and the companion manuscript}\label{sec:hypI}
++\section{Hypothesis \hypI{} and the release}\label{sec:hypI}
+ 
+-Can \hypI{} be removed with the releases of 11 December 2026?  Our answer is no for \hypI{} as
+-stated, and a conditional yes for a weaker form with a threshold that is computable but not
+-explicit.  Three kinds of input must be kept apart.
++Can \hypI{} be removed with the release of 12 December 2026?  We do not obtain \hypI{} as stated,
++with its explicit threshold $T_6(421)$.  By arguments that are checked by hand only, we obtain the
++injectivity of $x^n+3y^n$ for all odd $n$ above some threshold in two ways: from Theorem~A of the
++companion manuscript~\cite{oaivojta}, with a threshold that is computable but not explicit
++(Theorem~\ref{thm:N}), and from two Lean theorems of the release on four-term equations, with a
++threshold that involves a constant which their statements only assert to exist
++(Theorem~\ref{thm:four}).  Four kinds of
++input must be kept apart: the formal three-term abc theorem, the effective Vojta inequality of the
++manuscript, the formal four-term theorems, and the finiteness theorems of the manuscript for
++varieties of general type.
+ 
+ \emph{Three-term abc.}  The formal theorem of Section~\ref{sec:oai} concerns three-term
+ equations.  It gives the height bounds and the bounded-height uniqueness of
+@@ -1355,8 +1398,10 @@
+ normal crossings on $\Pi\cong\mathbb P^2$, and $K_\Pi+D$ is the class of a line.  The generalised
+ abc conjecture for four terms, or Vojta's conjecture for $(\Pi,D)$, would give injectivity for
+ large odd $n$; this is Poonen's reading~\cite[Remark~1.7]{poo} of the remark of Cornelissen and
+-Zagier (Section~\ref{sec:novelty}).  Theorem~A of the companion manuscript~\cite{oaivojta} claims
+-an effective form of Vojta's inequality: for $X$ smooth, proper and integral over a number field
++Zagier (Section~\ref{sec:novelty}).
++
++\emph{The effective Vojta inequality.}  Theorem~A of the companion manuscript~\cite{oaivojta}
++claims an effective form of Vojta's inequality: for $X$ smooth, proper and integral over a number field
+ $K$, a reduced divisor $D$ with geometric normal crossings, a big line bundle $A$, a finite set
+ $S$ of places with a model, presentations of the heights, an integer $r\ge1$ and a rational
+ $\varepsilon>0$, one can compute a proper closed subset $Z\supseteq D$ and a positive integer $C$
+@@ -1366,7 +1411,10 @@
+ \]
+ for all $P\in(X\setminus Z)(\overline K)$ with $F=K(P)$ and $[F:K]\le r$.  Here $d(F)$ is the
+ normalised logarithmic discriminant and $N^{(1)}_S$ the counting function truncated at~$1$.  The
+-manuscript gives no bound for the running time of the algorithm.  The repository contains a Lean
++manuscript adds that, when $\dim X>0$, any integer may be prescribed in place of~$C$, at the price
++of a different~$Z$.  It gives no bound for the running time of the algorithm, and in the parts
++that we read we found no bound for the degrees or the heights of the components of~$Z$.  The
++repository contains a Lean
+ formalisation of this theorem (comparator challenge \lean{EffectiveVojta}, solution module
+ \lean{OAI.NumberTheory.EffectiveVojta.SolverTheorems}, with an import closure of 1,328 modules);
+ we did not build or replay it, and we did not check that its statement is the one the following
+@@ -1450,12 +1498,157 @@
+ The theorem is a careful reading of a known implication, with Theorem~A of~\cite{oaivojta} in
+ place of the conjecture; it follows the pattern of the derivation of a computable abc multiplier
+ in Section~13.2 of~\cite{oaiabc}, with four lines in the plane in place of three points on the
+-line.  We claim no new idea.  It is conditional on a manuscript of 11 December 2026 that has not
++line.  We claim no new idea.  It is conditional on a manuscript dated 11 December 2026 that has not
+ been refereed; its proof was checked by hand and by a second AI instance (Section~\ref{sec:prov}),
+ not by a human expert, and it is not formalised.  Steps~1, 2, 4 and the case of the three lines
+ in Step~5 use only Lemma~\ref{lem:abcmax} and elementary arguments; Steps~3, 5 and~6 use
+ Theorem~A of~\cite{oaivojta}.
++
++\emph{The four-term theorems of the release.}  The release also contains Lean proofs of two
++theorems on the plane $\Pi$ with the four lines~$D$, both in the module
++\lean{OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException}:
++\lean{OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception}, which has a comparator
++challenge file, \lean{MinimalFourTermException.lean}, and
++\lean{OAI.NumberTheory.Vojta.Unbounded.Four.curve_degree_bound}, which has none.  We compiled and
++replayed both (Section~\ref{sec:formal5}).  We found neither statement in the twelve released
++manuscripts: a search of their LaTeX sources for the words ``four-term'', ``four lines'', ``bad
++curve'' and ``exceptional curve'' found nothing.  The Lean file \lean{MinimalExceptionStatement.lean}
++of the same directory, which states the first theorem as a proposition, calls it Theorem~C (not
++Theorem~C of~\cite{oaivojta}) and cites lines 223--239 of a source that it calls ``Main''.  The
++LaTeX sources of all twelve manuscripts are named \lean{main.tex}, so the name identifies none of
++them, and lines 223--239 of that of~\cite{oaivojta} state no such theorem.  Comments of other files
++of the release attribute a Theorem~A, the effective abc theorem of Section~\ref{sec:oai}, and a
++Theorem~B, \lean{sharp_higher_abc}, to a manuscript ``Effective abc and exceptional hypersurfaces
++for higher sums'' that is not in the repository; this suggests, but does not show, that this
++Theorem~C belongs to it as well.  We describe the statements in the notation of the challenge
++file.  A pair $x=(x_0,x_1)$ of algebraic numbers stands for the point
++$(1:x_0:x_1:-1-x_0-x_1)$ of~$\Pi$, and $U$ is the set of pairs for which these four coordinates are
++non-zero.  A \emph{curve} is given by an irreducible polynomial $p$ in two variables over
++$\overline\Q$, with a normalised leading coefficient, whose zero set meets~$U$.  Its degree $m$ is
++the total degree of~$p$; its genus $g$ is defined as the maximum of $\deg E'+1-\ell(E')$ over all
++divisors $E'$ of its function field; and $r$ is the number of places of its function field at
++which the four coordinate functions $1,x_0,x_1,-1-x_0-x_1$ do not all have the same order.  The
++curve is \emph{bad for~$c$} if $g=0$ and $m\ge c(r-2)$, or $g=1$ and $m\ge cr$, and $E_c$ is the
++union of the zero sets in $U$ of the bad curves.  For a number field $E\subset\overline\Q$ and
++$x\in U$ with coordinates in~$E$, $h(x)$ is the absolute logarithmic height of the point
++$(1:x_0:x_1:-1-x_0-x_1)$, and $\rad_E(x)$ is the sum of $\log N(v)/[E:\Q]$ over the maximal ideals
++$v$ of the ring of integers of $E$ at which the four coordinates do not all have the same
++valuation.  The theorem \lean{minimal_four_term_exception} states, among other things, that for
++every real $c>1$ the set $E_c$ is the union of finitely many curves, and (its field
++\lean{upper}) that for every $u>0$ there is a real number $C$ with
++\[
++h(x)\le c\,\rad_E(x)+C\,[E:\Q]^u\bigl(1+d(E)\bigr)
++\]
++for every number field $E\subset\overline\Q$ and every $x\in U\setminus E_c$ with coordinates
++in~$E$.  The theorem \lean{curve_degree_bound} states that the function $\Delta:\N\to\N$ given by
++the explicit formula $\Delta(k)=\code{exceptionalDegree 3 4 (prec 3 k)}$ is computable and that,
++for $k\ge1$ and real $c\ge1+1/k$, every curve that is bad for~$c$ has degree at most $\Delta(k)$.
++The comment on the definition of $\Delta$ says that it grows extremely fast and is not meant to be
++evaluated; we bound $\Delta(1)$ after Theorem~\ref{thm:four}.
+ 
++\begin{theorem}[from two Lean theorems of the release and Lemma~\ref{lem:abcmax}; checked by hand,
++not in Lean]
++\label{thm:four}
++Let $c^*=\Delta(1)+2$, and let $C$ be a constant given by the field \lean{upper} of
++\lean{minimal_four_term_exception} for $c=c^*$ and $u=1$.  Let $n$ be odd with $n\ge11$,
++$2^n>3\Kf_0$ and
++\[
++n>4c^*+\frac{(c^*+1)\log3+\max(C,0)}{\log2}.
++\]
++Then $(x,y)\mapsto x^n+3y^n$ is injective on $\Q\times\Q$.  In particular, there is a natural
++number $N$ such that this map is injective for every odd $n\ge N$.
++\end{theorem}
++
++\begin{proof}
++Let $x^n+3y^n=x'^n+3y'^n$, and let $\alpha,\beta,\gamma,\delta$, $m$ and $P$ be as in Step~1 of
++the proof of Theorem~\ref{thm:N}, with $\gcd(\alpha,\beta,\gamma,\delta)=1$; the case in which all
++four numbers are zero is trivial.  By Step~1 it suffices to show that $(\alpha,\beta)=(\gamma,\delta)$
++or $m=1$.  If one of the four numbers is zero, Step~4 of that proof shows this, since $n\ge11$ and
++$2^n>3\Kf_0$; Steps~1, 2 and~4 do not use the manuscript~\cite{oaivojta}.  So let all four be
++non-zero, and put $x_0=3\beta^n/\alpha^n$ and $x_1=-\gamma^n/\alpha^n$.  Then
++$-1-x_0-x_1=-3\delta^n/\alpha^n$, so that $(1:x_0:x_1:-1-x_0-x_1)$ is the point $P$, and
++$x=(x_0,x_1)$ lies in $U$ and has rational coordinates.
++
++\emph{(a) Every curve that is bad for $c^*$ is one of the three lines $x_0=-1$, $x_1=-1$ and
++$x_0+x_1=0$}, that is, one of the lines $X_0+X_i=0$ of~$\Pi$.  Let a curve be bad for~$c^*$.
++Since $c^*\ge2=1+1/1$, \lean{curve_degree_bound} gives $m\le\Delta(1)<c^*$.  If $g=1$, then
++$c^*r\le m<c^*$ forces $r=0$; if $g=0$, then $c^*(r-2)\le m<c^*$ forces $r\le2$.  But $r\ge1$.
++Indeed, the four coordinate functions are non-zero, because the curve meets~$U$, so each has only
++finitely many zeros and poles, and the set counted by $r$ is finite; and the function field has
++transcendence degree~$1$ over $\overline\Q$ and is generated by $x_0$ and $x_1$, so one of them is
++not constant and has a pole, where its order differs from the order~$0$ of the coordinate~$1$.  So
++$g=0$ and $r\in\{1,2\}$.  Then the normalisation of the curve is $\mathbb P^1$, and the
++functions $x_0$, $x_1$ and $-1-x_0-x_1$ are units on it outside the $r$ places counted by~$r$; the
++argument of Step~5 of the proof of Theorem~\ref{thm:N} shows that $r=2$ and that the curve is one
++of the three lines.  In this step we read the definitions of the challenge file as the classical
++notions; we checked this by reading them, not formally.  Its places (integer-valued valuations of
++the function field that vanish on $\overline\Q^{\times}$ and take the value~$1$) are the points of
++the normalisation; its genus is the genus, by the theorem of Riemann--Roch, which gives
++$\ell(E')\ge\deg E'+1-g$, with equality when $\deg E'>2g-2$; and $r$ is the number of points of the
++normalisation over~$D$.
++
++\emph{(b) If $x\in E_{c^*}$, then $(\alpha,\beta)=(\gamma,\delta)$.}  By~(a), $x$ lies on one of
++the three lines.  On the line $x_0=-1$ we would have $\alpha^n=-3\beta^n$, and on the line
++$x_0+x_1=0$ we would have $\gamma^n=3\beta^n$; both are excluded by Lemma~\ref{lem:three}, since
++$\beta\ne0$ and $n$ is odd.  On the line $x_1=-1$ we have $\alpha^n=\gamma^n$, hence $\alpha=\gamma$,
++since $n$ is odd, and then $\beta=\delta$.
++
++\emph{(c) If $x\notin E_{c^*}$, then $m=1$.}  Apply \lean{upper} with $E=\Q$ and $u=1$; then
++$[E:\Q]^u(1+d(E))=1$, since the discriminant of $\Q$ is~$1$.  The height $h(x)$ is the height of
++$P$, which is at least $n\log m-\log3$ by Step~2.  A prime at which the four coordinates of $P$
++do not all have the same valuation divides $3\alpha\beta\gamma\delta$, so
++$\rad_\Q(x)\le\log3+4\log m$.  Hence $n\log m-\log3\le c^*(\log3+4\log m)+C$, that is,
++$(n-4c^*)\log m\le(c^*+1)\log3+C$.  If $m\ge2$, then, since $n>4c^*$, this gives
++$n\le4c^*+((c^*+1)\log3+\max(C,0))/\log2$, contrary to the assumption.  So $m=1$.
++\end{proof}
++
++For odd $n$ as in Theorem~\ref{thm:four}, Theorem~\ref{thm:maxbox} then decodes every value: $z$ is
++a value if and only if its box contains integers $a,b,q$ with $(a/q)^n+3(b/q)^n=z$, and then
++$(a/q,b/q)$ is the only preimage.  For these $n$ this is the conclusion of
++Theorem~\ref{thm:rangeI} under \hypI, without \hypI; it is checked by hand, as
++Theorem~\ref{thm:four} is.
++
++The threshold of Theorem~\ref{thm:four} cannot be computed from the two statements: the constant
++$C$ of \lean{upper} is only asserted to exist, and the computable function of the second conjunct
++of the first theorem, \lean{CanCompute}, gives the equations of the bad curves, not~$C$.  The
++number $\Delta(1)$, on the other hand, is given by a closed formula.  In the names of the Lean
++files, $\Delta(1)=\rho^{[N]}(a_0)$, where $\rho(a)=8\,\jmath^{[3]}(a)$ with $\jmath(a)=a(a+1)$
++(\code{rise 3} and \code{jump}), $N=3^e$ (\code{number 3 4 7200}, where $7200$ is \code{prec 3 1})
++with
++\[
++e=20+288000\,(2Q+1)(2\cdot486^3+1),\qquad Q=4\,(3\cdot7201^3+1)\,(7201\cdot216006+1)^3,
++\]
++and $a_0$ (\code{unitScale 3 7200 N}) satisfies $N^3\le a_0\le N^4$.  Since $a^8\le\rho(a)\le a^9$
++for $a\ge2^{10}$, we get $8^N\cdot3\log_2N\le\log_2\Delta(1)\le9^N\cdot4\log_2N$, and
++$\log_2e=180.54\ldots$ gives $\log_2^{(4)}\Delta(1)=181.2\ldots$, that is,
++\[
++T_4(181)<\Delta(1)<T_4(182).
++\]
++We checked this by hand from the definitions, with exact integers for $e$ and~$Q$; it was found
++by the reviewer of Section~\ref{sec:prov}.  Hence $4c^*+(c^*+1)\log3/\log2<6\,T_4(182)$, which is
++negligible against $T_6(421)=T_4(2^{2^{421}})$.  So an explicit value $C\le T_6(421)/2$ would give
++\hypI{} as stated: for odd $n\ge T_6(421)$ the conditions $n\ge11$ and $2^n>3\Kf_0$ hold (Lean:
++\lean{Formal.small_of_threshold}), and $n>4c^*+((c^*+1)\log3+\max(C,0))/\log2$.  The theorem is the known implication from a four-term abc
++inequality to injectivity for large odd exponents (Cornelissen, as read by
++Poonen~\cite[Remark~1.7]{poo}; Section~AI2 of~\cite{jb} specialises it to a four-term statement of
++the announcement~\cite{ann}), with the formal theorems of the release as input, and we claim no
++new idea.  Its proof is checked by hand, and by a second AI instance (Section~\ref{sec:prov}).  It
++uses the two Lean theorems, which we compiled and replayed together with the 850 modules of their
++import closure, and the challenge file of the first, which prints the same statement, definitions
++and instances (Section~\ref{sec:formal5}); Lemma~\ref{lem:abcmax}, which rests on the formal theorem
++of Section~\ref{sec:oai}; the reading of the definitions in~(a); and classical facts on curves
++over~$\overline\Q$.  It does not use the manuscripts.  It is not formalised: a Lean proof would
++need, among other things, the classification in~(a) for the definitions of places and genus of the
++challenge file, which we did not attempt.  Theorem~B of~\cite{oaivojta}, a height inequality
++outside an exceptional set $E(X,D)$ for pairs of log general type, which the release also states
++in Lean (\lean{height_bound_on_open}, challenge file \lean{TruncatedVojta.lean}; we did not build
++it), might give a third route, through a description of $E(\Pi,D)$ and a check that its slope
++threshold is positive for $(\Pi,D)$; we did not pursue it.  The Lean theorem
++\lean{sharp_higher_abc} of the release (challenge file \lean{SharpHigherABC.lean}), a height
++inequality for sums of more than three terms, excludes the zero set of a non-zero polynomial that
++it only asserts to exist, with no bound for its degree; without more information on that
++polynomial it gives no route of this kind.
++
+ \emph{The collision surface.}  For each $n$ the collisions are the rational points of the surface
+ $S_n:X^n+3Y^n=Z^n+3W^n$ in $\mathbb P^3$ outside the line $\{X=Z,\ Y=W\}$ of trivial collisions;
+ $S_n$ is smooth of degree $n$ and of general type for $n\ge5$.  Theorem~C(i) of~\cite{oaivojta}
+@@ -1472,12 +1665,19 @@
+ subset; this is also observed in~\cite{dug}.  So, conditionally on~\cite{oaivojta}, such a
+ polynomial exists.  This does not show that $x^n+3y^n$ is injective for any particular~$n$.
+ 
+-\emph{What remains of \hypI.}  To obtain \hypI{} as stated, with the explicit threshold
+-$T_6(421)$, the argument of Theorem~\ref{thm:N} would need explicit bounds for the output of the
+-algorithm of Theorem~A of~\cite{oaivojta} in this case: for the constant $C$ for $(\Pi,D)$, for the
+-degrees and heights of the components of the exceptional set $Z$, and for the constants $C_Y$ of
+-its curves, and then a computation showing $N\le T_6(421)$.  The manuscript gives no bound for the
+-running time of the algorithm, and we have none.  Hypothesis \hypI{} is therefore kept, in
++\emph{What remains of \hypI.}  We do not obtain \hypI{} as stated, with the explicit threshold
++$T_6(421)$, from either theorem.  For Theorem~\ref{thm:four} only an explicit value of the
++constant $C$ of the estimate \lean{upper} for $c=c^*$ is missing: the exceptional set is settled
++in step~(a) of its proof, $\Delta(1)$ is explicit, and a value $C\le T_6(421)/2$ would give \hypI{}
++as stated.  The release gives no value for~$C$.  For Theorem~\ref{thm:N} the constant is not the
++obstacle: the manuscript allows $C=0$ to be prescribed, and if the heights are presented as $h$
++itself, so that no comparison constant has to be absorbed into $C$ in Step~3, that step gives
++$N_1=15$.  The obstacle is the exceptional set.  One would need explicit bounds for the curves of~$Z$ (their
++degrees and heights, which decide which of them are the three lines of Step~5, and the constants
++$N_Y$ of the others) and for the heights of the finitely many points of Step~6.  The manuscript
++gives no such bounds and no bound for the running time of its algorithm, and we have none.
++Bounded-height uniqueness (Theorems~\ref{thm:maxtail} and~\ref{thm:rangeI}) does not give
++injectivity, and we do not infer it.  Hypothesis \hypI{} is therefore kept, in
+ Theorem~\ref{thm:decode} and in Theorem~\ref{thm:rangeI}.
+ 
+ \begin{table}[ht]
+@@ -1497,16 +1697,23 @@
+ uniqueness for heights with about $\frac n4\log_2n$ binary digits, odd $n\ge T_6(421)$
+ (Remarks~\ref{rem:uniq}, \ref{rem:uniq5}) & \hypA, by hand & F, by hand\\
+ uniqueness of all preimages, odd $n\ge T_6(421)$ (Theorem~\ref{thm:unique}) & \hypI & \hypI\\
+-decoding of all values (Theorems~\ref{thm:decode} and~\ref{thm:rangeI}) & \hypA, \hypI & \hypI\\
+-injectivity for all odd $n\ge N$, $N$ computable (Theorem~\ref{thm:N}) & -- & V, by hand\\
++decoding of all values, odd $n\ge T_6(421)$ (Theorems~\ref{thm:decode} and~\ref{thm:rangeI}) &
++\hypA, \hypI & \hypI\\
++injectivity and decoding of all values for all odd $n\ge N$, with some~$N$
++(Theorem~\ref{thm:four} and the paragraph after it) & \hypA, \hypI & F4, F, by hand\\
++the same with a computable~$N$ (Theorem~\ref{thm:N}) & \hypA, \hypI & V, F, by hand\\
+ \hline
+ \end{tabular}
+ \caption{Dependencies before and after revision 5.  F: the formal theorem
+ \texttt{log\_radical\_bound} of~\cite{oairepo}, built and replayed by the Lean kernel
+ (Section~\ref{sec:oai}); every entry F not marked ``by hand'' is a Lean theorem whose only axioms
+-are the three standard ones.  V: Theorem~A of~\cite{oaivojta}, a proof release whose Lean
+-formalisation we did not check.  \hypA{} and \hypI{} are announced statements without published
+-proof (Section~\ref{sec:upstream}).}
++are the three standard ones.  F4: the formal theorems \texttt{minimal\_four\_term\_exception} and
++\texttt{curve\_degree\_bound} of~\cite{oairepo}, built and replayed by the Lean kernel
++(Section~\ref{sec:formal5}).  V: Theorem~A of~\cite{oaivojta}, a proof release whose Lean
++formalisation we did not check.  ``By hand'': the deduction is checked by hand and not in Lean.
++In revision~4, \hypI{} gives injectivity for odd $n\ge T_6(421)$, and decoding needs \hypA{} as
++well.  \hypA{} and \hypI{} are announced statements without published proof
++(Section~\ref{sec:upstream}).}
+ \label{tab:deps}
+ \end{table}
+ 
+@@ -1514,7 +1721,7 @@
+ 
+ \subsection*{Revision 5}\label{sec:formal5}
+ The Lean files of revision~5 are in the directory \lean{rev5} of the repository~\cite{art}, at
+-commit \hexid{REV5COMMITA}\allowbreak\hexid{REV5COMMITB}.  This directory is a separate Lake
++commit \hexid{87a37b5f0a8a919c267e}\allowbreak\hexid{7ca06941decd8bb69b48}.  This directory is a separate Lake
+ package with its own toolchain, Lean~4.34.1, the version used by~\cite{oairepo}; its file
+ \lean{lake-manifest.json} pins Mathlib at the commit used there,
+ \hexid{d13f23b723b8a846827a}\allowbreak\hexid{245b89c10fc7d3f11612}.  The root package of
+@@ -1526,39 +1733,73 @@
+ \item \lean{Decode}: the six Lean files of revision~4, compiled from the root directory without
+ change under the newer toolchain.
+ \item \lean{Decode5}: the files \lean{Decode5/MaxForm.lean}, \lean{Decode5/Tail.lean} and
+-\lean{Decode5/Decoder.lean}, with 49 theorems and the definitions \lean{AbcMax}, \lean{maxBox} and
++\lean{Decode5/Decoder.lean}, with 52 theorems and the definitions \lean{AbcMax}, \lean{maxBox} and
+ \lean{tailDecode}.  Every result is proved under \code{AbcMax j K} for a generic $K$.  The library
+ imports Mathlib and \lean{Decode}, and nothing of~\cite{oairepo}.
+ \item \lean{OAI}: the 569 files of the import closure of \lean{Main.lean} in~\cite{oairepo}.  They
+ are not stored in our repository: the script \lean{tools/fetch_oai.sh} fetches them at the pinned
+-commit and checks them against the list \lean{tools/oai_manifest.sha256} of SHA-256 sums.
+-\item \lean{Decode5OAI}: the file \lean{Decode5OAI.lean}, with 44 theorems and the definition
++commit and checks them against the list \lean{tools/oai_manifest.sha256} of SHA-256 sums.  With
++the option \lean{OAI_FOUR=1} it also fetches the 385 further files of the import closure of the
++module \lean{OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException} (850 files, 465 of them shared
++with the first closure), listed in \lean{tools/oai_four_manifest.sha256}, and the library then has
++954 files.
++\item \lean{Decode5OAI}: the file \lean{Decode5OAI.lean}, with 52 theorems and the definition
+ \lean{Kf}, in the namespace \lean{Decode007.Formal}.  It imports
+ \lean{OAI.NumberTheory.ABC.Effective.Main} and \lean{Decode5}, proves \code{AbcMax j (Kf j)} from
+ \lean{log_radical_bound}, and instantiates the results of \lean{Decode5} and the generic theorems
+ of revision~4.
+ \end{itemize}
+-A fifth library holds the challenge file of~\cite{oairepo}; it is built only for the comparison of
+-statements.  The script \lean{rev5/verify.sh} makes the following checks and stops with exit
+-status~$1$ at the first that fails: (1)~the scan of revision~4 for forbidden words, applied to the
+-new Lean sources; (2)~the axiom report \lean{Audit5.lean} is the current output of its generator;
+-(3)~the test program \lean{code/check_maxform.py} prints exactly its recorded output; (4)~the 572
+-files of~\cite{oairepo} are fetched and checked, the Mathlib cache is downloaded, and the pins are
+-checked; (5)~\code{lake build Decode Decode5 OAI Decode5OAI} succeeds, and its output mentions
+-neither \lean{sorry} nor an error; (6)~\code{\#print axioms} shows, for each of the 93 theorems of
+-\lean{Decode5} and \lean{Decode5OAI} and for \lean{log_radical_bound}, a subset of the three
+-standard axioms; (7)~the challenge file and the solution module print identical statements (twelve
+-definitions and the types of six theorems, with \code{pp.all}); (8)~\lean{leanchecker} replays the
+-ten compiled modules of \lean{Decode}, \lean{Decode5} and \lean{Decode5OAI}; and (9), on request,
+-\lean{leanchecker} replays the 569 modules of \lean{OAI}.
++Two further libraries hold the challenge files of~\cite{oairepo} for the effective abc theorem
++and for the first four-term theorem, \lean{EffectiveABC.lean} and
++\lean{MinimalFourTermException.lean}; they are built only for the comparison of statements.  The file \lean{AuditFour.lean} prints the statements and the axioms of the two
++four-term theorems of Section~\ref{sec:hypI}.  The script \lean{rev5/verify.sh} makes the following
++checks and stops with exit status~$1$ at the first that fails: (1)~the scan of revision~4 for
++forbidden words, applied to the new Lean sources; (2)~the axiom report \lean{Audit5.lean} is the
++current output of its generator; (3)~the test program \lean{code/check_maxform.py} prints exactly
++its recorded output; (4)~the 572 files of~\cite{oairepo} (959 with \lean{OAI_FOUR=1}) are fetched
++and checked, the Mathlib cache is downloaded, and the pins are checked; (5)~\code{lake build Decode
++Decode5 OAI Decode5OAI} succeeds, and its output mentions neither \lean{sorry} nor an error, except
++in the name of a module that was built without any message; (6)~\code{\#print axioms} shows, for
++each of the 104 theorems of \lean{Decode5} and \lean{Decode5OAI} and for \lean{log_radical_bound},
++a subset of the three standard axioms; (7)~the challenge file \lean{EffectiveABC.lean} and the
++solution module print identical statements (twelve definitions and the types of six theorems, with
++\code{pp.all}); (8)~\lean{leanchecker} replays the ten compiled modules of \lean{Decode},
++\lean{Decode5} and \lean{Decode5OAI}; (9), with \lean{OAI_REPLAY=1}, \lean{leanchecker} replays the
++569 modules of \lean{OAI}, or 954 with \lean{OAI_FOUR=1}; and (10), with \lean{OAI_FOUR=1},
++\lean{AuditFour.lean} shows that \lean{minimal_four_term_exception} and \lean{curve_degree_bound}
++depend on a subset of the three standard axioms, and the challenge file
++\lean{MinimalFourTermException.lean} and the solution module print identical statements (55
++definitions, the six instances to which they refer by name, and the type of the theorem, with
++\code{pp.all}).
+ 
+-RUNPLACEHOLDER
++On 12 December 2026 the script passed three times in a fresh clone of~\cite{art} with an empty
++Mathlib cache, on one machine (macOS, arm64).  The first run, from 20:38:55 to 20:48:57~UTC at
++commit \hexid{888594a9c3a4b80b07df}\allowbreak\hexid{a0ce2094dc6644d5ae7d} with
++\lean{OAI_REPLAY=1} (601.95~seconds of wall-clock time; maximum resident set size 14.7~GB),
++checked an earlier state with 93 of the 104 theorems and made checks (1) to~(9).  The second run,
++from 22:05:19 to 22:21:51~UTC at commit
++\hexid{9c1ccc9b9c6641e10d12}\allowbreak\hexid{a86b901ada95827b743a} with \lean{OAI_FOUR=1} and
++\lean{OAI_REPLAY=1} (992.86~seconds; 17.2~GB), made all ten checks for 102 of the theorems, with
++the comparison of check~(10) restricted to the 55 definitions, and replayed the 954 modules
++of~\lean{OAI}.  The third run, from 22:56:53 to 23:13:05~UTC at commit
++\hexid{b091ecf4717760ae0fb4}\allowbreak\hexid{3c9f8673895018ae0b1f} with the same options
++(971.65~seconds; 15.4~GB), checked the files described here.  Later commits of~\cite{art} change
++only logs and documentation.  The logs are in the directory \lean{rev5/logs} of~\cite{art}.  A
++first attempt at the second run, at commit
++\hexid{d58ce2279d1cf4dd6edc}\allowbreak\hexid{844d9e6fdd9e34616b68}, stopped at check~(5): the
++check of the build output then in use rejected every line that contains the word ``error'', and
++so it rejected the line that reports OpenAI's module
++\lean{OAI.NumberTheory.Vojta.Unbounded.LinearForms.FiniteObstruction.ErrorBounds} as built without
++any message.  Commit \hexid{9c1ccc9} exempts exactly such lines.
+ 
+ \emph{Not checked in revision~5.}  Mathlib was not replayed by the kernel.  The comparator
+-of~\cite{oairepo} was not run.  The Lean formalisation of~\cite{oaivojta} was not built.
+-Remarks~\ref{rem:asym}, \ref{rem:uniq5} and~\ref{rem:least}, the parts of
+-Remark~\ref{rem:lower} that name no Lean theorem, Theorem~\ref{thm:N} and the rest of
+-Section~\ref{sec:hypI} are not formalised.  Only one platform (macOS, arm64) was used.
++of~\cite{oairepo} was not run; the comparison in steps~(7) and~(10) is a substitute that compares
++printed statements.  The Lean formalisation of Theorem~A of~\cite{oaivojta} was not built.  No
++human has checked the Lean proofs of~\cite{oairepo}; the file \lean{lean/formalization.yaml} of the
++release gives their review status as ``unchecked''.  Remarks~\ref{rem:asym}, \ref{rem:uniq5}
++and~\ref{rem:least}, the parts of Remark~\ref{rem:lower} that name no Lean theorem,
++Theorems~\ref{thm:N} and~\ref{thm:four} and the rest of Section~\ref{sec:hypI} are not formalised.
++Only one platform (macOS, arm64) was used.
+ 
+ \subsection*{Formalised (revisions 2 to 4)}
+ Since revision~4 the Lean development is kept in the repository
+@@ -1839,8 +2080,9 @@
+ release~\cite{oairepo} itself gives, in its file \lean{lean/formalization.yaml} at the pinned
+ commit, the review status ``unchecked''; this we read ourselves.  The manuscripts are proof
+ releases and have not been refereed.  Of the Lean formalisations in~\cite{oairepo} we built and
+-replayed only that of the effective abc theorem (Section~\ref{sec:oai}); that of Theorem~A
+-of~\cite{oaivojta} we did not build.  These searches were not exhaustive.
++replayed only that of the effective abc theorem (Section~\ref{sec:oai}) and that of the two
++four-term theorems used in Theorem~\ref{thm:four}; that of Theorem~A of~\cite{oaivojta} we did not
++build.  These searches were not exhaustive.
+ 
+ \emph{Checked on 10 December 2026 between 00:34 and 00:46 (revision~4).}  The branch \lean{main}
+ of the mirror~\cite{ann} is still at the pinned commit, last pushed on 8 December 2026 at 00:58,
+@@ -2012,10 +2254,14 @@
+ revision~4.  By a computer search, Boneh and Corrigan-Gibbs~\cite{bcg} found no rational collision
+ of $x^7+3y^7$ of height less than~$100$.
+ 
+-Theorem~\ref{thm:N} follows the route of Cornelissen's remark, with Theorem~A of~\cite{oaivojta}
+-in place of the generalised abc conjecture; Voloch~\cite{vol} notes that the abcd conjecture
+-would make $x^{13}+3y^{13}$ essentially injective.  We did not find Theorem~\ref{thm:N} stated
+-elsewhere.  The closest work that we found is an informal note~\cite{dug}, made public on
++Theorems~\ref{thm:N} and~\ref{thm:four} follow the route of Cornelissen's remark, with
++Theorem~A of~\cite{oaivojta}, respectively the formal four-term theorems of~\cite{oairepo}, in place
++of the generalised abc conjecture; Voloch~\cite{vol} notes that the abcd conjecture would make
++$x^{13}+3y^{13}$ essentially injective.  Section~AI2 of~\cite{jb} carries out the same implication
++for a four-term statement of the announcement~\cite{ann}, with the same analysis of the zero
++entries and of the cancelling pairs; Theorem~\ref{thm:four} differs from it only in its input, the
++formal theorems of the release, whose exceptional set has to be identified (step~(a) of its
++proof).  We did not find Theorem~\ref{thm:N} or Theorem~\ref{thm:four} stated elsewhere.  The closest work that we found is an informal note~\cite{dug}, made public on
+ 12 December 2026, the day of this revision.  It observes that Theorem~C of~\cite{oaivojta} gives
+ the hypothesis of Poonen's Theorem~1.1, and it describes an algorithm, based on Theorem~A
+ of~\cite{oaivojta}, that produces a homogeneous polynomial of degree~$15$ inducing an injection
+@@ -2030,9 +2276,10 @@
+ author's web page; Section~2 of~\cite{vol}, in version~1 on arXiv; Theorem~1.1 and Remarks~1.2
+ to~1.4 of~\cite{poo}; Section~AI2 of~\cite{jb}, the file of~\cite{ag} and the file of~\cite{dug},
+ at the commits named in the references, which are the last commits that changed these files on
+-12 December 2026; and Theorems~A, B and~C of~\cite{oaivojta} with the definition of $E(X,D)$.  The
+-bibliographic data of~\cite{mfhmp}, \cite{bcg} and~\cite{vol} were compared with Crossref.  The
+-searches were not exhaustive.
++12 December 2026; the parts of~\cite{oaiabc} and~\cite{oaivojta} listed in Section~\ref{sec:oai};
++and the challenge file \lean{MinimalFourTermException.lean} of~\cite{oairepo}, with the comments of
++the Lean files that state the two four-term theorems.  The bibliographic data of~\cite{mfhmp},
++\cite{bcg} and~\cite{vol} were compared with Crossref.  The searches were not exhaustive.
+ 
+ \section{Limitations}\label{sec:limits}
+ 
+@@ -2047,14 +2294,16 @@
+ and of the three standard axioms, and on the Mathlib build cache, which was not replayed.  The
+ correctness of the manuscripts~\cite{oaiabc,oaivojta} is neither used there nor checked by us.
+ Theorem~\ref{thm:N} is conditional on Theorem~A of~\cite{oaivojta}, a manuscript that has not been
+-refereed and whose formalisation we did not check, and its proof is checked by hand only.
+-Hypothesis \hypI{} is not removed.
++refereed and whose formalisation we did not check.  Theorem~\ref{thm:four} rests on two further
++Lean theorems of~\cite{oairepo}, which we compiled and replayed, and on a reading of their
++definitions.  Both proofs are checked by hand only, and neither gives a threshold that can be
++written down.  Hypothesis \hypI{} is not removed.
+ \item \emph{Size of the constants.}  $T_3(90)=2^{2^{2^{90}}}$.  The side $B(z)$ of the box of
+ Theorem~\ref{thm:box} is at least $9\,T_3(90)$, and the threshold of Theorem~\ref{thm:tailexp}
+ exceeds $2^{2^{90}}$.  The threshold $T_6(421)$ of \hypI{} is far larger.  The threshold
+ $\Kf_0$ of revision~5 is far larger than $T_3(90)$, so that no bound of Section~\ref{sec:oai} is
+-smaller than the corresponding bound of revision~4 at a height or an exponent that can be written
+-down (Section~\ref{sec:oai}, comparison~(iii)).
++smaller than the corresponding bound of revision~4 at a height and an exponent that can both be
++written down (Section~\ref{sec:oai}, comparison~(iii)).
+ \item \emph{Decidable in principle, not in practice.}  The box of
+ Theorem~\ref{thm:box} has bounds computable from $z$, and the equation can be tested exactly, so
+ an exhaustive search over the box terminates; under \hypA{} it decides in principle whether $z$
+@@ -2071,8 +2320,8 @@
+ partly on reports of research sub-agents (Sections~\ref{sec:upstream} and~\ref{sec:novelty}).
+ Of one paper~\cite{hir} only the abstract and the list of references were seen, and the
+ survey~\cite{gt} could not be opened again for revision~4.  The third-party repositories~\cite{cgh} and~\cite{ao} were read and not
+-built.  Of the manuscripts~\cite{oaiabc} and~\cite{oaivojta} only the statements named in
+-Section~\ref{sec:oai} and Section~13.2 of~\cite{oaiabc} were read; their proofs were not checked.
++built.  Of the manuscripts~\cite{oaiabc} and~\cite{oaivojta} only the parts listed in
++Section~\ref{sec:oai} were read; their proofs were not checked.
+ \item \emph{The file \lean{audit.md}} of the experiment (an inventory of the 41 statement files
+ and a table of possible applications, written for revision~1) was not audited again.
+ \item \emph{No human review.}
+@@ -2098,10 +2347,12 @@
+ theorems now take the hypotheses in the copied form \lean{HypA}, \lean{HypI}; the bridge states
+ them as before, with the announced statements.
+ \item Revision~5 (12 December 2026) uses the formal effective abc theorem released by OpenAI on
+-11 December 2026.  It adds Sections~\ref{sec:oai} and~\ref{sec:hypI}: the bounds without \hypA{}
+-in maximum form, with Lean proofs in the new directory \lean{rev5} of~\cite{art}; a verified
+-executable decoder for values of bounded height; the comparison with revision~4; the conditional
+-argument for injectivity; and what remains of \hypI.  It changes the title, the abstract, the
++12 December 2026.  It adds Sections~\ref{sec:oai} and~\ref{sec:hypI}: the bounds without \hypA{}
++in maximum form, with Lean proofs in the new directory \lean{rev5} of~\cite{art}; an executable
++decoder for values of bounded height, with kernel-checked correctness theorems; the comparison
++with revision~4; two hand-checked arguments for injectivity above a threshold that cannot be
++written down, one from Theorem~A of~\cite{oaivojta} and one from two formal four-term theorems of
++the release, which we compiled and replayed; and what remains of \hypI.  It changes the title, the abstract, the
+ introduction and Sections~\ref{sec:formal}--\ref{sec:prov}.  No statement or proof of revision~4
+ changed.  Revision~4 is the file \lean{note.tex} of commit
+ \hexid{4883e4ec6da4b0a65597}\allowbreak\hexid{74fa1020bb5d025c7558}\allowbreak\hexid{455543062bf538341432}\allowbreak\hexid{ab4f}
+@@ -2292,7 +2543,32 @@
+ Sections~\ref{sec:oai} and~\ref{sec:hypI} and the changes to the other sections.  A research
+ sub-agent of the same system searched the literature and the status of the announcements
+ (Sections~\ref{sec:upstream} and~\ref{sec:novelty}).
+-REVIEWPLACEHOLDER
++Before publication, a second instance of the same model (Claude Opus 5.5), started with a fresh
++context and not given the reasoning of this session, reviewed a draft of this revision
++adversarially, from 20:48:54 to 21:36:05~UTC: the note, the package \lean{rev5} at commit
++\hexid{888594a9c3a4b80b07df}\allowbreak\hexid{a0ce2094dc6644d5ae7d} with the logs of its first
++run, and~\cite{oairepo} at the pinned commit, all read only.  It built nothing in Lean and ran
++small Python computations.  It found no false theorem and made ten points: one major, seven minor
++and two editorial.  The major point was that the draft did not mention the four-term theorems of
++the release; the others concerned the date and the description of the release, the Lean versions
++of the statements of Section~\ref{sec:oai}, the height range in the abstract, the constant that may
++be prescribed in Theorem~A of~\cite{oaivojta}, the accounts of what was read, the resource
++figures, two wordings, and the separation of hand-checked and formal results.  All points were
++addressed, among them by Theorem~\ref{thm:four} with its proof, by the build and the checks of the
++two four-term theorems (check~(10) of Section~\ref{sec:formal}), and by nine further Lean theorems.
++The same instance then read the corrected draft, the new commits and the logs of the second run,
++now with the context of its first reading.  Besides small Python computations it ran one read-only
++Lean command, which printed six declarations from the compiled files of that run.  It checked
++Theorem~\ref{thm:four} and its proof by reading the definitions of the challenge file, not
++formally, found them correct and all ten points addressed, and made twelve points, none of them a
++mathematical error.  The substantive one was that the degree bound $\Delta(1)$ is explicit, which
++corrected our account of what remains of \hypI{} (Section~\ref{sec:hypI}); the others concerned
++the instances whose bodies check~(10) did not compare (now compared), the source of the name
++``Theorem~C'', the run records, wordings of the abstract, two Lean forms at level~$j$ (now
++proved), and the scan of the further files.  They were addressed before publication, without a
++third reading; a third fresh-clone run checked the changed Lean files.
++The reports, and what was done with each point, are in the directory \lean{audit/rev5_review/} of
++the experiment.  These were checks by AI systems, not by a human expert.
+ 
+ The experiment page (\lean{index.html}) records any review made before publication.
+ 
+@@ -2323,7 +2599,7 @@
+ \hexid{12dcb66693ed39cb4c6d}\allowbreak\hexid{ba1e8bf0f57830d53cb9} (logs of the first run of 10 December 2026),
+ \hexid{81fd75fe79ba4ca72378}\allowbreak\hexid{946e6c05c7a9c72824e5} (corrected descriptions, a check of the Python
+ grammar) and \hexid{15fe6bb5dbe4f705f516}\allowbreak\hexid{de01e99bd2147b9a2056} (logs of the second run);
+-for revision~5, commit \hexid{REV5COMMITA}\allowbreak\hexid{REV5COMMITB} (directory \lean{rev5}).
++for revision~5, commit \hexid{87a37b5f0a8a919c267e}\allowbreak\hexid{7ca06941decd8bb69b48} (directory \lean{rev5}).
+ \bibitem{bcg} D.~Boneh and H.~Corrigan-Gibbs, \emph{Bivariate polynomials modulo composites and
+ their applications}, in: Advances in Cryptology -- ASIACRYPT 2014, Lecture Notes in Computer
+ Science, Springer, 2014, 42--62, \url{https://doi.org/10.1007/978-3-662-45611-8_3}.
+@@ -2371,8 +2647,9 @@
+ \bibitem{oairepo} OpenAI, repository \url{https://github.com/openai/math}, commit
+ \hexid{0a7d702ba75db81ba09d}\allowbreak\hexid{e7600adeefcd637588c1} of 12 December 2026, the head
+ of its default branch when it was fetched on 12 December 2026; licence Apache~2.0.  The Lean files
+-used are in its directory \lean{lean/}; the list of the 572 files fetched, with their SHA-256 sums,
+-is the file \lean{rev5/tools/oai_manifest.sha256} of~\cite{art}.
++used are in its directory \lean{lean/}; the lists of the files fetched, with their SHA-256 sums,
++are the files \lean{rev5/tools/oai_manifest.sha256} (572 files) and
++\lean{rev5/tools/oai_four_manifest.sha256} (387 further files) of~\cite{art}.
+ \bibitem{oaivojta} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, manuscript,
+ 11 December 2026, in the repository~\cite{oairepo}, directory
+ \lean{preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026} (files as
