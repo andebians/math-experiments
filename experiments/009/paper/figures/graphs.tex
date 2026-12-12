@@ -1,0 +1,72 @@
+% The graphs G_4 = K_{2,3}, G_5 and G_6.  Arm A on the left, arm B on the
+% right, the common bottom vertex o, the closing edge in red, the edges that
+% change the first coordinate of an arm in blue, and in G_6 one route cycle
+% shaded.
+\begin{tikzpicture}[
+    v/.style={circle,fill=black,inner sep=1.2pt},
+    e/.style={thick},
+    sw/.style={very thick,blue!70!black},
+    cl/.style={very thick,red!75!black},
+    miss/.style={densely dotted,gray},
+    hl/.style={line width=5pt,yellow!60!orange,opacity=0.45,line cap=round,line join=round}]
+  % ---------- G_4: D_2 on the left, D_1 on the right
+  \begin{scope}
+    \node[v,label=below:{\scriptsize $o$}] (o) at (0,0) {};
+    \node[v] (a1) at (-1.5,0.85) {};
+    \node[v] (a2) at (-0.35,1.25) {};
+    \node[v,label=above:{\scriptsize $\ell$}] (l) at (-1.25,2.3) {};
+    \node[v,label=above:{\scriptsize $r$}] (r) at (1.0,2.3) {};
+    \draw[e] (a1)--(l) (o)--(a2);
+    \draw[sw] (o)--(a1) (a2)--(l) (o)--(r);
+    \draw[cl] (l)--(r);
+    \node at (0,-0.9) {$G_4\cong K_{2,3}$};
+  \end{scope}
+  % ---------- G_5: D_2 on both sides
+  \begin{scope}[shift={(4.3,0)}]
+    \node[v,label=below:{\scriptsize $o$}] (o) at (0,0) {};
+    \node[v] (a1) at (-1.5,0.85) {};
+    \node[v] (a2) at (-0.35,1.25) {};
+    \node[v,label=above:{\scriptsize $\ell$}] (l) at (-1.25,2.3) {};
+    \node[v] (b1) at (1.5,0.85) {};
+    \node[v] (b2) at (0.35,1.25) {};
+    \node[v,label=above:{\scriptsize $r$}] (r) at (1.25,2.3) {};
+    \draw[e] (a1)--(l) (o)--(a2) (b1)--(r) (o)--(b2);
+    \draw[sw] (o)--(a1) (a2)--(l) (o)--(b1) (b2)--(r);
+    \draw[cl] (l)--(r);
+    \node at (0,-0.9) {$G_5$};
+  \end{scope}
+  % ---------- G_6: D_3 on the left (drawn as in Figure 2, mirrored),
+  % D_2 on the right.  The shaded edges form the route cycle
+  % o -> 100 -> 101 -> l -> r -> (10) -> o of length 6.
+  \begin{scope}[shift={(10.6,0)}]
+    \begin{scope}[x={(-1.3cm,0cm)},y={(0cm,1.3cm)},z={(-0.65cm,0.5cm)}]
+      \foreach \p/\q/\r in {0/0/0,0/0/1,0/1/0,0/1/1,1/0/0,1/0/1,1/1/0,1/1/1}
+        \coordinate (A\p\q\r) at (\q,\r,\p);
+    \end{scope}
+    \coordinate (b1) at (1.45,0.85);
+    \coordinate (b2) at (0.5,1.35);
+    \coordinate (r) at (1.25,2.3);
+    % the route cycle, shaded
+    \draw[hl] (A000)--(A100)--(A101)--(A111) (b1)--(r) (A000)--(b1);
+    \draw[hl] (A111) to[out=75,in=105] (r);
+    % arm A = D_3: two layers D_2 and the two switch edges
+    \foreach \p in {0,1} {
+      \draw[e] (A\p00)--(A\p01) (A\p10)--(A\p11) (A\p00)--(A\p10) (A\p01)--(A\p11);
+    }
+    \draw[sw] (A000)--(A100) (A011)--(A111);
+    \draw[miss] (A001)--(A101) (A010)--(A110);
+    % arm B = D_2
+    \draw[e] (b1)--(r) (A000)--(b2);
+    \draw[sw] (A000)--(b1) (b2)--(r);
+    \draw[cl] (A111) to[out=75,in=105] (r);
+    \foreach \p/\q/\r in {0/0/0,0/0/1,0/1/0,0/1/1,1/0/0,1/0/1,1/1/0,1/1/1}
+      \node[v] at (A\p\q\r) {};
+    \node[v] at (b1) {};
+    \node[v] at (b2) {};
+    \node[v] at (r) {};
+    \node[below] at (A000) {\scriptsize $o$};
+    \node[left] at (A111) {\scriptsize $\ell$};
+    \node[right] at (r) {\scriptsize $r$};
+    \node at (-0.4,-0.9) {$G_6$};
+  \end{scope}
+\end{tikzpicture}

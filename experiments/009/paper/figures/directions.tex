@@ -1,0 +1,26 @@
+% The two directions of Theorem 1.2: which object is built from which,
+% and which hypothesis is used where.
+\begin{tikzpicture}[
+    box/.style={draw,rounded corners,align=center,inner sep=6pt,text width=4.3cm},
+    lab/.style={align=center,font=\footnotesize},
+    >=Stealth]
+  \node[box] (eq) at (0,0) {nondegenerate zero sums\\ $x_1+\dots+x_j=0$ in $U$,\\ any length $2\le j\le k$};
+  \node[box] (gr) at (9.4,0) {$U$-realizations $f$ of $G_k$\\ (injective, $f(q)-f(p)\in U$\\ on every edge)};
+  % construction used in (a)
+  \draw[->,thick] (eq.north) to[out=40,in=140]
+     node[lab,above=1pt] {\textbf{(a)} bound for $G_k$ $\Rightarrow$ bound for every $j\le k$:\\
+       split a term of minimal $2$-adic valuation to reach length $k$;\\
+       place the partial sums into the two arms
+       (Lemmas~\ref{lem:split} and~\ref{lem:place});\\
+       on a collision $\sum_P=\sum_Q$ pass to two shorter sums
+       (Lemma~\ref{lem:balanceA})}
+     (gr.north);
+  % construction used in (b)
+  \draw[->,thick] (gr.south) to[out=-140,in=-40]
+     node[lab,below=1pt] {\textbf{(b)} bound for $j=k$ $\Rightarrow$ bound for $G_k$:\\
+       every route cycle has exactly $k$ edges;\\
+       a colouring of the edges that is not monochromatic\\
+       would give a non-collinear rook embedding, which $G_k$ does not have\\
+       (Lemmas~\ref{lem:balanceB} and~\ref{lem:potential}, Theorem~\ref{thm:rigid})}
+     (eq.south);
+\end{tikzpicture}

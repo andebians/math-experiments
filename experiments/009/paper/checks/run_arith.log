@@ -1,0 +1,10 @@
+command (run from paper/): python3 -I -B checks/arith_checks.py 2026 300
+arith checks passed: placements 1191, balance A 269 (max depth 2), balance B 273, potentials 300
+exit status 0; 2.50 s wall-clock time
+--
+command (run from paper/): python3 -I -B checks/arith_checks.py 1 10 exhaustive 6
+arith checks passed: placements 31, balance A 8 (max depth 1), balance B 9, potentials 10
+exhaustive: 4868 zero-sum lists, 248244 colourings, max collision depth 3
+exit status 0; 31.68 s wall-clock time
+--
+2026-12-12, Python 3.15.2

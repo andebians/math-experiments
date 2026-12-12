@@ -27,10 +27,11 @@
 <li>Model: Claude Opus 5.5 (claude-opus-5-5) in Claude Code. The human researcher posed the question and set priorities and budgets; within it, the AI chose the focus (see the decision log), searched the literature, wrote the code, ran the computations and wrote the notes. Feedback from another AI model on an intermediate version was used to set priorities. The recorded run times add up to about 24 hours (wall-clock, summed over parallel parts), almost all of it for the 12-vertex search.</li>
 </ul>
 <h2>PDF</h2>
-<p>None yet. The results are in the working notes listed below.</p>
+<p>Manuscript draft of 12 December 2026 on the transfer result of the follow-up checkpoint: <a href="paper/main.pdf">paper/main.pdf</a>. It has not been submitted or peer-reviewed, and its author line is a placeholder. Its overview, audit documents and simulated internal referee reports are listed in <a href="paper/README.md">paper/README.md</a>. The results of the original study are in the working notes listed below.</p>
 <h2>LaTeX source</h2>
-<p>None.</p>
+<p><a href="paper/main.tex">paper/main.tex</a>, with <a href="paper/references.bib">paper/references.bib</a> and the TikZ figures in paper/figures/.</p>
 <h2>Code and proof files</h2>
+<p>Follow-up proof drafts, Lean development and checks of 11 and 12 December 2026: <a href="checkpoint-2026-12-11/">checkpoint-2026-12-11/</a>. Statement audit and independent checks for the manuscript: <a href="paper/lean/Audit.lean">paper/lean/Audit.lean</a> and paper/checks/.</p>
 <p>Working notes (German): <a href="NOTE.md">NOTE.md</a> and <a href="NOTE_An.md">NOTE_An.md</a> (family A<sub>n</sub>, Theorems A and B). Summary: <a href="README.md">README.md</a>. Decision log: <a href="logs/DECISIONS.md">logs/DECISIONS.md</a>. Checksums: <a href="SHA256SUMS">SHA256SUMS</a>. Extracted texts of third-party papers, used to check the load-bearing statements, are not published. The per-part logs of the 11- and 12-vertex searches are not included; their merged logs are, the 12-vertex one gzip-compressed. Commands are listed in NOTE.md &#167;11 and NOTE_An.md &#167;8 as they were run. On 10 December 2026 every run of the block &#8220;Fortsetzung 2 und A_n&#8221; in NOTE.md &#167;11 except the 12-vertex search was repeated from the published code: the 9-, 10- and 11-vertex searches with the derived lists, the level-6 replay, and the exact-level, A<sub>n</sub>, T3, W and Lemma 4&#8242; runs. All reproduced their logs, apart from run times and the line order of logs/basic_search_n11_summaries.log.</p>
 <p>Review of this page and the README: <a href="audit/referee_report_1.md">audit/referee_report_1.md</a>, <a href="audit/responses.md">audit/responses.md</a> and <a href="audit/referee_report_2.md">audit/referee_report_2.md</a>.</p>
 <p>Code:</p>
@@ -134,6 +135,7 @@
 <p>10 December 2026, about 15:08 CET: first version (commit 53ba3be).</p>
 <p>10 December 2026, later the same day: the commands that were missing from NOTE.md &#167;11 were recovered from the session's command history and added, the listed command for logs/replay_level6_S2.log was completed (a missing <code>sed</code> filter), and the runs of that part of &#167;11 were repeated from the published code; the abstract's sentence on level 6, the header of NOTE.md, NOTE_An.md &#167;0 (n &#8805; 3, as in &#167;3) and the account of the W runs in NOTE.md &#167;12.7 were corrected; the review record was added under audit/.</p>
 <p>10 December 2026, about 16:50 CET: at the researcher's request, verbatim quotations of the researcher's chat messages were removed from logs/DECISIONS.md and audit/referee_report_1.md.</p>
+<p>12 December 2026: an English manuscript draft on the transfer result of the checkpoint was added in paper/, with a proof audit, a Lean statement audit, a novelty assessment, simulated internal referee reports and a submission assessment.</p>
 <hr>
 <p><a href="../../index.html">Back to Math Experiments</a></p>
 </body>

@@ -1,0 +1,42 @@
+% The graphs D_1, D_2, D_3.  Layer edges black, switch edges blue,
+% the two edges of the 3-cube that are missing from D_3 dotted.
+\begin{tikzpicture}[
+    v/.style={circle,fill=black,inner sep=1.2pt},
+    e/.style={thick},
+    sw/.style={very thick,blue!70!black},
+    miss/.style={densely dotted,gray}]
+  % D_1
+  \begin{scope}
+    \node[v,label=below:{\scriptsize $0$}] (a) at (0,0) {};
+    \node[v,label=above:{\scriptsize $1$}] (b) at (0,1.8) {};
+    \draw[sw] (a)--(b);
+    \node at (0,-1.0) {$D_1$};
+  \end{scope}
+  % D_2
+  \begin{scope}[shift={(2.0,0)}]
+    \node[v,label=below:{\scriptsize $00$}] (00) at (0.9,0) {};
+    \node[v,label=left:{\scriptsize $01$}] (01) at (0,0.9) {};
+    \node[v,label=right:{\scriptsize $10$}] (10) at (1.8,0.9) {};
+    \node[v,label=above:{\scriptsize $11$}] (11) at (0.9,1.8) {};
+    \draw[e] (00)--(01) (10)--(11);
+    \draw[sw] (00)--(10) (01)--(11);
+    \node at (0.9,-1.0) {$D_2$};
+  \end{scope}
+  % D_3 as two layers D_2 (first coordinate 0 in front, 1 behind)
+  \begin{scope}[shift={(5.4,0)},
+      x={(1.5cm,0cm)},y={(0cm,1.5cm)},z={(0.75cm,0.55cm)}]
+    \foreach \p/\q/\r in {0/0/0,0/0/1,0/1/0,0/1/1,1/0/0,1/0/1,1/1/0,1/1/1}
+      \node[v] (v\p\q\r) at (\q,\r,\p) {};
+    \node[below left] at (v000) {\scriptsize $000$};
+    \node[above right] at (v111) {\scriptsize $111$};
+    % layer edges: each layer is a copy of D_2 = the full square
+    \foreach \p in {0,1} {
+      \draw[e] (v\p00)--(v\p01) (v\p10)--(v\p11) (v\p00)--(v\p10) (v\p01)--(v\p11);
+    }
+    % switch edges of D_3
+    \draw[sw] (v000)--(v100) (v011)--(v111);
+    % edges of the cube that D_3 omits
+    \draw[miss] (v001)--(v101) (v010)--(v110);
+    \node at (0.75,-0.67,0) {$D_3$};
+  \end{scope}
+\end{tikzpicture}

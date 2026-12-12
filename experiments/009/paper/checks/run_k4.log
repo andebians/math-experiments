@@ -1,0 +1,6 @@
+realizations of K_2,3 with f(o) = 0, exponents in [0, 24] and smallest exponent 0: 10
+largest height of a ratio of edge differences: 2^2 = 4
+example: f(o) = 0, f(l) = -3, other part [-4, -2, -1]
+--
+command (run from paper/): python3 -I -B checks/k4_search.py
+exit status 0; 0.03 s wall-clock time (2026-12-12, Python 3.15.2)

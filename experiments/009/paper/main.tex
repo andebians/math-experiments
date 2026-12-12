@@ -1,0 +1,2087 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{alltt}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rational S-unit equations via realizations of a single sparse graph}}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hgt}{\mathrm{H}}
+\newcommand{\nr}[1]{\mathrel{\asymp_{#1}}}
+\newcommand{\rt}{\rho}
+\DeclareMathOperator{\spl}{split}
+\newcommand{\vt}{\mathbf{x}}
+\crefname{figure}{Figure}{Figures}
+
+\begin{document}
+
+\title[$S$-unit equations and one sparse graph]{Rational $S$-unit equations via realizations\\ of a single sparse graph}
+\author{[Author names withheld in this draft]}
+\date{Draft, 12 December 2026}
+
+\begin{abstract}
+Let $S$ be a finite set of primes with $2\in S$ and let $k\ge 3$. We
+construct an explicit graph $G_k$, depending only on $k$, with
+$N=2^{\lfloor k/2\rfloor}+2^{\lfloor (k-1)/2\rfloor}-1$ vertices and
+$M=3(N-1)/2$ edges. Its realizations by $S$-units are the
+injective maps $f\colon V(G_k)\to\Q$ such that $f(q)-f(p)$ is an $S$-unit for
+every edge $pq$. We show that height bounds for these realizations and for the
+nondegenerate solutions of $x_1+\dots+x_k=0$ in $S$-units
+determine each other explicitly. A bound $\alpha$ for the heights of the
+ratios $x_i/x_l$ of such solutions gives the bound $(4\alpha)^{M}$ for the
+ratios of edge differences of realizations of $G_k$. Conversely, a bound
+$\beta$ for the latter gives the bound $(4^{j+1}\beta)^{j}$ for nondegenerate
+solutions of every length $2\le j\le k$. Complete lists of solutions of either
+problem convert into complete lists for the other by an explicit finite
+computation. The proofs combine a $2$-adic splitting argument with the
+rook-rigidity of $G_k$: every injective placement of its vertices in a
+grid in which adjacent vertices share a row or a column lies in one row or
+one column. In graph-theoretic terms, $G_k$ is a basic
+S-prime graph (S for subgraph) with the least number of edges of an S-prime
+graph on $N$ vertices. For cycles of length at least $4$, the most obvious
+candidates, the analogous statements fail. The direction from equations to
+the graph is an instance of an elementary principle for rook-rigid graphs,
+whose qualitative form follows from a finiteness criterion of Evertse and
+Győry for decomposable form equations. The transfer theorems, the
+rook-rigidity of $G_k$ and the list conversion are formalized in Lean~4. The
+finiteness theorems for $S$-unit equations are not used in these proofs and
+are not formalized.
+\end{abstract}
+
+\subjclass[2020]{11D61; 05C62, 05C76, 68V20}
+\keywords{$S$-unit equations, difference graphs of $S$-units, Cartesian product graphs, S-prime graphs, matching cuts, formal verification}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+Let $S$ be a finite set of primes and let $U_S$ be the group of $S$-units of
+$\Q$, the rational numbers $\pm\prod_{p\in S}p^{e_p}$ with $e_p\in\Z$. For
+$n\ge2$, a \emph{zero sum of length $n$} in $U_S$ is a tuple
+$(x_1,\dots,x_n)\in U_S^n$ with
+\[
+  x_1+x_2+\dots+x_n=0 ,
+\]
+and it is \emph{nondegenerate} if $\sum_{i\in I}x_i\neq0$ for every nonempty
+proper subset $I\subsetneq\{1,\dots,n\}$. Dividing by $-x_n$ turns
+nondegenerate zero sums of length $n$ into nondegenerate solutions of the unit
+equation $y_1+\dots+y_{n-1}=1$, and conversely. By the theorem of Evertse
+\cite{Evertse1984} and, independently, of van der Poorten and Schlickewei
+\cite{vdPS1991}, for
+each $n$ there are only finitely many nondegenerate zero sums of length $n$ up
+to multiplication by a common factor. Explicit upper bounds for their number
+are known \cite{ESS2002,AmorosoViada2009}. For three terms the solutions can be
+determined effectively by Baker's theory of linear forms in logarithms
+\cite{BakerWustholz1993} and its $p$-adic analogue \cite{Yu2007}; see
+\cite{GyoryYu2006,EvertseGyory2015} and the survey \cite{EGST1988}. For four
+or more terms, the finiteness proofs rest on
+the subspace theorem \cite{Schmidt1980} and its $p$-adic generalization
+\cite{Schlickewei1977}, and they are ineffective. They do not give
+a method to find the solutions. Effective results are known only in special
+cases, for instance for five terms when $S$ consists of at most three places,
+the infinite place included \cite[Thm.~1]{BajpaiBennett2024}.
+
+This paper concerns a reformulation of these equations in terms of a single
+finite graph. Let $U\subseteq\Q^\times$ satisfy $U=-U$. An injective map
+$f\colon V(G)\to\Q$ is a \emph{$U$-realization} of a finite simple graph $G$
+if $f(q)-f(p)\in U$ for every edge $pq$ of $G$. Equivalently, $f$ embeds $G$
+as a not necessarily induced subgraph of the \emph{difference graph}
+$\Gamma_U$ with vertex set $\Q$, in which $x$ and $y$ are adjacent when
+$x-y\in U$. Graphs in which two elements of a ring are adjacent when
+their difference is a unit were introduced by Győry
+\cite{Gyory1980,Gyory1982}, who used their connectedness properties for
+decomposable form equations and related problems; see \cite{Gyory2008} and
+the introduction of \cite{GHT2014}. For the $S$-units of $\Q$ they were
+studied by Ruzsa \cite{Ruzsa2011}, and Győry, Hajdu and Tijdeman
+\cite{GHT2014,GHT2016} studied which finite graphs occur as \emph{induced}
+subgraphs, and how often; see \cref{sec:related}.
+
+Every cycle of $G$ gives a zero sum, because the differences $f(q)-f(p)$ along
+a closed walk add up to $0$. So one might hope that the realizations of the
+cycle of length $k$ correspond to nondegenerate zero sums of length $k$. This is
+false. Injectivity of $f$ only excludes vanishing sums over cyclic intervals
+of the sequence of differences, whereas nondegeneracy excludes vanishing sums
+over all proper subsets. Already the $4$-cycle has, for every nonempty $S$, infinitely many
+inequivalent $U_S$-realizations, and the ratios of their edge differences
+have unbounded height (\cref{prop:cycles}, after Ruzsa \cite{Ruzsa2011}). Our main result is that a larger graph $G_k$, with
+fewer than $2^{k/2+1}$ vertices, has the desired property for every $S$
+containing $2$: explicit height bounds and complete lists transfer between its
+realizations and the nondegenerate zero sums of length $k$, in both
+directions. Shorter lengths are covered as well, but this is not a property of
+$G_k$: dyadic splitting reduces them to length $k$ (\cref{rem:shorter}).
+
+\subsection{The graph}
+
+For $d\ge1$ let $D_d$ be the graph on $\{0,1\}^d$ defined recursively.
+$D_1=K_2$. For $d\ge2$, $D_d$ consists of two disjoint copies of $D_{d-1}$
+(on the vertices with first coordinate $0$ and with first coordinate $1$),
+together with the two edges joining $(0,0^{d-1})$ to $(1,0^{d-1})$ and
+$(0,1^{d-1})$ to $(1,1^{d-1})$. Thus $D_2$ is a $4$-cycle, and $D_d$ is a
+spanning subgraph of the $d$-dimensional cube with $3\cdot 2^{d-1}-2$ edges
+(\cref{fig:cubes}). For $k\ge3$ let
+\[
+  a=\lfloor k/2\rfloor,\qquad b=\lfloor (k-1)/2\rfloor,\qquad\text{so that } a+b=k-1 .
+\]
+The graph $G_k$ is obtained from disjoint copies of $D_a$ and $D_b$ in two
+steps. First, the vertices $0^a$ and $0^b$ are identified to one vertex $o$.
+Then the vertices $\ell=1^a$ and $r=1^b$ are joined by a new edge, the
+\emph{closing edge} (\cref{fig:graphs}). For example, $G_3$ is a triangle and
+$G_4\cong K_{2,3}$. Every path from $o$ to $\ell$ in $D_a$ that changes each
+coordinate once, followed by the closing edge and such a path from $r$ back
+to $o$ in $D_b$, is a cycle of length exactly $a+1+b=k$. A single copy of
+$D_{k-1}$ with an edge joining $0^{k-1}$ and $1^{k-1}$ has such cycles as
+well, but $2^{k-1}$ vertices; distributing the $k-1$ coordinates over two arms
+reduces this to fewer than $2^{k/2+1}$.
+
+\begin{theorem}\label{thm:graph}
+Let $k\ge3$. The graph $G_k$ has
+\[
+  N(k)=2^{\lfloor k/2\rfloor}+2^{\lfloor (k-1)/2\rfloor}-1
+  \quad\text{vertices and}\quad
+  M(k)=\tfrac32\bigl(N(k)-1\bigr)\quad\text{edges.}
+\]
+It is $2$-connected, and it is a two-terminal series-parallel graph with
+terminals $o$ and $\ell$; in particular it has no $K_4$ minor. Moreover, $G_k$
+is \emph{rook-rigid}: if $X,Y$ are sets and $\pi\colon V(G_k)\to X\times Y$ is
+an injective map such that $\pi(p)$ and $\pi(q)$ share a coordinate for every
+edge $pq$, then $\pi(V(G_k))$ lies on a single horizontal or a single vertical
+line. No proper subgraph of $G_k$ with at least three vertices is rook-rigid,
+and $G_k$ has no matching cut.
+\end{theorem}
+
+Rook-rigidity means that every embedding of $G_k$ as a subgraph of a
+Cartesian product of two graphs lies in one layer. In graph theory such graphs
+are called S-prime, and the minimal ones basic S-prime (\cref{rem:sprime}).
+The number of edges $\tfrac32(N-1)$ is the smallest possible for a graph on
+$N$ vertices without a matching cut \cite{FarleyProskurowski1984,BFP2012}, so
+$G_k$ is as sparse as a
+rook-rigid graph can be (\cref{rem:bfp}).
+
+\subsection{The transfer}
+
+The height of $r\in\Q^\times$, written in lowest terms as $r=m/n$, is
+$\Hgt(r)=\max(|m|,|n|)$. For $x,y\in\Q^\times$ and an integer
+$T\ge1$, write
+\[
+  x\nr{T}y \quad:\Longleftrightarrow\quad \Hgt(x/y)\le T .
+\]
+When $U$ is a group, multiplying a zero sum or a realization by an element of
+$U$ gives another one, so only ratios are meaningful, and we measure zero sums
+and realizations by such ratio bounds. The relation $x\nr{T}y$ implies
+$T^{-1}\le|x/y|\le T$, but it also bounds the numerator and the denominator
+of $x/y$. After division by one term, every term of a tuple whose
+terms are pairwise $\nr{T}$-related has height at most $T$. We call
+$U\subseteq\Q^\times$ \emph{admissible} if $-U=U$ and $2U=U$. The group $U_S$
+is admissible if and only if $2\in S$. Orient the edges of $G_k$ as in
+\cref{def:gk}, and for an edge $e$ from $p$ to $q$ and a map
+$f\colon V(G_k)\to\Q$ put $\delta_e(f)=f(q)-f(p)$.
+
+\begin{theorem}\label{thm:main}
+Let $U\subseteq\Q^\times$ be admissible, let $k\ge 3$ and $M=M(k)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{main:a} Let $\beta\ge1$ be an integer. Suppose that $\delta_e(f)\nr{\beta}\delta_{e'}(f)$
+  for every $U$-realization $f$ of $G_k$ and all edges $e,e'$. Then for every
+  $j$ with $2\le j\le k$ and every nondegenerate zero sum
+  $(x_1,\dots,x_j)$ of length $j$ in $U$,
+  \[
+    x_i\nr{(4^{j+1}\beta)^{j}}x_l\qquad(1\le i,l\le j).
+  \]
+\item\label{main:b} Let $\alpha\ge1$ be an integer. Suppose that $x_i\nr{\alpha}x_l$ for
+  every nondegenerate zero sum $(x_1,\dots,x_k)$ of length $k$ in $U$ and all
+  $i,l$. Then for every $U$-realization $f$ of $G_k$,
+  \[
+    \delta_e(f)\nr{(4\alpha)^{M}}\delta_{e'}(f)\qquad(e,e'\in E(G_k)).
+  \]
+\end{enumerate}
+\end{theorem}
+
+The constants are the ones in the formal proof; the proof of \ref{main:b}
+actually gives the exponent $M-1$. The same arguments give
+$(2^{j-1}\beta)^{j-1}$ in \ref{main:a} and $(2\alpha)^{M-1}$ in \ref{main:b}
+(\cref{rem:constA,rem:constB}). Since $M$ grows like $2^{k/2}$ (for instance
+$M(20)=2301$), these bounds are far too large for computation; their interest
+is structural. The theorem holds for every admissible set, with no finiteness
+assumption. Its content is therefore the explicit
+dependence of each bound on the other, not the existence of bounds. In
+qualitative form:
+
+\begin{corollary}\label{cor:qualitative}
+Let $U$ be admissible and $k\ge3$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the ratios $\delta_e(f)/\delta_{e'}(f)$, over all $U$-realizations $f$ of
+  $G_k$ and all edges $e,e'$, have bounded height;
+\item the ratios $x_i/x_l$, over all nondegenerate zero sums of length $k$ in
+  $U$, have bounded height;
+\item for every $j$ with $2\le j\le k$, the ratios $x_i/x_l$, over all
+  nondegenerate zero sums of length $j$ in $U$, have bounded height.
+\end{enumerate}
+\end{corollary}
+
+For $U=U_S$ with $2\in S$, statement (ii) holds by the finiteness theorem,
+and hence so do (i) and (iii). The equivalence of (ii) and (iii) does not
+involve $G_k$: a bound $\alpha$ for length $k$ gives the bound $2\alpha$ for
+every length $2\le j\le k$ by dyadic splitting (\cref{rem:shorter}). What
+$G_k$ adds is the equivalence of (i) with (ii). The point of \cref{thm:main} is that an explicit bound for one
+problem gives an explicit bound for the other. The same mechanism turns
+complete lists into complete lists:
+
+\begin{corollary}\label{cor:lists}
+Let $S$ be a finite set of primes with $2\in S$, and let $k\ge3$. There are
+explicit finite procedures $\Phi_2,\dots,\Phi_k$ and $\Psi$, described in
+\cref{sec:lists}, with the following properties. Let $L$ be a finite list of
+tuples of nonzero rationals.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Suppose that, for every $U_S$-realization $f$ of $G_k$, the list $L$
+  contains a normalization $(\delta_e(f)/\delta_{e_0}(f))_{e\in E(G_k)}$ of
+  its tuple of edge differences. Then for each $2\le j\le k$, $\Phi_j(L)$
+  consists exactly of the normalizations $(x_1/x_i,\dots,x_j/x_i)$ of the
+  nondegenerate zero sums of length $j$ in $U_S$.
+\item Suppose that $L$ contains a normalization of every nondegenerate zero
+  sum of length $k$ in $U_S$. Then $\Psi(L)$ consists exactly of the
+  normalizations of the tuples of edge differences of $U_S$-realizations
+  of $G_k$.
+\end{enumerate}
+\end{corollary}
+
+Such complete lists exist by the finiteness theorem, but for four or more
+terms no general method to compute them is known. \Cref{cor:lists} does not
+produce them; it shows that computing them for $G_k$ is equivalent to
+computing them for length $k$, and then for all lengths $2,\dots,k$.
+
+\subsection{Method}
+
+\Cref{fig:directions} summarizes the two directions.
+
+For \ref{main:a}, take a nondegenerate zero sum of length $j\le k$ and let
+$u$ be a term of minimal $2$-adic valuation.
+\begin{itemize}[leftmargin=*]
+\item If the other terms have distinct subset sums, apply the dyadic splitting
+  $u=u/2+u/4+\dots+u/2^d+u/2^d$ with $d=k-j$. This lengthens the sum to
+  length exactly $k$, and keeps both nondegeneracy and distinct subset sums
+  (\cref{lem:split}). The partial sums of the new terms then place the zero
+  sum into $G_k$ as a realization (\cref{lem:place}), and the bound for $G_k$
+  relates all its terms.
+\item If two disjoint sets of terms have equal sums, we pass to two shorter
+  zero sums. These are usually degenerate. For this reason the induction
+  (\cref{lem:balanceA}) is set up for arbitrary zero sums whose terms carry
+  two colours.
+\end{itemize}
+
+For \ref{main:b}, every \emph{route cycle} of $G_k$ has exactly $k$ edges and
+gives a zero sum of length $k$. Suppose the edges of a realization are
+coloured so that the colouring respects the ratio bound. If it is not
+monochromatic, the two colour classes integrate to two potentials. Together
+they place the vertices of $G_k$ injectively in the plane so that adjacent
+vertices share a row or a column, and not all vertices lie on one line. Rook-rigidity of $G_k$
+(\cref{thm:rigid}) excludes this. It is exactly this step that fails for a
+cycle (\cref{fig:cycle}). This direction works for every rook-rigid graph
+whose cycles are short enough (\cref{prop:rigidgeneral}); what is specific to
+$G_k$ is that it also admits direction \ref{main:a}.
+
+\begin{figure}[t]
+\centering
+\input{figures/directions.tex}
+\caption{The two constructions behind \cref{thm:main}. Part \ref{main:a} turns
+zero sums into realizations of $G_k$; part \ref{main:b} reads zero sums of
+length $k$ off realizations along route cycles.}
+\label{fig:directions}
+\end{figure}
+
+\subsection{Formal verification}
+
+Several parts have been formalized in the Lean~4 proof assistant
+\cite{deMouraUllrich2021}, version~4.24.0, using only the core library and
+\texttt{Std} (no Mathlib):
+\begin{itemize}[leftmargin=*]
+\item \cref{thm:main}, for arbitrary admissible sets;
+\item \cref{cor:qualitative}: the equivalence of (i) and (ii), and the
+  implication (i)$\Rightarrow$(iii); the implication (iii)$\Rightarrow$(ii)
+  is the case $j=k$;
+\item \cref{cor:lists};
+\item the rook-rigidity of $G_k$;
+\item the vertex and edge counts in \cref{thm:graph}.
+\end{itemize}
+\Cref{sec:formal} lists the formal statements and explains how they
+correspond to the statements here. It also records what is \emph{not}
+formalized, notably:
+\begin{itemize}[leftmargin=*]
+\item the series-parallel structure and the minimality of $G_k$
+  (\cref{prop:basic});
+\item the matching-cut statements;
+\item the statements on general graphs (\cref{prop:rigidgeneral}) and the
+  examples in \cref{sec:examples};
+\item the sharper constants;
+\item the finiteness theorems quoted above, which the transfer does not use.
+\end{itemize}
+The text of this paper as a whole has not been machine-checked. The
+correspondence between the formal and the informal statements was checked by
+hand. For the auxiliary definitions (admissible sets, $S$-units, heights and
+nondegeneracy) it is also checked by additional formal lemmas. For the graph,
+such lemmas give the counts and show that the formal edge list has no
+repetitions; that the formal edge relation is the one of \cref{def:gk} was
+checked by inspection and, for $3\le k\le10$, by computer.
+
+\subsection{What is new}
+
+The results give no new finiteness theorem and no new bound for $S$-unit
+equations. We see the contribution as follows.
+\begin{enumerate}[label=(\arabic*)]
+\item An explicit graph $G_k$, independent of $S$, for which explicit height
+  bounds for realizations and for nondegenerate zero sums of length $k$
+  determine each other for every admissible set, and complete lists convert
+  into each other for $U_S$ with $2\in S$. We are not aware of an earlier
+  statement of this. The new ingredients are in direction
+  \ref{main:a}: the placement of a zero sum into $G_k$ (\cref{lem:place}) and
+  the induction over coloured, possibly degenerate, zero sums that handles
+  collisions of subset sums (\cref{lem:balanceA}).
+\item An explicit, quantitative form of the principle that rook-rigidity
+  makes direction \ref{main:b} work (\cref{prop:rigidgeneral}), and short
+  direct proofs that every $G_k$ is rook-rigid and basic S-prime
+  (\cref{thm:rigid,prop:basic}). Direction \ref{main:b} is the case $G=G_k$
+  of this principle. Its qualitative form follows from the
+  finiteness criterion of Evertse and Győry for decomposable form equations
+  \cite[Thm.~2${}'$]{EvertseGyory1988}, and it is implicit in the proof of a
+  theorem of Győry, Hajdu and Tijdeman \cite[Thm.~5.1]{GHT2016}
+  (\cref{rem:qualitative}). What is specific to $G_k$
+  is that its cycles have length at most $k$, that its route cycles have
+  length exactly $k$ and carry the zero sums of \cref{lem:place}, and that it
+  has no triangles for $k\ge4$.
+\item The formalization described above.
+\end{enumerate}
+Several ingredients are known. Finiteness theorems for graphs that are held
+together by triangles are in \cite[\S5]{GHT2014}; they do not apply to $G_k$
+for $k\ge4$. The graphs $G_3$ and $G_4$ are the only basic S-prime graphs on
+at most six vertices \cite[\S3]{KLP2002}, and $G_5$ is isomorphic to a member
+of an infinite family of basic S-prime graphs with $\tfrac32(N-1)$ edges
+constructed in \cite{KLP2002} (\cref{rem:bfp}). Brešar \cite{Bresar2000,Bresar2004}
+studied S-prime graphs of connectivity~$2$, a class that contains $G_k$ for
+$k\ge4$ (\cref{sec:related}). Dyadic
+identities like the one behind \cref{lem:split} occur in Ruzsa's work
+\cite{Ruzsa2011}. The classical reduction of unit equations to decomposable
+form equations \cite{EvertseGyory1988} already expresses a zero sum of length
+$m+1$ through the cycle of length $m+1$, but with additional conditions that
+are not conditions on a graph. For $k=4$, where $G_4\cong K_{2,3}$, the
+correspondence is elementary (\cref{prop:k4}).
+
+\subsection*{Organization}
+\Cref{sec:prelim} fixes conventions. \Cref{sec:graphs} constructs $G_k$, and
+\cref{sec:rigid} proves its rook-rigidity. \Cref{sec:split} contains the two
+arithmetic lemmas. \Cref{sec:proofA,sec:proofB} prove \cref{thm:main}, and
+\cref{sec:lists} proves \cref{cor:lists}. \Cref{sec:examples} discusses
+examples and the role of the hypotheses, \cref{sec:formal} the formal
+verification, and \cref{sec:related} related work. \Cref{sec:open} lists
+open problems. For some cited papers we used preprint or author's versions;
+\cref{sec:related} lists them, and our theorem and section numbers for these
+papers refer to those versions.
+
+%======================================================================
+\section{Preliminaries}\label{sec:prelim}
+%======================================================================
+
+\subsection{Heights}
+
+For $r\in\Q^\times$ in lowest terms $r=m/n$ with $n>0$, put
+$\Hgt(r)=\max(|m|,n)$.
+
+\begin{lemma}\label{lem:height}
+Let $r,s\in\Q^\times$ and $T\ge1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Hgt(r)=\Hgt(-r)=\Hgt(1/r)$ and $\Hgt(2)=2$.
+\item $\Hgt(rs)\le\Hgt(r)\Hgt(s)$.
+\item $\Hgt(r)\le T$ if and only if $r=m/n$ for some nonzero integers $m,n$
+  with $|m|,|n|\le T$.
+\end{enumerate}
+Consequently, $\nr{T}$ is symmetric and monotone in $T$; $x\nr{T}y$ and
+$y\nr{T'}z$ imply $x\nr{TT'}z$; and $x\nr{1}-x$, $x\nr{2}2x$, $x\nr2 x/2$.
+\end{lemma}
+
+\begin{proof}
+(i) is clear. For (ii) write $r=m/n$, $s=m'/n'$ in lowest terms. Then
+$rs=mm'/(nn')$, and reducing this fraction does not increase the absolute
+values of numerator and denominator. (iii) follows in the same way.
+\end{proof}
+
+In the formal development, $x\nr{T}y$ is defined by the condition in (iii):
+there are nonzero integers $m,n$ with $|m|,|n|\le T$ and $mx=ny$
+(\cref{sec:formal}).
+
+\subsection{Admissible sets and zero sums}
+
+\begin{definition}\label{def:admissible}
+A set $U\subseteq\Q^\times$ is \emph{admissible} if $-U=U$ and $2U=U$.
+\end{definition}
+
+The admissible sets are exactly the unions of cosets of the subgroup of
+$\Q^\times$ generated by $-1$ and $2$. In particular, $U_S$ is admissible if
+and only if $2\in S$. Only the two closure properties are used in the proofs
+of \cref{thm:main}, never the group structure.
+
+Let $U$ be admissible. A \emph{zero sum of length $n$ in $U$} is a tuple
+$\vt=(x_1,\dots,x_n)\in U^n$ with $x_1+\dots+x_n=0$. For
+$I\subseteq[n]=\{1,\dots,n\}$ write $\vt_I=\sum_{i\in I}x_i$. The zero sum is
+\emph{nondegenerate} if $\vt_I\neq0$ for all $I$ with
+$\emptyset\neq I\subsetneq[n]$. Tuples are ordered and may have repeated
+entries. Nondegeneracy refers to sets of positions: $(1,1,-2)$ is a
+nondegenerate zero sum of length~$3$. Since $\vt_{[n]}=0$, a set $I$ may be
+replaced by its complement. Hence $\vt$ is nondegenerate if and only if no
+nonempty $I\subseteq[n]\setminus\{i_0\}$ has $\vt_I=0$, for any fixed
+$i_0$. A tuple $(y_1,\dots,y_m)$ has \emph{distinct subset sums} if
+$I\mapsto\sum_{i\in I}y_i$ is injective on subsets of $[m]$. Equivalently,
+there are no disjoint $P,Q\subseteq[m]$, not both empty, with
+$\sum_{P}y_i=\sum_Q y_i$.
+
+The $2$-adic valuation of $r\in\Q^\times$ is denoted $v(r)$, and $v(0)=\infty$.
+We use $v(r+s)\ge\min(v(r),v(s))$, with equality if $v(r)\neq v(s)$.
+
+\subsection{Realizations}
+
+Graphs are finite and simple. Let $U=-U\subseteq\Q^\times$. A
+\emph{$U$-realization} of a graph $G$ is an injective map $f\colon V(G)\to\Q$
+with $f(p)-f(q)\in U$ for every edge $pq$. Non-edges are not constrained:
+realizations are embeddings of $G$ as a not necessarily induced subgraph of
+$\Gamma_U$. Fix an orientation of the edges and an order $e_1,\dots,e_m$ of
+them. The \emph{edge-difference tuple} of $f$ is
+$\delta(f)=(\delta_{e_1}(f),\dots,\delta_{e_m}(f))$, where $\delta_e(f)=f(q)-f(p)$
+for $e$ oriented from $p$ to $q$. If $G$ is connected, $\delta(f)$
+determines $f$ up to an additive constant. Its \emph{normalizations} are the
+tuples $\delta(f)/\delta_e(f)$. Two realizations of a connected graph have
+the same normalizations exactly when they differ by an affine map
+$x\mapsto ux+c$ with $u\in\Q^\times$ and $c\in\Q$.
+
+\subsection{Rook embeddings}
+
+Let $X,Y$ be sets. A \emph{rook embedding} of a graph $G$ in $X\times Y$ is an
+injective map $\pi=(\pi_1,\pi_2)\colon V(G)\to X\times Y$ such that for every
+edge $pq$ either $\pi_1(p)=\pi_1(q)$ (the edge is \emph{vertical}) or
+$\pi_2(p)=\pi_2(q)$ (the edge is \emph{horizontal}). It is \emph{collinear}
+if $\pi_1$ or $\pi_2$ is constant. The graph $G$ is \emph{rook-rigid} if
+all its rook embeddings are collinear. Rook embeddings in $X\times Y$ are the
+same as embeddings of $G$ as a subgraph of the Cartesian product
+$K_X\,\square\,K_Y$ of two complete graphs, and rook-rigid graphs are the
+S-prime graphs of \cite{KLP2002}; see \cref{rem:sprime}. We avoid the word
+``S-prime'' in the arithmetic parts because of the set $S$ of primes.
+
+%======================================================================
+\section{The graphs \texorpdfstring{$D_d$}{D\_d} and \texorpdfstring{$G_k$}{G\_k}}\label{sec:graphs}
+%======================================================================
+
+\begin{figure}[t]
+\centering
+\input{figures/cubes.tex}
+\caption{The graphs $D_1$, $D_2$ and $D_3$. Edges that change the first
+coordinate are blue; for $d\ge2$ these are the switch edges. The two edges of the $3$-cube that are not in
+$D_3$ are dotted.}
+\label{fig:cubes}
+\end{figure}
+
+\begin{definition}\label{def:cd}
+For $d\ge1$, the graph $D_d$ has vertex set $\{0,1\}^d$. Its \emph{bottom}
+is $0^d$ and its \emph{top} is $1^d$. The graph $D_1$ has the single edge
+$\{0,1\}$. For $d\ge2$, write vertices as $(\varepsilon,w)$ with
+$\varepsilon\in\{0,1\}$ and $w\in\{0,1\}^{d-1}$. The edges of $D_d$ are
+\begin{itemize}[leftmargin=*]
+\item the \emph{layer edges} $\{(\varepsilon,w),(\varepsilon,w')\}$ for
+  $\varepsilon\in\{0,1\}$ and $\{w,w'\}\in E(D_{d-1})$;
+\item the two \emph{switch edges} $\{(0,0^{d-1}),(1,0^{d-1})\}$ and
+  $\{(0,1^{d-1}),(1,1^{d-1})\}$.
+\end{itemize}
+The \emph{layers} $L_0$ and $L_1$ are the subgraphs induced on the vertices
+with first coordinate $0$ and $1$. Each is a copy of $D_{d-1}$: $L_0$ has
+bottom $0^d$ and top $(0,1^{d-1})$, and $L_1$ has bottom $(1,0^{d-1})$ and
+top $1^d$.
+\end{definition}
+
+Every edge of $D_d$ joins two vertices that differ in exactly one coordinate.
+We orient it from the vertex with $0$ in that coordinate to the vertex with
+$1$. In particular, $D_d$ is a spanning subgraph of the cube $Q_d$, and
+$D_2=Q_2$ is a $4$-cycle.
+
+\begin{lemma}\label{lem:cd}
+For $d\ge 1$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $|E(D_d)|=3\cdot2^{d-1}-2$;
+\item for every $t\in[d]$ some edge of $D_d$ joins two vertices that differ in
+  coordinate $t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We have $|E(D_1)|=1$ and $|E(D_d)|=2|E(D_{d-1})|+2$. (ii) The switch edges
+change coordinate $1$. The layer edges of $L_0$ realize every other
+coordinate, by induction.
+\end{proof}
+
+\begin{definition}\label{def:gk}
+Let $k\ge3$, $a=\lfloor k/2\rfloor$ and $b=\lfloor(k-1)/2\rfloor$; then
+$a+b=k-1$ and $a\ge b\ge1$. The graph $G_k$ has vertex set
+\[
+  V(G_k)=\{(i,0^b): i\in\{0,1\}^a\}\cup\{(0^a,j): j\in\{0,1\}^b\}
+  \subseteq\{0,1\}^a\times\{0,1\}^b .
+\]
+Its edges are:
+\begin{itemize}[leftmargin=*]
+\item the edges of a copy of $D_a$ on the first set, the \emph{arm $A$};
+\item the edges of a copy of $D_b$ on the second set, the \emph{arm $B$};
+\item the \emph{closing edge} from $\ell=(1^a,0^b)$ to $r=(0^a,1^b)$.
+\end{itemize}
+The arms share only the \emph{origin} $o=(0^a,0^b)$. Arm edges are oriented
+as in $D_a$ and $D_b$, and the closing edge from $\ell$ to $r$.
+\end{definition}
+
+\begin{figure}[t]
+\centering
+\input{figures/graphs.tex}
+\caption{The graphs $G_4\cong K_{2,3}$, $G_5$ and $G_6$, with arm $A$ on the
+left, arm $B$ on the right and the closing edge $\ell r$ in red. As in
+\cref{fig:cubes}, the edges that change the first coordinate of an arm are
+blue; in $G_6$ the two edges of the $3$-cube that are not in $D_3$ are dotted.
+The shaded edges of $G_6$ form a route cycle of length $6$.}
+\label{fig:graphs}
+\end{figure}
+
+\begin{definition}\label{def:route}
+A \emph{route} of $D_d$ is a path from the bottom to the top that traverses
+each of its edges in the direction of the orientation. A \emph{route cycle} of $G_k$ consists of
+\begin{itemize}[leftmargin=*]
+\item a route $\rt_A$ of the arm $A$, from $o$ to $\ell$;
+\item the closing edge;
+\item a route $\rt_B$ of the arm $B$, traversed backwards from $r$ to $o$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}\label{lem:routes}
+Let $d\ge1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $d\ge2$, the routes of $D_d$ are exactly the paths $s_0\rho$ with
+  $\rho$ a route of $L_1$, and the paths $\rho s_1$ with $\rho$ a route of
+  $L_0$. Here $s_0$ is the switch edge at the bottom and $s_1$ the one at
+  the top.
+\item Every route has exactly $d$ edges, one in each coordinate.
+\item Every vertex of $D_d$ lies on a route.
+\end{enumerate}
+Consequently, every route cycle of $G_k$ has exactly $a+1+b=k$ edges, and
+every vertex of $G_k$ lies on a route cycle.
+\end{lemma}
+
+\begin{proof}
+Along an oriented edge one coordinate changes from $0$ to $1$, so a route
+changes every coordinate exactly once. This proves (ii); in particular,
+routes are paths that never revisit a vertex.
+
+(i) A route uses exactly one edge changing the first coordinate, and the only
+such edges are $s_0$ and $s_1$. If it uses $s_0$, the part before $s_0$ goes
+from $0^d$ to $0^d$ and is empty. The part after $s_0$ stays in $L_1$, from
+its bottom to its top. If it uses $s_1$, the part before it is a route of
+$L_0$ and the part after it is empty.
+
+(iii) follows from (i) by induction.
+\end{proof}
+
+For a function $\varphi$ on the edges and a set $F$ of edges write
+$\varphi(F)=\sum_{e\in F}\varphi(e)$. For $g\colon V\to\Q$ let $\delta g$ be the
+function $e\mapsto g(q)-g(p)$ on edges $e$ from $p$ to $q$.
+
+\begin{lemma}[potentials]\label{lem:potential}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $\varphi\colon E(D_d)\to\Q$ take the same value $\sigma$ on every
+  route of $D_d$. Then there is $g\colon\{0,1\}^d\to\Q$ with $g(0^d)=0$,
+  $g(1^d)=\sigma$ and $\varphi=\delta g$.
+\item Let $\varphi\colon E(G_k)\to\Q$ satisfy
+  \[
+    \varphi(\rt_A)+\varphi(\ell r)-\varphi(\rt_B)=0
+  \]
+  for every route $\rt_A$ of arm $A$ and every route $\rt_B$ of arm $B$. Then
+  $\varphi=\delta g$ for some $g\colon V(G_k)\to\Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Induction on $d$. For $d=1$ put $g(0)=0$ and $g(1)=\varphi(\{0,1\})$.
+
+For $d\ge2$, \cref{lem:routes}(i) shows that $\varphi$ takes the value
+$\sigma-\varphi(s_1)$ on every route of $L_0$ and $\sigma-\varphi(s_0)$ on
+every route of $L_1$. By induction there are $g_0$ on $L_0$ and $g_1$ on
+$L_1$ with $\varphi=\delta g_\varepsilon$ on the layer edges of
+$L_\varepsilon$. They vanish at the bottoms of the layers and take the values
+$\sigma-\varphi(s_1)$ and $\sigma-\varphi(s_0)$ at their tops. Put
+$g=g_0$ on $L_0$ and $g=\varphi(s_0)+g_1$ on $L_1$. Then
+$\delta g(s_0)=\varphi(s_0)$, and
+\[
+  \delta g(s_1)=\varphi(s_0)+\bigl(\sigma-\varphi(s_0)\bigr)-\bigl(\sigma-\varphi(s_1)\bigr)=\varphi(s_1).
+\]
+Finally, $g(1^d)=\varphi(s_0)+\sigma-\varphi(s_0)=\sigma$.
+
+(ii) Fix a route $\rt_B$. The hypothesis shows that $\varphi$ takes the same
+value on all routes of arm $A$; similarly for arm $B$. By (i) there are
+potentials $g_A$ and $g_B$ on the two arms, both vanishing at $o$. Together
+they define $g$ on $V(G_k)$. On the closing edge,
+\[
+  \delta g(\ell r)=g_B(r)-g_A(\ell)=\varphi(\rt_B)-\varphi(\rt_A)=\varphi(\ell r).
+  \qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:graph}
+Let $k\ge3$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $|V(G_k)|=N(k)$ and $|E(G_k)|=M(k)=3\cdot2^{a-1}+3\cdot2^{b-1}-3=\tfrac32(N(k)-1)$.
+\item $G_3$ is a triangle, $G_4\cong K_{2,3}$, and $G_k$ is triangle-free for
+  $k\ge4$. Moreover, $G_k$ is bipartite if and only if $k$ is even.
+\item $G_k$ is $2$-connected, and it is a two-terminal series-parallel graph
+  with terminals $o$ and $\ell$; in particular it has no $K_4$ minor.
+\item Every path in $D_d$ from the bottom to the top has exactly $d$ edges
+  and is a route. Every cycle of $G_k$ has at most $k$ edges, and the cycles
+  of $G_k$ through the closing edge are exactly its route cycles.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The arms have $2^a$ and $2^b$ vertices and share one vertex. By
+\cref{lem:cd} the edges number
+\[
+  (3\cdot 2^{a-1}-2)+(3\cdot 2^{b-1}-2)+1=\tfrac32\,(2^a+2^b-2).
+\]
+
+(ii) For $k=3$ both arms are single edges. For $k=4$ arm $A$ is a $4$-cycle
+$o,a_1,\ell,a_2$ and arm $B$ is the edge $or$. The parts of $K_{2,3}$ are
+$\{o,\ell\}$ and $\{a_1,a_2,r\}$. Every arm edge joins two vertices of
+$\{0,1\}^a\times\{0,1\}^b$ that differ in one coordinate, so it joins a
+vertex with an even number of ones to a vertex with an odd number of ones. The
+closing edge joins $\ell$, which has $a$ ones, to $r$, which has $b$ ones. If
+$k$ is even, then $a=b+1$, so the closing edge also respects this
+$2$-colouring and $G_k$ is bipartite. If $k$ is odd, then $a=b$, and every
+route cycle has the odd length $k$. For $k\ge4$, a triangle would have to use
+the closing edge, since the arm edges form a bipartite graph. But $\ell$ and
+$r$ have no common neighbour: it would lie in both arms, hence be $o$, and $o$
+is not adjacent to $\ell=1^a$ because $a\ge2$.
+
+(iii) A \emph{two-terminal series-parallel graph} is a graph with two
+distinguished terminals, obtained from single edges by series composition
+(identifying the second terminal of one graph with the first terminal of the
+other) and parallel composition (identifying first terminals with each other
+and second terminals with each other). Write $\cdot$ and $\parallel$ for these
+operations and $e$ for a single edge. By \cref{def:cd},
+\[
+  D_d=(D_{d-1}\cdot e)\parallel(e\cdot D_{d-1}),
+\]
+with terminals bottom and top. Moreover
+\[
+  G_k=D_a\parallel(D_b\cdot e),
+\]
+with terminals $o$ and $\ell$. Duffin \cite{Duffin1965} characterized
+series-parallel networks by the absence of subdivisions of $K_4$; we only need
+the easy direction and argue directly. A two-terminal series-parallel graph with
+terminals $s,t$ has a tree-decomposition of width at most $2$ with a bag that
+contains $s$ and $t$. Indeed, for a single edge take the single bag $\{s,t\}$.
+For a series composition with middle vertex $m$, join a bag containing
+$\{s,m\}$ and a bag containing $\{m,t\}$ to a new bag $\{s,m,t\}$. For a
+parallel composition, join the two bags containing $\{s,t\}$ by an edge. Hence
+$G_k$ has tree-width at most $2$, and therefore no $K_4$ minor
+\cite[Ch.~12]{Diestel2017}.
+
+For $2$-connectedness: by \cref{lem:routes}, every vertex lies on a route
+cycle, and every route cycle passes through $o$ and $\ell$. Remove a vertex
+$v$ and let $w\neq v$. A route cycle through $w$, minus $v$, still connects
+$w$ to $o$ (if $v\ne o$) or to $\ell$ (if $v=o$). Hence $G_k-v$ is connected.
+
+(iv) For $d=1$ the claims about $D_1=K_2$ are clear. Let $d\ge2$, and write
+$s=0^d$, $s'=(1,0^{d-1})$, $t'=(0,1^{d-1})$ and $t=1^d$. The only edges of
+$D_d$ between the layers $L_0$ and $L_1$ are the switch edges $ss'$ and
+$t't$. A path from $s\in L_0$ to $t\in L_1$ uses an odd number of them, hence
+exactly one. If it uses $ss'$, then this is its first edge, and the rest is a
+path from the bottom $s'$ to the top $t$ of $L_1\cong D_{d-1}$. Otherwise
+$t't$ is its last edge, and the rest is a path from the bottom to the top of
+$L_0$. By induction on $d$, the path has $d$ edges. As it changes every coordinate
+an odd number of times, it changes every coordinate exactly once, from $0$ to
+$1$, so it is a route. A cycle of $D_d$ that
+meets both layers uses both switch edges, so it consists of two paths from
+$s$ to $t$ and has $2d$ edges. By induction, every cycle of $D_d$ has at most
+$2d$ edges. Now let $Z$ be a cycle of $G_k$. If $Z$ lies in one arm, it has at
+most $2a\le k$ edges. Otherwise $Z$ uses the closing edge, since the arms have
+only the vertex $o$ in common, so that every cycle in their union lies in one
+arm. Then $Z$ minus the closing edge is a path from $\ell$ to $r$ in the union
+of the arms. It passes through $o$, and it consists of a path from $\ell$ to
+$o$ in arm $A$ and a path from $o$ to $r$ in arm $B$. Both are paths from the bottom to the top
+of an arm, hence routes, so $Z$ is a route cycle and has $a+b+1=k$ edges. For
+even $k$, arm $A$ also contains cycles of length $2a=k$; they are not route
+cycles.
+\end{proof}
+
+\begin{remark}\label{rem:wk}
+$G_k$ is a spanning subgraph of the graph $W_k$ obtained by the same gluing
+from the full cubes $Q_a$ and $Q_b$. The arguments of this paper use only
+$G_k$. In the formal development the placement lemma (\cref{lem:place}) is
+stated for the edges of $W_k$ and then restricted to $G_k$
+(\cref{sec:formal}).
+\end{remark}
+
+%======================================================================
+\section{Rook-rigidity}\label{sec:rigid}
+%======================================================================
+
+\begin{lemma}[corner lemma]\label{lem:corner}
+Let $d\ge1$ and let $\pi=(x,y)\colon\{0,1\}^d\to X\times Y$ be a rook embedding
+of $D_d$. Let $s=0^d$ and $t=1^d$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Some vertex is mapped to $(x(s),y(t))$, and some vertex is mapped to
+  $(x(t),y(s))$.
+\item If $x(s)=x(t)$ then $x$ is constant. If $y(s)=y(t)$ then $y$ is
+  constant.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Induction on $d$. For $d=1$ the only edge $st$ is vertical or horizontal. If
+it is vertical, then $x(s)=x(t)$, the points in (a) are $\pi(t)$ and $\pi(s)$,
+and $x$ is constant. The horizontal case is symmetric. The two cases cannot
+both occur, since $\pi(s)\neq\pi(t)$.
+
+Let $d\ge2$. Let $s'=(1,0^{d-1})$ be the bottom of $L_1$ and $t'=(0,1^{d-1})$
+the top of $L_0$. The switch edges are $ss'$ and $t't$. The restrictions of
+$\pi$ to $L_0$ and $L_1$ are rook embeddings of copies of $D_{d-1}$, so (a)
+and (b) hold for them. The layers are disjoint and $\pi$ is injective.
+Therefore:
+
+\smallskip\noindent($\ast$) a point of $X\times Y$ cannot be the image both
+of a vertex of $L_0$ and of a vertex of $L_1$.
+
+\smallskip\noindent\emph{Proof of (b).} Suppose $x(s)=x(t)$. If $t't$ were
+horizontal, then $y(t')=y(t)$, and (a) for $L_0$, whose bottom is $s$ and
+whose top is $t'$, would give a vertex of $L_0$ at
+$(x(s),y(t'))=(x(t),y(t))=\pi(t)$, contradicting ($\ast$). If $ss'$ were
+horizontal, then $y(s')=y(s)$, and (a) for $L_1$, whose bottom is $s'$ and
+whose top is $t$, would give a vertex of $L_1$ at
+$(x(t),y(s'))=(x(s),y(s))=\pi(s)$, again contradicting ($\ast$). So both
+switch edges are vertical, and $x(s')=x(s)=x(t)=x(t')$. By (b) for both
+layers, $x$ is constant on $L_0$ and on $L_1$, with the same value. The
+statement for $y$ follows by exchanging the coordinates.
+
+\smallskip\noindent\emph{Proof of (a).} If $x(s)=x(t)$, then by (b) all
+vertices lie on one vertical line, and the two points of (a) are $\pi(t)$ and
+$\pi(s)$. The case $y(s)=y(t)$ is similar. So assume $x(s)\neq x(t)$ and
+$y(s)\neq y(t)$.
+\begin{itemize}[leftmargin=*]
+\item If $ss'$ is vertical and $t't$ horizontal, then $x(s')=x(s)$ and
+  $y(t')=y(t)$. Applying (a) to both layers produces vertices of $L_0$ and of
+  $L_1$ at the same point $(x(s),y(t))$, contradicting ($\ast$).
+\item If $ss'$ is horizontal and $t't$ vertical, then (a) for both layers
+  produces vertices of $L_0$ and of $L_1$ at $(x(t),y(s))$, again a
+  contradiction.
+\item If both switch edges are vertical, then (a) for $L_1$ gives a vertex
+  at the point $(x(s'),y(t))=(x(s),y(t))$, and (a) for $L_0$ gives a vertex
+  at the point $(x(t'),y(s))=(x(t),y(s))$.
+\item If both are horizontal, then (a) for $L_0$ gives
+  $(x(s),y(t'))=(x(s),y(t))$, and (a) for $L_1$ gives
+  $(x(t),y(s'))=(x(t),y(s))$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}\label{thm:rigid}
+For $k\ge3$ the graph $G_k$ is rook-rigid.
+\end{theorem}
+
+\begin{proof}
+Let $\pi=(x,y)$ be a rook embedding of $G_k$. By symmetry we may assume that
+the closing edge is vertical, $x(\ell)=x(r)$.
+\begin{itemize}[leftmargin=*]
+\item Suppose $x(o)=x(\ell)$. By \cref{lem:corner}(b), applied to arm $A$
+  (bottom $o$, top $\ell$), $x$ is constant on arm $A$. Since $x(r)=x(\ell)=x(o)$,
+  the same holds on arm $B$. So $\pi$ is collinear.
+\item Suppose $x(o)\neq x(\ell)$. By \cref{lem:corner}(a), the point
+  $(x(\ell),y(o))$ is the image of a vertex of arm $A$, and the point
+  $(x(r),y(o))=(x(\ell),y(o))$ is the image of a vertex of arm $B$. By
+  injectivity these vertices coincide, so the vertex is $o$, the only common
+  vertex of the arms. Hence $x(o)=x(\ell)$, a contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[S-prime graphs]\label{rem:sprime}
+Let $H_1,H_2$ be graphs. An embedding of $G$ as a subgraph of the Cartesian
+product $H_1\,\square\,H_2$ is an injective map $V(G)\to V(H_1)\times V(H_2)$
+that sends edges to edges. It is a rook embedding, because adjacent vertices
+of $H_1\,\square\,H_2$ share a coordinate. Conversely, a rook embedding in
+$X\times Y$ is an embedding of $G$ as a subgraph of $K_X\,\square\,K_Y$, since
+adjacent vertices have distinct images that share a coordinate. Hence $G$ is
+rook-rigid if and only if every embedding of $G$ as a subgraph of a Cartesian
+product of two graphs has its image in a single layer $\{h_1\}\times V(H_2)$
+or $V(H_1)\times\{h_2\}$. Klav\v{z}ar, Lipovec and Petkov\v{s}ek
+\cite{KLP2002} call a subgraph of a Cartesian product of two graphs
+\emph{nontrivial} if its projections to both factors contain at least two
+vertices, and a graph \emph{S-prime} if it cannot be represented as a
+nontrivial subgraph of such a product; the letter S stands for ``subgraph''.
+These are the quasiprime graphs of Lamprey and Barnes
+\cite{LampreyBarnes1981}. By the above, a graph is rook-rigid if and only if
+it is S-prime. In the terminology of \cite[\S2]{KLP2002}, a
+plotting of a graph is a drawing in the plane in which adjacent vertices have
+the same abscissa or the same ordinate, and the S-prime graphs are the graphs
+whose plottings all lie on one horizontal or vertical line. Lamprey and Barnes \cite{LampreyBarnes1995} also introduced
+\emph{basic} S-prime graphs, and by \cite[Cor.~5]{KLP2002} these are exactly
+the S-prime graphs with at least three vertices that contain no proper
+S-prime subgraph with at least three vertices. For Cartesian products in
+general see \cite{HIK2011}.
+\end{remark}
+
+\begin{lemma}\label{lem:matching}
+A rook-rigid graph with at least three vertices has no matching cut, that is,
+no partition $V=V_1\sqcup V_2$ into nonempty sets such that the edges between
+$V_1$ and $V_2$ form a (possibly empty) matching.
+\end{lemma}
+
+\begin{proof}
+Let $V_1\sqcup V_2$ be such a partition of a graph $G$ with at least three
+vertices. For $v\in V_2$ covered by the matching, let $m(v)\in V_1$ be its
+partner. Put
+\[
+  \pi(v)=\begin{cases}
+    (v,1) & \text{if } v\in V_1,\\
+    (m(v),2) & \text{if } v\in V_2 \text{ is covered by the matching},\\
+    (v,2) & \text{if } v\in V_2 \text{ is not covered},
+  \end{cases}
+\]
+a map to $V\times\{1,2\}$. It is injective, edges inside $V_1$ or inside $V_2$
+are horizontal, and matching edges are vertical. The second coordinate is not
+constant. Suppose that the first coordinate is constant. The vertices of
+$V_1$ are their own first coordinates, so $V_1$ consists of a single vertex
+$u$. Every vertex of $V_2$ then has first coordinate $u$, so it is covered by
+the matching, with partner $u$. As $u$ is covered at most once, $V_2$ also
+consists of a single vertex, and $G$ has only two vertices, a contradiction.
+So $\pi$ is not collinear, and $G$ is not rook-rigid.
+\end{proof}
+
+\begin{corollary}\label{cor:matching}
+For $k\ge3$, $G_k$ has no matching cut.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:rigid} and \cref{lem:matching}, since $N(k)\ge3$.
+\end{proof}
+
+\Cref{lem:matching} is an observation of Lamprey and Barnes, see
+\cite[Cor.~2]{KLP2002}, where it is stated for connected graphs and derived
+from \cite[Thm.~1]{KLP2002}, which assumes at least three vertices. We do not
+assume connectivity. The hypothesis of at least three vertices cannot be
+dropped: $K_2$ is rook-rigid and has a matching cut.
+
+\begin{remark}[sparsity]\label{rem:bfp}
+Every graph on $n$ vertices without a matching cut has at least
+$\lceil 3(n-1)/2\rceil$ edges, and this bound is attained for every $n$
+\cite{FarleyProskurowski1984}. Bonsma, Farley and Proskurowski \cite{BFP2012}
+gave another proof of the bound and characterized the graphs that attain it,
+as conjectured by Farley and Proskurowski. By
+\cref{lem:matching} the bound applies to rook-rigid graphs with at least three
+vertices. Since $N(k)$ is odd and $M(k)=3(N(k)-1)/2$, the graph $G_k$ has the
+smallest possible number of edges among rook-rigid graphs with $N(k)$
+vertices. Conversely, a graph without a matching cut that attains the bound need not be
+rook-rigid: two triangles with one common vertex have $5$ vertices,
+$6=\lceil 3\cdot4/2\rceil$ edges and no matching cut, but the common vertex is
+a cut vertex, so this graph is not rook-rigid \cite[\S2]{KLP2002}.
+
+Sparse S-prime graphs were known before. As described in \cite[\S3]{KLP2002},
+the graph $A_n$ ($n\ge3$) has the vertices $a,x_1,\dots,x_n,y_2,\dots,y_{n-1}$
+and the edges $ax_i$ ($1\le i\le n$), $x_1y_2$, $x_ny_{n-1}$, $x_iy_i$
+($2\le i\le n-1$) and $y_iy_{i+1}$ ($2\le i\le n-2$). It has $2n-1$ vertices
+and $3n-3$ edges, and it is basic S-prime \cite[Thm.~6]{KLP2002}. Here
+$A_3\cong K_{2,3}\cong G_4$. For $n=4$, the map sending $a$ to $o$, $x_1$ and
+$x_2$ to the two neighbours of $\ell$ in arm $A$, $y_2$ to $\ell$, $x_3$ and
+$x_4$ to the two neighbours of $r$ in arm $B$, and $y_3$ to $r$ is an
+isomorphism $A_4\cong G_5$. For $k\ge6$ the graph $G_k$ is not of the form
+$A_n$: its maximum degree is $\deg o=k-1$, whereas $A_n$ with $2n-1=N(k)$
+vertices has a vertex of degree $n=(N(k)+1)/2>k-1$.
+\end{remark}
+
+\begin{proposition}\label{prop:basic}
+Let $k\ge3$, and let $H$ be a proper subgraph of $G_k$ with at least one edge.
+Then $|E(H)|\le\tfrac32|V(H)|-2<\tfrac32(|V(H)|-1)$. Consequently, no proper
+subgraph of $G_k$
+with at least three vertices is rook-rigid, and $G_k$ is a basic S-prime
+graph.
+\end{proposition}
+
+\begin{proof}
+For a graph $H$ put $\phi(H)=2|E(H)|-3|V(H)|+3$. Then $\phi(K_1)=0$,
+$\phi(K_2)=-1$, and $\phi(G_k)=0$ by \cref{prop:graph}(i). If $H=H_1\cup H_2$, where $H_1$ and
+$H_2$ have no common edge and exactly one common vertex, then
+$\phi(H)=\phi(H_1)+\phi(H_2)$; with exactly two common vertices instead,
+$\phi(H)=\phi(H_1)+\phi(H_2)+3$; and with no common vertex,
+$\phi(H)=\phi(H_1)+\phi(H_2)-3$. A graph is $2$-connected if it is connected,
+has at least three vertices and has no cut vertex. In a $2$-connected graph
+any two edges lie on a common cycle \cite[Ch.~3]{Diestel2017}.
+
+Call a subgraph of $D_d$ \emph{spanned by terminal paths} if it is the union
+of a nonempty set of paths from $s=0^d$ to $t=1^d$. By \cref{prop:graph}(iv) these paths are exactly the routes, but we do not
+use this.
+
+\emph{Step 1: if $P\subseteq D_d$ is spanned by terminal paths, then
+$\phi(P)\le-1$, with equality only for $P=D_d$.} Induction on $d$. For $d=1$,
+$P=D_1=K_2$. Let $d\ge2$, $s'=(1,0^{d-1})$ and $t'=(0,1^{d-1})$. The only
+edges between the layers are the switch edges $ss'$ and $t't$. A path from
+$s\in L_0$ to $t\in L_1$ crosses between the layers an odd number of times,
+so it uses exactly one switch edge. If it uses $ss'$, this is its first edge,
+and the rest is a path from $s'$ to $t$ in $L_1$. Otherwise its last edge is
+$t't$, and the rest is a path from $s$ to $t'$ in $L_0$. Hence $P$ is the
+union of $Q_0+t't$ and $ss'+Q_1$, or equals one of them, where $Q_\varepsilon$
+is spanned by terminal paths of the layer $L_\varepsilon\cong D_{d-1}$. If
+both parts occur, they have exactly the vertices $s$ and $t$ in common, so
+\[
+  \phi(P)=\bigl(\phi(Q_0)-1\bigr)+\bigl(\phi(Q_1)-1\bigr)+3=\phi(Q_0)+\phi(Q_1)+1\le-1,
+\]
+with equality only if $Q_0=L_0$ and $Q_1=L_1$, that is, $P=D_d$. If only one
+part occurs, then $\phi(P)=\phi(Q_\varepsilon)-1\le-2$.
+
+\emph{Step 2: every $2$-connected subgraph $Z$ of $D_d$ has $\phi(Z)\le-1$.}
+Induction on $d$; the graph $D_1$ has no $2$-connected subgraph. If $Z$ lies
+in one layer, we use induction. Otherwise $Z$ has vertices in both layers.
+Since $Z$ is connected and has no bridge, it uses at least two edges between
+the layers, hence both switch edges. Every edge of $Z$ lies on a cycle of $Z$
+through $ss'$. Such a cycle crosses between the layers an even number of
+times, so it also uses $t't$, and it is the union of two paths from $s$ to
+$t$: one starting with $ss'$, the other ending with $t't$. Hence $Z$ is
+spanned by terminal paths, and $\phi(Z)\le-1$ by Step~1.
+
+\emph{Step 3: every $2$-connected subgraph $Z\neq G_k$ of $G_k$ has
+$\phi(Z)\le-1$.} Let $A'$ be arm $B$ together with the closing edge. Arm $A$
+and $A'$ are edge-disjoint and have exactly the vertices $o$ and $\ell$ in
+common. If $Z$ has no edge in $A'$, it lies in arm $A\cong D_a$, and Step~2
+applies. If $Z$ has no edge in arm $A$, it lies in $A'$; as $\ell$ has degree
+$1$ in $A'$ and $Z$ has minimum degree at least $2$, it lies in arm
+$B\cong D_b$, and Step~2 applies. Otherwise every edge of $Z$ lies on a cycle
+of $Z$ that has edges in both arm $A$ and $A'$. Such a cycle passes through
+$o$ and $\ell$, and it consists of a path from $o$ to $\ell$ in arm $A$ and a
+path from $o$ to $r$ in arm $B$ followed by the closing edge. Hence $Z$ is the
+union of $P_A$ and $Q_B+r\ell$, glued at $o$ and $\ell$, where $P_A$ and $Q_B$
+are spanned by terminal paths of the arms. By Step~1,
+\[
+  \phi(Z)=\phi(P_A)+\bigl(\phi(Q_B)-1\bigr)+3\le 0,
+\]
+with equality only if $P_A$ and $Q_B$ are the whole arms, that is, $Z=G_k$.
+
+\emph{Step 4.} Let $H$ be a proper subgraph of $G_k$ with at least one edge.
+Each block of $H$ is a single edge, with $\phi=-1$, or a $2$-connected
+subgraph of $G_k$ different from $G_k$, with $\phi\le-1$ by Step~3. A
+connected graph arises from its blocks by successive identifications of single
+vertices, so $\phi(H')\le-1$ for every component $H'$ of $H$ with an edge,
+while components without edges have $\phi=0$. Hence $\phi(H)\le-1$, that is,
+$|E(H)|\le\tfrac32|V(H)|-2<\tfrac32(|V(H)|-1)$. By the bound of
+\cite{FarleyProskurowski1984} in \cref{rem:bfp}, $H$ has a matching cut. A graph without
+edges and with at least two vertices has the empty matching cut. So, by
+\cref{lem:matching}, no proper subgraph of $G_k$ with at least three vertices
+is rook-rigid. Together with \cref{thm:rigid} and \cite[Cor.~5]{KLP2002}, this
+shows that $G_k$ is basic S-prime.
+\end{proof}
+
+\Cref{prop:basic} is not formalized. It was checked by computer for $k\le7$
+(\cref{app:repro}).
+
+%======================================================================
+\section{Dyadic splitting and placement}\label{sec:split}
+%======================================================================
+
+\begin{definition}\label{def:split}
+Let $\vt=(u,x_2,\dots,x_n)$ with $u\neq0$, and let $d\ge0$. Put
+$y_i=u/2^i$ for $1\le i\le d$ and
+\[
+  \spl_d(\vt)=\bigl(u/2^d,\ y_1,\dots,y_d,\ x_2,\dots,x_n\bigr),
+\]
+a tuple of length $n+d$ with \emph{head} $u/2^d$ and \emph{tail}
+$(y_1,\dots,y_d,x_2,\dots,x_n)$. Here $\spl_0(\vt)=\vt$. Since
+$u/2^d+\sum_{i=1}^d u/2^i=u$, $\spl_d(\vt)$ has the same sum as $\vt$.
+\end{definition}
+
+Dyadic identities such as $1=\frac12+\frac14+\dots+\frac1{2^d}+\frac1{2^d}$
+appear in Ruzsa's construction of nondegenerate cycles for sets $S$ containing
+$2$, and the same proof lengthens a representation by replacing one term $u$
+by $u/2,u/4,\dots$ \cite[pp.~679--680]{Ruzsa2011}; see also \cite{CHKT2015}. What we need in
+addition is control over the subset sums, which comes from the $2$-adic
+valuation.
+
+\begin{lemma}[splitting]\label{lem:split}
+Let $U$ be admissible and let $\vt=(u,x_2,\dots,x_n)$ be a zero sum in $U$
+with $v(u)\le v(x_i)$ for $2\le i\le n$. Let $d\ge0$. Then $\spl_d(\vt)$ is a
+zero sum of length $n+d$ in $U$, and:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $\vt$ is nondegenerate, so is $\spl_d(\vt)$;
+\item if $(x_2,\dots,x_n)$ has distinct subset sums, so does the tail of
+  $\spl_d(\vt)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The terms $u/2^i$ lie in $U$ because $2U=U$. For a set $J\subseteq\{2,\dots,n\}$
+we have $v(\vt_J)\ge v(u)$, since every $x_j$ has valuation at least $v(u)$.
+
+(a) A set of positions of $\spl_d(\vt)$ consists of a choice
+$\varepsilon_0\in\{0,1\}$ for the head, choices $\varepsilon_i\in\{0,1\}$ for
+the terms $u/2^i$ ($1\le i\le d$), and a set $J\subseteq\{2,\dots,n\}$. Its sum
+is $cu+\vt_J$ with
+\[
+  c=\varepsilon_0 2^{-d}+\sum_{i=1}^d\varepsilon_i2^{-i}\in 2^{-d}\Z\cap[0,1].
+\]
+Moreover $c=0$ only if all $\varepsilon$ vanish, and $c=1$ only if all equal
+$1$. If $0<c<1$, then $c=m/2^d$ with $0<m<2^d$, so $v(c)\le-1$ and
+$v(cu)<v(u)\le v(\vt_J)$. Hence $cu+\vt_J\neq0$. If $c=0$ and the sum
+vanishes, then $\vt_J=0$, so $J=\emptyset$ by nondegeneracy of $\vt$. If $c=1$
+and the sum vanishes, then $u+\vt_J=0$, so $J=\{2,\dots,n\}$. In both cases the
+chosen set of positions is empty or everything.
+
+(b) Suppose two sets of tail positions have equal sums. They are given by
+$(\varepsilon_i)_{i\le d},J$ and $(\varepsilon_i')_{i\le d},J'$. Then
+\[
+  u\sum_{i=1}^d\eta_i 2^{-i}=\vt_{J'}-\vt_{J}
+  \qquad\text{with } \eta_i=\varepsilon_i-\varepsilon'_i\in\{-1,0,1\}.
+\]
+If some $\eta_i\ne0$, let $m$ be the largest such $i$. Then
+$\sum_i\eta_i2^{m-i}$ is odd, so the left-hand side has valuation $v(u)-m<v(u)$.
+The right-hand side is a signed sum of the $x_j$, with valuation at least
+$v(u)$ (or $\infty$). This is impossible, so $\eta=0$ and $\vt_J=\vt_{J'}$.
+Since $(x_2,\dots,x_n)$ has distinct subset sums, $J=J'$.
+\end{proof}
+
+\begin{remark}[shorter lengths]\label{rem:shorter}
+Let $U$ be admissible, $k\ge2$ and $\alpha\ge1$, and suppose that
+$x_i\nr{\alpha}x_l$ for all nondegenerate zero sums of length $k$ in $U$.
+Then $x_i\nr{2\alpha}x_l$ for all nondegenerate zero sums of every length
+$2\le j\le k$. Indeed, let $\vt$ be such a zero sum, with a term $u=x_{i_0}$
+of minimal valuation placed first. By \cref{lem:split}(a),
+$\spl_{k-j}(\vt)$ is a nondegenerate zero sum of length $k$. Its terms
+include every $x_i$ with $i\neq i_0$, and $u/2$ or $u$. So any two of these
+$x_i$ are $\nr{\alpha}$-related, and $x_i\nr{2\alpha}u$ by
+\cref{lem:height}. This argument does not involve any graph.
+\end{remark}
+
+\begin{lemma}[placement]\label{lem:place}
+Let $U=-U\subseteq\Q^\times$, $k\ge3$, and $a,b$ as in \cref{def:gk}. Let
+$(w,y_1,\dots,y_{k-1})$ be a zero sum in $U$ whose tail $(y_1,\dots,y_{k-1})$
+has distinct subset sums. Define $f\colon V(G_k)\to\Q$ by
+\[
+  f(i,0^b)=\sum_{t=1}^a i_t\,y_t ,\qquad
+  f(0^a,j)=-\sum_{t=1}^b j_t\,y_{a+t}.
+\]
+Then $f$ is a $U$-realization of $G_k$ with $\delta_{\ell r}(f)=w$. Moreover, for
+every $t\in[k-1]$ some edge $e$ has $\delta_e(f)=y_t$ if $t\le a$, and
+$\delta_e(f)=-y_t$ if $t>a$. In particular, every term of the zero sum is, up
+to sign, an edge difference of $f$.
+\end{lemma}
+
+\begin{proof}
+Both formulas give $f(o)=0$. An edge of arm $A$ changes one coordinate $i_t$
+from $0$ to $1$, so its difference is $y_t\in U$. Similarly, an edge of arm
+$B$ has difference $-y_{a+t}\in U$. For the closing edge,
+\[
+  f(r)-f(\ell)=-\sum_{t=1}^{k-1}y_t=w .
+\]
+$f(i,0^b)$ is the subset sum of $(y_1,\dots,y_{k-1})$ over
+$I=\{t\le a: i_t=1\}$. $f(0^a,j)$ is minus the subset sum over
+$J=\{a+t: j_t=1\}$. If two vertices of the same arm have the same value,
+their subsets coincide by distinctness of subset sums. If
+$f(i,0^b)=f(0^a,j)$, then the subset sum over the disjoint union $I\cup J$
+is $0$, the sum of the empty set, so $I=J=\emptyset$ and both vertices equal
+$o$. Hence $f$ is injective. The last statement follows from
+\cref{lem:cd}(ii).
+\end{proof}
+
+%======================================================================
+\section{From the graph to equations of all lengths}\label{sec:proofA}
+%======================================================================
+
+Throughout this section $U$ is admissible, $k\ge3$, and $\beta\ge1$ is as in
+\cref{thm:main}\ref{main:a}: $\delta_e(f)\nr{\beta}\delta_{e'}(f)$ for every
+$U$-realization $f$ of $G_k$ and all edges $e,e'$. Let $\vt$ be a tuple of
+length $n$ and $\kappa\ge1$. A set $R\subseteq[n]$ of positions is
+\emph{$\kappa$-closed} if $i\in R$ and $x_i\nr{\kappa}x_l$ imply $l\in R$. Since
+$\nr{\kappa}$ is symmetric, $R$ is $\kappa$-closed exactly when $R$ is a union of
+connected components of the graph on $[n]$ joining $i$ and $l$ whenever
+$x_i\nr{\kappa}x_l$.
+
+\begin{lemma}[balancing]\label{lem:balanceA}
+Let $\vt$ be a zero sum of length $n\le k$ in $U$, not necessarily
+nondegenerate, and let $R\subseteq[n]$ be $\kappa_n$-closed, where
+$\kappa_n=4^{n+1}\beta$. Then $\vt_R=0$.
+\end{lemma}
+
+\begin{proof}
+Strong induction on $n$. If $R=\emptyset$ or $R=[n]$ there is nothing to
+prove. Choose a position $i_0$ with $v(x_{i_0})$ minimal, put $u=x_{i_0}$, and
+let $T=[n]\setminus\{i_0\}$.
+
+\emph{Case 1: $(x_i)_{i\in T}$ has distinct subset sums.} Then no nonempty
+subset of $T$ has sum $0$, so in this case $\vt$ is nondegenerate
+(\cref{sec:prelim}). Let $d=k-n\ge0$, and
+let $\vt'=\spl_d(\vt)$, computed with $u$ as first term. By
+\cref{lem:split}(b), $\vt'$ is a zero sum of length $k$ in $U$ whose tail has
+distinct subset sums. By \cref{lem:place}, there is a $U$-realization $f$ of
+$G_k$ whose edge differences include, up to sign, all terms of $\vt'$. By
+hypothesis and $\pm z\nr1 z$, all terms of $\vt'$ are pairwise
+$\nr{\beta}$-related. Every $x_i$ with $i\in T$ is a term of $\vt'$. So is $u/2$
+if $d\ge1$, and $u$ if $d=0$. Hence $x_i\nr{2\beta}u$ for all $i\in T$. Since
+$2\beta\le \kappa_n$, a $\kappa_n$-closed set containing any position contains $i_0$, and
+then all positions. So $R=\emptyset$ or $R=[n]$.
+
+\emph{Case 2: otherwise.} Then there are disjoint $P,Q\subseteq T$, not both
+empty, with $\vt_P=\vt_Q$; after exchanging $P$ and $Q$ we may assume
+$Q\ne\emptyset$. Let $W=[n]\setminus(P\cup Q)$; it contains
+$i_0$. Consider the tuples
+\[
+  \mathbf y=\bigl((x_p)_{p\in P},\,(-x_q)_{q\in Q}\bigr),\qquad
+  \mathbf z=\bigl((2x_p)_{p\in P},\,(x_w)_{w\in W}\bigr).
+\]
+They lie in $U$, because $-U=U$ and $2U=U$. They are zero sums: the first
+because $\vt_P=\vt_Q$, the second because
+$2\vt_P+\vt_W=\vt_P+\vt_Q+\vt_W=0$. Their lengths are at most $n-1$, because
+$i_0\notin P\cup Q$ and $Q\ne\emptyset$. Give each position of $\mathbf y$
+and $\mathbf z$ the position of $\vt$ it comes from, and let $R_{\mathbf y}$
+and $R_{\mathbf z}$ be the positions coming from $R$.
+
+Two terms of $\mathbf y$ or of $\mathbf z$ have the form $\epsilon x_i$ and
+$\epsilon'x_l$ with $\epsilon,\epsilon'\in\{1,-1,2\}$. Hence
+$\epsilon x_i\nr{\kappa}\epsilon' x_l$ implies $x_i\nr{2\kappa}x_l$. Let $n'<n$ be the
+length of $\mathbf y$ or $\mathbf z$. Since $2\kappa_{n'}\le 2\kappa_{n-1}\le \kappa_n$,
+the sets $R_{\mathbf y}$ and $R_{\mathbf z}$ are $\kappa_{n'}$-closed. By
+induction,
+\[
+  \vt_{P\cap R}-\vt_{Q\cap R}=0\qquad\text{and}\qquad
+  2\,\vt_{P\cap R}+\vt_{W\cap R}=0 .
+\]
+Subtracting the first identity from the second gives
+$\vt_R=\vt_{P\cap R}+\vt_{Q\cap R}+\vt_{W\cap R}=0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}\ref{main:a}]
+Let $\vt$ be a nondegenerate zero sum of length $j$, $2\le j\le k$, and
+$\kappa=\kappa_j$. Let $R$ be the connected component of position $1$ in the graph on
+$[j]$ joining $i,l$ when $x_i\nr{\kappa}x_l$. Then $R$ is $\kappa$-closed, so
+$\vt_R=0$ by \cref{lem:balanceA}. Since $R\ne\emptyset$, nondegeneracy forces
+$R=[j]$. So any two positions are joined by a path with at most $j-1$ edges,
+and \cref{lem:height} gives
+$x_i\nr{\kappa^{j-1}}x_l$. As $\kappa^{j-1}\le \kappa^j=(4^{j+1}\beta)^j$, the theorem follows.
+\end{proof}
+
+\begin{remark}\label{rem:constA}
+\Cref{lem:balanceA} only needs $\kappa_n\ge2\beta$ (Case 1) and $\kappa_n\ge 2\kappa_{n-1}$
+(Case 2) for $n\ge2$. Zero sums of length $1$ do not exist, and Case 2 only
+occurs for $n\ge3$. So $\kappa_n=2^{n-1}\beta$ suffices, and the proof gives
+$x_i\nr{(2^{j-1}\beta)^{j-1}}x_l$. This sharper constant is not part of the
+formal development.
+\end{remark}
+
+\begin{example}
+Let $S=\{2\}$, $k=5$, and $\vt=(1,1,1,1,-4)$. This is a nondegenerate zero sum.
+For every choice of the first term, the remaining four terms contain two equal
+entries, so \cref{lem:place} cannot be applied to $\vt$ directly. In the proof
+of \cref{lem:balanceA}, $i_0=1$ and $u=1$, and Case 2 applies, for instance
+with $P=\{2\}$ and $Q=\{3\}$. It produces $\mathbf y=(x_2,-x_3)=(1,-1)$ and
+$\mathbf z=(2x_2,x_1,x_4,x_5)=(2,1,1,-4)$. With a term $1$ of $\mathbf z$ as
+head, the tail $(2,1,-4)$ has distinct subset sums, so Case 1 applies to
+$\mathbf z$ after one splitting step.
+\end{example}
+
+%======================================================================
+\section{From equations of length \texorpdfstring{$k$}{k} to the graph}\label{sec:proofB}
+%======================================================================
+
+Throughout this section $U$ is admissible, $k\ge3$, and $\alpha\ge1$ is as in
+\cref{thm:main}\ref{main:b}: $x_i\nr{\alpha}x_l$ for every nondegenerate zero
+sum of length $k$ in $U$.
+
+\begin{lemma}[balancing]\label{lem:balanceB}
+Let $\vt$ be a zero sum of length $n\le k$ in $U$, and let $R\subseteq[n]$ be
+$4\alpha$-closed. Then $\vt_R=0$.
+\end{lemma}
+
+\begin{proof}
+Strong induction on $n$. Choose $i_0$ with $v(x_{i_0})$ minimal and put
+$T=[n]\setminus\{i_0\}$.
+\begin{itemize}[leftmargin=*]
+\item If some nonempty $P\subseteq T$ has $\vt_P=0$, then the restrictions of
+  $\vt$ to $P$ and to $[n]\setminus P$ are shorter zero sums. The traces of
+  $R$ on them are $4\alpha$-closed, so $\vt_{R\cap P}=0=\vt_{R\setminus P}$ by
+  induction.
+\item Otherwise $\vt$ is nondegenerate (\cref{sec:prelim}). By
+  \cref{lem:split}(a), $\vt'=\spl_{k-n}(\vt)$, computed with $x_{i_0}$ first,
+  is a nondegenerate zero sum of length $k$ in $U$. Its terms are pairwise
+  $\nr{\alpha}$-related by hypothesis. They include every $x_i$ with
+  $i\in T$, and $x_{i_0}/2$ or $x_{i_0}$. Hence $x_i\nr{2\alpha}x_{i_0}$ for
+  all $i$, and $R=\emptyset$ or $R=[n]$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}\ref{main:b}]
+Let $f$ be a $U$-realization of $G_k$, and write $\delta_e=\delta_e(f)\in U$.
+Let $R\subseteq E(G_k)$ be a union of connected components of the graph on
+$E(G_k)$ joining $e,e'$ when $\delta_e\nr{4\alpha}\delta_{e'}$. Let
+$\varphi(e)=\delta_e$ for $e\in R$ and $\varphi(e)=0$ otherwise.
+
+For routes $\rt_A,\rt_B$ of the two arms, the signed differences along the
+route cycle,
+\[
+  \bigl((\delta_e)_{e\in\rt_A},\ \delta_{\ell r},\ (-\delta_e)_{e\in\rt_B}\bigr),
+\]
+form a zero sum of length $k$ in $U$. It has length $k$ by
+\cref{lem:routes}, and it sums to zero because $f(\ell)-f(o)+f(r)-f(\ell)-(f(r)-f(o))=0$.
+Its positions inherit the colouring by $R$, and this colouring is
+$4\alpha$-closed because $\pm\delta_e\nr{\kappa}\pm\delta_{e'}$ if and only if
+$\delta_e\nr{\kappa}\delta_{e'}$. By \cref{lem:balanceB},
+\[
+  \varphi(\rt_A)+\varphi(\ell r)-\varphi(\rt_B)=0 .
+\]
+By \cref{lem:potential}(ii), $\varphi=\delta g$ for some $g\colon V(G_k)\to\Q$.
+Put $h=f-g$. Then $\delta h=\delta f-\varphi$ vanishes on $R$, and
+$\delta g=\varphi$ vanishes off $R$. Consider the map
+\[
+  \pi=(g,h)\colon V(G_k)\to\Q\times\Q .
+\]
+It is injective, because $g+h=f$ is. Edges in $R$ are horizontal and the other
+edges are vertical. By \cref{thm:rigid}, $g$ or $h$ is constant.
+\begin{itemize}[leftmargin=*]
+\item If $g$ is constant, then $\varphi=0$, so $R=\emptyset$, because
+  $\delta_e\ne0$.
+\item If $h$ is constant, then $\varphi=\delta f$, so $R=E(G_k)$.
+\end{itemize}
+Hence the graph on $E(G_k)$ is connected. Any two edges are joined by a path
+with at most $M-1$ steps, and $\delta_e\nr{(4\alpha)^{M-1}}\delta_{e'}$.
+\end{proof}
+
+\begin{remark}\label{rem:constB}
+In \cref{lem:balanceB} the constant $2\alpha$ suffices, and the proof then
+gives $\delta_e\nr{(2\alpha)^{M-1}}\delta_{e'}$. This sharper constant is not
+part of the formal development.
+\end{remark}
+
+\begin{remark}
+Nondegeneracy of the input is used only once in each direction. In
+\ref{main:a} it is used in the final chain argument; in \ref{main:b}, the
+hypothesis on nondegenerate sums of length $k$ is applied after splitting.
+The balancing lemmas themselves hold for arbitrary zero sums. This is
+essential: the zero sums met inside the proofs are usually degenerate.
+\end{remark}
+
+The proof of \ref{main:b} uses two properties of $G_k$: it is rook-rigid,
+and its route cycles, which have length exactly $k$, determine potentials
+(\cref{lem:potential}(ii)). It also uses splitting, which is a property of
+$U$. For a general graph one has to use all its cycles, and the argument gives
+the following statement.
+
+\begin{proposition}\label{prop:rigidgeneral}
+Let $G$ be a connected graph with $N\ge2$ vertices and $M$ edges, all of
+whose cycles have length at most $c$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Suppose that $G$ is rook-rigid. Let $U=-U\subseteq\Q^\times$ and let
+  $\alpha\ge1$ be an integer such that $x_i\nr{\alpha}x_l$ for all
+  nondegenerate zero sums $(x_1,\dots,x_j)$ in $U$ of every length $j\le c$
+  and all $i,l$. Then $\delta_e(f)\nr{\alpha^{M-1}}\delta_{e'}(f)$ for every
+  $U$-realization $f$ of $G$ and all edges $e,e'$.
+\item Suppose that $G$ is not rook-rigid, and let $S$ be a finite set of
+  primes containing every prime less than $N$. Then for every $m$ with
+  $2^m\ge N$ there is a $U_S$-realization $f_m$ of $G$ with
+  $\max_{e,e'}\Hgt\bigl(\delta_e(f_m)/\delta_{e'}(f_m)\bigr)\ge 2^m/(N-1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) First, if $\vt$ is a zero sum in $U$ of length $n\le c$ and
+$R\subseteq[n]$ is $\alpha$-closed, then $\vt_R=0$. This follows by induction
+on $n$: if $\vt$ is nondegenerate, its terms are pairwise
+$\nr{\alpha}$-related, so $R=\emptyset$ or $R=[n]$; otherwise some nonempty
+proper $P\subseteq[n]$ has $\vt_P=0$, and the induction hypothesis applies to
+the restrictions of $\vt$ to $P$ and to $[n]\setminus P$.
+
+Now let $f$ be a $U$-realization, $\delta_e=\delta_e(f)$, and let $R$ be a
+union of connected components of the graph on $E(G)$ joining $e,e'$ when
+$\delta_e\nr{\alpha}\delta_{e'}$. Put $\varphi(e)=\delta_e$ for $e\in R$ and
+$\varphi(e)=0$ otherwise. Along every cycle of $G$, the differences, with the
+sign given by the direction of traversal, form a zero sum in $U$ of length at
+most $c$, and the positions coming from $R$ form an $\alpha$-closed set. So
+the signed sum of $\varphi$ along every cycle vanishes, and $\varphi=\delta g$
+for some $g\colon V(G)\to\Q$, obtained by integrating $\varphi$ along a
+spanning tree. As in the proof of \cref{thm:main}\ref{main:b}, the map
+$(g,f-g)$ is a rook embedding, so $g$ or $f-g$ is constant, and $R=\emptyset$
+or $R=E(G)$. Hence the graph on $E(G)$ is connected, and
+$\delta_e\nr{\alpha^{M-1}}\delta_{e'}$ by \cref{lem:height}.
+
+(b) Let $\pi=(\pi_1,\pi_2)$ be a non-collinear rook embedding of $G$.
+Relabelling the values of $\pi_1$, and those of $\pi_2$, injectively by
+integers in $\{0,\dots,N-1\}$, we may assume that $\pi$ takes values in
+$\{0,\dots,N-1\}^2$; this keeps $\pi$ injective and keeps horizontal and
+vertical edges. Since $G$ is
+connected and $\pi$ is not collinear, $G$ has a horizontal and a vertical
+edge. Put $f_m=\pi_1+2^m\pi_2$. If $f_m(p)=f_m(q)$, then
+$2^m|\pi_2(p)-\pi_2(q)|=|\pi_1(q)-\pi_1(p)|\le N-1<2^m$, so $\pi_2(p)=\pi_2(q)$,
+then $\pi_1(p)=\pi_1(q)$ and $p=q$. A horizontal edge has difference
+$\delta\pi_1$, and a vertical edge has difference $2^m\delta\pi_2$, where
+$\delta\pi_1,\delta\pi_2$ are nonzero integers of absolute value less than
+$N$. Connected graphs with at most two vertices are rook-rigid, so $N\ge3$ and
+$2\in S$. Hence these differences are $S$-units: their prime factors are $2$
+and primes less than $N$. The quotient of a vertical by a horizontal difference has absolute value
+at least $2^m/(N-1)$, hence height at least $2^m/(N-1)$.
+\end{proof}
+
+For $G=G_k$ we have $c=k$ by \cref{prop:graph}(iv), and
+\cref{rem:shorter} turns a bound $\alpha$ for length $k$ into the bound
+$2\alpha$ for all lengths $j\le k$. So (a) gives the bound $(2\alpha)^{M-1}$
+of \cref{rem:constB}. Note that (a) uses all cycles of $G$, whereas the proof
+of \cref{thm:main}\ref{main:b} uses only the route cycles of $G_k$.
+
+\begin{remark}\label{rem:qualitative}
+For $U=U_S$, the hypothesis of (a) holds for every $c$ by the finiteness
+theorem. A bound for the heights of the ratios $\delta_e(f)/\delta_{e'}(f)$
+leaves only finitely many normalizations, and a realization of a connected
+graph is determined by its normalization up to a map $x\mapsto ux+a$ with
+$u\in U_S$ and $a\in\Q$. Together with (b) this shows: a connected graph $G$
+has, up to such maps, only finitely many $U_S$-realizations for every finite
+set $S$ of primes if and only if it is rook-rigid. This qualitative statement
+follows from two earlier results, as we now explain.
+
+First, it is a case of the finiteness criterion of Evertse and Győry for
+decomposable form equations \cite[Thm.~2${}'$]{EvertseGyory1988}. Let
+$N\ge3$, put $X_o=0$, and consider linear forms in the $N-1$ variables $X_p$,
+$p\neq o$. Let $\mathcal L_0$ consist of the forms $X_q-X_p$ with
+$pq\in E(G)$, and $\mathcal L$ of the forms $X_q-X_p$ for all pairs $p\neq q$,
+one form for each pair, oriented as in $\mathcal L_0$ for the edges, so that
+$\mathcal L\supseteq\mathcal L_0$. Let $\Z_S$ be the ring of rationals whose
+denominators have no prime factor outside $S$. Its unit group is $U_S$, and
+every finitely generated subring of $\Q$ is of this form. The
+$U_S$-realizations $f$ of $G$ with $f(o)=0$ are the points
+$x\in\Z_S^{N-1}$ at which $\prod_{pq\in E(G)}(X_q-X_p)$ takes a value in
+$U_S$ and no form of $\mathcal L$ vanishes: the values of such an $f$ are sums
+of $S$-units along paths from $o$, and a product of elements of $\Z_S$ is a
+unit only if each factor is. Two of them differ by a map $x\mapsto ux+a$ if
+and only if they are proportional: then $a=0$, and a factor of
+proportionality is a quotient of two $S$-units. In this situation
+Theorem~2${}'$ of \cite{EvertseGyory1988} states: for every finitely
+generated subring of $\Q$, that is, for every $\Z_S$, there are only finitely
+many pairwise non-proportional such points if and only if, for every subspace
+$V$ of $\Q^{N-1}$ of dimension at least $2$ on which no form of $\mathcal L$
+vanishes identically, some three or more forms of
+$\mathcal L_0$ are linearly dependent on $V$ but pairwise linearly
+independent on $V$. For our forms this condition is equivalent to
+rook-rigidity. If $\pi$ is a non-collinear rook embedding, relabel the values
+of each coordinate injectively by rationals so that $\pi(o)=(0,0)$. The
+points $x$ with $x_p=s\pi_1(p)+t\pi_2(p)$, $s,t\in\Q$, form a subspace $V$.
+It is two-dimensional, because the connected graph $G$ has a horizontal and a
+vertical edge; no form of $\mathcal L$ vanishes on it, because $\pi$ is
+injective; and every form of $\mathcal L_0$ restricts to a multiple of $s$ or
+of $t$, so no three of them are pairwise independent on $V$. Conversely, let
+$V$ violate the condition. The restrictions to $V$ of the forms in
+$\mathcal L_0$ are nonzero; choose a representative $\lambda_i$ of each of
+their proportionality classes, $1\le i\le r$. Being pairwise independent, the
+$\lambda_i$ are linearly independent: otherwise $r\ge3$, and they would be
+three or more forms that are dependent but pairwise independent on $V$. Each
+$X_p$ is a sum of forms $\pm(X_q-X_{q'})$ along a path from $o$ to $p$, so
+$X_p|_V=\sum_i c_i(p)\lambda_i$ with unique coefficients, and $r\ge2$ because
+$\dim V\ge2$. The map $p\mapsto\bigl(c_1(p),(c_2(p),\dots,c_r(p))\bigr)$ is
+injective, because no form of $\mathcal L$ vanishes on $V$; every edge changes
+exactly one of its two coordinates; and edges of both kinds occur. So it is a
+non-collinear rook embedding.
+
+Second, the implication from rook-rigidity to finiteness is implicit in the
+proof of a theorem of Győry, Hajdu and Tijdeman \cite[Thm.~5.1]{GHT2016}. It
+concerns graphs with at least one edge that stay connected after the deletion
+of any edge (doubly connected graphs, in their terminology), and their
+representations as induced subgraphs, counted up to maps
+$x\mapsto\varepsilon x+\beta$ with an $S$-unit $\varepsilon$ and an
+$S$-integer $\beta$; this gives the same classes as the maps $x\mapsto ux+a$
+above. A connected rook-rigid graph with at least three vertices is doubly
+connected, since a bridge would be a matching cut (\cref{lem:matching}). In
+the proof \cite[\S10]{GHT2016}, the cycles of the graph give a system of unit
+equations. The edge differences of every representation with possibly
+additional edges, that is, of every realization in our sense, form a
+solution, and inequivalent realizations give non-proportional solutions,
+since the graph is connected. The proof then uses a finiteness theorem for
+the nondegenerate solutions of such systems, which Győry, Hajdu and Tijdeman
+state as Theorem~C and derive from a theorem of Evertse and Győry on weighted
+unit equations \cite[\S9]{GHT2016}. So among infinitely many inequivalent
+realizations there is one, $f$, whose edge differences form a degenerate
+solution: for a nonempty proper set $R$ of edges, the differences of the
+edges in $R$ sum to zero along every cycle, with the signs given by the
+direction of traversal. As in the proof of (a), integrating these
+differences, and $0$ on the other edges, gives a map $g$ such that $(g,f-g)$
+is a rook embedding. It is not collinear, because $R$ is nonempty and
+proper.
+
+What (a) adds is an explicit bound in terms of bounds for nondegenerate zero
+sums of length at most $c$; for $G=G_k$, \cref{thm:main} adds the converse
+direction~\ref{main:a}.
+\end{remark}
+
+%======================================================================
+\section{Exact lists}\label{sec:lists}
+%======================================================================
+
+We now describe the procedures of \cref{cor:lists}. We use the orientation
+of \cref{def:gk} and the order of the edges of the formal development: first
+the closing edge, then the edges of arm $A$, then those of arm $B$. Within an
+arm $D_d$ the edges are listed recursively: first the switch edges (the one
+at the bottom, then the one at the top; for $d=1$ the single edge), then the
+edges of the layer $L_0$, then those of $L_1$. For the statements below any
+fixed order would do.
+
+For a finite list $L$ of tuples of nonzero rationals, let $\mathcal R(L)$ be
+the list of all quotients $x/y$ with $x,y$ entries of a common tuple of $L$,
+and put
+\[
+  \lambda(L)=1+\sum_{q\in\mathcal R(L)}\bigl(|\mathrm{num}(q)|+\mathrm{den}(q)\bigr).
+\]
+Then $\Hgt(q)\le\lambda(L)$ for every $q\in\mathcal R(L)$. The maximum of
+these heights would do as well; we use the sum because the formal development
+does. For $T\ge1$, the \emph{palette} $\mathrm{Pal}(T)$ is the list of all
+quotients $m/n$ of integers with $0<|n|\le T$ and $|m|\le T$. Thus
+$q\in\mathrm{Pal}(T)$ whenever $\Hgt(q)\le T$.
+
+\begin{itemize}[leftmargin=*]
+\item $\Phi_j(L)$, for $2\le j\le k$, is the list of all tuples
+  $\mathbf t\in\mathrm{Pal}(T_j)^j$, $T_j=(4^{j+1}\lambda(L))^j$, such that:
+  $1$ occurs in $\mathbf t$; all entries lie in $U_S$; $\sum t_i=0$; and no
+  nonempty set of positions in $\{2,\dots,j\}$ has entry sum $0$.
+\item $\Psi(L)$ is the list of all tuples $\mathbf t\in\mathrm{Pal}(T_G)^{M}$,
+  $T_G=(4\lambda(L))^{M}$, indexed by the edges, such that: $1$ occurs in
+  $\mathbf t$; all entries lie in $U_S$; and the function $g$ on $V(G_k)$
+  defined below is injective and satisfies $\delta g=\mathbf t$. Here
+  $g(o)=0$, and $g(p)$ for a vertex $p=(i,0^b)$ of arm $A$ is the sum of the
+  entries of $\mathbf t$ along the path from $o$ to $p$ that changes the
+  coordinates $t$ with $i_t=1$ in increasing order of $t$. Each step of this
+  path changes coordinate $t$ at a vertex whose later coordinates are $0$, so
+  it is the bottom switch edge of a layer and an edge of $D_a$. Arm $B$ is
+  treated in the same way.
+\end{itemize}
+Membership in $U_S$ is decided by factoring numerator and denominator over the
+primes in $S$. The tests are exact for single tuples (formally, \texttt{term\_correct}
+(\texttt{CheckTerms}) and \texttt{graph\_correct} (\texttt{Filters})), so they
+are sound for every list $L$: every tuple in $\Phi_j(L)$ is a nondegenerate
+zero sum in $U_S$, and every tuple in $\Psi(L)$ is the edge-difference tuple
+of a $U_S$-realization. The hypotheses on $L$ in
+\cref{cor:lists} are needed only for completeness. The procedures are finite
+but far from practical: $\Psi(L)$ runs through at least $(4\lambda(L))^{M^2}$
+tuples. They show that the two list problems are equivalent, not how to solve
+either of them efficiently.
+
+\begin{proof}[Proof of \cref{cor:lists}]
+(a) Let $f$ be a realization, and let $e,e'$ be edges. By assumption, the
+list $L$ contains the tuple $\delta(f)/\delta_{e_0}(f)$ for some edge $e_0$. Then the quotient
+$\delta_e(f)/\delta_{e'}(f)$ lies in $\mathcal R(L)$, so the hypothesis of
+\cref{thm:main}\ref{main:a} holds with $\beta=\lambda(L)$. Let $\vt$ be a
+nondegenerate zero sum of length $j$. Its normalization $\vt/x_l$ has all
+entries of height at most $T_j$, so it is a candidate. It passes the tests,
+because $U_S$ is a group and because nondegeneracy is invariant under
+scaling.
+Conversely, a tuple passing the tests is a nondegenerate zero sum in $U_S$
+containing $1$, hence its own normalization.
+
+(b) The same argument with \cref{thm:main}\ref{main:b}. A tuple passing the
+tests is the edge-difference tuple of the realization $g$.
+\end{proof}
+
+The lists $\Phi_j(L)$ and $\Psi(L)$ contain every normalization of every
+solution, possibly with repetitions. The procedures are finite but enormous,
+since the palettes have about $4N^2$ elements. We make no claims about
+complexity. Their role is to make precise in which sense the two problems are
+equivalent.
+
+\begin{remark}[effective cases]\label{rem:effective}
+For $S=\{2\}$ everything is elementary. Let $(\pm2^{e_1},\dots,\pm2^{e_n})$ be
+a nondegenerate zero sum with $e_1\le\dots\le e_n$. For $1\le m<n$ let $s_m$
+be the sum of its first $m$ terms and $\sigma_m=\sum_{i\le m}2^{e_i-e_1}$.
+Then $s_m\ne0$, and $s_m$ is minus the sum of the remaining terms, which lie
+in $2^{e_{m+1}}\Z$. Hence $2^{e_{m+1}}\le|s_m|\le2^{e_1}\sigma_m$, so
+$\sigma_{m+1}\le2\sigma_m$, $\sigma_m\le2^{m-1}$ and
+$2^{e_n-e_1}\le\sigma_{n-1}\le2^{n-2}$. For $n\ge3$ the
+zero sum $(1,1,2,\dots,2^{n-3},-2^{n-2})$ shows that this is sharp. So $\alpha=2^{k-2}$
+can be taken in \cref{thm:main}\ref{main:b}. Since this bound holds for all
+lengths up to $k$, and $G_k$ is rook-rigid with cycles of length at most $k$
+(\cref{thm:rigid} and \cref{prop:graph}(iv)), \cref{prop:rigidgeneral}(a)
+shows that the ratios of edge differences of $U_{\{2\}}$-realizations of
+$G_k$ have height at most $(2^{k-2})^{M-1}$. \Cref{cor:lists}(b), applied to the
+list of all nondegenerate zero sums $(\pm2^{f_1},\dots,\pm2^{f_k})$ with
+$|f_i|\le k-2$, determines these realizations explicitly. The bound is far
+from sharp. For $k=4$ it is $4^5$, but a search through all exponents
+permitted by \cref{thm:main}\ref{main:b} shows that the ratios of edge
+differences of $U_{\{2\}}$-realizations of $G_4\cong K_{2,3}$ have height at
+most $4$ (\cref{app:repro}); the height $4$ occurs, for instance, for the
+values $0$ and $-3$ at $o$ and $\ell$ and the values $-4,-2,-1$ at the other
+three vertices.
+
+For more primes, Bajpai and Bennett \cite[Thm.~1]{BajpaiBennett2024} give
+effective bounds for the solutions of five-term $S$-unit equations without
+vanishing subsums in a number field, when $S$ consists of at most three
+places, including the infinite ones; for four terms they attribute the
+corresponding result to Vojta's thesis. Over $\Q$ this covers $S=\{2,p\}$ for
+a prime $p$. For these $S$ one obtains an effectively computable $\alpha$ in
+\cref{thm:main}\ref{main:b} for $k=4$ and $k=5$, and hence, by
+\cref{cor:lists}(b), an effective determination of the $U_S$-realizations of
+$G_4$ and $G_5$. We have not made these bounds explicit.
+\end{remark}
+
+%======================================================================
+\section{Examples and the role of the hypotheses}\label{sec:examples}
+%======================================================================
+
+\subsection{Small cases}
+Let $U=-U\subseteq\Q^\times$. For $k=3$, the triangle $G_3$ has the single
+route cycle $o,\ell,r$. A $U$-realization $f$ of $G_3$ with $f(o)=0$ gives
+the zero sum $(f(\ell),\,f(r)-f(\ell),\,-f(r))$ in $U$ along this cycle.
+Conversely, a zero sum $(x_1,x_2,x_3)$ in $U$ gives the realization with
+$f(o)=0$, $f(\ell)=x_1$ and $f(r)=x_1+x_2=-x_3$, since the values $0$, $x_1$
+and $-x_3$ are distinct. These maps are inverse to each other, and zero sums
+of length $3$ with nonzero terms are automatically nondegenerate. For $k=4$
+the correspondence is still direct and needs neither splitting nor
+rook-rigidity.
+
+\begin{proposition}\label{prop:k4}
+Let $U=-U\subseteq\Q^\times$, and label the vertices of $G_4\cong K_{2,3}$
+so that the parts are $\{o,\ell\}$ and $\{m_1,m_2,m_3\}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $(x_1,x_2,x_3,x_4)$ is a nondegenerate zero sum in $U$, then
+  $\{x_1,x_2,-x_3,-x_4\}$ has at least three elements. Mapping $o\mapsto0$,
+  $\ell\mapsto x_1+x_2$, and $m_1,m_2,m_3$ to three distinct elements of this
+  set gives a $U$-realization of $K_{2,3}$. One of its $4$-cycles carries
+  $(x_1,x_2,x_3,x_4)$, up to the order of the terms.
+\item If $f$ is a $U$-realization of $K_{2,3}$ with $f(o)=0$, $w=f(\ell)$ and
+  $\mu_i=f(m_i)$, then for at least two of the three pairs $\{i,i'\}$ the
+  tuple $(\mu_i,\,w-\mu_i,\,-\mu_{i'},\,-(w-\mu_{i'}))$ is a nondegenerate zero
+  sum in $U$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Put $w=x_1+x_2=-(x_3+x_4)$; then $w\ne0$. Each $\mu\in\{x_1,x_2,-x_3,-x_4\}$
+satisfies $\mu\in U$ and $w-\mu\in U$. Nondegeneracy gives
+$\{x_1,x_2\}\cap\{-x_3,-x_4\}=\emptyset$. If the set had only two elements,
+then $x_1=x_2$ and $x_3=x_4$, hence $2x_1=w=-2x_3$ and $x_1+x_3=0$, which is
+impossible. The values $0$, $w$ and the three $\mu$'s are distinct, since
+$\mu\ne0$ and $w-\mu\neq0$. Each of $\{x_1,x_2\}$ and $\{-x_3,-x_4\}$ has at
+most two elements, so the three chosen elements include some
+$\mu_i\in\{x_1,x_2\}$ and some $\mu_{i'}\in\{-x_3,-x_4\}$. The differences
+along the $4$-cycle $o,m_i,\ell,m_{i'}$ are $\mu_i$, $w-\mu_i$, $\mu_{i'}-w$
+and $-\mu_{i'}$, and these are $x_1,\dots,x_4$ in some order.
+
+(ii) The values $\mu_1,\mu_2,\mu_3$ are distinct, and $w\ne0$. At most one
+pair satisfies $\mu_i+\mu_{i'}=w$: if $\mu_1+\mu_2=w=\mu_1+\mu_3$ then
+$\mu_2=\mu_3$. For the other pairs, the two-element subsums of the tuple are
+\[
+  w,\quad \mu_i-\mu_{i'},\quad \mu_i+\mu_{i'}-w
+\]
+and their negatives, all nonzero. Single terms and three-element subsums are
+nonzero as well.
+\end{proof}
+
+\subsection{Cycles}
+
+\begin{proposition}\label{prop:cycles}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $S$ be a nonempty finite set of primes and $t\in U_S\setminus\{\pm1\}$.
+  Mapping the vertices of $C_4$, in cyclic order, to $0,1,1+t,t$ gives a
+  $U_S$-realization of $C_4$ with edge differences $1,t,-1,-t$.
+\item Let $k\ge4$ and let $U\subseteq\Q^\times$ contain $\pm2^m$ for all
+  $m\in\Z$. Then $C_k$ has $U$-realizations $f_m$ ($m\ge k-3$) such that
+  $\max_{e,e'}\Hgt(\delta_e(f_m)/\delta_{e'}(f_m))\ge 2^m$.
+\item For $k\ge4$ the cycle $C_k$ is not rook-rigid.
+\end{enumerate}
+In particular, the analogue of \cref{thm:main}\ref{main:b} fails for $C_4$
+and every nonempty $S$, and for $C_k$ when $U=U_S$ with $2\in S$.
+\end{proposition}
+
+\begin{proof}
+(i) The four values are distinct because $t\notin\{0,1,-1\}$, and the
+differences lie in $U_S$. This is the $4$-cycle used by Ruzsa
+\cite[p.~678]{Ruzsa2011}. As $t$ runs through the infinite set
+$U_S\setminus\{\pm1\}$, the ratio $t$ of two edge differences has unbounded
+height.
+
+(ii) Map the vertices of $C_k$, in cyclic order, to
+\[
+  0,\ 1,\ 1+2^m,\ 2^m,\ 2^{m-1},\ 2^{m-2},\ \dots,\ 2^{m-k+4}.
+\]
+These are $k$ distinct numbers: since $m-k+4\ge1$, the last $k-3$ of them are
+distinct even numbers, and $1+2^m$ is odd and larger than $1$. The
+consecutive differences
+\[
+  1,\ 2^m,\ -1,\ -2^{m-1},\ -2^{m-2},\ \dots,\ -2^{m-k+4},\ -2^{m-k+4}
+\]
+are in $U$, and the last of them closes the cycle. The ratio of the first two
+has height $2^m$.
+
+For $U=U_S$, the nondegenerate zero sums of length $k$ have bounded ratios by
+the finiteness theorem, so (i) and (ii) show that the analogue of
+\cref{thm:main}\ref{main:b} fails.
+
+(iii) The map with images
+\[
+  (0,0),\ (1,0),\ \dots,\ (k-3,0),\ (k-3,1),\ (0,1)
+\]
+in cyclic order is a non-collinear rook embedding of $C_k$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{figures/cycle.tex}
+\caption{Why a cycle is not enough. Left: the realization $0,1,1+t,t$ of $C_4$
+from \cref{prop:cycles}(i). Its edge differences form the degenerate zero sum
+$1+t-1-t$. Colouring the edges by the two vanishing subsums and integrating
+each colour class gives $g$ (red) and $f-g$ (blue). Right: the resulting
+injective map $p\mapsto(g(p),f(p)-g(p))$; each vertex is labelled by its value
+under $f$ and its image. The map has only horizontal and vertical edges and is
+not collinear. For $G_k$ such maps do not exist (\cref{thm:rigid}), which is what
+the proof of \cref{thm:main}\ref{main:b} uses.}
+\label{fig:cycle}
+\end{figure}
+
+The mechanism is shown in \cref{fig:cycle}. Let $f$ be a realization of $C_k$
+with differences $\delta_1,\dots,\delta_k$ in cyclic order. Then $f$ is
+injective exactly when $\sum_{i\in I}\delta_i\ne0$ for every proper nonempty
+\emph{cyclic interval} $I$, while nondegeneracy asks this for \emph{every}
+proper nonempty $I\subseteq[k]$. If the differences of $f$ form a degenerate
+zero sum, colour the edges of a nonempty proper subset with vanishing sum red
+and the other edges blue. Both colour classes have vanishing sums along the
+cycle, and integrating the differences of each class gives, as in the figure,
+a non-collinear rook embedding. The route cycles of a realization of $G_k$ may
+also be degenerate. This already happens for $G_4$: the
+$U_{\{2\}}$-realization with $f(o)=0$, $f(\ell)=3$, $f(r)=2$ and the values
+$1$ and $4$ at the other two vertices of arm $A$ has the route cycles with
+differences $(1,2,-1,-2)$, which is degenerate, and $(4,-1,-1,-2)$, which is
+nondegenerate. The proof of \cref{thm:main}\ref{main:b} does not exclude
+degenerate route cycles. It shows that a colouring of the edges whose classes
+have vanishing sums along \emph{all} route cycles at once integrates to a rook
+embedding of all of $G_k$, and rook-rigidity then leaves only the trivial
+colourings.
+
+\subsection{The prime \texorpdfstring{$2$}{2}}
+
+The hypothesis $2\in S$, or $2U=U$, is used in three places:
+\begin{itemize}[leftmargin=*]
+\item halving in the splitting lemma;
+\item doubling in Case 2 of \cref{lem:balanceA};
+\item the valuation $v=v_2$ in both balancing lemmas.
+\end{itemize}
+Without it the situation changes. If $2\notin S$, then every zero sum in
+$U_S$ has even length, because after multiplication by a suitable product of
+primes in $S$ its terms are odd integers. The differences along a cycle of a
+$U_S$-realization form a zero sum in $U_S$, so a graph with a
+$U_S$-realization has only cycles of even length and is bipartite. This is
+Ruzsa's observation that the graph on $\Q$ in which $x$ and $y$ are adjacent
+when $x-y\in U_S$ is bipartite for $2\notin S$ \cite[Thm.~3.1]{Ruzsa2011}. In
+particular, for odd $k$ and $2\notin S$ the graph $G_k$ has no
+$U_S$-realizations at all (\cref{prop:graph}(ii)). For $S=\{p\}$, \'Custi\'c,
+Hajdu, Kreso and Tijdeman \cite[Thm.~1.2]{CHKT2015} showed that this graph has
+nondegenerate induced cycles of length $n\ge3$ if and only if
+$n\equiv2\pmod{p-1}$.
+We do not know whether an analogue of \cref{thm:main} holds for even $k$ and
+sets $S$ with $2\notin S$ (\cref{sec:open}).
+
+%======================================================================
+\section{Formal verification}\label{sec:formal}
+\begin{table}[!tbp]
+\caption{Correspondence between the paper and the formal development. A
+declaration \texttt{name} (\texttt{File}) is \texttt{Bridge.name} in
+\texttt{File.lean}.}
+\label{tab:lean}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright}p{0.2\textwidth}>{\raggedright}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}@{}}
+\toprule
+Statement & Lean declarations & Correspondence \\
+\midrule
+\cref{thm:main}\ref{main:a} & \texttt{height\_through} (Main); \texttt{main\_transfer}, \texttt{main\_transfer\_conventional} (Audit) & exact, every admissible $U$ \\
+\cref{thm:main}\ref{main:b} & \texttt{rational\_equation\_to\_graph} (Equivalence) with \texttt{fixed\_iff} (Fixed); \texttt{main\_transfer}, \texttt{main\_transfer\_conventional} (Audit) & exact, every admissible $U$ \\
+\cref{thm:main} for $U_S$, $j=k$ & \texttt{fixed\_transfers} (Fixed) & exact; needs $2\in S$, not primality \\
+\cref{cor:qualitative}, (i)$\Leftrightarrow$(ii) & \texttt{rational\_equivalence} (Equivalence) with \texttt{fixed\_iff} (Fixed) & exact \\
+\cref{cor:qualitative}, (i)$\Rightarrow$(iii) & \texttt{height\_through} (Main) & a bound for each $j$; (iii) itself is not stated \\
+\cref{cor:lists} & \texttt{all\_lengths} (Main); \texttt{all\_lengths\_conventional} (Audit) & exact; $\Phi_j$ and $\Psi$ are \texttt{solveTerms} and \texttt{solveGraph} \\
+admissible sets, $U_S$ & \texttt{qunits\_iff\_admissible}, \texttt{supported\_iff\_smooth}, \texttt{sUnits\_ok} (Audit); \texttt{unit\_correct} (Smooth) & exact \\
+heights, nondegeneracy & \texttt{qnear\_iff}, \texttt{qminimal\_iff} (Audit) & nondegeneracy exact; heights: \cref{lem:height}(iii) only \\
+counts in \cref{thm:graph} & \texttt{vertexList\_all}, \texttt{vertexList\_nodup}, \texttt{vertex\_count}, \texttt{edge\_formula} (Audit); \texttt{arcs\_count} (Arcs) & exact; the edge count together with the next row \\
+edges of $G_k$ & \texttt{arcs\_complete} (Arcs); \texttt{arcs\_nodup}, \texttt{sparse\_irrefl}, \texttt{sparse\_asymm} (Audit) & \texttt{Sparse} versus \cref{def:cd,def:gk}: by inspection and \texttt{verify\_arcs.sh} \\
+\cref{lem:cd} & \texttt{switch\_count}, \texttt{switches\_ok} (Arcs); \texttt{switches\_nodup} (Audit); \texttt{corner\_read} (Recovery) & (ii) in a weighted form \\
+\cref{lem:routes} & \texttt{route\_spec} (Routes) & (i) is the definition of routes; (ii) only the number of edges; (iii) not formalized \\
+\cref{lem:potential} & \texttt{integrate} (Routes); \texttt{monochrome} (Converse) & (i) only for $\varphi=w\circ\delta f$; (ii) inside the proof of \texttt{monochrome} \\
+\cref{lem:corner} & \texttt{corner\_lemma} (Corners) & exact, every $d\ge0$ \\
+\cref{thm:rigid} & \texttt{sparse\_prime} (Corners); \texttt{rigid} (Audit) & exact, every $k$ \\
+\cref{lem:split} & \texttt{padding} (Bridge); \texttt{pad\_closed} (Recovery) & integer form, odd head \\
+\cref{lem:place} & \texttt{placement} (Bridge); \texttt{sparse\_edge}, \texttt{read\_all} (Recovery) & integer form, odd head; stated for the edges of $W_k$ (\cref{rem:wk}); terms up to sign \\
+\cref{lem:split,lem:place} combined & \texttt{sparse\_recovery} (Recovery) & integer form, used for \ref{main:a} \\
+\cref{lem:balanceA} & \texttt{gap\_balance} (Transfer) & integer form \\
+\cref{lem:balanceB} & \texttt{equation\_balance} (Balance) & integer form \\
+proof of \ref{main:b} & \texttt{route\_balance}, \texttt{monochrome}, \texttt{equation\_to\_graph} (Converse) & integer form \\
+\bottomrule
+\end{tabular}
+\end{table}
+%======================================================================
+
+\subsection{Scope and hygiene}
+The formal development consists of the $21$ Lean files of the research
+checkpoint, with $2770$ lines, and an audit file of $637$ lines written for
+this paper (\cref{app:repro}). All declarations lie in the Lean namespace
+\texttt{Bridge}. We write \texttt{name} (\texttt{File}) for the declaration
+\texttt{Bridge.name} in the file \texttt{File.lean}. For instance, the
+statement of \texttt{all\_lengths} (\texttt{Main}) is printed by
+\texttt{\#check @Bridge.all\_lengths}. The files compile with Lean~4.24.0
+(commit \texttt{797c613e}) using only the core library and \texttt{Std}, with
+warnings treated as errors and with automatic implicit arguments switched off.
+The script \texttt{verify\_audit.sh} (\cref{app:repro}) refuses other Lean
+versions. It scans all $22$ files, comments included, for \texttt{sorry},
+\texttt{admit}, \texttt{axiom}, \texttt{native}, \texttt{native\_decide},
+\texttt{unsafe}, \texttt{extern}, \texttt{implemented\_by}, \texttt{opaque}, \texttt{partial},
+\texttt{set\_option}, attributes, commands that define notation, macros or
+syntax, and commands that run code during elaboration, such as
+\texttt{\#eval}; it finds none. It then checks the output of the $68$
+\texttt{\#print axioms} commands in the files, which cover $54$ declarations,
+among them all declarations in \cref{tab:lean}. Each of them depends at most on
+the standard axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The corner lemma, both forms of the rook-rigidity
+theorem and \texttt{sparse\_edge} (\texttt{Recovery}) use no axioms at all.
+The file \texttt{Smoke.lean} contains $18$ \texttt{\#guard} checks: $13$ of
+them apply the unit, term and graph tests to small examples, and $5$ check the
+lengths of \texttt{arcs k}. They evaluate compiled code and are not proofs.
+
+\subsection{How the formal statements are phrased}
+The core of the development works with integers. It fixes a set of integers
+closed under negation, doubling and halving, and replaces ``a term of
+minimal $2$-adic valuation'' by ``an odd term''. The files
+\texttt{Rational.lean}, \texttt{Equivalence.lean} and \texttt{Fixed.lean}
+transfer the results to the rationals by clearing denominators. The relevant
+definitions are:
+\begin{itemize}[leftmargin=*]
+\item \texttt{QUnits}: a predicate on $\Q$ that excludes $0$, is closed under
+  negation and satisfies $q\in U\Leftrightarrow 2q\in U$.
+\item \texttt{Supported S}: the inductively defined set of rationals
+  generated from $1$ by sign changes and by multiplication and division by
+  nonzero elements of the list $S$.
+\item \texttt{sUnits S h}: the \texttt{QUnits} given by \texttt{Supported S},
+  for a proof $h$ of $2\in S$.
+\item \texttt{QNear T x y}: there are nonzero integers $m,n$ with
+  $|m|,|n|\le T$ and $mx=ny$.
+\item \texttt{QMinimal xs}: the sum vanishes and every vanishing sublist of the
+  tail is empty.
+\item \texttt{Nodes k}, the type of vertices of the two arms glued at the
+  empty masks, with the edge relation \texttt{Sparse}: the graph $G_k$, with
+  the list \texttt{arcs k} of its oriented edges.
+\item \texttt{FixedBound} and \texttt{QEqBound}: the hypotheses and
+  conclusions of \cref{thm:main}, phrased with \texttt{QNear}.
+\end{itemize}
+The audit file proves that these definitions agree with the conventional
+ones:
+\begin{itemize}[leftmargin=*]
+\item \texttt{qunits\_iff\_admissible}: a predicate is a \texttt{QUnits}
+  exactly if it is admissible;
+\item \texttt{supported\_iff\_smooth} and \texttt{sUnits\_ok}: if $S$ is a
+  list of primes, \texttt{Supported S} consists of the nonzero rationals whose
+  reduced numerator and denominator are products of elements of $S$, that is,
+  it is $U_S$;
+\item \texttt{qnear\_iff}: \texttt{QNear T x y} means $\Hgt(x/y)\le T$ for
+  nonzero $x,y$, as in \cref{lem:height}(iii);
+\item \texttt{qminimal\_iff}: \texttt{QMinimal} is nondegeneracy over sets of
+  positions, so repeated values are handled correctly.
+\end{itemize}
+For the graph, \texttt{arcs\_complete} (\texttt{Arcs}) and
+\texttt{arcs\_nodup} (\texttt{Audit}) show that \texttt{arcs k} lists every
+\texttt{Sparse} pair exactly once, and the audit file proves that
+\texttt{Sparse} is irreflexive and asymmetric, and the counts of
+\cref{thm:graph}. That \texttt{Sparse} is the edge relation of
+\cref{def:cd,def:gk} we checked by reading its three-line definition. The
+script \texttt{verify\_arcs.sh} compares \texttt{arcs k}, including the order
+and the orientation of the edges, with a separate implementation of the
+recursive definitions, and its edge set with a closed form that does not use
+the recursion, for $3\le k\le10$. Finally,
+\texttt{main\_transfer\_conventional} and \texttt{all\_lengths\_conventional}
+restate \cref{thm:main} and \cref{cor:lists} with \texttt{QUnits},
+\texttt{FixedBound}, \texttt{QEqBound}, \texttt{QNear} and \texttt{QMinimal}
+unfolded. The graph remains \texttt{Nodes}, \texttt{Sparse} and \texttt{arcs},
+and in \texttt{all\_lengths\_conventional} the set $U_S$ remains
+\texttt{Supported S} and $\Phi_j$ and $\Psi$ remain \texttt{solveTerms} and
+\texttt{solveGraph}. The lemmas marked
+``integer form'' in \cref{tab:lean} are formalized for integer data with the
+conventions above; the formal proofs of the rational statements use them.
+
+
+Two proved declarations are not used: \texttt{collision} (Bridge), a variant
+of Case~2 of \cref{lem:balanceA}, and \texttt{height\_equivalence} (Converse),
+an integer analogue of \cref{cor:qualitative}, (i)$\Leftrightarrow$(ii).
+
+\subsection{The main formal statement}
+The list version reads as follows in the source, \texttt{Main.lean}:
+\begin{alltt}\footnotesize
+theorem all_lengths (S : List Nat) (ps : Primes S) (h : 2 \(\in\) S)
+    (k : Nat) (hk : 3 \(\le\) k) (L : Rows) :
+    (GraphInput (sUnits S h) (arcs k) L \(\to\)
+      \(\forall\) j, 2 \(\le\) j \(\to\) j \(\le\) k \(\to\)
+        \(\forall\) row, row \(\in\) solveTerms (unitTest S) j L \(\leftrightarrow\) EqRow (sUnits S h) j row) \(\wedge\)
+    (EqInput (sUnits S h) k L \(\to\)
+      \(\forall\) row, row \(\in\) solveGraph (unitTest S) k L \(\leftrightarrow\) GraphRow (sUnits S h) (arcs k) row)
+\end{alltt}
+Here \texttt{GraphInput} and \texttt{EqInput} are the completeness hypotheses
+of \cref{cor:lists}. \texttt{EqRow} and \texttt{GraphRow} say that a row is a
+normalization of a nondegenerate zero sum of length $j$, respectively of the
+edge-difference tuple of a realization. \texttt{solveTerms} and
+\texttt{solveGraph} are $\Phi_j$ and $\Psi$. The theorem converts one complete
+list into the other. It is conditional: finite lists satisfying
+\texttt{GraphInput} or \texttt{EqInput} exist by the finiteness theorem, which
+is not formalized, and no such list is constructed formally. The hypotheses
+are not vacuous; for instance, the empty list satisfies neither of them for
+$S=\{2\}$ and $k=3$, because $(1,1,-2)$ is a nondegenerate zero sum in
+$U_{\{2\}}$ and the triangle has the $U_{\{2\}}$-realization $0,1,2$. The
+procedures $\Phi_j$ and $\Psi$ have not been run; only the tests of single
+rows are exercised in \texttt{Smoke.lean}.
+
+\subsection{What is not formalized}
+\begin{itemize}[leftmargin=*]
+\item \cref{prop:graph}(ii)--(iv): the small cases, triangles and
+  bipartiteness, $2$-connectedness, the series-parallel structure and the
+  lengths of cycles; \cref{lem:routes}(iii) and the statement that every
+  vertex lies on a route cycle;
+\item \cref{lem:height}(i),(ii) for rationals (the formal development has
+  integer analogues), and the facts in \cref{sec:prelim} that the admissible
+  sets are the unions of cosets of $\langle-1,2\rangle$, that $U_S$ is
+  admissible only if $2\in S$, that $\delta(f)$ determines $f$ up to a
+  constant, and that normalizations agree up to an affine map;
+\item in \cref{lem:routes}(ii), that a route changes each coordinate once;
+  \cref{lem:potential}(i) for general $\varphi$; and the signs of the terms
+  in \cref{lem:place} (see \cref{tab:lean});
+\item \cref{lem:matching}, \cref{cor:matching}, \cref{prop:basic} and
+  \cref{rem:sprime,rem:bfp};
+\item \cref{rem:shorter}, \cref{prop:rigidgeneral} and
+  \cref{rem:qualitative};
+\item the example in \cref{sec:proofA}, \cref{prop:k4,prop:cycles} and the
+  other examples in \cref{sec:examples};
+\item the sharper constants of \cref{rem:constA,rem:constB}, and
+  \cref{rem:effective};
+\item the finiteness theorems quoted in the introduction, and the discussion
+  of the literature.
+\end{itemize}
+That $G_k$ is two-terminal series-parallel and has no $K_4$ minor was checked
+by computer for $k\le16$, rook-rigidity by exhausting all edge $2$-colourings
+for $k\le7$, the inequality of \cref{prop:basic} for all subgraphs of $G_k$
+with $k\le7$, the cycle lengths of \cref{prop:graph}(iv) for $k\le9$, and the
+arithmetic lemmas on random and exhaustive data (\cref{app:repro}).
+
+%======================================================================
+\section{Related work}\label{sec:related}
+%======================================================================
+
+Theorem and section numbers for \cite{BajpaiBennett2024}, \cite{CHKT2015} and
+\cite{GHT2014} refer to their arXiv versions, and for \cite{GHT2016} to an
+author's version dated 24 April 2016; we have not compared them with the
+published versions.
+
+
+\subsection{Difference graphs of \texorpdfstring{$S$}{S}-units}
+Graphs whose vertices are elements of a ring and whose edges join elements
+with a unit difference were introduced by Győry \cite{Gyory1980,Gyory1982} and
+applied to Diophantine problems; see \cite{Gyory2008} and the introduction of
+\cite{GHT2014}. Ruzsa \cite{Ruzsa2011}, starting from a competition problem
+of Győry, studied the graph on $\Z$, and the one on $\Q$, in which two numbers
+are adjacent when their difference is an $S$-unit. He investigated their
+finite subgraphs, in particular cycles that occur as induced subgraphs, and
+posed several problems about them. \'Custi\'c, Hajdu, Kreso and Tijdeman
+\cite{CHKT2015} resolved two of Ruzsa's conjectures on induced nondegenerate
+cycles of the graph on $\Q$, and showed that for every $S$ there are finite
+subgraphs that are not induced subgraphs \cite[Thm.~1.8]{CHKT2015}. In their
+terminology our $U_S$-realizations of $G$ are representations of $G$ as a not
+necessarily induced subgraph. Győry, Hajdu and Tijdeman
+\cite{GHT2014,GHT2016} studied representations of graphs as induced
+subgraphs. Among other things they proved that every finite graph is
+representable for infinitely many sets $S$ and that a graph is representable
+for all $S$ if and only if it is cubical \cite{GHT2014}, and they proved
+finiteness results for graphs held together by triangles \cite[\S5]{GHT2014},
+with effective versions over number fields \cite[\S7]{GHT2016}. These rest on
+the fact that the differences along a triangle form a zero sum of length $3$,
+which is automatically nondegenerate; this is the case $k=3$ of the present
+setting. For $k\ge4$ the graph $G_k$ has no triangles. Following Ruzsa
+\cite[p.~679]{Ruzsa2011}, they call a cycle nondegenerate if the edge labels
+along it have no nonempty proper zero subsum \cite{GHT2014}. This is the
+condition that cycles do not enforce by themselves and that $G_k$ replaces by
+injectivity.
+
+The proof of \cite[Thm.~5.1]{GHT2016} relates the representations of a graph
+to the solutions of the system of unit equations attached to its cycles, also
+for representations with additional edges. Together with the integration
+argument of \cref{prop:rigidgeneral}, it gives one half of the qualitative
+statement of \cref{rem:qualitative}; the finiteness criterion of Evertse and
+Győry gives all of it, as explained there. These are the closest earlier
+results that we know of. They are qualitative; the first relates a graph to
+the system of unit equations along its own cycles, the second to a
+decomposable form equation. \Cref{thm:main} relates the single graph $G_k$ to the unit
+equation of length $k$ in both directions, with explicit bounds.
+Vanishing sums of units with few terms in number fields are studied in
+\cite{BGHS2018}.
+
+\subsection{Decomposable form equations}
+Let $G$ be connected and fix a vertex $o$. Since $S$-units lie in the ring
+$\Z_S$ of \cref{rem:qualitative}, a $U_S$-realization $f$ of $G$ with $f(o)=0$ takes
+its values in this ring, and it is a solution of the decomposable form
+equation
+\[
+  \prod_{pq\in E(G)}\bigl(X_q-X_p\bigr)\in U_S ,
+  \qquad X_u\neq X_v\ (u\neq v).
+\]
+Evertse and Győry \cite{EvertseGyory1988} gave a general finiteness criterion
+for such equations and showed in \S4 of their paper that the theorem on unit
+equations in $m$ unknowns is the case
+$F=X_1\cdots X_m(X_1+\dots+X_m)$, with the additional conditions that all
+subsums $X_{i_1}+\dots+X_{i_s}$ are nonzero. After the substitution
+$Y_i=X_1+\dots+X_i$, the form $F$ is the product of the differences along the
+cycle $0,Y_1,\dots,Y_m$. So this reduction expresses zero sums of length $m+1$
+through realizations of the cycle $C_{m+1}$, together with conditions not all of
+which are of the form $Y_i\neq Y_j$. \Cref{thm:main} shows that for $2\in S$, as far
+as bounds are concerned, these conditions can be replaced by the injectivity
+conditions of a larger graph.
+For the form $\prod_{pq\in E(G)}(X_q-X_p)$ itself, with all forms $X_q-X_p$
+as additional forms, the condition in the finiteness criterion
+\cite[Thm.~2${}'$]{EvertseGyory1988} is equivalent to the rook-rigidity of $G$
+(\cref{rem:qualitative}).
+
+\subsection{S-prime graphs}
+As explained in \cref{rem:sprime}, rook-rigid graphs are the S-prime graphs of
+Klav\v{z}ar, Lipovec and Petkov\v{s}ek \cite{KLP2002}, the quasiprime graphs of
+Lamprey and Barnes \cite{LampreyBarnes1981}, who also introduced basic
+S-prime graphs \cite{LampreyBarnes1995}. Klav\v{z}ar, Lipovec and
+Petkov\v{s}ek characterized S-prime graphs by path colourings, showed that
+the triangle and $K_{2,3}$, that is, $G_3$ and $G_4$, are the only basic
+S-prime graphs with at most six vertices \cite[\S3]{KLP2002}, and constructed
+the family $A_n$ of basic S-prime graphs discussed in \cref{rem:bfp}, which
+contains $G_5$. Klav\v{z}ar and Peterin \cite{KlavzarPeterin2005}
+characterized the subgraphs, induced subgraphs and isometric subgraphs of
+Hamming graphs, that is, of Cartesian products of complete graphs, such as the
+products $K_X\,\square\,K_Y$ used here. Further constructions of S-prime
+graphs are given in \cite{HOS2012}, and deciding whether a graph is S-prime is
+coNP-complete in general \cite{Hellmuth2013}.
+
+Brešar \cite{Bresar2000} announced a characterization of the S-prime graphs
+of connectivity~$2$, and a paper with the same title appeared in 2004
+\cite{Bresar2004}. For $k\ge4$ the vertices $o$ and $\ell$ separate $G_k$, so
+$G_k$ has connectivity~$2$, and its S-primeness, and possibly its minimality,
+might also be derived from that work. We have not been able to consult
+\cite{Bresar2004}. Our proofs of \cref{thm:rigid,prop:basic} are direct, and
+the proof of \cref{thm:rigid} is formalized.
+
+\subsection{Effectivity}
+\Cref{thm:main} transfers explicit bounds but does not produce them. For
+$S=\{2\}$ the necessary bounds are elementary. For $S=\{2,p\}$ they come from
+\cite[Thm.~1]{BajpaiBennett2024} for $k=5$, and from Vojta's thesis, as
+reported in \cite{BajpaiBennett2024}, for $k=4$ (\cref{rem:effective}). In
+general they seem to require an effective version of the subspace theorem.
+Nothing in this paper depends on such a result. Bounds for the realizations of
+$G_k$ follow from bounds for zero sums of length at most $k$ by
+\cref{prop:rigidgeneral}(a) alone; what is specific to $G_k$ is the converse
+direction~\ref{main:a}.
+
+%======================================================================
+\section{Open problems}\label{sec:open}
+%======================================================================
+
+\begin{question}
+What is the smallest number of vertices, or edges, of a graph $G$ such that
+the conclusions of \cref{thm:main} hold for $G$ in place of $G_k$, for all
+admissible $U$? The graph $G_k$ has $N(k)<2^{k/2+1}$ vertices. We do not
+know whether exponential growth in $k$ is necessary. By
+\cref{prop:rigidgeneral}(b) and the finiteness theorem, a connected graph with
+at least three vertices that has this property is rook-rigid, so it has at
+least $\tfrac32(|V(G)|-1)$ edges (\cref{lem:matching}, \cref{rem:bfp}), and
+$G_k$ attains this bound.
+\end{question}
+
+\begin{question}
+For $2\notin S$ every zero sum in $U_S$ has even length, and $G_k$ has no
+$U_S$-realizations when $k$ is odd (\cref{sec:examples}). Is there an
+analogue of \cref{thm:main} for $2\notin S$ and even lengths, for example
+with a graph adapted to the smallest prime in $S$?
+\end{question}
+
+\begin{question}
+Is there a version for \emph{induced} realizations, as studied in
+\cite{GHT2014,GHT2016}?
+\end{question}
+
+\begin{question}
+Is there a version for the $S$-units of a number field, where $S$ contains the
+primes above $2$? The arguments seem to go through with the valuation at a
+prime above $2$ in place of $v_2$ and with the absolute height, but we have
+not checked the details.
+\end{question}
+
+\begin{question}
+Can the exponents in \cref{thm:main}, which grow with $j$ and with $M(k)$, be
+replaced by bounds polynomial in $\beta$ and $\alpha$ with exponents independent
+of $k$?
+\end{question}
+
+\appendix
+\section{Reproducibility}\label{app:repro}
+
+The formal development, the scripts and this manuscript are in the public
+repository
+\begin{center}\url{https://github.com/andebians/math-experiments}\end{center}
+in the directory \texttt{experiments/009}. The $21$ Lean files of the formal
+development are those of \texttt{checkpoint-2026-12-11} as of commit
+\texttt{dc7cc260} of that repository; their SHA-256 checksums are listed in
+\texttt{experiments/009/SHA256SUMS}. The audit file, the scripts and the
+sources of this paper are in \texttt{experiments/009/paper}, which was added
+after that commit; its files are listed with SHA-256 checksums in
+\texttt{experiments/009/paper/SHA256SUMS}. From
+that directory, with the toolchain selected through \texttt{elan} as shown
+(the file \texttt{lean/lean-toolchain} names the same version):
+\begin{verbatim}
+ELAN_TOOLCHAIN=leanprover/lean4:v4.24.0 sh lean/verify_audit.sh
+ELAN_TOOLCHAIN=leanprover/lean4:v4.24.0 sh lean/verify_arcs.sh
+python3 -I -B checks/graph_checks.py 7
+python3 -I -B checks/arith_checks.py 2026 300
+python3 -I -B checks/arith_checks.py 1 10 exhaustive 6
+python3 -I -B checks/k4_search.py
+\end{verbatim}
+Without \texttt{elan}, Lean~4.24.0 must be on the path. Both Lean scripts
+copy the files into a temporary directory and remove it afterwards.
+\texttt{verify\_audit.sh} enforces the conditions described in
+\cref{sec:formal}. \texttt{verify\_arcs.sh} prints the formal edge lists for
+$3\le k\le10$, and \texttt{checks/compare\_arcs.py} compares them with a
+recursive and a closed-form description of \cref{def:cd,def:gk}. The
+script \texttt{verify\_lean.sh} of the checkpoint builds the $21$ modules
+alone, inside the checkout. The Python scripts use only the standard library.
+\texttt{graph\_checks.py} checks:
+\begin{itemize}[leftmargin=*]
+\item the counts for $k\le24$;
+\item that $G_k$ is two-terminal series-parallel with terminals $o$ and
+  $\ell$, has no $K_4$ minor and is $2$-connected, and that its route cycles
+  span its cycle space, for $k\le16$;
+\item rook-rigidity for $k\le7$, by all edge $2$-colourings;
+\item the absence of matching cuts for $k\le6$;
+\item that the longest cycles of $G_k$ have length $k$, for $k\le9$;
+\item that $2|E(H)|-3|V(H)|+3\le-1$ for every proper subgraph $H$ of $G_k$
+  with at least one edge, for $k\le7$ (\cref{prop:basic}).
+\end{itemize}
+\texttt{arith\_checks.py} tests \cref{lem:split,lem:place,lem:balanceA,lem:balanceB,lem:potential}
+on random $\{2,3,5\}$-unit data. In exhaustive mode it runs the recursion of
+\cref{lem:balanceA,lem:balanceB} on all zero-sum multisets of elements
+$\pm2^s3^t$ ($0\le s\le3$, $0\le t\le2$) of length at most $6$, with every
+colouring whose red part has nonzero sum. \texttt{k4\_search.py} carries out
+the search for $k=4$ and $S=\{2\}$ described in \cref{rem:effective}, over all
+exponents from $0$ to $24$. The PDF was built with
+Tectonic~0.17.0 by
+\begin{center}
+\texttt{SOURCE\_DATE\_EPOCH=1797033600 tectonic -Z deterministic-mode main.tex},
+\end{center}
+which reproduces it byte for byte. The source uses only standard packages; a
+conventional \texttt{pdflatex}/\texttt{bibtex} run should also work, but we
+did not test it.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -4,6 +4,8 @@ The mathematical content was generated primarily by AI. It has not been independ
 
 **Follow-up, 11 December 2026.** [Separate proof drafts and checks](checkpoint-2026-12-11/) address the A_n family, unbounded levels and exponential growth. The sharp exponent remains open. The summary below records the original study.
 
+**Manuscript draft, 12 December 2026.** [paper/](paper/README.md) contains an English manuscript draft on the transfer result of the checkpoint. It constructs one sparse graph G_k, a basic S-prime graph with 3(N−1)/2 edges on N vertices, for every k ≥ 3. For every S containing 2, height bounds for the S-unit realizations of G_k and for the nondegenerate S-unit zero sums of length k determine each other explicitly, and complete lists convert into each other; shorter lengths follow by dyadic splitting. The transfer, the list conversion and the rook-rigidity of G_k are formalized in Lean 4. The qualitative finiteness behind one direction is known (Evertse and Győry 1988); what may be new is assessed in [paper/novelty_assessment.md](paper/novelty_assessment.md). The draft is not submitted and not peer-reviewed; its referee reports are simulated internal reports.
+
 - **Research question.** Let S be a finite set of primes. A realisation of a finite connected graph G is an injective map x: V → ℚ such that x_u − x_v is an S-unit for every edge uv; non-edges are unconstrained. Realisations are identified up to x ↦ εx + β with ε an S-unit. Which graphs have only finitely many realisations for every S, and when can the realisations be computed effectively? Győry, Hajdu and Tijdeman treated the induced variant, in which non-edges must not be S-units ([part I](https://arxiv.org/abs/1408.5873), J. Combin. Theory Ser. A 127 (2014); [part II](https://doi.org/10.1007/s10474-016-0633-y), Acta Math. Hungar. 149 (2016)).
 - **Result.**
   - G has finitely many realisations for every S exactly when it has no rook embedding, that is, when it is S-prime in the sense of Klavžar, Lipovec and Petkovšek (2002). Deciding this is coNP-complete (Hellmuth 2013).
@@ -23,7 +25,7 @@ The mathematical content was generated primarily by AI. It has not been independ
   - Nothing is formally verified, and no human expert has reviewed the work. A separate Claude instance checked this README and the page against the notes and logs; its two reports and the responses are in [audit/](audit/responses.md).
   - A level bound concerns one derivation calculus, not the difficulty of the problem. For three or more primes the four- and five-term equations are not known to be effectively solvable.
   - NOTE.md §13 records a possible gap in the proof of Thm 4.1(ii) in the preprint of part II of Győry–Hajdu–Tijdeman. The statement is not affected, and the journal version has not been compared.
-  - The notes are in German; there is no English paper yet.
+  - The notes are in German. An English manuscript draft on the transfer result of the checkpoint is in [paper/](paper/README.md).
 - **Reproduce.** From this directory with Python 3, networkx (for the scripts that import it) and `geng` from nauty. These quick checks need only Python, run in under a minute each and reproduce their logs exactly:
   - `python3 -B code/a5_encoding.py` (Theorem B) and `python3 -B code/a5_encoding_brute.py 12`;
   - `python3 -B code/check_constructions.py`;

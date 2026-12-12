@@ -1,0 +1,14 @@
+graph checks passed: counts k<=24, SP/K4-minor-free/2-connected/route spans k<=16, rook-rigid k<=7, matching-cut-free k<=6, longest cycle = k for k<=9, proper subgraphs 2e-3v+3<=-1 for k<=7
+3 3 3
+4 5 6
+5 7 9
+6 11 15
+7 15 21
+8 23 33
+9 31 45
+10 47 69
+11 63 93
+12 95 141
+--
+command (run from paper/): python3 -I -B checks/graph_checks.py 7
+exit status 0; 33.78 s wall-clock time (2026-12-12, Python 3.15.2)

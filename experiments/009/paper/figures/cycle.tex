@@ -1,0 +1,33 @@
+% Why a cycle does not suffice: a realization of C_4 and the rook
+% embedding produced by splitting its edges into two colour classes.
+% Left panel: the number line, with 1 drawn at 1.6 and t at 4.0 (not to scale).
+% Right panel: each vertex is labelled by its value under f and its image.
+\begin{tikzpicture}[
+    v/.style={circle,fill=black,inner sep=1.2pt},
+    red/.style={very thick,red!75!black},
+    blu/.style={very thick,blue!70!black},
+    >=Stealth]
+  % left: the realization on the number line
+  \begin{scope}
+    \draw[->,gray] (-0.4,0)--(6.2,0);
+    \node[v,label={[label distance=1pt]below:{\scriptsize $0$}}] (p0) at (0,0) {};
+    \node[v,label={[label distance=1pt]below:{\scriptsize $1$}}] (p1) at (1.6,0) {};
+    \node[v,label={[label distance=1pt]below:{\scriptsize $t$}}] (p3) at (4.0,0) {};
+    \node[v,label={[label distance=1pt]below:{\scriptsize $1+t$}}] (p2) at (5.6,0) {};
+    \draw[red] (p0) to[bend left=35] node[above,font=\scriptsize] {$1$} (p1);
+    \draw[blu] (p1) to[bend left=60] node[above,font=\scriptsize] {$t$} (p2);
+    \draw[red] (p3) to[bend left=25] node[above=-1pt,font=\scriptsize] {$-1$} (p2);
+    \draw[blu] (p3) to[bend left=30] node[below,font=\scriptsize] {$-t$} (p0);
+    \node[align=center,font=\small] at (2.8,-1.75) {a realization of $C_4$, $t\in U_S\setminus\{\pm1\}$:\\ $1+t+(-1)+(-t)=0$ is degenerate};
+  \end{scope}
+  % right: the rook embedding (g, f-g)
+  \begin{scope}[shift={(8.4,-0.9)}]
+    \node[v,label=below left:{\scriptsize $0\mapsto(0,0)$}] (q0) at (0,0) {};
+    \node[v,label=below right:{\scriptsize $1\mapsto(1,0)$}] (q1) at (1.6,0) {};
+    \node[v,label=above right:{\scriptsize $1+t\mapsto(1,t)$}] (q2) at (1.6,1.9) {};
+    \node[v,label=above left:{\scriptsize $t\mapsto(0,t)$}] (q3) at (0,1.9) {};
+    \draw[red] (q0)--(q1) (q2)--(q3);
+    \draw[blu] (q1)--(q2) (q3)--(q0);
+    \node[align=center,font=\small] at (0.8,-0.85) {$p\mapsto(g(p),\,f(p)-g(p))$};
+  \end{scope}
+\end{tikzpicture}
