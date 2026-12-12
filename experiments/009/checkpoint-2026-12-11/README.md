@@ -33,3 +33,5 @@ The first three checks cover explicit constructions and selected finite instance
 [Comparable set differences](009_boolean.md) give a proposed exact minimum and two extremal forms for sufficiently large dimensions. This covers the one-active-coordinate exception for separated arms and the rank-one case with a singleton frame. The stability argument adapts ideas of Ellis and Sudakov. [check_boolean.py](check_boolean.py) checks the size formula in dimensions 2 through 6 with `python3 -B check_boolean.py`.
 
 [Spanning subgraphs and sparse wedges](009_sparse.md) construct level k with N vertices and 2N−k edges, and prove a matching edge bound under propagation by opposite square edges. Run [check_sparse.py](check_sparse.py) with `python3 -B check_sparse.py` in this directory alongside check_arms.py.
+
+[The rectangle corner lemma](009_corners.md) removes the square-propagation assumption from the construction, reducing the edge count to 3(N−1)/2 at unchanged order and level. Run [check_corners.py](check_corners.py) with `python3 -B check_corners.py` alongside check_arms.py.
