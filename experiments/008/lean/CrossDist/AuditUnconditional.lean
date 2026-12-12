@@ -27,6 +27,7 @@ import CrossDist.FourFour
 import CrossDist.CircleExample
 import CrossDist.CollinearExample
 import CrossDist.Roadmap
+import CrossDist.Rev10Identities
 
 -- the announced statements are not available here
 #check_failure UniformBombieriLang.statement
@@ -224,6 +225,11 @@ import CrossDist.Roadmap
 
 -- Roadmap.lean
 #print axioms CrossDist.Roadmap.RationalCurveTarget
+
+-- Rev10Identities.lean (revision 10)
+#print axioms CrossDist.Rev10.circle_quadric_sub
+#print axioms CrossDist.Rev10.sqdist_sub_affine
+#print axioms CrossDist.Rev10.rh_genus_ge_two
 
 -- the statements, as checked
 #check @CrossDist.isSquare_or_isSquare_mul_of_isSquare_adjoin

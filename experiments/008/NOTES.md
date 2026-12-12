@@ -160,11 +160,38 @@ revision 3 and proved in Lean).
 The assessment of every theorem, with the answers to the six questions of the task, is in
 `assessment.html`.
 
+### Revision 10 (12 December 2026): arithmetic upgrade
+
+Section 11 of the note uses the OpenAI manuscripts *The abc conjecture* [OAIabc] and *Vojta's
+conjecture and strong Bombieri–Lang* [OAIV] of 11 December 2026 (repository `openai/math`,
+read at commit `0a7d702ba75db81ba09de7600adeefcd637588c1`). They are machine-generated and
+unrefereed; every use is stated as conditional on the exact theorem.
+
+- Dependency audit: Table 4 (Section 11.2).
+- Conditional on [OAIabc, Thm C] (and its Lemma 17.1): Proposition 11.1 (parity form),
+  Theorem 11.3 (linear height bound on non-adapted lines and circles; constant not effective).
+- Conditional on [OAIV, Thm C]: Theorem 11.5 ((BL) discharged), Theorem 11.6 (uniform, not
+  explicit, bound for anchors in a fixed real number field; with Hassett and CHM).
+- Theorem 11.7: output always correct; complete if it halts; halts if [OAIV, Thm A] holds.
+  Complements Theorem 1.7 (which still terminates unconditionally with explicit bounds).
+- Unconditional (Faltings + Theorem 4.11): Theorem 11.10 (irrational squared distance),
+  Proposition 11.11 (B(A) empty for Example 4.42), Proposition 11.12 (no type II for the two
+  configurations of Example 4.28), Corollary 11.14.
+- Not obtained: explicit bounds without the announced statements; seven anchors with all
+  squared distances rational; the explicit constants of Theorem 1.6.
+- Reviews: three AI reviewers (first round), one (second round); no fatal error; three major
+  points (inflated description of Theorem 11.7; a four-anchor solution set wrongly called a
+  line; genus zero omitted in Remark 11.13) and minor points, all corrected. See audit.html §17.
+- Lean: three elementary identities in `lean/CrossDist/Rev10Identities.lean` (unconditional
+  group); `lean/verify.sh` passes, log `lean/logs/verify_rev10_2026-12-12.log`. No theorem of
+  Section 11 is formalised.
+- Not done: checking the proofs of the upstream theorems beyond [OAIabc, §17].
+
 ## Verification checklist
 
 - Lean 4.33.1, Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474`. The package
-  `lean/` (library `CrossDist`) has 23 modules with 709 constants (558 theorems, 139
-  definitions, 12 others). 18 modules import Mathlib only; 5 import announced statement files,
+  `lean/` (library `CrossDist`) has 24 modules with 720 constants (566 theorems, 142
+  definitions, 12 others; revision 10). 19 modules import Mathlib only; 5 import announced statement files,
   unmodified, from a dependency pinned to the mirror commit above. Their sha256 checksums:
   `Statements/UniformBombieriLang.lean`
   `67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4`,
@@ -174,13 +201,14 @@ The assessment of every theorem, with the answers to the six questions of the ta
   `c13055d5ae5ec9e3734edc6b80d12c4aab876976b381642a136bb65ffc3b9b47`,
   `Statements/BombieriLangHeights.lean`
   `4d776d2ffe2acb5f7814491a84ed637f51b184c8d282365ca35504c0d821d61d`.
-- Every one of the 709 constants depends only on the axioms `propext`, `Classical.choice`,
+- Every one of the 720 constants depends only on the axioms `propext`, `Classical.choice`,
   `Quot.sound` (computed over all constants by `lean/tools/AxiomAudit.lean`, not only for a
   list of names). There is no `sorry` in the package. The four `sorry` warnings of the build
   are those of the imported files (their declarations `statement`), which do not occur among
-  the 65384 constants on which the package depends. All 65384 were sent to the kernel again,
+  the 65395 constants on which the package depends. All 65395 were sent to the kernel again,
   starting from an empty environment, and every module was replayed by `leanchecker`. Log of
-  the run in a fresh directory: `lean/logs/clean_rebuild_rev4_2026-12-09.log`. The logs of
+  the run in a fresh directory: `lean/logs/clean_rebuild_rev4_2026-12-09.log` (revision 4); run of
+  revision 10: `lean/logs/verify_rev10_2026-12-12.log`. The logs of
   revisions 1 to 3 are kept in the same directory.
 - Compiled in that run: the package and the four announced files. Not compiled: Mathlib and
   the other libraries (their compiled files were used; the replay of the dependency cone
@@ -229,13 +257,13 @@ The assessment of every theorem, with the answers to the six questions of the ta
 
 ## Files
 
-- `note.pdf`, `note.tex`: the research note (116 pages).
+- `note.pdf`, `note.tex`: the research note (133 pages, revision 10).
 - `assessment.html`: the assessment of every main theorem and the answers to the six questions.
 - `formalization.html`: what is verified in Lean, step by step; the hypotheses; the dependency
   graph; the missing theorems.
 - `audit.html`, `novelty.html`, `theorem-map.html`, `timeline.html`: audit, prior work,
   theorem-to-proof map, provenance.
-- `lean/`: the Lean package: `CrossDist.lean`, the 23 modules and two axiom reports in
+- `lean/`: the Lean package: `CrossDist.lean`, the 24 modules and two axiom reports in
   `CrossDist/`, `verify.sh`, the programs in `tools/`, the pinned `lake-manifest.json`,
   `lakefile.toml`, `lean-toolchain`, and the logs of the clean builds of the four revisions
   in `logs/`.
@@ -267,6 +295,16 @@ From the directory of the experiment:
     python3 code/verify.py
     python3 code/seven_anchors.py
     cd lean && ./verify.sh
+
+Revision 10 (Python 3 standard library, exact arithmetic):
+
+    python3 -I code/rev10/check_typetwo_arith.py
+    python3 -I code/rev10/check_typetwo_subsets.py
+    python3 -I code/rev10/check_pairing44.py
+    python3 -I code/rev10/pairing_search.py
+
+Each ends with a line `OK: ...` and exits with status 1 if a claimed result changes; the output
+is in `logs/rev10/`.
 
 The first two commands need Python 3 only (no packages) and take a few seconds; the last line
 of the first must be `39 checks, 0 failed`, that of the second `checks passed: 43, failed: 0`. The third needs `elan` (Lean version manager) and Python 3.

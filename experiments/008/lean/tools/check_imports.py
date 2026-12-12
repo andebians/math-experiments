@@ -10,7 +10,7 @@ import os
 import re
 import sys
 
-UNCONDITIONAL = ['Basic', 'Multiquadratic', 'SqDistIndep', 'DistanceIdeal', 'Moebius', 'RealCircles', 'MoebiusCount', 'AdaptedCount', 'AdaptedWitness', 'Links', 'Counting', 'CurveCombinatorics', 'SevenAnchors', 'CubicLemma', 'FourFour', 'CircleExample', 'CollinearExample', 'Roadmap']
+UNCONDITIONAL = ['Basic', 'Multiquadratic', 'SqDistIndep', 'DistanceIdeal', 'Moebius', 'RealCircles', 'MoebiusCount', 'AdaptedCount', 'AdaptedWitness', 'Links', 'Counting', 'CurveCombinatorics', 'SevenAnchors', 'CubicLemma', 'FourFour', 'CircleExample', 'CollinearExample', 'Roadmap', 'Rev10Identities']
 CONDITIONAL = ['Instantiate', 'DistanceVariety', 'Reduction', 'Effective', 'SpecialSet']
 
 here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "CrossDist")

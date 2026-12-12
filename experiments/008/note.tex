@@ -1,5 +1,5 @@
 % Rational distances between two planar point sets
-% Research note, revision 9 (11 December 2026).  Experiment 008 of the Math Experiments
+% Research note, revision 10 (12 December 2026).  Experiment 008 of the Math Experiments
 % archive, https://math-experiments.bernhard.im/experiments/008/ .  Not peer-reviewed.
 % Revision 1 (8 December 2026) did not contain Theorem 1.7 and Section 10; revision 2 is of the
 % same day.  Revision 3 is the result of an adversarial audit of revision 2, see Section 1.5.
@@ -11,6 +11,9 @@
 % see Section 1.9.  Revision 8, of the same day, corrects five passages after the review of
 % revision 7 on certXiv, see Section 1.10.  Revision 9 shows, after the review of revision 8 on
 % certXiv, that type I of Subsection 4.5 does not occur and that type II occurs, see Section 1.11.
+% Revision 10 adds Section 11 (arithmetic upgrade, using the OpenAI manuscripts of 11 December
+% 2026 on abc and on Vojta's conjecture), see Section 1.12.  Earlier revisions are preserved in
+% the git history of the archive.
 %
 % Compiled with Tectonic (XeTeX engine).  Only standard packages; the preamble also provides for
 % pdflatex and lualatex (not tested).
@@ -62,8 +65,7 @@ Point Sets}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and the statement on the use of AI at the end.
 \author{Math Experiments, Experiment 008}
-\date{11 December 2026 (revision 9; revisions 7 and 8: 10 December 2026; revisions 3 to 6:
-9 December 2026; revisions 1 and 2: 8 December 2026). Published at
+\date{12 December 2026 (revision 10); revisions 1 to 9: 8 to 11 December 2026. Published at
 \url{https://math-experiments.bernhard.im/experiments/008/}.}
 
 \begin{abstract}
@@ -109,6 +111,7 @@ graphs of Möbius transformations, the counting argument that bounds the bidegre
 analogue for seven anchors, two lemmas on adapted sets, two of the examples, and the reductions to the announced statements.  The
 classification theorem itself is not machine-verified: Mathlib has no theory of the genus of
 a curve.
+Revision~10 adds Section~\ref{sec:rev10}.
 \end{abstract}
 
 \maketitle
@@ -1140,6 +1143,47 @@ more exact than it is, and called the overview of Section~\ref{ss:method} false 
 the review had said that it gave the wrong intuition; and that it did not mention three remarks
 of the review.  All were taken into account.  The changes made after this review were checked by
 the main agent only.
+
+\subsection{Revision 10}\label{ss:rev10}
+Revision~10 (12 December 2026) adds Section~\ref{sec:rev10}.  The task, set by the operator, was
+to strengthen the arithmetic results of the note using two manuscripts released by OpenAI on
+11 December 2026, \emph{The abc conjecture}~\cite{OAIabc} and \emph{Vojta's conjecture and strong
+Bombieri--Lang}~\cite{OAIV}, with their Lean files~\cite{OAIrepo}.  These manuscripts are
+machine-generated and unrefereed; every result that uses them is stated as conditional on the
+exact theorem used.  Nothing of revisions~1--9 is changed.  The new results are:
+\begin{itemize}
+\item a dependency audit of every arithmetic statement (Table~\ref{tab:dep});
+\item conditionally on~\cite[Theorem~C]{OAIabc}, a parity form of that theorem
+(Proposition~\ref{prop:parity}) and linear height bounds, uniform in the number of anchors, for
+the points of $B(A)$ on non-adapted lines and circles (Theorem~\ref{thm:linecircle});
+\item conditionally on~\cite[Theorem~C]{OAIV}, the hypothesis (BL) is discharged
+(Theorem~\ref{thm:BLdischarged}), and with the theorems of Hassett and Caporaso--Harris--Mazur the
+number of points of $B(A)$ off $\cG(A)$ is bounded uniformly for anchors in a fixed real number
+field (Theorem~\ref{thm:uniform}), not explicitly;
+\item conditionally on~\cite[Theorem~A]{OAIV} for termination, an enumeration algorithm whose
+output is always correct (Theorem~\ref{thm:enum}); it complements and does not replace
+Theorem~\ref{thm:eff};
+\item unconditionally (Faltings's theorem and Theorem~\ref{thm:seven}): if two anchors are at
+irrational squared distance, $B(A)$ lies on a real conic or is a set of at most four points, and for
+seven anchors not on a line it is finite off $\cG(A)$ (Theorem~\ref{thm:irrational}); the seven
+anchors of Example~\ref{ex:typetwo} carry no point of $B(A)$ at all
+(Proposition~\ref{prop:typetwoempty}); for the two configurations of Example~\ref{ex:pairing} there
+is no curve of type~II (Proposition~\ref{prop:rationalpairing}); and a two-set corollary
+(Corollary~\ref{cor:twosetsirr}).
+\end{itemize}
+Not achieved: explicit numerical bounds without the announced statements, the explicit
+Ackermann-type constants of Theorem~\ref{thm:UL}, and a seven-anchor theorem for configurations
+with all squared distances rational.  Four independent AI reviewers with separate contexts, which
+were not told the conclusions of the main agent, checked the new section: three in a first round
+(the parity bound and the line and circle theorem; the irrational-distance results and the
+programs; the discharge of (BL), the uniform bound, the algorithm and the Lean statements upstream),
+and one in a second round on the revised text.  None found a fatal error.  The first round found
+three major points: Theorem~\ref{thm:enum} had been described as superseding Theorem~\ref{thm:eff}
+and its termination attributed to an unbuilt Lean statement; a four-anchor solution set had been
+called a line where it is a countable dense subset of a line; and Remark~\ref{rem:sevenfrontier}
+had omitted genus zero for $d\ge5$.  These and all minor points were corrected; the second round
+found only minor points, which were corrected.  The changes made after the second round were
+checked by the main agent only.
 
 \section{Hypotheses}\label{sec:hyp}
 
@@ -4539,14 +4583,21 @@ formalised\\
 The following modules import Mathlib only.  This is checked in three ways: a script checks
 the import graph; an audit file that imports only these modules fails to compile if any of
 the four announced statements is visible in it; and a program computes all constants on
-which the $636$ constants of the modules of this group depend ($58290$ constants) and verifies
+which the $647$ constants of the modules of this group depend ($58301$ constants) and verifies
 that none of them belongs to the announced files or to the modules of the second group.  (The
 group also contains \lean{CurveCombinatorics}, \lean{SevenAnchors} and \lean{FourFour}, whose
 theorems have the
-hypotheses described in the next subsection, and \lean{Roadmap}.)  All their
+hypotheses described in the next subsection, \lean{Roadmap}, and \lean{Rev10Identities},
+added in revision~10.)  All their
 theorems depend only on the axioms \lean{propext}, \lean{Classical.choice}
 and \lean{Quot.sound}.
 \begin{itemize}
+\item \emph{Three identities of Section~\ref{sec:rev10}} (\lean{Rev10Identities}, revision~10).
+\lean{circle\_quadric\_sub}: $q_k-\Phi=Z\,\ell_k$ (proof of Theorem~\ref{thm:linecircle}(b));
+\lean{sqdist\_sub\_affine}: differences of squared distances are affine-linear (proof of
+Theorem~\ref{thm:irrational}); \lean{rh\_genus\_ge\_two}: if $2g-2=N(4g_0-4+r)$ with $N\ge1$,
+then $g\ge2$ iff $r>4-4g_0$ (Remark~\ref{rem:paritysharp}).  These are the elementary
+algebraic steps only; no theorem of Section~\ref{sec:rev10} is formalised.
 \item \emph{Multiquadratic extensions} (\lean{Multiquadratic}).  Let $K$ be a field in which
 $2\ne0$ and $f_1,\dots,f_n\in K$ such that no product over a non-empty subset is a square
 (\lean{SqIndep}).  If $\rho_i^2=f_i$ in an extension field, then the $2^n$ products
@@ -4696,7 +4747,12 @@ Proposition~\ref{prop:special} is not formalised.
 \end{itemize}
 
 \subsection*{Not formalised}
-Lemma~\ref{lem:closure} and every use of Faltings's theorem; the comparison of the notions of
+The theorems of Section~\ref{sec:rev10} (revision~10); only three elementary identities used there
+are formalised (module \lean{Rev10Identities}, above), and the upstream theorems of~\cite{OAIabc,OAIV}
+are not.  The programs of Section~\ref{sec:rev10} are in \lean{code/rev10/}, with logs in
+\lean{logs/rev10/}.
+
+From revisions~1--9: Lemma~\ref{lem:closure} and every use of Faltings's theorem; the comparison of the notions of
 the announced files with the classical ones (Lemmas~\ref{lem:translation}
 and~\ref{lem:translation2}); general type of the distance surfaces
 (Propositions~\ref{prop:gt} and~\ref{prop:gtline}); Lemma~\ref{lem:RH}, the derivation of the
@@ -4728,7 +4784,8 @@ nothing in the package depends on it.
 
 \subsection*{Checks performed}
 The script \lean{lean/verify.sh} performs the following checks and stops with an error if one
-of them fails; its output for revision~4 is in \lean{lean/logs/}.
+of them fails; its output for revisions~4 and~10 is in \lean{lean/logs/}.  The numbers below are
+those of the run of revision~10 (12 December 2026).
 \begin{enumerate}
 \item The sources are scanned for \lean{sorry}, \lean{axiom}, \lean{native\_decide},
 \lean{unsafe}, \lean{implemented\_by}, \lean{opaque}, macros, syntax extensions and similar
@@ -4738,18 +4795,18 @@ listed lines.  This is a search in the text and proves nothing by itself.
 other only.
 \item Every dependency is compared with the revision recorded in \lean{lake-manifest.json},
 and the four announced files with the git objects of the pinned commit.
-\item \lean{lake build} compiles the four announced files and the $23$ modules of the
+\item \lean{lake build} compiles the four announced files and the $24$ modules of the
 package.  Mathlib and the other libraries are \emph{not} recompiled: their compiled files
 are those of an existing checkout at the pinned revisions, which were obtained there from
 the Mathlib cache.
 \item \lean{\#print axioms} is run for the public declarations, in two files whose output can
 be read, and the output is checked by a program.
-\item A program enumerates all $709$ constants declared in the modules of the package ($558$
-theorems, $139$ definitions, $12$ others) and computes everything on which they depend
-($65384$ constants).  It verifies that the only axioms in this set are \lean{propext},
+\item A program enumerates all $720$ constants declared in the modules of the package ($566$
+theorems, $142$ definitions, $12$ others) and computes everything on which they depend
+($65395$ constants).  It verifies that the only axioms in this set are \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}, that \lean{sorryAx} does not occur, and that
 none of the four declarations \lean{statement} occurs.
-\item All $65384$ constants are checked again by the kernel, starting from an empty
+\item All $65395$ constants are checked again by the kernel, starting from an empty
 environment (\lean{Lean.Environment.replay}).  This covers the declarations of Mathlib that
 the package uses, whose compiled files were not rebuilt.
 \item Each compiled module of the package is replayed with \lean{leanchecker}, one process
@@ -5395,7 +5452,736 @@ passage from \lean{Special} to \textup{(SP)} is checked in Lean; the proposition
 conventional proof that depends on Theorem~\ref{thm:class}(a).
 \end{remark}
 
-\subsection*{Use of AI}
+\section{Arithmetic upgrade (added in revision~10)}\label{sec:rev10}
+
+On 11~December 2026 OpenAI released two manuscripts that bear on the arithmetic
+hypotheses of this note: \emph{The abc conjecture}~\cite{OAIabc} and \emph{Vojta's conjecture and
+strong Bombieri--Lang}~\cite{OAIV}, with Lean files in the same repository~\cite{OAIrepo}.
+They are machine-generated preprints and have not been refereed.  We read the statements we use
+and the deduction of [abc-C] from [abc-B] in~\cite[Section~17]{OAIabc}; we did not check the
+remaining proofs and did not build their Lean library.  Every result of this section that uses
+them is stated as depending on them, with the exact theorem.  Throughout, $h$ is the absolute
+logarithmic Weil height (maximum norm at all places), for a number field $K$ we put
+$\delta_K=\log|\mathrm{Disc}\,K|/[K:\Q]$, and for $P=(x,y)\in K^2$ we write $h(P)=h(1:x:y)$.
+
+\subsection{The upstream statements}\label{ss:upstream}
+
+We use the following statements, quoted in our words; the notation is that of the sources.
+
+\begin{itemize}
+\item[\textup{[abc-B]}] \cite[Theorem~B]{OAIabc} (moving binary forms).  For integers $d\ge1$,
+$r\ge3$ and real $\eta>0$ there is $C_{d,r,\eta}$ such that for every number field $K$ with
+$[K:\Q]\le d$, every squarefree binary form $F$ of degree $r$ over $K$ and every
+$P\in\PP^1(K)$ off its zeros, $(r-2-\eta)h(P)\le N^{(1)}_K(F,P)+C_{d,r,\eta}(1+h(F)+\delta_K)$.
+\item[\textup{[abc-C]}] \cite[Theorem~C]{OAIabc} (uniform heights on curves).  Let
+$C\subset\PP^m_K$ be a smooth geometrically integral curve of degree $N$ and genus $g$, cut out
+scheme-theoretically by non-zero forms $F_1,\dots,F_u$ over $K$ (the source allows $u=0$), and $D$ a finite Galois-stable set of
+geometric points of $C$.  Put $H=1+\sum_ih(F_i)+\sum_{Q\in D}h(Q)$.  For every $\eta>0$ and
+every $P\in C(K)\setminus D$,
+\[
+\Bigl(\frac{2g-2+\#D}{N}-\eta\Bigr)h(P)\le N^{(1)}_{D,K}(P)+O(H+\delta_K),
+\]
+where $N^{(1)}_{D,K}(P)$ is the sum of $\log\mathrm N\mathfrak p/[K:\Q]$ over the finite primes
+$\mathfrak p$ of $K$ such that $P$ and some point of $D$ have the same reduction at a place
+above~$\mathfrak p$ (locally primitive coordinates in the given embedding, over a finite Galois
+extension splitting $D$).  The implied constant depends only on $\eta$ and upper bounds for
+$[K:\Q]$, $m$, $N$, $u$, $\#D$ and the degrees of the $F_i$.  The source states explicitly that
+no effective error constants are claimed.
+\item[\textup{[abc-L]}] \cite[Lemma~17.1]{OAIabc} (uniform elimination).  For a system of
+polynomial equations over a number field with bounded numbers of variables and equations and
+bounded degrees, and coefficients of height at most $H\ge1$: (i) if it has no geometric
+solution, $1$ lies in its ideal with multipliers of bounded degree and coefficient height $O(H)$;
+(ii) if the geometric solution set is finite, its size and the degrees of its points are bounded
+and their heights are $O(H)$.
+\item[\textup{[V-A]}] \cite[Theorem~A]{OAIV} (effective truncated Vojta inequality).  Let $X$ be
+smooth, proper and integral over a number field $K$, $D$ a reduced divisor with geometric normal
+crossings (possibly empty), $A$ a big line bundle, with height presentations as specified there;
+let $r\ge1$ and $\varepsilon\in\Q_{>0}$.  One can compute a proper closed $K$-subset $Z\supseteq D$
+and an integer $C>0$ such that $h_{K_X+D}(x)\le d(F)+N^{(1)}_S(D,x)+\varepsilon h_A(x)+C$ for every
+algebraic point $x\in(X\setminus Z)(\overline K)$ with $F=K(x)$, $[F:K]\le r$; here
+$N^{(1)}_S$ is the truncated counting function outside a finite set $S$ of places, relative to a
+proper model fixed in the input.  If $\dim X>0$ one may prescribe any integer in place of $C$,
+at the cost of enlarging $Z$; so the constant has no intrinsic meaning, only the pair $(Z,C)$
+does.  The algorithm is the proof search of~\cite[\S\S2.1--2.2]{OAIV} in a theory $T$: ZFC with
+Replacement restricted to $\Sigma_{1000}$ formulas, plus one additional arithmetic axiom, which
+\cite[\S\S3--5]{OAIV} proves.  No bound for its running time is given.  Lean (names relative to the namespace
+\lean{OAI.NumberTheory}): the concrete procedure \lean{EffectiveVojta.solve}, with
+\lean{algorithms\_correct}; the statement \lean{EffectiveVojta.Solvers.solve\_correct} (there is a partial recursive
+function that halts on every encoded instance and returns a proper exceptional set and a
+constant); and \lean{coverage} (every instance has some finite encoding, shown
+non-constructively).  The statement \lean{Vojta.truncated\_height\_inequality} is the \emph{ineffective} form (existence of $Z$, and of $C$ for each choice of Weil heights).
+\item[\textup{[V-C]}] \cite[Theorem~C(i)]{OAIV} (strong Bombieri--Lang).  Let $K$ be a finitely
+generated field of characteristic zero and $X/K$ geometrically integral, projective and of general
+type.  Let $E(X)$ be the union of the positive-dimensional subvarieties of $X_{\overline K}$ that
+are not of general type, descended to $K$.  Then $E(X)$ is a proper closed subset and
+$(X\setminus E(X))(K')$ is finite for every finitely generated extension $K'/K$.  The source
+states that its arguments give neither an algorithm for $E(X)$ nor effective finiteness.  Lean:
+\lean{OAI.NumberTheory.Vojta.strong\_bombieri\_lang}, part~(i).
+\end{itemize}
+
+We also use two classical theorems, both conditional on the weak Bombieri--Lang conjecture
+over a number field $K$ (rational points of a variety of general type over $K$ are not Zariski
+dense), which follows from~\textup{[V-C]}:
+\begin{itemize}
+\item[\textup{[CHM]}] \cite[Theorem~1.1]{CHM}: for each number field $K$ and $g\ge2$ there is
+$B(K,g)$ such that every smooth projective curve of genus $g$ over $K$ has at most $B(K,g)$
+$K$-rational points.
+\item[\textup{[Ha]}] \cite[\S6, Theorem~9 of the arXiv version]{Has}: for a flat family $\mathcal X\to\mathcal B$ of
+surfaces in projective space over a number field $K$ whose general fibre is an integral surface
+of general type, over an integral base $\mathcal B$, the sum of the degrees of the components of
+the Zariski closure of $\mathcal X_b(K)$ is bounded uniformly for $b\in\mathcal B(K)$ with
+$\mathcal X_b$ of general type; in particular the number of $K$-points of $\mathcal X_b$ outside
+its Langian locus (here: on no rational or elliptic curve) is uniformly bounded.
+\end{itemize}
+
+\emph{What we checked.}  We read the statements of [abc-B], [abc-C], [V-A], [V-C] in the
+manuscripts and the Lean statements of [V-A] and [V-C] in the comparator files
+\texttt{TruncatedVojta.lean} and \texttt{EffectiveVojta.lean} of~\cite{OAIrepo}; a text search of
+the directories \texttt{OAI/NumberTheory/\{ABC,Vojta,EffectiveVojta\}} found no \texttt{sorry}
+and no \texttt{axiom}, which says nothing about the files they import.  We found no Lean
+statement of [abc-B] or [abc-C]: the formalised \emph{abc} statements of~\cite{OAIrepo} are the
+classical inequality over $\Q$, its effective form, and a ``sharp higher \emph{abc}'' for zero-sum
+tuples over every number field (\texttt{SharpHigherABC.lean}), together with
+\texttt{MinimalFourTermException.lean}.  None of these concerns binary forms of degree $r\ge4$
+with moving coefficients, so none gives [abc-B].  The comparator files are statement files and
+contain \texttt{sorry} by design; the proofs are in the solution modules.  We read the proof of
+[abc-C] in~\cite[Section~17]{OAIabc}, which derives it from [abc-B] and also uses the change-of-field
+Lemmas~14.1 and~14.2 there; we read the statements of those two lemmas but not their proofs,
+and we did not check the proof of [abc-B].  The proof of [abc-L] in the source (a termination
+argument for Buchberger's algorithm) shows that its constants exist; it does not give them.  The [CHM] statement was checked by an AI instance against the published paper, and the [Ha]
+statement against the arXiv version alg-geom/9507015 of~\cite{Has}.
+
+\subsection{Dependency audit}\label{ss:depaudit}
+
+Table~\ref{tab:dep} lists every arithmetic statement of the note and its hypotheses before and
+after revision~10.  ``Discharged'' always means: replaced by a statement of~\cite{OAIabc,OAIV};
+we do not regard these as established until they are refereed.  The kinds of statement are
+distinguished as follows: \emph{finiteness} (a set is finite), \emph{uniform finiteness} (its
+size is bounded independently of the configuration), \emph{effective finiteness} (an algorithm
+lists it), \emph{effective height bound} (an algorithm computes a bound for the heights of its
+elements), \emph{explicit bound} (a closed formula).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{0.2\textwidth}p{0.22\textwidth}p{0.48\textwidth}}
+\hline
+Statement & Hypothesis before & After revision 10\\\hline
+Lemma~\ref{lem:closure}, Thm.~\ref{thm:uncond}, Cor.~\ref{cor:two-uncond} &
+Faltings & unchanged (a theorem).  New: uniform \emph{height} bounds on non-adapted lines and
+circles from [abc-C] and [abc-L] (Theorem~\ref{thm:linecircle}); ineffective constants.\\
+Thm.~\ref{thm:BL}(a),(b) (finiteness) & (BL) over $\Q$ & \emph{discharged} by [V-C] with
+$K=K'=\Q$ (Theorem~\ref{thm:BLdischarged}).  Unconditional (Faltings only) when the anchors are not on a line and some
+squared distance between two of them is irrational: (a) from seven anchors on by
+Theorem~\ref{thm:irrational}(b) (which uses the unrefereed Theorem~\ref{thm:seven}), and from eight
+on by Theorems~\ref{thm:irrational}(a) and~\ref{thm:uncond}(b); (b) by
+Corollary~\ref{cor:twosetsirr}.\\
+Remark~\ref{rem:abc} (Pasten, $\ge47$ anchors) & \emph{abc} for number fields & discharged by
+[abc-B] (it implies the form used by Pasten); superseded by the previous line.\\
+Thm.~\ref{thm:UL}(a)--(c) (uniform, $\Ack$ constants) & $\UL(C)$ from the announced
+statement & \emph{replaced by a weaker theorem}: a uniform bound, not explicit, for anchors in a
+fixed real number field, from [V-C], [Ha], [CHM] (Theorem~\ref{thm:uniform}).  The explicit
+constants, the anchors with transcendental coordinates, the collinear case of
+Thm.~\ref{thm:UL}(b) and the two-set thresholds of Thm.~\ref{thm:UL}(c) are not recovered.\\
+Thm.~\ref{thm:eff} (algorithm) & (GO), (MP) & \emph{unchanged}; complemented by a theorem of
+different form (Theorem~\ref{thm:enum}): an algorithm for anchors in any real number field whose
+output is always correct, and which terminates with complete output if [V-A] holds.  No
+running-time or height bound, unlike Thm.~\ref{thm:eff}.\\
+Prop.~\ref{prop:special} (height $\le\Ack(21,g(A)+6)$) & (SP) & \emph{partially discharged}: if
+[V-A] holds, the exceptional points are computable from $A$ (Theorem~\ref{thm:enum}); no explicit
+formula.\\
+Explicit numerical bounds & announced statements & \emph{unresolved}.  [V-A] and [V-C] give
+none; [abc-C] gives no effective constants.\\
+\hline
+\end{tabular}
+\caption{Hypotheses of the arithmetic statements, before and after revision~10.}\label{tab:dep}
+\end{table}
+
+\subsection{A parity form of Theorem C}\label{ss:parity}
+
+The points of $B(A)$ on a curve satisfy square conditions.  A square has even valuation at every
+prime; after the forms are normalised this parity survives outside a set of primes of weight
+linear in the heights, so its contacts with the zeros of the forms involved are counted at most half as
+often as they occur.  The following proposition makes this precise, with all errors linear in
+the heights.
+
+\begin{proposition}\label{prop:parity}
+Let $C\subset\PP^m_K$, $F_1,\dots,F_u$, $N$, $g$ be as in \textup{[abc-C]}.  Let $L_1,\dots,L_s$ be
+forms over $K$, none vanishing identically on $C$, whose zero sets on $C$ \textup{(}over
+$\overline K$\textup{)} are pairwise disjoint; put $L=L_1\cdots L_s$ and let $\mathrm{Zer}$ be
+the set of geometric zeros of $L$ on $C$.  Let $\mathcal J$ be a set of subsets of
+$\{1,\dots,s\}$ covering it, such that $\Pi_J=\prod_{k\in J}L_k$ has even degree for each
+$J\in\mathcal J$.  Suppose
+\begin{equation}\label{eq:paritygap}
+\frac{2g-2+\#\mathrm{Zer}}{N}>\frac{\deg L}{2}.
+\end{equation}
+Then there is a constant $c$, depending only on upper bounds for $[K:\Q]$, $m$, $N$, $u$, $s$,
+$\deg F_i$ and $\deg L_k$, such that every $P\in C(K)$ with $L(P)\ne0$ and
+$\Pi_J(P)\in K^{\times2}$ for all $J\in\mathcal J$ \textup{(}for some, hence every, choice of
+homogeneous coordinates of $P$\textup{)} satisfies
+\[
+h(P)\le c\Bigl(1+\sum_ih(F_i)+\sum_kh(L_k)+w+\delta_K\Bigr),
+\]
+where $w$ is the sum of $\log\mathrm N\mathfrak p/[K:\Q]$ over the primes $\mathfrak p$ at which
+the content of some $\Pi_J$ has odd valuation.
+\end{proposition}
+
+Here the content of a form is the fractional ideal generated by its coefficients; $w$ depends on
+the forms $L_k$ themselves, not only on their classes up to scalars, and is finite.
+
+\begin{proof}
+\emph{Bad primes.}  For $k\ne l$ the system $F_1=\dots=F_u=L_k=L_l=0$ has no geometric
+solution.  On each standard affine chart, [abc-L](i) gives an identity
+$1=\sum_iA_iF_i+BL_k+B'L_l$ of dehomogenised polynomials of bounded degrees with coefficients of
+height $O(H_1)$, $H_1=1+\sum_ih(F_i)+\sum_kh(L_k)$.  Let $S_1$ be the set of primes at which a
+coefficient of one of these identities, or of the forms $F_i$, $L_k$ after dividing each by one
+non-zero coefficient, fails to be integral; its weight
+$w_1=\sum_{\mathfrak p\in S_1}\log\mathrm N\mathfrak p/[K:\Q]$ is $O(H_1)$, as the weight of the
+primes at which an element $\alpha$ is not integral is at most $h(\alpha)$.  If $\mathfrak p\notin
+S_1$ and $P$ has locally primitive coordinates at $\mathfrak p$, choose the chart of a
+coordinate of $P$ that is a unit at $\mathfrak p$; the identity shows that $L_k(P)$ and $L_l(P)$
+are not both divisible by $\mathfrak p$.  Let $S_2$ be the set of primes of odd content valuation
+in the definition of $w$, and $S=S_1\cup S_2$.
+
+\emph{Parity.}  Fix homogeneous coordinates of $P$ in $K$.  For a form $G$ and a prime
+$\mathfrak p$ let $v_{\mathfrak p}(G;P)=v_{\mathfrak p}(G(P))-\deg G\cdot\min_jv_{\mathfrak p}(P_j)
+-v_{\mathfrak p}(\mathrm{cont}\,G)\ge0$, the valuation of $G$ at $P$ after both are made locally
+primitive.  By Gauss's lemma for Dedekind domains, $\mathrm{cont}(GG')=\mathrm{cont}(G)\,
+\mathrm{cont}(G')$, so $v_{\mathfrak p}(GG';P)=v_{\mathfrak p}(G;P)+v_{\mathfrak p}(G';P)$.  If
+$\Pi_J(P)$ is a square and $\deg\Pi_J$ is even, then $v_{\mathfrak p}(\Pi_J;P)\equiv
+v_{\mathfrak p}(\mathrm{cont}\,\Pi_J)\pmod 2$.  Now let $\mathfrak p\notin S$ and suppose that $P$
+and some $Q\in\mathrm{Zer}$ have the same reduction at a place $\mathfrak P$ above $\mathfrak p$.
+Since $L(Q)=0$ and the locally primitive form $L$ has $\mathfrak P$-integral coefficients,
+$v_{\mathfrak p}(L;P)>0$, so $v_{\mathfrak p}(L_k;P)>0$ for some $k$, and for exactly one $k$ by the
+choice of $S_1$.  Take $J\in\mathcal J$ containing $k$: then $v_{\mathfrak p}(\Pi_J;P)=
+v_{\mathfrak p}(L_k;P)$ is even, hence at least~$2$.  So $v_{\mathfrak p}(L;P)\ge2$, and
+\[
+N^{(1)}_{\mathrm{Zer},K}(P)\le w_1+w+\frac1{2[K:\Q]}\sum_{\mathfrak p}v_{\mathfrak p}(L;P)\log
+\mathrm N\mathfrak p.
+\]
+By the product formula the last sum, divided by $[K:\Q]$, equals $\sum_{v\mid\infty}\frac{n_v}
+{[K:\Q]}\log\frac{|L(P)|_v}{\|L\|_v\|P\|_v^{\deg L}}+h(L)+\deg L\cdot h(P)\le\log M+h(L)+\deg L\cdot
+h(P)$, with $M$ the number of monomials of degree $\deg L$; and $h(L)\le\sum_kh(L_k)+O(1)$.
+
+\emph{Theorem C.}  By [abc-L](ii) applied to $F_1=\dots=F_u=L=0$, the points of $\mathrm{Zer}$
+have heights $O(H_1)$, and their number is bounded.  Apply [abc-C] with $D=\mathrm{Zer}$ (it is
+Galois-stable) and $\eta=1/(4N)$; $P\notin D$ since $L(P)\neq0$.  The left side of
+\eqref{eq:paritygap} minus the right side is a positive multiple of $1/(2N)$, hence at least
+$1/(2N)$.  Combining,
+$\frac1{4N}h(P)\le\frac12(\log M+h(L))+w_1+w+O(H_1+\delta_K)$.
+\end{proof}
+
+\begin{remark}\label{rem:paritysharp}
+Condition~\eqref{eq:paritygap} is a crude form of the expected one.  Let $\widetilde C$ be a
+smooth curve of genus $g_0$, $f_1,\dots,f_s$ rational functions on it, and $D_\mathrm{odd}$ the set
+of points at which some $f_k$ has odd order.  The components of the cover
+$\widetilde C(\sqrt{f_1},\dots,\sqrt{f_s})$ all have the same genus $g'$; if $2^\kappa$ is the
+degree of a component over $\widetilde C$, Riemann--Hurwitz gives
+$2g'-2=2^{\kappa-1}(4g_0-4+\#D_\mathrm{odd})$ (each point of $D_\mathrm{odd}$ has $2^{\kappa-1}$
+preimages, each of index two; for $\kappa=0$ the set $D_\mathrm{odd}$ is empty and $g'=g_0$).  So
+$g'\ge2$ if and only if $\#D_\mathrm{odd}>4-4g_0$, and Vojta's conjecture predicts a height bound
+in that case; when $g'\le1$ no such bound can hold in general.  Proposition~\ref{prop:parity} reaches this when the zeros of the $L_k$
+on $C$ are simple and distinct and every point of $\mathrm{Zer}$ is a zero of odd order of a
+square condition.  Two further ingredients would give the general case: a smooth projective model
+of the normalisation of a plane curve, with degree bounded in terms of the degree of the curve
+and defining forms of height linear in its height; and a local statement that, at all but a set
+of primes of weight linear in the heights, a contact of $P$ with a point of $D_\mathrm{odd}$ has
+even order.  We did not prove either.
+\end{remark}
+
+\subsection{Uniform heights on non-adapted lines and circles}\label{ss:linecircle}
+
+For a line $\Gamma$ given by $aX+bY+cZ=0$ we put $h(\Gamma)=h(a:b:c)$; for a circle
+$X^2+Y^2-2c_1XZ-2c_2YZ+\kappa Z^2=0$, $h(\Gamma)=h(1:c_1:c_2:\kappa)$.  The line or circle is
+\emph{defined over $K$} if these coefficients can be chosen in $K$.
+
+\begin{theorem}\label{thm:linecircle}
+For every $d\ge1$ there is a constant $c_d$ with the following properties.  Let $K\subset\R$ be a
+number field of degree at most $d$.
+\begin{enumerate}
+\item[(a)] Let $\Gamma$ be a line defined over $K$, and $P_1,P_2,P_3\in K^2$ points off $\Gamma$
+no two of which are equal or mirror images in $\Gamma$.  Every $P\in\Gamma\cap K^2$ such that
+$|P-P_k|^2$ is a non-zero square in $K$ for $k=1,2,3$ satisfies
+$h(P)\le c_d\bigl(1+h(\Gamma)+\sum_{k\le3}h(P_k)+\delta_K\bigr)$.
+\item[(b)] Let $\Gamma$ be a circle of positive radius defined over $K$, and $P_1,P_2\in K^2$
+points off $\Gamma$, different from its centre, neither equal nor inverse to each other in
+$\Gamma$.  Every $P\in\Gamma\cap K^2$ such that $|P-P_k|^2$ is a non-zero square in $K$ for
+$k=1,2$ satisfies $h(P)\le c_d\bigl(1+h(\Gamma)+h(P_1)+h(P_2)+\delta_K\bigr)$.
+\item[(c)] Let $A\subset K^2$ be finite and not contained in a line, and let $\Gamma\notin\cG(A)$ be
+a line or a circle defined over $K$.  Then every $P\in\Gamma\cap B(A)$ satisfies
+$h(P)\le c_d\bigl(1+h(\Gamma)+h(A)+\delta_K\bigr)$, where $h(A)=\sum_{P_k\in A}h(P_k)$; more
+precisely $h(A)$ may be replaced by the sum of the heights of three \textup{(}line\textup{)} or
+two \textup{(}circle\textup{)} suitable anchors.
+\end{enumerate}
+These statements assume \textup{[abc-C]} and \textup{[abc-L]}; the constant $c_d$ is not
+effective.
+\end{theorem}
+
+The constant does not depend on the number of anchors.  If $A\subset K^2$ is not contained in a line,
+every point of $B(A)$ lies in $K^2$ (Lemma~\ref{lem:tri}), so a line or circle containing at least
+two, respectively three, points of $B(A)$ is defined over $K$; part~(c) covers all lines and
+circles not in $\cG(A)$ with that many points of $B(A)$ (on the curves of $\cG(A)$ there may be
+infinitely many points, and no height bound can hold).  For $K=\Q$ the term $\delta_K$ vanishes.
+
+\begin{proof}
+Write $q_k=(X-x_kZ)^2+(Y-y_kZ)^2=(X+\mathrm iY-a_kZ)(X-\mathrm iY-\bar a_kZ)$, $a_k=x_k+\mathrm iy_k$.
+For $P=(x:y:1)$ we have $q_k(P)=|P-P_k|^2$, a non-zero square by hypothesis.
+
+(a) Apply Proposition~\ref{prop:parity} with $C=\Gamma\subset\PP^2$ ($N=1$, $g=0$, $u=1$),
+$L_k=q_k$ ($k=1,2,3$) and $\mathcal J=\{\{1\},\{2\},\{3\}\}$.  A real line is not isotropic, so it
+meets each of the lines $X\pm\mathrm iY=a Z$ in one finite point.  After a rotation and translation
+over $\R$ we may compute with $\Gamma=\{y=0\}$, i.e.\ $z=w$ in the coordinates of
+Section~\ref{sec:dist}: the zeros of $q_k$ on $\Gamma$ are the points with $z=w=a_k$ and $z=w=\bar
+a_k$.  They are distinct since $P_k\notin\Gamma$, and the zero sets of $q_k$ and $q_l$ meet iff
+$a_l\in\{a_k,\bar a_k\}$, i.e.\ iff $P_l=P_k$ or $P_l$ is the mirror image of $P_k$.  So
+$\#\mathrm{Zer}=6$ and $(2g-2+\#\mathrm{Zer})/N=4>3=\deg L/2$.  The coefficient of $X^2$ in $q_k$
+is $1$, so $\mathrm{cont}\,q_k$ has odd valuation only at primes at which $x_k$ or $y_k$ is not
+integral; hence $w\le\sum_k(h(x_k)+h(y_k))\le2\sum_kh(P_k)$.  Finally $h(q_k)\le2h(P_k)+\log4$.
+
+(b) Let the circle be $\Phi=X^2+Y^2-2c_1XZ-2c_2YZ+\kappa Z^2$ with centre $c=(c_1,c_2)$.  Then
+\[
+q_k-\Phi=Z\,\ell_k,\qquad \ell_k=2(c_1-x_k)X+2(c_2-y_k)Y+(x_k^2+y_k^2-\kappa)Z,
+\]
+so $Z(P)\ell_k(P)=q_k(P)$ is a non-zero square for $P\in\Gamma$.  Apply
+Proposition~\ref{prop:parity} with $C=\Gamma$ ($N=2$, $g=0$, $u=1$), $L_1=Z$, $L_2=\ell_1$,
+$L_3=\ell_2$, $\mathcal J=\{\{1,2\},\{1,3\}\}$.  The zeros of $Z$ on $\Gamma$ are the two
+circular points $(1:\pm\mathrm i:0)$.  In the coordinates $z,w$, $\Gamma_\C$ is
+$(z-\gamma)(w-\bar\gamma)=\rho^2$ with $\gamma=c_1+\mathrm ic_2$, and on it
+$\ell_k/Z=(z-a_k)(w-\bar a_k)$; so the zeros of $\ell_k$ on $\Gamma$ are the points with $z=a_k$
+and with $w=\bar a_k$, that is with $z=a_k$ and $z=a_k^*$, the inverse of $a_k$ in $\Gamma$.  They
+are finite since $a_k\neq\gamma$, distinct since $P_k\notin\Gamma$, and meet the zeros of
+$\ell_l$ iff $a_l\in\{a_k,a_k^*\}$.  So $\#\mathrm{Zer}=6$ and
+$(2g-2+\#\mathrm{Zer})/N=2>3/2=\deg L/2$.  The coefficients of $\ell_k$ are not all zero since
+$P_k$ is not the centre; if $\beta$ is a non-zero one among $2(c_1-x_k)$, $2(c_2-y_k)$, then
+$\mathrm{cont}\,\ell_k$ has non-zero valuation only at primes where $\beta$ is not a unit or a
+coordinate of $c$ or $P_k$ or $\kappa$ is not integral, so $w\le\sum_k\bigl(2h(\beta_k)+h(c_1)+
+h(c_2)+h(\kappa)+2h(P_k)\bigr)=O(1+h(\Gamma)+h(P_1)+h(P_2))$.  Also
+$h(\ell_k)=O(1+h(\Gamma)+h(P_k))$.
+
+(c) Every $P\in B(A)$ lies in $K^2$ by Lemma~\ref{lem:tri}, and $|P-P_k|^2=r_k^2$ with
+$r_k\in\Q$, non-zero unless $P=P_k$.  If $\Gamma$ is a line not in $\cG(A)$, the anchors off
+$\Gamma$ do not lie among two points and their mirror images, so there are three of them in
+distinct classes of the relation ``equal or mirror image''; apply~(a).  If $\Gamma$ is a circle
+not in $\cG(A)$, the anchors off $\Gamma$ other than the centre are not contained in one class
+$\{Q,Q^*\}$, so two of them are in distinct classes; apply~(b).  The anchors on $\Gamma$ have
+height at most $h(A)$.
+\end{proof}
+
+\begin{remark}\label{rem:linecirclecompare}
+Before revision~10 the note had, for these points, only finiteness (Faltings,
+Theorem~\ref{thm:uncond}(a)) and, under the announced statement (SP) and for rational anchors, the
+bound $\Ack(21,g(A)+6)$ of Proposition~\ref{prop:special}.  Conditionally on [abc-C] and [abc-L], Theorem~\ref{thm:linecircle} is
+linear in the heights, uniform in the number of anchors and in the line or circle, and holds over
+every real number field of bounded degree.  It is a routine consequence of [abc-C], in the spirit of
+Elkies's deduction of Mordell from \emph{abc}~\cite{Elk}; the literature search of revision~10,
+carried out by AI instances and therefore not exhaustive, found no earlier statement of this kind
+for rational distances (Section~\ref{ss:rev10novelty}).
+For smooth plane curves $C$ of degree $\ge4$, [abc-C] with $D=\emptyset$ already bounds the
+heights of all $K$-points linearly in $h(C)$ and $\delta_K$.  For smooth conics and cubics over $K$, with anchors over $K$,
+Proposition~\ref{prop:parity} applies with $L_k=q_k$ whenever the zeros of the chosen $q_k$ on
+$C$ are simple and pairwise distinct and $|I|>3-\deg C$ anchors are used.  This excludes every
+circle and every circular cubic: all $q_k$ vanish at the circular points $(1:\pm\mathrm i:0)$, which is
+why part~(b) uses $Z\,\ell_k$ instead.  Singular curves and the
+non-transversal cases need the two ingredients of Remark~\ref{rem:paritysharp}.
+\end{remark}
+
+\subsection{Global finiteness without the Bombieri--Lang hypothesis}\label{ss:BLdischarged}
+
+\begin{theorem}\label{thm:BLdischarged}
+Theorem~\ref{thm:BL}\textup{(a)} and \textup{(b)} hold with \textup{(BL)} replaced by
+\textup{[V-C]} for $K=K'=\Q$.
+\end{theorem}
+
+\begin{proof}
+\textup{[V-C]} implies \textup{(BL)}: let $Y$ be a geometrically integral surface of general type
+over $\Q$ and $\overline Y$ a projective closure of a non-empty affine open subset.  Then
+$\overline Y$ is geometrically integral, projective and of general type (in the sense of
+Section~\ref{ss:BL}, which agrees with the definition used in~\cite{OAIV}: a resolution with big
+canonical bundle).  By \textup{[V-C]}, $\overline Y(\Q)$ is contained in the union of the proper
+closed set $E(\overline Y)$ and a finite set, so it is not Zariski dense; hence neither is
+$Y(\Q)$.  The proofs of Section~\ref{sec:proofs} use \textup{(BL)} only in this form.
+\end{proof}
+
+So, if \textup{[V-C]} holds, then for every $A\subset\R^2$ with $|A|\ge8$ all but finitely many
+points of $B(A)$ lie on the lines and circles of $\cG(A)$, and the two-set statement of
+Theorem~\ref{thm:BL}(b) holds.  Through Shaffaf's and Tao's arguments~\cite{Sh,Tao}, \textup{[V-C]}
+would likewise settle the Erdős--Ulam problem in the negative; this is the known chain of
+implications and not a result of this note.
+
+\begin{theorem}\label{thm:uniform}
+Assume \textup{[V-C]}.  For every real number field $K$ there is $N_K$ such that for every finite
+$A\subset K^2$ with $|A|\ge8$, not contained in a line,
+\[
+\#\Bigl(B(A)\setminus\bigcup_{\Gamma\in\cG(A)}\Gamma\Bigr)\le N_K.
+\]
+\end{theorem}
+
+\begin{proof}
+\textup{[V-C]} implies weak Bombieri--Lang over $K$, which is the hypothesis of \textup{[CHM]}
+and \textup{[Ha]}.  Choose $A_0\subseteq A$ with $|A_0|=8$, not contained in a line.
+
+\emph{Off $\cG(A_0)$.}  Let $\mathcal B\subset(\mathbb A^2)^8$ be the open subscheme over $\Q$ of
+$8$-tuples of distinct points not on a line, and $\mathcal X\subset\mathcal B\times\PP^8$ the
+closure of $\{(b,r):r\in X_{A_b}\}$, where $\PP^8\supset\mathbb A^8$ is the standard
+compactification of the $r$-space.  By generic flatness and noetherian induction there is a
+finite stratification of $\mathcal B_K$ into locally closed, geometrically integral subschemes
+$\mathcal B_\nu$ over $K$, together with a part whose $K$-points are empty (a $K$-variety that is not
+geometrically irreducible has its $K$-points in a proper closed subset, to which the induction is
+applied), such that the following holds.  Let $\mathcal X_\nu\subset\mathcal B_\nu\times\PP^8$ be the
+closure of the affine family $\{(b,r):b\in\mathcal B_\nu,\ r\in X_{A_b}\}$ over $\mathcal B_\nu$ itself
+(not the restriction of the global closure, which can acquire extra components at infinity).
+Then $\mathcal X_\nu\to\mathcal B_\nu$ is flat and its fibre over every $b\in\mathcal B_\nu$ is the
+projective closure $\overline X_{A_b}$; this holds over a dense open subset of each stratum, and
+the complement is treated by induction.  We replace each stratum by the Zariski closure of its
+$K$-points (configurations in $K^2\subset\R^2$) and refine again.  The proofs of irreducibility
+(Section~\ref{sec:dist}) and of Proposition~\ref{prop:gt} use only that the $a_k$ are pairwise
+distinct and the $\bar a_k=x_k-\mathrm iy_k$ are pairwise distinct, so they hold for complex anchors
+under this open condition, which contains every real configuration; hence on each refined stratum
+the general fibre, and every fibre over a $K$-point, is an integral surface of general type, as
+[Ha] requires.
+Apply \textup{[Ha]} over $K$ to each stratum: the number of $K$-points of $\overline X_{A_0}$ on
+no rational or elliptic curve is at most some $N_\nu$.  A point $P\in B(A_0)$ gives the point
+$\delta_{A_0}(P)\in X_{A_0}(\Q)\subseteq X_{A_0}(K)$, injectively, and $\delta_{A_0}(P)$ lies on a
+curve of geometric genus at most one only if $P$ lies on a line or circle of $\cG(A_0)$
+(Theorem~\ref{thm:class}(a)).  So at most $\max_\nu N_\nu$ points of $B(A)\subseteq B(A_0)$ lie off
+the lines and circles of $\cG(A_0)$.
+
+\emph{On $\cG(A_0)\setminus\cG(A)$.}  There are at most two such $\Gamma$
+(Lemma~\ref{lem:G}).  Let $\Gamma$ be one of them.  If it contains at most two points of $B(A)$ these are counted
+directly; otherwise it is defined over $K$.  If $\Gamma$ is a line, choose
+three anchors as in Theorem~\ref{thm:linecircle}(a) and a $K$-rational parametrisation $t$ of
+$\Gamma$; the curve $Y\colon y_k^2=|P(t)-P_k|^2$ ($k=1,2,3$) is the $(\mathbb Z/2)^3$-cover of
+$\PP^1$ branched simply at six distinct points, smooth and irreducible, of genus $5$ by
+Riemann--Hurwitz ($2g-2=8\cdot(-2)+6\cdot4$).  The three chosen anchors lie off $\Gamma$, so $r_k\neq0$ on
+$\Gamma$, and the points of $\Gamma\cap B(A)$ (anchors on $\Gamma$ included) give distinct $K$-points $(t,r_1,r_2,r_3)$ of its affine part, which is smooth there since
+$r_k\neq0$; so there are at most $B(K,5)$ of them.  If $\Gamma$ is a circle, choose two anchors
+as in Theorem~\ref{thm:linecircle}(b); on a rational parametrisation of $\Gamma$ by $\PP^1$ the
+quartics $|P(t)-P_k|^2$ have the two circular points as common simple zeros and two further
+distinct simple zeros each; the fibre product of the two double covers is branched at six points
+with inertia of order two, and has genus $3$ ($2g-2=4\cdot(-2)+6\cdot2$).  The two chosen anchors lie off $\Gamma$, so every point of $\Gamma\cap B(A)$, including the point
+$t=\infty$ if it is one (the leading coefficients are then non-zero squares), is a $K$-point of the
+smooth projective model; so there are at most
+$B(K,3)$ points of $\Gamma\cap B(A)$.  Hence
+$N_K=\max_\nu N_\nu+2\max\bigl(B(K,5),B(K,3),2\bigr)$ works.
+\end{proof}
+
+The bound is not explicit, and it depends on $K$; Theorem~\ref{thm:UL} gave $\Ack$-type bounds
+for all real anchors from the announced statement, which we cannot recover.  The anchors in a line
+(the collinear case of Theorem~\ref{thm:UL}(b)) are not treated here.
+
+\subsection{An enumeration algorithm}\label{ss:enum}
+
+\begin{theorem}\label{thm:enum}
+Let $\mathcal E$ be the explicit procedure described in the proof, which calls the proof search
+of~\cite[\S\S2.1--2.2]{OAIV} \textup{(}Lean: \lean{OAI.NumberTheory.EffectiveVojta.solve}\textup{)}.
+Its input is a real number field $K$ \textup{(}given by a minimal polynomial and an isolating
+interval for a real root\textup{)} and a set $A\subset K^2$ of at least eight points, not
+contained in a line.
+\begin{enumerate}
+\item[(a)] \textup{(}unconditional\textup{)} Every point that $\mathcal E$ outputs lies in
+$B(A)\setminus\bigcup_{\Gamma\in\cG(A)}\Gamma$.
+\item[(b)] If $T$ proves only true instances of the success formulas of~\cite[Lemma~2.1]{OAIV}
+\textup{(}as~\cite[\S2.1]{OAIV} shows by reflection, given its additional axiom, proved
+in~\cite[\S\S3--5]{OAIV}\textup{)}, and $\mathcal E$ halts, its output is the whole of $B(A)\setminus\bigcup_{\Gamma\in\cG(A)}\Gamma$.
+\item[(c)] If \textup{[V-A]} holds, $\mathcal E$ halts on every input and, since \textup{[V-A]}
+includes the correctness of the returned pairs $(Z,C)$, its output is complete.
+\end{enumerate}
+No bound for the running time or for the heights of the output is given.
+\end{theorem}
+
+\begin{proof}
+All algebraic-geometric constructions below (normalisation, minimal resolution of the
+singularities of a normal surface, primary decomposition, geometric genus of a curve, smooth
+projective models of curves, Gröbner bases) are algorithmic over number fields; see for
+instance~\cite{GTZ,BW} for Gröbner bases and primary decomposition, \cite{GLS} for normalisation
+and~\cite{Hess} for function fields of curves (genus, Riemann--Roch spaces, smooth models).  The
+resolution of the ordinary double points of $\overline W$ is a single explicit blow-up.  Put $K'=K(\mathrm i)$.
+
+\emph{Step 1.}  Choose $A_5\subseteq A$, five points not on a line, and let $X$ be the minimal
+resolution of the normalisation $\overline W$ of $\PP^1\times\PP^1$ in
+$K'(z,w)(\sqrt{f_1},\dots,\sqrt{f_5})$, $f_k=(z-a_k)(w-\bar a_k)$, with resolution map
+$\mu\colon X\to\overline W$ and $\psi\colon X\to\PP^1\times\PP^1$ the composite (of degree $32$).
+By the proof of Proposition~\ref{prop:gt}, $\overline W$ has only ordinary double points, so $X$
+is a smooth projective geometrically integral surface over $K'$ with $K_X=\mu^*K_{\overline W}$
+and $\divi(\theta)=(n-3)(R_{L_\infty}+R_{L'_\infty})=\frac{n-3}2\psi^*(L_\infty+L'_\infty)$, i.e.
+$K_X\cong\psi^*\mathcal O(1,1)$ for $n=5$.  Take the big line bundle $\mathcal A=\psi^*\mathcal O(1,1)$
+(we write $\mathcal A$ to avoid a clash with the anchor set), globally generated with
+the pulled-back sections $z_0w_0,z_0w_1,z_1w_0,z_1w_1$, so that $h_{K_X}=h_{\mathcal A}$ is
+$h(z)+h(w)$ evaluated at $\psi(x)$, exactly.  Apply \textup{[V-A]} with $D=\emptyset$, $r=1$,
+$\varepsilon=\frac12$: it returns $Z\subsetneq X$ and $C$ such that $h_{\mathcal A}(x)\le2(\delta_{K'}+C)$ for
+$x\in(X\setminus Z)(K')$.
+
+\emph{Step 2.}  A point $P\in B(A)$ gives a point of $X(K')$ over $(z,w)=(x+\mathrm iy,x-\mathrm iy)$
+with $r\in\Q^5$ (and a unique one where $\mu$ is an isomorphism).  List all $(z,w)\in
+(\PP^1(K'))^2$ with $h(z)+h(w)\le2(\delta_{K'}+C)$ (a finite, computable set), and keep those
+giving real points $P$ with all $|P-P_k|^2$, $P_k\in A$, squares of rationals and $P$ on no line
+or circle of $\cG(A)$ (a computable finite set of lines and circles).
+
+\emph{Step 3.}  Decompose $Z$ (and the finitely many points over the singular points of
+$\overline W$) into irreducible components over $K'$.  Points are treated directly.  For a curve
+$Y\subseteq Z$, let $E$ be the closure of its image in the plane.  If $E\cap\C^2$ is a point or empty, treat it
+directly.  If $E\subseteq\Gamma$ for some $\Gamma\in\cG(A)$, discard $Y$.  Otherwise compute the
+components of the preimage of $E$ in $X_A$ (the full set of anchors).  Each of them has geometric
+genus at least two by Theorem~\ref{thm:class}(a), since $|A|\ge8$.  A point of $B(A)$ on $E$ is a
+$K'$-point of one of these components; at a singular point of the component (finitely many,
+computable) treat it directly; otherwise it lies on a component $Y'$ defined over $K'$, whose
+smooth projective model $\widetilde Y'$ is computable.  Apply \textup{[V-A]} to $\widetilde Y'$
+with $D=\emptyset$, $\mathcal A=K_{\widetilde Y'}$ (ample) and $\varepsilon=\frac12$: off a computed finite
+set $Z_{Y'}$ the $K'$-points have $h_{K_{\widetilde Y'}}\le2(\delta_{K'}+C_{Y'})$; list them, and list the
+$K'$-rational points of $Z_{Y'}$ (roots of computed polynomials).  Test each candidate as in
+Step~2.
+
+Every output point is tested exactly, which gives~(a).  If the proof search returns $(Z,C)$
+and $T$ is sound, the inequality of [V-A] holds for that $(Z,C)$, so every point of
+$B(A)\setminus\bigcup\cG(A)$ is found in Step~2 or Step~3, which gives~(b).  Termination of each
+call is the content of [V-A] \cite[Theorem~A]{OAIV}, which gives~(c); we do not rely on the Lean
+statement \lean{solve\_correct} here, since we did not build the upstream library.  The encoded
+instances, including height presentations realising $\psi^*\mathcal O(1,1)$ as the canonical
+bundle, are constructed by hand from the explicit equations; this construction is not
+formalised.  Upstream, termination is proved in~\cite{OAIV}, and soundness of $T$ for the
+success formulas is proved in~\cite[\S2.1]{OAIV} by reflection, from its additional axiom, proved
+in~\cite[\S\S3--5]{OAIV}.
+\end{proof}
+
+\begin{remark}\label{rem:enumcaution}
+Theorem~\ref{thm:enum} complements Theorem~\ref{thm:eff}; it does not supersede it.
+Theorem~\ref{thm:eff} (rational anchors) terminates on every input, with an explicit Ackermann-type
+bound, and its output is complete under (GO) and (MP).  Theorem~\ref{thm:enum} needs one
+statement instead of two and works over every real number field, but it terminates only if
+\textup{[V-A]} holds, its running time is not bounded, and no explicit height bound results.  Step~3 applies
+\textup{[V-A]} to curves of genus at least two; in dimension one \textup{[V-A]} implies an
+algorithm that lists the rational points of a curve of genus at least two over a number field
+(an effective Mordell theorem, with no bound on the running time).  This consequence is our
+derivation, not a claim of~\cite{OAIV}, which does not state it; it would also follow from the
+effective \emph{abc} for algebraic numbers of bounded degree of~\cite[Corollary~1.1]{OAIV} through Elkies's
+argument~\cite{Elk}.  It is a consequence of
+\textup{[V-A]} that is far stronger than anything this note proves; the algorithm of
+Theorem~\ref{thm:enum} is only as reliable as \textup{[V-A]}.
+\end{remark}
+
+\subsection{Irrational squared distances and seven anchors}\label{ss:irrational}
+
+The following observation needs no hypothesis beyond Faltings's theorem, and is where revision~10
+goes beyond the geometric threshold of eight anchors.
+
+For $A=\{P_1,\dots,P_n\}$ not on a line let
+$\Psi_A\colon\C^2\to\C^n$, $\Psi_A(x,y)=(f_1(x,y),\dots,f_n(x,y))$, and $Q_A=\Psi_A(\C^2)$, the
+\emph{squared-distance surface}.  So $X_A$ is the preimage of $Q_A$ under
+$r\mapsto(r_1^2,\dots,r_n^2)$, and $\Psi_A(P)\in\Q^n$ for $P\in B(A)$.  For $\sigma\in\mathrm{Aut}(\C)$
+and a point set $A$ write $A^\sigma=\{(\sigma x_k,\sigma y_k)\}\subset\C^2$ and
+$f^\sigma_k=(x-\sigma x_k)^2+(y-\sigma y_k)^2$; for a subvariety $V$ write $V^\sigma$ for its
+image under $\sigma$ applied to coordinates.
+
+\begin{lemma}\label{lem:Qsurface}
+Let $A\subset\C^2$ be a set of $n\ge3$ points, not on a line \textup{(}i.e.\ some three have
+non-zero determinant\textup{)}.  Then $\Psi_A$ is a closed embedding.  For each $j$ the curve
+$Q_A\cap\{s_j=0\}$ has exactly one singular point, $\Psi_A(P_j)=(d_{jk})_k$, $d_{jk}=
+(x_j-x_k)^2+(y_j-y_k)^2$.  Consequently, if $Q_A^\sigma=Q_A$ for some $\sigma\in\mathrm{Aut}(\C)$,
+then $\sigma(d_{jk})=d_{jk}$ for all $j,k$.
+\end{lemma}
+
+\begin{proof}
+If $P_1,P_2,P_3$ have non-zero determinant, the two affine-linear functions $f_2-f_1$, $f_3-f_1$
+determine $(x,y)$, which gives a polynomial left inverse of $\Psi_A$ (Lemma~\ref{lem:tri}; the
+proof uses only the determinant).  So $\Psi_A$ is an isomorphism onto the closed set $Q_A$.  Under it
+$Q_A\cap\{s_j=0\}$ corresponds to $\{f_j=0\}$, the union of the two lines $z=a_j$, $w=\bar a_j$
+(with $a_j=x_j+\mathrm iy_j$, $\bar a_j=x_j-\mathrm iy_j$ also for complex $x_j,y_j$), which meet
+transversally in $P_j$ only.  Finally $Q_A^\sigma=\Psi_{A^\sigma}(\C^2)=Q_{A^\sigma}$, and $A^\sigma$ is
+not on a line; the singular point of $Q_A\cap\{s_j=0\}$ is therefore both $(d_{jk})_k$ and
+$(\sigma(d_{jk}))_k$.
+\end{proof}
+
+\begin{theorem}\label{thm:irrational}
+Let $A\subset\R^2$ be finite, not contained in a line, and suppose that $|P-P'|^2\notin\Q$ for some
+$P,P'\in A$.
+\begin{enumerate}
+\item[(a)] $B(A)$ is contained in the zero set of a non-zero real polynomial of degree at most two;
+more precisely in $E_A=\Psi_A^{-1}(Q_A\cap Q_A^\sigma)\cap\R^2$ for any $\sigma\in\mathrm{Aut}(\C)$
+with $\sigma(|P-P'|^2)\ne|P-P'|^2$, and $E_A$ is contained in a real conic \textup{(}possibly a
+line, a pair of lines or a circle\textup{)} or is a set of at most four points.
+\item[(b)] If $|A|\ge7$, then $B(A)\setminus\bigcup_{\Gamma\in\cG(A)}\Gamma$ is finite.
+\end{enumerate}
+Part \textup{(a)} is pure algebra.  Part \textup{(b)} uses Faltings's theorem
+\textup{(}through Lemma~\ref{lem:closure} and Theorem~\ref{thm:uncond}\textup{(a)}\textup{)} and
+Theorem~\ref{thm:seven}; no conjecture.  Theorem~\ref{thm:seven} rests on the case analysis of
+Section~\ref{sec:curves}, which has been checked by AI review and computation but not by a human
+referee.
+\end{theorem}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:Qsurface}, $Q_A^\sigma\ne Q_A$, so $Q_A\cap Q_A^\sigma$ is a proper closed subset
+of the irreducible surface $Q_A$.  For $P\in B(A)$ the point $\Psi_A(P)$ has rational coordinates,
+so it is fixed by $\sigma$ and lies in $Q_A^\sigma$.  To see the degree, let $P_1,P_2,P_3$ be anchors
+with non-zero determinant and $\xi^\sigma$ the affine map with $\xi^\sigma(\Psi_{A^\sigma}(p))=p$ given
+by the differences $s_2-s_1$, $s_3-s_1$.  A point $\Psi_A(P)$ lies in $Q_{A^\sigma}$ iff
+$\Psi_A(P)=\Psi_{A^\sigma}(\xi^\sigma(\Psi_A(P)))$.  The map $P\mapsto\xi^\sigma(\Psi_A(P))$ is affine-linear
+in $P$, because $f_k-f_1$ is affine-linear; so each coordinate of this condition,
+$f_k(P)-f^\sigma_k(\xi^\sigma(\Psi_A(P)))=0$, is a polynomial equation of degree at most two in $(x,y)$,
+and not all of them vanish identically.  These polynomials have complex coefficients, since
+$\sigma$ need not preserve $\R$; replacing each non-zero $g$ by its real and imaginary parts
+$\mathrm{Re}\,g$, $\mathrm{Im}\,g$ (real polynomials of degree at most two, not both zero) does not change
+the real zero set.  A real algebraic set cut out by real polynomials of degree at most two, not all
+zero, is contained in one real conic, or, if two of them have no common component, consists of at
+most four points by Bézout.
+
+(b) Choose $A_7\subseteq A$ of seven points, not on a line, containing $P$ and $P'$.  By (a),
+$B(A_7)$ lies on finitely many real curves $E$, each of degree at most two, together with finitely
+many points.  For such a curve $E$ suppose $E\cap B(A_7)$ is infinite.  By Lemma~\ref{lem:closure},
+the Zariski closure of $\delta_{A_7}(E\cap B(A_7))\subseteq\Q^7$ has a component that is a curve
+$Z\subset X_{A_7}$ of geometric genus at most one with $\pi(Z)\subseteq E_\C$, and $\pi(Z)$ is dense in
+an irreducible component $E'$ of $E_\C$ containing infinitely many real points of $E$.  Such a
+component is invariant under the real structure, so the closure of $\pi(Z)$ in $\PP^1\times\PP^1$ has
+bidegree $(d,d)$, with $d\le2$ since $E'$ has degree at most two (a real irreducible conic that is not
+a circle has bidegree $(2,2)$, a circle or a line $(1,1)$).  By Theorem~\ref{thm:seven},
+$\pi(Z)\subseteq\Gamma_\C$ for some $\Gamma\in\cG(A_7)$.  To make the argument cover all components at
+once, put $S=\delta_{A_7}(B(A_7)\setminus\bigcup\cG(A_7))$ and suppose $S$ infinite; the above, applied
+to a curve component $Z$ of the Zariski closure of $S$, gives $\pi(Z)\subseteq\Gamma_\C$, but the
+infinitely many real points of $Z\cap S$ lie off $\Gamma=\Gamma_\C\cap\R^2$, a contradiction.  So
+$B(A_7)\setminus\bigcup\cG(A_7)$ is finite.  A line or circle $\Gamma\in\cG(A_7)\setminus\cG(A)$ contains only finitely
+many points of $B(A)$ by Theorem~\ref{thm:uncond}(a), and $B(A)\subseteq B(A_7)$.
+\end{proof}
+
+So the arithmetic conclusion of Theorem~\ref{thm:BL}(a), with ``eight'' replaced by ``seven'', holds
+unconditionally (modulo the unrefereed Theorem~\ref{thm:seven}) for every configuration, not
+contained in a line, with an irrational squared distance.  The sharpness of
+Theorem~\ref{thm:class}(a) at eight anchors is geometric; Theorem~\ref{thm:irrational} shows that
+arithmetically it can only matter for configurations all of whose squared mutual distances are
+rational.  The exceptional configuration of Example~\ref{ex:typetwo} is not of this kind, and much
+more is true.
+
+\begin{proposition}\label{prop:typetwoempty}
+For the seven anchors $A$ of Example~\ref{ex:typetwo}, $B(A)=\emptyset$.  More precisely, all
+$21$ squared mutual distances are irrational; for every subset $A'\subseteq A$ of at least five
+anchors there is no point $P\in\R^2$ with $|P-P_k|^2-|P-P_l|^2\in\Q$ for all $P_k,P_l\in A'$, so
+$B(A')=\emptyset$; and for each of the $35$ four-element subsets \textup{(}none of them on a line\textup{)} the set of
+such points is empty \textup{(}$30$ subsets\textup{)} or a one-dimensional $\Q$-affine set
+$\{p_0+tv:t\in\Q\}\subset F^2$, a countable dense subset of a real line \textup{(}$5$ subsets\textup{)}.
+\end{proposition}
+
+\begin{proof}
+The anchors are $a_k=1/(e_k-e_8)$ with $e_8=\sqrt T$, $T^2=2+\sqrt3$, so all lie in
+$L=\Q(e_8,\mathrm i)$, $e_8^8-4e_8^4+1=0$.  The polynomial $x^8-4x^4+1$ is irreducible over
+$\Q$: by Capelli's theorem applied to $x^4-(2+\sqrt3)$ over $\Q(\sqrt3)$, since $2+\sqrt3$ is
+not a square in $\Q(\sqrt3)$ (that would need $a^2+3b^2=2$, $ab=\tfrac12$, which has no rational
+solution) and is totally positive, so not in $-4\Q(\sqrt3)^4$; hence $[\Q(e_8):\Q]=8$, and
+$[L:\Q]=16$ because $\Q(e_8)\subset\R$; complex conjugation acts on $L$ by fixing
+$e_8$ and sending $\mathrm i$ to $-\mathrm i$, with fixed field $F=\Q(e_8)\subset\R$.  For $P=(x,y)$
+the difference $f_k(P)-f_l(P)=-2(\beta_1x+\beta_2y)+|a_k|^2-|a_l|^2$, $\beta=a_k-a_l$, is affine-linear
+with coefficients in $F$.  If these differences are rational for a set $A'$ not on a line, then $P$
+is determined by two of them, so $x,y\in F$.  Writing $x,y$ in the basis $1,e_8,\dots,e_8^7$ gives
+$16$ rational unknowns, and the conditions that the coordinates of $e_8,\dots,e_8^7$ of each
+difference vanish form a linear system over $\Q$.  The program \texttt{code/rev10/check\_typetwo\_arith.py}
+(Python standard library, exact arithmetic in $L$) verifies the identities defining the $e_k$,
+computes the $21$ squared distances (none rational) and finds that the system is inconsistent for $A$
+and for all subsets of at least five anchors, and of the stated ranks for the subsets of four; the
+program \texttt{code/rev10/check\_typetwo\_subsets.py} does the subsets, checks that no subset of four
+or more anchors lies on a line, and excludes the five collinear triples, for which the reduction to
+$F^2$ does not apply.
+\end{proof}
+
+So the genus-one curves of Example~\ref{ex:typetwo}, which show that eight cannot be lowered in
+Theorem~\ref{thm:class}(a), carry no point of $B(A)$ whatever: their existence is purely geometric.
+
+\begin{proposition}\label{prop:rationalpairing}
+For neither of the two configurations of Example~\ref{ex:pairing} \textup{(}seven anchors with
+Gaussian rational coordinates in pairing position\textup{)} is there a curve $Z\subset X_A$ of
+geometric genus at most one whose image has closure of bidegree $(4,4)$.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:fourexclude}(a) and Proposition~\ref{prop:typeonenone}(a) only type~II can occur,
+and then the closure $C$ is irreducible with an ordinary node at each of the eight marked points
+(Lemma~\ref{lem:typetwo}(a)).  For the anchors $0,2,\frac12,3,\frac13,\pm\mathrm i$, six marked points
+$(a,a)$, $a\in\{0,2,\frac12,3,\frac13,\infty\}$, lie on the diagonal $z=w$, a curve of bidegree
+$(1,1)$; an irreducible $C$ of bidegree $(4,4)$ singular at them would meet the diagonal with
+multiplicity at least $12>8$, so it would contain it.  For the second configuration, the program
+\texttt{code/rev10/check\_pairing44.py} (exact arithmetic over $\Q(\mathrm i)$) finds that the forms of
+bidegree $(4,4)$ singular at the eight marked points form a space of dimension one, spanned by $Q^2$,
+where $Q$ spans the forms of bidegree $(2,2)$ through the eight points; so no reduced curve qualifies.
+\end{proof}
+
+For seven anchors in pairing position the existence of a curve of type~II requires the forms of
+bidegree $(4,4)$ singular at the eight marked points to contain more than the square of the
+$(2,2)$-form through them.  Among $295$ random configurations with Gaussian rational coordinates in
+pairing position with respect to $x\mapsto c/x$ (heights of numerators at most $9$), the program
+\texttt{code/rev10/pairing\_search.py} found this space to be one-dimensional every time; this is
+evidence of nothing beyond these samples.
+
+\begin{remark}\label{rem:sevenfrontier}
+What remains of the seven-anchor question arithmetically.  By Theorem~\ref{thm:irrational} only
+configurations with all squared mutual distances rational matter.  Then $Q_A$ is defined over $\Q$:
+for $\sigma\in\mathrm{Aut}(\C)$ the configurations $A$ and $A^\sigma$ have the same squared-distance
+matrix; since the differences $P_k-P_1$ span $\C^2$ and the form $x^2+y^2$ is non-degenerate, the
+linear map $P_k-P_1\mapsto P_k^\sigma-P_1^\sigma$ is well defined and orthogonal, so $A^\sigma=gA$ for a
+complex Euclidean motion $g$, and $\Psi_{gA}\circ g=\Psi_A$ gives $Q_A^\sigma=Q_{A^\sigma}=Q_A$.  For
+such $A$ with $|A|=7$, \textup{[V-C]} implies (BL) (proof of Theorem~\ref{thm:BLdischarged}), and
+with Proposition~\ref{prop:gt}, Lemma~\ref{lem:closure}, Theorem~\ref{thm:seven},
+Corollary~\ref{cor:fourexclude}(a) and Proposition~\ref{prop:typeonenone}(a) this gives
+that all but finitely many points of $B(A)$ lie on the lines and circles of $\cG(A)$ or on curves
+of genus one of bidegree $(4,4)$ (type~II, pairing position) or of genus at most one and bidegree
+$(d,d)$, $d\ge5$.  A curve of genus zero defined over $\Q$ whose normalisation has a rational point
+has infinitely many rational points.  For a curve $Z$ of
+genus one on $X_A$ that is not defined over $\Q$ (as a subvariety of the $r$-space), $Z(\Q)\subseteq
+Z\cap Z^\sigma$ is finite.  For one defined over $\Q$, every rational point gives a point of $B(A)$
+(the map $\pi$ has real coefficients); for genus one there are infinitely many exactly when the
+normalisation of $Z$ has a rational point and its Jacobian has positive rank.  We know no rational configuration carrying a curve of
+type~II, so we could not compute any Mordell--Weil group.
+
+\emph{Open question.}  In Theorem~\ref{thm:irrational}(b) the number seven enters only through
+Theorem~\ref{thm:seven}.  The proof needs only that no curve of genus at most one in $X_{A'}$ lies
+over a real curve of degree at most two (line, circle or conic) that is not in $\cG(A')$.  On a non-circular real conic the double cover defined
+by one anchor is branched at the four points with $z=a_k$ or $w=\bar a_k$, unless the anchor is a
+focus (the isotropic lines through a focus are tangent to the conic).  This suggests that far fewer
+anchors suffice in the irrational case.  We have not carried out the genus count with its
+coincidences (foci, shared branch points), so we state no theorem.
+\end{remark}
+
+\subsection{Two sets}\label{ss:rev10twosets}
+
+\begin{corollary}\label{cor:twosetsirr}
+Let $A,B\subset\R^2$ be infinite with $|a-b|\in\Q$ for all $a\in A$, $b\in B$, and suppose that $A$
+is not contained in a line and contains two points at irrational squared distance.  Then there is a
+line or circle $\Gamma$ to which every finite subset of $A$ and of $B$ is adapted; in particular
+$\Gamma$ contains all but at most four points of $A$ and of $B$ \textup{(}three if $\Gamma$ is a
+circle\textup{)}.  This uses Faltings's theorem only.
+\end{corollary}
+
+\begin{proof}
+This is Corollary~\ref{cor:two-uncond} combined with Theorem~\ref{thm:irrational}(a).  Choose a finite
+$A_0\subseteq A$, not on a line, containing the two points.  Then $B\subseteq
+B(A_0)$, which lies on a real algebraic curve of degree at most two by
+Theorem~\ref{thm:irrational}(a), so infinitely many points of $B$ lie on the zero set of a non-zero
+polynomial, and Corollary~\ref{cor:two-uncond} applies.
+\end{proof}
+
+\subsection{Verification, review and novelty of revision 10}\label{ss:rev10review}
+
+\emph{Computations.}  The exact programs of Propositions~\ref{prop:typetwoempty}
+and~\ref{prop:rationalpairing} use the Python standard library only.
+
+\emph{Lean.}  The module \lean{CrossDist.Rev10Identities} proves three elementary identities used
+here: $q_k-\Phi=Z\ell_k$, the affine-linearity of differences of squared distances, and the
+Riemann--Hurwitz count of Remark~\ref{rem:paritysharp}.  It imports Mathlib only, and the whole
+package passes \lean{lean/verify.sh} (log \lean{lean/logs/verify\_rev10\_2026-12-12.log}).  No
+theorem of this section is formalised.  The upstream library~\cite{OAIrepo} was not built; its
+statements were read, not checked.
+
+\paragraph{Novelty.}\label{ss:rev10novelty}  A literature check by an AI instance (12 December 2026)
+covered Hassett~\cite{Has}, Caporaso--Harris--Mazur~\cite{CHM}, Ascher--Braune--Turchet~\cite{ABT},
+Pasten~\cite{P17}, Solymosi--de~Zeeuw~\cite{SdZ}, Shaffaf~\cite{Sh}, Tao~\cite{Tao},
+Corvaja--Turchet--Zannier~\cite{CTZ}, Ih~\cite{Ih}, Elkies~\cite{Elk}
+and the December 2026 releases.  It found no uniform bound for $\#(B(A)\setminus\bigcup\cG(A))$
+across configurations (Ascher--Braune--Turchet bound rational distance sets in general position,
+from the same uniformity theorems; Theorem~\ref{thm:uniform} is the analogous routine argument), no
+linear height bound of the kind of Theorem~\ref{thm:linecircle} (which is a direct consequence of
+[abc-C]), and no derivation of consequences for rational distances from~\cite{OAIabc,OAIV}.  We found
+no statement of Theorem~\ref{thm:irrational} or Proposition~\ref{prop:typetwoempty};
+Theorem~\ref{thm:irrational}(a) and Proposition~\ref{prop:typetwoempty} are elementary.  Routine consequences: Theorems~\ref{thm:BLdischarged}, \ref{thm:uniform},
+\ref{thm:enum}, \ref{thm:linecircle}.  Potentially new: the parity form
+(Proposition~\ref{prop:parity}) as a tool, Theorem~\ref{thm:irrational}(b) for seven anchors (which
+inherits the review status of Theorem~\ref{thm:seven}), and the arithmetic emptiness of the
+sharpness example.
+
+\section*{Use of AI}
 This note, the programs and the Lean files were written by Claude (Anthropic), running as an
 autonomous agent, on 8~December 2026.  The task was set by the operator of this archive, who
 passed on the results of an earlier AI session: the idea of a two-set version of the
@@ -5588,6 +6374,11 @@ type~II is invariant under $\iota$, was observed by the AI instance that checked
 (Section~\ref{ss:rev9}); the main agent checked its argument and wrote out the proof.  One further instance of Claude Opus~5.5 with a separate context reviewed the
 draft of revision~9; its findings, described in Section~\ref{ss:rev9}, were all taken into
 account, and the changes made after its review were checked by the main agent only.
+Revision~10 (12 December 2026) was written by Claude Opus~5.5 in a new session that continued
+from revision~9.  The operator set the task described in Section~\ref{ss:rev10}.  The main agent
+read the two OpenAI manuscripts and the relevant Lean files, wrote Section~\ref{sec:rev10} and the
+programs of \lean{code/rev10/}, and had a further AI instance search the literature.  The reviews
+are described in Section~\ref{ss:rev10}.
 No human has verified the proofs.
 The operator did not contribute mathematical content beyond the task descriptions and is not
 responsible for errors.
@@ -5737,6 +6528,37 @@ sets assuming the Bombieri--Lang conjecture}, Discrete Comput. Geom. \textbf{60}
 
 \bibitem{SdZ} J.~Solymosi and F.~de~Zeeuw, \emph{On a question of Erdős and Ulam}, Discrete
 Comput. Geom. \textbf{43} (2010), 393--401; arXiv:0806.3095.
+
+\bibitem{CHM} L.~Caporaso, J.~Harris and B.~Mazur, \emph{Uniformity of rational points},
+J. Amer. Math. Soc. \textbf{10} (1997), 1--35.  Theorem~1.1 checked by an AI instance.
+
+\bibitem{Elk} N.~D.~Elkies, \emph{ABC implies Mordell}, Int. Math. Res. Not. \textbf{1991},
+no.~7, 99--109.  Not consulted.
+
+\bibitem{GLS} G.-M.~Greuel, S.~Laplagne and F.~Seelisch, \emph{Normalization of rings}, J.
+Symbolic Comput. \textbf{45} (2010), 887--901.  Cited as a general reference for the algorithm;
+not consulted.
+
+\bibitem{Has} B.~Hassett, \emph{Correlation for surfaces of general type}, Duke Math. J.
+\textbf{85} (1996), 95--107; arXiv:alg-geom/9507015.  The arXiv version was consulted.
+
+\bibitem{Hess} F.~Hess, \emph{Computing Riemann--Roch spaces in algebraic function fields and
+related topics}, J. Symbolic Comput. \textbf{33} (2002), 425--445.  Cited as a general reference
+for the algorithms; not consulted.
+
+\bibitem{Ih} S.~Ih, \emph{Height uniformity for algebraic points on curves}, Compositio Math.
+\textbf{134} (2002), 35--57.  Not consulted beyond a summary.
+
+\bibitem{OAIabc} OpenAI, \emph{The abc conjecture}, preprint, 11 December 2026, in~\cite{OAIrepo},
+directory \lean{preprints/}\allowbreak\lean{The-abc-conjecture-December-11-2026}.  Machine-generated; not refereed.
+
+\bibitem{OAIV} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, preprint, 11 December
+2026, in~\cite{OAIrepo}, directory \lean{preprints/}\allowbreak\lean{Vojtas-conjecture-and-strong-}\allowbreak\lean{Bombieri-Lang-December-11-2026}.
+Machine-generated; not refereed.
+
+\bibitem{OAIrepo} OpenAI, \lean{openai/math}, GitHub repository,
+\url{https://github.com/openai/math}, consulted at commit
+\hash{0a7d702ba75db81ba09d}{e7600adeefcd637588c1} (12 December 2026).  The Lean library was not built.
 
 \bibitem{Tao} T.~Tao, \emph{The Erdős--Ulam problem, varieties of general type, and the
 Bombieri--Lang conjecture}, blog post, 20~December 2014,

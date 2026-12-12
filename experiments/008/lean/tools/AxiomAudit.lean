@@ -28,7 +28,7 @@ open Lean Elab Command
 
 namespace CrossDistAudit
 
-def uncondMods : List Name := [`CrossDist.Basic, `CrossDist.Multiquadratic, `CrossDist.SqDistIndep, `CrossDist.DistanceIdeal, `CrossDist.Moebius, `CrossDist.RealCircles, `CrossDist.MoebiusCount, `CrossDist.AdaptedCount, `CrossDist.AdaptedWitness, `CrossDist.Links, `CrossDist.Counting, `CrossDist.CurveCombinatorics, `CrossDist.SevenAnchors, `CrossDist.CubicLemma, `CrossDist.FourFour, `CrossDist.CircleExample, `CrossDist.CollinearExample, `CrossDist.Roadmap]
+def uncondMods : List Name := [`CrossDist.Basic, `CrossDist.Multiquadratic, `CrossDist.SqDistIndep, `CrossDist.DistanceIdeal, `CrossDist.Moebius, `CrossDist.RealCircles, `CrossDist.MoebiusCount, `CrossDist.AdaptedCount, `CrossDist.AdaptedWitness, `CrossDist.Links, `CrossDist.Counting, `CrossDist.CurveCombinatorics, `CrossDist.SevenAnchors, `CrossDist.CubicLemma, `CrossDist.FourFour, `CrossDist.CircleExample, `CrossDist.CollinearExample, `CrossDist.Roadmap, `CrossDist.Rev10Identities]
 
 def condMods : List Name := [`CrossDist.Instantiate, `CrossDist.DistanceVariety, `CrossDist.Reduction, `CrossDist.Effective, `CrossDist.SpecialSet]
 

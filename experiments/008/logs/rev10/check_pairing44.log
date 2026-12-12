@@ -1,0 +1,4 @@
+Ex4.28 (symmetric) : dim of (4,4)-forms singular at the 8 points = 4 ; dim of (2,2)-forms through them = 2
+Ex4.28 (second) : dim of (4,4)-forms singular at the 8 points = 1 ; dim of (2,2)-forms through them = 1
+   the unique form is a scalar multiple of Q^2: True
+OK: pairing checks match

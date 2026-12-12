@@ -294,15 +294,19 @@
 </li>
 <li><strong>Verification.</strong> AI, exact computation, Lean. <strong>Open objections.</strong> The unresolved relation to Maehara's paper.
 </li></ul>
+<h3>Section 11 (revision 10): arithmetic upgrade</h3>
+<ul>
+<li><strong>Claim.</strong> Table 4 and Proposition 11.1 to Corollary 11.14 (see the experiment page). <strong>Hypotheses.</strong> Theorem C of the <em>abc</em> manuscript and its Lemma 17.1 (Proposition 11.1, Theorem 11.3); Theorem C of the Vojta manuscript (Theorems 11.5, 11.6, with Hassett and CHM); Theorem A of the Vojta manuscript for termination (Theorem 11.7); Faltings's theorem and Theorem 4.11 only (Theorem 11.10, Proposition 11.11, Corollary 11.14). The manuscripts of 11 December 2026 are machine-generated and unrefereed. <strong>Strength.</strong> The height bounds are linear but their constants are not effective; the uniform bound is not explicit and holds for a fixed real number field; the algorithm has no running-time bound. No explicit numerical bound is obtained without the announced statements. <strong>Novelty.</strong> Mostly routine consequences of the cited theorems; Theorem 11.10(b), the parity form and the emptiness of B(A) for Example 4.42 were not found in the literature searched (<a href="novelty.html">novelty.html</a>, Section 13). <strong>Verification.</strong> Exact Python computations; four AI reviewers in two rounds (<a href="audit.html">audit.html</a>, Section 17); only three elementary identities are formalised (module <code>Rev10Identities</code>); not reviewed by a human.</li>
+</ul>
 <h2>3. Formal verification: what the evidence is</h2>
 <ul>
-<li>The package builds from pinned dependencies. The log of a run in a fresh directory is published. Mathlib and the other libraries were not recompiled; all 65384 constants on which the package depends were replayed by the kernel from an empty environment.
+<li>The package builds from pinned dependencies. The log of a run in a fresh directory is published. Mathlib and the other libraries were not recompiled; all 65395 constants on which the package depends (revision 10) were replayed by the kernel from an empty environment.
 </li>
 <li>No independent checker was run. None was installed.
 </li>
 <li>The verification script of revisions 1 and 2 could report success after a failed step. This did not happen in the published runs, as their logs show, but it means that the script proved less than it appeared to. It was rewritten.
 </li>
-<li>The final run, on 9 December 2026 (revision 4), covers 23 modules, 709 constants and a dependency cone of 65384 constants. The final package was not reviewed by a separate instance as a whole: the instance started for it in the third round stopped with an error before reporting. In the continuation, one instance compared the Lean statements of the two new modules with the text (<code>audit.html</code>, Section 10.7); in revision 4 the reviewer of Subsection 4.2 also compared the module <code>FourFour</code> with the text (<code>audit.html</code>, Section 11.3).
+<li>The final run, on 9 December 2026 (revision 4), covers 23 modules, 709 constants and a dependency cone of 65384 constants. The run of revision 10 (12 December 2026, with the module <code>Rev10Identities</code>) covers 24 modules, 720 constants and a cone of 65395 constants; all steps passed. The final package was not reviewed by a separate instance as a whole: the instance started for it in the third round stopped with an error before reporting. In the continuation, one instance compared the Lean statements of the two new modules with the text (<code>audit.html</code>, Section 10.7); in revision 4 the reviewer of Subsection 4.2 also compared the module <code>FourFour</code> with the text (<code>audit.html</code>, Section 11.3).
 </li></ul>
 <h2>4. What would change this assessment</h2>
 <ul>

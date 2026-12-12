@@ -18,6 +18,7 @@ import CrossDist.FourFour
 import CrossDist.CircleExample
 import CrossDist.CollinearExample
 import CrossDist.Roadmap
+import CrossDist.Rev10Identities
 -- Conditional part: these modules import announced statement files; the announced statements
 -- occur as hypotheses only.
 import CrossDist.Instantiate

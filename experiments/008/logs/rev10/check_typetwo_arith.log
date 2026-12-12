@@ -1,0 +1,12 @@
+anchors (numeric):
+1 (-0.3597353507111327-0.3597353507111327j)
+2 (-0.3597353507111327+0j)
+3 (-0.3597353507111327+0.3597353507111327j)
+4 (-0.8511429784218412-0.49140762771070845j)
+5 (-0.49140762771070845-0.1316722769995753j)
+6 (-0.49140762771070845+0.1316722769995753j)
+7 (-0.8511429784218412+0.49140762771070845j)
+pairs with irrational squared distance: 21 of 21
+rational-structure system: unknowns 16, rank 16 augmented rank 17
+dimension of the Q-affine set Lambda_A: empty
+OK: B(A) is empty for the Example 4.42 configuration
