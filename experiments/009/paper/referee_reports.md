@@ -17,7 +17,7 @@ They were written on 12 December 2026 by three separate AI instances (Claude Opu
 4. **Round 2.** Each referee checked the responses to their own report and the corresponding changes, and reviewed the new material in their area.
 5. **Second revision and response.** The manuscript was revised again; the response to round 2 is below.
 6. **Round 3 (focused).** Referee A checked the rewritten Remark 7.5, Remark 8.1 and the attributions to Evertse–Győry and Győry–Hajdu–Tijdeman against local copies of the source texts, and the other changes made for their report. Referees B and C were not asked for a third round; the author instance checked the changes for their points (runs and negative tests, listed in the response to round 2).
-7. **Final changes.** The changes made after round 3 are listed at the end.
+7. **Final changes.** The changes made after round 3 are listed at the end. They include the comparison with Brešar (2004), which no simulated referee reviewed.
 
 **Editing.** Local file paths in the reports were replaced by neutral descriptions. Otherwise the reports are reproduced as written. Section, theorem and page numbers inside each report refer to the version that referee read; the numbering changed between the rounds, for example Lemma 5.3 became Lemma 5.4. The notation also changed in the revisions:
 - the half-cubes C_d became D_d;
@@ -2494,3 +2494,23 @@ The round-3 review copy predates a correction already made in the draft: the deg
 #### Layout
 
 The longer Remark 7.5 moved a page break, which left page 23 underfull. Table 1 was moved in the source to the start of Section 10. It is now set at the top of the page on which Section 10 begins. The build again has no warnings, no overfull or underfull boxes, and 28 pages.
+
+#### After round 3: Brešar 2004
+
+The paper of Brešar on S-prime graphs of connectivity 2 (Discrete Math. 282 (2004) 43–52) was novelty risk 1 of the submission assessment, because it could not be consulted before. It was read in full after round 3, in the publisher's open-archive version; the text is not published here. No simulated referee has reviewed the resulting changes.
+
+**What the paper contains.**
+- Definition 1: (weakly) u,v-critical graphs, defined through the path colourings of Klavžar, Lipovec and Petkovšek; the basic versions are defined after Proposition 2.3.
+- Propositions 2.3 and 2.4: identifying graphs of these classes at two vertices. Two basic weakly u,v-critical graphs give a basic u,v-critical graph, and three give a basic S-prime graph. For the first of these the proof is indicated as similar to that of Proposition 2.3.
+- Theorem 3.1: a characterization of the basic S-prime graphs of connectivity 2 with a cutset of two nonadjacent vertices.
+- Theorem 4.1: a pendant edge turns a basic u,v-critical graph into a basic weakly critical one, and conversely.
+- §4: basic S-prime graphs of arbitrarily large diameter. §5: simple S-prime graphs and extensions (Theorem 5.2).
+- The graphs G_k, route cycles and edge counts do not occur.
+
+**Consequence.** Induction over the arms gives that D_d is basic s,t-critical for d ≥ 2, starting from C_4 = two paths of length 2. Then G_k, for k ≥ 4, is the identification at o and ℓ of three basic weakly o,ℓ-critical graphs: the two halves of arm A, and arm B with the closing edge. So G_k is basic S-prime by Brešar's Proposition 2.4. Theorem 4.2 and the basic S-primeness in Proposition 4.7 are therefore not new for k ≥ 4. Every basic S-prime graph built from paths of length 2 with these operations has 3(n−1)/2 edges.
+
+**Changes.**
+- New Remark 4.8 gives this derivation with precise citations. It says that the proof of Proposition 2.4(ii) is only indicated in Brešar's paper, that our proofs are independent of his results, that Theorem 4.2 is formalized, and that Proposition 4.7 also bounds the edges of proper subgraphs.
+- §1.5 (contribution (2) and the paragraph on known ingredients) and §11.3 now state this. §11.3 summarizes Brešar's results and no longer says that the paper could not be consulted.
+- `novelty_assessment.md`: claims 2 and 3 are now *Standard*; the Brešar row and §5 item 3 are updated. `submission_assessment.md`: risk 1 is settled against the graph-theoretic part, and the readiness row is done. `proof_audit.md`: Remark 4.8 is audited, with the edge count (finding 19).
+- The manuscript has 29 pages. To avoid an underfull page, pages may now end at different heights (`\raggedbottom`). The build has no warnings and no overfull or underfull boxes.

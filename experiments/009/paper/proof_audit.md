@@ -1,6 +1,6 @@
 # Proof audit for the paper on experiment 009
 
-Internal audit, written 2026-12-12 while preparing `main.tex`. Revised after three rounds of simulated internal referee reports (`referee_reports.md`); the third round was a focused check by referee A.
+Internal audit, written 2026-12-12 while preparing `main.tex`. Revised after three rounds of simulated internal referee reports (`referee_reports.md`); the third round was a focused check by referee A. Remark 4.8, added after the third round, is audited below.
 
 The audit covers the state of `andebians/math-experiments` at commit `dc7cc26`, directory `experiments/009/checkpoint-2026-12-11/`. All statements below were re-derived by hand for the manuscript. They were also checked against the Lean development, and partly by the independent scripts in `checks/`. Section, theorem and lemma numbers refer to the compiled manuscript `main.pdf`.
 
@@ -181,6 +181,7 @@ All of these were re-derived by hand line by line. None is formalized, and the m
 | Cor 4.5 | G_k has no matching cut | Thm 4.2 and Lemma 4.4; computer check for k ≤ 6 |
 | Remark 4.6 | sparsity (the Farley–Proskurowski bound), bowtie, A_n, A_4 ≅ G_5 | see below |
 | Prop 4.7 | every proper subgraph H with an edge has \|E(H)\| ≤ 3\|V(H)\|/2 − 2 < 3(\|V(H)\|−1)/2; G_k is basic S-prime | see below; computer check for k ≤ 7 |
+| Remark 4.8 | for k ≥ 4, G_k is basic S-prime by Brešar 2004, Thm 4.1 and Prop 2.4 | see below |
 | Remark 5.3 | a bound α for length k gives 2α for all lengths 2 ≤ j ≤ k, without a graph | see below |
 | Prop 7.4 | (a) rook-rigid G with cycles of length ≤ c gives the bound α^{M−1}; (b) non-rook-rigid G has realizations of unbounded height | see below |
 | Remark 7.5 | qualitative equivalence (finitely many U_S-realizations for every S ⇔ rook-rigid); follows from EG 1988, Thm 2′; one direction implicit in the proof of GHT 2016, Thm 5.1 | see below; attribution, not a claim of novelty |
@@ -216,6 +217,12 @@ All of these were re-derived by hand line by line. None is formalized, and the m
 - The identities for φ are now stated for H = H_1 ∪ H_2 with no common edge and exactly one, two or no common vertices, which is how they are used.
 - Then the Farley–Proskurowski bound gives a matching cut, and Lemma 4.4 shows that H is not rook-rigid. Edgeless graphs with ≥ 2 vertices have the empty matching cut.
 - `graph_checks.proper_subgraph_bound` confirms max φ = −1 over all proper subgraphs with an edge, for 3 ≤ k ≤ 7. For k = 5, 6 a brute force over all edge subsets agrees.
+
+**Remark 4.8** (added after round 3; derivation from Brešar 2004, checked against the full text).
+- Used from Brešar 2004: P_3 with end vertices u, v is basic weakly u,v-critical (Fig. 1, and §5 lists it among the simple ones); Thm 4.1 (a pendant vertex w at v turns a basic u,v-critical graph into a basic weakly u,w-critical one, and conversely); Prop 2.4(ii) (two basic weakly u,v-critical graphs identified at u, v give a basic u,v-critical graph) and Prop 2.4(iii) (three give a basic S-prime graph). Both notions are symmetric in u and v. Prop 2.4(i) restates Prop 2.3, which is proved; for (ii) the proof is indicated as similar, and (iii) is derived from (i) and (ii).
+- Arms: for d ≥ 2, D_d is the identification at s, t of L_0 + t′t and L_1 + ss′. These share exactly s and t, and their edge sets partition E(D_d), because the switch edges ss′ and t′t are the only edges between the layers. L_0 ≅ D_{d−1} has bottom s and top t′, and L_1 has bottom s′ and top t. For d = 2 both pieces are paths of length 2. For d ≥ 3, by induction and Thm 4.1, both pieces are basic weakly s,t-critical. So D_d is basic s,t-critical by Prop 2.4(ii).
+- G_k, k ≥ 4 (a ≥ 2): the identification at o, ℓ of the two pieces of arm A and of B + rℓ. The three pieces pairwise share exactly o and ℓ, and their edge sets partition E(G_k). B + rℓ is basic weakly o,ℓ-critical by Thm 4.1 if b ≥ 2, and is the path o, r, ℓ if b = 1. Prop 2.4(iii) gives basic S-prime.
+- Edge count: by induction, the operations give weakly critical graphs with (3n − 5)/2 edges, critical graphs with (3n − 4)/2 edges, and S-prime graphs with (3n − 3)/2 edges. Check: P_3 has (9 − 5)/2 = 2 edges; a pendant edge maps (3n − 4)/2 to (3(n + 1) − 5)/2; two weakly pieces give (3(n + 2) − 10)/2 = (3n − 4)/2; three give (3(n + 4) − 15)/2 = (3n − 3)/2.
 
 **Remark 5.3.**
 - Take a term of minimal valuation of a nondegenerate sum of length j and split it to length k. By Lemma 5.2(a) the result is nondegenerate.
@@ -340,6 +347,10 @@ Found in the third round (a focused check by simulated referee A against local c
 
 The referee also checked the citation of Ruzsa's Thm 3.1 for the graph on ℚ, which they could not verify without the text. The local text of Ruzsa (2011), §3, states it for the graph on ℚ, so the citation stands.
 
+Found after round 3:
+
+19. **Brešar 2004** (literature; novelty risk 1 of `submission_assessment.md`). Read in full on 2026-12-12. Its results give Thm 4.2 (for k ≥ 4) and the basic S-primeness in Prop 4.7; see Remark 4.8 above. The manuscript now says so in §1.5, Remark 4.8 and §11.3.
+
 ## 11. Verdict
 
 All mathematical claims that the manuscript states as theorems, propositions, lemmas or corollaries were re-derived independently. They are correct, with the constants stated.
@@ -351,7 +362,7 @@ The Lean development covers:
 
 Not covered by Lean, with a hand proof or citation and, where applicable, a computer check:
 - Proposition 3.7(ii)–(iv);
-- Lemma 4.4, Corollary 4.5, Proposition 4.7;
+- Lemma 4.4, Corollary 4.5, Proposition 4.7, Remark 4.8 (a derivation from Brešar 2004);
 - Remark 5.3, Proposition 7.4, Remark 7.5;
 - the examples, including the k = 4 search of Remark 8.1 (a script, not a proof);
 - the sharper constants;

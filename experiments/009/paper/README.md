@@ -8,7 +8,7 @@
 
 **Result in one paragraph.**
 - **Construction.** For every k ≥ 3 the manuscript constructs a graph G_k that depends only on k. It has N = 2^⌊k/2⌋ + 2^⌊(k−1)/2⌋ − 1 vertices and 3(N − 1)/2 edges, which is the minimum for an S-prime graph on N vertices.
-- **Rook-rigidity.** G_k is rook-rigid: every injective placement of its vertices in a grid in which adjacent vertices share a row or a column is collinear. In graph-theoretic terms, G_k is S-prime, and even basic S-prime.
+- **Rook-rigidity.** G_k is rook-rigid: every injective placement of its vertices in a grid in which adjacent vertices share a row or a column is collinear. In graph-theoretic terms, G_k is S-prime, and even basic S-prime. For k ≥ 4 both properties also follow from results of Brešar (2004) on S-prime graphs of connectivity 2; the manuscript proves them directly and explains the derivation from Brešar's results (Remark 4.8).
 - **Transfer.** Let U ⊆ ℚ^× satisfy −U = U and 2U = U, for example the S-units with 2 ∈ S. Then height bounds for injective U-realizations of G_k and height bounds for nondegenerate zero sums of length k in U determine each other, with explicit constants:
   - a bound β for G_k gives (4^{j+1}β)^j for every length 2 ≤ j ≤ k;
   - a bound α for length k gives (4α)^M for G_k.
@@ -20,7 +20,7 @@
 
 | File | Content |
 |---|---|
-| [main.pdf](main.pdf) | the compiled manuscript, 28 pages |
+| [main.pdf](main.pdf) | the compiled manuscript, 29 pages |
 | [main.tex](main.tex), [references.bib](references.bib), [figures/](figures/) | LaTeX source (amsart, TikZ) |
 | [proof_audit.md](proof_audit.md) | audit of every proof: dependency map, results added in the revision, counterexample attempts |
 | [lean_correspondence.md](lean_correspondence.md) | formal statements against the manuscript: axioms, negative tests, vacuity, what is not formalized |
@@ -47,7 +47,7 @@ The main theorems use only the axioms `propext`, `Classical.choice` and `Quot.so
 
 Not formalized:
 - Proposition 3.7(ii)–(iv): triangles and bipartiteness, the series-parallel structure, 2-connectedness, cycle lengths;
-- Lemma 4.4, Corollary 4.5 and Proposition 4.7 (matching cuts; G_k is basic S-prime);
+- Lemma 4.4, Corollary 4.5 and Proposition 4.7 (matching cuts; G_k is basic S-prime), and Remark 4.8 (the derivation from Brešar 2004);
 - Remark 5.3, Proposition 7.4 and Remark 7.5;
 - the examples of Section 9, the sharper constants of Remarks 6.2 and 7.2, and Remark 8.1 (its k = 4 statement rests on the search script `checks/k4_search.py`);
 - the finiteness theorems for S-unit equations.

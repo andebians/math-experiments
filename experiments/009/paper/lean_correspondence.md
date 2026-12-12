@@ -200,7 +200,7 @@ This list matches §10.4 of the manuscript.
 - Lemma 2.1(i),(ii) for rationals (there are integer analogues).
 - From Section 2: that the admissible sets are the unions of cosets of ⟨−1, 2⟩, that U_S is admissible only if 2 ∈ S, that δ(f) determines f up to a constant, and that normalizations agree up to an affine map.
 - In Lemma 3.5(ii), that a route changes each coordinate once; Lemma 3.6(i) for general φ; the signs of the terms in Lemma 5.4.
-- Lemma 4.4, Corollary 4.5, Proposition 4.7, and Remarks 4.3 and 4.6.
+- Lemma 4.4, Corollary 4.5, Proposition 4.7, and Remarks 4.3, 4.6 and 4.8.
 - Remark 5.3, Proposition 7.4 and Remark 7.5.
 - Example 6.3 and the examples of Section 9: Propositions 9.1 and 9.2, and the parity discussion. The search for k = 4 in Remark 8.1 is a script (`checks/k4_search.py`), not a formal proof.
 - The sharper constants of Remarks 6.2 and 7.2, and Remark 8.1.

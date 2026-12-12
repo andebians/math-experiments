@@ -50,13 +50,14 @@ How the formal statements were compared with the manuscript:
 - Round 1: all three recommended major revision, for literature, accuracy, presentation and reproducibility. None found an error in a proof.
 - Round 2: all three recommended minor revision and found no mathematical error. One referee found an inaccurate attribution (the matching-cut bound) and suggested the derivation from Evertse–Győry that is now Remark 7.5. Another found that a computer check was narrower than described.
 - Round 3, a focused check by referee A of Remark 7.5, Remark 8.1 and the attributions against local copies of the sources: all revised mathematics correct; recommendation "accept after minor wording fixes". It found that Theorem C of Győry–Hajdu–Tijdeman was cited as if it were theirs, whereas they derive it from a different 1988 paper of Evertse and Győry. This and the other wording points were fixed, and Remark 8.1 now has the sharper bound (2^{k−2})^{M−1}. Referees B and C did not take part in round 3, and the final changes were not reviewed again.
+- After round 3, Brešar 2004 was read and Remark 4.8 was added. This change was not reviewed by the simulated referees.
 
 ## 2. Originality
 
 See [novelty_assessment.md](novelty_assessment.md).
 
 **Strongest defensible claim.** One explicit graph G_k for each k ≥ 3, independent of S, has the following properties:
-- it is basic S-prime, with the minimal number of edges for an S-prime graph;
+- it is basic S-prime, with the minimal number of edges for an S-prime graph (both follow from known results: Brešar 2004, Farley–Proskurowski 1984);
 - it carries a two-way transfer of explicit height bounds and of complete lists between its realizations and the nondegenerate zero sums of length k, for every admissible U;
 - shorter lengths follow by dyadic splitting;
 - the transfer, the list conversion and the rook-rigidity are machine-checked.
@@ -64,14 +65,14 @@ See [novelty_assessment.md](novelty_assessment.md).
 We found no earlier statement of this.
 
 **Known, essentially known, or standard:**
-- the rook-rigidity of G_3, G_4 and G_5;
+- the rook-rigidity and basic S-primeness of G_k: established for G_3, G_4 and G_5, and for all k ≥ 4 a short consequence of Brešar 2004 (Remark 4.8);
 - the sparsity bound;
 - dyadic splitting;
 - the qualitative content for U_S;
 - the qualitative form of the direction from equations to the graph. It follows from Evertse–Győry 1988, Thm 2′, once the condition there is identified with rook-rigidity, which the manuscript does (Remark 7.5). One half is also implicit in the proof of Győry–Hajdu–Tijdeman 2016, Thm 5.1.
 
 **Main novelty risks:**
-1. Brešar's characterization of S-prime graphs of connectivity 2 (2000 and 2004) may give the rook-rigidity of all G_k, and Proposition 4.7, directly. We could not read the 2004 paper: Crossref and OpenAlex list it as freely readable in Elsevier's open archive, but the publisher's site refused access from our environment (HTTP 403). This is the most important open point before submission.
+1. Settled after round 3: Brešar 2004 was read in full. His results give the rook-rigidity and basic S-primeness of every G_k with k ≥ 4 by a short induction (Remark 4.8), so the graph-theoretic part of the paper is not new. The arithmetic transfer is not affected.
 2. The literature on decomposable form equations might contain, under other terminology, a graph formulation with injectivity in place of the extra subsum conditions.
 3. A referee may regard direction (b) as a routine consequence of known results, and direction (a) together with the explicit constants as too little for a research paper.
 
@@ -94,9 +95,9 @@ Modest. The paper gives no new finiteness, effectivity or counting result.
 
 | Step | Status |
 |---|---|
-| Internal consistency, compiled PDF, figures, bibliography | done: 28 pages, no LaTeX warnings, deterministic build; all 35 bibliography entries checked against Crossref and zbMATH |
+| Internal consistency, compiled PDF, figures, bibliography | done: 29 pages, no LaTeX warnings, deterministic build; all 35 bibliography entries checked against Crossref and zbMATH |
 | Simulated internal review (three referees, two rounds, and a third round on Remark 7.5 and the attributions) | done; see [referee_reports.md](referee_reports.md) |
-| Brešar 2004 read and compared (novelty risk 1) | **missing**; the paper appears to be freely readable on the publisher's site, which refused access from our environment |
+| Brešar 2004 read and compared (novelty risk 1) | done: read in full on 2026-12-12; the graph-theoretic properties of G_k follow from it (Remark 4.8) |
 | Review by a human expert in S-unit equations | **missing**; necessary before any submission |
 | Review by a graph theorist working on S-prime graphs | **missing**; necessary |
 | Authorship, affiliations, statement on AI assistance | **missing**. The author line is a placeholder. Journals and arXiv require named human authors who take responsibility, and many require disclosure of AI use. |
@@ -108,4 +109,4 @@ Modest. The paper gives no new finiteness, effectivity or counting result.
 2. **[Publicationes Mathematicae Debrecen](https://publi.math.unideb.hu/)**. It published Ruzsa's paper on the difference graph of S-units (2011) and Győry's papers that introduced such graphs (1980, 1982). It is the home journal of the Debrecen school working on unit equations.
 3. **[Journal of Number Theory](https://www.sciencedirect.com/journal/journal-of-number-theory)** (Elsevier). It published related work on vanishing sums of units (Bertók–Győry–Hajdu–Schinzel 2018). It is more competitive, and the paper's modest significance is a risk there.
 
-A purely graph-theoretic venue (e.g. *Discrete Mathematics*) would fit only if novelty risk 1 is resolved in the paper's favour. Even then, the arithmetic part would be out of scope.
+A purely graph-theoretic venue (e.g. *Discrete Mathematics*) does not fit: novelty risk 1 was settled against the graph-theoretic part (Remark 4.8), and the arithmetic part would be out of scope there.

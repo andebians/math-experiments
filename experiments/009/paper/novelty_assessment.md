@@ -1,6 +1,6 @@
 # Novelty assessment for the manuscript
 
-This is an internal assessment, written on 2026-12-12 while preparing `main.tex` and revised after three rounds of simulated internal referee reports (the third a focused check by referee A).
+This is an internal assessment, written on 2026-12-12 while preparing `main.tex` and revised after three rounds of simulated internal referee reports (the third a focused check by referee A). After the third round, Brešar 2004 was read in full (claims 2 and 3, §5 item 3).
 
 It re-examines the earlier novelty check of experiment 009 (`../checkpoint-2026-12-11/009_novelty.md` and `009_prior.md`) and classifies every claim of the manuscript.
 
@@ -20,8 +20,8 @@ Categories:
 | # | Claim (manuscript) | Category | Closest prior work and comment |
 |---|---|---|---|
 | 1 | G_3, G_4 and G_5 are S-prime, even basic S-prime | Established | G_3 = K_3. G_4 ≅ K_{2,3} ≅ A_3. G_5 ≅ A_4, where A_n is the family of Klavžar–Lipovec–Petkovšek (KLP 2002, Thm 6; basic S-prime). KLP §3: K_3 and K_{2,3} are the only basic S-prime graphs on at most six vertices (read in the full text). The isomorphism A_4 ≅ G_5 is given explicitly in Remark 4.6 and was checked edge by edge. |
-| 2 | G_k is rook-rigid (= S-prime) for every k ≥ 3 (Thm 4.2) | Potentially original, with a real risk of being derivable | For k ≥ 6, G_k is not of the form A_n (degree argument, Remark 4.6). For k ≥ 4, G_k has connectivity exactly 2, since {o, ℓ} separates it. Brešar (2000, announced; 2004, same title) characterized S-prime graphs of connectivity 2. We could not read the 2004 paper (see §3), so we cannot exclude that Thm 4.2 follows from it. Our proof is short, direct and formalized. |
-| 3 | G_k is basic S-prime: no proper subgraph on ≥ 3 vertices is S-prime (Prop 4.7) | Potentially original, same risk as claim 2 | The proof was suggested by simulated referee B and written out and checked by us. It uses the edge bound of Farley–Proskurowski together with Lemma 4.4. The 2004 Brešar paper may characterize basic S-prime graphs of connectivity 2 (simulated referee B's reading of its zbMATH entry), so this claim carries the same risk as claim 2. |
+| 2 | G_k is rook-rigid (= S-prime) for every k ≥ 3 (Thm 4.2) | Standard | For k ≥ 4 it follows from Brešar 2004 (Thm 4.1 and Prop 2.4) by a short induction over the arms, which the manuscript gives in Remark 4.8; G_k does not occur in Brešar's paper. G_3 = K_3. Our proof is direct and formalized. For k ≥ 6, G_k is not of the form A_n (degree argument, Remark 4.6). |
+| 3 | G_k is basic S-prime: no proper subgraph on ≥ 3 vertices is S-prime (Prop 4.7) | Standard | The derivation from Brešar 2004 in Remark 4.8 gives basic S-primeness directly. Our proof was suggested by simulated referee B and written out and checked by us. It uses the edge bound of Farley–Proskurowski together with Lemma 4.4, and it also shows \|E(H)\| ≤ 3\|V(H)\|/2 − 2 for every proper subgraph H with an edge, which Brešar does not discuss. |
 | 4 | A rook-rigid graph with ≥ 3 vertices has no matching cut (Lemma 4.4) | Established | Lamprey–Barnes, as reported in KLP 2002, Cor. 2 (stated there for connected graphs, derived from their Thm 1, which assumes at least three vertices). Our proof is self-contained and does not assume connectivity. K_2 shows that the hypothesis of at least three vertices is needed. |
 | 5 | M(k) = 3(N−1)/2 is the minimum number of edges for graphs without a matching cut, hence for S-prime graphs on ≥ 3 vertices; G_k attains it (Remark 4.6) | Established | The bound and its sharpness: Farley–Proskurowski (1984), zbMATH review checked; Bonsma's EuroComb 2005 note, read in full, says the same. Another proof, and the characterization of the extremal graphs conjectured by Farley–Proskurowski: Bonsma–Farley–Proskurowski (2012), abstract checked. The first draft attributed the proof of the bound to the 2012 paper; this was corrected during the final check. The extremal graphs need not be S-prime (bowtie; KLP §2). |
 | 6 | G_k is 2-connected and two-terminal series-parallel, has tree-width ≤ 2 and no K_4 minor; it is bipartite iff k is even; its cycles have length ≤ k (Prop 3.7) | Standard | Routine consequences of the recursive description. Duffin (1965) is cited for background. |
@@ -86,7 +86,7 @@ Levels of verification:
 | Klavžar–Lipovec–Petkovšek 2002 (Discrete Math. 244) | definition of S-prime; §2 (bowtie); Cor. 2 (matching cut, from Lamprey–Barnes); Cor. 5 (basic S-prime = minimal); §3 (only K_3, K_{2,3} on ≤ 6 vertices); Thm 6 (A_n) | full |
 | Lamprey–Barnes 1981 (Networks 11) | quasiprime graphs | meta; content via KLP |
 | Lamprey–Barnes 1995 (Congr. Numer. 109) | basic S-prime graphs | meta (zbMATH 0904.05075); content via KLP |
-| Brešar 2000 (ENDM 5), 2004 (Discrete Math. 282) | S-prime graphs of connectivity 2 | meta + zbMATH summary of the 2000 note; the 2004 content was **not read**. Crossref shows Elsevier's open-archive user license for the 2004 paper, and OpenAlex lists it as freely readable on the publisher's site; that site refused access from our environment (HTTP 403), and we did not try other routes. The zbMATH summary of the 2004 paper is not available. Simulated referee B saw a catalogue description mentioning characterizations of *basic* S-prime graphs; we have not verified it. |
+| Brešar 2000 (ENDM 5), 2004 (Discrete Math. 282) | S-prime graphs of connectivity 2. 2004: Def. 1 ((weakly) u,v-critical graphs); Props 2.3 and 2.4 (identifications at two vertices; for Prop 2.4(ii) the proof is indicated as similar to that of Prop 2.3); Fig. 1 (P_3 and C_4 with a pendant edge are basic weakly u,v-critical, C_4 is basic u,v-critical); Thm 3.1 (basic S-prime graphs of connectivity 2); Thm 4.1 (pendant edges); §4 (arbitrarily large diameter); Thm 5.2 (simple S-prime graphs and extensions). No edge counts. | 2004: **full** (read on 2026-12-12 in the publisher's open-archive version; not published here). 2000: zbMATH summary only. |
 | Klavžar–Peterin 2005 (J. Graph Theory 49) | characterization of subgraphs, induced subgraphs and isometric subgraphs of Hamming graphs | abs (the abstract as shown on bohrium.com, zendy.io and the author's preprint page at users.fmf.uni-lj.si) |
 | Hellmuth 2013 (Discrete Appl. Math. 161; arXiv 1205.0991) | recognizing S-prime graphs is coNP-complete | abs |
 | Hellmuth–Ostermeier–Stadler 2012 (Discrete Math. 312) | diagonalized products of S-prime graphs | meta; content **not read** |
@@ -135,11 +135,10 @@ No theorem number, page or quotation in the manuscript rests on memory alone; ea
    - The qualitative content of Thm 1.2(b) is now attributed (claims 12 and 14). Since the second revision it is derived explicitly from Evertse–Győry 1988, Thm 2′.
    - The matching-cut bound is credited to Farley–Proskurowski 1984 (round 2, simulated referee B).
 
-3. **Rook-rigidity of G_k from known characterizations.**
-   - Brešar's connectivity-2 characterization, and perhaps the path-colouring characterization of Klavžar–Lipovec–Petkovšek, may yield Thm 4.2 and Prop 4.7 with little work.
-   - The manuscript says once, in §11.3, that we could not consult Brešar 2004, and that the S-primeness and possibly the minimality of G_k might be derivable from that work.
-   - If it does give them, claims 2 and 3 become *Standard*, and the paper loses its graph-theoretic contribution. The arithmetic content is unaffected.
-   - Before submission, Brešar 2004 must be read. It appears to be freely readable in Elsevier's open archive (Crossref, OpenAlex), but the publisher's site refused access from our environment; we did not download it by other means.
+3. **Rook-rigidity of G_k from known characterizations (settled after round 3).**
+   - Brešar 2004 was read in full on 2026-12-12. By its Thm 4.1 and Prop 2.4, induction over the arms shows that G_k is basic S-prime for k ≥ 4. The manuscript gives this derivation in the new Remark 4.8 and says so in §1.5 and §11.3.
+   - So claims 2 and 3 are *Standard*. The graph-theoretic contribution of the paper reduces to direct proofs (formalized for Thm 4.2), the edge bound for proper subgraphs in Prop 4.7, and the choice of G_k for the arithmetic transfer. The arithmetic content is unaffected.
+   - G_k, its route cycles and edge counts do not occur in Brešar's paper. Every basic S-prime graph built from paths of length 2 by his operations has 3(n−1)/2 edges (our count, Remark 4.8), so edge-minimal basic S-prime graphs were implicitly available there.
 
 4. **Qualitative content.**
    - For U_S, everything is qualitatively implied by the known finiteness theorems.

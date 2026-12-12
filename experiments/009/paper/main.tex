@@ -32,6 +32,8 @@
 \newcommand{\vt}{\mathbf{x}}
 \crefname{figure}{Figure}{Figures}
 
+\raggedbottom
+
 \begin{document}
 
 \title[$S$-unit equations and one sparse graph]{Rational $S$-unit equations via realizations\\ of a single sparse graph}
@@ -358,7 +360,8 @@ equations. We see the contribution as follows.
 \item An explicit, quantitative form of the principle that rook-rigidity
   makes direction \ref{main:b} work (\cref{prop:rigidgeneral}), and short
   direct proofs that every $G_k$ is rook-rigid and basic S-prime
-  (\cref{thm:rigid,prop:basic}). Direction \ref{main:b} is the case $G=G_k$
+  (\cref{thm:rigid,prop:basic}); these two properties also follow from
+  results of Brešar \cite{Bresar2004} (\cref{rem:bresar}). Direction \ref{main:b} is the case $G=G_k$
   of this principle. Its qualitative form follows from the
   finiteness criterion of Evertse and Győry for decomposable form equations
   \cite[Thm.~2${}'$]{EvertseGyory1988}, and it is implicit in the proof of a
@@ -374,9 +377,9 @@ together by triangles are in \cite[\S5]{GHT2014}; they do not apply to $G_k$
 for $k\ge4$. The graphs $G_3$ and $G_4$ are the only basic S-prime graphs on
 at most six vertices \cite[\S3]{KLP2002}, and $G_5$ is isomorphic to a member
 of an infinite family of basic S-prime graphs with $\tfrac32(N-1)$ edges
-constructed in \cite{KLP2002} (\cref{rem:bfp}). Brešar \cite{Bresar2000,Bresar2004}
-studied S-prime graphs of connectivity~$2$, a class that contains $G_k$ for
-$k\ge4$ (\cref{sec:related}). Dyadic
+constructed in \cite{KLP2002} (\cref{rem:bfp}). That $G_k$ is basic S-prime for
+$k\ge4$ also follows from results of Brešar on S-prime graphs of
+connectivity~$2$ \cite{Bresar2004} (\cref{rem:bresar}). Dyadic
 identities like the one behind \cref{lem:split} occur in Ruzsa's work
 \cite{Ruzsa2011}. The classical reduction of unit equations to decomposable
 form equations \cite{EvertseGyory1988} already expresses a zero sum of length
@@ -993,6 +996,45 @@ shows that $G_k$ is basic S-prime.
 
 \Cref{prop:basic} is not formalized. It was checked by computer for $k\le7$
 (\cref{app:repro}).
+
+\begin{remark}[Brešar's constructions]\label{rem:bresar}
+For $k\ge4$, \cref{thm:rigid} (by \cref{rem:sprime}) and the basic
+S-primeness in \cref{prop:basic} also follow from results of Brešar
+\cite{Bresar2004}. He calls a graph with
+two distinguished vertices $u,v$ \emph{$u,v$-critical} or \emph{weakly
+$u,v$-critical} if it is S-composite and its path colourings in the sense of
+\cite{KLP2002} satisfy certain conditions at $u$ and $v$
+\cite[Def.~1]{Bresar2004}, and \emph{basic} if, in addition, it satisfies
+certain minimality conditions \cite[\S2]{Bresar2004}. A path $u,x,v$ of
+length $2$ is basic weakly $u,v$-critical \cite[Fig.~1]{Bresar2004}. Adding a
+new vertex $w$ and the edge $vw$ to a basic $u,v$-critical graph gives a
+basic weakly $u,w$-critical graph \cite[Thm.~4.1]{Bresar2004}. Identifying
+two basic weakly $u,v$-critical graphs at $u$ and at $v$ gives a basic
+$u,v$-critical graph, and identifying three gives a basic S-prime graph
+\cite[Prop.~2.4]{Bresar2004}; for the first of these two statements, a proof
+is indicated there as similar to that of \cite[Prop.~2.3]{Bresar2004}.
+
+Let $d\ge2$, $s=0^d$, $t=1^d$, $s'=(1,0^{d-1})$ and $t'=(0,1^{d-1})$. Then
+$D_d$ is obtained by identifying, at $s$ and $t$, the layer $L_0$ together
+with the edge $t't$ and the layer $L_1$ together with the edge $ss'$. The
+layers are copies of $D_{d-1}$. For $d=2$ the two pieces are paths of
+length~$2$, and for $d\ge3$ they are basic weakly $s,t$-critical by induction
+and \cite[Thm.~4.1]{Bresar2004}. Hence $D_d$ is basic $s,t$-critical for
+every $d\ge2$. For $k\ge4$
+we have $a\ge2$, and $G_k$ is obtained by identifying, at $o$ and $\ell$, the
+two pieces of arm $A$, with $s=o$ and $t=\ell$, and the arm $B$ together with
+the closing edge $\ell r$.
+All three are basic weakly $o,\ell$-critical, the last one by
+\cite[Thm.~4.1]{Bresar2004} if $b\ge2$ and as a path of length $2$ if $b=1$.
+Hence $G_k$ is basic S-prime. Counting vertices and edges along these
+operations shows that every basic S-prime graph obtained in this way from
+paths of length $2$ has $\tfrac32(n-1)$ edges, where $n$ is its number of
+vertices, so all of them attain the bound of \cref{rem:bfp}.
+
+Our proofs of \cref{thm:rigid,prop:basic} do not use these results. The proof
+of \cref{thm:rigid} is formalized, and \cref{prop:basic} also bounds the
+number of edges of every proper subgraph.
+\end{remark}
 
 %======================================================================
 \section{Dyadic splitting and placement}\label{sec:split}
@@ -1856,7 +1898,7 @@ rows are exercised in \texttt{Smoke.lean}.
   \cref{lem:potential}(i) for general $\varphi$; and the signs of the terms
   in \cref{lem:place} (see \cref{tab:lean});
 \item \cref{lem:matching}, \cref{cor:matching}, \cref{prop:basic} and
-  \cref{rem:sprime,rem:bfp};
+  \cref{rem:sprime,rem:bfp,rem:bresar};
 \item \cref{rem:shorter}, \cref{prop:rigidgeneral} and
   \cref{rem:qualitative};
 \item the example in \cref{sec:proofA}, \cref{prop:k4,prop:cycles} and the
@@ -1965,12 +2007,17 @@ graphs are given in \cite{HOS2012}, and deciding whether a graph is S-prime is
 coNP-complete in general \cite{Hellmuth2013}.
 
 Brešar \cite{Bresar2000} announced a characterization of the S-prime graphs
-of connectivity~$2$, and a paper with the same title appeared in 2004
-\cite{Bresar2004}. For $k\ge4$ the vertices $o$ and $\ell$ separate $G_k$, so
-$G_k$ has connectivity~$2$, and its S-primeness, and possibly its minimality,
-might also be derived from that work. We have not been able to consult
-\cite{Bresar2004}. Our proofs of \cref{thm:rigid,prop:basic} are direct, and
-the proof of \cref{thm:rigid} is formalized.
+of connectivity~$2$. In the paper \cite{Bresar2004} with the same title he
+characterizes the basic S-prime graphs of connectivity~$2$ that have a cutset
+of two nonadjacent vertices $u,v$, in terms of the parts of the graph at $u$
+and $v$ \cite[Thm.~3.1]{Bresar2004}. He constructs such graphs by
+identifications at two vertices and by pendant edges, among them basic
+S-prime graphs of arbitrarily large diameter \cite[\S4]{Bresar2004}, and
+shows that every basic S-prime graph arises from a so-called simple one by a
+sequence of extensions \cite[Thm.~5.2]{Bresar2004}. His constructions also
+show that $G_k$ is basic S-prime for $k\ge4$ (\cref{rem:bresar}). The graphs
+$G_k$ and their route cycles do not occur in \cite{Bresar2004}, and numbers
+of edges are not discussed there.
 
 \subsection{Effectivity}
 \Cref{thm:main} transfers explicit bounds but does not produce them. For
