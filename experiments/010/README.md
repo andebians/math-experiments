@@ -23,3 +23,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 ## First branching case
 
 [Two neighbours of one colour](branches.md) gives a structural reduction at exponent 42 under a bound of two neighbouring classes per colour, and a sufficient reconstruction test when the attachment data are unique. [Examples](branch-check.md) cover a group of order 84 and two abstract systems with a repeated attachment. Run **python3 branches.py** with [nine.py](nine.py) alongside the [checker](branches.py). A group counterexample remains open. The general arguments are unreviewed and not formalised.
+
+## Repeated attachments
+
+[Path reconstruction](path-recovery.md) removes the unique-key hypothesis for exponent 42 under the two-neighbour bound when there is no element of order 42. Six tests suffice. The same argument handles triangle components with distinct size signatures and identical repeats as specified in Section 6. Run **python3 paths.py** with [branches.py](branches.py) and [nine.py](nine.py) alongside the [checker](paths.py). The examples have orders 84 and 168. The proof depends on the earlier branching argument and remains unreviewed.
