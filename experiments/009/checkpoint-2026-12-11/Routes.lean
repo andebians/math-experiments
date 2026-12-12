@@ -8,9 +8,18 @@ def layer {x : Int} {xs : List Int} (f : Mask (x::xs) → Int) (b : Bool) : Mask
 def sw {x : Int} {xs : List Int} (f : Mask (x::xs) → Int) (i : Mask xs) :=
   f (true,i) - f (false,i)
 
+def ends {α : Type} (xs : List Int) (a b : α) : List α :=
+  if xs = [] then [a] else [a,b]
+
+theorem ends_mem {α : Type} {xs : List Int} {a b : α} (h : xs = [] → a = b) (v : α) :
+    v ∈ ends xs a b ↔ v = a ∨ v = b := by
+  by_cases e : xs = []
+  · simp [ends,e,h e]
+  simp [ends,e]
+
 def pool : (xs : List Int) → (Mask xs → Int) → List Int
   | [], _ => []
-  | _ :: xs, f => sw f (empty xs) :: sw f (top xs) ::
+  | _ :: xs, f => ends xs (sw f (empty xs)) (sw f (top xs)) ++
     (pool xs (layer f false) ++ pool xs (layer f true))
 
 def Route : (xs : List Int) → (Mask xs → Int) → List Int → Prop
@@ -19,23 +28,33 @@ def Route : (xs : List Int) → (Mask xs → Int) → List Int → Prop
     (∃ t, Route xs (layer f false) t ∧ l = sw f (top xs) :: t) ∨
     (∃ t, Route xs (layer f true) t ∧ l = sw f (empty xs) :: t)
 
-theorem pool_length (xs : List Int) (f : Mask xs → Int) :
-    (pool xs f).length + 2 = 2^(xs.length+1) := by
+theorem pool_length (xs : List Int) (f : Mask xs → Int) (ne : xs.length > 0) :
+    (pool xs f).length + 2 = 3 * 2^(xs.length-1) := by
   induction xs with
-  | nil => rfl
+  | nil => contradiction
   | cons x xs ih =>
-    simp only [pool,List.length_cons,List.length_append]
-    rw [Nat.pow_succ _ (xs.length+1)]
-    have h := ih (layer f false)
-    have g := ih (layer f true)
-    omega
+    cases xs with
+    | nil => rfl
+    | cons y ys =>
+      have h := ih (layer f false) (by simp)
+      have g := ih (layer f true) (by simp)
+      rw [pool,List.length_append,List.length_append]
+      rw [show (ends (y::ys) (sw f (empty (y::ys))) (sw f (top (y::ys)))).length = 2 by rfl]
+      simp only [List.length_cons,Nat.add_sub_cancel] at h g ⊢
+      rw [Nat.pow_succ]
+      omega
+
+theorem pool_parts {x : Int} {xs : List Int} (f : Mask (x::xs) → Int) (v : Int) :
+    v ∈ pool (x::xs) f ↔ v = sw f (empty xs) ∨ v = sw f (top xs) ∨
+    v ∈ pool xs (layer f false) ∨ v ∈ pool xs (layer f true) := by
+  rw [pool,List.mem_append,List.mem_append,ends_mem (by intro e; subst xs; rfl),or_assoc]
 
 theorem pool_iff (xs : List Int) (f : Mask xs → Int) (v : Int) :
     v ∈ pool xs f ↔ ∃ i j, CornerStep xs i j ∧ v = f j - f i := by
   induction xs with
   | nil => simp [pool,CornerStep]
   | cons x xs ih =>
-    simp only [pool,List.mem_cons,List.mem_append,ih]
+    simp only [pool_parts,ih]
     constructor
     · rintro (e|e|⟨i,j,h,e⟩|⟨i,j,h,e⟩)
       · exact ⟨(false,empty xs),(true,empty xs),Or.inl ⟨rfl,rfl,rfl,Or.inl rfl⟩,e⟩
@@ -71,7 +90,7 @@ theorem route_spec (xs : List Int) (f : Mask xs → Int) (l : List Int) (h : Rou
         change sw f (top xs) + _ = f (true,top xs) - f (false,empty xs)
         unfold sw layer; omega
       · intro v hv
-        simp only [pool,List.mem_cons,List.mem_append] at hv ⊢
+        simp only [pool_parts,List.mem_cons] at hv ⊢
         grind
     · obtain ⟨le,e,sub⟩ := ih _ _ h
       refine ⟨by simp [le],?_,?_⟩
@@ -79,7 +98,7 @@ theorem route_spec (xs : List Int) (f : Mask xs → Int) (l : List Int) (h : Rou
         change sw f (empty xs) + _ = f (true,top xs) - f (false,empty xs)
         unfold sw layer; omega
       · intro v hv
-        simp only [pool,List.mem_cons,List.mem_append] at hv ⊢
+        simp only [pool_parts,List.mem_cons] at hv ⊢
         grind
 
 theorem integrate (xs : List Int) (f : Mask xs → Int) (w : Int → Int) (z : Int)

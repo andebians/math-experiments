@@ -159,7 +159,7 @@ theorem monochrome (eb : EqBound U k N) (len : a.length + b.length + 1 = k)
       | false => simp [part,red,mark,hc] at d; omega
     exact fun x hx y hy => (onE x hx).trans (onE y hy).symm
 
-def edgeCount (k : Nat) : Nat := 2^(k/2+1) + 2^((k-1)/2+1) - 3
+def edgeCount (k : Nat) : Nat := 3*2^(k/2-1) + 3*2^((k-1)/2-1) - 3
 
 theorem equation_to_graph (hk : 3 ≤ k) (pos : N > 0)
     (eb : EqBound U k N) : GraphBound U k ((4*N)^edgeCount k) := by
@@ -168,8 +168,8 @@ theorem equation_to_graph (hk : 3 ≤ k) (pos : N > 0)
     obtain ⟨i,j,e,rfl⟩ := (all_iff f x).mp hx
     exact ok i j e
   have size : (allEdges f).length = edgeCount k := by
-    have l := pool_length a (f ∘ armA a b)
-    have r' := pool_length b (f ∘ armB a b)
+    have l := pool_length a (f ∘ armA a b) (by omega)
+    have r' := pool_length b (f ∘ armB a b) (by omega)
     rw [la] at l
     rw [lb] at r'
     simp only [allEdges,List.length_cons,List.length_append,edgeCount]
