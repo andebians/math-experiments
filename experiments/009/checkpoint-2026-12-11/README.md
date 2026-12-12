@@ -47,3 +47,5 @@ The first three checks cover explicit constructions and selected finite instance
 [Local grid projections](009_skeleton.md) prove k ≤ 2 log₂ n + t − 2 when a multigraph on t vertices is expanded by internally disjoint flat networks. The exponent is thus sharp for t = o(k), even with unrestricted minors and cycle image rank.
 
 [Orientation codes](009_orientations.md) sharpen the split-colouring bound for proportionality classes of bounded size. Run [check_orientations.py](check_orientations.py) with `python3 -B check_orientations.py` for exact integer inequalities and path tests.
+
+[Two fixed hitting sets](009_pinning.md) give the sharp asymptotic exponent when minimal nonzero cycle supports have subexponential intersection degree. The block version allows repeated pieces. Run [check_pinning.py](check_pinning.py) with `python3 -B check_pinning.py`.
