@@ -67,3 +67,5 @@ The first three checks cover explicit constructions and selected finite instance
 [Term checks](CheckTerms.lean), [graph decoding](Decode.lean), [row filters](Filters.lean) and [S-unit membership](Smooth.lean) prove exact list transfers for finite prime lists containing 2. [Smoke tests](Smoke.lean) include degenerate equations, invalid placements and edge counts. The earlier provisional enumeration counted both coincident switches in dimension one. The current order lists that edge once, and the corrected height bound uses the resulting M. Rebuild all modules from source.
 
 [Main.lean](Main.lean) proves `Bridge.all_lengths` for every length from 2 through k using one fixed sparse graph. The converse requires only length k. Run `sh verify_lean.sh` with Lean 4.24.0 for a clean build and the smoke tests. The [verification report](009_verified.md) explains the exact hypotheses, the improved bound and the remaining open problems.
+
+The [novelty audit](009_novelty.md) compares the fixed graph transfer with earlier finiteness theorems and cycle constructions. It includes two obstructions to simpler reductions and records the limits of the literature search.
