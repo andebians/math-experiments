@@ -41,3 +41,5 @@ The first three checks cover explicit constructions and selected finite instance
 [Exhaustive small cases](009_finite.md) extend the comparable-difference minimum through dimension eight. This establishes the 23- and 31-vertex minima at levels 8 and 9 for the specified arm and singleton rank-one classes. The note gives Python and C++ reproduction commands.
 
 [Series and parallel composition](009_series.md) gives a proposed exact order N(k) for every level k ≥ 3 in the entire class of graphs without a K₄ minor. The lower bound only uses a colouring with a nonzero cycle and support at least k on each nonzero cycle.
+
+[Two-terminal structure tests](009_series_tests.md) check the reduced form through nine vertices and give a criterion for iterated replacements of triangle edges through arbitrary depth, tested through eleven vertices. Run `python3 -B check_ab.py` and `python3 -B check_series.py`.
