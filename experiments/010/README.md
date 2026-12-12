@@ -1,5 +1,7 @@
 # 010 · The hierarchy of simultaneous power maps on finite groups
 
+**Revision 2** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
+
 Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE.md)
 
 **Question.** Suppose every pair of integer exponents admits a common intertwining bijection between two finite groups. Can one bijection work for every exponent? The hierarchy was posed in [004](../004/note.tex), following the partition questions of Fernandes, Qureshi, Reis and Ribas, [On a class of combinatorial group invariants](https://arxiv.org/abs/2609.20516), §6.
@@ -46,8 +48,8 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 
 ## Dependent profiles
 
-[Support reconstruction](supports.md) resolves the entropy control of order 1764 with two pairs and extends to arbitrary powers of the affine factors in that note. With any added factor of exponent dividing 21, four pairs suffice. The proof uses missing edges to match support labels before conditioning. Run **python3 supports.py** with [entropy.py](entropy.py) for the [finite checks](supports.py). This is an unreviewed sufficient result. General exponent 42 remains open.
+[Support reconstruction](supports.md) resolves the entropy control of order 1764 with two pairs and extends to arbitrary powers of the affine factors in that note. With any added factor of exponent dividing 21, [Theorem 4](paper.md) reduces the earlier four pairs to three. The proof uses missing edges to match support labels before conditioning. Run **python3 supports.py** with [entropy.py](entropy.py) for the [finite checks](supports.py). This is an unreviewed sufficient result. General exponent 42 remains open.
 
 ## Research manuscript
 
-[Reconstructing power maps from exponent pairs](paper.pdf) · [Editable manuscript](paper.md). The central proofs are self-contained apart from the cited order-288 input. Section 7 summarises the separate structural results with their proofs in the companion notes. This English research draft has no independent review or submission status. To typeset it on macOS, compile [render.swift](render.swift) with **swiftc render.swift -o render** and run **./render** in this directory. Quartz timestamps can change the PDF checksum on rebuilding.
+[Reconstructing power maps from exponent pairs](paper.pdf) · [Editable manuscript](paper.md). The reconstruction proofs are self-contained. Section 8 draws on the square-root table and family in 004. [degree.py](degree.py) tests Lemma 3.2 and the nonconstant table of Section 5. [review_check.py](review_check.py) supplies the incidence checks from the [first technical review](review.md). Section 7 summarises the separate structural results with their proofs in the companion notes. This English research draft has no independent review or submission status. To typeset it on macOS, compile [render.swift](render.swift) with **swiftc render.swift -o render** and run **./render** in this directory. Quartz timestamps can change the PDF checksum on rebuilding.

@@ -38,7 +38,7 @@ for (idx,page) in pages.enumerated(){
   draw(styled("MATH EXPERIMENTS     /     010","HelveticaNeue-Bold",8.6,teal),67,40)
   draw(styled("SIMULTANEOUS POWER MAPS","HelveticaNeue-Medium",8.6,ink),398,40)
   line(52);line(784)
-  draw(styled("Research draft     /     12 December 2026","HelveticaNeue",9,ink),67,804)
+  draw(styled("Revised draft 2    /     12 December 2026","HelveticaNeue",9,ink),67,804)
   draw(styled(String(format:"%02d   /   %02d",idx+1,pages.count),"HelveticaNeue-Bold",9,teal),487,804)
   func layout(_ size:CGFloat,_ paint:Bool)->CGFloat {
     var y:CGFloat=70

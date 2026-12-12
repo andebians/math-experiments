@@ -1,7 +1,7 @@
-"""Checks for supports.md. Python 3.10+, run with assertions enabled."""
+"""Revised Theorem 4 using two pairs, adding (28,9) only for the odd factor. Python 3.10+, run with assertions enabled."""
 from collections import Counter, defaultdict
 from random import Random
-from entropy import affine, cyclic_action, direct, mass, PROJ, CUT
+from entropy import affine, cyclic_action, direct, mass
 
 
 def check(m, n, extra):
@@ -11,17 +11,20 @@ def check(m, n, extra):
         factors.append(cyclic_action(3, 2))
     elements, mul = direct(*factors)
     zero = elements[0]
-    rows = [defaultdict(set) for _ in PROJ]
+    cuts = [(21, 2)] + ([(28, 9)] if extra else [])
+    rows = [defaultdict(set) for _ in cuts]
     weights = Counter()
     for g in elements:
         powers = [zero]
         for _ in range(42):
             powers.append(mul(powers[-1], g))
         assert powers[42] == zero
-        for k, (a, b) in enumerate(zip(PROJ, CUT)):
+        for k, (a, b) in enumerate(cuts):
             rows[k][powers[a]].add(powers[pow(b, 6, 42)])
         weights[powers[28], powers[36]] += 1
-    X, Y, Z = [list(table) for table in rows]
+    X = list(rows[0])
+    Y = list(dict.fromkeys(y for y, z in weights))
+    Z = list(dict.fromkeys(z for y, z in weights))
     assert len(X) == r**n
     P = {u: frozenset(x for x in X if u in rows[0][x]) for u in Y+Z}
     all_pairs, used = Counter(), Counter()
@@ -69,12 +72,21 @@ def check(m, n, extra):
             q[profile] += 1
             s[label] += 1
             joint[P[u], profile] += 1
-        actual = Counter(map(frozenset, rows[axis].values()))
-        assert sorted(actual.values()) == sorted(joint.values())
-        assert mass(actual)*mass(s) == mass(p)*mass(q)
+        if axis == 2:
+            # One X profile per support. A Z cut is never queried.
+            assert len(p) == len(s)
+            assert all(len({P[u] for u, lab in zip(U, labels) if lab == tag}) == 1
+                       for tag in s)
+        elif extra:
+            actual = Counter(map(frozenset, rows[1].values()))
+            assert sorted(actual.values()) == sorted(joint.values())
+            assert mass(actual)*mass(s) == mass(p)*mass(q)
+        else:
+            assert all((j in adj[i]) == labels_y[i].isdisjoint(labels_z[j])
+                       for i in range(len(Y)) for j in range(len(Z)))
         degrees = Counter(map(len, (P[u] for u in U)))
-        assert (mass(actual)*mass(degrees) == mass(p)*mass(q)) == (n == 1)
-    print(len(elements), 'probe components', n, 'eligible missing',
+        assert (mass(joint)*mass(degrees) == mass(p)*mass(q)) == (n == 1)
+    print(len(elements), cuts + [(28, 36)], 'probe components', n, 'eligible missing',
           sum(v-used[t] for t, v in all_pairs.items() if t[0]*t[1] == len(X)*t[2]))
 
 
