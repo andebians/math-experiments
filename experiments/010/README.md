@@ -15,3 +15,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 ## Exponent 42
 
 [Nine tests](nine.md) suffice to decide whether every exponent pair admits a common witness when the group exponent divides 42. A control on 117 states passes every pair and fails a triple outside the class of groups. The finite group question remains open. Run **python3 nine.py** with assertions enabled to check the [residue classification, order-42 groups and control](nine.py). The proof of the reduction is informal and has not been independently reviewed.
+
+## Group obstruction to the 117-state control
+
+[Cycles and paths](cycles.md) rules out both control graphs as components at exponent 42, even with arbitrary nonempty classes of twins. It proves reconstruction using three pairs of primary projections when each class has at most one neighbouring class of each other colour in both reduced graphs. A counterexample at exponent 42 must therefore branch in at least one graph. The proof uses a published classification and has no independent review or Lean verification. Run **python3 cycles.py** for the [finite checks](cycles.py), including the contrasting example at exponent 30.
