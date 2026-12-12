@@ -3,6 +3,7 @@
 **Status.**
 - Draft of 12 December 2026, based on the [checkpoint of 11 December 2026](../checkpoint-2026-12-11/) of experiment 009. It was revised after two rounds of simulated internal review and a focused third round on the attributions in Remark 7.5.
 - It has not been submitted anywhere and has not been peer-reviewed. The author line is a placeholder.
+- After the comparison with Brešar (2004), the draft is not recommended for submission as a standalone paper in this form. Its graph-theoretic part is known, the direction from equations to the graph is known qualitatively, and the new part is short and elementary. See the verdict in [submission_assessment.md](submission_assessment.md).
 - The research and this manuscript were produced with substantial AI assistance (Claude Opus 5.5 in Claude Code). Every proof was re-derived and the formal part rebuilt for this draft, but no human expert has checked the arguments.
 - The referee reports in this directory are simulated internal reports, written by separate AI instances. They are not external peer review.
 
@@ -26,7 +27,7 @@
 | [lean_correspondence.md](lean_correspondence.md) | formal statements against the manuscript: axioms, negative tests, vacuity, what is not formalized |
 | [novelty_assessment.md](novelty_assessment.md) | classification of every claim; the literature, with the level of verification and a bibliography check |
 | [referee_reports.md](referee_reports.md) | the simulated internal referee reports of all rounds, and the responses |
-| [submission_assessment.md](submission_assessment.md) | correctness, originality, significance, readiness, possible journals |
+| [submission_assessment.md](submission_assessment.md) | verdict after the Brešar comparison; correctness, originality, significance, readiness, possible journals |
 | [lean/Audit.lean](lean/Audit.lean), [lean/verify_audit.sh](lean/verify_audit.sh) | statement audit on top of the checkpoint development |
 | [lean/ArcsDump.lean](lean/ArcsDump.lean), [lean/verify_arcs.sh](lean/verify_arcs.sh) | comparison of the formal edge list with Definitions 3.1 and 3.3 |
 | [lean/lean-toolchain](lean/lean-toolchain) | the Lean version, for elan |

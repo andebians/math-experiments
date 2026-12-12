@@ -1,12 +1,36 @@
 # Submission assessment
 
-This is an internal assessment of the manuscript draft of 12 December 2026, written after two rounds of simulated internal review and a focused third round. It separates four questions that are easily conflated:
+This is an internal assessment of the manuscript draft of 12 December 2026, written after two rounds of simulated internal review and a focused third round. The verdict below was added after the comparison with Brešar 2004. The assessment separates four questions that are easily conflated:
 - Is it correct?
 - Is it new?
 - Does it matter?
 - Is it ready?
 
 It is not an expert opinion.
+
+## Verdict after the comparison with Brešar 2004
+
+Recorded on 12 December 2026, at the researcher's request.
+
+In its current form the draft is not recommended for submission as a standalone research paper. After the comparison with Brešar 2004, too little of its 29 pages is new.
+
+**Known.**
+- The graph-theoretic properties of G_k. Basic S-primeness follows from Brešar 2004 (Remark 4.8), and the minimal number of edges from Farley–Proskurowski 1984.
+- The direction from equations to the graph, qualitatively: Evertse–Győry 1988, Thm 2′ (Remark 7.5). Only the explicit constant is new, and its derivation is routine.
+
+**What remains.**
+- The direction from the graph to equations of all lengths up to k. One fixed graph encodes all nondegenerate zero sums of length k, including those whose partial sums collide (Lemma 6.1), and dyadic splitting reduces shorter lengths to length k (Sections 5 and 6, about three pages). The argument is elementary and needs 2U = U, that is, 2 ∈ S for S-units.
+- The resulting equivalence. For every admissible U, height bounds for the realizations of G_k and for the zero sums of length k determine each other explicitly. Effective bounds for zero sums of length k ≥ 4 in U_S are not known in general, so effective bounds for the realizations of G_k with k ≥ 4 are equally out of reach.
+- The list conversion (Corollary 1.4) and the Lean formalization. Both are useful, but neither is a research contribution on its own.
+
+**Options.**
+1. Keep the draft as part of this documented experiment, together with its audit, simulated review and Lean development. This is the recommendation; it needs no further work.
+2. Write a short note of 5–8 pages on the equivalence only, citing the graph-theoretic part and the qualitative direction. Possible venues are listed in §4. A referee may regard the result as expected.
+3. Before writing such a note, ask a specialist in S-unit equations whether the equivalence is known and of interest. Nobody has been contacted. This needs the researcher's decision.
+
+**The other results of experiment 009** are not paper candidates without a targeted novelty search. These are the effectivity levels, the family A_n, and the encoding of the equation of length 5 by A₅ (see [NOTE.md](../NOTE.md), [NOTE_An.md](../NOTE_An.md) and the [checkpoint of 11 December 2026](../checkpoint-2026-12-11/)). The notion of level belongs to the calculus of NOTE.md §12.1, and a referee may regard it as ad hoc.
+
+This verdict is an internal assessment, not an expert opinion.
 
 ## 1. Correctness
 
@@ -95,6 +119,7 @@ Modest. The paper gives no new finiteness, effectivity or counting result.
 
 | Step | Status |
 |---|---|
+| Decision on submission | not recommended as a standalone paper in this form (see the verdict above) |
 | Internal consistency, compiled PDF, figures, bibliography | done: 29 pages, no LaTeX warnings, deterministic build; all 35 bibliography entries checked against Crossref and zbMATH |
 | Simulated internal review (three referees, two rounds, and a third round on Remark 7.5 and the attributions) | done; see [referee_reports.md](referee_reports.md) |
 | Brešar 2004 read and compared (novelty risk 1) | done: read in full on 2026-12-12; the graph-theoretic properties of G_k follow from it (Remark 4.8) |
@@ -104,7 +129,7 @@ Modest. The paper gives no new finiteness, effectivity or counting result.
 | arXiv (math.NT, cross-list math.CO) | not ready until the rows above are resolved. A first-time submitter may need an [endorsement](https://info.arxiv.org/help/endorsement.html). |
 | Journal | not ready until the same rows are resolved |
 
-**Possible journals**, in order of fit. This is not a prediction of acceptance.
+**Possible journals**, in order of fit. This list was written before the verdict above; it would apply only to a short note (option 2). It is not a prediction of acceptance.
 1. **[Acta Mathematica Hungarica](https://link.springer.com/journal/10474)** (Springer). It published Ćustić–Hajdu–Kreso–Tijdeman (2015) and Győry–Hajdu–Tijdeman II (2016) on difference graphs of S-units.
 2. **[Publicationes Mathematicae Debrecen](https://publi.math.unideb.hu/)**. It published Ruzsa's paper on the difference graph of S-units (2011) and Győry's papers that introduced such graphs (1980, 1982). It is the home journal of the Debrecen school working on unit equations.
 3. **[Journal of Number Theory](https://www.sciencedirect.com/journal/journal-of-number-theory)** (Elsevier). It published related work on vanishing sums of units (Bertók–Győry–Hajdu–Schinzel 2018). It is more competitive, and the paper's modest significance is a risk there.
