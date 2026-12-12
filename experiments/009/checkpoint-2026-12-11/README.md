@@ -21,3 +21,7 @@ python3 -B check_rank.py
 ```
 
 The first three checks cover explicit constructions and selected finite instances. The last check enumerates affine support patterns for three-arm examples through k = 8 and checks the counting recurrence. None certifies the general proofs.
+
+## Further bounds, 12 December 2026
+
+[Proportional coordinates](009_parallel.md) give a lower bound for arbitrary rank when the number of active classes on each nonzero simple cycle is sublinear in k. The general exponent remains open. Run [check_parallel.py](check_parallel.py) with `python3 -B check_parallel.py` for small exact tests.
