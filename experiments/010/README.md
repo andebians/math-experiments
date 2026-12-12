@@ -31,3 +31,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 ## Repeated triangles
 
 [Triangle reconstruction](triangles.md) removes the remaining signature condition at exponent 42. Under the two-neighbour bound in both groups, six pairs suffice even with elements of order 42. The proof uses a classification of simple groups and the preceding path and branching arguments. It is unreviewed and has no Lean verification. Run **python3 triangles.py** alongside branches.py and nine.py for [local checks](triangles.py) at orders 42, 84, 168 and 1344. Branching into three or more classes of one colour remains open.
+
+## Beyond two neighbours
+
+[Greatest neighbours](anchors.md) replaces the numerical bound by a neighbourhood inclusion condition and a local degree test on triangles. It proves that the outer contacts of four-family paths are complete on their participating vertices. The six-pair result now covers a family with arbitrarily many neighbouring classes. A separate two-pair argument handles complete odd contacts without the inclusion condition. The unrestricted case remains open. Run **python3 anchors.py** for [factor-based checks](anchors.py). The proof uses the preceding classification arguments and awaits independent review.
