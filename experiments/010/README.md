@@ -39,3 +39,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 ## Incomparable maximal neighbours
 
 [Two linear systems](mixing.md) give a one-sided four-pair criterion at exponent 42. It covers products with arbitrarily many incomparable maximal neighbours of every colour and missing edges between every pair of colours. The comparison group need not have a known product structure. A separate two-pair argument handles a rank failure at order 882. Run **python3 mixing.py** with [anchors.py](anchors.py) for the [exact checks](mixing.py). The unrestricted case and independent proof review remain open.
+
+## Removing the rank assumptions
+
+[Conditional independence](entropy.md) uses three cuts and the odd weight matrix to recover joint class sizes. This different four-pair test covers all direct products of factors with at most two prime divisors each at total exponent 42, plus a family of directly indecomposable groups. Run **python3 entropy.py** for [exact checks](entropy.py) including a negative control of order 1764. The criterion is sufficient only. The unrestricted question and independent verification remain open.
