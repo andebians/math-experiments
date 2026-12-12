@@ -35,3 +35,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 ## Beyond two neighbours
 
 [Greatest neighbours](anchors.md) replaces the numerical bound by a neighbourhood inclusion condition and a local degree test on triangles. It proves that the outer contacts of four-family paths are complete on their participating vertices. The six-pair result now covers a family with arbitrarily many neighbouring classes. A separate two-pair argument handles complete odd contacts without the inclusion condition. The unrestricted case remains open. Run **python3 anchors.py** for [factor-based checks](anchors.py). The proof uses the preceding classification arguments and awaits independent review.
+
+## Incomparable maximal neighbours
+
+[Two linear systems](mixing.md) give a one-sided four-pair criterion at exponent 42. It covers products with arbitrarily many incomparable maximal neighbours of every colour and missing edges between every pair of colours. The comparison group need not have a known product structure. A separate two-pair argument handles a rank failure at order 882. Run **python3 mixing.py** with [anchors.py](anchors.py) for the [exact checks](mixing.py). The unrestricted case and independent proof review remain open.
