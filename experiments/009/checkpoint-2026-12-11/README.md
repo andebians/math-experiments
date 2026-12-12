@@ -39,3 +39,5 @@ The first three checks cover explicit constructions and selected finite instance
 [Matching cuts](009_matching.md) settle the edge count at the fixed order of the corner construction via a theorem of Bonsma, Farley and Proskurowski. Minimal order for unrestricted level k remains open.
 
 [Exhaustive small cases](009_finite.md) extend the comparable-difference minimum through dimension eight. This establishes the 23- and 31-vertex minima at levels 8 and 9 for the specified arm and singleton rank-one classes. The note gives Python and C++ reproduction commands.
+
+[Series and parallel composition](009_series.md) gives a proposed exact order N(k) for every level k ≥ 3 in the entire class of graphs without a K₄ minor. The lower bound only uses a colouring with a nonzero cycle and support at least k on each nonzero cycle.
