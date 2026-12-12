@@ -43,3 +43,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 ## Removing the rank assumptions
 
 [Conditional independence](entropy.md) uses three cuts and the odd weight matrix to recover joint class sizes. This different four-pair test covers all direct products of factors with at most two prime divisors each at total exponent 42, plus a family of directly indecomposable groups. Run **python3 entropy.py** for [exact checks](entropy.py) including a negative control of order 1764. The criterion is sufficient only. The unrestricted question and independent verification remain open.
+
+## Dependent profiles
+
+[Support reconstruction](supports.md) resolves the entropy control of order 1764 with two pairs and extends to arbitrary powers of the affine factors in that note. With any added factor of exponent dividing 21, four pairs suffice. The proof uses missing edges to match support labels before conditioning. Run **python3 supports.py** with [entropy.py](entropy.py) for the [finite checks](supports.py). This is an unreviewed sufficient result. General exponent 42 remains open.
