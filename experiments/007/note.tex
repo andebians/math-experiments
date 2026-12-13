@@ -1,8 +1,8 @@
 % Height Bounds for Preimages of (x,y) -> x^n + 3y^n from a Formal Effective abc Theorem
 % (revision 1 had the title: Conditional Effective Decoding of Rational Polynomial Injections;
 % revisions 2 to 4: A Conditional Height Bound for Preimages of (x,y) -> x^n + 3y^n)
-% Research note, revision 5 (12 December 2026; uses the formal effective abc theorem released by OpenAI on
-% 12 December 2026; new Lean files in the directory rev5 of github.com/andebians/experiment-007-lean).
+% Research note, revision 6 (13 December 2026), revising the exposition and evidence for revision 5.
+
 % Experiment 007 of the Math Experiments archive (repository github.com/andebians/math-experiments,
 % directory experiments/007).  Not peer-reviewed.
 % Revision 1 (8 December 2026) was a Markdown note; it is preserved in the repository history, as are revisions 2 to 4.
@@ -56,42 +56,31 @@ $(x,y)\mapsto x^n+3y^n$\\ from a Formal Effective abc Theorem}
 % The author line follows the convention of the archive.  The mathematical content was generated
 % by an AI system; see the notice below the abstract and the last section.
 \author{Math Experiments, Experiment 007}
-\date{12 December 2026 (revision 5; revision 4 is dated 10 December 2026, revisions 2 and 3 are dated 9 December 2026,
-revision 1 is dated 8 December 2026)}
+\date{13 December 2026 (revision 6, draft)}
 
 \begin{abstract}
-On 12 December 2026 OpenAI added to its public repository twelve manuscripts dated 11 December
-2026, among them manuscripts that claim proofs of an effective abc theorem and of an effective
-Vojta inequality, together with Lean formalisations.  One Lean theorem is an effective abc inequality of maximum form: for
-$0<\eta<1/2$, coprime positive integers $a+b=c$ with $\log c$ above an explicit threshold satisfy
-$(1-\eta)\log c<\log\rad(abc)$.  We compiled this proof at a pinned commit and replayed it in the
-Lean kernel.  Revision~5 of this note uses it in place of the hypothesis \hypA{} of the earlier
-revisions, an announced abc inequality with much smaller constants, which the formal theorem
-neither proves nor refutes.  Let $x=a/q$, $y=b/q$ with $\gcd(a,b,q)=1$, let $M=\max(|a|,|b|,q)$,
-and let $H$ be the height of $z=x^n+3y^n$.  Without hypothesis, $M^n\le3\Kf_0H$ or
-$M^{n-6}\le9H^2$ for $n\ge6$, where $\Kf_0=3^{2^{2^{3\cdot2^{9600000}}}}$ is the threshold of the
-formal theorem for the exponent~$2$; it lies between the constant $T_3(90)=2^{2^{2^{90}}}$ of
-\hypA{} and the constant $T_6(2\cdot10^{15})$ of OpenAI's Theorem~A.  The same two-branch form
-holds for every exponent $1+1/(j+1)$; it covers $n=4,5,6$ and bounds numerators and denominator
-separately.  Consequences proved in Lean without hypothesis: a finite search box for the
-preimages of~$z$; the values of bounded height for large $n$, with unique preimages for odd $n$;
-an executable decoder, whose answers are preimages for every odd $n$, and are all the preimages
-when moreover $2^n>3\Kf_0$ and $H<2^{\lfloor(n-10)/2\rfloor}$, where no exponent that can be
-written down satisfies $2^n>3\Kf_0$; and, for odd $n\ge T_6(421)$, uniqueness of the preimage of
-every value of height below $2^{\lfloor(n-10)/2\rfloor}$, so that decoding all values needs only
-the announced injectivity hypothesis \hypI.  The Lean statements
-depend only on the three standard axioms; Mathlib was not replayed.  Checked by hand: as
-$H\to\infty$, the exponents of $H$ in these bounds can be taken arbitrarily close to $1/(n-3)$.
-Hypothesis \hypI, with its explicit threshold $T_6(421)$, is not removed.  By hand, two further
-Lean theorems of the release on four-term equations, which we also compiled and replayed, give
-the injectivity of $x^n+3y^n$ for all odd $n$ above a threshold that involves a constant which
-their statements only assert to exist; Theorem~A of OpenAI's manuscript on Vojta's conjecture
-would give a computable threshold, if that unrefereed manuscript is correct.  Hypothesis \hypI{}
-as stated would follow from the first argument with an explicit value of that constant, or from the second
-with explicit bounds for the exceptional set of Theorem~A; the release gives neither.  Every threshold is a tower: at all heights and
-exponents that can both be written down, the new bounds are weaker than those of revision~4
-under \hypA, and none can be used in a computation.  The results of revision~4 under \hypA{} and
-\hypI{} are kept.  The proofs are routine abc computations; no new idea is claimed.
+For $z=x^n+3y^n$ over $\Q$, write $(x,y)=(a/q,b/q)$ with $q>0$ and
+$\gcd(a,b,q)=1$. Put $M=\max(|a|,|b|,q)$ and let $H$ be the reduced height of $z$.
+We apply a formal effective abc inequality to bound every preimage. For $n\ge7$,
+\[
+ M^n\le 3\Kf_0 H \qquad\text{or}\qquad M^{n-6}\le 9H^2 .
+\]
+Only the first branch contains the large cutoff $\Kf_0$. Other choices of exponent
+give finite boxes also for $4\le n\le6$. Exhaustive search decides membership
+in principle. Its worst-case bounds are far beyond practical computation.
+
+The executable function \lean{tailDecode} tests nine outputs. For odd $n$ every
+answer is sound. It finds all preimages if $2^n>3\Kf_0$, $n\ge2L+10$ and $H<2^L$.
+These proofs use the Lean theorem \lean{log_radical_bound} in place of the
+announced abc hypothesis. The authors' earlier kernel runs used cached Mathlib.
+The available certXiv declaration records concern an older conditional development.
+They do not certify the bridge or this function.
+
+Global injectivity is separate. A written deduction from two four-term
+statements gives eventual injectivity subject to the identifications described
+below. A second route requires effective height data. Neither establishes
+the announced threshold $T_6(421)$.
+
 \end{abstract}
 
 \maketitle
@@ -102,7 +91,7 @@ and \hypI{} are unproved announced statements, and nothing in this note supports
 manuscripts that OpenAI released on 12 December 2026 (dated 11 December 2026) are proof releases,
 not refereed publications.  The results of Section~\ref{sec:oai} rest on a Lean proof released
 with them, which we compiled and replayed in the Lean kernel, and not on the manuscripts.
-Theorem~\ref{thm:N} is conditional on one of the manuscripts; Theorem~\ref{thm:four} rests on two
+Theorem~\ref{thm:N} is conditional on a manuscript and extra data; Theorem~\ref{thm:four} rests on two
 further Lean theorems of the release.  Both are proved by hand only.  See Sections~\ref{sec:formal}, \ref{sec:limits} and~\ref{sec:prov}.
 
 \section{Introduction}\label{sec:intro}
@@ -136,7 +125,8 @@ By arguments that are checked by hand only, the injectivity of $x^n+3y^n$ for al
 some threshold follows from two further Lean theorems of the release on four-term equations,
 which we compiled and replayed (Theorem~\ref{thm:four}; the threshold involves a constant that
 their statements only assert to exist), and, if the unrefereed companion
-manuscript~\cite{oaivojta} is correct, from its Theorem~A (Theorem~\ref{thm:N}; the threshold is
+manuscript~\cite{oaivojta} is correct and the effective data specified in
+Theorem~\ref{thm:N} are supplied, from its Theorem~A (the threshold is
 computable but not explicit).  \hypI{} as stated, with its
 explicit threshold, remains a hypothesis.  Table~\ref{tab:compare} compares
 the bounds of revisions~4 and~5, and Table~\ref{tab:deps} lists the dependencies before and after.
@@ -151,7 +141,7 @@ solution $(x,y)$ of $x^n+3y^n=z$ by an explicit function of the height of $z$.  
 every $n\ge4$, even or odd, and does not use \hypI.  The bound reduces both questions to an
 exhaustive search over a finite set of integer triples whose bounds are computable from~$z$.  The
 search terminates in any case, and under \hypA{} its answer is correct, so it is an algorithm in
-principle; it cannot be carried out for any~$z$, and this note implements no algorithm.
+principle. We implement only the nine-output decoder of Theorem~\ref{thm:decoder}.
 
 \subsection*{Results of revisions 2 to 4}
 Let $x=a/q$ and $y=b/q$ with integers $a,b,q$, $q>0$, $\gcd(a,b,q)=1$, let $M=\max(|a|,|b|,q)$,
@@ -205,7 +195,7 @@ Section~\ref{sec:corr} lists the revisions of this note and the corrections they
 
 \subsection*{Title and vocabulary}
 Revision~1 had the title ``Conditional Effective Decoding of Rational Polynomial Injections''.
-The title was changed, because the note implements no algorithm and because most of its results
+The title was changed, because revision~2 implemented no algorithm and because most of its results
 do not use the injectivity hypothesis \hypI.  The words ``decoding'' and ``box'' and the Lean names
 \lean{decode}, \lean{searchBound} and \lean{searchBound4} are kept for continuity.  They name
 statements and numbers, not implemented procedures; the search that they describe is an algorithm
@@ -221,7 +211,7 @@ Lemmas~\ref{lem:rad}--\ref{lem:three}, \ref{lem:prim} and~\ref{lem:sb} and
 Proposition~\ref{prop:restricted}, which assume neither; Theorem~\ref{thm:decode} assumes both.
 Remark~\ref{rem:uniq}(i) needs no hypothesis either.  The statements of Section~\ref{sec:oai}
 assume neither hypothesis, except the second part of Theorem~\ref{thm:rangeI}, which assumes
-\hypI; Theorem~\ref{thm:N} assumes Theorem~A of~\cite{oaivojta}, and Theorem~\ref{thm:four} uses
+\hypI; Theorem~\ref{thm:N} also needs effective data beyond Theorem~A of~\cite{oaivojta}, and Theorem~\ref{thm:four} uses
 two further Lean theorems of~\cite{oairepo}.  The constant
 $T_3(90)=2^{2^{2^{90}}}$ has $2^{2^{90}}+1$ binary digits; the formal threshold $\Kf_0$ has about
 $1.585\cdot2^{2^{3\cdot2^{9{,}600{,}000}}}$ binary digits.  The ``finite box''
@@ -1016,7 +1006,7 @@ $c^{(j+1)(j+2)}<R^{(j+1)(j+3)}\le R^{(j+2)^2}$, because $R\ge1$ and $(j+1)(j+3)<
 $c^{\,j+1}<R^{\,j+2}$.
 \end{proof}
 
-The proof gives slightly more, namely $c^{\,j+2}<\rad(abc)^{\,j+3}$ for $c>\Kf_j$; we do not use
+The proof gives slightly more, namely $c^{\,j+2}<\rad(abc)^{\,j+3}$ for $c>\Kf_j$; Remark~\ref{rem:least} uses
 this.  For natural numbers $j$ and $K$ we write \code{AbcMax j K} for the statement that
 \eqref{eq:abcmax} holds with $K$ in place of $\Kf_j$ for all coprime positive integers $a$, $b$
 and $c=a+b$ (Lean: \lean{AbcMax}).  Lemma~\ref{lem:abcmax} says \code{AbcMax j (Kf j)}.
@@ -1031,7 +1021,7 @@ T_3(12j+90)\;<\;\Kf_j\;\le\;T_6\bigl(10^{15}(j+2)\bigr).
 
 The right-hand inequality shows that the formal theorem implies Theorem~A of~\cite{oaiabc}, in
 its maximum form, for $\varepsilon=1/(j+1)$, where $N=j+2$ (Lean:
-\lean{Formal.abcMax_theoremA}).  The left-hand inequality shows that the threshold of the formal
+\lean{Formal.abcMax_theoremA}).  The left-hand inequality shows that our chosen cutoff for the formal
 theorem is larger than the constant $K_j=T_3(12j+90)$ of \hypA.  So the formal theorem does not
 give \hypA{} directly, and we do not claim that the release implies the constants announced on
 7 December 2026; it does not refute them either (Remark~\ref{rem:least}).
@@ -1196,9 +1186,9 @@ and $n\ge7$, $(3\Kf_0H)^{1/n}<(9\Kf_0H^2)^{1/(n-6)}$ and $(9H^2)^{1/(n-6)}<(9\Kf
 The constant enters with the exponent $1/n$ instead of $1/(n-6)$, and only in one branch.
 \item[(iii)] Against revision~4 under \hypA, take $j=0$ and $n\ge7$.  If $2^n>3\Kf_0$, the new
 bound $(9H^2)^{1/(n-6)}$ is smaller than $(9\,T_3(90)\,H^2)^{1/(n-6)}$ at every height.  If
-$2^n\le3\Kf_0$, which holds for every exponent that can be written down, the new bound is at most
+$2^n\le3\Kf_0$, which holds for every exponent that can feasibly be expanded in binary, the new bound is at most
 the old one exactly when $H\ge H_n:=\bigl((3\Kf_0)^{n-6}/(9\,T_3(90))^n\bigr)^{1/(n+6)}$, and
-$H_n\ge H_7=(3\Kf_0)^{1/13}/(9\,T_3(90))^{7/13}$, far beyond every height that can be written down.
+$H_n\ge H_7=(3\Kf_0)^{1/13}/(9\,T_3(90))^{7/13}$, far beyond every height that can feasibly be expanded in binary.
 So the improvement over revision~4 is asymptotic, in $H$ or in $n$; at the heights and exponents of
 any conceivable computation the bounds of revision~4 under \hypA{} are smaller.  We do not claim
 that the new tower constant is numerically smaller; it is much larger.  The same analysis applies
@@ -1255,9 +1245,9 @@ is $w_j+\log_23+o(1)$ as $j\to\infty$.  Choosing for each $H$ the largest such $
 \[
 M\le H^{\,1/(n-3)+O_n(1/\log_2^{(4)}H)}\qquad(H\to\infty).
 \]
-This is the best that our use of the formal theorem gives: the admissible level grows only like
-$\log_2^{(4)}H/3{,}200{,}000$, because $\Kf_j$ is a tower in~$j$.  For every height that can be
-written down no level $j$ is admissible, and the first branch $M^n\le3\Kf_jH$ remains.  Each
+For the displayed sufficient cutoffs the admissible level grows only like
+$\log_2^{(4)}H/3{,}200{,}000$, because $\Kf_j$ is a tower in~$j$.  For every height that can feasibly be
+expanded in binary no level $j$ is admissible, and the first branch $M^n\le3\Kf_jH$ remains.  Each
 inequality $M\le3^{e_j}H^{e_j}$ for $H^{\,n+3j+6}\ge(3\Kf_j)^{d_j}$ is in Lean; the choice of $j$
 as a function of $H$ and the $O$-term are not.  The test program shows that for small heights the
 least height of a value with a preimage of given size $M$ grows faster: for $5\le n\le9$ and
@@ -1306,7 +1296,7 @@ preimage outside $\{-1,0,1\}^2$ (Lean, no hypothesis: \lean{half_value}, \lean{h
 \lean{threshold_lower_bound}).  So the first conclusion of Theorem~\ref{thm:maxtail} needs
 $n\ge L+2$.  At level $j$ the theorem asks for $n\ge(L+5)(1+1/(j+1))$ and $2^n>3\Kf_j$.  For
 $L\to\infty$, letting $j$ grow slowly, the least $n$ for which all preimages of heights below
-$2^L$ lie in $\{-1,0,1\}^2$ is therefore $L+o(L)$; for every $L$ that can be written down,
+$2^L$ lie in $\{-1,0,1\}^2$ is therefore $L+o(L)$; for every $L$ that can feasibly be expanded in binary,
 however, the condition $2^n>3\Kf_0$ dominates.  This is not formalised beyond the inequalities
 named.  It concerns the location of the preimages; uniqueness may hold for smaller~$n$.
 \end{remark}
@@ -1327,7 +1317,7 @@ The decoder is a function that actually runs, and the theorems above are kernel-
 statements about it; the axiom report also evaluates it at $-5,\dots,5$, by compiled code that
 the kernel does not check.  Its guarantee needs $n>\log_2(3\Kf_0)$, a number with more than
 $2^{3\cdot2^{9{,}600{,}000}}$ binary digits, so it does not replace the search of
-Theorem~\ref{thm:maxbox} for any exponent that can be written down.
+Theorem~\ref{thm:maxbox} for any exponent that can feasibly be expanded in binary.
 
 \begin{theorem}[the range of \hypI]\label{thm:rangeI}
 Let $n\ge T_6(421)$ be odd.  Without hypothesis: $3\Kf_0<2^n$, and every $z$ with
@@ -1355,10 +1345,18 @@ about $\frac n2$.  For a fixed $n$ the range is still bounded.
 The least threshold $K^*_j$ for which \code{AbcMax j K} holds is the largest $c$ of a coprime
 triple with $c^{\,j+1}>\rad(abc)^{\,j+2}$, or $0$ if there is none, and the least multiplier of the
 multiplicative form is the subject of \lean{optimal_multiplier}, \lean{primrec_maximizers} and
-\lean{primrec_optimum}.  Both are computable by a finite search below the formal threshold, and
-every theorem of this section that is stated for a generic $K$ holds with $\max(K^*_j,1)$.  We
-know no bound for $K^*_j$ other than $\Kf_j$, and the search cannot be carried out.  No coprime
-triple with $c>\rad(abc)^2$ is known; if there is none, then $K^*_0=0$ and the box of
+\lean{primrec_optimum}. For the threshold search include the endpoint of the formal cutoff. Each generic bound applies with $\max(K^*_j,1)$.
+In fact the displayed cutoffs admit the following improvements.
+For $j\ge1$, apply the strict inequality at the end of the proof of
+Lemma~\ref{lem:abcmax} at level $j-1$. For $c>\Kf_{j-1}$ it gives
+$c^{j+1}<\rad(abc)^{j+2}$, so $K^*_j\le\Kf_{j-1}<\Kf_j$.
+For $j=0$ take $\eta=2/5$. Then $\lceil64000/\eta\rceil=160000$.
+With $B=3^{\mathrm{heightThreshold}(2/5)}$ we have $B<\Kf_0$ since the
+corresponding ceiling at $1/3$ is $192000$. For $c>B$,
+$(3/5)\log c<\log R$ with $R=\rad(abc)$, hence $c<R^{5/3}\le R^2$.
+Thus $K^*_0\le B$. Neither improvement identifies the optimum. The original height and decoder statements retain their sufficient cutoffs. The new file \lean{Cutoffs.lean} proves both maximum-form inequalities and the two strict cutoff comparisons (\lean{abcMax_next}, \lean{abcMax_zero_two_fifths}, \lean{Kf_lt_next}, \lean{two_fifths_lt_Kf_zero}). The interpretation in terms of the least threshold is a written deduction. If no coprime
+triple satisfies $c>\rad(abc)^2$, then $K^*_0=0$ and the box of
+
 Theorem~\ref{thm:maxbox} has side $9H(z)^2$.  The computability of the least constants therefore
 does not give a decoding procedure that can be run.
 
@@ -1377,7 +1375,7 @@ which cannot be carried out; it neither proves nor refutes \hypA.
 Can \hypI{} be removed with the release of 12 December 2026?  We do not obtain \hypI{} as stated,
 with its explicit threshold $T_6(421)$.  By arguments that are checked by hand only, we obtain the
 injectivity of $x^n+3y^n$ for all odd $n$ above some threshold in two ways: from Theorem~A of the
-companion manuscript~\cite{oaivojta}, with a threshold that is computable but not explicit
+companion manuscript~\cite{oaivojta} with additional effective data, giving a computable threshold
 (Theorem~\ref{thm:N}), and from two Lean theorems of the release on four-term equations, with a
 threshold that involves a constant which their statements only assert to exist
 (Theorem~\ref{thm:four}).  Four kinds of
@@ -1420,12 +1418,16 @@ formalisation of this theorem (comparator challenge \lean{EffectiveVojta}, solut
 we did not build or replay it, and we did not check that its statement is the one the following
 argument needs.
 
-\begin{theorem}[conditional on Theorem~A of~\cite{oaivojta}; checked by hand, not in Lean]
-\label{thm:N}
-Assume Theorem~A of~\cite{oaivojta} over $\Q$ with $r=1$.  Then there is a natural number $N$,
-computable from the outputs of the algorithm of that theorem for $(\Pi,D)$ and for finitely many
-curves in $\Pi$, such that $(x,y)\mapsto x^n+3y^n$ is injective on $\Q\times\Q$ for every odd
-$n\ge N$.
+\begin{theorem}[conditional reduction, written proof]\label{thm:N}
+Assume Theorem~A of~\cite{oaivojta} over $\Q$ with $r=1$. Assume in addition
+that we are given equations for the exceptional loci and normalizations, effective
+height comparison bounds for the presentations in Steps~3 and~5, a finite list
+of bad primes with bounds on their contributions, and equations for the finite
+exceptional sets in Step~6. Then these data and the outputs of Theorem~A on
+the plane and its exceptional curves determine a computable $N$ such that
+$(x,y)\mapsto x^n+3y^n$ is injective for every odd $n\ge N$.
+We make no claim that the cited algorithm supplies all these extra data.
+
 \end{theorem}
 
 \begin{proof}[Proof, in six steps]
@@ -1479,17 +1481,38 @@ and the oddness of $n$ leave only $(\alpha,\beta)=(\gamma,\delta)$.  If $2g-2+s>
 Theorem~A to $\tilde Y$ with the reduced preimage $D_Y$ of $D$, the pull-back $A_Y$ of the class
 of a line, and $r=1$.  Since $K_{\tilde Y}+D_Y$ has positive degree, there is a computable $\kappa$
 such that $\kappa(K_{\tilde Y}+D_Y)-A_Y$ has degree at least $g$ and is therefore linearly
-equivalent to an effective divisor, by Riemann--Roch; hence $h_{A_Y}\le\kappa\,h_{K+D_Y}+c$
-outside a finite set.  Take $\varepsilon=1/(2\kappa)$.  The counting function on $\tilde Y$
-exceeds that of the image point on $\Pi$ only at the finitely many primes of bad reduction of
-$\tilde Y\to\Pi$, so Step~2 gives $(n/(2\kappa))\log m\le4\log m+C_Y$ outside a finite set, with a
-computable~$C_Y$.  So $m=1$ for odd $n$ larger than a computable $N_Y$.
+equivalent to an effective divisor $E$ by Riemann--Roch. This existence
+argument alone gives no numerical comparison constant. More precisely, require
+a presentation of $E$, a bound $h_E\ge-b$ off its support and an error bound
+$|\kappa h_{K+D_Y}-h_{A_Y}-h_E|\le b'$ there. Then
+$h_{A_Y}\le\kappa h_{K+D_Y}+b+b'$. Include the support in Step~6.
+Write $P$ for the image of $Q$ and require $h(P)\le h_{A_Y}(Q)+b''$.
+Outside the supplied bad primes the reduced boundary pulls back with the
+same support, so the truncated counts agree there. For a rational point
+each extra counted prime contributes at most $\log p$. Add the sum over
+the supplied list and any model comparison error to a bound $B_Y$.
+With $\varepsilon=1/(2\kappa)$, Theorem~A with constant $C$ now gives
+\[
+ \frac{n}{2\kappa}\log m\le4\log m+C_Y,\qquad
+ C_Y=\tfrac{C_{\!0}+\log3}{2\kappa}+\log3+B_Y+C,\quad
+ C_{\!0}=2b+2b'+b''.
+\]
+Indeed $h_{A_Y}/(2\kappa)\le N^{(1)}+C+(b+b')/\kappa$,
+$h(P)\ge n\log m-\log3$ and Step~2 bounds the count on the plane.
+Thus $n>2\kappa(4+\max(C_Y,0)/\log2)$ rules out $m\ge2$. Choose $N_Y$
+strictly above this number using rational upper bounds.
 
 \emph{6.}  Finitely many points.  The isolated points of $Z$, the singular points of its curves,
 the finite exceptional sets of Step~5 and the rational points of the curves that are not
 geometrically irreducible form a finite set that does not depend on $n$.  A rational point $P_0$
 in it that is of the form of Step~1 with $m\ge2$ satisfies $h(P_0)\ge n\log2-\log3$, which fails
 for $n>(h(P_0)+\log3)/\log2$.
+For the supplied zero-dimensional loci, work on each affine chart. Elimination
+gives a nonzero univariate polynomial for each coordinate. Enumerate its
+rational roots, test the resulting tuples in the defining equations and map
+normalization points to the plane. One may instead take the entire finite
+image locus before enumerating rational points. Primitive integer coordinates
+then give the required height bounds directly.
 
 Taking $N$ larger than $N_1$, $10$, $\log_2(3\Kf_0)$, the $N_Y$ and the bounds of Step~6
 completes the proof.
@@ -1499,7 +1522,7 @@ The theorem is a careful reading of a known implication, with Theorem~A of~\cite
 place of the conjecture; it follows the pattern of the derivation of a computable abc multiplier
 in Section~13.2 of~\cite{oaiabc}, with four lines in the plane in place of three points on the
 line.  We claim no new idea.  It is conditional on a manuscript dated 11 December 2026 that has not
-been refereed; its proof was checked by hand and by a second AI instance (Section~\ref{sec:prov}),
+been refereed and on the additional comparison data above. The earlier draft was reviewed by AI,
 not by a human expert, and it is not formalised.  Steps~1, 2, 4 and the case of the three lines
 in Step~5 use only Lemma~\ref{lem:abcmax} and elementary arguments; Steps~3, 5 and~6 use
 Theorem~A of~\cite{oaivojta}.
@@ -1546,10 +1569,26 @@ for $k\ge1$ and real $c\ge1+1/k$, every curve that is bad for~$c$ has degree at 
 The comment on the definition of $\Delta$ says that it grows extremely fast and is not meant to be
 evaluated; we bound $\Delta(1)$ after Theorem~\ref{thm:four}.
 
+\emph{Dictionary used in the written deduction.}
+We assume the indicated formal places are the normalized discrete valuations
+trivial on the algebraically closed constant field, taken once each. These
+correspond to points of the smooth projective model. In a local trivialization,
+divide the four coordinates by a uniformizer raised to their minimum order.
+At least one resulting coordinate is a unit. A boundary coordinate vanishes
+precisely when the original orders are unequal. Thus $r$ counts distinct
+boundary points, including those above infinity. With $\ell$ the dimension
+of the Riemann--Roch space, $\deg E'+1-\ell(E')=g-\ell(K-E')\le g$,
+with equality for $\deg E'>2g-2$. Over $\Q$ a primitive integral vector has
+minimum valuation zero at each prime, so the radical counts exactly the
+primes dividing its coordinate product, once each with weight $\log p$.
+Common rescaling shifts all four orders equally. These identifications,
+including the normalization of the height, are assumptions on the reading
+of the formal definitions in this application. No Lean equivalence proof is claimed.
+
 \begin{theorem}[from two Lean theorems of the release and Lemma~\ref{lem:abcmax}; checked by hand,
 not in Lean]
 \label{thm:four}
-Let $c^*=\Delta(1)+2$, and let $C$ be a constant given by the field \lean{upper} of
+Assume the identifications just specified. Let $c^*=\Delta(1)+2$, and let $C$ be a constant given by the field \lean{upper} of
 \lean{minimal_four_term_exception} for $c=c^*$ and $u=1$.  Let $n$ be odd with $n\ge11$,
 $2^n>3\Kf_0$ and
 \[
@@ -1666,7 +1705,7 @@ subset; this is also observed in~\cite{dug}.  So, conditionally on~\cite{oaivojt
 polynomial exists.  This does not show that $x^n+3y^n$ is injective for any particular~$n$.
 
 \emph{What remains of \hypI.}  We do not obtain \hypI{} as stated, with the explicit threshold
-$T_6(421)$, from either theorem.  For Theorem~\ref{thm:four} only an explicit value of the
+$T_6(421)$, from either theorem.  For Theorem~\ref{thm:four} a sufficiently small explicit upper bound of the
 constant $C$ of the estimate \lean{upper} for $c=c^*$ is missing: the exceptional set is settled
 in step~(a) of its proof, $\Delta(1)$ is explicit, and a value $C\le T_6(421)/2$ would give \hypI{}
 as stated.  The release gives no value for~$C$.  For Theorem~\ref{thm:N} the constant is not the
@@ -1701,7 +1740,7 @@ decoding of all values, odd $n\ge T_6(421)$ (Theorems~\ref{thm:decode} and~\ref{
 \hypA, \hypI & \hypI\\
 injectivity and decoding of all values for all odd $n\ge N$, with some~$N$
 (Theorem~\ref{thm:four} and the paragraph after it) & \hypA, \hypI & F4, F, by hand\\
-the same with a computable~$N$ (Theorem~\ref{thm:N}) & \hypA, \hypI & V, F, by hand\\
+the same with a computable~$N$ (Theorem~\ref{thm:N}) & \hypA, \hypI & V+, F, by hand\\
 \hline
 \end{tabular}
 \caption{Dependencies before and after revision 5.  F: the formal theorem
@@ -1709,7 +1748,7 @@ the same with a computable~$N$ (Theorem~\ref{thm:N}) & \hypA, \hypI & V, F, by h
 (Section~\ref{sec:oai}); every entry F not marked ``by hand'' is a Lean theorem whose only axioms
 are the three standard ones.  F4: the formal theorems \texttt{minimal\_four\_term\_exception} and
 \texttt{curve\_degree\_bound} of~\cite{oairepo}, built and replayed by the Lean kernel
-(Section~\ref{sec:formal5}).  V: Theorem~A of~\cite{oaivojta}, a proof release whose Lean
+(Section~\ref{sec:formal5}).  V+: Theorem~A of~\cite{oaivojta}, plus the data of Theorem~\ref{thm:N}. Its Lean
 formalisation we did not check.  ``By hand'': the deduction is checked by hand and not in Lean.
 In revision~4, \hypI{} gives injectivity for odd $n\ge T_6(421)$, and decoding needs \hypA{} as
 well.  \hypA{} and \hypI{} are announced statements without published proof
@@ -1720,7 +1759,30 @@ well.  \hypA{} and \hypI{} are announced statements without published proof
 \section{What is and is not formalised}\label{sec:formal}
 
 \subsection*{Revision 5}\label{sec:formal5}
-The Lean files of revision~5 are in the directory \lean{rev5} of the repository~\cite{art}, at
+\emph{Which evidence applies?}
+The 15 certXiv declaration records supplied for review refer to
+\hexid{15fe6bb5db}, whose \lean{decode} assumes \hypA{} and \hypI.
+They give no verification of the executable \lean{tailDecode} or its
+bridge theorem \lean{Formal.tailDecode_formal}. At \hexid{87a37b5f0a8a}
+the root build passed but a clean automatic build of \lean{rev5}
+failed because \lean{OAI.NumberTheory.ABC.Effective.Main} was absent.
+The v3 candidate \hexid{2896fc7fd0eb} bundles the 569 sources and
+selects \lean{rev5} with default targets \lean{Decode5} and \lean{Decode5OAI}.
+The three Python checks reported for that candidate establish no Lean result.
+The historical author runs below are separate from a certXiv replay.
+The default build does not run the statement comparisons or the extended
+four-term audit. Mathlib was cached and the upstream comparator was not run.
+
+The revision~6 replay candidate is
+\url{https://github.com/andebians/experiment-007-lean/tree/da636db55556b4b9a9081818d2be66af11153224}.
+Run \code{lake build} in \lean{rev5}. Its additional default targets are
+\lean{Audit5}, which prints types and dependencies for the previous development,
+and \lean{Cutoffs}, which checks the improved cutoffs. The script
+\lean{verify_rev5.py} checks the bundled input hashes and the maximum-form
+regression output. It cannot establish a proof. A certification record must
+identify this checkout and its compiled declarations.
+
+The historical checkout of revision~5 in~\cite{art} was at
 commit \hexid{87a37b5f0a8a919c267e}\allowbreak\hexid{7ca06941decd8bb69b48}.  This directory is a separate Lake
 package with its own toolchain, Lean~4.34.1, the version used by~\cite{oairepo}; its file
 \lean{lake-manifest.json} pins Mathlib at the commit used there,
@@ -1734,10 +1796,10 @@ libraries.
 change under the newer toolchain.
 \item \lean{Decode5}: the files \lean{Decode5/MaxForm.lean}, \lean{Decode5/Tail.lean} and
 \lean{Decode5/Decoder.lean}, with 52 theorems and the definitions \lean{AbcMax}, \lean{maxBox} and
-\lean{tailDecode}.  Every result is proved under \code{AbcMax j K} for a generic $K$.  The library
+\lean{tailDecode}.  The height bounds use \code{AbcMax j K} for a generic $K$.  The library
 imports Mathlib and \lean{Decode}, and nothing of~\cite{oairepo}.
 \item \lean{OAI}: the 569 files of the import closure of \lean{Main.lean} in~\cite{oairepo}.  They
-are not stored in our repository: the script \lean{tools/fetch_oai.sh} fetches them at the pinned
+are absent from that historical checkout. Its script \lean{tools/fetch_oai.sh} fetches them at the pinned
 commit and checks them against the list \lean{tools/oai_manifest.sha256} of SHA-256 sums.  With
 the option \lean{OAI_FOUR=1} it also fetches the 385 further files of the import closure of the
 module \lean{OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException} (850 files, 465 of them shared
@@ -1783,8 +1845,7 @@ from 22:05:19 to 22:21:51~UTC at commit
 the comparison of check~(10) restricted to the 55 definitions, and replayed the 954 modules
 of~\lean{OAI}.  The third run, from 22:56:53 to 23:13:05~UTC at commit
 \hexid{b091ecf4717760ae0fb4}\allowbreak\hexid{3c9f8673895018ae0b1f} with the same options
-(971.65~seconds; 15.4~GB), checked the files described here.  Later commits of~\cite{art} change
-only logs and documentation.  The logs are in the directory \lean{rev5/logs} of~\cite{art}.  A
+(971.65~seconds; 15.4~GB), checked the files described here.  The next commit, \hexid{87a37b5f0a8a}, added logs.  The logs are in the directory \lean{rev5/logs} of~\cite{art}.  A
 first attempt at the second run, at commit
 \hexid{d58ce2279d1cf4dd6edc}\allowbreak\hexid{844d9e6fdd9e34616b68}, stopped at check~(5): the
 check of the build output then in use rejected every line that contains the word ``error'', and
@@ -2293,17 +2354,17 @@ results that assume it are vacuous.
 hypothesis, but they rest on the Lean proof of~\cite{oairepo}: on the soundness of the Lean kernel
 and of the three standard axioms, and on the Mathlib build cache, which was not replayed.  The
 correctness of the manuscripts~\cite{oaiabc,oaivojta} is neither used there nor checked by us.
-Theorem~\ref{thm:N} is conditional on Theorem~A of~\cite{oaivojta}, a manuscript that has not been
+Theorem~\ref{thm:N} is conditional on extra effective data and Theorem~A of~\cite{oaivojta}, a manuscript that has not been
 refereed and whose formalisation we did not check.  Theorem~\ref{thm:four} rests on two further
 Lean theorems of~\cite{oairepo}, which we compiled and replayed, and on a reading of their
-definitions.  Both proofs are checked by hand only, and neither gives a threshold that can be
-written down.  Hypothesis \hypI{} is not removed.
+definitions.  Both proofs are checked by hand only, and neither gives the announced
+threshold.  Hypothesis \hypI{} is not removed.
 \item \emph{Size of the constants.}  $T_3(90)=2^{2^{2^{90}}}$.  The side $B(z)$ of the box of
 Theorem~\ref{thm:box} is at least $9\,T_3(90)$, and the threshold of Theorem~\ref{thm:tailexp}
 exceeds $2^{2^{90}}$.  The threshold $T_6(421)$ of \hypI{} is far larger.  The threshold
 $\Kf_0$ of revision~5 is far larger than $T_3(90)$, so that no bound of Section~\ref{sec:oai} is
-smaller than the corresponding bound of revision~4 at a height and an exponent that can both be
-written down (Section~\ref{sec:oai}, comparison~(iii)).
+smaller than the corresponding bound of revision~4 at a height and an exponent that can both feasibly be
+expanded in binary (Section~\ref{sec:oai}, comparison~(iii)).
 \item \emph{Decidable in principle, not in practice.}  The box of
 Theorem~\ref{thm:box} has bounds computable from $z$, and the equation can be tested exactly, so
 an exhaustive search over the box terminates; under \hypA{} it decides in principle whether $z$
@@ -2350,8 +2411,8 @@ them as before, with the announced statements.
 12 December 2026.  It adds Sections~\ref{sec:oai} and~\ref{sec:hypI}: the bounds without \hypA{}
 in maximum form, with Lean proofs in the new directory \lean{rev5} of~\cite{art}; an executable
 decoder for values of bounded height, with kernel-checked correctness theorems; the comparison
-with revision~4; two hand-checked arguments for injectivity above a threshold that cannot be
-written down, one from Theorem~A of~\cite{oaivojta} and one from two formal four-term theorems of
+with revision~4; two hand-checked arguments for injectivity above a threshold that is
+unspecified, one from Theorem~A of~\cite{oaivojta} and one from two formal four-term theorems of
 the release, which we compiled and replayed; and what remains of \hypI.  It changes the title, the abstract, the
 introduction and Sections~\ref{sec:formal}--\ref{sec:prov}.  No statement or proof of revision~4
 changed.  Revision~4 is the file \lean{note.tex} of commit
@@ -2398,7 +2459,7 @@ $n\ge10+T_2(90)+2L$ in place of $n\ge11+T_2(90)+6L$ (Theorem~\ref{thm:tailexp}).
 \item \emph{Unknown exponent.}  The item is correct, but the range of exponents that it proposes
 to enumerate is empty unless the height of $z$ has more than $(T_6(421)-11-T_2(90))/6$ binary
 digits, and with the new threshold unless it has more than $(T_6(421)-10-T_2(90))/2$.  So the
-range is empty for every $z$ that can be written down (Remark~\ref{rem:cons}(ii)).
+range is empty for every $z$ that can feasibly be expanded in binary (Remark~\ref{rem:cons}(ii)).
 \item \emph{``Promise regime'' and ``polynomial time''.}  The arithmetic of the item is right and
 is now Theorem~\ref{thm:lam}.  The words ``polynomial time'' are withdrawn
 (Remark~\ref{rem:cons}(iii)).
@@ -2570,7 +2631,12 @@ third reading; a third fresh-clone run checked the changed Lean files.
 The reports, and what was done with each point, are in the directory \lean{audit/rev5_review/} of
 the experiment.  These were checks by AI systems, not by a human expert.
 
-The experiment page (\lean{index.html}) records any review made before publication.
+\emph{Revision~6 (draft).} On 13 December 2026 ChatGPT (Codex) revised the
+abstract, cutoff argument, conditional comparison on curves, interpretation
+of the four-term result and evidence summary in response to the certXiv v3
+review. The new arguments are written deductions. Historical review and
+verification claims refer only to their stated versions. The entries for
+Poonen and Voloch use one journal identifier per work.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -2655,8 +2721,8 @@ are the files \lean{rev5/tools/oai_manifest.sha256} (572 files) and
 \lean{preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026} (files as
 for~\cite{oaiabc}).
 \bibitem{poo} B.~Poonen, \emph{Multivariable polynomial injections on rational numbers}, Acta
-Arith. \textbf{145} (2010), no.~2, 123--127, \url{https://doi.org/10.4064/aa145-2-2};
-arXiv:0902.3961.
+Arith. \textbf{145} (2010), no.~2, 123--127, \url{https://doi.org/10.4064/aa145-2-2}.
+
 \bibitem{rub} \emph{Alp\"oge's 41 Lean files described}, Draft~0.5, 7 December 2026 (the author
 line names the AI systems Claude, Codex and Gemini),
 \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}, with the PDF
@@ -2671,8 +2737,8 @@ and
 \lean{experiments/007}; it contains this note, the earlier revisions in its history, and the
 programs and logs named here.
 \bibitem{vol} J.~F. Voloch, \emph{Commitment schemes and Diophantine equations}, The Open Book
-Series \textbf{4} (2020), 1--5, \url{https://doi.org/10.2140/obs.2020.4.1}; read in version~1 of
-\url{https://arxiv.org/abs/2006.04281}.
+Series \textbf{4} (2020), 1--5, \url{https://doi.org/10.2140/obs.2020.4.1}.
+
 \end{thebibliography}
 
 \end{document}
