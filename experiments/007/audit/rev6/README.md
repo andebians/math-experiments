@@ -24,7 +24,9 @@ The 15 declaration records for 15fe6bb5db concern the earlier conditional result
 
 Direct Git access was unavailable. The local run used Lean 4.34.1 with 8,908 prebuilt cache archives already on disk. The temporary Lake configuration omitted the Mathlib Git requirement and placed the cached libraries on the search path. Their correspondence to the manifest was not independently authenticated. The project proof sources were unchanged. The staged build first compiled Decode5, then Decode5OAI and the 569 bundled OAI modules, then Audit5 and Cutoffs. The final report contains 104 original project results, the upstream theorem and six cutoff results. Each reported dependency list is a subset of propext, Classical.choice and Quot.sound.
 
-The separate `lake -f replay.lean env leanchecker -v Cutoffs Audit5` run replayed Audit5 and Cutoffs and returned exit code 0.
+The first stage used the same temporary configuration with the two new default targets omitted. The commands `lake -f offline.lean build Decode5` and `lake -f offline.lean build` succeeded. The command `LEAN_NUM_THREADS=4 lake -f offline.lean env leanchecker Decode Decode5 Decode5OAI OAI` returned 0 with no diagnostics, covering the shared modules, the bridge and the 569-module closure. The second stage `lake -f replay.lean build` completed with 586 jobs. The separate `lake -f replay.lean env leanchecker -v Cutoffs Audit5` run replayed Audit5 and Cutoffs and returned exit code 0.
+
+An additional concurrent verbose run on the project modules was cancelled under memory pressure. It supplied no evidence and did not interrupt the two successful checks. Run replays sequentially and limit Lean's thread count on machines with limited RAM.
 
 Run the [clean checkout commands](https://github.com/andebians/experiment-007-lean/tree/da636db55556b4b9a9081818d2be66af11153224#clean-checkout) for a networked build. Mathlib itself, the optional four-term closure and the upstream comparator were outside this run. The new result needs its own certXiv replay. No new tier or independent human review is claimed.
 
