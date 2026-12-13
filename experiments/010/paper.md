@@ -1,8 +1,8 @@
 # Reconstructing power maps from exponent pairs
 
-### Math Experiments · Experiment 010 · Revised draft 4 · 13 December 2026
+### Math Experiments · Experiment 010 · Revised draft 5 · 13 December 2026
 
-**Abstract.** Suppose every pair of power maps on two finite groups admits a common intertwining bijection. Must one bijection work for all integer powers? At exponent 42 we reduce 861 unordered pairs of distinct residues to nine tests. Four suffice under a conditional independence criterion. In affine families, identifying the active factors reduces this to two or three. For exponent 42 and orders at most 335, four fixed-point counts suffice. A SmallGroups census extends the comparison to order 2,000. For the 607 groups of exponent 42 in that range, the functional graph of squaring determines all powers up to simultaneous conjugacy. We verify all 87 positive comparisons and construct two larger groups where squaring agrees but cubing differs. The general question remains open.
+**Abstract.** Suppose every pair of power maps on two finite groups admits a common intertwining bijection. Must one bijection work for all integer powers? We construct groups of exponent 42 and order 3,402 with isomorphic functional graphs for each individual power but no common bijection for powers 21 and 28. We determine exactly which 98 of the 861 exponent pairs distinguish them. At exponent 42 nine pairs suffice to test pairwise equivalence in general. We give sufficient conditions for reconstruction and show by a catalogue computation that through order 2,000 even squaring determines all powers up to a common bijection. The general question remains open.
 
 ## 1. The common witness problem
 
@@ -14,11 +14,65 @@ Write G ≡<sub>k</sub> H when each list of length k has a witness, allowing rep
 
 Larson [6] and Fernandes, Qureshi, Reis and Ribas [1, Problem 6.1] study the individual and simultaneous relations. Their separation is known [2,7,8]. Experiment 004 [2] asks about the intermediate pairwise relation studied here. Reconstruction means recovering all power maps up to one bijection. Multiplication need not be recovered.
 
-**Main results.** Proposition 1 turns simultaneous power equivalence into a coloured graph isomorphism problem. Theorem 2 gives the nine tests. Theorem 3 recovers the joint distribution of neighbourhoods from separately matched data. Theorem 6 handles dependent profiles by identifying common support labels. Theorems 7 and 9 give bounded results. Proposition 8 classifies cyclic actions on elementary abelian groups of order a power of seven up to power equivalence for complements of order six. Proposition 10 limits the scope of Theorem 9. A final example shows that local counting congruences alone cannot settle the question for abstract power systems.
+**Main results.** Theorem A separates individual and pairwise equivalence in an infinite family. Proposition 1 and Theorem 2 give a graph model and the nine tests. Sections 4–6 reconstruct a common bijection under additional hypotheses. Sections 7–8 study the stronger requirement that one map determine the full system. Section 9 gives an abstract obstruction to reconstruction.
 
-The test counts are sufficient bounds. None is asserted to be minimal. No product decomposition is assumed on the comparison group.
+The test counts are sufficient bounds. None is asserted to be minimal. In the reconstruction criteria of Sections 4–6 the comparison group needs no prescribed decomposition.
 
 **Status.** AI-generated research manuscript under human direction. The arguments have not received independent expert review or formal verification. No priority claim is made.
+
+---
+
+## 1.1. Where exponent pairs fit
+
+In [1, Definition 1.5 and Theorem 1.7], simultaneous equivalence gives the partition P<sub>2</sub> = P<sub>3</sub> = P<sub>4</sub> and individual equivalence gives P<sub>5</sub>. Write Π for the partition by exponent pairs. With finer partitions on the left we have
+
+> P<sub>2</sub> = P<sub>3</sub> = P<sub>4</sub> ≤ Π < P<sub>5</sub>.
+
+Problem 6.1 of [1] asks about separation of the endpoints. Problem 6.2 asks for further intermediate invariants, including a partition strictly between these endpoints. Neither question specifies the two-exponent test. Examples of order 288 already separate Π from P<sub>5</sub> [2]. The order-486 pair with indices 103 and 236 was also found in [2]. We give a uniform construction containing it and classify all separating lists for two extensions of exponent 42. Whether the first inequality is strict remains open.
+
+**Theorem A.** For each n ≥ 2 there are two groups of exponent 42 and order 14 · 3<sup>2n+1</sup> whose individual power maps are isomorphic for every integer exponent. A list of exponents fails to have a common witness exactly when it contains both of the following kinds of entries, taken modulo six.
+
+> X only     3                        Y only     2 or 4
+
+Here “only” refers to the primes 2 and 3. The entries may retain or delete the 7-component independently. Among the 861 unordered pairs of distinct residues modulo 42, exactly 7 · 14 = 98 fail. For all the other pairs together, two bijections suffice in the sense that one or the other works for each pair.
+
+**Two versions.** The construction allows a central cyclic factor of order seven or an action by inversion on that factor. At n = 2 each version has order 3,402. Omitting the factor gives examples of exponent six and order 486 at n = 2. The theorem describes a whole list of maps, so a single pair already detects every failure within each comparison.
+
+**Idea.** Individual powers can forget how the neighbourhoods of different involutions overlap. We arrange for both degree distributions to agree while the numbers of distinct neighbourhoods differ. A pair of projections sees the actual neighbourhoods. Two explicit matchings show precisely which lists lose this information.
+
+---
+
+## 1.2. A bilinear construction
+
+Let F be the field of odd prime order p. Take A = F<sup>n</sup> and let B and W be vector spaces over F whose dimensions sum to n + 1. For a bilinear map β from A × B to W define N on triples by
+
+> (a,b,w)(c,d,z) = (a+c, b+d, w+z+β(a,d)).
+
+Bilinearity gives associativity by expanding the last coordinate. The zero triple is the identity and the inverse is (−a,−b,−w+β(a,b)). Power k multiplies all coordinates by k and adds k(k−1)β(a,b)/2 to the last one. Thus N has exponent p. The automorphism negating b and w and fixing a has order two. Extend N by an involution s acting this way. Compare the two choices
+
+> β<sub>1</sub>(a,b) = ba,                  β<sub>2</sub>(a,b) = a · b.
+
+For the first map B = F and W = A. For the second B = A and W = F, with the coordinate dot product. The bilinear group law and row obstruction follow [2, Theorem B] and [7]. Here the first map has one-dimensional image for each fixed nonzero a, so it falls outside the surjectivity hypothesis in [2, Theorem B]. Write X for the involutions together with 1 and Y for N. All p-elements are in N by projection to the quotient. Squaring shows that the involutions are exactly x = (0,b,w)s. Multiplying in both orders shows that y = (a,c,z) commutes with x precisely when
+
+> c = 0,                    2z = −β(a,b).
+
+**Rows.** Each involution therefore sees p<sup>n</sup> points of Y. Its row depends exactly on the map a ↦ β(a,b). In the first group there are p distinct such maps, in the second p<sup>n</sup> by nondegeneracy of the dot product. In each group the identity has a further row containing all of Y.
+
+**Columns.** For every nonzero a the map b ↦ β(a,b) has rank one in either construction. For this a, precisely p choices of z at c = 0 each give p<sup>n</sup> commuting involutions, since each fibre has |B|/p choices of b and |W| choices of w. The identity commutes with all p<sup>n+1</sup> involutions, and all remaining columns have none. Thus the column sizes agree as multisets. They are constant on the generators of each cyclic subgroup of order p, since commuting with one generator is equivalent to commuting with all.
+
+---
+
+## 1.3. Two witnesses and an obstruction
+
+**Proof of Theorem A.** Set p = 3. Adjoin a cyclic group Z of order seven commuting with N, with s acting trivially or by inversion. Elements outside N × Z have square in N in the inversion case. The central case is a direct product. Both groups have exponent 42. Use commuting primary triples (x,y,z) as in Section 2. In the central case z is free. In the inversion case each active x has seven lifts, one for each multiplier from Z, and can occur only with z = 1. Its Y row is unchanged. When x = 1, both y and z are free. The new active rows thus have unchanged types, with multiplicities multiplied by seven in the inversion case.
+
+**Row matching.** Match the active X points arbitrarily. Within each matched row pair match the allowed Y points by pairing inverse pairs and fixing 1. This is possible by the equal row sizes. Do likewise on the identity row. Keep z unchanged. This bijection respects every power except possibly those deleting X while retaining Y. Indeed if X survives, the row stays fixed and Y is either retained up to inversion or deleted. If both are deleted the result depends only on z.
+
+**Column matching.** Match the Y points preserving column size, pairing inverse pairs and fixing 1. Within each matched column pair match the active X neighbours arbitrarily, using the same matching for y and its inverse. Match 1 to 1 on X and keep z unchanged. The allowed z values depend only on whether x is active. This bijection respects every power except possibly those retaining X while deleting Y. Thus a list missing either kind admits one witness.
+
+**Obstruction.** Take t retaining only X and u retaining only Y among the first two primes. For each output of power t record the set of outputs of power u on its fibre. A witness preserves the number of distinct sets. Write r = 3 or 3<sup>n</sup> for the number of active rows. If either exponent kills Z, the count is r + 1. Indeed the Y component records the whole row up to a unit. Any extra Z outputs are free or trivial according to the row, and when only t retains Z its extra labels cannot change the Y set.
+
+If both retain Z, in the central case each row gives seven distinct sets with different output Z labels. In the inversion case only the identity row splits this way. The counts are respectively 7(r + 1) and r + 7. Each formula distinguishes the two groups. Omitting Z gives the same argument modulo six with r + 1 sets. □
 
 ---
 
@@ -213,6 +267,8 @@ For every comparison that survives all nine histograms, the program matches grap
 >   252         19       171          171          0
 >   294         17       136          133          3
 
+Nonisomorphic groups can easily share all power maps. For groups of equal order and the same prime exponent, pair the nontrivial cyclic subgroups arbitrarily and match their generators equivariantly. Here we determine precisely what is retained in a mixed-prime family.
+
 The three successful comparisons have normal translation group of order 49 and cyclic complement. Write an action by its unordered pair of eigenvalue exponents modulo six relative to the primitive scalar 3 in the field of seven elements. The matches are
 
 > (1,1) with (1,5)          (1,2) with (1,4)          (2,2) with (2,4).
@@ -225,13 +281,17 @@ On every comparison, agreement of the four counts coincides with agreement of th
 
 ## 7.1. Cyclic complements in arbitrary dimension
 
-**Proposition 8.** For groups V ⋊ C<sub>6</sub> with V of dimension m ≥ 1 over the field of seven elements, the following data determine one another up to the indicated equivalence. They are the multiset of eigenvalue orders of a generator c, the element-order counts, and the simultaneous power system up to bijection.
+**Proposition 8.** Let G = V ⋊ C<sub>6</sub> and H = W ⋊ C<sub>6</sub> for positive-dimensional vector spaces over the field of seven elements. Within this family the following are equivalent.
+
+> (i) Chosen complement generators have equal multisets of eigenvalue orders.
+> (ii) The numbers of elements of each order agree.
+> (iii) G ≡<sub>∞</sub> H.
 
 **Proof.** The polynomial t<sup>6</sup> − 1 splits with simple roots, so choose diagonal coordinates. Write λ for an eigenvalue. Let m(d) count the coordinates moved by a complement element of order d for d = 2, 3, 6. An element of order d must project to one of the φ(d) elements of order d since the kernel is a 7-group. Summing the geometric series shows that it can have arbitrary entries on moved coordinates and only zero elsewhere. Thus there are φ(d) 7<sup>m(d)</sup> such elements. The group size fixes m, and the multiplicities for orders 1, 2, 3, 6 respectively are
 
 > m − m(6),     m(6) − m(3),     m(6) − m(2),     m(2) + m(3) − m(6).
 
-An all-power witness preserves orders. For the converse align coordinates by eigenvalue order.
+An all-power witness preserves orders. Write c for the chosen complement generator. For the converse align coordinates by eigenvalue order.
 
 **Primary points.** Take an active point of order two or three. It projects to c<sup>j</sup> of the same order, because the translation group has order a power of seven. Write its translation entry on this coordinate as u. If λ<sup>j</sup> = 1, its order forces u = 0. Otherwise the geometric sum vanishes and u is arbitrary. In the latter case encode it by the centre
 
@@ -261,9 +321,29 @@ Changing an eigenvalue without changing its order preserves the set of moved coo
 
 ---
 
-## 8. Squaring beyond the catalogue range
+## 8. Squaring just beyond the catalogue range
 
-**Proposition 10.** Two groups of exponent 42 and order 44,471,322 have isomorphic square graphs and matching fibre multisets for power 14, yet different cube graphs.
+**Proposition 10.** Two groups of exponent 42 and order 2,058 have isomorphic functional graphs for powers 2 and 14 separately but different cube graphs.
+
+**Proof.** Use the product law of Section 1.2 with one-dimensional spaces over the field of seven elements and β(a,b) = δab for δ = 0 or 1. Form the semidirect product with a generator t of order three fixing a and doubling b and w. This preserves the law and has order three. Finally take a direct product with a cyclic group of order two.
+
+In the odd factor the elements of order three are exactly (0,b,w)t<sup>j</sup> with j = 1 or 2. Indeed projection onto the a coordinate forces a = 0 and the geometric sum on b and w vanishes. There are 98 such elements. The 342 nonidentity elements of N have order seven and all remaining nonidentity elements have order 21. Thus squaring has the same cycles in both odd factors, and the central involution adds one leaf per cycle vertex.
+
+An element (a,c,z) of N commutes with (0,b,w)t<sup>j</sup> precisely when
+
+> c = 0,                    (2<sup>j</sup> − 1)z = δab.
+
+Each point of order three therefore sees seven points of N. Power 14 kills the binary and septenary coordinates and inverts the ternary one. Its image consists of the identity with 686 preimages and 98 points with 14 preimages each. Inversion pairs the latter into cycles, and all other points are leaves. This determines the functional graph.
+
+Cubing fixes the binary coordinate, kills the ternary one and permutes N by a unit. The fibre over a point of N has size one plus the number of commuting points of order three, since a unit power does not change its centraliser. For δ = 0 all 98 commute with the seven points (a,0,0). For δ = 1 only the identity commutes with all 98, since b varies. Including the two binary choices gives 14 versus 2 targets with 99 cube roots. □
+
+**Scope.** By Theorem 9 a smaller example at exponent 42 would have order 2,016, the only multiple of 42 strictly between 2,000 and 2,058. We have not excluded that order. The example below keeps both the 7-group and the 3-group elementary abelian.
+
+---
+
+## 8.1. A diagonal example
+
+**Example.** Two groups of exponent 42 and order 44,471,322 have isomorphic square graphs and matching fibre multisets for power 14, yet different cube graphs.
 
 **Construction.** Take C<sub>2</sub> × (V ⋊ U) with V of dimension seven over the field of seven elements and U of dimension three over the field of three elements. On coordinate i let u act by the scalar 2 raised to the value of a linear form ℓ<sub>i</sub>(u) modulo three. The two lists of coefficient rows are
 
@@ -280,11 +360,11 @@ Every cube in the odd factor is a translation, giving exponent 21 there. For a l
 
 > 1 + 2 Σ<sub>L with S contained in J(L)</sub> 7<sup>7 − |J(L)|</sup>.
 
-For 99 roots exactly the unique line with five fixed coordinates must contribute. Its five forms span the plane generated by 001 and 010. A support inside those five selects that line alone exactly when it uses two distinct forms, since one form annihilates a plane. The multiplicities are (3,1,1) and (2,2,1). Subtracting the nonzero vectors using only a single form from 7<sup>5</sup> − 1 gives 16,452 and 16,704. Doubling gives 32,904 and 33,408 targets. Cube graphs therefore differ. □
+For 99 roots exactly the unique line with five fixed coordinates must contribute. Its five forms span the plane generated by 001 and 010. A support inside those five selects that line alone exactly when it uses two distinct forms, since one form annihilates a plane. The multiplicities are (3,1,1) and (2,2,1). Subtracting the nonzero vectors using only a single form from 7<sup>5</sup> − 1 gives 16,452 and 16,704. Doubling gives 32,904 and 33,408 targets. Cube graphs therefore differ. The largest fibre in both groups lies over the identity of the odd factor and has size 3,939,111 by the same sum with empty support. □
 
 ---
 
-## 8.1. A control satisfying local congruences
+## 9. A control satisfying local congruences
 
 Remove the marked identities. For a set of points of colours other than p, the full set of common p neighbours, if nonempty, has size −1 modulo p. Indeed it comprises the order-p elements of a centraliser C. Cyclic rotation permutes the |C|<sup>p−1</sup> tuples of length p with product 1. The fixed tuples count the identity and elements of order p. All remaining orbits have length p. This includes the empty query and counts original points.
 
@@ -300,13 +380,15 @@ The three primary projections together recover the singleton graph. The first gr
 
 ---
 
-## 9. Limits and reproduction
+## 10. Limits and reproduction
 
-The unrestricted exponent-42 question remains open. The census gives no example requiring a pair test. Proposition 10 separates two individual maps, so it also leaves the pair question open. Failure of conditional independence alone remains inconclusive, as illustrated by the group of order 1,764 in Section 6.
+At exponent 42 Theorem A shows that individual witnesses need not combine even in pairs. No comparison in Theorem A passes all nine tests. The implication from pairwise to simultaneous equivalence remains open for groups.
 
 **Power graphs.** The directed power graph records arrows to distinct powers without exponent labels. Its undirected version forgets orientation as well. Cameron and Ghosh [9] study how this graph distinguishes groups, including finite abelian groups. Cameron [10] recovers the directed isomorphism type from the undirected one for finite groups. By [1, Theorem 1.7], ordinary power graph isomorphism already characterises simultaneous power equivalence. Proposition 1 supplies a primary-coordinate model for this known relation. The functional graph in Theorem 9 keeps only the arrow to the square.
 
-**Reproduction.** Use Python 3.10 or later with assertions enabled. Verify SHA256SUMS first. For Theorem 9 see extended.md for the GAP export, Python comparison and direct GAP verification. Run square_limit.py for Proposition 10.
+**Reproduction.** Use Python 3.10 or later with assertions enabled. Verify SHA256SUMS first. For Theorem 9 see extended.md for the GAP export, Python comparison and direct GAP verification. Run small_square.py and square_limit.py for Sections 8 and 8.1.
+
+**Theorem A.** Run separation.py. It computes all powers by multiplication, verifies both bijections on their lists and counts distinct rows for every failing pair in both versions at n = 2. The optional GAP script identify.g identifies the order-486 groups as SmallGroup(486,103) and SmallGroup(486,236), respectively.
 
 **Theorem 7.** Run census.py. It constructs multiplication tables, checks the identity and bijectivity of left translations, verifies associativity for generators in the first argument, and tests the exponent. The set of first arguments satisfying associativity is closed under products by successive applications of (ab)x = a(bx). The program verifies that its chosen generators reach the whole table. For the exponent it checks the 42nd power and excludes each maximal proper divisor 6, 14 and 21. The final output gives the six rows in Section 7 and the three successful comparisons. Completeness depends on the mathematical enumeration in Appendix A.
 
@@ -314,7 +396,7 @@ The unrestricted exponent-42 question remains open. The census gives no example 
 
 **Controls.** local_control.py checks the two decorated systems, closing neighbourhood families under intersections. It verifies one witness per ordered retention pattern arising from the 861 pairs. The construction is independent of the retained units. The smaller 117-state control in nine.py lacks the local congruences. The abstract incidence tests in review_check.py are additional stress tests and do not enumerate groups.
 
-The separate results on branching and the order-288 calculation belong to the companion notes. No theorem above depends on their structural claims.
+
 
 ---
 
@@ -391,6 +473,6 @@ The counts by construction are 6, 7, 10, 7 and 16 diagonal models in increasing 
 
 ## Provenance and review status
 
-The catalogue calculation and explicit examples await independent verification. Source links and questions for referees are in referee.md.
+The new bilinear examples and the catalogue calculation await independent verification. Source links and questions for referees are in referee.md.
 
 ### Repository · github.com/andebians/math-experiments · experiments/010

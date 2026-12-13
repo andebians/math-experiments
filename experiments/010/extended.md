@@ -11,8 +11,23 @@ python3 extended.py run42 > run42/extended.txt
 diff extended.txt run42/extended.txt
 diff pairs.txt run42/pairs.txt
 (cd run42 && gap -A -q -r -b --quitonbreak ../verify.g)
+python3 small_square.py
 python3 square_limit.py
 ```
+
+## Direct check without the catalogue search
+
+The [compressed witnesses](permutations.txt.gz) give complete permutations. Images of group generators alone would be insufficient because the bijections need not respect multiplication. To check the positive comparisons without running the enumeration, use the same GAP and SmallGrp versions as above.
+
+```sh
+set -e
+mkdir check87
+gzip -dc permutations.txt.gz > check87/permutations.txt
+awk '{print $1,$2,$3}' check87/permutations.txt | diff pairs.txt -
+(cd check87 && gap -A -q -r -b --quitonbreak ../verify.g)
+```
+
+This check still uses the catalogue and its element ordering. It validates the listed positives only. Reproduce the negative comparisons and completeness using the full procedure above.
 
 ## Reading the output
 
@@ -33,4 +48,4 @@ The 87 rows of [pairs.txt](pairs.txt) give order, first SmallGroups index and se
 1. [export.g](export.g) selects orders by prime factors and divisibility. For each retained group it writes the group index, identity index and maps of powers 21, 28, 36, 14, 24, 2. GAP also counts matching pairs using the odd-order and square-root signature proved in Section 7.2.
 2. [extended.py](extended.py) generates orders independently. The first three maps are primary projections. On the last two odd axes 14 and 24 act by generators 2 and 3 of the respective unit groups. The script reconstructs powers by coordinate lookup, checks the square map against GAP and uses the cycle and tree routine in [check.py](check.py). It compares the set of square matches with matches for the two individual fibre multisets and a degree signature of neighbourhood classes. These equalities are specific to this sample.
 3. For each square match it searches for an incidence isomorphism, lifts it by matching cyclic generator sets and checks all powers. [verify.g](verify.g) then reads the permutations back and evaluates all 42 powers directly in GAP. Both passes depend on the same catalogue. The smaller [census.py](census.py) enumeration is independent of GAP.
-4. [square_limit.py](square_limit.py) checks Proposition 10 separately using thirteen lines and 128 supports. It does not enumerate 44 million elements. The example fails an individual test, so the pairwise reconstruction question remains open.
+4. [small_square.py](small_square.py) checks Proposition 10 directly at order 2,058. [square_limit.py](square_limit.py) checks Section 8.1 using thirteen lines and 128 supports. It does not enumerate 44 million elements. The example fails an individual test, so the pairwise reconstruction question remains open.

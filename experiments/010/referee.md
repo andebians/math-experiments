@@ -1,8 +1,14 @@
 # Independent review request · Experiment 010
 
-[Revision 4 (PDF)](paper.pdf) · [Manuscript](paper.md) · [Technical self-review of revision 1](review.md)
+[Revision 5 (PDF)](paper.pdf) · [Manuscript](paper.md) · [Technical self-review of revision 1](review.md)
 
 **Question for the referee.** Do the proposed reconstructions actually yield one simultaneous bijection against an arbitrary comparison group of exponent 42, even though each tested pair has a separate witness? Please identify any unsupported inference by theorem and paragraph. A counterexample to a lemma or a suggested repair would be especially useful. The general implication for all groups is left open.
+
+### Revision 5
+
+Please start with Theorem A. Verify the two list witnesses and the distinct row count for each possible action on the cyclic factor of order seven. The base groups were already listed in Experiment 004. Which aspects of the general construction or the list criterion overlap with other work?
+
+The [stored permutations](permutations.txt.gz) now permit direct GAP verification without the search. See [instructions](extended.md).
 
 ### Points to examine
 
@@ -12,8 +18,8 @@
 4. **Theorem 7 and Appendix A.** Please check completeness independently, ideally by a SmallGroups census for the six orders 42, 84, 126, 168, 252 and 294. Scrutinise the exceptional order-168 case and the action parameters at 252 and 294. Can you confirm that the four counts suffice through order 335?
 5. **Proposition 8.** Check necessity by element orders and sufficiency by affine centres.
 6. **Theorem 9.** Can you independently reproduce the [87 matching pairs](pairs.txt) using a different implementation? Review the [verification chain](extended.md) and check the extra histogram match at 1,134.
-7. **Proposition 10.** Verify that a fibre of size 99 corresponds exactly to supports spanning the plane of the five fixed forms. Can smaller examples be found?
-8. **Section 8.1.** Does the 5,376-state abstract control satisfy all stated congruences? What additional conditions could rule out such systems?
+7. **Proposition 10.** Check both functional graphs at order 2,058. Can order 2,016 also fail? For Section 8.1 check the support count for 99 cube roots.
+8. **Section 9.** Does the 5,376-state abstract control satisfy all stated congruences? What additional conditions could rule out such systems?
 
 ### Revision 4
 
@@ -27,6 +33,8 @@ Run the following from experiments/010 with Python 3.10 or later and assertions 
 
 ```sh
 shasum -a 256 -c SHA256SUMS
+python3 separation.py
+python3 small_square.py
 python3 square_limit.py
 python3 census.py
 python3 local_control.py

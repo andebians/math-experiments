@@ -35,5 +35,6 @@ if __name__=='__main__':
     a,h,cycles,r = counts(A)
     b,k,other,s = counts(B)
     assert a==b and h==k and cycles==other
+    assert max(r)==max(s)==3939111
     assert r[99]==16452 and s[99]==16704
     print(2*27*7**7,a,cycles,'targets with 99 cube roots',2*r[99],2*s[99])

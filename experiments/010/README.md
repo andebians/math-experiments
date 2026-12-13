@@ -1,12 +1,14 @@
 # 010 · The hierarchy of simultaneous power maps on finite groups
 
-**Revision 4** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
+**Revision 5** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
 
 Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE.md)
 
 **Question.** Suppose every pair of integer exponents admits a common intertwining bijection between two finite groups. Can one bijection work for every exponent? The hierarchy was posed in [004](../004/note.tex), following the partition questions of Fernandes, Qureshi, Reis and Ribas, [On a class of combinatorial group invariants](https://arxiv.org/abs/2609.20516), §6.
 
-**Result.** At order $288^n$ a single individual-power class contains at least $n+1$ distinct two-power classes. The note gives a four-variable test and explains how direct products amplify any strict adjacent step. A strict step from two to three remains open here.
+**Theorem A.** Two groups of exponent 42 and order 3,402 match every single power map but fail exactly 98 of 861 pairs. This holds for both the central and inversion extensions. The bilinear construction recovers the order-486 example from [004](../004/note.tex) and gives a criterion for arbitrary lists at every dimension n ≥ 2. Run **python3 separation.py** for the direct check at n = 2. With GAP and SmallGrp, **gap -A -q -r -b --quitonbreak identify.g** identifies the base groups as (486,103) and (486,236). The implication from pairwise to simultaneous equivalence remains open.
+
+**Companion note.** At order $288^n$ a single individual-power class contains at least $n+1$ distinct two-power classes. The note gives a four-variable test and explains how direct products amplify any strict adjacent step. A strict step from two to three remains open here.
 
 **Prior work.** [004](../004/README.md) retains the examples, classification and original proofs. This experiment focuses on the hierarchy and reconstruction. The counting method is classical. No priority claim is made for the application or the explicit statistic.
 
@@ -18,7 +20,7 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 
 [Theorem 7 and Appendix A](paper.md) cover all 74 isomorphism types of exponent 42 through order 335. Among 481 same-order comparisons, four individual fixed-point counts already separate 478. The other three pairs have order 294 and pass all powers with a single verified permutation per pair. See the [enumeration proof](census.md) and run **python3 census.py** for the [direct computation](census.py). This part has no GAP dependency.
 
-[Theorem 9 and the extended census](extended.md) compare 607 groups through order 2,000. Exactly 87 of 14,089 comparisons pass squaring, and all 87 admit a simultaneous witness verified in GAP. [Proposition 10](square_limit.py) exhibits larger groups with matching square graphs and different cube graphs. Proposition 8 classifies all actions of a cyclic complement of order six on elementary abelian 7-groups up to simultaneous power equivalence.
+[Theorem 9 and the extended census](extended.md) compare 607 groups through order 2,000. Exactly 87 of 14,089 comparisons pass squaring, and all 87 admit a simultaneous witness verified in GAP. [Proposition 10](small_square.py) exhibits groups of order 2,058 with matching square graphs and different cube graphs. Proposition 8 classifies all actions of a cyclic complement of order six on elementary abelian 7-groups up to simultaneous power equivalence.
 
 The new [control](local_control.py) has 5,376 states, passes every exponent pair and satisfies the common-neighbour congruences. It fails a Sylow constraint. Run **python3 local_control.py** to check it.
 
