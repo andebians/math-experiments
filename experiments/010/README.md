@@ -1,12 +1,16 @@
 # 010 · The hierarchy of simultaneous power maps on finite groups
 
-**Revision 5** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
+**Revision 6** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
 
 Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE.md)
 
 **Question.** Suppose every pair of integer exponents admits a common intertwining bijection between two finite groups. Can one bijection work for every exponent? The hierarchy was posed in [004](../004/note.tex), following the partition questions of Fernandes, Qureshi, Reis and Ribas, [On a class of combinatorial group invariants](https://arxiv.org/abs/2609.20516), §6.
 
-**Theorem A.** Two groups of exponent 42 and order 3,402 match every single power map but fail exactly 98 of 861 pairs. This holds for both the central and inversion extensions. The bilinear construction recovers the order-486 example from [004](../004/note.tex) and gives a criterion for arbitrary lists at every dimension n ≥ 2. Run **python3 separation.py** for the direct check at n = 2. With GAP and SmallGrp, **gap -A -q -r -b --quitonbreak identify.g** identifies the base groups as (486,103) and (486,236). The implication from pairwise to simultaneous equivalence remains open.
+**Theorem A.** Two groups of exponent 42 and order 3,402 match every single power map but fail exactly 98 of 861 pairs. This holds for both the central and inversion extensions. The bilinear construction recovers the order-486 example from [004](../004/note.tex) and gives a criterion for arbitrary lists at every dimension n ≥ 2. Run **python3 separation.py** for direct checks in dimensions two and three. With p = 7 and the added factor of order three, 54 pairs fail in dimension two (order 100,842). With GAP and SmallGrp, **gap -A -q -r -b --quitonbreak identify.g** identifies the base groups as (486,103) and (486,236). The implication from pairwise to simultaneous equivalence remains open.
+
+**Theorem B.** For exponents with three distinct prime factors, each occurring once, a counterexample must have both commuting and noncommuting pairs of active points for every pair of colours. One cut and the size of one axis suffice when a face is complete or empty on active points. Run **python3 face.py** to check the counting step on 8,704 labelled examples.
+
+**Problem 6.3.** Section 7.2 counts the group types in each power class within the family of actions of a cyclic group of order six on elementary abelian 7-groups. Restricting the eigenvalues to primitive sixth roots gives arbitrarily large families of directly indecomposable examples.
 
 **Companion note.** At order $288^n$ a single individual-power class contains at least $n+1$ distinct two-power classes. The note gives a four-variable test and explains how direct products amplify any strict adjacent step. A strict step from two to three remains open here.
 

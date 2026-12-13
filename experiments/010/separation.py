@@ -4,41 +4,44 @@ from itertools import product
 from check import signature
 
 
-def multiply(x, y, dot, invert):
-    a,b,c,d,e,f,i,h = x
-    A,B,C,D,E,F,j,k = y
-    s = 1-2*i
-    u,v = (a*C+b*D,0) if dot else (a*C,b*C)
-    return ((a+A)%3,(b+B)%3,(c+s*C)%3,(d+s*D)%3,
-            (e+s*(E+u))%3,(f+s*(F+v))%3,i^j,(h+(s if invert else 1)*k)%7)
-
-
-def maps(q,dot,invert):
-    # The line-times-vector map needs only one input coordinate in B.
-    # The dot product needs only one output coordinate in W.
-    dims = [3]*6+[2,q]
-    dims[5 if dot else 3] = 1
-    xs = list(product(*(range(d) for d in dims)))
+def maps(p,q,dot,invert,dim):
+    # One of B,W is a line and the other is a copy of the first space.
+    line = list(product(range(p),repeat=1))
+    space = list(product(range(p),repeat=dim))
+    B,W = (space,line) if dot else (line,space)
+    xs = list(product(space,B,W,range(2),range(q)))
     number = {x:i for i,x in enumerate(xs)}
+
+    def mul(x,y):
+        a,b,w,i,h = x
+        c,d,z,j,k = y
+        sign = 1-2*i
+        beta = (sum(u*v for u,v in zip(a,d)),) if dot else tuple(d[0]*u for u in a)
+        return (tuple((u+v)%p for u,v in zip(a,c)),
+                tuple((u+sign*v)%p for u,v in zip(b,d)),
+                tuple((u+sign*(v+t))%p for u,v,t in zip(w,z,beta)),
+                i^j,(h+(sign if invert else 1)*k)%q)
+
     row = [0]*len(xs)
     powers = []
-    for _ in range(6*q):
+    for _ in range(2*p*q):
         powers.append(row)
-        row = [number[multiply(xs[j],x,dot,invert)] for j,x in zip(row,xs)]
+        row = [number[mul(xs[j],x)] for j,x in zip(row,xs)]
     assert not any(row)
-    assert all(any(powers[6*q//p]) for p in (2,3,7) if 6*q%p==0)
+    assert all(any(powers[len(powers)//r]) for r in (2,3,7) if len(powers)%r==0)
     return powers
 
 
-def match(g,h,by_row):
+def match(g,h,by_row,p):
+    yproj,zproj = (28,36) if p==3 else (36,28)
     def index(P):
-        points = list(zip(P[21],P[28],P[36]))
+        points = list(zip(P[21],P[yproj],P[zproj]))
         rows,cols = defaultdict(set),defaultdict(set)
         for x,y,z in points:
             if x:
                 rows[x].add(y)
                 cols[y].add(x)
-        for y in P[28]:
+        for y in P[yproj]:
             cols[y]  # include degree zero
         return points,rows,cols
     left,R,C = index(g)
@@ -46,15 +49,17 @@ def match(g,h,by_row):
     lookup = {v:i for i,v in enumerate(right)}
     assert len(lookup)==len(right)
     X = dict(zip(sorted(R),sorted(S),strict=True))
-    Z = dict(zip(sorted(set(g[36])),sorted(set(h[36])),strict=True))
+    Z = dict(zip(sorted(set(g[zproj])),sorted(set(h[zproj])),strict=True))
     def ymap(A,B):
         def reps(P,E,T):
-            return sorted((len(T[y]),y) for y in E if 0<y<P[2][y])
+            return sorted((len(T[y]),y) for y in E
+                          if y and all(y<P[t][y] for t in range(2,p)))
         Y = {0:0}
         for (i,y),(j,v) in zip(reps(g,A,C),reps(h,B,D),strict=True):
             if not by_row:
                 assert i==j
-            Y[y],Y[g[2][y]] = v,h[2][v]
+            for t in range(1,p):
+                Y[g[t][y]] = h[t][v]
         return Y
     Y = ymap(C,D)
     if by_row:
@@ -72,36 +77,37 @@ def match(g,h,by_row):
     return {t for t in range(42) if all(image[a]==h[t][b] for a,b in zip(g[t],image))}
 
 
-def test_pairs(g,h,invert):
-    X = {t for t in range(42) if t%2 and not t%3}
-    Y = {t for t in range(42) if not t%2 and t%3}
+def test_pairs(g,h,invert,dim,p,q):
+    X = {t for t in range(42) if t%2 and not t%p}
+    Y = {t for t in range(42) if not t%2 and t%p}
     all_t = set(range(42))
-    assert match(g,h,True)==all_t-Y and match(g,h,False)==all_t-X
+    assert match(g,h,True,p)==all_t-Y and match(g,h,False,p)==all_t-X
     def distinct(a,b):
         rows = defaultdict(set)
         for x,y in zip(a,b):
             rows[x].add(y)
         return len(set(map(frozenset,rows.values())))
     for t,u in product(X,Y):
-        extra = 7 if t%7 and u%7 else 1
-        assert distinct(g[t],g[u])==(3+extra if invert else 4*extra)
-        assert distinct(h[t],h[u])==(9+extra if invert else 10*extra)
+        extra = q if t%q and u%q else 1
+        assert distinct(g[t],g[u])==(p+extra if invert else (p+1)*extra)
+        assert distinct(h[t],h[u])==(p**dim+extra if invert else (p**dim+1)*extra)
+    assert len(X)*len(Y)==(98 if p==3 else 54)
     print(len(X)*len(Y),'separating pairs,',861-len(X)*len(Y),'matched')
 
 
-def compare(q,invert=False):
-    g,h = maps(q,False,invert),maps(q,True,invert)
+def compare(dim,q,invert=False,p=3):
+    g,h = maps(p,q,False,invert,dim),maps(p,q,True,invert,dim)
     assert all(signature(a)==signature(b) for a,b in zip(g,h))
-    if q==7:
-        test_pairs(g,h,invert)
-    s,t = (3,4) if q==1 else (21,28)
-    for system,n in ((g,3),(h,9)):
+    if q>1:
+        test_pairs(g,h,invert,dim,p,q)
+    s,t = (3,4) if q==1 else (21,28 if p==3 else 36)
+    for system,n in ((g,p),(h,p**dim)):
         rows = defaultdict(set)
         for x,y in zip(system[s],system[t]):
             rows[x].add(y)
-        assert rows[0]==set(system[t]) and len(rows[0])==243
+        assert rows[0]==set(system[t]) and len(rows[0])==p**(2*dim+1)
         del rows[0]
-        assert len(rows)==(189 if invert else 27) and all(len(r)==9 for r in rows.values())
+        assert len(rows)==p**(dim+1)*(q if invert else 1) and all(len(r)==p**dim for r in rows.values())
         classes = Counter(map(frozenset,rows.values()))
         assert sorted(classes.values())==[len(rows)//n]*n
         print(len(system[0]),'elements,',len(system),'residues,',(s,t),
@@ -111,6 +117,9 @@ def compare(q,invert=False):
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
-    compare(1)
-    compare(7)
-    compare(7,True)
+    for dim in (2,3):
+        compare(dim,1)
+        compare(dim,7)
+        compare(dim,7,True)
+    for invert in (False,True):
+        compare(2,3,invert,p=7)
