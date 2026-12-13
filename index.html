@@ -14,7 +14,9 @@ a { text-underline-offset: .16em; }
 table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: .95rem; }
 th, td { padding: .8rem .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
 thead th { font-size: .85rem; }
-tbody th, td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+tbody th { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td:last-child a { overflow-wrap: anywhere; }
+section td:nth-child(2) { width: 28%; }
 tbody th { font-weight: normal; }
 td:nth-child(2) { width: 40%; }
 .note { font-size: .9rem; }
@@ -71,13 +73,13 @@ td:nth-child(2) { width: 40%; }
 <th scope="row">007</th>
 <td><a href="experiments/007/index.html">Height Bounds for Preimages of (x, y) &#8614; x<sup>n</sup> + 3y<sup>n</sup> from a Formal Effective abc Theorem</a></td>
 <td>Revision 5: height bounds formally verified without hypotheses, from OpenAI's Lean proof of effective abc (compiled and kernel-replayed here, not reviewed by a human); by a hand argument from two further Lean theorems of the release, injectivity for all odd n above a threshold that involves a constant the release does not give; the announced injectivity statement, with its explicit threshold, still assumed; revisions 2&ndash;4 formally verified relative to two unproved announced statements; novelty low; not independently reviewed</td>
-<td><a href="https://certxiv.org/abs/certxiv:2612.00058/a-conditional-height-bound-for-preimages-of-x-y-x-n-3y-n">certxiv:2612.00058</a> (revision 4)</td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00058v3">certxiv:2612.00058v3</a> (revision 5, TCB-2)</td>
 </tr>
 <tr>
 <th scope="row">008</th>
 <td><a href="experiments/008/index.html">Rational Distances Between Two Planar Point Sets</a></td>
 <td>Sharpening of a known theorem, with unconditional and conditional consequences; partial result for seven anchors, and an example (proposed by an AI review on certXiv) showing that eight anchors cannot be lowered to seven; an arithmetic upgrade conditional on the unrefereed OpenAI manuscripts on abc and Vojta's conjecture, and unconditional results for irrational squared distances (revision 10); parts of the proofs formally verified; not independently reviewed</td>
-<td><a href="https://certxiv.org/abs/certxiv:2612.00060/rational-distances-between-two-planar-point-sets">certxiv:2612.00060</a></td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00060">certxiv:2612.00060</a> (v3, revision 9). Revision 10 submitted as v4.</td>
 </tr>
 <tr>
 <th scope="row">009</th>
@@ -94,6 +96,37 @@ td:nth-child(2) { width: 40%; }
 </tbody>
 </table>
 </div>
+<section aria-labelledby="follow-ups">
+<h2 id="follow-ups">Possible follow-up papers from Experiment 004</h2>
+<p>These are proposed directions for 011–014. The numbers are provisional. The arguments are already public as <a href="https://github.com/andebians/math-experiments/tree/main/experiments/004/#research-addenda-12-december-2026">addenda to 004</a>. Before treating any of them as a separate paper, check the proofs independently, review the literature and identify the contribution beyond <a href="https://certxiv.org/abs/certxiv:2612.00056">004</a> and <a href="https://certxiv.org/abs/certxiv:2612.00066">010</a>.</p>
+<div class="table-wrap" role="region" aria-labelledby="follow-ups" tabindex="0">
+<table>
+<thead><tr><th scope="col">Proposed experiment</th><th scope="col">Working topic</th><th scope="col">Question and starting point</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">011</th>
+<td><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/abelian-sylow.md">Separation with elementary abelian Sylow subgroups</a></td>
+<td>Can individual power maps agree without a common bijection even for a split extension with elementary abelian kernel and complement? Check the proposed counterexamples to the first open question in 004.</td>
+</tr>
+<tr>
+<th scope="row">012</th>
+<td><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/mixed-primes.md">Colouring the graph of mixed prime pairs</a></td>
+<td>How many powers suffice for reconstruction? Develop the <a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/prime-powers.md">one-power-per-prime bound</a> using graph colouring and investigate whether odd cycles can force a third power.</td>
+</tr>
+<tr>
+<th scope="row">013</th>
+<td><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/rotation-family.md">Rotation families and the choice of exponents</a></td>
+<td>How many pairwise equivalence classes can share all individual power graphs? Study the family where powers 35 and 36 agree together but powers 2 and 3 separate the groups. Compare the <a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/rotation-reconstruction.md">reconstruction theorem for separate twists</a>.</td>
+</tr>
+<tr>
+<th scope="row">014</th>
+<td><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/hall-pair.md">Two powers for coprime split extensions</a></td>
+<td>Can two powers recover the whole system for coprime abelian kernels and abelian complements with arbitrarily many prime divisors? Test the rooted-tree counting argument and its limits for <a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/dihedral.md">nonabelian complements</a>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <h2>Publications and verification</h2>
 <p class="note">The Preprint column links associated preprints across repositories (e.g. CertXiv and arXiv), using their full archive identifiers. A dash indicates that no associated preprint is listed here. Preprint publication, computational verification, formal verification, author confirmation of replication, and independent peer review are distinct. See the individual experiments for exact hypotheses, verification scope, novelty assessments, and limitations.</p>
 <p>Source: <a href="https://github.com/andebians/math-experiments">github.com/andebians/math-experiments</a></p>
