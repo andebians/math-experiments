@@ -20,7 +20,7 @@ footer{border-top:1px solid;margin-top:2rem;padding-top:1rem;font-size:.92rem}
 <h1>The hierarchy of simultaneous power maps on finite groups</h1>
 <aside>Suppose every pair of exponents admits a common bijection between two finite groups that respects both powers. Must one bijection respect all powers?</aside>
 <p>This question is open in our notes. The distinction is whether the bijection can depend on the chosen pair. At exponent 42 there are 861 unordered pairs of distinct residues to consider.</p>
-<h2>Research manuscript · Revision 7</h2>
+<h2>Research manuscript · Revision 8</h2>
 <p><a href="paper.pdf">Reconstructing power maps from exponent pairs (PDF)</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/paper.md">Editable manuscript</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/referee.md">Referee questions and revision notes</a></p>
 <h2>When two maps reveal more than one</h2>
 <p>Two groups of order 3,402 match each power separately. Exactly 98 exponent pairs distinguish them. Theorem A describes every failing list for an infinite family.</p>
@@ -28,6 +28,8 @@ footer{border-top:1px solid;margin-top:2rem;padding-top:1rem;font-size:.92rem}
 <h2>What a counterexample would require</h2>
 <p>For a product of three distinct primes each pair of prime orders must exhibit both commuting and noncommuting pairs. Theorem B reconstructs the full system if one of these relations is uniform.</p>
 <p><a href="face.py">Check the counting argument</a> · <a href="coverage.txt">498 of 607 groups covered</a></p>
+<p>The other 109 groups all satisfy further criteria in Sections 6–8. In 106 of them the Sylow 7-subgroup is normal.</p>
+<p><a href="mixed.txt">Mixed cases by catalogue index</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/extended.md">Reproduce without GAP</a></p>
 <h2>Exponent 42 through order 2,000</h2>
 <p>Among 607 groups, 87 of 14,089 comparisons pass squaring. Every one admits a simultaneous witness verified directly in GAP. Two groups of order 2,058 have identical square graphs and different cube graphs. A separate calculation at order 2,016 establishes minimality at exponent 42, conditional on the catalogues.</p>
 <p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/extended.md">Reproduce the census</a> · <a href="extended.txt">Counts</a> · <a href="pairs.txt">Matching pairs</a> · <a href="small_square.py">Check the order-2,058 example</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/boundary.md">Order 2,016</a></p>

@@ -1,12 +1,12 @@
 # Reconstructing power maps from exponent pairs
 
-### Math Experiments · Experiment 010 · Revised draft 7 · 13 December 2026
+### Math Experiments · Experiment 010 · Revised draft 8 · 13 December 2026
 
-**Abstract.** We give a self-contained affirmative answer to Problem 6.1 of [1], a separation already known [2,7,8]. Our groups of exponent 42 and order 3,402 match every power individually but fail 98 of 861 pairs. For a product of three distinct primes, one pair and one image size recover the simultaneous system if one pair of colours has uniform commutation. The unrestricted pairwise implication remains open. A computer-assisted proof gives 2,058 as the least order at exponent 42 where isomorphic square graphs fail to determine all powers up to one bijection.
+**Abstract.** We give a self-contained affirmative answer to Problem 6.1 of [1], a separation already known [2,7,8]. Our groups of exponent 42 and order 3,402 match every power individually but fail 98 of 861 pairs. For a product of three distinct primes, one pair and one image size recover the simultaneous system if one pair of colours has uniform commutation. The unrestricted pairwise implication remains open. A computer-assisted proof conditional on the GAP catalogues SmallGrp and PerfGrp gives 2,058 as the least order at exponent 42 where isomorphic square graphs fail to determine all powers up to one bijection.
 
 ## 1. The common witness problem
 
-For a finite group G let P<sub>t</sub>(x) = x<sup>t</sup>. A witness for a list T is a bijection f from G to H satisfying
+For a finite group G let Pow<sub>t</sub>(x) = x<sup>t</sup>. A witness for a list T is a bijection f from G to H satisfying
 
 > f(x<sup>t</sup>) = f(x)<sup>t</sup>   for every x in G and every t in T.
 
@@ -14,7 +14,7 @@ Write G ≡<sub>k</sub> H when each list of length k has a witness, allowing rep
 
 Larson [6] and Fernandes, Qureshi, Reis and Ribas [1, Problem 6.1] study the individual and simultaneous relations. Their separation is known [2,7,8]. Experiment 004 [2] asks about the intermediate pairwise relation studied here. Reconstruction means recovering all power maps up to one bijection. Multiplication need not be recovered.
 
-**Main results.** Section 3 reduces pairwise equivalence to nine tests at exponent 42. Section 4 proves Theorem A. By Theorem B (Section 5), if the exponent is a product of three distinct primes, a counterexample must have both commuting and noncommuting active pairs on every side. It covers 498 of 607 catalogue groups through order 2,000. Sections 6–8 give other sufficient criteria. Section 9 counts types for [1, Problem 6.3] and Section 10 proves the sharp bound for squaring.
+**Main results.** Section 3 reduces pairwise equivalence to nine tests at exponent 42. Section 4 proves Theorem A. By Theorem B (Section 5), if the exponent is a product of three distinct primes, a counterexample must have both commuting and noncommuting active pairs on every side. It covers 498 of 607 catalogue groups through order 2,000. The criteria of Sections 6–8 cover the other 109 (Section 9.4). Section 9 counts types for [1, Problem 6.3] and Section 10 proves the sharp bound for squaring.
 
 **Status.** AI-generated research manuscript under human direction. The arguments have not received independent expert review or formal verification. No priority claim is made.
 
@@ -142,20 +142,20 @@ If both retain Z, in the central case each row gives seven distinct sets with di
 
 **Theorem B.** Let G and H have the same exponent, a product of three distinct primes. Label the axes A<sub>1</sub>, A<sub>2</sub>, A<sub>3</sub> so that the third prime is odd. Suppose in G either every active point of the second axis commutes with every active point of the third, or none of these pairs commute. Then the following two data suffice to establish simultaneous equivalence.
 
-> A common witness for the first projection and power P<sub>d</sub>
+> A common witness for the first projection and power Pow<sub>d</sub>
 > Equal image sizes for the third projection
 
 Here d has respective residues 0, 1, −1 at the three primes. No commutation hypothesis is imposed on H. In particular pairwise equivalence suffices, since the second datum follows even from individual equivalence. Either of the last two axes can be chosen third if both primes are odd.
 
-**Proof.** Such a d exists by the Chinese remainder theorem. Composing P<sub>d</sub> with itself projects onto the opposite face. The images of this projection and the first meet only at 1. The witness therefore identifies the first axis and the face with their origins and recovers their incidence by simultaneous projection. The fixed points of P<sub>d</sub> on the face are exactly A<sub>2</sub> since inversion fixes no active point of A<sub>3</sub>.
+**Proof.** Such a d exists by the Chinese remainder theorem. Composing Pow<sub>d</sub> with itself projects onto the opposite face. The images of this projection and the first meet only at 1. The witness therefore identifies the first axis and the face with their origins and recovers their incidence by simultaneous projection. The fixed points of Pow<sub>d</sub> on the face are exactly A<sub>2</sub> since inversion fixes no active point of A<sub>3</sub>.
 
-Write m and n for the second and third axis sizes, including 1. The moving part of the face has m(n − 1) points in the complete case and n − 1 in the empty case. These are the maximum and minimum since each active third point occurs with the second origin. Equality forces the same alternative in H.
+Write s<sub>2</sub> and s<sub>3</sub> for the second and third axis sizes, including 1. The moving part of the face has s<sub>2</sub>(s<sub>3</sub> − 1) points in the complete case and s<sub>3</sub> − 1 in the empty case. These are the maximum and minimum since each active third point occurs with the second origin. Equality forces the same alternative in H.
 
-For T contained in A<sub>1</sub> write F(T) and M(T) for the counts of fixed and moving face points incident with all of T. Write C(T) for the number of active third points commuting with all of T. Then
+For T contained in A<sub>1</sub> write Fix(T) and Mov(T) for the counts of fixed and moving face points incident with all of T. Write Com(T) for the number of active third points commuting with all of T. Then
 
-> C(T) = M(T)/F(T)   in the complete case,     C(T) = M(T)   in the empty case.
+> Com(T) = Mov(T)/Fix(T)   in the complete case,     Com(T) = Mov(T)   in the empty case.
 
-In the first case the F(T) fixed points give the possible second coordinates independently of the third. In the second case only the second origin is available. Since F(T) ≥ 1 all C(T) are determined. If h(S) counts active third points with exact first-axis neighbourhood S, then C(T) is the sum of h(S) over S containing T. Descending by size recovers every h(S). Match these classes and the third origin, retaining the witness on the first two axes. The uniform relation completes the graph. Proposition 1 applies. □
+In the first case the Fix(T) fixed points give the possible second coordinates independently of the third. In the second case only the second origin is available. Since Fix(T) ≥ 1 all Com(T) are determined. If h(S) counts active third points with exact first-axis neighbourhood S, then Com(T) is the sum of h(S) over S containing T. Descending by size recovers every h(S). Match these classes and the third origin, retaining the witness on the first two axes. The uniform relation completes the graph. Proposition 1 applies. □
 
 ---
 
@@ -299,6 +299,53 @@ For b = 7, n = 2 and nonabelian K of order 21 the order is 37,044. Eligible none
 
 ---
 
+## 8.2. Matching points by their two degrees
+
+When each face has both edges and nonedges on active points, Theorem B no longer applies. We give three sufficient criteria for G ≡<sub>2</sub> H to imply G ≡<sub>∞</sub> H. Each hypothesis concerns G alone. In Sections 8.2–8.3 all neighbourhoods and degrees exclude the origins unless explicitly stated. Write N<sub>i</sub>(u) for the active neighbours of u of colour i.
+
+**Proposition C (two degrees).** On each axis group active points by the ordered pair of their degrees towards the other two colours. Suppose in each resulting class at least one of the two neighbourhoods is constant. The three weight pairs suffice.
+
+**Proof.** For each pair of axes the weight witness preserves their incidence and both degrees at each endpoint. The degree into the displayed opposite axis follows from the positive cells. The degree into the omitted axis is the entry against 1 minus one. Thus the three witnesses induce the same correspondence of degree classes. Constancy towards either axis transfers by the witness for that relation.
+
+For each class choose the bijection given by the witness towards the side where the neighbourhood may vary, choosing either side if both are constant. On any one relation the resulting endpoint maps therefore differ from its original witness only by replacements within classes constant towards the opposite endpoint. Such replacements preserve the relation even when made at both ends. Restoring the marked origins gives Proposition 1. □
+
+**Proposition D (cell counts).** For active y and z form the triple
+
+> ( |N<sub>2</sub>(y)|,   |N<sub>2</sub>(z)|,   |N<sub>2</sub>(y) ∩ N<sub>2</sub>(z)| ).
+
+If adjacency depends only on this triple, the cut (21,2) and weight (28,36) suffice.
+
+**Proof.** The cut identifies the first two relations on a common X, so it identifies the triple at every position. The weight matrix counts the edges for each triple. At a positive cell the entry minus one gives the last component, and the margins against 1 give the degrees after subtracting one. Each triple therefore has either zero edges or as many edges as positions, in both groups. This forces the third relation on the cut labels and proves the claim. □
+
+---
+
+## 8.3. Recovering disjoint sets of neighbours
+
+**Proposition E.** Among active involutions let B consist of those adjacent to all active Z points. Suppose each member of B sees all active Y points and every active z with an active Y neighbour satisfies N<sub>2</sub>(z) = B.
+
+Consider separately the active X points outside B and the active Y points. On each side retain only points with a nonempty Z neighbourhood. Assume the following on each side.
+
+**(i)** Any two of their Z neighbourhoods are identical or disjoint.
+
+**(ii)** For distinct retained points, equality of their Z neighbourhoods depends only on the number of common active neighbours on the opposite side of the XY relation, counting B when applicable.
+
+Then the three weight pairs and the cuts (21,2) and (28,9) suffice for simultaneous equivalence.
+
+**Proof.** The XY weight identifies the XY relation and both endpoint degrees into Z, hence B and the retained points. The XZ weight identifies B on that relation and the Z degrees into Y. Consequently both initial hypotheses hold in H as well.
+
+We show that the equality rules transfer to the particular XY labelling just chosen. On X the cut (21,2) sees the entire XY and XZ relations together. Hence the rule in (ii) and disjointness in (i) transfer, even if this cut uses a different XY labelling. The rule is expressed solely in terms of the common-neighbour count on XY.
+
+On Y the cut (28,9) fixes the X part of the opposite face and moves precisely the points with active Z component. It therefore sees XY. For a nonempty set T of active Y points, the number of moving columns incident with all of T equals
+
+> (1 + |B|) · | ⋂<sub>y in T</sub> N<sub>7</sub>(y) |.
+
+Indeed any contributing z has exactly B and the marked origin available as its X coordinates, and all these coordinates see T. Applying this formula to singletons and pairs transfers both conditions on Y, including the same equality rule.
+
+Thus the XY weight matching respects both partitions by identical nonempty Z neighbourhoods. Corresponding blocks use equally many Z points by their degrees. Their Z sets are disjoint even across the two sides by the initial hypothesis. Match these sets separately and then the unused Z points. All active Z points also see B. This completes the graph isomorphism. □
+
+
+---
+
 ## 9. A complete comparison below order 336
 
 **Theorem 7 (computer-assisted).** For groups of equal order at most 335 and exponent 42, the four counts of solutions of x<sup>d</sup> = 1 for d = 2, 3, 6, 7 determine the simultaneous power system. Hence individual, pairwise and simultaneous equivalence coincide in this range. Among 74 isomorphism types exactly three unordered pairs of distinct types are simultaneously equivalent. All three occur at order 294.
@@ -389,6 +436,24 @@ There are (a + 1)(b + 1) choices and ε fixed choices, proving the formula. □
 
 ---
 
+## 9.4. The 109 groups with three mixed relations
+
+Among the 607 groups in Section 9.3, Theorem B leaves 109 groups with all three relations mixed. The largest contribution is 41 out of the 84 groups at order 1,764. A normal Sylow 7-subgroup occurs in 106 of the 109. To check normality compare the size of the augmented Z axis with the 7-part of the order. Every Sylow 7-subgroup in this range is elementary abelian and their union is Z. The three exceptions have catalogue indices (1008,885), (1008,887) and (1176,219).
+
+**A simple subcase.** In 45 of the 109 groups the augmented Z axis has size seven. Here the weight (21,28) alone suffices. Its entry at the origins gives |Z|. All six active Z points generate the same subgroup in either group. Thus each X or Y point sees all six or none, according to its entry against the opposite origin. The positive cells already give XY.
+
+**Coverage by structural criteria.** Apply the following tests in order, counting each group at its first success. The hypotheses are checked directly from the coloured graph by mixed.py. For Theorem 3 the script compares integer products of cell and marginal counts within each degree class.
+
+> Theorem 5       75          Theorem 3        2          Proposition C       29
+> Proposition D      1          Proposition E       2          Uncovered          0
+
+The last three cases all have order 1,764. Index 135 satisfies the cell criterion. Indices 134 and 137 satisfy Proposition E. In 134 the set B is empty. For the retained involutions the counts of common Y neighbours are zero within a block and two across blocks. For retained Y points the common X counts are zero or seven within a block and one across blocks. In 137 there is one point in B and no retained involutions. The common X counts on Y are one or fifteen within a block and three across blocks.
+
+**Interpretation.** The criteria overlap. For example, Proposition C alone covers 100 groups and Proposition D covers 64. Every mixed group here therefore has a structural reconstruction argument whose hypotheses can be checked on that group alone. This is a coverage result. The square graph already decides every comparison in this census, and the criteria have not been shown to exhaust larger groups.
+
+
+---
+
 ## 10. The least failure of squaring at exponent 42
 
 **Proposition 10.** Two groups of exponent 42 and order 2,058 have isomorphic functional graphs for powers 2 and 14 separately but different cube graphs.
@@ -433,7 +498,7 @@ At exponent 42 Theorem A shows that individual witnesses need not combine even i
 
 **Power graphs.** The directed power graph records arrows to distinct powers without exponent labels. Its undirected version forgets orientation as well. Cameron and Ghosh [9] study how this graph distinguishes groups, including finite abelian groups. Cameron [10] recovers the directed isomorphism type from the undirected one for finite groups. By [1, Theorem 1.7], ordinary power graph isomorphism already characterises simultaneous power equivalence. Proposition 1 supplies a primary-coordinate model for this known relation. The functional graph in Theorem 9 keeps only the arrow to the square.
 
-**Reproduction.** Use Python 3.10 or later with assertions enabled. Verify SHA256SUMS first. For Theorem 9 see extended.md for the GAP export, Python comparison and direct GAP verification. Run small_square.py for Proposition 10 and face.py for the subset inversion in Theorem B.
+**Reproduction.** Use Python 3.10 or later with assertions enabled. Run replay.py for the Python comparisons using the archived GAP outputs, including mixed.py and boundary.py. This checks the manifest but cannot certify the exports or catalogue completeness. For Theorem 9 see extended.md for the GAP export, Python comparison and direct GAP verification. Run small_square.py for Proposition 10 and face.py for the subset inversion in Theorem B.
 
 **Theorem A.** Run separation.py. It computes all powers by multiplication, verifies both bijections on their lists and counts distinct rows for every failing pair for both actions at n = 2, 3 for p = 3 and at n = 2 for p = 7. The optional GAP script identify.g identifies the order-486 groups as SmallGroup(486,103) and SmallGroup(486,236), respectively.
 
@@ -498,27 +563,27 @@ The GAP installation in [11] has no direct SmallGroups catalogue at this order. 
 
 **Solvability.** If G is insoluble, the last nontrivial term of its derived series is a nontrivial perfect group whose order divides 2,016 and whose exponent divides 42. For each divisor greater than one, complements.g checks the perfect group catalogue [12]. The only entries occur at orders 168, 336 and 504, one each, with respective exponents 84, 168 and 126. This excludes such a term.
 
-**Normal case.** Let P be a Sylow 7-subgroup. If normal, it splits off as kernel by Appendix A.1. Its complement Q has order 288 and exponent six. The action is an arbitrary homomorphism from Q to the units modulo seven.
+**Normal case.** Let S be a Sylow 7-subgroup. If normal, it has a complement by Appendix A.1. The averaging argument there requires only an elementary abelian kernel of order coprime to its index, here seven and 288. Its complement Q has order 288 and exponent six. The action is an arbitrary homomorphism from Q to the units modulo seven.
 
-**Nonnormal case.** Write D and J for the largest normal 2- and 3-subgroups. Their product F is abelian since the two normal subgroups commute and the Sylow subgroups are abelian. Every normal nilpotent subgroup lies in F, since its Sylow subgroups are characteristic in it and P is not normal. We claim that the centraliser of F is F. Otherwise in the quotient by F choose a minimal nontrivial normal subgroup inside the centraliser modulo F. It is abelian by solvability. Its preimage has commutator subgroup inside F and centralises F, so is nilpotent, a contradiction.
+**Nonnormal case.** Write D and J for the largest normal 2- and 3-subgroups. Their product Fit is abelian since the two normal subgroups commute and the Sylow subgroups are abelian. Every normal nilpotent subgroup lies in Fit, since its Sylow subgroups are characteristic in it and S is not normal. We claim that the centraliser of Fit is Fit. Otherwise in the quotient by Fit choose a minimal nontrivial normal subgroup inside the centraliser modulo Fit. It is abelian by solvability. Its preimage has commutator subgroup inside Fit and centralises Fit, so is nilpotent, a contradiction.
 
-It follows that P acts nontrivially on D since the automorphism group of J has order dividing 48. A nontrivial irreducible binary representation of a group of order seven has dimension three. Indeed the six nontrivial seventh roots in the field of eight elements form two orbits of size three under squaring. The polynomial of seventh roots has no repeated roots. Thus D has dimension three, four or five, and the image E of the operator g − 1 on D for a generator g of P has dimension exactly three.
+It follows that S acts nontrivially on D since the automorphism group of J has order dividing 48. A nontrivial irreducible binary representation of a group of order seven has dimension three. Indeed the six nontrivial seventh roots in the field of eight elements form two orbits of size three under squaring. The polynomial of seventh roots has no repeated roots. Thus D has dimension three, four or five, and the image E of the operator g − 1 on D for a generator g of S has dimension exactly three.
 
 ---
 
 ## B.2. The second list and its verification
 
-The quotient by D has order 252, 126 or 63. Its Sylow 7-subgroup is normal by Appendix A.2 or Sylow counting. Hence DP is normal. Conjugating P inside DP does not change E because D is abelian. Thus E is normal in G. In DP the subgroup D is the product of E and the fixed space of P. Every conjugate of P in G is conjugate to P inside DP by Sylow conjugacy, hence by an element of E alone. Consequently
+The quotient by D has order 252, 126 or 63. At 252 the transfer argument of Appendix A.2 applies unchanged, since it uses only that order and the exponent bound inherited by the quotient. At 126 and 63 Sylow counting suffices. Thus the Sylow 7-subgroup of the quotient is normal. Hence DS is normal. Conjugating S inside DS does not change E because D is abelian. Thus E is normal in G. In DS the subgroup D is the product of E and the fixed space of S. Every conjugate of S in G is conjugate to S inside DS by Sylow conjugacy, hence by an element of E alone. Consequently
 
-> G = E ⋊ N<sub>G</sub>(P).
+> G = E ⋊ N<sub>G</sub>(S).
 
-Indeed an element of E normalising P centralises it, since the commutators lie in both E and P. There are no nonzero fixed vectors on E. The normaliser has order 252 and is P ⋊ Q for a complement Q of order 36 and exponent six.
+Indeed an element of E normalising S centralises it, since the commutators lie in both E and S. There are no nonzero fixed vectors on E. The normaliser has order 252 and is S ⋊ Q for a complement Q of order 36 and exponent six.
 
-**Actions.** Identify E with the additive field of eight elements. Choose a generator of P acting by multiplication by a prescribed primitive element α, which is possible by changing generator. Any binary linear map normalising this scalar group conjugates multiplication by α to multiplication by a root of its minimal polynomial. Thus the only possible powers are 1, 2 and 4. After composing with an inverse field automorphism the map commutes with α and hence is scalar multiplication. The image of Q in this normaliser of order 21 has order one or three, so by scalar conjugation we can take it inside the group generated by squaring. Indeed the scalar subgroup together with this order-three group generates the normaliser. The action is therefore given by one homomorphism Q → C<sub>3</sub>, also specifying the conjugation action on P.
+**Actions.** Identify E with the additive field of eight elements. Choose a generator of S acting by multiplication by a prescribed primitive element α, which is possible by changing generator. Any binary linear map normalising this scalar group conjugates multiplication by α to multiplication by a root of its minimal polynomial. Thus the only possible powers are 1, 2 and 4. After composing with an inverse field automorphism the map commutes with α and hence is scalar multiplication. The image of Q in this normaliser of order 21 has order one or three, so by scalar conjugation we can take it inside the group generated by squaring. Indeed the scalar subgroup together with this order-three group generates the normaliser. The action is therefore given by one homomorphism Q → C<sub>3</sub>, also specifying the conjugation action on S.
 
-**Calculation.** SmallGrp gives nine possible Q at 288 and five at 36. For each prime ℓ needed, enumerate maps to C<sub>ℓ</sub> including zero, retaining every target generator choice. The count equals the ℓ-part of the abelianisation since Q has exponent six. In the normal case combine the two characters independently. This gives 586 normal and 23 nonnormal models. The number of group types need not equal 609.
+**Calculation.** SmallGrp gives nine possible Q at 288 and five at 36. For each prime ℓ needed, enumerate maps to C<sub>ℓ</sub> including zero, retaining every target generator choice. The count equals the ℓ-part of the abelianisation since Q has exponent six. In the normal case combine the two characters independently. This gives 586 normal and 23 nonnormal models. These are parameter choices, with no removal of isomorphic duplicates.
 
-The 609 models yield 54 distinct square graph signatures by the cycle algorithm of Section 9.3. For each signature keep one representative. For all 555 other models, boundary.py constructs a permutation to its representative and verifies every element at all 42 powers by the extension law. GAP checks the local powers separately using affine permutations. See boundary.md for reproduction. □
+The 609 models yield 54 distinct square graph signatures by the cycle algorithm of Section 9.3. This counts functional graph types and does not give the number of group isomorphism types. For each signature keep one representative. For all 555 other models, boundary.py constructs a permutation to its representative and verifies every element at all 42 powers by the extension law. GAP checks the local powers separately using affine permutations. See boundary.md for reproduction. □
 
 ---
 
@@ -550,6 +615,6 @@ The 609 models yield 54 distinct square graph signatures by the cycle algorithm 
 
 ## Provenance and review status
 
-The order-2,016 reduction and computational results await independent expert review. Source links and questions for referees are in referee.md.
+The criteria in Sections 8.2–8.3 and the order-2,016 reduction await independent expert review. Source links and questions for referees are in referee.md.
 
 ### Repository · github.com/andebians/math-experiments · experiments/010

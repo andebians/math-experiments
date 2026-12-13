@@ -1,5 +1,15 @@
 # Experiment 010 · Reproducing Theorem 9
 
+## Without GAP
+
+From experiments/010 run **python3 replay.py** with Python 3.10+ (standard library, including LZMA support, assertions enabled). It checks the SHA256 manifest, reads the [archived GAP outputs](tables.tar.xz) into a temporary directory and compares the results of extended.py, coverage.py, mixed.py and boundary.py against the published tables. It independently evaluates the [87 stored permutations](permutations.txt.gz) against all 42 powers reconstructed from the exports.
+
+This repeats the Python computations. It does not regenerate the catalogue data, verify their completeness, run the GAP code or check all the other examples in the manuscript. In particular, the perfect-group report is a stored input. For a fresh check use the commands below and the [order-2,016 instructions](boundary.md).
+
+To rebuild the archive in a scratch copy, collect gap.log and the 19 order files from run42 together with q36.txt, q288.txt, affine.txt and boundary.log from run2016 in one directory DIRECTORY. Run **python3 replay.py --pack DIRECTORY**. This overwrites the archive. Compare the decompressed contents as compression can differ by library version.
+
+## Fresh GAP exports
+
 Use a fresh output directory, GAP 4.16.1 with [SmallGrp 1.7.0](https://gap-packages.github.io/smallgrp/), and Python 3.10+ with assertions enabled. Run from experiments/010. Keep the same GAP installation throughout because the permutation indices refer to AsSSortedList. The output directory contains generated files only.
 
 ```sh
@@ -9,6 +19,8 @@ mkdir run42
 (cd run42 && gap -A -q -r -b --quitonbreak ../export.g > gap.log)
 python3 coverage.py run42 > run42/coverage.txt
 diff coverage.txt run42/coverage.txt
+python3 mixed.py run42 > run42/mixed.txt
+diff mixed.txt run42/mixed.txt
 python3 extended.py run42 > run42/extended.txt
 diff extended.txt run42/extended.txt
 diff pairs.txt run42/pairs.txt
@@ -22,6 +34,10 @@ python3 square_limit.py
 [coverage.py](coverage.py) runs the decoder in Section 5.1 on just two commonly relabelled maps and one projection image size. It obtains the maps from the same export as Theorem 9. Only the validation stage compares with the full graph. In [coverage.txt](coverage.txt), covered and mixed partition the groups by whether at least one face qualifies. The other six columns count complete and empty relations on active points for each pair of primes. A group may qualify on several faces. There were 797 successful graph reconstructions and 1,024 mixed faces.
 
 For the additional order 2,016 use the [separate instructions](boundary.md).
+
+## Three mixed relations
+
+[mixed.txt](mixed.txt) lists exactly the 109 groups with three mixed faces, one row per SmallGroups identifier. Each flag is a separate Boolean test. The first flag checks the normality of a Sylow 7-subgroup by counting the union of the elementary abelian Sylow subgroups. The following flags test Theorems 5 and 3, Proposition C (two degrees), Proposition D (saturation of cell counts) and Proposition E (disjoint blocks). The last column gives the first success in that order. The conditions can overlap. In the Theorem 3 calculation checking positive cells suffices since their total mass is already one.
 
 ## Direct check without the catalogue search
 

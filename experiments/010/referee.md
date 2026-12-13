@@ -1,8 +1,14 @@
 # Independent review request · Experiment 010
 
-[Revision 7 (PDF)](paper.pdf) · [Manuscript](paper.md) · [Technical self-review of revision 1](review.md)
+[Revision 8 (PDF)](paper.pdf) · [Manuscript](paper.md) · [Technical self-review of revision 1](review.md)
 
 **Question for the referee.** Do the proposed reconstructions actually yield one simultaneous bijection against an arbitrary comparison group of exponent 42, even though each tested pair has a separate witness? Please identify any unsupported inference by theorem and paragraph. A counterexample to a lemma or a suggested repair would be especially useful. The general implication for all groups is left open.
+
+### Revision 8
+
+Start with **python3 replay.py** from the experiment directory. It needs Python 3.10+ and no GAP installation. For an independent GAP run see [extended.md](extended.md) and [boundary.md](boundary.md).
+
+Please check whether each of Propositions C–E transfers its hypotheses without implicitly requiring the pair witnesses to coincide. In Proposition E examine the role of the universal involutions in counting moving columns. The [109 mixed cases](mixed.txt) include the final three examples at order 1,764. Also check Appendix B independently if possible.
 
 ### Revision 7
 

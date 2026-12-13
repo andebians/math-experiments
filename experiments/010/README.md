@@ -1,6 +1,6 @@
 # 010 · The hierarchy of simultaneous power maps on finite groups
 
-**Revision 7** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
+**Revision 8** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
 
 Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE.md)
 
@@ -9,6 +9,10 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 **Theorem A.** Two groups of exponent 42 and order 3,402 match every single power map but fail exactly 98 of 861 pairs. This holds for both the central and inversion extensions. The bilinear construction recovers the order-486 example from [004](../004/note.tex) and gives a criterion for arbitrary lists at every dimension n ≥ 2. Run **python3 separation.py** for direct checks in dimensions two and three. With p = 7 and the added factor of order three, 54 pairs fail in dimension two (order 100,842). With GAP and SmallGrp, **gap -A -q -r -b --quitonbreak identify.g** identifies the base groups as (486,103) and (486,236). The implication from pairwise to simultaneous equivalence remains open.
 
 **Theorem B.** For exponents with three distinct prime factors, each occurring once, a counterexample must have both commuting and noncommuting pairs of active points for every pair of colours. One cut and the size of one axis suffice when a face is complete or empty on active points. Run **python3 face.py** to check the counting step on 8,704 labelled examples. The [group check](coverage.py) reconstructs all 797 eligible faces across 498 of 607 groups. See the [counts by order](coverage.txt) and [instructions](extended.md).
+
+**The mixed cases.** Of 109 groups with three mixed relations, 106 have a normal Sylow 7-subgroup. Theorems 5 and 3 together cover 77. Propositions C–E cover the rest. See [Section 9.4](paper.md), the [per-group results](mixed.txt) and [checker](mixed.py). This does not settle larger orders.
+
+**Offline review.** Run **python3 replay.py** from this directory with Python 3.10+ to verify all manifest entries and recompute the Python comparisons from [stored exports](tables.tar.xz). The [reproduction notes](extended.md) distinguish this from independently checking the GAP inputs.
 
 **Problem 6.3.** Section 9.2 counts the group types in each power class within the family of actions of a cyclic group of order six on elementary abelian 7-groups. Restricting the eigenvalues to primitive sixth roots gives arbitrarily large families of directly indecomposable examples.
 
