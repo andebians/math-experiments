@@ -1,6 +1,6 @@
 # Independent review request · Experiment 010
 
-[Revision 3 (PDF)](paper.pdf) · [Manuscript](paper.md) · [Technical self-review of revision 1](review.md)
+[Revision 4 (PDF)](paper.pdf) · [Manuscript](paper.md) · [Technical self-review of revision 1](review.md)
 
 **Question for the referee.** Do the proposed reconstructions actually yield one simultaneous bijection against an arbitrary comparison group of exponent 42, even though each tested pair has a separate witness? Please identify any unsupported inference by theorem and paragraph. A counterexample to a lemma or a suggested repair would be especially useful. The general implication for all groups is left open.
 
@@ -8,9 +8,16 @@
 
 1. **Proposition 1 and Theorem 2.** Check both directions of graph reconstruction, especially the origin in the largest link fibre and the choices along a base generator orbit.
 2. **Gluing lemma and Theorem 3.** Do the two endpoint replacements preserve the odd incidence relation? Are the joint sizes transferred without importing a common labelling?
-3. **Lemma 5 and Theorem 6.** Check the one-row case and the probe alignment. Does support determine the entire Z profile after transfer?
+3. **Theorem 5 and Theorem 6.** Check the one-row case and the probe alignment. Does support determine the entire Z profile after transfer?
 4. **Theorem 7 and Appendix A.** Please check completeness independently, ideally by a SmallGroups census for the six orders 42, 84, 126, 168, 252 and 294. Scrutinise the exceptional order-168 case and the action parameters at 252 and 294. Can you confirm that the four counts suffice through order 335?
-5. **Section 8.** Does the 5,376-state abstract control satisfy all stated congruences? What additional conditions could rule out such systems?
+5. **Proposition 8.** Check necessity by element orders and sufficiency by affine centres.
+6. **Theorem 9.** Can you independently reproduce the [87 matching pairs](pairs.txt) using a different implementation? Review the [verification chain](extended.md) and check the extra histogram match at 1,134.
+7. **Proposition 10.** Verify that a fibre of size 99 corresponds exactly to supports spanning the plane of the five fixed forms. Can smaller examples be found?
+8. **Section 8.1.** Does the 5,376-state abstract control satisfy all stated congruences? What additional conditions could rule out such systems?
+
+### Revision 4
+
+The new [GAP calculation](extended.md) supersedes the old computational bound. The manuscript adds the cyclic classification, the limits of squaring, and the connection with ordinary power graphs.
 
 ### Revision 3
 
@@ -20,6 +27,7 @@ Run the following from experiments/010 with Python 3.10 or later and assertions 
 
 ```sh
 shasum -a 256 -c SHA256SUMS
+python3 square_limit.py
 python3 census.py
 python3 local_control.py
 python3 nine.py

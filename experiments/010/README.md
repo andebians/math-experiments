@@ -1,6 +1,6 @@
 # 010 · The hierarchy of simultaneous power maps on finite groups
 
-**Revision 3** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
+**Revision 4** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
 
 Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE.md)
 
@@ -16,7 +16,9 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 
 ## Exponent 42 census
 
-[Theorem 7 and Appendix A](paper.md) cover all 74 isomorphism types of exponent 42 through order 335. Among 481 same-order comparisons, four individual fixed-point counts already separate 478. The other three pairs have order 294 and pass all powers with a single verified permutation per pair. See the [enumeration proof](census.md) and run **python3 census.py** for the [direct computation](census.py). There is no GAP dependency or claim beyond order 335.
+[Theorem 7 and Appendix A](paper.md) cover all 74 isomorphism types of exponent 42 through order 335. Among 481 same-order comparisons, four individual fixed-point counts already separate 478. The other three pairs have order 294 and pass all powers with a single verified permutation per pair. See the [enumeration proof](census.md) and run **python3 census.py** for the [direct computation](census.py). This part has no GAP dependency.
+
+[Theorem 9 and the extended census](extended.md) compare 607 groups through order 2,000. Exactly 87 of 14,089 comparisons pass squaring, and all 87 admit a simultaneous witness verified in GAP. [Proposition 10](square_limit.py) exhibits larger groups with matching square graphs and different cube graphs. Proposition 8 classifies all actions of a cyclic complement of order six on elementary abelian 7-groups up to simultaneous power equivalence.
 
 The new [control](local_control.py) has 5,376 states, passes every exponent pair and satisfies the common-neighbour congruences. It fails a Sylow constraint. Run **python3 local_control.py** to check it.
 
@@ -58,4 +60,4 @@ The new [control](local_control.py) has 5,376 states, passes every exponent pair
 
 ## Research manuscript
 
-[Reconstructing power maps from exponent pairs](paper.pdf) · [Editable manuscript](paper.md). The reconstruction proofs are self-contained. The separate order-288 calculation remains in [the opening note](NOTE.md). [degree.py](degree.py) tests Lemma 5 and the nonconstant table of Section 5. [review_check.py](review_check.py) supplies the incidence checks from the [first technical review](review.md). Section 7 summarises the separate structural results with their proofs in the companion notes. This English research draft has no independent review or submission status. To typeset it on macOS, compile [render.swift](render.swift) with **swiftc render.swift -o render** and run **./render** in this directory. Quartz timestamps can change the PDF checksum on rebuilding.
+[Reconstructing power maps from exponent pairs](paper.pdf) · [Editable manuscript](paper.md). The reconstruction proofs are self-contained. The separate order-288 calculation remains in [the opening note](NOTE.md). [degree.py](degree.py) tests Theorem 5 and the nonconstant table of Section 5. [review_check.py](review_check.py) supplies the incidence checks from the [first technical review](review.md). This English research draft has no independent review or submission status. To typeset it on macOS, compile [render.swift](render.swift) with **swiftc render.swift -o render** and run **./render** in this directory. Quartz timestamps can change the PDF checksum on rebuilding.

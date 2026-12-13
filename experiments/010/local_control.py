@@ -46,6 +46,11 @@ def apply(x,t):
 def check():
     nx,X = build(False)
     ny,Y = build(True)
+    for states in (X,Y):
+        divisors = (2,3,6,7,14,21)
+        roots = [sum(not apply(x,d) for x in states) for d in divisors]
+        assert roots == [44,603,1248,259,560,4473]
+        assert all(c%d==0 for c,d in zip(roots,divisors))
     target = set(Y)
     checked = set()
     for t,u in PAIRS:

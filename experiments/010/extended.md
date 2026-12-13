@@ -1,0 +1,36 @@
+# Experiment 010 · Reproducing Theorem 9
+
+Use a fresh output directory, GAP 4.16.1 with [SmallGrp 1.7.0](https://gap-packages.github.io/smallgrp/), and Python 3.10+ with assertions enabled. Run from experiments/010. Keep the same GAP installation throughout because the permutation indices refer to AsSSortedList. The output directory contains generated files only.
+
+```sh
+set -e
+shasum -a 256 -c SHA256SUMS
+mkdir run42
+(cd run42 && gap -A -q -r -b --quitonbreak ../export.g > gap.log)
+python3 extended.py run42 > run42/extended.txt
+diff extended.txt run42/extended.txt
+diff pairs.txt run42/pairs.txt
+(cd run42 && gap -A -q -r -b --quitonbreak ../verify.g)
+python3 square_limit.py
+```
+
+## Reading the output
+
+Each row of [extended.txt](extended.txt) compares distinct isomorphism types at one order. The columns count the following quantities independently.
+
+* **catalogue** includes all groups at this order, regardless of exponent.
+* **models** counts groups with exponent exactly 42.
+* **pairs** counts unordered pairs among the models.
+* **four** requires equal solution counts for x^d = 1 at d = 2, 3, 6, 7.
+* **nine** requires equal multisets of nonempty joint fibre sizes separately for the nine pairs in Theorem 2. These necessary conditions give one false positive, SmallGroup(1134,154) versus SmallGroup(1134,158).
+* **square** requires isomorphic functional graphs of squaring.
+* **all** counts constructed and checked simultaneous witnesses, one per successful comparison. Every other pair already fails squaring.
+
+The 87 rows of [pairs.txt](pairs.txt) give order, first SmallGroups index and second index. Each generated permutations.txt row continues with the image of each element in order, using one-based indices.
+
+## Verification chain
+
+1. [export.g](export.g) selects orders by prime factors and divisibility. For each retained group it writes the group index, identity index and maps of powers 21, 28, 36, 14, 24, 2. GAP also counts matching pairs using the odd-order and square-root signature proved in Section 7.2.
+2. [extended.py](extended.py) generates orders independently. The first three maps are primary projections. On the last two odd axes 14 and 24 act by generators 2 and 3 of the respective unit groups. The script reconstructs powers by coordinate lookup, checks the square map against GAP and uses the cycle and tree routine in [check.py](check.py). It compares the set of square matches with matches for the two individual fibre multisets and a degree signature of neighbourhood classes. These equalities are specific to this sample.
+3. For each square match it searches for an incidence isomorphism, lifts it by matching cyclic generator sets and checks all powers. [verify.g](verify.g) then reads the permutations back and evaluates all 42 powers directly in GAP. Both passes depend on the same catalogue. The smaller [census.py](census.py) enumeration is independent of GAP.
+4. [square_limit.py](square_limit.py) checks Proposition 10 separately using thirteen lines and 128 supports. It does not enumerate 44 million elements. The example fails an individual test, so the pairwise reconstruction question remains open.

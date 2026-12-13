@@ -195,7 +195,7 @@ def main():
                 continue  # A joint fibre histogram already disproves that test.
             lift(g,h)
             hits.append((g[0],h[0]))
-        print(n,len(data),comb(len(data),2),len(hits),len({g[1] for g in data}))
+        print(n,len(data),comb(len(data),2),comb(len(data),2)-len(hits),len(hits))
         for hit in hits:
             print('verified all 42 residues',hit)
         assert len(hits)==(3 if n==294 else 0)
