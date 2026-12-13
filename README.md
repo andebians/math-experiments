@@ -23,6 +23,17 @@ Each numbered directory contains the experiment's research note, verification st
 | [009](experiments/009/) | Graphs with Finitely Many S-Unit Realisations: S-Prime Graphs and Effectivity (Working Notes) | Working notes; finiteness criterion known; effectivity results partly computer-assisted, novelty not checked by a targeted search; manuscript draft not recommended as a standalone paper, since its graph-theoretic part is known (Brešar 2004) | — |
 | [010](experiments/010/) | Reconstructing power maps from exponent pairs. Separation, uniform commutation and a sharp bound at exponent 42 | At exponent 42, individual powers can agree while 98 pairs fail. Whether agreement for every pair implies simultaneous agreement remains open. Computational checks passed on certXiv (TCB-2). | [certxiv:2612.00066](https://certxiv.org/abs/certxiv:2612.00066/reconstructing-power-maps-from-exponent-pairs-separation-uniform-commutation-and) |
 
+## Possible follow-up papers from Experiment 004
+
+These are proposed directions for 011–014. The numbers are provisional. The arguments are already public as [addenda to 004](experiments/004/#research-addenda-12-december-2026). Before treating any of them as a separate paper, check the proofs independently, review the literature and identify the contribution beyond [004](https://certxiv.org/abs/certxiv:2612.00056) and [010](https://certxiv.org/abs/certxiv:2612.00066).
+
+| Proposed experiment | Working topic | Question and starting point |
+| --- | --- | --- |
+| 011 | [Separation with elementary abelian Sylow subgroups](experiments/004/abelian-sylow.md) | Can individual power maps agree without a common bijection even for a split extension with elementary abelian kernel and complement? Check the proposed counterexamples to the first open question in 004. |
+| 012 | [Colouring the graph of mixed prime pairs](experiments/004/mixed-primes.md) | How many powers suffice for reconstruction? Develop the [one-power-per-prime bound](experiments/004/prime-powers.md) using graph colouring and investigate whether odd cycles can force a third power. |
+| 013 | [Rotation families and the choice of exponents](experiments/004/rotation-family.md) | How many pairwise equivalence classes can share all individual power graphs? Study the family where powers 35 and 36 agree together but powers 2 and 3 separate the groups. Compare the [reconstruction theorem for separate twists](experiments/004/rotation-reconstruction.md). |
+| 014 | [Two powers for coprime split extensions](experiments/004/hall-pair.md) | Can two powers recover the whole system for coprime abelian kernels and abelian complements with arbitrarily many prime divisors? Test the rooted-tree counting argument and its limits for [nonabelian complements](experiments/004/dihedral.md). |
+
 ## Publications and verification
 
 The Preprint column links associated preprints across repositories (e.g. CertXiv and arXiv), using their full archive identifiers. A dash indicates that no associated preprint is listed here.
