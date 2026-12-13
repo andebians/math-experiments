@@ -1,0 +1,7 @@
+GAP 4.16.1 SmallGrp 1.7.0 PerfGrp 1.0.0
+SmallGroupsAvailable(2016) = false
+perfect 168 1 exponent 84
+perfect 336 1 exponent 168
+perfect 504 1 exponent 126
+normal 586 nonnormal 23 square types 54 verified lifts 555
+representatives by complement [((36, 10), 1), ((36, 11), 3), ((36, 12), 2), ((36, 13), 1), ((36, 14), 2), ((288, 1029), 6), ((288, 1037), 6), ((288, 1038), 4), ((288, 1040), 4), ((288, 1041), 6), ((288, 1042), 6), ((288, 1043), 6), ((288, 1044), 3), ((288, 1045), 4)]

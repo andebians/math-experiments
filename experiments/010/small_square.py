@@ -1,4 +1,4 @@
-"""Check the two order-2058 groups of Section 8 by repeated multiplication."""
+"""Check the two order-2058 groups of Section 10 by repeated multiplication."""
 from collections import Counter
 from itertools import product
 from check import signature

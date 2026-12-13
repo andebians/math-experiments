@@ -1,6 +1,6 @@
 # 010 · The hierarchy of simultaneous power maps on finite groups
 
-**Revision 6** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
+**Revision 7** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
 
 Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE.md)
 
@@ -8,9 +8,9 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 
 **Theorem A.** Two groups of exponent 42 and order 3,402 match every single power map but fail exactly 98 of 861 pairs. This holds for both the central and inversion extensions. The bilinear construction recovers the order-486 example from [004](../004/note.tex) and gives a criterion for arbitrary lists at every dimension n ≥ 2. Run **python3 separation.py** for direct checks in dimensions two and three. With p = 7 and the added factor of order three, 54 pairs fail in dimension two (order 100,842). With GAP and SmallGrp, **gap -A -q -r -b --quitonbreak identify.g** identifies the base groups as (486,103) and (486,236). The implication from pairwise to simultaneous equivalence remains open.
 
-**Theorem B.** For exponents with three distinct prime factors, each occurring once, a counterexample must have both commuting and noncommuting pairs of active points for every pair of colours. One cut and the size of one axis suffice when a face is complete or empty on active points. Run **python3 face.py** to check the counting step on 8,704 labelled examples.
+**Theorem B.** For exponents with three distinct prime factors, each occurring once, a counterexample must have both commuting and noncommuting pairs of active points for every pair of colours. One cut and the size of one axis suffice when a face is complete or empty on active points. Run **python3 face.py** to check the counting step on 8,704 labelled examples. The [group check](coverage.py) reconstructs all 797 eligible faces across 498 of 607 groups. See the [counts by order](coverage.txt) and [instructions](extended.md).
 
-**Problem 6.3.** Section 7.2 counts the group types in each power class within the family of actions of a cyclic group of order six on elementary abelian 7-groups. Restricting the eigenvalues to primitive sixth roots gives arbitrarily large families of directly indecomposable examples.
+**Problem 6.3.** Section 9.2 counts the group types in each power class within the family of actions of a cyclic group of order six on elementary abelian 7-groups. Restricting the eigenvalues to primitive sixth roots gives arbitrarily large families of directly indecomposable examples.
 
 **Companion note.** At order $288^n$ a single individual-power class contains at least $n+1$ distinct two-power classes. The note gives a four-variable test and explains how direct products amplify any strict adjacent step. A strict step from two to three remains open here.
 
@@ -19,6 +19,10 @@ Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE
 **Reproduction.** Run **python3 check.py** here with Python 3.10+ and assertions enabled. The [checker](check.py) needs only the standard library. It constructs four cyclic instances, compares individual functional graphs for all exponent residues, evaluates the joint counts and checks their predicted distinctness up to 20 factors for the first pair. At order 288 expect 12 matching maps and scores 223488 and 202752. Check the [manifest](SHA256SUMS) with **shasum -a 256 -c SHA256SUMS**.
 
 **Limitations.** AI-generated working arguments and finite checks. No independent review, Lean verification of the new arguments or comprehensive novelty audit.
+
+## Sharp bound for squaring
+
+At exponent 42 the smallest order where matching square graphs fail to force a common witness for all powers is 2,058. This computer-assisted conclusion depends on SmallGrp and PerfGrp. The [order-2,016 calculation](boundary.md) covers the gap between the census and Proposition 10. The 609 extension models include repetitions. See Appendix B of the [paper](paper.md).
 
 ## Exponent 42 census
 
@@ -66,4 +70,4 @@ The new [control](local_control.py) has 5,376 states, passes every exponent pair
 
 ## Research manuscript
 
-[Reconstructing power maps from exponent pairs](paper.pdf) · [Editable manuscript](paper.md). The reconstruction proofs are self-contained. The separate order-288 calculation remains in [the opening note](NOTE.md). [degree.py](degree.py) tests Theorem 5 and the nonconstant table of Section 5. [review_check.py](review_check.py) supplies the incidence checks from the [first technical review](review.md). This English research draft has no independent review or submission status. To typeset it on macOS, compile [render.swift](render.swift) with **swiftc render.swift -o render** and run **./render** in this directory. Quartz timestamps can change the PDF checksum on rebuilding.
+[Reconstructing power maps from exponent pairs](paper.pdf) · [Editable manuscript](paper.md). The reconstruction proofs are self-contained. The separate order-288 calculation remains in [the opening note](NOTE.md). [degree.py](degree.py) tests Theorem 5 and the nonconstant table of Section 7. [review_check.py](review_check.py) supplies the incidence checks from the [first technical review](review.md). This English research draft has no independent review or submission status. To typeset it on macOS, compile [render.swift](render.swift) with **swiftc render.swift -o render** and run **./render** in this directory. Quartz timestamps can change the PDF checksum on rebuilding.

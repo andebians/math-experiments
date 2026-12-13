@@ -1,4 +1,4 @@
-"""Exact support counts for the two exponent-42 groups in Section 8."""
+"""Exact support counts for the two exponent-42 groups in diagonal.md."""
 from itertools import product
 from collections import Counter
 

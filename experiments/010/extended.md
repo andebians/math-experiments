@@ -7,6 +7,8 @@ set -e
 shasum -a 256 -c SHA256SUMS
 mkdir run42
 (cd run42 && gap -A -q -r -b --quitonbreak ../export.g > gap.log)
+python3 coverage.py run42 > run42/coverage.txt
+diff coverage.txt run42/coverage.txt
 python3 extended.py run42 > run42/extended.txt
 diff extended.txt run42/extended.txt
 diff pairs.txt run42/pairs.txt
@@ -14,6 +16,12 @@ diff pairs.txt run42/pairs.txt
 python3 small_square.py
 python3 square_limit.py
 ```
+
+## Reconstructing uniform faces
+
+[coverage.py](coverage.py) runs the decoder in Section 5.1 on just two commonly relabelled maps and one projection image size. It obtains the maps from the same export as Theorem 9. Only the validation stage compares with the full graph. In [coverage.txt](coverage.txt), covered and mixed partition the groups by whether at least one face qualifies. The other six columns count complete and empty relations on active points for each pair of primes. A group may qualify on several faces. There were 797 successful graph reconstructions and 1,024 mixed faces.
+
+For the additional order 2,016 use the [separate instructions](boundary.md).
 
 ## Direct check without the catalogue search
 
@@ -45,7 +53,7 @@ The 87 rows of [pairs.txt](pairs.txt) give order, first SmallGroups index and se
 
 ## Verification chain
 
-1. [export.g](export.g) selects orders by prime factors and divisibility. For each retained group it writes the group index, identity index and maps of powers 21, 28, 36, 14, 24, 2. GAP also counts matching pairs using the odd-order and square-root signature proved in Section 7.3.
+1. [export.g](export.g) selects orders by prime factors and divisibility. For each retained group it writes the group index, identity index and maps of powers 21, 28, 36, 14, 24, 2. GAP also counts matching pairs using the odd-order and square-root signature proved in Section 9.3.
 2. [extended.py](extended.py) generates orders independently. The first three maps are primary projections. On the last two odd axes 14 and 24 act by generators 2 and 3 of the respective unit groups. The script reconstructs powers by coordinate lookup, checks the square map against GAP and uses the cycle and tree routine in [check.py](check.py). It compares the set of square matches with matches for the two individual fibre multisets and a degree signature of neighbourhood classes. These equalities are specific to this sample.
 3. For each square match it searches for an incidence isomorphism, lifts it by matching cyclic generator sets and checks all powers. [verify.g](verify.g) then reads the permutations back and evaluates all 42 powers directly in GAP. Both passes depend on the same catalogue. The smaller [census.py](census.py) enumeration is independent of GAP.
 4. [small_square.py](small_square.py) checks Proposition 10 directly at order 2,058. [square_limit.py](square_limit.py) checks the [diagonal example](diagonal.md) using thirteen lines and 128 supports. It does not enumerate 44 million elements. The example fails an individual test, so the pairwise reconstruction question remains open.

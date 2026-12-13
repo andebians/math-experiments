@@ -11,7 +11,7 @@ Every cube in the odd factor is a translation, giving exponent 21 there. For a l
 
 > 0, 0, 1, 1, 2, 2, 2, 2, 2, 3, 4, 4, 5
 
-**Proof.** For nonzero u spanning L, cubing (v,u) retains three times v on J(L) and zero elsewhere. Thus each line contributes 2 · 7<sup>7 − |J(L)|</sup> elements of order three. The 7<sup>7</sup> − 1 nonzero translations have order seven and all other nonidentity elements have order 21. The two odd factors thus have equal cycle counts for squaring by Section 7.3 of [the paper](paper.md). The central factor adds one leaf per cycle vertex. Power 14 kills the central coordinate and sends u to 2u. On V the geometric sum vanishes on fixed coordinates and is invertible on moved ones. Each occupied target has 2 · 7<sup>|J(L)|</sup> preimages, with all seven coordinates fixed for u = 0.
+**Proof.** For nonzero u spanning L, cubing (v,u) retains three times v on J(L) and zero elsewhere. Thus each line contributes 2 · 7<sup>7 − |J(L)|</sup> elements of order three. The 7<sup>7</sup> − 1 nonzero translations have order seven and all other nonidentity elements have order 21. The two odd factors thus have equal cycle counts for squaring by Section 9.3 of [the paper](paper.md). The central factor adds one leaf per cycle vertex. Power 14 kills the central coordinate and sends u to 2u. On V the geometric sum vanishes on fixed coordinates and is invertible on moved ones. Each occupied target has 2 · 7<sup>|J(L)|</sup> preimages, with all seven coordinates fixed for u = 0.
 
 **Cubes.** A translation of support S has the following number of cube roots, independently of the central coordinate.
 
