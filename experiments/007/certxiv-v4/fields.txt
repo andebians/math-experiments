@@ -1,0 +1,80 @@
+certXiv 2612.00058 | Revision from v3 to v4 | Manuscript revision 6
+
+Revision page
+https://certxiv.org/revise/certxiv:2612.00058
+
+Base version
+3
+
+Title
+Height Bounds for Preimages of (x, y) ↦ x^n + 3y^n from a Formal Effective abc Theorem
+
+Authors
+Andreas Bernhard
+
+Affiliation
+Independent Researcher
+
+Main subject
+Mathematics — Number Theory (math.NT)
+
+Declared verification tier
+TCB-0 — Formal proof (Lean 4)
+
+Public repository URL
+https://github.com/andebians/experiment-007-lean
+
+Source commit SHA
+72c6409e413e7b72afd544903eecf82c2ce7cc8a
+
+Proof language and version
+Lean 4.34.1
+
+Changes since v3
+This revision proves smaller sufficient abc cutoffs in Lean, distinguishes the executable decoder from the older conditional result, and states the extra effective data required by the geometric argument. It consolidates the Lean proofs into one root project with all 569 upstream source files. The verification account now separates the local kernel replay from historical certXiv records.
+
+Short change summary
+Sharper abc cutoffs in Lean, a single root replay project, clearer decoder guarantees and explicit assumptions for the geometric argument.
+
+Abstract
+For $z=x^n+3y^n$ over $\mathbb{Q}$, write $(x,y)=(a/q,b/q)$ with $q>0$ and $\gcd(a,b,q)=1$. Let $M=\max(|a|,|b|,q)$ and let $H$ be the larger of the absolute numerator and positive denominator of $z$ in lowest terms. For $n\ge 7$, a formal effective abc inequality gives $M^n\le 3\mathcal{K}_0 H$ or $M^{n-6}\le 9H^2$. Only the first branch contains the large cutoff. Other choices of exponent give finite search boxes also for $4\le n\le 6$. These bounds decide membership in principle, but exhaustive search is impractical.
+
+We prove smaller sufficient cutoffs in Lean, using the preceding level for positive indices and $\eta=2/5$ at level zero. The executable decoder tests nine possible outputs. For odd $n$ every answer is sound. It finds all preimages when $2^n>3\mathcal{K}_0$, $n\ge 2L+10$ and $H<2^L$. The local kernel replay used cached Mathlib.
+
+Global injectivity is a separate question. A written argument gives eventual injectivity under the stated interpretation of two formal four-term results. A second route requires additional effective height and exceptional-set data. Neither establishes the announced threshold $T_6(421)$.
+
+Plain-language summary
+Given a rational number, how can we tell whether it is the sum of one rational number raised to a power and three times another raised to the same power? For powers of at least four, we give a finite search range, although it is far too large for practical use. A short decoder handles nine possible outputs and is complete under explicit restrictions.
+
+Subject keywords
+Diophantine equations, effective abc inequality, rational points, height bounds, polynomial maps, finite search, Lean 4, formal verification
+
+Tools used
+Claude, ChatGPT (Codex), Lean 4.34.1, Mathlib, Lake, leanchecker, Python, Git, Tectonic
+
+What did you do and check?
+I selected the problem and set the research and verification requirements. Claude and ChatGPT generated and revised mathematical arguments, Lean code and tests under my direction. The local checks included a Lean build, kernel replay of 584 modules, 178 axiom reports, source hashes and numerical regressions. The build used cached Mathlib with a temporary offline configuration. The geometric arguments remain written deductions. No independent human expert review is claimed.
+
+Manuscript source
+experiment-007-v4.tex
+
+PDF
+Generate from the new source. Do not reuse a PDF from a previous checkout.
+
+References in BibTeX
+Use the full contents of references.bib. The manuscript also contains its own bibliography.
+
+Earlier submissions elsewhere
+Retain the existing disclosure if applicable. The prior certXiv versions are part of this same record.
+
+Existing DOI and ORCID
+Retain any existing verified values. Otherwise leave blank.
+
+Licence
+Retain the licence of the existing article.
+
+Account information and author agreement
+Use the existing author account. Do not paste private account details into a public field. The author must review and confirm publication rights personally.
+
+Verification note
+The declared tier is requested for the formal results. A fresh certXiv replay must establish the external status. The local replay used cached Mathlib. The written global injectivity arguments are outside the kernel proof.

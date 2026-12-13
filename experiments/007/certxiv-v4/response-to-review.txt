@@ -1,0 +1,19 @@
+Response to the v3 review of certxiv:2612.00058
+
+1. Verification scope
+The 15 declaration records cited in the review concern the conditional development at 15fe6bb5db. The revised manuscript identifies the new root checkout 72c6409e413e7b72afd544903eecf82c2ce7cc8a. A local run checked 584 modules with leanchecker, using cached Mathlib in a temporary offline configuration. These results do not establish the outcome of an independent certXiv replay.
+
+2. Reproducibility
+The root project includes the 569 Lean sources for the effective abc proof and both audit targets. The default build includes Decode5OAI and Cutoffs. The optional four-term comparison, the upstream comparator and Mathlib replay are outside the present root check.
+
+3. Sufficient cutoffs
+The earlier claim concerning the least cutoff was too strong. For j ≥ 1 the preceding cutoff suffices. At level zero η = 2/5 gives a smaller sufficient cutoff. Cutoffs.lean proves the bounds and strict comparisons. The original sufficient decoder thresholds remain valid.
+
+4. Effective height comparisons
+Theorem 9.1 now explicitly requires height comparison data, bad-prime contributions and effective descriptions of exceptional sets. The proof records how these data enter the bound. We do not claim to extract all these data from the cited manuscript.
+
+5. Scope of decoding
+The abstract distinguishes an infeasible finite search from the executable tailDecode function. Oddness suffices for soundness. Completeness has additional height and exponent restrictions. The four-term argument states its geometric identifications. An arbitrary explicit constant need not give the announced global threshold.
+
+6. References
+The Poonen and Voloch entries each use their journal DOI. The repository and manuscript citations identify the intended sources. Automated matches to unrelated records are not used as support.
