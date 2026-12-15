@@ -8,7 +8,16 @@ Plain HTML, no build step. One directory per experiment under `experiments/`.
 
 ## Research priorities
 
-Start with 011 and 014 to test whether two powers suffice where individual powers fail. Seek an independent geometric review of 008 and finish the version audit for 001.
+### Proof drafts · 16 December 2026
+
+Four AI-assisted proof drafts are available for independent review. The general question of whether agreement for every pair implies simultaneous agreement remains open.
+
+- **011** · [Exact affine classification](MARKERS.md). Check the recovery of marker matchings. The orbit counts agree with Burnside’s formula.
+- **014** · [Bounded intersection criterion](FIXED-INTERSECTIONS.md). Audit the extraction of a complement bijection and the example where singleton tests fail.
+- **012 + 014** · [Mixed graphs and cancellation](MIXED-GRAPHS.md). Check why two powers suffice on these families even for arbitrarily large cliques.
+- **007** · [First height outside the box](HEIGHT-THRESHOLD.md). Formalize the equality cases while retaining the separate level-one cutoff.
+
+Next, seek a specialist review of 008 and finish the version audit for 001.
 
 [Research priorities and reproducible checks](RESEARCH.md) — The 15 December 2026 assessment covers 001–014, including six versioned certXiv scores, the proposed marker extension for 011 and the threshold calculation for 007. Future reviews should check the current sources against this dated assessment before using its conclusions.
 
