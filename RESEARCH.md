@@ -2,6 +2,21 @@
 
 AI-assisted assessment of 15 December 2026, recorded 16 December 2026. This is a dated research plan. The proposed extensions below have no independent proof review or priority claim. Use the current experiment files for theorem statements and verification scope.
 
+## Progress on 16 December 2026
+
+Four AI-assisted proof drafts are available for independent review. The general question of whether agreement for every pair implies simultaneous agreement remains open.
+
+- **011** · [Exact affine classification](MARKERS.md). Check the recovery of marker matchings. The orbit counts agree with Burnside’s formula.
+- **014** · [Bounded intersection criterion](FIXED-INTERSECTIONS.md). Audit the extraction of a complement bijection and the example where singleton tests fail.
+- **012 + 014** · [Mixed graphs and cancellation](MIXED-GRAPHS.md). Check why two powers suffice on these families even for arbitrarily large cliques.
+- **007** · [First height outside the box](HEIGHT-THRESHOLD.md). Formalize the equality cases while retaining the separate level-one cutoff.
+
+[Marker checker](check_markers.py) · The latest checks cover all allowed marker sizes at primes 7, 11 and 13. The two other finite checks are embedded in the mixed-graph and height notes. These checks support individual calculations. The general proofs still require review.
+
+For 013, cancellation in the mixed-graph note applies to any fixed list of exponents. Taking a direct product with the same group cannot repair a failed pair in the rotation example. Look for new actions instead.
+
+## Original assessment of 15 December
+
 **First investigate 011 and 014 together.** They ask how much information is lost by allowing a different relabelling for each power. A negative result for single powers and a positive result for two chosen powers could give a sharp answer in the same class of groups. **In parallel, seek a specialist reading of 008** and finish the presentation of 001.
 
 ## Public scorecards
