@@ -26,24 +26,29 @@ td:nth-child(2) { width: 40%; }
 <body>
 <h1>Math Experiments</h1>
 <p>Experiments in mathematical research using AI. Results are published with their proofs, source code and verification status. They have not been independently reviewed by human experts.</p>
+<section aria-labelledby="priorities">
+<h2 id="priorities">Research priorities</h2>
+<p>Start with 011 and 014 to test whether two powers suffice where individual powers fail. Seek an independent geometric review of 008 and finish the version audit for 001.</p>
+<p><a href="https://github.com/andebians/math-experiments/blob/main/RESEARCH.md">Research priorities and reproducible checks</a>. The 15 December 2026 assessment covers 001–014, including six versioned certXiv scores, the proposed marker extension for 011 and the threshold calculation for 007.</p>
+</section>
 <h2>Experiments</h2>
 <div class="table-wrap" role="region" aria-label="Experiment overview" tabindex="0">
 <table>
 <thead>
-<tr><th scope="col">No.</th><th scope="col">Experiment</th><th scope="col">Research status</th><th scope="col">Preprint</th></tr>
+<tr><th scope="col">No.</th><th scope="col">Experiment</th><th scope="col">Research status</th><th scope="col">Public record</th></tr>
 </thead>
 <tbody>
 <tr>
 <th scope="row">001</th>
 <td><a href="experiments/001/index.html">The Maximum Manhattan Length of Hamiltonian Paths in Multidimensional Grids</a></td>
 <td>Formally verified; new in dimension four and higher, rediscovery of prior work in dimension three; not independently reviewed</td>
-<td><a href="https://certxiv.org/abs/certxiv:2612.00055/the-maximum-manhattan-length-of-hamiltonian-paths-in-multidimensional-grids">certxiv:2612.00055</a></td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00055/the-maximum-manhattan-length-of-hamiltonian-paths-in-multidimensional-grids">certxiv:2612.00055</a><br><small>AI score 89/100 (v3, 2026-12-15)</small></td>
 </tr>
 <tr>
 <th scope="row">002</th>
 <td><a href="experiments/002/index.html">Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes</a></td>
 <td>New result, formally verified in part, not independently reviewed</td>
-<td><a href="https://certxiv.org/abs/certxiv:2612.00057/infinitely-many-squarefree-volumes-with-nonunique-minimum-surface-integral-boxes">certxiv:2612.00057</a></td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00057/infinitely-many-squarefree-volumes-with-nonunique-minimum-surface-integral-boxes">certxiv:2612.00057</a><br><small>AI score 81/100 (v2, 2026-12-15)</small></td>
 </tr>
 <tr>
 <th scope="row">003</th>
@@ -55,7 +60,7 @@ td:nth-child(2) { width: 40%; }
 <th scope="row">004</th>
 <td><a href="experiments/004/index.html">Two Groups of Order 288 with Isomorphic Power-Map Digraphs but No Simultaneous Power-Preserving Bijection</a></td>
 <td>New results, formally verified in part, minimality computer-assisted; the question itself had been answered earlier with another example; not independently reviewed</td>
-<td><a href="https://certxiv.org/abs/certxiv:2612.00056/two-groups-of-order-288-with-isomorphic-power-map-digraphs-but-no-simultaneous">certxiv:2612.00056</a></td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00056/two-groups-of-order-288-with-isomorphic-power-map-digraphs-but-no-simultaneous">certxiv:2612.00056</a><br><small>AI score 81/100 (v2, 2026-12-15)</small></td>
 </tr>
 <tr>
 <th scope="row">005</th>
@@ -73,13 +78,13 @@ td:nth-child(2) { width: 40%; }
 <th scope="row">007</th>
 <td><a href="experiments/007/index.html">Height Bounds for Preimages of (x, y) &#8614; x<sup>n</sup> + 3y<sup>n</sup> from a Formal Effective abc Theorem</a></td>
 <td>Revision 5: height bounds formally verified without hypotheses, from OpenAI's Lean proof of effective abc (compiled and kernel-replayed here, not reviewed by a human); by a hand argument from two further Lean theorems of the release, injectivity for all odd n above a threshold that involves a constant the release does not give; the announced injectivity statement, with its explicit threshold, still assumed; revisions 2&ndash;4 formally verified relative to two unproved announced statements; novelty low; not independently reviewed</td>
-<td><a href="https://certxiv.org/abs/certxiv:2612.00058v3">certxiv:2612.00058v3</a> (revision 5, TCB-2)</td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00058v5">certxiv:2612.00058v5</a><br><small>AI score 61/100 (v5, 2026-12-15)</small> (revision 5, TCB-0)</td>
 </tr>
 <tr>
 <th scope="row">008</th>
 <td><a href="experiments/008/index.html">Rational Distances Between Two Planar Point Sets</a></td>
 <td>Sharpening of a known theorem, with unconditional and conditional consequences; partial result for seven anchors, and an example (proposed by an AI review on certXiv) showing that eight anchors cannot be lowered to seven; an arithmetic upgrade conditional on the unrefereed OpenAI manuscripts on abc and Vojta's conjecture, and unconditional results for irrational squared distances (revision 10); parts of the proofs formally verified; not independently reviewed</td>
-<td><a href="https://certxiv.org/abs/certxiv:2612.00060v4">certxiv:2612.00060v4</a> (revision 10), published 14 December 2026. All 12 Python checks passed at <a href="https://github.com/andebians/experiment-008/tree/a469d7968a4d5ec283e4cfc3bcb61fbd97ce565b">a469d7968a</a> (TCB-2).</td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00060v4">certxiv:2612.00060v4</a><br><small>AI score 63/100 (v4, 2026-12-15)</small> (revision 10), published 14 December 2026. All 12 Python checks passed at <a href="https://github.com/andebians/experiment-008/tree/a469d7968a4d5ec283e4cfc3bcb61fbd97ce565b">a469d7968a</a> (TCB-2).</td>
 </tr>
 <tr>
 <th scope="row">009</th>
@@ -91,7 +96,7 @@ td:nth-child(2) { width: 40%; }
 <th scope="row">010</th>
 <td><a href="experiments/010/index.html">Reconstructing power maps from exponent pairs. Separation, uniform commutation and a sharp bound at exponent 42</a></td>
 <td>At exponent 42, individual powers can agree while 98 pairs fail. Whether agreement for every pair implies simultaneous agreement remains open. Computational checks passed on certXiv (TCB-2).</td>
-<td><a href="https://certxiv.org/abs/certxiv:2612.00066/reconstructing-power-maps-from-exponent-pairs-separation-uniform-commutation-and">certxiv:2612.00066</a></td>
+<td><a href="https://certxiv.org/abs/certxiv:2612.00066/reconstructing-power-maps-from-exponent-pairs-separation-uniform-commutation-and">certxiv:2612.00066</a><br><small>AI score 79/100 (v1, 2026-12-15)</small></td>
 </tr>
 </tbody>
 </table>
@@ -128,7 +133,7 @@ td:nth-child(2) { width: 40%; }
 </div>
 </section>
 <h2>Publications and verification</h2>
-<p class="note">The Preprint column links associated preprints across repositories (e.g. CertXiv and arXiv), using their full archive identifiers. A dash indicates that no associated preprint is listed here. Preprint publication, computational verification, formal verification, author confirmation of replication, and independent peer review are distinct. See the individual experiments for exact hypotheses, verification scope, novelty assessments, and limitations.</p>
+<p class="note">The Public record column links published versions. A dash means no record is listed here. certXiv lists these works as journal articles. Preprint publication, computational verification, formal verification, author confirmation of replication, and independent peer review are distinct. See the individual experiments for exact hypotheses, verification scope, novelty assessments, and limitations.</p>
 <p>Source: <a href="https://github.com/andebians/math-experiments">github.com/andebians/math-experiments</a></p>
 </body>
 </html>
