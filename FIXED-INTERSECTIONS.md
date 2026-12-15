@@ -70,4 +70,6 @@ is well defined on cosets and preserves all powers by the coordinate formula.
 
 A finite search can enumerate power-preserving complement bijections, pruning a partial assignment as soon as a completed small subset violates a count. Check complement powers modulo the common complement order. The subset bound controls the test per candidate. It gives no polynomial bound on the number of candidates.
 
-As a sanity check, take the additive group $A=\mathbb F_3^2$ and the two coordinate sign changes in $B=C_2^2$. Their fixed lines each have size three, and the joint intersection has size one. A candidate matching both to the same fixed line would fail the two-element test even if each singleton count agreed. This illustrates the information in the table, without asserting such a candidate extends to a power bijection for this particular action.
+## A singleton test that fails
+
+Let $A=\mathbb F_3^2$ and $B=C_2^3$. The first two basis elements flip the first and second coordinates respectively. The third acts trivially. In a comparison with the same action, swap $e_2$ and $e_1+e_3$ and fix every other element of $B$. This permutation fixes zero and hence preserves every power in the elementary abelian complement. It matches all singleton sizes, since the two swapped elements each fix a line. Yet the fixed lines of $e_1,e_2$ intersect in one point, whereas those of their images coincide and have three common points. This particular candidate fails. The identity permutation still witnesses equivalence.
