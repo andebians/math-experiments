@@ -2,9 +2,11 @@
 
 [Paper (PDF)](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Check output](checks.txt)
 
-AI-assisted working draft 2 · 16 December 2026. Partial Lean verification. No independent review. Priority remains open. The finite checks do not prove the theorems.
+AI-assisted working draft 3 · 16 December 2026. Partial Lean verification. No independent review. Priority remains open. The finite checks do not prove the theorems.
 
-[Lean source and replay](https://github.com/andebians/experiment-011-lean/tree/9c5ace4dd561a1ee8901f5a2208dc9e419a5057a) · Lean verifies the affine step under explicit hypotheses and rules out the transversal matching over the field of seven elements. The group-to-incidence reduction remains a hand proof.
+[Earlier Lean verification](https://github.com/andebians/experiment-011-lean/tree/9c5ace4dd561a1ee8901f5a2208dc9e419a5057a) · [Current Lean sources and replay](lean/README.md) · [Proof details](lean/WitnessCounts.md)
+
+Lean proves the general class product, the normalised row count and the bound on the fraction of all-power witnesses. The explicit identification and sizes of the marker classes still use written arguments.
 
 ## Question and result
 

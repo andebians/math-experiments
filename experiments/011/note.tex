@@ -11,13 +11,14 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 2}
+\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 3}
 \author{Math Experiments, Experiment 011\thanks{Prepared with AI assistance under human direction. Selected lemmas are formalised in Lean. The main theorems have not been independently reviewed. Priority and bibliographic checks remain open.}}
 \date{16 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 For a prime $q$ and a field of size $Q$ containing the $q$-th roots of unity, we associate a finite group to each $m$-element subset of the prime field. All individual power maps have the same functional digraphs for fixed parameters. A single bijection respecting the two prime exponents exists precisely when the subsets are affinely equivalent. In this family that condition also characterises group isomorphism. We count the resulting classes by affine orbits and give an example with two classes at $q=7$.
+We also count whole-group witnesses and bound the fraction respecting all powers in characteristic two.
 \end{abstract}
 
 \section{The question}
@@ -142,12 +143,84 @@ Write $g(j)=aj+b$ as in Section~4. The matching equations force $h(d)=ad+c$ for 
 For $q=7$ the affine group has order 42. The orbit sizes 21 and 14 from the three-marker computation give stabilisers of orders two and three. The corresponding numbers of row-preserving self-matchings are 14 and 21. These counts concern the reduced incidence structure. They do not count bijections on all elements of the groups.
 
 \paragraph{Formal scope.}
-The Lean theorem \texttt{MarkerRigidity.affine} derives the affine form from the matching equations under explicit arithmetic and cyclic-generation hypotheses. The theorem \texttt{noMatchingSeven} checks the concrete obstruction over $\F_7$, including the required arithmetic instance. In fact it needs only that the images of 0 and 1 be distinct, with all three images in $\{0,1,3\}$. The passage from groups to these equations and the orbit count are hand proofs.
+The Lean theorem \texttt{MarkerRigidity.affine} derives the affine form from the matching equations under explicit arithmetic and cyclic-generation hypotheses. The theorem \texttt{noMatchingSeven} checks the concrete obstruction over $\F_7$, including the required arithmetic instance. In fact it needs only that the images of 0 and 1 be distinct, with all three images in $\{0,1,3\}$. The accompanying modules in the \texttt{lean} directory also verify the group-to-incidence reduction and the classification under the stated diagonal action hypotheses. The affine orbit enumeration remains a written argument.
 \url{https://github.com/andebians/experiment-011-lean}
 
 \begin{question}
 What is the smallest order of a separating pair with all Sylow subgroups elementary abelian? The examples above give upper bounds only.
 \end{question}
+
+\section{Counting bijections on the whole group}
+
+Write $A(D,E)$ for $2q$ times the number of pairs $(a,c)$ with
+$a\in\F_q^\times$ and $aD+c=E$. Let $L$ be the multiset with two copies
+of $q$, one of $m$, $qm$ of $3$ and $q(q-m)$ of $2$. Add multiplicities
+when sizes coincide. For each occurrence of $s$ put
+\[
+ u_s=Q^s-1-s(Q-1),\qquad w_s=(q-1)Q^{n-s}.
+\]
+Let $X$ contain $n$ copies of $Q-1$, the $u_s$ for $s\in L$, and one
+copy of $Q^n-1-n(Q-1)-\sum_{s\in L}u_s$. Let $Y$ contain the $w_s$
+and one copy of $(q-2)(q-1)Q^n$. Put
+\[
+ J(d,N)=d^{N/d}(N/d)!,\qquad
+ W(i,j)=A(D,E)\prod_{N\in X}J(i,N)\prod_{N\in Y}J(j,N).
+\]
+
+\begin{proposition}
+The number of bijections from $G_D$ to $G_E$ respecting both prime
+powers is $W(\ord_p(q),\ord_q(p))$. For all integer powers the number
+is $W(p-1,q-1)$.
+\end{proposition}
+\begin{proof}
+The pair $(x^q,x^p)$ determines $x$ by B\'ezout. Its range consists
+of the commuting pairs killed by $p$ and $q$ respectively, since on
+each side the other power is invertible. Thus a bijection is specified
+by two side bijections preserving commutation and the required powers,
+with the identity fixed.
+
+Group the nonidentity vertices on each side by equal neighbourhoods.
+A single supported column gives $Q-1$ choices. A support of size at
+least two lies on at most one projective line. The three rows and the
+$q^2$ transversals have sizes $L$, since exactly $qm$ transversals meet
+the marker row in a selected point. Each line gives $u_s$ supports
+counted with their nonzero coordinate values. All remaining nonzero
+vectors are isolated. On the other side a normal to a line has $Q^{n-s}$
+lifts killed by $q$, and there are $q-1$ nonzero scalar multiples.
+The $q-2$ empty lines give one isolated class.
+
+The maximal left neighbourhoods recover the selected points.
+Nonempty lines are determined by their sets of points, and every
+other nonisolated left class has just one neighbouring right class.
+Hence the quotient matches are the incidence matches counted above.
+Their number is $A(D,E)$, including both row orientations, and they
+preserve all class sizes. On a class of order-$r$ elements the required
+unit subgroup acts freely, since fixing a generator forces the unit to
+be one modulo $r$. For order $d$ it gives $N/d$ orbits. Permute these
+and choose the image of one representative in each, independently.
+This gives $J(d,N)$ and proves the formulas.
+\end{proof}
+
+\begin{corollary}
+For $q=7$, characteristic two and $D=E$, the fraction $R$ of
+two-power witnesses respecting every integer power satisfies
+$0<R\le 3^{-Q^{14+m}}$. For $m=3$ and $Q=8$ the exponent is $2^{51}$.
+\end{corollary}
+\begin{proof}
+The identity gives positivity. On the right a class of size $6k$
+contributes the following factor to the reciprocal fraction.
+\[
+ \frac{J(3,6k)}{J(6,6k)}=(3/2)^k\frac{(2k)!}{k!}\ge 3^k.
+\]
+ The isolated right class alone has
+$k=5Q^{14+m}$. All other factors are at least one.
+\end{proof}
+
+The accompanying Lean files prove the general class product, the
+normalised transversal count and the stated bound, the latter by a
+separate injection using the normal $(1,2,0)$. The identification of
+realised class matches with transversal solutions and the evaluation
+of their sizes as $X,Y$ above remain written arguments.
 
 \begin{thebibliography}{9}
 \bibitem{FQRR} A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,
