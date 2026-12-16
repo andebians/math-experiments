@@ -2,10 +2,16 @@
 
 AI-assisted assessment of 15 December 2026, recorded 16 December 2026. This is a dated research plan. The proposed extensions below have no independent proof review or priority claim. Use the current experiment files for theorem statements and verification scope.
 
-## Manuscript drafts · 16 December 2026
+## Manuscript drafts 2 · 16 December 2026
 
-- [011 · Affine classification](experiments/011/) · [PDF](experiments/011/note.pdf)
-- [014 · Two-power reconstruction](experiments/014/) · [PDF](experiments/014/note.pdf)
+- [011 · Affine classification](experiments/011/) · [PDF](experiments/011/note.pdf) · [Lean](https://github.com/andebians/experiment-011-lean/tree/9c5ace4dd561a1ee8901f5a2208dc9e419a5057a)
+
+  Lean verifies the affine step under explicit hypotheses and rules out the transversal matching over the field of seven elements. The group-to-incidence reduction remains a hand proof. Enumeration gives 14 and 21 row-preserving self-matchings and zero between the examples.
+- [014 · Two-power reconstruction](experiments/014/) · [PDF](experiments/014/note.pdf) · [Lean](https://github.com/andebians/experiment-014-lean/tree/e3ae723fe799e0c56f5ed72724cd409b7538344a)
+
+  Lean verifies the binary row bound used in Section 4.2. The application to cyclic factors and the reconstruction theorem remain hand proofs. The new check compares 1536 layer counts on a mixed-order kernel and tests sharp binary examples for k = 1 through 6.
+
+For 014, use the least k with 2^k strictly larger than the maximum primary rank. The binary bound is known from [trade theory](https://arxiv.org/abs/1810.02296). Audit the application to the simultaneous splitting before claiming novelty.
 
 Both directories contain editable sources, finite checks and recorded output. The original assessment below predates these manuscripts. Experiments 012 and 013 remain proposed directions.
 

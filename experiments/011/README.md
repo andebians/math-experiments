@@ -2,7 +2,9 @@
 
 [Paper (PDF)](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Check output](checks.txt)
 
-AI-assisted working draft 1 · 16 December 2026. No independent review or Lean proof of these results. Priority remains open. The finite checks do not prove the theorems.
+AI-assisted working draft 2 · 16 December 2026. Partial Lean verification. No independent review. Priority remains open. The finite checks do not prove the theorems.
+
+[Lean source and replay](https://github.com/andebians/experiment-011-lean/tree/9c5ace4dd561a1ee8901f5a2208dc9e419a5057a) · Lean verifies the affine step under explicit hypotheses and rules out the transversal matching over the field of seven elements. The group-to-incidence reduction remains a hand proof.
 
 ## Question and result
 
@@ -12,7 +14,7 @@ For a prime q and a field of size Q containing the q-th roots of unity, we assoc
 
 ## Prior work and limits
 
-The draft extends the three-marker argument in 004 to arbitrary admissible marker sets. The classification concerns this family only. The two checks cover the original examples and affine orbit counts through q = 23. Weighted profiles for the general family were checked at q = 7, 11 and 13.
+The draft extends the three-marker argument in 004 to arbitrary admissible marker sets. The classification concerns this family only. The initial checks cover the original examples and affine orbit counts through q = 23. Weighted profiles for the general family were checked at q = 7, 11 and 13.
 
 [Original addendum](../004/abelian-sylow.md) · [Working argument](../../MARKERS.md) · [Companion draft 014](../014/) · [Research plan](../../RESEARCH.md)
 
@@ -23,7 +25,10 @@ Run in this directory with Python 3.9+ and the standard library. Keep assertions
 ```sh
 python3 check_abelian.py
 python3 check_markers.py
+python3 check_matchings.py
 tectonic note.tex
 ```
 
 [check_abelian.py](check_abelian.py) is copied from 004. [check_markers.py](check_markers.py) is a snapshot of the [root checker](../../check_markers.py).
+
+[check_matchings.py](check_matchings.py) · Enumeration gives 14 and 21 row-preserving self-matchings and zero between the examples.

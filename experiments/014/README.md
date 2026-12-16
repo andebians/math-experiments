@@ -2,7 +2,9 @@
 
 [Paper (PDF)](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Check output](checks.txt)
 
-AI-assisted working draft 1 · 16 December 2026. No independent review or Lean proof of these results. Priority remains open. The finite checks do not prove the theorems.
+AI-assisted working draft 2 · 16 December 2026. Partial Lean verification. No independent review. Priority remains open. The finite checks do not prove the theorems.
+
+[Lean source and replay](https://github.com/andebians/experiment-014-lean/tree/e3ae723fe799e0c56f5ed72724cd409b7538344a) · Lean verifies the binary row bound used in Section 4.2. The application to cyclic factors and the reconstruction theorem remain hand proofs.
 
 ## Question and result
 
@@ -23,7 +25,10 @@ Run in this directory with Python 3.9+ and the standard library. Keep assertions
 ```sh
 python3 check_hall.py
 python3 check_intersections.py
+python3 check_layers.py
 tectonic note.tex
 ```
 
 [check_hall.py](check_hall.py) is copied from 004. [check_intersections.py](check_intersections.py) tests the sign action of Section 4.1.
+
+[check_layers.py](check_layers.py) · The new check compares 1536 layer counts on a mixed-order kernel and tests sharp binary examples for k = 1 through 6.

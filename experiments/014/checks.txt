@@ -7,3 +7,6 @@ check_hall.py
 check_intersections.py
 5040 permutations, 256 subsets
 singletons: 48 through pairs: 16 all subsets: 16
+check_layers.py
+256 subsets, 3 layers, 2 primes: all 1536 differences agree
+parity trades attain the binary bound for k = 1 through 6

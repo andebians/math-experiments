@@ -11,13 +11,13 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Two power maps suffice for coprime split extensions with abelian kernel and complement\\[5pt]\large Working draft 1}
-\author{Math Experiments, Experiment 014\thanks{Prepared with AI assistance under human direction. The arguments have not been independently reviewed or formalised. Priority and bibliographic checks remain open.}}
+\title{Two power maps suffice for coprime split extensions with abelian kernel and complement\\[5pt]\large Working draft 2}
+\author{Math Experiments, Experiment 014\thanks{Prepared with AI assistance under human direction. Selected lemmas are formalised in Lean. The main theorems have not been independently reviewed. Priority and bibliographic checks remain open.}}
 \date{16 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let a finite group be a split extension of an abelian kernel by an abelian complement of coprime order. For two such groups with matching factor orders, one bijection respecting the powers given by the radicals of the two orders determines the existence of a possibly different bijection respecting every power. We recover the complement by counting maps of coloured rooted trees. We also give a criterion using bounded intersections of fixed subgroups and explain how to dispense with matching presentations under the all-pairs hypothesis.
+Let a finite group be a split extension of an abelian kernel by an abelian complement of coprime order. For two such groups with matching factor orders, one bijection respecting the powers given by the radicals of the two orders determines the existence of a possibly different bijection respecting every power. We recover the complement by counting maps of coloured rooted trees. We also give a criterion using a logarithmic bound on the number of fixed subgroups intersected per test and explain how to dispense with matching presentations under the all-pairs hypothesis.
 \end{abstract}
 
 \section{The question}
@@ -148,6 +148,38 @@ Let $A=\mathbb F_3^2$ and $B=C_2^3$. The first two basis elements flip the first
 A finite search can enumerate power-preserving complement bijections, pruning a partial assignment as soon as a completed small subset violates a count. Check complement powers modulo the common complement order. The subset bound controls the test per candidate. It gives no polynomial bound on the number of candidates.
 
 
+\subsection{A logarithmic test using binary rows}
+There is a smaller test than the subgroup-chain bound above. The relevant combinatorial statement is the known minimum-volume bound for $[k]$-trades; see Ghorbani, Kamali, Khosrovshahi and Krotov~\cite{trades}. We include a proof to specify its use with multiplicities.
+
+\begin{lemma}\label{trade}
+For a list of binary rows on a common column set, let $c(S)$ count rows equal to one throughout $S$, including repetitions. Suppose two lists have identical counts for $|S|\le k$, including the empty set. If they disagree anywhere, each has at least $2^k$ rows.
+\end{lemma}
+\begin{proof}
+The common length is positive in the case of disagreement, proving the base $k=0$. For $k>0$ choose a shortest distinguishing set $S$ and $i\in S$. Split both lists at column $i$. Each pair of corresponding parts agrees through size $k-1$: the one-part count for $T$ is $c(T\cup\{i\})$, and the zero-part count is its complement in $c(T)$. The one-parts disagree on $S\setminus\{i\}$. The total counts there agree by minimality, so the zero-parts disagree too. Induction on the two parts gives the result.
+\end{proof}
+
+\begin{corollary}\label{logtest}
+In the bounded intersection criterion put
+\[
+ R=\max_{p\mid |A|}\dim_{\F_p} A[p],\qquad
+ k=\min\{j\ge0:2^j>R\},
+\]
+with $R=0$ for the trivial group. Tests through size $k$ suffice.
+\end{corollary}
+\begin{proof}
+Fix the proposed $\beta$ and use $B$ as the common column set. Apply the simultaneous idempotent splitting of Section~2.5 to both kernels, indexing the target via $\beta$. For each prime $p$ and layer $1\le h\le e$, decompose the $p$-part of each summand $A_T$ into cyclic factors. For every factor of order at least $p^h$ insert one row with support $T$. The number of rows is at most $R$, since each cyclic factor contributes one dimension to $A[p]$. For $S\subseteq B$ the row count is precisely
+\[
+ c_{p,h}(S)=v_p(|I_S[U^h]|)-v_p(|I_S[U^{h-1}]|).
+\]
+This follows by differencing $\min(h,a)$ for a cyclic factor of order $p^a$. At $h=1$ the subtracted term is zero. Matching the tests through size $k$ matches these counts, including the empty-set lengths on the two sides. Lemma~\ref{trade} gives agreement for every $S$. Summing the differences and combining prime parts recovers all the original tests.
+\end{proof}
+
+For an elementary abelian kernel of dimension 100 the bound is seven instead of 100. For dimension two the bound is two, and the preceding sign example shows why one test at a time can fail for a proposed permutation. Sharpness of the trade bound for arbitrary binary rows need not imply sharpness for the rows arising from group actions.
+
+\paragraph{Formal scope.}
+The Lean module \texttt{IntersectionCounts} proves Lemma~\ref{trade} and its contrapositive form for lists of columns, where repetition has no effect. The reduction from groups to binary rows in Corollary~\ref{logtest} and the reconstruction theorem are hand proofs.
+\url{https://github.com/andebians/experiment-014-lean}
+
 \section{Scope and finite checks}
 The proof needs abelian factors in two places. The constrained complement assignments form subgroups, and the averaging projections on the kernel commute. No conclusion about arbitrary nonabelian complements follows.
 
@@ -157,6 +189,7 @@ The accompanying \texttt{check\_hall.py} uses $(C_{25}\times C_7)\rtimes(C_4\tim
 \bibitem{FQRR} A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,
 \emph{On a class of combinatorial group invariants}, arXiv:2609.20516v1, Problem~6.1.
 \bibitem{four} A.~Bernhard, \emph{Two groups of order 288 with isomorphic power-map digraphs but no simultaneous power-preserving bijection}, certXiv:2612.00056v2, 2026.
+\bibitem{trades} E.~Ghorbani, S.~Kamali, G.~B.~Khosrovshahi and D.~S.~Krotov, \emph{On the volumes and affine types of trades}, arXiv:1810.02296v2, abstract.
 \bibitem{archive} Math Experiments, \emph{Research addenda to Experiment 004}, 12 December 2026, and working notes of 16 December 2026.
 \url{https://github.com/andebians/math-experiments}.
 \end{thebibliography}

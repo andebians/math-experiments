@@ -11,3 +11,5 @@ check_markers.py
 17 8 95 orbits only
 19 9 280 orbits only
 23 11 2694 orbits only
+check_matchings.py
+row-preserving matching counts: [[14, 0], [0, 21]]

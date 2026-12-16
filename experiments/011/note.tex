@@ -11,8 +11,8 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 1}
-\author{Math Experiments, Experiment 011\thanks{Prepared with AI assistance under human direction. The arguments have not been independently reviewed or formalised. Priority and bibliographic checks remain open.}}
+\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 2}
+\author{Math Experiments, Experiment 011\thanks{Prepared with AI assistance under human direction. Selected lemmas are formalised in Lean. The main theorems have not been independently reviewed. Priority and bibliographic checks remain open.}}
 \date{16 December 2026}
 \begin{document}
 \maketitle
@@ -124,6 +124,26 @@ $N(q,m)$ &2&6&14&95&280&2694\\
 \end{center}
 
 The accompanying \texttt{check\_markers.py} compares orbit enumeration with the cycle formula. For the first three primes it also checks the incidence profiles for every allowed marker size and the group-order identity obtained by summing degrees. The program does not decide graph isomorphism. The distinction between simultaneous and individual maps follows from the reconstruction proof.
+
+\section{How many transversal matchings survive?}
+The preceding argument gives a more precise count at the incidence level. Fix an ordering of the two long rows and retain only the triples meeting both rows. Count triples of bijections $(f,g,h)$ on the two rows and the markers, respectively, that preserve these triples from $D$ to $E$.
+
+\begin{proposition}
+The number of such triples is
+\[
+ q\,|\{(a,c)\in\F_q^\times\times\F_q:aD+c=E\}|.
+\]
+If exchanging the two rows is also allowed, double this number.
+\end{proposition}
+\begin{proof}
+Write $g(j)=aj+b$ as in Section~4. The matching equations force $h(d)=ad+c$ for a unique $c$, and $f(i)=ai+b-c$. Conversely each affine map carrying $D$ onto $E$ and each of the $q$ choices of $b$ give exactly these bijections. Their parameters are recovered from $g$ and $h$. Exchanging the target rows negates its differences, and the number of affine maps onto $-E$ equals that onto $E$.
+\end{proof}
+
+For $q=7$ the affine group has order 42. The orbit sizes 21 and 14 from the three-marker computation give stabilisers of orders two and three. The corresponding numbers of row-preserving self-matchings are 14 and 21. These counts concern the reduced incidence structure. They do not count bijections on all elements of the groups.
+
+\paragraph{Formal scope.}
+The Lean theorem \texttt{MarkerRigidity.affine} derives the affine form from the matching equations under explicit arithmetic and cyclic-generation hypotheses. The theorem \texttt{noMatchingSeven} checks the concrete obstruction over $\F_7$, including the required arithmetic instance. In fact it needs only that the images of 0 and 1 be distinct, with all three images in $\{0,1,3\}$. The passage from groups to these equations and the orbit count are hand proofs.
+\url{https://github.com/andebians/experiment-011-lean}
 
 \begin{question}
 What is the smallest order of a separating pair with all Sylow subgroups elementary abelian? The examples above give upper bounds only.
