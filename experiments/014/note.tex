@@ -11,13 +11,14 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Two power maps suffice for coprime split extensions with abelian kernel and complement\\[5pt]\large Working draft 2}
+\title{Two power maps suffice for coprime split extensions with abelian kernel and complement\\[5pt]\large Working draft 3}
 \author{Math Experiments, Experiment 014\thanks{Prepared with AI assistance under human direction. Selected lemmas are formalised in Lean. The main theorems have not been independently reviewed. Priority and bibliographic checks remain open.}}
 \date{16 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Let a finite group be a split extension of an abelian kernel by an abelian complement of coprime order. For two such groups with matching factor orders, one bijection respecting the powers given by the radicals of the two orders determines the existence of a possibly different bijection respecting every power. We recover the complement by counting maps of coloured rooted trees. We also give a criterion using a logarithmic bound on the number of fixed subgroups intersected per test and explain how to dispense with matching presentations under the all-pairs hypothesis.
+We bound the height and branching of the complement tests in terms of primary exponents and ranks.
 \end{abstract}
 
 \section{The question}
@@ -184,6 +185,65 @@ The Lean module \texttt{IntersectionCounts} proves Lemma~\ref{trade} and its con
 The proof needs abelian factors in two places. The constrained complement assignments form subgroups, and the averaging projections on the kernel commute. No conclusion about arbitrary nonabelian complements follows.
 
 The accompanying \texttt{check\_hall.py} uses $(C_{25}\times C_7)\rtimes(C_4\times C_3)$, with $(i,j)$ acting by $7^i$ modulo 25 and $(-1)^i2^j$ modulo 7. It tests both projections on the 2100 elements, lift counts for four tree shapes and the prime separation on this example. For the sign action in Section~4.1, \texttt{check\_intersections.py} runs through all $7!=5040$ permutations fixing zero. Of these, 48 preserve the singleton counts, 16 preserve the counts through pairs, and exactly those 16 preserve all 256 subset counts. These numbers can also be checked directly. The nonzero elements consist of one trivial action, two pairs fixing the two coordinate axes and a pair acting by negation. Singleton counts allow $4!\,2!=48$ permutations. Preserving the partition of the four axis elements into two pairs leaves $2^2\,2!\,2!=16$. Neither computation is needed for the general proof.
+
+\section{Bounding the complement tests}
+
+Identify the kernel colours using the common labelling from
+Section~\ref{coordinates}. Use rooted trees with the root assigned to
+the identity, parent map $x\mapsto x^V$ and containment constraints
+at vertices. Allow the root loop and repeated images. For each prime
+$r$ of the complement order let $P,P'$ be the two primary factors.
+Choose $h\ge1$ so both exponents divide $r^h$, and put
+\[
+ D=\max(|P[r]|,|P'[r]|),\qquad b_0=(D-1)/(r-1),\qquad b_1=D/r,
+\]
+where $P[r]$ denotes the kernel of the $r$-th power.
+
+\begin{proposition}
+A colour-preserving bijection of the complements respecting all
+integer powers exists if the $r$-parts of the assignment counts agree
+for each $r$ on the following tests. Height is at most $h$. The root
+has at most one child, vertices at depth one have at most $b_0$ children
+and deeper vertices have at most $b_1$. Thus each test needs at most
+$2+b_0\sum_{i=0}^{h-2}b_1^i$ vertices, with empty sum zero.
+For cyclic primary factors on both sides, paths suffice.
+\end{proposition}
+
+\begin{proof}
+Containment at a vertex specifies membership in a pointwise stabiliser.
+Constrained assignments form a subgroup, so their $r$-part is the
+primary count. Inclusion-exclusion gives exact colours without changing
+the tree. Write $V=rw$ with $w$ prime to $r$. Nonempty inverse fibres
+on $P$ have size $|P[r]|$. At the root, remove the loop and group
+children by their cyclic subgroup. Each group has $r-1$ generators.
+Over a nonidentity vertex of order $r^j$, each cyclic subgroup
+contributing children gives exactly $r$ generators mapping to that
+vertex. Unit powers preserve colours and commute with the parent map,
+so generators of one subgroup have identical test counts.
+
+At remaining height $k$, record colour indicators and counts of
+one-branch tests of height at most $k$. Use internal width $b_1$,
+allowing $b_0$ at the first level of a root test. Gluing $j$ tests
+at a common child and adding the parent edge gives the sum over
+children of any degree-$j$ monomial in their height-$(k-1)$ records.
+The empty product counts children. At the root subtract the known
+self-child contribution, available since $b_1\le b_0$.
+Divide multiplicities and moments by $r-1$ there and by $r$ elsewhere.
+The reduced lists have length at most the respective width.
+Moments through that length determine the multiset: choose a rational
+linear form separating the finite union of records, expand its powers
+and use Newton's identities. Restore multiplicities and match children
+recursively. No proper descendants remain beyond height $h$.
+The cyclic subgroup construction of Section~2.4 and the product over
+primes now give the required bijection.
+\end{proof}
+
+The Lean theorem \texttt{TreeTests.complement} takes primary products,
+matching primary orders and a common colour universe as input. It
+requires each local containment preimage to be a subgroup. The proof
+also verifies finiteness and the vertex bound. Passing from the original
+two-power witness to these data and constructing the kernel isomorphism
+remain separate steps in the written proof.
 
 \begin{thebibliography}{9}
 \bibitem{FQRR} A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,
