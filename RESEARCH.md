@@ -2,6 +2,13 @@
 
 AI-assisted assessment of 15 December 2026, recorded 16 December 2026. This is a dated research plan. The proposed extensions below have no independent proof review or priority claim. Use the current experiment files for theorem statements and verification scope.
 
+## Manuscript drafts · 16 December 2026
+
+- [011 · Affine classification](experiments/011/) · [PDF](experiments/011/note.pdf)
+- [014 · Two-power reconstruction](experiments/014/) · [PDF](experiments/014/note.pdf)
+
+Both directories contain editable sources, finite checks and recorded output. The original assessment below predates these manuscripts. Experiments 012 and 013 remain proposed directions.
+
 ## Progress on 16 December 2026
 
 Four AI-assisted proof drafts are available for independent review. The general question of whether agreement for every pair implies simultaneous agreement remains open.

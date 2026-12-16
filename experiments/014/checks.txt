@@ -1,0 +1,9 @@
+check_hall.py
+(0,) 390 lifted, 6 base
+(0, 1) 1440 lifted, 12 base
+(0, 1, 1) 196200 lifted, 72 base
+(0, 1, 2) 1440 lifted, 12 base
+2100 elements, 1440 Hall-side elements, OK
+check_intersections.py
+5040 permutations, 256 subsets
+singletons: 48 through pairs: 16 all subsets: 16

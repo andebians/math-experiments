@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}\newtheorem{question}[theorem]{Question}
+\emergencystretch=2.5em
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 1}
+\author{Math Experiments, Experiment 011\thanks{Prepared with AI assistance under human direction. The arguments have not been independently reviewed or formalised. Priority and bibliographic checks remain open.}}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a prime $q$ and a field of size $Q$ containing the $q$-th roots of unity, we associate a finite group to each $m$-element subset of the prime field. All individual power maps have the same functional digraphs for fixed parameters. A single bijection respecting the two prime exponents exists precisely when the subsets are affinely equivalent. In this family that condition also characterises group isomorphism. We count the resulting classes by affine orbits and give an example with two classes at $q=7$.
+\end{abstract}
+
+\section{The question}
+Write $P_t(x)=x^t$ for an integer $t$. An isomorphism of the functional digraphs of $P_t$ is a bijection $f$ satisfying $f(x^t)=f(x)^t$. In Problem~6.1 of \cite{FQRR} the issue is the order of the quantifiers. If such a bijection exists for each $t$ separately, can one choose the same bijection for every $t$? Counterexamples and the earlier search are discussed in \cite{four}.
+
+Here we impose a restriction on both Sylow subgroups and ask how many different simultaneous systems can have the same individual digraphs. Our construction starts from the three markers in the addendum to \cite{four} recorded in \cite{archive}. The parameter is now a subset of arbitrary admissible size. The key is that degrees count how many lines meet a point, whereas two powers also identify which points lie together on each line.
+
+\section{The family and its classification}
+
+
+Fix a prime $q\ge7$, a prime power $Q$ of characteristic $p$ with $q\mid Q-1$, and $3\le m<q$. For each $m$-subset $D$ of $\mathbb F_q$ take the following $n=2q+m$ column vectors:
+
+$$X_i=(1,0,i),\qquad Y_j=(0,1,j),\qquad Z_d=(-1,1,d),$$
+
+where $i,j$ range over the field and $d\in D$. With a fixed $q$-th root of unity $\zeta$ of order $q$ in $\mathbb F_Q$, let $b\in B=\mathbb F_q^3$ act on coordinate $v$ of $A=\mathbb F_Q^n$ by $\zeta^{b^T v}$. Put $G_D=A\rtimes B$.
+
+\begin{theorem}\label{main} For fixed parameters every individual integer power map has the same functional graph up to isomorphism across this family. For two marker sets $D,E$ the following are equivalent.
+
+\begin{enumerate}
+\item One bijection intertwines both the $p$-th and $q$-th powers.
+\item $E=aD+c$ for some $a\ne0$ and $c$ in $\mathbb F_q$.
+\item The groups are isomorphic.
+\item One bijection intertwines all integer powers.
+
+\end{enumerate}
+\end{theorem}
+
+Consequently the number of simultaneous classes represented by the family is exactly the number of affine orbits. For $q=7,m=3$ this is two. Thus even with elementary abelian Sylow subgroups, testing each power separately can lose information that a single pair detects.
+
+\section{What a single power sees}
+\begin{lemma}
+For any group of exponent $pq$, the degree multisets on the two sides of the commuting graph between the elements of orders $p$ and $q$ determine the functional graph of every individual power.
+\end{lemma}
+\begin{proof}
+
+Form a bipartite graph between elements of order $p$ and of order $q$, joining commuting pairs. Edges correspond bijectively to elements of order $pq$ by multiplication and primary decomposition.
+
+The two degree histograms determine each power graph. For a unit modulo $pq$, the cycles at order $d>1$ have length the multiplicative order of the exponent modulo $d$. For a multiple of both primes the map is constant. For a multiple of $p$ prime to $q$, the left vertices go to the identity, the right vertices form cycles of a common length, and the mixed elements attach as leaves at the images of their right components. Degree is constant around each cycle since nontrivial powers generate the same order-$q$ subgroup. The reverse case exchanges sides.
+
+In particular the number of elements of order $pq$ is the sum of degrees on either side, so the cycle counts for units are determined too.
+\end{proof}
+
+Our groups have exponent $pq$ since the kernel and quotient have distinct prime exponents. We now compute both multisets.
+For $b\ne0$, the columns killed by $b^T$ are the selected points on a projective line. Write $s$ for their number. In the $q$-th power of $(u,b)$ the kernel coordinate is $q$ times the restriction of $u$ to those points, by geometric summation. Hence this line contributes
+
+$$w_s=(q-1)Q^{n-s}$$
+
+right vertices of degree $Q^s-1$. The factor $q-1$ counts the nonzero normals. Their neighbours are precisely the nonzero vectors supported on that line.
+
+Through $(0,0,1)$ there are lines of sizes $q,q,m$ and $q-2$ empty lines. Each other line joins one $X_i$ and one $Y_j$, meeting the marker row at $Z_{j-i}$ if selected. Thus $qm$ lines have three selected points and $q(q-m)$ have two among these other lines.
+
+A singleton support on a long row sees its own row, $m$ triples and $q-m$ pairs. A marker sees its row and $q$ triples. Each support contributes $Q-1$ nonzero singleton vectors, with degree the sum of the incident weights. A support of size at least two lies on at most one projective line. Each line therefore contributes $Q^s-1-s(Q-1)$ such vectors of degree $w_s$. All remaining vectors have degree zero. Both histograms depend only on the parameters.
+
+\section{What two powers recover}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+
+A common witness for $p,q$ preserves the identity, the sole common fixed point. The nonidentity fibres over it recover the sides. Iterating the $p$-map $q-1$ times projects onto the $q$-component, and conversely with $q$ iterated $p-1$ times. Adjacency is joint occurrence as projections of one element. Thus the witness induces a side-preserving graph isomorphism.
+
+The maximal nonempty left neighbourhoods under inclusion, with duplicates identified, recover the columns. Indeed each singleton is distinguished from every other by a line through just the first of the two, and all lines have positive lift weight. A larger support gives a strict subset of each of its singleton neighbourhoods. Reading which maximal neighbourhoods contain a given right vertex recovers the selected line sets.
+
+The two lines of size $q$ recover the long rows since $m<q$ and $q>3$. The remaining columns are the markers. Select only triples meeting both long rows, which also handles $m=3$. After exchanging the target rows if necessary, there are permutations $f,g$ of the field and a bijection $h:D\to E$ with
+
+$$g(i+d)=f(i)+h(d).$$
+
+An exchange replaces $E$ by $-E$, an affine change. For distinct markers $d,e$ we have $g(x+d-e)-g(x)=h(d)-h(e)$ for every $x$. The nonzero step generates the additive group since $q$ is prime. Thus $g$ is affine with nonzero slope. Substitution at $i=0$ shows that $h$ is affine on $D$.
+
+Conversely, if $E=aD+c$, the invertible linear transformation
+
+$$T(x,y,z)=(x,y,az+cy)$$
+
+takes $X_i,Y_j,Z_d$ to $X_{ai},Y_{aj+c},Z_{ad+c}$ respectively. Permute the kernel coordinates accordingly and send $b$ to $T^{-T}b$ on the complement. The pairing is unchanged, so this intertwines the actions and induces a group isomorphism. Every group isomorphism preserves all powers, completing the equivalence.
+
+\end{proof}
+
+\section{Counting simultaneous classes}
+\begin{corollary}
+
+Let $N(q,m)$ denote the number of simultaneous classes represented in this family. Write $C_d(k)=\binom{(q-1)/d}{k/d}$ if $d\mid k$ and zero otherwise. Burnside's lemma gives
+
+$$
+N(q,m)=\frac{\binom qm+q\sum_{d\mid q-1,\ d>1}\varphi(d)\big(C_d(m)+C_d(m-1)\big)}{q(q-1)}.
+$$
+
+\end{corollary}
+\begin{proof}
+Nonzero translations fix no proper nonempty subset. Each affine map of multiplier order $d>1$ has one fixed point and $(q-1)/d$ other cycles of length $d$. Choose whether to include the fixed point. There are $q\varphi(d)$ such maps because the multiplicative group is cyclic.
+
+\end{proof}
+
+At $m=\lfloor q/2\rfloor$ the identity term alone gives at least $2^q/((q+1)q(q-1))$ classes. The other terms together contribute at most $2^{1+(q-1)/2}$ after division, so the identity term is asymptotically exact. Growth here is in $q$, with group order $Q^{2q+m}q^3$.
+
+
+\section{A worked pair and finite checks}
+For $q=7$ and $m=3$ take $D=\{0,1,2\}$ and $E=\{0,1,3\}$. The first set contains a midpoint of its other two points. The second does not, since the three possible differences between twice a point and the sum of the other two are $-4,-1,5$, all nonzero modulo seven. This property is affine invariant. Taking $Q=8$ gives groups of order $2^{51}7^3$, while $Q=29$ gives odd order $29^{17}7^3$. Neither pair admits a single bijection respecting all powers.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$q$ & 7 & 11 & 13 & 17 & 19 & 23\\
+$m=\lfloor q/2\rfloor$ &3&5&6&8&9&11\\
+$N(q,m)$ &2&6&14&95&280&2694\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The accompanying \texttt{check\_markers.py} compares orbit enumeration with the cycle formula. For the first three primes it also checks the incidence profiles for every allowed marker size and the group-order identity obtained by summing degrees. The program does not decide graph isomorphism. The distinction between simultaneous and individual maps follows from the reconstruction proof.
+
+\begin{question}
+What is the smallest order of a separating pair with all Sylow subgroups elementary abelian? The examples above give upper bounds only.
+\end{question}
+
+\begin{thebibliography}{9}
+\bibitem{FQRR} A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,
+\emph{On a class of combinatorial group invariants}, arXiv:2609.20516v1, Problem~6.1.
+\bibitem{four} A.~Bernhard, \emph{Two groups of order 288 with isomorphic power-map digraphs but no simultaneous power-preserving bijection}, certXiv:2612.00056v2, 2026.
+\bibitem{archive} Math Experiments, \emph{Research addenda to Experiment 004}, 12 December 2026, and working notes of 16 December 2026.
+\url{https://github.com/andebians/math-experiments}.
+\end{thebibliography}
+\end{document}

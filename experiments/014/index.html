@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two power maps suffice for coprime split extensions with abelian kernel and complement</title>
+<style>body{max-width:48rem;margin:2rem auto;padding:0 1rem;line-height:1.55}h1,h2{line-height:1.2}a{text-underline-offset:.15em}</style>
+</head>
+<body>
+<p><a href="../../index.html">Math Experiments</a> / Experiment 014</p>
+<h1>Two power maps suffice for coprime split extensions with abelian kernel and complement</h1>
+<p><strong>AI-assisted working draft 1 · 16 December 2026. No independent review or Lean proof of these results. Priority remains open. The finite checks do not prove the theorems.</strong></p>
+<p><a href="note.pdf">Read the PDF</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/014/note.tex">LaTeX source</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/014/README.md">Reproduction instructions</a></p>
+<h2>Original research question and reference</h2>
+<p>When can two specified powers reconstruct all power maps of a coprime split extension? See <a href="../004/index.html">Experiment 004</a> and Problem 6.1 of <a href="https://arxiv.org/abs/2609.20516">Fernandes, Qureshi, Reis and Ribas</a>.</p>
+<h2>Abstract</h2>
+<p>Let a finite group be a split extension of an abelian kernel by an abelian complement of coprime order. For two such groups with matching factor orders, one bijection respecting the powers given by the radicals of the two orders determines the existence of a possibly different bijection respecting every power. We recover the complement by counting maps of coloured rooted trees. We also give a criterion using bounded intersections of fixed subgroups and explain how to dispense with matching presentations under the all-pairs hypothesis.</p>
+<h2>Verification and scope</h2>
+<p>The draft combines the Hall argument from 004 with a bounded intersection test. The fixed pair assumes matching factor orders. The class result assumes a witness for every pair. The checks cover a group of order 2100 and all 5040 complement permutations fixing zero in the sign example. Of these, 48 pass singleton tests and 16 pass all subset tests.</p>
+<p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/014/check_hall.py">check_hall.py</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/014/check_intersections.py">check_intersections.py</a> · <a href="checks.txt">Recorded output</a></p>
+<h2>Related work</h2>
+<p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/hall-pair.md">Original addendum</a> · <a href="https://github.com/andebians/math-experiments/blob/main/FIXED-INTERSECTIONS.md">Proof notes</a> · <a href="../011/index.html">Companion draft 011</a></p>
+</body>
+</html>
