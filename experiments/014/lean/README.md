@@ -1,8 +1,10 @@
 # Experiment 014 · Lean verification
 
-Lean proves the two-power theorem for matching coprime factor orders and the rank bound for subgroup constraints. The reduction without matched presentations and the hierarchy have written proofs.
+Lean proves the two-power theorem for matched factor orders and a nonroot branching bound using the ranks of the primary power images. Unmatched presentations and the final hierarchy have written proofs.
 
 [Detailed proof](BoundedTrees.md) · [Finite examples](examples.txt) · [Manuscript](../note.tex)
+
+[Combined build and formal scope](../../011-014/README.md) · [Revision history](../../011-014/REVIEW.md)
 
 ## Replay
 
@@ -23,3 +25,5 @@ The script compiles the modules in dependency order in a temporary directory, ru
 
 - [TwoPowers.lean](TwoPowers.lean) proves the fixed-order theorem.
 - [Uniform.lean](Uniform.lean) proves the rank bound.
+- [PowerRank.lean](PowerRank.lean) proves the sharper power-image criterion.
+- [PowerWidth.lean](PowerWidth.lean) proves the pruning lemma and the edge bound.

@@ -11,8 +11,8 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 4}
-\author{Math Experiments, Experiment 011\thanks{Prepared with AI assistance under human direction. The witness count in support form is formalised in Lean. The main theorems have not been independently reviewed. Priority and bibliographic checks remain open.}}
+\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 5}
+\author{Math Experiments, Experiment 011\thanks{Prepared with AI assistance under human direction. The closed witness count is formalised in Lean. AI-assisted review and local checks are documented in the repository. No claim of publication priority is made.}}
 \date{17 December 2026}
 \begin{document}
 \maketitle
@@ -22,7 +22,7 @@ We count whole-group witnesses. For fixed primes and marker size, the fraction r
 \end{abstract}
 
 \section{The question}
-Write $P_t(x)=x^t$ for an integer $t$. An isomorphism of the functional digraphs of $P_t$ is a bijection $f$ satisfying $f(x^t)=f(x)^t$. In Problem~6.1 of \cite{FQRR} the issue is the order of the quantifiers. If such a bijection exists for each $t$ separately, can one choose the same bijection for every $t$? Counterexamples and the earlier search are discussed in \cite{four}. For reconstruction under uniform commutation see \cite{ten}.
+Write $P_t(x)=x^t$ for an integer $t$. An isomorphism of the functional digraphs of $P_t$ is a bijection $f$ satisfying $f(x^t)=f(x)^t$. In Problem~6.1 of \cite{FQRR} the issue is the order of the quantifiers. If such a bijection exists for each $t$ separately, can one choose the same bijection for every $t$? Counterexamples and the earlier search are discussed in \cite{four}. That work gives a pair of order 288 and reports a separate example of order 4374 by the Omega Institute. We make no claim to the first separation. For reconstruction under uniform commutation see \cite{ten}.
 
 Here we impose a restriction on both Sylow subgroups and ask how many different simultaneous systems can have the same individual digraphs. Our construction starts from the three markers in the addendum to \cite{four} recorded in \cite{archive}. The parameter is now a subset of arbitrary admissible size. The key is that degrees count how many lines meet a point, whereas two powers also identify which points lie together on each line.
 
@@ -50,7 +50,7 @@ Consequently the number of simultaneous classes represented by the family is exa
 
 \section{What a single power sees}
 \begin{lemma}
-For any group of exponent $pq$, the degree multisets on the two sides of the commuting graph between the elements of orders $p$ and $q$ determine the functional graph of every individual power.
+For any finite group of exponent $pq$ with distinct primes $p,q$, the degree multisets on the two sides of the commuting graph between the elements of orders $p$ and $q$ determine the functional graph of every individual power.
 \end{lemma}
 \begin{proof}
 
@@ -60,6 +60,17 @@ The two degree histograms determine each power graph. For a unit modulo $pq$, th
 
 In particular the number of elements of order $pq$ is the sum of degrees on either side, so the cycle counts for units are determined too.
 \end{proof}
+
+In Lean, \texttt{Single.individual} uses the histograms including
+the identity on each side. The extra vertex has order one and each
+old degree increases by one. This equivalent convention separates
+the identity even when a nonidentity vertex has full degree.
+The proof pairs the free unit orbits within each degree class. It
+extends an axis bijection by matching its commuting fibres with the
+identity marked. This gives a witness for any exponent killing the
+other side. For unit exponents, the same fibre matching determines
+element-order counts and one pairs the free unit orbits within each
+order. These constructions include negative exponents.
 
 Our groups have exponent $pq$ since the kernel and quotient have distinct prime exponents. We now compute both multisets.
 For $b\ne0$, the columns killed by $b^T$ are the selected points on a projective line. Write $s$ for their number. In the $q$-th power of $(u,b)$ the kernel coordinate is $q$ times the restriction of $u$ to those points, by geometric summation. Hence this line contributes
@@ -72,7 +83,7 @@ Through $(0,0,1)$ there are lines of sizes $q,q,m$ and $q-2$ empty lines. Each o
 
 A singleton support on a long row sees its own row, $m$ triples and $q-m$ pairs. A marker sees its row and $q$ triples. Each support contributes $Q-1$ nonzero singleton vectors, with degree the sum of the incident weights. A support of size at least two lies on at most one projective line. Each line therefore contributes $Q^s-1-s(Q-1)$ such vectors of degree $w_s$. All remaining vectors have degree zero. Both histograms depend only on the parameters.
 
-\section{What two powers recover}
+\section{What two powers recover}\label{affineproof}
 \begin{proof}[Completion of the proof of Theorem~\ref{main}]
 
 A common witness for $p,q$ preserves the identity, the sole common fixed point. The nonidentity fibres over it recover the sides. Iterating the $p$-map $q-1$ times projects onto the $q$-component, and conversely with $q$ iterated $p-1$ times. Adjacency is joint occurrence as projections of one element. Thus the witness induces a side-preserving graph isomorphism.
@@ -137,14 +148,14 @@ The number of such triples is
 If exchanging the two rows is also allowed, double this number.
 \end{proposition}
 \begin{proof}
-Write $g(j)=aj+b$ as in Section~4. The matching equations force $h(d)=ad+c$ for a unique $c$, and $f(i)=ai+b-c$. Conversely each affine map carrying $D$ onto $E$ and each of the $q$ choices of $b$ give exactly these bijections. Their parameters are recovered from $g$ and $h$. Exchanging the target rows negates its differences, and the number of affine maps onto $-E$ equals that onto $E$.
+Write $g(j)=aj+b$ as in Section~\ref{affineproof}. The matching equations force $h(d)=ad+c$ for a unique $c$, and $f(i)=ai+b-c$. Conversely each affine map carrying $D$ onto $E$ and each of the $q$ choices of $b$ give exactly these bijections. Their parameters are recovered from $g$ and $h$. Exchanging the target rows negates its differences, and the number of affine maps onto $-E$ equals that onto $E$.
 \end{proof}
 
 For $q=7$ the affine group has order 42. The orbit sizes 21 and 14 from the three-marker computation give stabilisers of orders two and three. The corresponding numbers of row-preserving self-matchings are 14 and 21. These counts concern the reduced incidence structure. They do not count bijections on all elements of the groups.
 
 \paragraph{Formal scope.}
 The Lean theorem \texttt{MarkerRigidity.affine} derives the affine form from the matching equations under explicit arithmetic and cyclic-generation hypotheses. The theorem \texttt{noMatchingSeven} checks the concrete obstruction over $\F_7$, including the required arithmetic instance. In fact it needs only that the images of 0 and 1 be distinct, with all three images in $\{0,1,3\}$. The accompanying modules in the \texttt{lean} directory also verify the group-to-incidence reduction and the classification under the stated diagonal action hypotheses. The affine orbit enumeration remains a written argument.
-\url{https://github.com/andebians/experiment-011-lean}
+\url{https://github.com/andebians/math-experiments/tree/main/experiments/011/lean}
 
 \begin{question}
 What is the smallest order of a separating pair with all Sylow subgroups elementary abelian? The examples above give upper bounds only.
@@ -194,27 +205,28 @@ Nonempty lines are determined by their sets of points, and every
 other nonisolated left class has just one neighbouring right class.
 Hence the quotient matches are the incidence matches counted above.
 Their number is $A(D,E)$, including both row orientations, and they
-preserve all class sizes. On a class of order-$r$ elements the required
+preserve all class sizes. For clarity, row exchange sends
+$X_i$ to $Y_{-i}$ and $Y_j$ to $X_{-j}$, fixing the marker indices.
+The linear map $(x,y,z)\mapsto(y,x,-z)$ sends each marker vector to
+its negative. Its contragredient preserves the zero incidences.
+Consequently the kernel coordinate permutation carries each fixed
+subgroup onto the corresponding fixed subgroup. The coprime
+coordinate construction $[b,u,c]\mapsto[\beta b,\gamma u,\gamma c]$
+therefore gives an all-power lift, even for this orientation. Here
+$\gamma$ permutes coordinates and $\beta$ is the contragredient
+on the complement. In these coordinates $u$ is taken modulo the fixed
+subgroup and $c$ lies in it, so powering multiplies $b,c$ and reduces
+$u$ modulo the new fixed subgroup. This verifies realisability of
+every quotient match without requiring preservation of character values. On a class of order-$r$ elements the required
 unit subgroup acts freely, since fixing a generator forces the unit to
 be one modulo $r$. For order $d$ it gives $N/d$ orbits. Permute these
 and choose the image of one representative in each, independently.
 This gives $J(d,N)$ and proves the formulas.
 \end{proof}
 
-\begin{corollary}
-For $q=7$, characteristic two and $D=E$, the fraction $R$ of
-two-power witnesses respecting every integer power satisfies
-$0<R\le 3^{-Q^{14+m}}$. For $m=3$ and $Q=8$ the exponent is $2^{51}$.
-\end{corollary}
-\begin{proof}
-The identity gives positivity. On the right a class of size $6k$
-contributes the following factor to the reciprocal fraction.
-\[
- \frac{J(3,6k)}{J(6,6k)}=(3/2)^k\frac{(2k)!}{k!}\ge 3^k.
-\]
- The isolated right class alone has
-$k=5Q^{14+m}$. All other factors are at least one.
-\end{proof}
+The independent injection in \texttt{Abundance.lean} gives the weaker
+estimate $R\le 3^{-Q^{14+m}}$ for self-witnesses in characteristic
+two at $q=7$. The next calculation gives the leading terms.
 
 \subsection{The scale of the witness ratio}
 Assume $A(D,E)>0$. Write $R$ for the all-power count divided by the
@@ -254,20 +266,21 @@ The free-orbit count itself is a standard permutation centraliser
 calculation. The family determines which classes occur and their sizes.
 
 \paragraph{Formal scope.}
-The Lean theorem \texttt{MarkerColumns.wholeCount} evaluates the
-count for any exponent set containing $p,q$ under the stated faithful
-diagonal actions. The module \texttt{Realize} constructs actions.
-The theorem counts both orientations, including those realised via
-fixed subgroups, then groups supports $S$ by their common annihilator
-with weight $(Q-1)^{|S|}$. It groups normals by their zero columns
-with weight $Q^{n-s}$ for $s$ zero columns. Both keys distinguish the
-identity. The order of the unit subgroup is supplied by
-\texttt{pairUnits} or \texttt{allUnits}. The compression to the short
-lists $X,Y$ and the asymptotic analysis are written proofs.
+The Lean theorem \texttt{MarkerColumns.closedCount} gives both
+products with the displayed unit orders. \texttt{Secants} parametrises
+the nonempty line masks and proves uniqueness through two distinct
+columns. \texttt{LeftCount} and \texttt{RightCount} compute the masses,
+including both residual classes. \texttt{LineSizes} evaluates the
+multiplicities, adding coincident sizes through repeated factors.
+The formal count allows $q>3$, two distinct markers on each side
+and fewer than $q$ target markers, with faithful diagonal actions.
+The statements about individual graphs use the general Lean lemma
+above and the written calculation of the degree histograms.
+Burnside enumeration and the asymptotic expansion are written proofs.
 
 \begin{thebibliography}{9}
 \bibitem{FQRR} A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,
-\emph{On a class of combinatorial group invariants}, arXiv:2609.20516v1, Problem~6.1.
+\emph{On a class of combinatorial group invariants}, arXiv:2609.20516v1, Problems~6.1--6.4.
 \bibitem{four} A.~Bernhard, \emph{Two groups of order 288 with isomorphic power-map digraphs but no simultaneous power-preserving bijection}, certXiv:2612.00056v2, 2026.
 \bibitem{ten} A.~Bernhard, \emph{Reconstructing power maps from exponent pairs. Separation, uniform commutation and a sharp bound at exponent 42}, certXiv:2612.00066v1, 2026.
 \bibitem{archive} Math Experiments, \emph{Research addenda to Experiment 004}, 12 December 2026, and working notes of 16 December 2026.

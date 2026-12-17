@@ -11,18 +11,18 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Two power maps suffice for coprime split extensions with abelian kernel and complement\\[5pt]\large Working draft 4}
-\author{Math Experiments, Experiment 014\thanks{Prepared with AI assistance under human direction. The fixed-order theorem is formalised in Lean. The main theorems have not been independently reviewed. Priority and bibliographic checks remain open.}}
+\title{Two power maps suffice for coprime split extensions with abelian kernel and complement\\[5pt]\large Working draft 5}
+\author{Math Experiments, Experiment 014\thanks{Prepared with AI assistance under human direction. The fixed-order theorem is formalised in Lean. AI-assisted review and local checks are documented in the repository. No claim of publication priority is made.}}
 \date{17 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Let a finite group be a split extension of an abelian kernel by an abelian complement of coprime order. For two such groups with matching factor orders, one bijection respecting the powers given by the radicals of the two orders determines the existence of a possibly different bijection respecting every power. We recover the complement by counting maps of coloured rooted trees. We also give a criterion using a logarithmic bound on the number of fixed subgroups intersected per test and explain how to dispense with matching presentations under the all-pairs hypothesis.
-For each prime, tests of height at most the primary exponent valuation and branching at most the larger primary rank suffice. The root needs only one child.
+For each prime, tests of height at most the primary exponent valuation and nonroot branching at most the larger rank of the primary power images suffice. The root needs only one child.
 \end{abstract}
 
 \section{The question}
-Write $P_t(x)=x^t$ for an integer $t$. An isomorphism of the functional digraphs of $P_t$ is a bijection $f$ satisfying $f(x^t)=f(x)^t$. In Problem~6.1 of \cite{FQRR} the issue is the order of the quantifiers. If such a bijection exists for each $t$ separately, can one choose the same bijection for every $t$? Counterexamples and the earlier search are discussed in \cite{four}. For reconstruction under uniform commutation see \cite{ten}.
+Write $P_t(x)=x^t$ for an integer $t$. An isomorphism of the functional digraphs of $P_t$ is a bijection $f$ satisfying $f(x^t)=f(x)^t$. In Problem~6.1 of \cite{FQRR} the issue is the order of the quantifiers. If such a bijection exists for each $t$ separately, can one choose the same bijection for every $t$? Counterexamples and the earlier search are discussed in \cite{four}. That work gives a pair of order 288 and reports a separate example of order 4374 by the Omega Institute. We make no claim to the first separation. For reconstruction under uniform commutation see \cite{ten}.
 
 We ask instead whether testing two exponents at a time suffices. Write $G\sim_5^{(2)}H$ if every pair admits one common bijection, allowed to depend on the pair, and $G\sim_2 H$ if one bijection works for every exponent. This paper develops the coprime split case of the second question in the addenda~\cite{archive}. We also extract a test that can reject a proposed correspondence of complements without searching over permutations of the whole group.
 
@@ -63,7 +63,29 @@ where each ratio is one factor. In fact $F_{b_i}\subseteq F_{b_j}$, and above an
 
 At each vertex now ask only that $S_i\subseteq F_{b_i}$ for any specified subsets $S_i$ of $A$. The counts still agree by summation. Within $B$ these are subgroup constraints $b_i\in C_B(S_i)$, the pointwise stabilisers. Together with the edge equations and the root equation they define a subgroup of a finite direct power of the abelian group $B$. Its order is positive. Its $r$-part, for each prime $r\mid |B|$, counts exactly the assignments in the Sylow subgroup $B_r$ with the same constraints. Indeed a tuple has $r$-power order precisely when every entry does. Unique factorisation therefore recovers these counts separately. Inclusion-exclusion at each vertex over the elements outside its prescribed colour recovers exact-colour counts in $B_r$.
 
-Here is why this determines the coloured rooted tree on $B_r$ whose parent map is multiplication by $V$ with the root loop omitted. The map is nilpotent and only the root has a loop. First count assignments with all nonroot images nonzero. If a prescribed set of vertices must map to zero, so must their ancestors. Check their colours and contract this rooted subtree to the root, then use the known count. Inclusion-exclusion gives the assertion.
+More explicitly, write $C_r((S_i))$ for the extracted count with
+containment constraints and $N_r((X_i))$ for the desired exact count.
+The colour universe on both sides is the same set $A$, using the
+bijection $\alpha$ to pull back target sets. No subgroup property
+of $\alpha$ is needed. For each assignment expand the indicator
+that every element of $A\setminus X_i$ is absent at vertex $i$.
+Multiplying the expansions and summing gives
+\[
+ N_r((X_i))=\sum_{X_i\subseteq S_i\subseteq A\ \forall i}
+ (-1)^{\sum_i |S_i\setminus X_i|} C_r((S_i)).
+\]
+The valuation step precedes this alternating sum. In particular we
+never take valuations of differences of counts.
+
+Here is why this determines the coloured rooted tree on $B_r$ whose parent map is multiplication by $V$ with the root loop omitted. The map is nilpotent and only the root has a loop. First count assignments with all nonroot images nonzero. If a prescribed set of vertices must map to zero, so must their ancestors. Check their colours and contract this rooted subtree to the root, then use the known count. Precisely, sum over subsets $J$ of the nonroot vertices with
+sign $(-1)^{|J|}$. Let $K$ be the ancestor closure of $J$ together
+with the root. The summand is zero if any prescribed colour on $K$
+differs from the root colour. Otherwise it is the exact count for
+the tree obtained by collapsing $K$ to the root and deleting its
+internal edges. Each quotient assignment extends uniquely by zeros.
+The sign belongs to $J$, even if several subsets give the same
+closure. A map counted after this sieve preserves depth because
+the first visit to zero occurs exactly at the source depth.
 
 These new counts are ordinary root-preserving coloured tree homomorphism counts. They determine injective counts by induction on the size of the source tree. Every map preserves depth. Partition vertices by equal images. Each class has constant depth and colour, and the parents of a nonroot class lie in a single class. Conversely every partition with these properties gives a quotient rooted tree, and injective maps from that quotient give exactly the maps with this partition. Subtract the contributions of all nondiscrete partitions, whose quotients are smaller. Taking the source to be the first target tree now yields an injection into the second by comparison with the identity map. The sizes agree, giving an isomorphism.
 
@@ -71,7 +93,24 @@ These new counts are ordinary root-preserving coloured tree homomorphism counts.
 
 For each $r$, multiplication by $V$ on $B_r$ has the same coloured rooted tree up to isomorphism as multiplication by $r$. Write $w=V/r$. On elements of order $r^h$ send $x$ to $w^h x$. This preserves the generated subgroup, hence the colour, and takes the $V$-parent to the $r$-parent in the new coordinates.
 
-Colours are constant on generators of the same cyclic subgroup. To see why the coloured element tree suffices, consider a generator $x$ of a cyclic subgroup $C$. For each cyclic overgroup $D$ with $[D:C]=r$, the children of $x$ generating $D$ are precisely the generators mapping to $x$ under multiplication by $r$. There are $r$ of them for $x\ne0$ and $r-1$ at zero. Their coloured descendant trees agree by a unit power taking one generator to another. Starting at the leaves, decode the tree of cyclic subgroups by dividing each multiplicity of decoded child types by $r$ at nonroot vertices and by $r-1$ at the root. Choose compatible generators along the resulting isomorphic trees and match their corresponding unit powers. This gives colour-preserving bijections commuting with all powers on each $B_r$. Their product $\beta:B\to B'$ commutes with every power and satisfies
+Colours are constant on generators of the same cyclic subgroup. To see why the coloured element tree suffices, consider a generator $x$ of a cyclic subgroup $C$. For each cyclic overgroup $D$ with $[D:C]=r$, the children of $x$ generating $D$ are precisely the generators mapping to $x$ under multiplication by $r$. There are $r$ of them for $x\ne0$ and $r-1$ at zero. Their coloured descendant trees agree by a unit power taking one generator to another. Starting at the leaves, decode the tree of cyclic subgroups by dividing each multiplicity of decoded child types by $r$ at nonroot vertices and by $r-1$ at the root. For the induction, attach to each cyclic subgroup a record
+consisting of its colour and the multiset of records of its immediate
+cyclic overgroups. At a leaf the multiset is empty. Once child
+records have been decoded, gather equal records before dividing their
+multiplicities by the indicated number. Each overgroup contributes
+to one record only. The parent in the subgroup tree is unique, so
+matching equal records recursively produces a bijection of its nodes.
+
+Choose a generator $g_C$ for each node, starting with zero at the
+root. At a child $D$ choose $g_D$ with $rg_D=g_C$. The map from
+generators of $D$ onto generators of $C$ is surjective by reduction
+of units, with the trivial parent handled separately. Make these
+choices on both sides. Send $a g_D$ for $a$ prime to $r$ to
+$a g'_{D'}$. This is well-defined since corresponding nodes have
+the same order. A nonzero integer $t=r^j b$ with $r\nmid b$ first
+moves up $j$ levels, stopping at zero, then multiplies the coefficient
+by $b$. The rule commutes with both operations. The zero exponent
+also commutes. This gives colour-preserving bijections commuting with all powers on each $B_r$. Their product $\beta:B\to B'$ commutes with every power and satisfies
 
 $$\alpha(F_b)=F'_{\beta(b)}$$
 
@@ -179,7 +218,7 @@ For an elementary abelian kernel of dimension 100 the bound is seven instead of 
 
 \paragraph{Formal scope.}
 The Lean module \texttt{IntersectionCounts} proves Lemma~\ref{trade} and its contrapositive form for lists of columns, where repetition has no effect. The reduction from groups to binary rows in Corollary~\ref{logtest} is a written proof.
-\url{https://github.com/andebians/experiment-014-lean}
+\url{https://github.com/andebians/math-experiments/tree/main/experiments/014/lean}
 
 \section{Scope and finite checks}
 The proof needs abelian factors in two places. The constrained complement assignments form subgroups, and the averaging projections on the kernel commute. No conclusion about arbitrary nonabelian complements follows.
@@ -200,7 +239,7 @@ Choose $h\ge1$ so both exponents divide $r^h$, and put
 where $P[r]$ denotes the kernel of the $r$-th power.
 
 \begin{proposition}
-A colour-preserving bijection of the complements respecting all
+\emph{Preliminary bound.} A colour-preserving bijection of the complements respecting all
 integer powers exists if the $r$-parts of the assignment counts agree
 for each $r$ on the following tests. Height is at most $h$. The root
 has at most one child, vertices at depth one have at most $b_0$ children
@@ -239,6 +278,11 @@ primes now give the required bijection.
 \end{proof}
 
 \subsection{Reducing every branching bound to the rank}
+
+We include the elementary subgroup intersection argument for
+completeness. It is an instance of the lattice breadth principle
+(compare Freese~\cite{Free}, Lemma~1). The application below uses
+the extra structure of the power map.
 
 \begin{lemma}
 In a finite abelian $r$-group $P$ with $|P[r]|=r^d$, the intersection
@@ -294,12 +338,62 @@ The rank argument requires subgroup constraints. Arbitrary colourings
 constant on generators need not satisfy this condition. For background
 on ordinary tree homomorphism counts and colour refinement see~\cite{DGR}.
 
+\subsection{Only the power image contributes to branching}
+
+\begin{theorem}\label{imagebound}
+Take $r^h$ to be the larger primary exponent and write
+\[
+ a'=\max\{\operatorname{rk}(P^r),\operatorname{rk}((P')^r)\}.
+\]
+One child at the root and at most $a'$ children at every other
+vertex suffice. The number of vertices is at most
+$1+\sum_{i=0}^{h-1}(a')^i$. A colour constraint uses no edge.
+\end{theorem}
+\begin{proof}
+Use the previous induction. In the product glued at a child,
+a branch factor vanishes outside $K=P^r$ since $V=rw$ with $w$
+prime to $r$. A colour mark may have larger support. When there
+are more than $a'$ branches, restrict \emph{all} the support
+subgroups to $K$. The intersection lemma selects at most $a'$
+factors preserving this restricted intersection. If none of these
+is a branch, retain one original branch as well. Inside $K$ this
+does not change the selected intersection. Outside $K$ both the
+original and retained products now vanish. Thus the comparison is
+valid on all of $P$. The extra factor in this case is the only
+retained branch, so the branch bound holds for $a'>0$. The total
+number of slots never increases, since the original list had at
+least $a'+1$ entries. Omitted identity values provide exactly the
+scale used above. On $P'$ their omission can only increase the
+normalised product. Finish by exchanging sides as before.
+
+If $a'=0$, both primary factors are elementary abelian and $h=1$.
+There are no branches below the first child. The root edge remains
+available, and the bound is two vertices. In general the successive
+nonroot levels contain at most $1,a',\ldots,(a')^{h-1}$ vertices.
+\end{proof}
+
+Each cyclic summand of order at least $r^2$ contributes one to the
+image rank. For $C_9\times C_3^3$ the rank falls from four to one,
+so paths suffice. Multiple marks at a vertex may be combined by
+taking the union of the required sets. No minimality is claimed.
+For ordinary graph targets, Grohe, Rattan and Seppelt~\cite{GRS},
+Theorem~1.3, rule out a fixed degree cap recovering all tree counts.
+Here the cap depends on the primary factors and the supports are
+subgroups. See also Dvo\v r\'ak~\cite{Dv} for the graph setting.
+
 \paragraph{Formal scope.}
 The Lean theorem \texttt{Reconstruction.twoPowers} proves
 Theorem~\ref{main} from the two equations and matching coprime factor
 orders. It uses weighted tree lifting, primary decomposition,
 \texttt{TreeTests.rankComplement} and a recursive splitting of the
 kernel by fixed and moving parts. The kernel isomorphism is derived.
+The sharper test theorem is proved separately as
+\texttt{TreeTests.powerRankComplement}. Its inputs are primary
+products with matching orders, subgroup containment constraints,
+upper bounds on the image ranks and the exponent bounds. Width
+zero requires height one. The auxiliary slot bound from the
+preceding theorem keeps the syntax finite. \texttt{thinVertices}
+bounds the number of edges, to which we add one for the root.
 Section~3 and the reduction of the logarithmic criterion to binary
 rows remain written proofs.
 
@@ -312,14 +406,19 @@ each power separately. On the class of Section~3 we have
 Both strict inclusions persist on restricting to members of this
 class with elementary abelian Sylow subgroups.
 \begin{proof}
-Section~3 gives equality. On the left take $\F_{11}^2\rtimes C_5$
-with the generator acting by $\operatorname{diag}(3,3)$ or
-$\operatorname{diag}(3,9)$. Every nonidentity complement element
-fixes only zero in both actions. The identity correspondences on the
-factors therefore give an all-power bijection by the coordinate
-formula of Section~2. The normal subgroups of order eleven are the
-invariant lines in the unique Sylow eleven-subgroup. There are twelve
-for the scalar action and two for the other. On the right use the
+Section~3 gives equality. On the left take $\F_7^2\rtimes C_3$
+with generator acting by $\operatorname{diag}(2,2)$ or
+$\operatorname{diag}(2,4)$. Both groups have order 147. In each,
+the 48 nonzero kernel elements have order seven and the other
+98 nonidentity elements have order three, by the geometric sum.
+All nonidentity elements thus have prime order. Pair the cyclic
+subgroups of each order arbitrarily, and match corresponding
+generators and their powers. Distinct subgroups intersect only at
+the identity. This defines one all-power bijection. Normal subgroups
+of order seven are precisely invariant lines in the unique Sylow
+seven-subgroup. Their counts are eight and two, respectively.
+
+On the right use the
 companion Experiment~011 with $Q=8,q=7$ and markers $\{0,1,2\}$ and
 $\{0,1,3\}$. Individual maps agree, but the first triple is an
 arithmetic progression and the second is not. The affine criterion
@@ -328,10 +427,23 @@ excludes a common witness for powers two and seven.
 This restricted equality does not give a strictly intermediate
 partition as requested in Problem~6.2 of~\cite{FQRR}.
 
-\begin{thebibliography}{9}
+The order-147 example supplies a pair of the kind asked about in
+Problem~6.3, without classifying all such pairs. In the direction
+of Problem~6.4 our result concerns two exponents at a time. It
+does not imply that individual exponents suffice on this class,
+as the marker example shows.
+
+\begin{thebibliography}{99}
+\bibitem{Free} R.~Freese, \emph{Breadth two modular lattices},
+Proceedings of the University of Houston Lattice Theory Conference,
+1973, Lemma~1.
+\bibitem{Dv} Z.~Dvo\v r\'ak, \emph{On recognizing graphs by numbers of
+homomorphisms}, J. Graph Theory 64 (2010), doi:10.1002/jgt.20461.
+\bibitem{GRS} M.~Grohe, G.~Rattan and T.~Seppelt,
+\emph{Homomorphism Tensors and Linear Equations}, arXiv:2111.11313.
 \bibitem{DGR} H.~Dell, M.~Grohe and G.~Rattan, \emph{Lov\'asz Meets Weisfeiler and Leman}, ICALP 2018, arXiv:1802.08876.
 \bibitem{FQRR} A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,
-\emph{On a class of combinatorial group invariants}, arXiv:2609.20516v1, Problem~6.1.
+\emph{On a class of combinatorial group invariants}, arXiv:2609.20516v1, Problems~6.1--6.4.
 \bibitem{four} A.~Bernhard, \emph{Two groups of order 288 with isomorphic power-map digraphs but no simultaneous power-preserving bijection}, certXiv:2612.00056v2, 2026.
 \bibitem{trades} E.~Ghorbani, S.~Kamali, G.~B.~Khosrovshahi and D.~S.~Krotov, \emph{On the volumes and affine types of trades}, arXiv:1810.02296v2, abstract.
 \bibitem{ten} A.~Bernhard, \emph{Reconstructing power maps from exponent pairs. Separation, uniform commutation and a sharp bound at exponent 42}, certXiv:2612.00066v1, 2026.

@@ -1,8 +1,10 @@
 # Experiment 011 · Lean verification
 
-Lean proves the exact witness count over support and normal profiles, including the incidence factor. The short line-size formula and its asymptotics have written proofs.
+Lean proves the closed witness count with the X and Y multiplicities and the general individual-power lemma. The degree histograms for this family, the orbit enumeration and the asymptotics have written proofs.
 
 [Detailed proof](WitnessCounts.md) · [Finite examples](examples.txt) · [Manuscript](../note.tex)
+
+[Combined build and formal scope](../../011-014/README.md) · [Revision history](../../011-014/REVIEW.md)
 
 ## Replay
 
@@ -23,3 +25,5 @@ The script compiles the modules in dependency order in a temporary directory, ru
 - [Abundance.lean](Abundance.lean) proves the fraction bound by an injection independent of the explicit size formulas.
 
 - [WholeCount.lean](WholeCount.lean) combines the geometric and permutation counts.
+- [ClosedCount.lean](ClosedCount.lean) gives the two explicit products.
+- [OnePower.lean](OnePower.lean) derives separate witnesses from the two degree histograms.

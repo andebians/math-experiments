@@ -2,6 +2,12 @@
 
 Addendum to [the manuscript](https://github.com/andebians/math-experiments/blob/main/experiments/014/note.tex), Sections 2.2–2.4. The quantitative implication is proved in Lean for complements presented as products of primary groups with identified colours. The unrestricted reconstruction lemma has a separate Lean proof in [TreeRecovery.lean](TreeRecovery.lean). The underlying relationship between tree counts and colour refinement is classical. See [Dell, Grohe and Rattan (2018)](https://arxiv.org/abs/1802.08876) for ordinary graph homomorphisms. The extra bounds here use the primary power map and invariance under unit powers.
 
+## Power-image bound in draft 5
+
+[PowerRank.lean](PowerRank.lean) proves `TreeTests.powerRankComplement`. Write a′ for the larger rank after taking r-th powers. Use height h equal to the larger exponent valuation. At most one root edge and a′ branches at every other vertex suffice. [PowerWidth.lean](PowerWidth.lean) proves an edge bound of the sum of (a′)^i for 0 ≤ i < h. The syntax also bounds the total slots per child by the previous rank bound, so the family stays finite. The image rank bounds branches alone.
+
+Restrict supports to the power image and keep an intersection basis there. If it contains only marks while a branch is being discarded, add one original branch back. This forces vanishing outside the power image. At width zero the chosen height is one. No pruning below a child is needed. The same normalised comparison as below completes the argument. The older arbitrary generator-colouring checks in check_branching.py concern the preliminary bound.
+
 ## Rank bound for subgroup constraints
 
 Let a be the larger primary rank, so D = r^a. [Uniform.lean](Uniform.lean) proves `TreeTests.rankComplement`. Every nonroot width below may be replaced by a. At height h this gives one root plus the sum of a^i for 0 ≤ i < h vertices. At rank four over 3 and height three this reduces the bound from 1122 to 22.

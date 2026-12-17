@@ -1,0 +1,350 @@
+Experiments 011 and 014 | draft 5 | 17 December 2026
+Local run with cached Mathlib build artifacts. The joint script and fresh replay were run separately.
+Project build, standard replay and Python checks: FRESH=0 sh 011-014/verify.sh (exit 0)
+The project replay covers 64 modules and the Joint import entry point.
+
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Checking IntersectionCounts
+Checking CyclicLayers
+'IntersectionCounts.boundedWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerIncidence
+'PowerIncidence.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerIncidence.incidence' depends on axioms: [Classical.choice, Quot.sound]
+Checking DiagonalReduction
+'PowerIncidence.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerIncidence.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Primary
+'Primary.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RecoverColors
+'Primary.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reconstruction
+'Reconstruction.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fibres
+'Reconstruction.edgeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TreeTests
+'TreeTests.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TreeRecovery
+'TreeTests.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moments
+'Moments.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bounded
+'TreeTests.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimaryTrees
+'TreeTests.recoverPrimary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extend
+'TreeTests.allPrimary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Containment
+'TreeTests.exactCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Separation
+'TreeTests.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Complement
+'TreeTests.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TreeSize
+'TreeTests.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTests.finiteTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RankMeet
+'TreeTests.shortMeet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Narrow
+'TreeTests.narrowComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Breadth
+'TreeTests.breadth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Uniform
+'TreeTests.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTests.rankComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorsionIso
+'KernelIso.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Splitting
+'KernelIso.splitBij' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gamma
+'KernelIso.gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KernelIso.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftTrees
+'Reconstruction.liftCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SylowParts
+'TreeTests.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTests.fromCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoPowers
+'Reconstruction.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerWidth
+Checking PowerRank
+'TreeTests.thinDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTests.powerRankComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarkerRigidity
+Checking PrimeMarkers
+'MarkerRigidity.affinePrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowCount
+'RowCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarkerColumns
+'MarkerColumns.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lines
+'MarkerColumns.affineImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.groupToAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AffineIso
+'MarkerColumns.affineToGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Twists
+'Twists.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Abundance
+'MarkerColumns.abundance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitCounts
+'OrbitCounts.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GraphCount
+'GraphCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuotientCount
+'GraphCount.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClassProduct
+'GraphCount.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphCount.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FreeCount
+'OrbitCounts.freeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerOrbits
+'GraphCount.localCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphCount.pairUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphCount.allUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphCount.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Realize
+'MarkerColumns.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Orient
+'MarkerColumns.orientSur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.dualRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MatchAxes
+'MarkerColumns.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Signatures
+'MarkerColumns.sigIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SignatureCount
+'MarkerColumns.countSignatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProfileProduct
+'GraphCount.profileCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarkerFibres
+Checking WholeCount
+'MarkerColumns.wholeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FreeMatch
+Checking GradedMatch
+Checking OnePower
+'Single.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WitnessPair
+'MarkerColumns.witnessPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Secants
+Checking Names
+Checking LeftProfiles
+Checking LeftCount
+'MarkerColumns.leftCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RightProfiles
+Checking RightCount
+'MarkerColumns.rightCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LineSizes
+'MarkerColumns.bySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClosedCount
+'MarkerColumns.closedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Joint
+'Reconstruction.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTests.powerRankComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTests.thinVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Single.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.closedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Joint
+replaying ClosedCount
+replaying LineSizes
+replaying RightCount
+replaying RightProfiles
+replaying LeftCount
+replaying LeftProfiles
+replaying Names
+replaying Secants
+replaying WitnessPair
+replaying OnePower
+replaying GradedMatch
+replaying FreeMatch
+replaying WholeCount
+replaying MarkerFibres
+replaying ProfileProduct
+replaying SignatureCount
+replaying Signatures
+replaying MatchAxes
+replaying Orient
+replaying Realize
+replaying PowerOrbits
+replaying FreeCount
+replaying ClassProduct
+replaying QuotientCount
+replaying GraphCount
+replaying OrbitCounts
+replaying Abundance
+replaying Twists
+replaying AffineIso
+replaying Lines
+replaying MarkerColumns
+replaying RowCount
+replaying PrimeMarkers
+replaying MarkerRigidity
+replaying PowerRank
+replaying PowerWidth
+replaying TwoPowers
+replaying SylowParts
+replaying LiftTrees
+replaying Gamma
+replaying Splitting
+replaying TorsionIso
+replaying Uniform
+replaying Breadth
+replaying Narrow
+replaying RankMeet
+replaying TreeSize
+replaying Complement
+replaying Separation
+replaying Containment
+replaying Extend
+replaying PrimaryTrees
+replaying Bounded
+replaying Moments
+replaying TreeRecovery
+replaying TreeTests
+replaying Fibres
+replaying Reconstruction
+replaying RecoverColors
+replaying Primary
+replaying DiagonalReduction
+replaying PowerIncidence
+replaying CyclicLayers
+replaying IntersectionCounts
+011/check_abelian.py
+7 Counter({2: 28, 3: 22, 0: 5, 7: 2}) 21 14
+equal degree profiles for Q = 8
+equal degree profiles for Q = 29
+11 Counter({2: 88, 3: 34, 0: 9, 11: 2}) 55 110
+13 Counter({2: 130, 3: 40, 0: 11, 13: 2}) 78 156
+011/check_markers.py
+7 3 2 profiles
+11 5 6 profiles
+13 6 14 profiles
+17 8 95 orbits only
+19 9 280 orbits only
+23 11 2694 orbits only
+011/check_matchings.py
+row-preserving matching counts: [[14, 0], [0, 21]]
+011/lean/check_asymptotic.py
+Q=8: log(1/R)=4.59448684777e+17, gain=185.72175598, ratio to leading term=1.0809377272
+Q=64: log(1/R)=1.85557610875e+33, gain=333.10009909, ratio to leading term=1.0011950753
+Q=512: log(1/R)=6.1916707994e+48, gain=493.59876957, ratio to leading term=1.0000186144
+Q=4096: log(1/R)=1.84866348819e+64, gain=654.47685965, ratio to leading term=1.0000002915
+011/lean/check_witnesses.py
+12 exhaustive tests on single classes passed
+8 exhaustive tests of full group maps passed
+q=7, Q=8, D=[0, 1, 2]: incidence factor=28, classes=70/53, pair periods=1/3, all periods=1/6
+q=7, Q=8, D=[0, 1, 3]: incidence factor=42, classes=70/53, pair periods=1/3, all periods=1/6
+q=7, Q=29, D=[0, 1, 2]: incidence factor=28, classes=70/53, pair periods=7/1, all periods=28/6
+q=7, Q=29, D=[0, 1, 3]: incidence factor=42, classes=70/53, pair periods=7/1, all periods=28/6
+100 exact checks of the class ratio and bound passed
+014/check_hall.py
+(0,) 390 lifted, 6 base
+(0, 1) 1440 lifted, 12 base
+(0, 1, 1) 196200 lifted, 72 base
+(0, 1, 2) 1440 lifted, 12 base
+2100 elements, 1440 Hall-side elements, OK
+014/check_intersections.py
+5040 permutations, 256 subsets
+singletons: 48 through pairs: 16 all subsets: 16
+014/check_layers.py
+256 subsets, 3 layers, 2 primes: all 1536 differences agree
+parity trades attain the binary bound for k = 1 through 6
+014/lean/check_branching.py
+[8]: 16 colours, 16 isomorphism classes, widths 1/1
+[9]: 8 colours, 8 isomorphism classes, widths 1/1
+[4, 2]: 64 colours, 36 isomorphism classes, widths 3/2
+[4, 4]: 1024 colours, 112 isomorphism classes, widths 3/2
+[3, 3]: 32 colours, 10 isomorphism classes, widths 4/3
+[5]: 4 colours, 4 isomorphism classes, widths 1/1
+C4 x C3: 168 path/prime checks passed
+014/lean/check_hierarchy.py
+Order 147: 147 x 21 powers, normal lines 8 vs 2
+Order 605: 605 x 55 powers, normal lines 12 vs 2
+
+Fresh replay of imported declarations is tracked separately. No result for that pass is asserted in this log.
+
+SHA-256, paths relative to experiments/
+c5c7e369492c471da6055273dd3d523fa9bb0a9fc78fd3bc710ba63e63b58e23  011/lean/Abundance.lean
+3bd550e09032f834cee9b23061e743c24099304287757cd291443ed9b3f97441  011/lean/AffineIso.lean
+3e674774f9d7ff45fd8af1c29d87028706fb46c0f644ee59040f43c4ba8902fe  011/lean/ClassProduct.lean
+e057b40408051a3291614dfdaea3e0d5c6dd20a65041bb706cea330a2e4de184  011/lean/ClosedCount.lean
+02aa46767d4abbd0d21193b0ab8c74c4318c020ab99fb97950ad382f2bc7f605  011/lean/DiagonalReduction.lean
+b060c22d830642beaf5874bf5986f6c0de4ce71342e427b5d61c6027e49b91b2  011/lean/FreeCount.lean
+42f8fb107077bbc00331847681db81e33240d4c8340904ae02a669dee4511726  011/lean/FreeMatch.lean
+ec28c1fbb974c8cc6fed2ae7fb4bd0e76a9a347cc90349e9fc909a33033547d0  011/lean/GradedMatch.lean
+b120eaae96b870b887509dc87c38598204705f9164323ef781426afd83093b53  011/lean/GraphCount.lean
+a1573f92a025d838ad71a3294c746b5c0e3799ed048615e0a07fea14bd735335  011/lean/LeftCount.lean
+516ed61b9f6290cfe8e30ec54fba0410f11731e02bd3febd30d121c1309f4368  011/lean/LeftProfiles.lean
+a0e7c73c96126e46853c11c19516ad8831827815a93673cdad779ce2e7a14345  011/lean/LineSizes.lean
+08a3ca0aef00c736857b342e5abad3b66537c6a914bf1a850a05de5acd330e93  011/lean/Lines.lean
+6de59afffd1f8238b66764e8db781bb8b6311a4c2eec4dc1bacdc210cd1aa821  011/lean/MarkerColumns.lean
+e75d9ba8da499b8480c4ce09f28a6ca3280baa609a39da0d5bf020a802b6324e  011/lean/MarkerFibres.lean
+a78eca3c59eaa85c640b9c386d367b035c2e8b7f50f89979000dbb003baa4ac9  011/lean/MarkerRigidity.lean
+f5030ad27337b8ae32ac601430861af672155f75b88bee650086b60921861516  011/lean/MatchAxes.lean
+2c2d631f9f618fe8e88f14cd18499fc744e1f92d4f21b270e06b25fcc0600ef9  011/lean/Names.lean
+05572fdfa9360a0cdf1bf9573aa7d0fd29eb4f4549acd9a06dd1b5185edd6059  011/lean/OnePower.lean
+c3a384e1492cc126f8fc4510289ea82a5b3ffda5612273eeb7819bdacdc0bfd8  011/lean/OrbitCounts.lean
+6d03f82873eb46d618ad2e3c8d89317460b2f3a7803086cc84dcee5e0775182c  011/lean/Orient.lean
+f011e85247735f325755636c316b3a01b70145bc8cbd3f01d45d0ff5b0262e4d  011/lean/PowerIncidence.lean
+a64c0d136ddaedb2d1cca077b2271d609fdc3fea232111acf4bc328dc9e98752  011/lean/PowerOrbits.lean
+832789e5f81f5ff4cb3bb2a6a605b3276aac08f4c5d9e5b7e9de2a40877c12e6  011/lean/PrimeMarkers.lean
+cec1e5a8a324c3db9c41f2e71270324ef28fa12a2fbbb442a174fa826588f859  011/lean/ProfileProduct.lean
+aead783d6ca80203f43ec27b12c8852cd9d9802c88778912f70c30dacad8ce72  011/lean/QuotientCount.lean
+0a10d2be816242ccf01a00e040696e6b0c775fac6e2040e4c630179e888f82fc  011/lean/Realize.lean
+c6c8fcb1b833071a259110d6e660e96378fb905ba81ed28a7727336de3cd02e9  011/lean/RightCount.lean
+3af77b258cb7ff80332053aa69f85501a6bce257510a979647099f815e2e8188  011/lean/RightProfiles.lean
+e500d1eb33a870a813d2840f23a775daf2601584fc24290b444db5c169fc6a00  011/lean/RowCount.lean
+4b5cbe34236b51aa1798b865b9bf731eb246907bcafc445c78385f11e40ce11b  011/lean/Secants.lean
+67aa921f83c1d223ebd1e9125fbee13a7251b5b93687689446d61214e5ef4c04  011/lean/SignatureCount.lean
+970b88dd63ecf454d201a944f053753f91ba32e71e3a8036c473f16b83adcd34  011/lean/Signatures.lean
+e953b694ba10cee7cb2fd281e27cdc07ce8acb68c15cb82dd3a3c820748a5e77  011/lean/Twists.lean
+f9c3553c80d9309ee39d740cdd5e97d0896b2616428448e4f106ce5e67a983f0  011/lean/WholeCount.lean
+26e395b9ba2dffe00061007f4b5c7f4d5e70d9537b5c4bf680bde90767d85bc5  011/lean/WitnessPair.lean
+be8611a481f9bce3cfd34d9fef6787a834757a10fa356237436e4e8bae5aa363  011/lean/lakefile.lean
+365d39410e6e2a1585a3f6363a75cc98361ae004217a40706154ed161a1635e7  014/lean/Bounded.lean
+9bc78ab6540062c94ab3e3df5db6241f05cfabb61db4a5aac4cfb145610b9f4b  014/lean/Breadth.lean
+b1faacb05cb374fd2ccc61364598264705453178602740c9aedbb4b5727b0aa0  014/lean/Complement.lean
+be2c58badcf82fed7d482ea6303da2d03eccd188bf1bfe6efc617b3161605b97  014/lean/Containment.lean
+b95c475c0e2903aa964877211fa959b3fb983b75b81283f5dc2d6cd488ea4021  014/lean/CyclicLayers.lean
+4e0cccbd1ef5418052438f9ce41f2d570093a00b7c7603acad3332009bcba364  014/lean/Extend.lean
+19bc6851828f06c3d417bb3e5a8d6758935834bfb51dc5bdacbde30532474b86  014/lean/Fibres.lean
+5376d125aef020fbb88875ad5bf61d26d6fd6707c61cffac1e49b515a1c10044  014/lean/Gamma.lean
+260a3390d3eab9a38168cceada13aa4edbd269c3dc955a1f5531b37f6f7f6966  014/lean/IntersectionCounts.lean
+b36d8ce1405e3563b4575c0a22640e2983472aa4862c4f0e6fc027db83cb4c03  014/lean/LiftTrees.lean
+827fc205e85717a8f262195b8ae7013d22bf5f6648a8c44c0695d93f330ab203  014/lean/Moments.lean
+be1825cbcbc2a5bbdd0a179a54a1a06333af5b4dae4e01108710d96ce1383b0c  014/lean/Narrow.lean
+9f7ebe833a31fe443c043c2730630d50ab09de37c6b37b6cbf463eafb5138419  014/lean/PowerRank.lean
+7d4c208ed196339a07faaf0513f96a1447e63bf3a973d02da82af9f2ab39ce34  014/lean/PowerWidth.lean
+01ebaf4446f45f3e688d5705af742c6b7a9b25fd174571165edf3c7404cc1e99  014/lean/Primary.lean
+51c1a9e5e1af67e249ddf138319e424da63ce402fe01c232e4afec67ca622d3d  014/lean/PrimaryTrees.lean
+6df2c6ec2814394584bb4c23e7b96048e370af3d1be0d41f78869512ac568c7e  014/lean/RankMeet.lean
+3c6701f9af0f7da3d5e4b95503dd6e54d057b9c179a349e4dbe986955e874b86  014/lean/Reconstruction.lean
+e6db26a36fceda67ba2f015adb9d70bc55fdc6e28b8e6c7f216dd5cd4ee3d75c  014/lean/RecoverColors.lean
+37c9a190deca6327fc7a89750242eeb0ff9811a6703a1d73e08c767c75939462  014/lean/Separation.lean
+290e176adb714fedf9ceb3d2bfae457441913b86bdfeb03df6e7244081b6c3ca  014/lean/Splitting.lean
+de0859e051a12fc1b06e7b59aeaeb57781b42e3877b0d005c6592c97662b232f  014/lean/SylowParts.lean
+76b779730f87c1247b69b5ba355261fbceb3ad294ef8e6708014cd20ed2413ac  014/lean/TorsionIso.lean
+b381e212d068a73cf732670bf1ae95b2600206ae9f1d315ee0395083e1cff3b9  014/lean/TreeRecovery.lean
+c92239805924ebbb7a4faf21c8f4a96e943fa6636d208b1bcbe849fed0ca3e74  014/lean/TreeSize.lean
+844d7dcb2cb1926e680ff2afffbe1252c47f65af8220b7e30eb0ec2e9d4ea28b  014/lean/TreeTests.lean
+bc62ce98d691f5a574727eac7d2b36f9df238f6e9ceb3e1d76586322362fe562  014/lean/TwoPowers.lean
+4906dbe904840f0ad7d0a38654232ea37bc857570f641faf9c729e5e11dd865c  014/lean/Uniform.lean
+e2fca57dad720b6c7412f2f92ef63f54df46cfe60adfcd5c4250daa24c294564  014/lean/lakefile.lean
+273f970b3b388aea4eadb00c4fc37599f7df376080fe934a6a6ff029a2b43500  011-014/Joint.lean
+fdc63609e6f19b2e057db6bcdd6f6caedd7385b19d8ceffb820579ca04f5946f  011-014/verify.sh
+742e74359c34bccdcde4f9f9b35bf1d44c437d38d36649bce9aa17384186777b  011-014/assemble.py
+38b2a14a614e5791c011237e6064fcecb10e433721c8b3f911a50c215712b875  011/lean/check_asymptotic.py
+cd4cc69f445232cb7f2e420b031aeafa5b7153b1146ecd0c8552035c8f4ddc4e  011/lean/check_witnesses.py
+8b0ff7dbbbe343b829771b3a26f4cc6867d2bff979adf4132b48860ca2ef3dd7  014/lean/check_branching.py
+52cfbc1dbe42360621899f0ae697e72e70ac0065757ebda64299365b605051ed  014/lean/check_hierarchy.py
+aa22a76b8e0206265691d55ee21302f69922559bf8623bb0ffa5c9db5abc8f70  011/check_abelian.py
+f3f7ba52cbb10b11ade31bb13081e21d6284c59a706ba2170cf3e7fb2c4082bd  011/check_markers.py
+b112da16347845f6e1436d68c2cc2b1cd5e6b323544d4fb70f4bc3fb8e358501  011/check_matchings.py
+993a63f995e78fe309e9ff3de2f62d4d699c6c643e584c6525f980b68357df6b  014/check_hall.py
+709947e51b5dfa21723ed62c00dbbaa3fa9078675b22abfa08cf33f9912c4b05  014/check_intersections.py
+cc458e96ff80ee37cf575843d6ade62cfd22066d8a2c5a7d780a5592a6443672  014/check_layers.py
+bc55e519c08528baebd0b751fada2002391a52c64a1c238926d3918cd1b3217c  011-014/note.tex
+07177dbb496a00b7afe47dea7ef7c986d38767ad838a576f8d8e9553f9fc1c3d  011/note.tex
+420b020c64f68bc999db16d6f1c235d5763a0f1e28cc8520f5f5e127bcdbce7b  014/note.tex
+b7928899c4b93538fc5ba024020b9c0b3045f7143aca7699f734d25eba997b32  011-014/note.pdf
+4d8d716a6854b89a9655624f345ec0dafb2bc8cc147c53d6d43569396fed829e  011/note.pdf
+59d0c68b6dbf47a0f0f629631d16deb6d0b2d6ea4fa993f4ac9f99e99fa82d93  014/note.pdf

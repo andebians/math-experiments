@@ -1,12 +1,14 @@
 # 011 · Affine classification of power maps in a family with elementary abelian Sylow subgroups
 
-[Paper (PDF)](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Check output](checks.txt)
+[Joint paper](../011-014/note.pdf) · [Revision record and build](../011-014/)
 
-AI-assisted working draft 4 · 17 December 2026. No independent review. Priority remains open. The finite checks do not prove the theorems.
+[Companion PDF](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Check output](checks.txt)
 
-[Earlier Lean verification](https://github.com/andebians/experiment-011-lean/tree/9c5ace4dd561a1ee8901f5a2208dc9e419a5057a) · [Current Lean sources and replay](lean/README.md) · [Proof details](lean/WitnessCounts.md)
+AI-assisted working draft 5 · 17 December 2026. No independent human peer review. Priority remains open. The finite checks do not prove the theorems.
 
-Lean proves the exact witness count over support and normal profiles, including the incidence factor. The short line-size formula and its asymptotics have written proofs.
+[Current Lean sources and replay](lean/README.md) · [Proof details](lean/WitnessCounts.md)
+
+Lean proves the closed witness count with the X and Y multiplicities and the general individual-power lemma. The degree histograms for this family, the orbit enumeration and the asymptotics have written proofs.
 
 ## Question and result
 
