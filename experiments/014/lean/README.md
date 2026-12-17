@@ -1,6 +1,6 @@
 # Experiment 014 · Lean verification
 
-Lean proves the bounded tree criterion and all-power reconstruction on primary products with a common colour labelling. Deriving these data from the initial witness and constructing the kernel isomorphism still require written arguments.
+Lean proves the two-power theorem for matching coprime factor orders and the rank bound for subgroup constraints. The reduction without matched presentations and the hierarchy have written proofs.
 
 [Detailed proof](BoundedTrees.md) · [Finite examples](examples.txt) · [Manuscript](../note.tex)
 
@@ -19,4 +19,7 @@ The script compiles the modules in dependency order in a temporary directory, ru
 
 - [Complement.lean](Complement.lean) combines primary separation, exact colour recovery and extension to integer powers.
 - [TreeSize.lean](TreeSize.lean) establishes finiteness and the vertex bound.
-- [Reconstruction.md](Reconstruction.md) identifies the remaining steps of the full group argument.
+- [Reconstruction.md](Reconstruction.md) explains the full group argument.
+
+- [TwoPowers.lean](TwoPowers.lean) proves the fixed-order theorem.
+- [Uniform.lean](Uniform.lean) proves the rank bound.

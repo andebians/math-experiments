@@ -9,8 +9,8 @@
 <body>
 <p><a href="../../index.html">Math Experiments</a> / Experiment 014</p>
 <h1>Two power maps suffice for coprime split extensions with abelian kernel and complement</h1>
-<p><strong>AI-assisted working draft 3 · 16 December 2026. Partial Lean verification. No independent review. Priority remains open. The finite checks do not prove the theorems.</strong></p>
-<p><a href="note.pdf">Read the PDF</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/014/note.tex">LaTeX source</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/014/README.md">Reproduction instructions</a></p>
+<p><strong>AI-assisted working draft 4 · 17 December 2026. No independent review. Priority remains open. The finite checks do not prove the theorems.</strong></p>
+<p><a href="note.pdf">Read the PDF</a> · <a href="note.tex">LaTeX source</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/014/README.md">Reproduction instructions</a></p>
 <h2>Original research question and reference</h2>
 <p>When can two specified powers reconstruct all power maps of a coprime split extension? See <a href="../004/index.html">Experiment 004</a> and Problem 6.1 of <a href="https://arxiv.org/abs/2609.20516">Fernandes, Qureshi, Reis and Ribas</a>.</p>
 <h2>Abstract</h2>
@@ -18,8 +18,8 @@
 <h2>Verification and scope</h2>
 <p>The draft combines the Hall argument from 004 with a bounded intersection test. The fixed pair assumes matching factor orders. The class result assumes a witness for every pair. The checks cover a group of order 2100 and all 5040 complement permutations fixing zero in the sign example. Of these, 48 pass singleton tests and 16 pass all subset tests.</p>
 <p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/014/check_hall.py">check_hall.py</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/014/check_intersections.py">check_intersections.py</a> · <a href="checks.txt">Recorded output</a></p>
-<p><a href="https://github.com/andebians/experiment-014-lean/tree/e3ae723fe799e0c56f5ed72724cd409b7538344a">Earlier Lean verification</a> · <a href="https://github.com/andebians/math-experiments/tree/main/experiments/014/lean">Current sources and replay</a></p>
-<p>Lean proves the bounded tree criterion and all-power reconstruction on primary products with a common colour labelling. Deriving these data from the initial witness and constructing the kernel isomorphism still require written arguments.</p>
+<p><a href="https://github.com/andebians/experiment-014-lean/tree/e3ae723fe799e0c56f5ed72724cd409b7538344a">Earlier Lean verification</a> · <a href="lean/README.md">Current sources and replay</a></p>
+<p>Lean proves the two-power theorem for matching coprime factor orders and the rank bound for subgroup constraints. The reduction without matched presentations and the hierarchy have written proofs.</p>
 <p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/014/check_layers.py">check_layers.py</a> · The new check compares 1536 layer counts on a mixed-order kernel and tests sharp binary examples for k = 1 through 6.</p>
 <h2>Related work</h2>
 <p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/hall-pair.md">Original addendum</a> · <a href="https://github.com/andebians/math-experiments/blob/main/FIXED-INTERSECTIONS.md">Proof notes</a> · <a href="../011/index.html">Companion draft 011</a></p>

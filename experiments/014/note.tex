@@ -11,18 +11,18 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Two power maps suffice for coprime split extensions with abelian kernel and complement\\[5pt]\large Working draft 3}
-\author{Math Experiments, Experiment 014\thanks{Prepared with AI assistance under human direction. Selected lemmas are formalised in Lean. The main theorems have not been independently reviewed. Priority and bibliographic checks remain open.}}
-\date{16 December 2026}
+\title{Two power maps suffice for coprime split extensions with abelian kernel and complement\\[5pt]\large Working draft 4}
+\author{Math Experiments, Experiment 014\thanks{Prepared with AI assistance under human direction. The fixed-order theorem is formalised in Lean. The main theorems have not been independently reviewed. Priority and bibliographic checks remain open.}}
+\date{17 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Let a finite group be a split extension of an abelian kernel by an abelian complement of coprime order. For two such groups with matching factor orders, one bijection respecting the powers given by the radicals of the two orders determines the existence of a possibly different bijection respecting every power. We recover the complement by counting maps of coloured rooted trees. We also give a criterion using a logarithmic bound on the number of fixed subgroups intersected per test and explain how to dispense with matching presentations under the all-pairs hypothesis.
-We bound the height and branching of the complement tests in terms of primary exponents and ranks.
+For each prime, tests of height at most the primary exponent valuation and branching at most the larger primary rank suffice. The root needs only one child.
 \end{abstract}
 
 \section{The question}
-Write $P_t(x)=x^t$ for an integer $t$. An isomorphism of the functional digraphs of $P_t$ is a bijection $f$ satisfying $f(x^t)=f(x)^t$. In Problem~6.1 of \cite{FQRR} the issue is the order of the quantifiers. If such a bijection exists for each $t$ separately, can one choose the same bijection for every $t$? Counterexamples and the earlier search are discussed in \cite{four}.
+Write $P_t(x)=x^t$ for an integer $t$. An isomorphism of the functional digraphs of $P_t$ is a bijection $f$ satisfying $f(x^t)=f(x)^t$. In Problem~6.1 of \cite{FQRR} the issue is the order of the quantifiers. If such a bijection exists for each $t$ separately, can one choose the same bijection for every $t$? Counterexamples and the earlier search are discussed in \cite{four}. For reconstruction under uniform commutation see \cite{ten}.
 
 We ask instead whether testing two exponents at a time suffices. Write $G\sim_5^{(2)}H$ if every pair admits one common bijection, allowed to depend on the pair, and $G\sim_2 H$ if one bijection works for every exponent. This paper develops the coprime split case of the second question in the addenda~\cite{archive}. We also extract a test that can reject a proposed correspondence of complements without searching over permutations of the whole group.
 
@@ -178,7 +178,7 @@ This follows by differencing $\min(h,a)$ for a cyclic factor of order $p^a$. At 
 For an elementary abelian kernel of dimension 100 the bound is seven instead of 100. For dimension two the bound is two, and the preceding sign example shows why one test at a time can fail for a proposed permutation. Sharpness of the trade bound for arbitrary binary rows need not imply sharpness for the rows arising from group actions.
 
 \paragraph{Formal scope.}
-The Lean module \texttt{IntersectionCounts} proves Lemma~\ref{trade} and its contrapositive form for lists of columns, where repetition has no effect. The reduction from groups to binary rows in Corollary~\ref{logtest} and the reconstruction theorem are hand proofs.
+The Lean module \texttt{IntersectionCounts} proves Lemma~\ref{trade} and its contrapositive form for lists of columns, where repetition has no effect. The reduction from groups to binary rows in Corollary~\ref{logtest} is a written proof.
 \url{https://github.com/andebians/experiment-014-lean}
 
 \section{Scope and finite checks}
@@ -238,18 +238,103 @@ The cyclic subgroup construction of Section~2.4 and the product over
 primes now give the required bijection.
 \end{proof}
 
-The Lean theorem \texttt{TreeTests.complement} takes primary products,
-matching primary orders and a common colour universe as input. It
-requires each local containment preimage to be a subgroup. The proof
-also verifies finiteness and the vertex bound. Passing from the original
-two-power witness to these data and constructing the kernel isomorphism
-remain separate steps in the written proof.
+\subsection{Reducing every branching bound to the rank}
+
+\begin{lemma}
+In a finite abelian $r$-group $P$ with $|P[r]|=r^d$, the intersection
+of any finite family of subgroups is the intersection of at most $d$
+members of that family.
+\end{lemma}
+\begin{proof}
+Quotient by the total intersection, obtaining $L$. Then
+$|L[r]|=[L:L^r]\le[P:P^r]=r^d$. Start with $L[r]$ and intersect with
+a member of the quotient family that strictly reduces the current
+subgroup whenever it is nontrivial. Each step reduces order by at
+least a factor $r$. The selected intersection in $L$ must be trivial,
+since every nontrivial subgroup meets $L[r]$ nontrivially.
+\end{proof}
+
+\begin{theorem}
+In the preceding proposition one can replace both $b_0,b_1$ by
+$a=\log_r D$. Thus $1+\sum_{i=0}^{h-1}a^i$ vertices suffice.
+\end{theorem}
+\begin{proof}
+Work on the primary groups after extracting the $r$-parts.
+A test rooted at a variable element $x$ has value either zero or
+its value at the identity. Indeed all assignments form a subgroup
+and evaluation at the root is a homomorphism. Thus each value
+function is a positive constant times the indicator of a subgroup.
+This step uses containment in fixed sets, before inclusion-exclusion.
+
+Assume agreement at the identity for narrow tests. For each wider
+one-branch test $t$ used in the moment proof, construct a narrow
+test $u$ of no greater height and a rational $\lambda>0$ such that
+\[
+ t_P=\lambda u_P,\qquad t_{P'}\le\lambda u_{P'}
+\]
+pointwise. A mark needs no change. For a branch, first apply the
+induction to the factors glued at its child. Multiply the inequalities
+and the scale factors. Each new factor has the same positive value
+at the identity on both sides by the hypothesis for smaller heights.
+Keep at most $a$ factors preserving the intersection of their supports
+on $P$, by the lemma. Multiply the scale by the product of the omitted
+identity values. This preserves equality on $P$ and can only increase
+the upper bound on $P'$. Summing over children preserves both relations.
+The empty product is allowed. This proves the induction.
+
+At the identity we obtain $t_{P'}(1)\le t_P(1)$. Interchanging the
+groups gives equality, even though the retained factors may differ.
+The preceding proposition now applies. The root has at most one child,
+giving the stated sum. No optimality of $a$ is assumed.
+\end{proof}
+
+For $r=3$ and rank four, widths $40,27$ become $4,4$.
+For height three the vertex bound falls from $1122$ to $22$.
+The rank argument requires subgroup constraints. Arbitrary colourings
+constant on generators need not satisfy this condition. For background
+on ordinary tree homomorphism counts and colour refinement see~\cite{DGR}.
+
+\paragraph{Formal scope.}
+The Lean theorem \texttt{Reconstruction.twoPowers} proves
+Theorem~\ref{main} from the two equations and matching coprime factor
+orders. It uses weighted tree lifting, primary decomposition,
+\texttt{TreeTests.rankComplement} and a recursive splitting of the
+kernel by fixed and moving parts. The kernel isomorphism is derived.
+Section~3 and the reduction of the logarithmic criterion to binary
+rows remain written proofs.
+
+\section{The hierarchy on this class}
+Let $\sim_1$ mean group isomorphism and $\sim_5$ agreement for
+each power separately. On the class of Section~3 we have
+\[
+ \sim_1\ \subsetneq\ \sim_2\ =\ \sim_5^{(2)}\ \subsetneq\ \sim_5 .
+\]
+Both strict inclusions persist on restricting to members of this
+class with elementary abelian Sylow subgroups.
+\begin{proof}
+Section~3 gives equality. On the left take $\F_{11}^2\rtimes C_5$
+with the generator acting by $\operatorname{diag}(3,3)$ or
+$\operatorname{diag}(3,9)$. Every nonidentity complement element
+fixes only zero in both actions. The identity correspondences on the
+factors therefore give an all-power bijection by the coordinate
+formula of Section~2. The normal subgroups of order eleven are the
+invariant lines in the unique Sylow eleven-subgroup. There are twelve
+for the scalar action and two for the other. On the right use the
+companion Experiment~011 with $Q=8,q=7$ and markers $\{0,1,2\}$ and
+$\{0,1,3\}$. Individual maps agree, but the first triple is an
+arithmetic progression and the second is not. The affine criterion
+excludes a common witness for powers two and seven.
+\end{proof}
+This restricted equality does not give a strictly intermediate
+partition as requested in Problem~6.2 of~\cite{FQRR}.
 
 \begin{thebibliography}{9}
+\bibitem{DGR} H.~Dell, M.~Grohe and G.~Rattan, \emph{Lov\'asz Meets Weisfeiler and Leman}, ICALP 2018, arXiv:1802.08876.
 \bibitem{FQRR} A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,
 \emph{On a class of combinatorial group invariants}, arXiv:2609.20516v1, Problem~6.1.
 \bibitem{four} A.~Bernhard, \emph{Two groups of order 288 with isomorphic power-map digraphs but no simultaneous power-preserving bijection}, certXiv:2612.00056v2, 2026.
 \bibitem{trades} E.~Ghorbani, S.~Kamali, G.~B.~Khosrovshahi and D.~S.~Krotov, \emph{On the volumes and affine types of trades}, arXiv:1810.02296v2, abstract.
+\bibitem{ten} A.~Bernhard, \emph{Reconstructing power maps from exponent pairs. Separation, uniform commutation and a sharp bound at exponent 42}, certXiv:2612.00066v1, 2026.
 \bibitem{archive} Math Experiments, \emph{Research addenda to Experiment 004}, 12 December 2026, and working notes of 16 December 2026.
 \url{https://github.com/andebians/math-experiments}.
 \end{thebibliography}

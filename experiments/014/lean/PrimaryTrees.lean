@@ -173,7 +173,7 @@ noncomputable def degree (G : Type) [CommGroup G] (p : ℕ) :=
   Nat.card (powMonoidHom (α := G) p).ker
 
 omit [DecidableEq G] in
-private theorem kernelSize (P : IsPGroup p G) (hw : p.Coprime w) :
+theorem kernelSize (P : IsPGroup p G) (hw : p.Coprime w) :
     degree G (p*w) = degree G p := by
   obtain ⟨k,h⟩ := IsPGroup.iff_card.mp P
   have cw : (Nat.card G).Coprime w := by rw [h]; exact hw.pow_left k

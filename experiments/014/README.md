@@ -2,11 +2,11 @@
 
 [Paper (PDF)](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Check output](checks.txt)
 
-AI-assisted working draft 3 · 16 December 2026. Partial Lean verification. No independent review. Priority remains open. The finite checks do not prove the theorems.
+AI-assisted working draft 4 · 17 December 2026. No independent review. Priority remains open. The finite checks do not prove the theorems.
 
 [Earlier Lean verification](https://github.com/andebians/experiment-014-lean/tree/e3ae723fe799e0c56f5ed72724cd409b7538344a) · [Current Lean sources and replay](lean/README.md) · [Proof details](lean/BoundedTrees.md)
 
-Lean proves the bounded tree criterion and all-power reconstruction on primary products with a common colour labelling. Deriving these data from the initial witness and constructing the kernel isomorphism still require written arguments.
+Lean proves the two-power theorem for matching coprime factor orders and the rank bound for subgroup constraints. The reduction without matched presentations and the hierarchy have written proofs.
 
 ## Question and result
 

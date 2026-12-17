@@ -2,11 +2,11 @@
 
 [Paper (PDF)](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Check output](checks.txt)
 
-AI-assisted working draft 3 · 16 December 2026. Partial Lean verification. No independent review. Priority remains open. The finite checks do not prove the theorems.
+AI-assisted working draft 4 · 17 December 2026. No independent review. Priority remains open. The finite checks do not prove the theorems.
 
 [Earlier Lean verification](https://github.com/andebians/experiment-011-lean/tree/9c5ace4dd561a1ee8901f5a2208dc9e419a5057a) · [Current Lean sources and replay](lean/README.md) · [Proof details](lean/WitnessCounts.md)
 
-Lean proves the general class product, the normalised row count and the bound on the fraction of all-power witnesses. The explicit identification and sizes of the marker classes still use written arguments.
+Lean proves the exact witness count over support and normal profiles, including the incidence factor. The short line-size formula and its asymptotics have written proofs.
 
 ## Question and result
 

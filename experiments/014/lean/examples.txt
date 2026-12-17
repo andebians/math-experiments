@@ -5,3 +5,4 @@
 [3, 3]: 32 colours, 10 isomorphism classes, widths 4/3
 [5]: 4 colours, 4 isomorphism classes, widths 1/1
 C4 x C3: 168 path/prime checks passed
+Order 605: 605 x 55 powers, normal lines 12 vs 2

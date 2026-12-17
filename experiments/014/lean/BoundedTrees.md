@@ -1,8 +1,14 @@
 # Experiment 014 · Bounded tests for the complement
 
-Addendum to [draft 2](https://github.com/andebians/math-experiments/blob/main/experiments/014/note.tex), Sections 2.2–2.4. The quantitative implication is proved in Lean for complements presented as products of primary groups with identified colours. The unrestricted reconstruction lemma has a separate Lean proof in [TreeRecovery.lean](TreeRecovery.lean). The underlying relationship between tree counts and colour refinement is classical. See [Dell, Grohe and Rattan (2018)](https://arxiv.org/abs/1802.08876) for ordinary graph homomorphisms. The extra bounds here use the primary power map and invariance under unit powers.
+Addendum to [the manuscript](https://github.com/andebians/math-experiments/blob/main/experiments/014/note.tex), Sections 2.2–2.4. The quantitative implication is proved in Lean for complements presented as products of primary groups with identified colours. The unrestricted reconstruction lemma has a separate Lean proof in [TreeRecovery.lean](TreeRecovery.lean). The underlying relationship between tree counts and colour refinement is classical. See [Dell, Grohe and Rattan (2018)](https://arxiv.org/abs/1802.08876) for ordinary graph homomorphisms. The extra bounds here use the primary power map and invariance under unit powers.
 
-## What needs to be tested
+## Rank bound for subgroup constraints
+
+Let a be the larger primary rank, so D = r^a. [Uniform.lean](Uniform.lean) proves `TreeTests.rankComplement`. Every nonroot width below may be replaced by a. At height h this gives one root plus the sum of a^i for 0 ≤ i < h vertices. At rank four over 3 and height three this reduces the bound from 1122 to 22.
+
+[Breadth.lean](Breadth.lean) reduces any subgroup intersection to at most a factors by passing to the quotient by the intersection and successively shrinking its r-torsion. A containment test evaluated at a variable root is its positive identity value times a subgroup indicator. After shortening the factors at a child recursively, retain an intersection basis on the first side. Multiply by the omitted identity values, equal on both sides by the shorter tests. This preserves equality on the first side and gives an upper bound on the second. Sum over children, evaluate at the root and reverse the roles. This argument uses subgroup constraints before exact-colour recovery. It makes no optimality claim.
+
+## Preliminary bound via generator multiplicities
 
 Use the hypotheses of [Reconstruction.md](Reconstruction.md). Identify target colours through the extracted kernel bijection α. Write V for the radical of the complement order. A test assigns a rooted tree to B with the root at 1, with parent map $x\mapsto x^V$ and with a prescribed containment $S_i\subseteq F_{x_i}$ at each vertex. The empty constraint is allowed. Repetitions and the root loop are allowed. Test values are numbers of assignments. Compare B and B′ with their colours in a common universe.
 

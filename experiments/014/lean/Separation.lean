@@ -6,7 +6,7 @@ variable {A G : Type} [CommGroup G] [Fintype G] [DecidableEq G]
 
 def Stable (c : G → Set A) := ∀ s : Set A, ∃ H : Subgroup G, ∀ x, s ⊆ c x ↔ x ∈ H
 
-private theorem mass {p : ℕ} [Fact p.Prime] (P : IsPGroup p G) (c : G → Set A)
+theorem mass {p : ℕ} [Fact p.Prime] (P : IsPGroup p G) (c : G → Set A)
     (stab : Stable c) (n : ℕ) (t : Test (Set A)) :
     ∃ (H : Subgroup G) (k : ℕ), ∀ x, contains n c x t = if x ∈ H then (p : ℤ)^k else 0 := by
   classical

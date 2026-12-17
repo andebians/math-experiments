@@ -16,7 +16,7 @@ def prof (S : System X C) (k w b : ℕ) (x : X) :
     {t : Test C // allowed w k b t} → ℤ := fun t => count S x t.val
 
 omit [DecidableEq C] in
-private theorem cover {k w b : ℕ} (bw : w ≤ b) (t : Test C)
+theorem cover {k w b : ℕ} (bw : w ≤ b) (t : Test C)
     (ht : allowed w k w t) : allowed w (k+1) b t := by
   induction k generalizing b t with
   | zero => exact Or.inl ht

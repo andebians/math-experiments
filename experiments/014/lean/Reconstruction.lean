@@ -108,8 +108,9 @@ variable [Fintype A'] [Fintype B']
   (cop' : (Fintype.card A').Coprime (Fintype.card B'))
   (powersB : ∀ b (t : ℤ), β (b^t) = (β b)^t)
 include cop cop' colors powersB in
-theorem reconstruct :
-    ∃ f : (A ⋊[φ] B) ≃ (A' ⋊[ψ] B'), ∀ x (t : ℤ), f (x^t) = (f x)^t := by
+theorem reconstructRight :
+    ∃ f : (A ⋊[φ] B) ≃ (A' ⋊[ψ] B'), (∀ x (t : ℤ), f (x^t) = (f x)^t) ∧
+      ∀ x, (f x).right = β x.right := by
   choose b u c hc eq using coordinates φ cop
   let f (x : A ⋊[φ] B) := point ψ (β (b x)) (γ (u x)) (γ (c x))
   have rule (d : B) (v e : A) (he : φ d e = e) :
@@ -128,11 +129,19 @@ theorem reconstruct :
     refine ⟨point φ (β.symm d) (γ.symm v) (γ.symm e), ?_⟩
     rw [rule _ _ _ ((rev _ _).mp he)]
     simp
-  refine ⟨Equiv.ofBijective f ⟨inj,sur⟩, ?_⟩
-  intro x t
-  change f (x^t) = (f x)^t
-  obtain ⟨d,v,e,he,rfl⟩ := coordinates φ cop x
-  rw [powers φ d v e he, rule _ _ _ (fixedPower φ d e he t), rule _ _ _ he,
-      powers ψ _ _ _ ((colors _ _).mp he), powersB, map_zpow]
+  refine ⟨Equiv.ofBijective f ⟨inj,sur⟩, ?_, ?_⟩
+  · intro x t
+    change f (x^t) = (f x)^t
+    obtain ⟨d,v,e,he,rfl⟩ := coordinates φ cop x
+    rw [powers φ d v e he, rule _ _ _ (fixedPower φ d e he t), rule _ _ _ he,
+        powers ψ _ _ _ ((colors _ _).mp he), powersB, map_zpow]
+  intro x
+  exact congrArg β (congrArg SemidirectProduct.right (eq x))
+
+include cop cop' colors powersB in
+theorem reconstruct :
+    ∃ f : (A ⋊[φ] B) ≃ (A' ⋊[ψ] B'), ∀ x (t : ℤ), f (x^t) = (f x)^t := by
+  obtain ⟨f,h,_⟩ := reconstructRight φ ψ cop γ β colors cop' powersB
+  exact ⟨f,h⟩
 end Reconstruction
 #print axioms Reconstruction.reconstruct

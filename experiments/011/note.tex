@@ -11,18 +11,18 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 3}
-\author{Math Experiments, Experiment 011\thanks{Prepared with AI assistance under human direction. Selected lemmas are formalised in Lean. The main theorems have not been independently reviewed. Priority and bibliographic checks remain open.}}
-\date{16 December 2026}
+\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 4}
+\author{Math Experiments, Experiment 011\thanks{Prepared with AI assistance under human direction. The witness count in support form is formalised in Lean. The main theorems have not been independently reviewed. Priority and bibliographic checks remain open.}}
+\date{17 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 For a prime $q$ and a field of size $Q$ containing the $q$-th roots of unity, we associate a finite group to each $m$-element subset of the prime field. All individual power maps have the same functional digraphs for fixed parameters. A single bijection respecting the two prime exponents exists precisely when the subsets are affinely equivalent. In this family that condition also characterises group isomorphism. We count the resulting classes by affine orbits and give an example with two classes at $q=7$.
-We also count whole-group witnesses and bound the fraction respecting all powers in characteristic two.
+We count whole-group witnesses. For fixed primes and marker size, the fraction respecting all powers is either one or $\exp(-\Theta(|G|\log |G|))$, with explicit leading coefficients.
 \end{abstract}
 
 \section{The question}
-Write $P_t(x)=x^t$ for an integer $t$. An isomorphism of the functional digraphs of $P_t$ is a bijection $f$ satisfying $f(x^t)=f(x)^t$. In Problem~6.1 of \cite{FQRR} the issue is the order of the quantifiers. If such a bijection exists for each $t$ separately, can one choose the same bijection for every $t$? Counterexamples and the earlier search are discussed in \cite{four}.
+Write $P_t(x)=x^t$ for an integer $t$. An isomorphism of the functional digraphs of $P_t$ is a bijection $f$ satisfying $f(x^t)=f(x)^t$. In Problem~6.1 of \cite{FQRR} the issue is the order of the quantifiers. If such a bijection exists for each $t$ separately, can one choose the same bijection for every $t$? Counterexamples and the earlier search are discussed in \cite{four}. For reconstruction under uniform commutation see \cite{ten}.
 
 Here we impose a restriction on both Sylow subgroups and ask how many different simultaneous systems can have the same individual digraphs. Our construction starts from the three markers in the addendum to \cite{four} recorded in \cite{archive}. The parameter is now a subset of arbitrary admissible size. The key is that degrees count how many lines meet a point, whereas two powers also identify which points lie together on each line.
 
@@ -216,16 +216,60 @@ contributes the following factor to the reciprocal fraction.
 $k=5Q^{14+m}$. All other factors are at least one.
 \end{proof}
 
-The accompanying Lean files prove the general class product, the
-normalised transversal count and the stated bound, the latter by a
-separate injection using the normal $(1,2,0)$. The identification of
-realised class matches with transversal solutions and the evaluation
-of their sizes as $X,Y$ above remain written arguments.
+\subsection{The scale of the witness ratio}
+Assume $A(D,E)>0$. Write $R$ for the all-power count divided by the
+two-power count. With natural logarithms put
+\[
+ H=Q^n,\quad c=(q-2)(q-1),\quad
+ \alpha=\frac1{\ord_p(q)}-\frac1{p-1},\quad
+ \beta=\frac1{\ord_q(p)}-\frac1{q-1}.
+\]
+\begin{proposition}
+For fixed $p,q,m$ and admissible $Q\to\infty$,
+\[
+ \log(1/R)=\alpha H\log(H/e)+\beta cH\log(cH/e)
+              +O_{p,q,m}(Q^{n-2}\log Q).
+\]
+If both coefficients vanish, $R=1$ identically. Otherwise
+$\log(1/R)=\Theta(|G_D|\log |G_D|)$.
+\end{proposition}
+\begin{proof}
+The incidence factors cancel. Stirling's formula, for fixed $d\mid N$, gives
+\[
+ \log J(d,N)=\frac Nd(\log N-1)+\tfrac12\log(2\pi N/d)+O_d(1/N).
+\]
+The isolated left class has size $H+O(Q^q)$, and every other left
+class has size $O(Q^q)$. On the right the isolated class has size
+$cH$ and all remaining classes have size $O(Q^{n-2})$. There are
+boundedly many terms. Replacing the large left size by $H$ costs
+$O(Q^q\log Q)$ by differentiation. This proves the expansion.
+Both coefficients are nonnegative. If both vanish, the two products
+agree term by term. Finally $|G_D|=q^3H$.
+\end{proof}
+
+For $p=2,q=7$ the leading term is $5H\log(30H/e)$.
+At $Q=8,m=3$ the full product gives $\log(1/R)\approx
+4.59449\cdot10^{17}$, about $185.72$ times $H\log 3$.
+The free-orbit count itself is a standard permutation centraliser
+calculation. The family determines which classes occur and their sizes.
+
+\paragraph{Formal scope.}
+The Lean theorem \texttt{MarkerColumns.wholeCount} evaluates the
+count for any exponent set containing $p,q$ under the stated faithful
+diagonal actions. The module \texttt{Realize} constructs actions.
+The theorem counts both orientations, including those realised via
+fixed subgroups, then groups supports $S$ by their common annihilator
+with weight $(Q-1)^{|S|}$. It groups normals by their zero columns
+with weight $Q^{n-s}$ for $s$ zero columns. Both keys distinguish the
+identity. The order of the unit subgroup is supplied by
+\texttt{pairUnits} or \texttt{allUnits}. The compression to the short
+lists $X,Y$ and the asymptotic analysis are written proofs.
 
 \begin{thebibliography}{9}
 \bibitem{FQRR} A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,
 \emph{On a class of combinatorial group invariants}, arXiv:2609.20516v1, Problem~6.1.
 \bibitem{four} A.~Bernhard, \emph{Two groups of order 288 with isomorphic power-map digraphs but no simultaneous power-preserving bijection}, certXiv:2612.00056v2, 2026.
+\bibitem{ten} A.~Bernhard, \emph{Reconstructing power maps from exponent pairs. Separation, uniform commutation and a sharp bound at exponent 42}, certXiv:2612.00066v1, 2026.
 \bibitem{archive} Math Experiments, \emph{Research addenda to Experiment 004}, 12 December 2026, and working notes of 16 December 2026.
 \url{https://github.com/andebians/math-experiments}.
 \end{thebibliography}

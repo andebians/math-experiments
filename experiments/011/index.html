@@ -9,8 +9,8 @@
 <body>
 <p><a href="../../index.html">Math Experiments</a> / Experiment 011</p>
 <h1>Affine classification of power maps in a family with elementary abelian Sylow subgroups</h1>
-<p><strong>AI-assisted working draft 3 · 16 December 2026. Partial Lean verification. No independent review. Priority remains open. The finite checks do not prove the theorems.</strong></p>
-<p><a href="note.pdf">Read the PDF</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/011/note.tex">LaTeX source</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/011/README.md">Reproduction instructions</a></p>
+<p><strong>AI-assisted working draft 4 · 17 December 2026. No independent review. Priority remains open. The finite checks do not prove the theorems.</strong></p>
+<p><a href="note.pdf">Read the PDF</a> · <a href="note.tex">LaTeX source</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/011/README.md">Reproduction instructions</a></p>
 <h2>Original research question and reference</h2>
 <p>Can groups with elementary abelian Sylow subgroups agree on every individual power but disagree on a common pair? See <a href="../004/index.html">Experiment 004</a> and Problem 6.1 of <a href="https://arxiv.org/abs/2609.20516">Fernandes, Qureshi, Reis and Ribas</a>.</p>
 <h2>Abstract</h2>
@@ -18,8 +18,8 @@
 <h2>Verification and scope</h2>
 <p>The draft extends the three-marker argument in 004 to arbitrary admissible marker sets. The classification concerns this family only. The initial checks cover the original examples and affine orbit counts through q = 23. Weighted profiles for the general family were checked at q = 7, 11 and 13.</p>
 <p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/011/check_abelian.py">check_abelian.py</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/011/check_markers.py">check_markers.py</a> · <a href="checks.txt">Recorded output</a></p>
-<p><a href="https://github.com/andebians/experiment-011-lean/tree/9c5ace4dd561a1ee8901f5a2208dc9e419a5057a">Earlier Lean verification</a> · <a href="https://github.com/andebians/math-experiments/tree/main/experiments/011/lean">Current sources and replay</a></p>
-<p>Lean proves the general class product, the normalised row count and the bound on the fraction of all-power witnesses. The explicit identification and sizes of the marker classes still use written arguments.</p>
+<p><a href="https://github.com/andebians/experiment-011-lean/tree/9c5ace4dd561a1ee8901f5a2208dc9e419a5057a">Earlier Lean verification</a> · <a href="lean/README.md">Current sources and replay</a></p>
+<p>Lean proves the exact witness count over support and normal profiles, including the incidence factor. The short line-size formula and its asymptotics have written proofs.</p>
 <p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/011/check_matchings.py">check_matchings.py</a> · Enumeration gives 14 and 21 row-preserving self-matchings and zero between the examples.</p>
 <h2>Related work</h2>
 <p><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/abelian-sylow.md">Original addendum</a> · <a href="https://github.com/andebians/math-experiments/blob/main/MARKERS.md">Proof notes</a> · <a href="../014/index.html">Companion draft 014</a></p>

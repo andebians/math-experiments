@@ -1,12 +1,12 @@
 # Experiment 011 · Lean verification
 
-Lean proves the general class product, the normalised row count and the bound on the fraction of all-power witnesses. The explicit identification and sizes of the marker classes still use written arguments.
+Lean proves the exact witness count over support and normal profiles, including the incidence factor. The short line-size formula and its asymptotics have written proofs.
 
 [Detailed proof](WitnessCounts.md) · [Finite examples](examples.txt) · [Manuscript](../note.tex)
 
 ## Replay
 
-From this directory in a checkout of the repository, use Lean 4.34.1 via elan and Python 3 with assertions enabled. Mathlib is pinned in the Lake files.
+From this directory in a checkout of the repository, use Lean 4.34.1 via elan and Python 3 with assertions enabled. Mathlib is pinned in the Lake files. Keep the sibling 014 directory for the reconstruction and lift modules.
 
 ```sh
 lake exe cache get
@@ -21,3 +21,5 @@ The script compiles the modules in dependency order in a temporary directory, ru
 - [PowerOrbits.lean](PowerOrbits.lean) gives the product over actual neighbourhood classes.
 - [RowCount.lean](RowCount.lean) counts normalised transversal matchings with their orientation.
 - [Abundance.lean](Abundance.lean) proves the fraction bound by an injection independent of the explicit size formulas.
+
+- [WholeCount.lean](WholeCount.lean) combines the geometric and permutation counts.
