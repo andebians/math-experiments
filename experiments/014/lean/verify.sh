@@ -16,3 +16,5 @@ done
 leanchecker -v "$@"
 python3 check_branching.py
 python3 check_hierarchy.py
+python3 check_sharpness.py
+python3 check_binary_paths.py

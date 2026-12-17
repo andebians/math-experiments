@@ -1,6 +1,6 @@
 # Revision record for 011 and 014
 
-[Draft 3](https://github.com/andebians/math-experiments/commit/bf6d847420a30b080f5a9ba4d9653ad393d12619a874f3dbe3cd5ad90beba76d) · [Draft 4](https://github.com/andebians/math-experiments/commit/cffd7a17da89948b7fd856c207b7a2974d2149c99d381e49ec40a1961c249b71) · [Joint draft 5](note.pdf)
+[Draft 3](https://github.com/andebians/math-experiments/commit/bf6d847420a30b080f5a9ba4d9653ad393d12619a874f3dbe3cd5ad90beba76d) · [Draft 4](https://github.com/andebians/math-experiments/commit/cffd7a17da89948b7fd856c207b7a2974d2149c99d381e49ec40a1961c249b71) · [Draft 5](https://github.com/andebians/math-experiments/tree/1164a3782058a00aac436e354aee34a50935b80e523bb44c7f6ffd107f668ce5/experiments/011-014) · [Joint draft 6](note.pdf)
 
 ## What changed after the first review
 
@@ -31,4 +31,12 @@ The second AI-assisted review accepted the main mathematical claims within their
 - [Freese, Lemma 1](https://www.math.uh.edu/~hjm/1973_Lattice/p00409-p00451.pdf) gives lattice breadth background. We include a direct proof for abelian primary groups and make no novelty claim for that lemma.
 - [Dvořák](https://doi.org/10.1002/jgt.20461) and [Dell, Grohe and Rattan](https://arxiv.org/abs/1802.08876) provide graph homomorphism background. [Grohe, Rattan and Seppelt, Theorem 1.3](https://arxiv.org/abs/2111.11313) shows the limitation of a fixed tree degree cap for ordinary graphs. Here the width depends on the groups and the containment constraints have subgroup supports.
 
-Open questions include the optimal branching bound for actual stabiliser families and sharpness of the logarithmic intersection test for rows arising from group actions. The binary trade examples alone do not settle the latter. A targeted literature check cannot certify priority.
+## Draft 6 · 17 December 2026
+
+The earlier formal gaps in the histogram calculation and log expansion are closed. The new modules derive both histograms including the identities. Their equality now feeds directly into the separate witness theorem. The analytic proof treats the floor in each orbit count before bounding the two products. It gives an explicit finite constant, a big-O estimate and the growth dichotomy. The quantity compared in Lean is the log difference of the two products. The manuscript cancels the positive common factor when identifying this with the log inverse witness ratio.
+
+The image rank is optimal as a function of rank alone, even among actions with a prescribed kernel identification. A subgroup-only example does not by itself establish this. A single marked vector can impose several character tests, and separate characters may also be probed. The construction with paired characters agrees for every union of supports below the width threshold. It works for each rank over sufficiently large prime fields. The proof also gives a different sharp bound on pure products.
+
+A blanket assertion of sharpness at each prime for actions on these groups would fail. At exponent four the path data recover the binary relation spaces of the restricted characters. The resulting formula counts all forks. The finite checks compare 55,656 ordered kernel triples against full coloured trees. These are written arguments with regression tests.
+
+The separate logarithmic test for kernel intersections is a different question. Optimality for the binary rows arising from actions remains open. The [literature comparison](PRIORITY.md) distinguishes the earlier project results from the present additions and records the limits of the search.

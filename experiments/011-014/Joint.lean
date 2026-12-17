@@ -62,9 +62,28 @@ import RightProfiles
 import RightCount
 import LineSizes
 import ClosedCount
+import Histogram
+import AxisMass
+import Pencil
+import Degrees
+import DegreeFormula
+import Individual
+import LogFactorial
+import LogJ
+import LogPack
+import LogXY
+import Expansion
+import Growth
 
 #print axioms Reconstruction.twoPowers
 #print axioms TreeTests.powerRankComplement
 #print axioms TreeTests.thinVertices
 #print axioms Single.individual
 #print axioms MarkerColumns.closedCount
+#print axioms MarkerColumns.leftHist
+#print axioms MarkerColumns.rightHist
+#print axioms MarkerColumns.markerIndividual
+#print axioms MarkerColumns.logXY
+#print axioms MarkerColumns.expansion
+#print axioms MarkerColumns.growth
+#print axioms MarkerColumns.equalProducts

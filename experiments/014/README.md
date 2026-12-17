@@ -1,14 +1,14 @@
 # 014 · Two power maps suffice for coprime split extensions with abelian kernel and complement
 
-[Joint paper](../011-014/note.pdf) · [Revision record and build](../011-014/)
+[Joint paper](../011-014/note.pdf) · [Revision record and build](../011-014/) · [Literature comparison](../011-014/PRIORITY.md)
 
 [Companion PDF](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Check output](checks.txt)
 
-AI-assisted working draft 5 · 17 December 2026. No independent human peer review. Priority remains open. The finite checks do not prove the theorems.
+AI-assisted working draft 6 · 17 December 2026. No independent human peer review. No priority claim is made. The finite checks do not prove the theorems.
 
 [Current Lean sources and replay](lean/README.md) · [Proof details](lean/BoundedTrees.md)
 
-Lean proves the two-power theorem for matched factor orders and a nonroot branching bound using the ranks of the primary power images. Unmatched presentations and the final hierarchy have written proofs.
+Lean proves the two-power theorem for matched orders and the power-image width upper bound. Written proofs establish uniform sharpness for fixed labels, the pure-product improvement and the path criterion at exponent four. Unmatched presentations and the final hierarchy also have written proofs.
 
 ## Question and result
 

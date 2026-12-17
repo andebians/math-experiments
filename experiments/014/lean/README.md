@@ -1,6 +1,6 @@
 # Experiment 014 · Lean verification
 
-Lean proves the two-power theorem for matched factor orders and a nonroot branching bound using the ranks of the primary power images. Unmatched presentations and the final hierarchy have written proofs.
+Lean proves the two-power theorem for matched orders and the power-image width upper bound. Written proofs establish uniform sharpness for fixed labels, the pure-product improvement and the path criterion at exponent four. Unmatched presentations and the final hierarchy also have written proofs.
 
 [Detailed proof](BoundedTrees.md) · [Finite examples](examples.txt) · [Manuscript](../note.tex)
 
@@ -27,3 +27,7 @@ The script compiles the modules in dependency order in a temporary directory, ru
 - [Uniform.lean](Uniform.lean) proves the rank bound.
 - [PowerRank.lean](PowerRank.lean) proves the sharper power-image criterion.
 - [PowerWidth.lean](PowerWidth.lean) proves the pruning lemma and the edge bound.
+
+## Written refinements and tests
+
+[check_sharpness.py](check_sharpness.py) compares the subgroup and paired-character constructions. [check_binary_paths.py](check_binary_paths.py) enumerates triples on three exponent-four groups. Both run under the standard verification script. Their general proofs are in [Sections 6.3–6.4](../note.pdf).

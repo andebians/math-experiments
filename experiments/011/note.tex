@@ -11,7 +11,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\ord}{\operatorname{ord}}
-\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 5}
+\title{Affine classification of power maps in a family with elementary abelian Sylow subgroups\\[5pt]\large Working draft 6}
 \author{Math Experiments, Experiment 011\thanks{Prepared with AI assistance under human direction. The closed witness count is formalised in Lean. AI-assisted review and local checks are documented in the repository. No claim of publication priority is made.}}
 \date{17 December 2026}
 \begin{document}
@@ -274,9 +274,37 @@ including both residual classes. \texttt{LineSizes} evaluates the
 multiplicities, adding coincident sizes through repeated factors.
 The formal count allows $q>3$, two distinct markers on each side
 and fewer than $q$ target markers, with faithful diagonal actions.
-The statements about individual graphs use the general Lean lemma
-above and the written calculation of the degree histograms.
-Burnside enumeration and the asymptotic expansion are written proofs.
+The two histogram identities \texttt{leftHist} and
+\texttt{rightHist} feed directly into \texttt{markerIndividual}
+for equal marker cardinalities and two distinct markers on each side.
+
+The analytic proof in Lean works even without divisibility.
+Extend $J(d,N)$ using $k=\lfloor N/d\rfloor$ in $d^k k!$.
+For $A(x)=x(\log x-1)$, $A(0)=0$, integrating the monotone
+logarithm or comparing adjacent slopes gives
+$1\le\log(k!)-A(k)\le 1+\log k$ for $k\ge1$.
+For $0\le M\le N$ and $d>0$ the formal estimate is
+\[
+ \left|\log J(d,M)-A(N)/d\right|
+ \le (2+N-M)(1+\log N)
+\]
+with $\log 0=0$ in this estimate. Indeed the factorial error costs
+at most $1+\log N$ and the variation from $d\lfloor M/d\rfloor$
+to $N$, divided by $d$, costs at most $(1+N-M)(1+\log N)$.
+For $q>m\ge3$, $Q\ge2$, put
+$K_0=3+qm+q(q-m)$ and $B=qQ^{n-2}$.
+Writing $XY(i,j)$ for the product after removing the common
+incidence factor, \texttt{logXY} bounds
+\[
+ \left|\log XY(i,j)-A(H)/i-A(cH)/j\right|
+ \le (2n+3K_0+5)B(1+\log((q+c+1)H)).
+\]
+This holds uniformly in positive $i,j$. Subtracting two instances
+gives \texttt{expansion}. The quotient of the counts uses the
+same positive incidence factor on both sides. For the log
+difference, \texttt{growth} proves the $\Theta$ conclusion under
+$\alpha+c\beta>0$, and \texttt{equalProducts} handles two zero
+coefficients. The Burnside enumeration remains a written proof.
 
 \begin{thebibliography}{9}
 \bibitem{FQRR} A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,

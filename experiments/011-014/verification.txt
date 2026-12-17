@@ -1,7 +1,8 @@
-Experiments 011 and 014 | draft 5 | 17 December 2026
-Local run with cached Mathlib build artifacts. The joint script and fresh replay were run separately.
-Project build, standard replay and Python checks: FRESH=0 sh 011-014/verify.sh (exit 0)
-The project replay covers 64 modules and the Joint import entry point.
+Experiments 011 and 014 | draft 6 | 17 December 2026
+Local Lean run with cached Mathlib build artifacts. The joint script and fresh replay ran separately.
+Clean temporary build, project replay and twelve Python checks. FRESH=0 sh 011-014/verify.sh (exit 0)
+The project replay covers 76 modules and the Joint import entry point.
+Written results on optimality and binary paths have finite regression checks only.
 
 Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 Checking IntersectionCounts
@@ -137,13 +138,44 @@ Checking LineSizes
 'MarkerColumns.bySize' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ClosedCount
 'MarkerColumns.closedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Histogram
+Checking AxisMass
+Checking Pencil
+Checking Degrees
+Checking DegreeFormula
+Checking Individual
+Checking LogFactorial
+Checking LogJ
+Checking LogPack
+Checking LogXY
+Checking Expansion
+Checking Growth
 Checking Joint
 'Reconstruction.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeTests.powerRankComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeTests.thinVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Single.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MarkerColumns.closedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.leftHist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.rightHist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.markerIndividual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.logXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.equalProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Joint
+replaying Growth
+replaying Expansion
+replaying LogXY
+replaying LogPack
+replaying LogJ
+replaying LogFactorial
+replaying Individual
+replaying DegreeFormula
+replaying Degrees
+replaying Pencil
+replaying AxisMass
+replaying Histogram
 replaying ClosedCount
 replaying LineSizes
 replaying RightCount
@@ -248,6 +280,10 @@ singletons: 48 through pairs: 16 all subsets: 16
 014/check_layers.py
 256 subsets, 3 layers, 2 primes: all 1536 differences agree
 parity trades attain the binary bound for k = 1 through 6
+014/lean/check_binary_paths.py
+(4, 4) 10 kernels, 1000 triples, 86 path signatures, each determines one tree
+(4, 4, 2) 20 kernels, 8000 triples, 182 path signatures, each determines one tree
+(4, 4, 4) 36 kernels, 46656 triples, 102 path signatures, each determines one tree
 014/lean/check_branching.py
 [8]: 16 colours, 16 isomorphism classes, widths 1/1
 [9]: 8 colours, 8 isomorphism classes, widths 1/1
@@ -259,32 +295,61 @@ C4 x C3: 168 path/prime checks passed
 014/lean/check_hierarchy.py
 Order 147: 147 x 21 powers, normal lines 8 vs 2
 Order 605: 605 x 55 powers, normal lines 12 vs 2
+014/lean/check_sharpness.py
+abstract ranks 1 through 4, primes 2, 3, 5 passed
+character pairs 2 prime 3 narrow multisets with empty padding 16
+mixed 272 path counts agree, fork counts 81 243
+pure 272 path counts agree, fork counts 81 243
+character pairs 2 prime 5 narrow multisets with empty padding 16
+mixed 272 path counts agree, fork counts 625 3125
+pure 272 path counts agree, fork counts 625 3125
+character pairs 3 prime 65537 narrow multisets with empty padding 2080
 
-Separate fresh replay from an empty Lean environment, including imports:
+Fresh replay from an empty Lean environment, including imported declarations
 leanchecker --fresh -v Joint
+Thu Dec 17 16:36:51 UTC 2026
 'Reconstruction.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeTests.powerRankComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeTests.thinVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Single.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MarkerColumns.closedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.leftHist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.rightHist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.markerIndividual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.logXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.equalProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Joint with --fresh
-leanchecker --fresh -v Joint  907.67s user 11.38s system 99% cpu 15:27.16 total
-Fresh replay exit status: 0
+leanchecker --fresh -v Joint  983.03s user 16.51s system 99% cpu 16:46.56 total
+Thu Dec 17 16:53:41 UTC 2026
+Fresh replay exit status 0
 
 SHA-256, paths relative to experiments/
 c5c7e369492c471da6055273dd3d523fa9bb0a9fc78fd3bc710ba63e63b58e23  011/lean/Abundance.lean
 3bd550e09032f834cee9b23061e743c24099304287757cd291443ed9b3f97441  011/lean/AffineIso.lean
+bbb6a2efdc38d0cb5df3d3b64311f64e5e5412b2f19438fe4632fb7c42f56a1f  011/lean/AxisMass.lean
 3e674774f9d7ff45fd8af1c29d87028706fb46c0f644ee59040f43c4ba8902fe  011/lean/ClassProduct.lean
 e057b40408051a3291614dfdaea3e0d5c6dd20a65041bb706cea330a2e4de184  011/lean/ClosedCount.lean
+ea94ff9f2f9d6b5237e3c3d615f6d4563277db4573fa7ebe8d34b51685ab16df  011/lean/DegreeFormula.lean
+f37eb409b46388925d0d99974e1c2dd8aa35cc525397e6fc064605766e8922b8  011/lean/Degrees.lean
 02aa46767d4abbd0d21193b0ab8c74c4318c020ab99fb97950ad382f2bc7f605  011/lean/DiagonalReduction.lean
+a1854bb32b603fdcd2af571ae6b20254af3bcc0b4178e84c169dafe2b14dd150  011/lean/Expansion.lean
 b060c22d830642beaf5874bf5986f6c0de4ce71342e427b5d61c6027e49b91b2  011/lean/FreeCount.lean
 42f8fb107077bbc00331847681db81e33240d4c8340904ae02a669dee4511726  011/lean/FreeMatch.lean
 ec28c1fbb974c8cc6fed2ae7fb4bd0e76a9a347cc90349e9fc909a33033547d0  011/lean/GradedMatch.lean
 b120eaae96b870b887509dc87c38598204705f9164323ef781426afd83093b53  011/lean/GraphCount.lean
+a196b333c08a211cbd339d5c0318264a9c07c12fcae3e626dab01065a9a5fe0e  011/lean/Growth.lean
+5db0c27b6d879508b92dfe459ba61cf3def18449ad4ae84893c740fc026c0d95  011/lean/Histogram.lean
+b3d93e541114616ee343e47f99fe78925319487d47fad39fa41155514145e07c  011/lean/Individual.lean
 a1573f92a025d838ad71a3294c746b5c0e3799ed048615e0a07fea14bd735335  011/lean/LeftCount.lean
 516ed61b9f6290cfe8e30ec54fba0410f11731e02bd3febd30d121c1309f4368  011/lean/LeftProfiles.lean
 a0e7c73c96126e46853c11c19516ad8831827815a93673cdad779ce2e7a14345  011/lean/LineSizes.lean
 08a3ca0aef00c736857b342e5abad3b66537c6a914bf1a850a05de5acd330e93  011/lean/Lines.lean
+3457ad6c584ea1f3aac655153befa5e140bcdd6483218ef8db5906861fdd7829  011/lean/LogFactorial.lean
+ae4cfa56d21c91c34cdaeef8f5ee5abf6f36ce8d347c6fb8b6bc0aa6b5f0c689  011/lean/LogJ.lean
+2431ce05c5b358b5eb4eb7339ebb7ae48194893fcfda77bc6d61f02f6bec8168  011/lean/LogPack.lean
+6adc65debe7526809ecd19086a8e37f2dd6ded125c50643d16a74192d35359a3  011/lean/LogXY.lean
 6de59afffd1f8238b66764e8db781bb8b6311a4c2eec4dc1bacdc210cd1aa821  011/lean/MarkerColumns.lean
 e75d9ba8da499b8480c4ce09f28a6ca3280baa609a39da0d5bf020a802b6324e  011/lean/MarkerFibres.lean
 a78eca3c59eaa85c640b9c386d367b035c2e8b7f50f89979000dbb003baa4ac9  011/lean/MarkerRigidity.lean
@@ -293,6 +358,7 @@ f5030ad27337b8ae32ac601430861af672155f75b88bee650086b60921861516  011/lean/Match
 05572fdfa9360a0cdf1bf9573aa7d0fd29eb4f4549acd9a06dd1b5185edd6059  011/lean/OnePower.lean
 c3a384e1492cc126f8fc4510289ea82a5b3ffda5612273eeb7819bdacdc0bfd8  011/lean/OrbitCounts.lean
 6d03f82873eb46d618ad2e3c8d89317460b2f3a7803086cc84dcee5e0775182c  011/lean/Orient.lean
+a5178eb917f741144351e0da1ed5826fa528b0745cdc164ccd40e6f840beadce  011/lean/Pencil.lean
 f011e85247735f325755636c316b3a01b70145bc8cbd3f01d45d0ff5b0262e4d  011/lean/PowerIncidence.lean
 a64c0d136ddaedb2d1cca077b2271d609fdc3fea232111acf4bc328dc9e98752  011/lean/PowerOrbits.lean
 832789e5f81f5ff4cb3bb2a6a605b3276aac08f4c5d9e5b7e9de2a40877c12e6  011/lean/PrimeMarkers.lean
@@ -338,22 +404,32 @@ c92239805924ebbb7a4faf21c8f4a96e943fa6636d208b1bcbe849fed0ca3e74  014/lean/TreeS
 bc62ce98d691f5a574727eac7d2b36f9df238f6e9ceb3e1d76586322362fe562  014/lean/TwoPowers.lean
 4906dbe904840f0ad7d0a38654232ea37bc857570f641faf9c729e5e11dd865c  014/lean/Uniform.lean
 e2fca57dad720b6c7412f2f92ef63f54df46cfe60adfcd5c4250daa24c294564  014/lean/lakefile.lean
-273f970b3b388aea4eadb00c4fc37599f7df376080fe934a6a6ff029a2b43500  011-014/Joint.lean
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  011/lean/lean-toolchain
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  014/lean/lean-toolchain
+5aac8162092b72933e8208adf7a148e710bc86184f9cda9743a8944b8d806799  011/lean/lake-manifest.json
+6c56eb3a69a210c4d1402ec410632ee3c77ed736342acb09c2f16bc00be0b107  014/lean/lake-manifest.json
+2943fbb4623669d6ef376be6c813e2e7de603c28c52112a6575011da0249a044  011/lean/verify.sh
+0c97929b7954ac1813914c34ad3a081d41fa06b7f11dde4f74e5573a005a7cd0  014/lean/verify.sh
+cbc4d3fe9508a7cc213d1fa950f2278609f63e017c65b54eca57171305f5cfd5  011-014/Joint.lean
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  011-014/lean-toolchain
 fdc63609e6f19b2e057db6bcdd6f6caedd7385b19d8ceffb820579ca04f5946f  011-014/verify.sh
-742e74359c34bccdcde4f9f9b35bf1d44c437d38d36649bce9aa17384186777b  011-014/assemble.py
+1b91d5de29d4aa47f7e5f734cfbba8983dc4d6f51e7703bf87a8e5de8229fb3b  011-014/assemble.py
 38b2a14a614e5791c011237e6064fcecb10e433721c8b3f911a50c215712b875  011/lean/check_asymptotic.py
 cd4cc69f445232cb7f2e420b031aeafa5b7153b1146ecd0c8552035c8f4ddc4e  011/lean/check_witnesses.py
+785c62ad67d1ed75290e9724f42be5c9e119d31c13b0af94452c85bc43d35e96  014/lean/check_binary_paths.py
 8b0ff7dbbbe343b829771b3a26f4cc6867d2bff979adf4132b48860ca2ef3dd7  014/lean/check_branching.py
 52cfbc1dbe42360621899f0ae697e72e70ac0065757ebda64299365b605051ed  014/lean/check_hierarchy.py
+f899f7bc128e843f7d6c6557f027f77780fd28e900c5f39e9164b91fada45bb1  014/lean/check_sharpness.py
 aa22a76b8e0206265691d55ee21302f69922559bf8623bb0ffa5c9db5abc8f70  011/check_abelian.py
 f3f7ba52cbb10b11ade31bb13081e21d6284c59a706ba2170cf3e7fb2c4082bd  011/check_markers.py
 b112da16347845f6e1436d68c2cc2b1cd5e6b323544d4fb70f4bc3fb8e358501  011/check_matchings.py
 993a63f995e78fe309e9ff3de2f62d4d699c6c643e584c6525f980b68357df6b  014/check_hall.py
 709947e51b5dfa21723ed62c00dbbaa3fa9078675b22abfa08cf33f9912c4b05  014/check_intersections.py
 cc458e96ff80ee37cf575843d6ade62cfd22066d8a2c5a7d780a5592a6443672  014/check_layers.py
-bc55e519c08528baebd0b751fada2002391a52c64a1c238926d3918cd1b3217c  011-014/note.tex
-07177dbb496a00b7afe47dea7ef7c986d38767ad838a576f8d8e9553f9fc1c3d  011/note.tex
-420b020c64f68bc999db16d6f1c235d5763a0f1e28cc8520f5f5e127bcdbce7b  014/note.tex
-b7928899c4b93538fc5ba024020b9c0b3045f7143aca7699f734d25eba997b32  011-014/note.pdf
-4d8d716a6854b89a9655624f345ec0dafb2bc8cc147c53d6d43569396fed829e  011/note.pdf
-59d0c68b6dbf47a0f0f629631d16deb6d0b2d6ea4fa993f4ac9f99e99fa82d93  014/note.pdf
+318e09842af31ae2d8a201a248fa64538669e2ed7dab4d50a1a5b2db1b1db7e2  011-014/note.tex
+dca22840a93ef4ba47f1881fd20193d85857ca951732a1d9ecff385542cc31ce  011/note.tex
+5fded29953123517f013d6e475107ef80ba965a3ff8096f44e55de255ab6e4c0  014/note.tex
+4b7efbb0e5b5ef52837bed36412994dd4c36d5ad152a6e9bb0245f37c9725b38  011-014/note.pdf
+587b6521e43002a431ddd53bc54b41e2836affc5a57aee53656e8076fa6a67d5  011/note.pdf
+f055094b49dc71e63704a9774dc860cb3eea68e7cc55ef7387a51637eacd371f  014/note.pdf
+57cc6643b12a843c00f6a2bf3dff1a4e9e23f84949b854f31526953691d9be21  011-014/PRIORITY.md

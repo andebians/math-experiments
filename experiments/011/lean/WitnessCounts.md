@@ -71,3 +71,9 @@ For three markers, the identity supplies positivity and `MarkerColumns.fraction`
 
 [check_witnesses.py](check_witnesses.py) enumerates all nonempty supports and all nonzero normals for the two marker sets with Q = 8 and Q = 29. It compares the resulting class multisets with the formulas and checks the stabilizer sizes. It also exhausts single-class permutation examples and full maps on two groups of order six. The full groups of order $2^{51}7^3$ were not enumerated. [AffineIso.lean](AffineIso.lean) proves the reverse implication from affine equivalence to group isomorphism for the given actions, independently of this counting argument.
 The manuscript derives the leading terms by Stirling’s formula. [check_asymptotic.py](check_asymptotic.py) evaluates the log factorials numerically for four admissible fields in characteristic two.
+
+## Draft 6 verification
+
+The identity on each axis is separated by its order. The flag and fibre sums give the complete distributions in [DegreeFormula.lean](DegreeFormula.lean), including cases where distinct line types have equal size. The formulas depend on the marker set only through its cardinality. [Individual.lean](Individual.lean) removes the histogram hypotheses for the given diagonal actions.
+
+[LogJ.lean](LogJ.lean) allows nonmultiples of the orbit order and includes zero-size classes. [LogXY.lean](LogXY.lean) replaces the residual left mass by the full kernel size and charges the difference to the same error budget as the smaller factors. For q > m ≥ 3 the constant in the paper is the expansion of the definition of budget. [Expansion.lean](Expansion.lean) subtracts two such bounds. [Growth.lean](Growth.lean) divides by the kernel size times log Q and compares with the order of the group times its logarithm. The formal big-O and Θ statements hold over natural Q tending to infinity. Restriction to admissible field sizes and cancellation of the positive transporter factor are used in the manuscript.

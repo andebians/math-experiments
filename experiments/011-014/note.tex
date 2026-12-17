@@ -13,7 +13,7 @@
 \newcommand{\ord}{\operatorname{ord}}
 \title{Reconstruction from two power maps in finite groups\\[4pt]
 \large Coprime abelian factors, affine classification and exact witness counts}
-\author{Math Experiments, 011 and 014\thanks{Working draft 5.
+\author{Math Experiments, 011 and 014\thanks{Working draft 6.
 Prepared with AI assistance under human direction. Formal scope,
 review history and reproducible checks are recorded in the repository.}}
 \date{17 December 2026}
@@ -27,7 +27,7 @@ with matching factor orders, the radicals of those two orders suffice.
 To recover the complement we count assignments of rooted trees.
 At each prime $r$, branching away from the root is bounded by
 the larger rank of the two Sylow $r$-subgroups after taking $r$-th
-powers. We then construct a family with elementary abelian Sylow
+powers. For fixed colour labels this bound is sharp uniformly over primes, even for actions on abelian kernels. For such actions at exponent four, paths suffice. We then construct a family with elementary abelian Sylow
 subgroups for which the individual power graphs all agree, whereas
 simultaneous equivalence is exactly affine equivalence of marker sets.
 We count the witnessing bijections and determine the asymptotic
@@ -56,7 +56,7 @@ class are
  \sim_1\ \subsetneq\ \sim_2\ =\ \sim_5^{(2)}\ \subsetneq\ \sim_5 .
 \]
 Theorem~\ref{main} and the reduction of Section~3 give the equality.
-Theorem~\ref{imagebound} bounds the tests for the complement.
+Theorems~\ref{imagebound} and~\ref{sharp} give the uniform width for the complement test.
 Theorem~\ref{markers} supplies the strict inclusion on the right.
 The last section gives the example on the left. Both examples have
 elementary abelian Sylow subgroups.
@@ -308,7 +308,9 @@ primes now give the required bijection.
 
 We include the elementary subgroup intersection argument for
 completeness. It is an instance of the lattice breadth principle
-(compare Freese~\cite{Free}, Lemma~1). The application below uses
+(compare Freese~\cite{Free}, Lemma~1). The socle argument
+also occurs in Domokos and Szab\'o~\cite{DS}, Lemma~2.2, for
+cosets. The application below uses
 the extra structure of the power map.
 
 \begin{lemma}
@@ -402,11 +404,264 @@ nonroot levels contain at most $1,a',\ldots,(a')^{h-1}$ vertices.
 Each cyclic summand of order at least $r^2$ contributes one to the
 image rank. For $C_9\times C_3^3$ the rank falls from four to one,
 so paths suffice. Multiple marks at a vertex may be combined by
-taking the union of the required sets. No minimality is claimed.
+taking the union of the required sets.
 For ordinary graph targets, Grohe, Rattan and Seppelt~\cite{GRS},
 Theorem~1.3, rule out a fixed degree cap recovering all tree counts.
 Here the cap depends on the primary factors and the supports are
 subgroups. See also Dvo\v r\'ak~\cite{Dv} for the graph setting.
+
+\subsection{How many branches are necessary?}\label{sharpness}
+
+Fix the correspondence of colour labels. Width means the maximum
+number of children at a nonroot vertex. A mark can impose any
+number of simultaneous containment conditions. We compare counts,
+allowing arbitrary height and even several children at the root.
+
+\begin{theorem}\label{sharp}
+For each image rank $a\ge1$, the least uniform sufficient width
+is $a$. For arbitrary subgroup conditions the lower bound holds
+at every prime. For pointwise stabilisers from coprime abelian
+actions it holds at all sufficiently large primes for each $a$,
+already on
+\[
+ P=(C_{r^2})^a\times C_r .
+\]
+On the narrower class $P=P'=(C_{r^2})^a$, width
+$\max(1,a-1)$ suffices at every prime and is necessary at all
+sufficiently large primes. Image rank zero needs width zero.
+\end{theorem}
+
+These assertions concern the complement test with prescribed labels.
+They do not assert a lower bound on the number of exponents needed
+on the whole group, or exclude a different relabelling.
+
+\begin{proof}
+We use additive notation with parent $r$ and $r^2P=0$. A vertex
+having a grandchild is forced to zero. All its marks hold there.
+Cutting at such vertices factors the count into independent pieces
+of height at most two with root zero. Indeed, each forced vertex
+forces all its ancestors to zero, and each remaining component
+starts at a child of a forced vertex or of the original root.
+Thus it suffices to analyse a root child with a list of marked
+leaves. Empty lists and empty marks are allowed.
+
+\paragraph{Subgroups at every prime.}
+Take $P=(C_{r^2})^a\times E$ where $E$ is elementary abelian with
+at least $a$ elements. Write $(z,t)\in P$, $x=z\bmod r\in\F_r^a$,
+and choose distinct $\lambda_1,\ldots,\lambda_a\in E$. Mark $i$
+means
+\[
+ w_i(x)=0,\qquad t=\lambda_i f(x).
+\]
+These are subgroup conditions. With $e_i$ the coordinate forms,
+take on the first side $w_i=e_i$ and $f=\sum_i e_i$. On the second
+take $w_i=e_i$ for $i<a$, $w_a=\sum_{i<a}e_i$ and $f=e_a$.
+Any proper subset of the $w_i$ is independent on both sides and
+remains so on adjoining $f$. The full lists have ranks $a$ and
+$a-1$ and both span with $f$.
+
+On $P[r]$ a nonempty mark simply forces $t=0$. With at least one
+leaf the root child is $(rx,0)$, using any lift of $x$, and all
+its marks hold. Each leaf above it contributes $r^a$ choices of
+high digits. An unmarked leaf has $|E|$ choices of $t$. A marked
+leaf fixes $t$, imposes the indicated $w_i$ equations, and if it
+carries two or more distinct indices it also imposes $f(x)=0$.
+Fewer than $a$ leaves therefore give equal counts. In particular
+if they cover all indices some leaf imposes $f=0$. With $a$
+leaves marked separately by the $a$ indices the second count is
+$r$ times the first.
+
+\paragraph{A linear construction for actions.}
+Put $U=\F_r^{2a}$ with basis $u_{i,+},u_{i,-}$ and put
+$W=\langle u_{i,+}-u_{i,-}:1\le i\le a\rangle$. For a list of
+subsets $S$ of the $2a$ labels form
+\[
+ L=\sum_{S}\langle u_j-u_k:j,k\in S\rangle .
+\]
+For fewer than $a$ subsets one has $L\ne W$. Indeed, each nonzero
+difference belonging to $W$ joins the two labels of a single pair,
+so a subset contributing only to $W$ contributes at most one
+dimension. Padding with empty subsets bounds the number of these
+spaces by $N=2^{2a(a-1)}$.
+
+We use the standard idea of linear truncation (compare \cite{LMPS}), with one prescribed loss of rank. For $r>N+2$ there are linear maps $T_0,T_1:U\to(\F_r^a)^*$
+having rank $\min(a,\dim L)$ on every such $L$ and ranks $a,a-1$
+respectively on $W$. To see this choose a line $\ell\subset W$
+disjoint except at zero from every listed $L$ of dimension at most
+$a$. Their intersections cover at most $Nr^{a-1}<r^a$ vectors
+of $W$. Projection modulo $\ell$ preserves the dimensions of these
+$L$ and leaves at least $a$ dimensions for every larger $L$.
+Now take a uniform linear map on $U$, or on $U/\ell$ after projection.
+On a fixed space of dimension $d$, failure of maximal rank has
+probability at most
+$\sum_{i=0}^{\min(d,a)-1}r^{i-a}<1/(r-1)$,
+by exposing the images of the first $\min(d,a)$ basis vectors.
+The union bound over the list and $W$ (or their projections)
+gives both maps.
+
+\paragraph{Realising the tests.}
+On each side put $b_j=T_\nu u_j$, $\nu=0,1$. Use $E=C_r$ and let
+$(z,t)$ act diagonally on $2a$ copies of the additive group of a
+finite field of characteristic different from $r$ by the scalars
+\[
+ \zeta^{\,t+b_j(x)}
+\]
+with $\zeta$ of order $r$. Such a field exists by taking a finite
+splitting field. Use the identity identification of the two kernels.
+Every pointwise stabiliser condition requires precisely the
+coordinates in the union of the supports to be fixed, and every
+subset occurs. At a root child without leaves the conditions on
+$P[r]$ are identical. With leaves, the root child is again $(rx,0)$.
+At a marked leaf the values $b_j(x)$ on its subset must coincide
+and determine $t$ uniquely. Thus with $k\ge1$ leaves, $e$ of them
+unmarked, the count is
+\[
+ r^{ak+e+a-\dim T_\nu(L)} .
+\]
+The ranks agree below width $a$. One pair per leaf gives $L=W$
+and the factor $r$ separation. A label-preserving bijection
+commuting with the parent would preserve this count. Together with
+Theorem~\ref{imagebound} this proves uniform optimality.
+
+\paragraph{Pure products.}
+For $a\ge2$ repeat the construction in dimension $b=a-1$, replacing
+the last $C_r$ by $C_{r^2}$ with coordinate $t$. Use a primitive
+$r^2$-th root with exponents $t+r b_j(x)$ modulo $r^2$, now with
+$x\in\F_r^b$. A marked root child forces its last coordinate to
+zero. Any marked leaf also forces that coordinate of its parent
+to zero, and then uniquely determines the high digit of its own
+last coordinate. Unmarked leaves have $r$ choices for that digit.
+Whenever any leaf is marked the same rank formula applies with
+$b$ in place of $a$. If none is marked the counts are independent
+of the forms. For $a=1$ the trivial character and a character of
+order $r$ on $C_{r^2}$ agree on $P[r]$ but differ on a marked
+path of length two.
+
+For the upper bound suppose $a\ge2$ and write $K=P[r]=rP$.
+A leaf with combined condition $S\le P$ contributes
+$|T|\mathbf1_{W_S}$ at its parent, where $T=S[r]$ and
+$W_S=rS\subseteq T\subseteq K$. Paths determine $|T|$ and
+$|S|$, hence $|W_S|$, on both sides. After dividing out these
+positive factors the count is the size of the intersection in
+$K$ of the parent condition and all $W_S$.
+
+If the parent condition cuts $K$ properly, at most $a-1$ further
+strict dimension drops suffice. If some $W_S$ has codimension
+at least two, start with that leaf and make at most $a-2$ further
+drops. In either case retain the selected leaves. This preserves
+the intersection on the chosen side and can only enlarge it on
+the other. Otherwise ignore full supports. Each remaining $W_S$
+is a hyperplane, so either $T=W_S$ or $T=K$, with the same case
+on both sides by the path counts. In the first case move the
+condition to the parent. In the second $S$ is the full inverse
+image of $W_S$ under multiplication by $r$. All conditions of
+the second kind may therefore be combined on one leaf, since
+their inverse images intersect exactly. After normalisation the
+reduced test agrees on both sides. Applying the comparison in
+both directions proves equality for every test.
+\end{proof}
+
+\begin{corollary}\label{smallrank}
+For every odd prime $r$, width two is optimal for actions on
+$C_{r^2}^2\times C_r$ and on $C_{r^2}^3$.
+\end{corollary}
+\begin{proof}
+Use rows $(0,0),(1,0),(0,1),(1,2)$ on the first side,
+replacing the last by $(1,1)$ on the second. Every triple on
+each side is affinely independent, since the determinants are
+up to sign $1$ or $2$. Thus every single subset gives the same
+difference rank. But the last segment becomes parallel to the
+first. Use the two pairs in the mixed construction and in its
+pure variant. The upper bounds follow from Theorem~\ref{sharp}.
+\end{proof}
+For $r=5$ the two marked pairs give $625$ and $3125$ assignments. The accompanying
+\texttt{check\_sharpness.py} enumerates the fibres directly,
+also for the pure product of rank three.
+
+\subsection{A small-prime exception}\label{binary}
+
+\begin{theorem}\label{binarypaths}
+Let the primary factors have exponent dividing four and let the
+colours be fixed subgroups of actions on finite abelian groups of
+odd order, with any common labelling. Paths of length at most two
+suffice. Width one is optimal on each such complement of exponent
+four.
+\end{theorem}
+\begin{proof}
+Write $P$ for one factor, $T=P[2]$ and use doubling as parent.
+For a parent mark $M$ and a leaf mark $S$, both denoting subgroups
+of $P$, the two path counts are
+\[
+ |T\cap M|,\qquad |\{y\in S:2y\in M\}|.
+\]
+In particular the paths recover $|S|$ for every mark, by taking
+an empty parent condition. Marks combine by intersection, so these
+sizes also recover equality and inclusion of the marked subgroups.
+
+First we justify the use of individual cyclic quotients even when
+the given identification of the kernel sets is just a bijection.
+The family of pointwise stabilisers is generated under intersections
+by members $R$ with $P/R$ cyclic. Indeed, simultaneously split the
+kernel by the commuting averaging projections for all elements of
+$P$, as in the proof of Theorem~\ref{main}. On each nonzero summand
+each element either fixes everything or fixes only zero. Thus every
+nonzero vector there has the same stabiliser $R$. On a minimal
+nonzero invariant subgroup of this summand, the action of $P/R$
+is faithful and irreducible. This subgroup is elementary abelian
+of some odd characteristic. The commutative algebra generated by
+the action is a finite field, since every nonzero endomorphism in
+it has invariant kernel and is invertible. Hence $P/R$ is cyclic.
+Taking the nonzero components of the marked elements proves the
+assertion. Equivalently, every proper member of the family that
+cannot be expressed as an intersection of strictly larger members
+has cyclic quotient. These members generate the family by finite
+descent and are identified across the two sides by the path data.
+
+Consider a test with one root child marked $M$ and leaves marked
+$S_1,\ldots,S_k$, $k\ge1$. Every possible root child belongs to
+$M_*=M\cap\bigcap_i S_i$ since each subgroup is closed under
+doubling. Put $Y=\{y\in P:2y\in M_*\}$, so $T\le Y$.
+Write $S_i=\bigcap_{j\in I_i}R_j$ using the identified generators,
+indexed by $J=\bigcup_i I_i$. For $j\in J$ we have $2Y\le R_j$.
+Consequently the image of $Y$ in the cyclic group $P/R_j$ has
+order at most two. This gives a well-defined binary form $a_j$
+on $Y$ with kernel $Y\cap R_j$, allowing the zero form. Put
+$b_j=a_j|_T$. Define $A,B$ on $\F_2^J$ by sending the basis
+vectors to $a_j,b_j$ respectively.
+
+The path counts give the ranks of both lists on every subset
+$I\subseteq J$. For $A$ take the base-two logarithm of the index
+of $Y\cap\bigcap_{j\in I}R_j$ in $Y$, using parent mark $M_*$.
+For $B$ use the analogous index in $T$ from paths of length one.
+These ranks determine the actual subspaces $\ker A,\ker B$ of
+the same labelled space. Indeed each minimal dependent subset
+gives its indicator as a relation over $\F_2$, and subtracting
+such relations reduces any nonzero relation to zero.
+
+Represent a root child by $2y$ with $y\in Y$, counted $|T|$ times.
+Its $i$-th leaf can be chosen as $y+t$, $t\in T$, exactly when
+$(a_j(y))_{j\in I_i}$ belongs to the image of
+$t\mapsto(b_j(t))_{j\in I_i}$. By duality this means that $y$
+annihilates $A(\ker B\cap\F_2^{I_i})$, with coordinate spaces
+embedded by zero extension. Each successful leaf has
+$|T\cap S_i|$ choices. Hence, putting
+$D=\sum_i(\ker B\cap\F_2^{I_i})$, the total count is
+\[
+ \frac{|Y|}{|T|}\,
+ 2^{-\dim D+\dim(D\cap\ker A)}
+ \prod_i|T\cap S_i|.
+\]
+All terms are determined by paths. Height two suffices by
+Theorem~\ref{imagebound}. For necessity take a trivial action
+and a sign character factoring through reduction modulo two on
+a $C_4$ summand, acting on $C_3$. They coincide on $T$ but a
+marked leaf on a path of length two distinguishes them.
+\end{proof}
+
+The script \texttt{check\_binary\_paths.py} compares the path
+data with the entire coloured tree for all ordered triples of
+cyclic-quotient kernels on $C_4^2$, $C_4^2\times C_2$ and $C_4^3$.
+It includes repeated and trivial characters.
 
 \paragraph{Formal scope.}
 The Lean theorem \texttt{Reconstruction.twoPowers} proves
@@ -421,8 +676,7 @@ upper bounds on the image ranks and the exponent bounds. Width
 zero requires height one. The auxiliary slot bound from the
 preceding theorem keeps the syntax finite. \texttt{thinVertices}
 bounds the number of edges, to which we add one for the root.
-Section~3 and the reduction of the logarithmic criterion to binary
-rows remain written proofs.
+Section~3, the reduction to binary rows, Theorem~\ref{sharp}, Corollary~\ref{smallrank} and Theorem~\ref{binarypaths} have written proofs.
 
 \section{A marker family with elementary abelian Sylow subgroups}
 
@@ -679,9 +933,37 @@ including both residual classes. \texttt{LineSizes} evaluates the
 multiplicities, adding coincident sizes through repeated factors.
 The formal count allows $q>3$, two distinct markers on each side
 and fewer than $q$ target markers, with faithful diagonal actions.
-The statements about individual graphs use the general Lean lemma
-above and the written calculation of the degree histograms.
-Burnside enumeration and the asymptotic expansion are written proofs.
+The two histogram identities \texttt{leftHist} and
+\texttt{rightHist} feed directly into \texttt{markerIndividual}
+for equal marker cardinalities and two distinct markers on each side.
+
+The analytic proof in Lean works even without divisibility.
+Extend $J(d,N)$ using $k=\lfloor N/d\rfloor$ in $d^k k!$.
+For $A(x)=x(\log x-1)$, $A(0)=0$, integrating the monotone
+logarithm or comparing adjacent slopes gives
+$1\le\log(k!)-A(k)\le 1+\log k$ for $k\ge1$.
+For $0\le M\le N$ and $d>0$ the formal estimate is
+\[
+ \left|\log J(d,M)-A(N)/d\right|
+ \le (2+N-M)(1+\log N)
+\]
+with $\log 0=0$ in this estimate. Indeed the factorial error costs
+at most $1+\log N$ and the variation from $d\lfloor M/d\rfloor$
+to $N$, divided by $d$, costs at most $(1+N-M)(1+\log N)$.
+For $q>m\ge3$, $Q\ge2$, put
+$K_0=3+qm+q(q-m)$ and $B=qQ^{n-2}$.
+Writing $XY(i,j)$ for the product after removing the common
+incidence factor, \texttt{logXY} bounds
+\[
+ \left|\log XY(i,j)-A(H)/i-A(cH)/j\right|
+ \le (2n+3K_0+5)B(1+\log((q+c+1)H)).
+\]
+This holds uniformly in positive $i,j$. Subtracting two instances
+gives \texttt{expansion}. The quotient of the counts uses the
+same positive incidence factor on both sides. For the log
+difference, \texttt{growth} proves the $\Theta$ conclusion under
+$\alpha+c\beta>0$, and \texttt{equalProducts} handles two zero
+coefficients. The Burnside enumeration remains a written proof.
 
 \section{The hierarchy on this class}
 Let $\sim_1$ mean group isomorphism and $\sim_5$ agreement for
@@ -720,15 +1002,20 @@ as the marker example shows.
 
 \paragraph{Reproducibility.}
 The joint Lean entry point imports the proofs from both parts.
-The two-power implication, bounded complement test, degree-histogram
-lemma and closed product are kernel-checked. The change of Hall
-presentation, identification of equal degree histograms for the
-marker family, orbit enumeration, asymptotic expansion and assembly
-of the final hierarchy use the written arguments above. The
+Lean proves the two-power implication for matched factor orders,
+the width upper bound, the marker histograms and individual
+witnesses, the closed product and its logarithmic expansion and
+growth estimate. The change of Hall presentation, extremal
+constructions, pure-product and binary refinements, orbit enumeration and
+assembly of the final hierarchy use written proofs. The
 repository lists the exact hypotheses for each formal statement.
 \url{https://github.com/andebians/math-experiments/tree/main/experiments/011-014}
 
 \begin{thebibliography}{99}
+\bibitem{DS} M.~Domokos and E.~Szab\'o,
+\emph{Helly dimension of algebraic groups}, arXiv:0911.0404.
+\bibitem{LMPS} D.~Lokshtanov, P.~Misra, F.~Panolan and S.~Saurabh,
+\emph{Deterministic Truncation of Linear Matroids}, arXiv:1404.4506.
 \bibitem{Free} R.~Freese, \emph{Breadth two modular lattices},
 Proceedings of the University of Houston Lattice Theory Conference,
 1973, Lemma~1.

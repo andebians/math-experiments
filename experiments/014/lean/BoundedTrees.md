@@ -61,3 +61,14 @@ For the order-2100 example with complement $C_4\times C_3$, both widths are 1 at
 [check_branching.py](check_branching.py) checks the multiplicity compression and the scalar moment step on six primary groups. It enumerates binary colourings constant on generators of each cyclic subgroup, and compares the compressed invariant with a direct canonical form. It also computes the bounded one-branch signatures directly, keeping the root loop, and compares their equivalence classes with the canonical forms on all 1,148 binary colourings. These examples do not prove the general proposition.
 
 [TreeTests.lean](TreeTests.lean) and [TreeRecovery.lean](TreeRecovery.lean) prove a related unrestricted statement for two finite systems of equal size whose parent maps reach their roots in a common bounded number of steps. Full root profiles for all tests imply a colour-preserving parent isomorphism. Here the formal proof uses finite interpolation, with no limit on the degree. It keeps the root loop throughout.
+
+## Width and its limits in draft 6
+
+The upper bound above is formal. The following results have written proofs in the manuscript. They concern containment labels held fixed on the two sides.
+
+- [check_sharpness.py](check_sharpness.py) checks abstract constraints at ranks one through four for three primes. The paired-character checks compare every narrower list of subsets, up to permuting leaves and padding with empty sets. An unmarked leaf changes the common fibre multiplier, so padding is used only for the rank comparisons.
+- At primes three and five the program independently enumerates all lifts in the two mixed and two pure actions. There are 16 parent conditions and 17 choices of no child or one marked child, including the empty mark. All 272 path counts agree. With two leaves, one per pair, the counts are 81 and 243 at prime three and 625 and 3125 at prime five.
+- [check_binary_paths.py](check_binary_paths.py) takes all homomorphisms to the cyclic group of order four, deduplicates their kernels and considers ordered triples with repetition. The signature counts exact colours at depths one and two, including visits to zero. Containment counts give the same information by Boolean inversion. The independent tree encoding removes the root loop and sorts the lists of children.
+- For exponents dividing four, a marked subgroup with cyclic quotient restricts to a binary equation on the allowed lifts. Its relation space is recovered from the ranks of all subsets. This is why the large-prime lower bound cannot be transferred unchanged to these actions.
+
+The tests are local to the primary factors. They do not compute a minimum witness set for a whole group with unknown kernel identification.

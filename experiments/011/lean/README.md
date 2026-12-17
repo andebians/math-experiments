@@ -1,6 +1,6 @@
 # Experiment 011 · Lean verification
 
-Lean proves the closed witness count with the X and Y multiplicities and the general individual-power lemma. The degree histograms for this family, the orbit enumeration and the asymptotics have written proofs.
+Lean proves both marker degree histograms, the individual witnesses, the closed witness products, their logarithmic expansion and the growth dichotomy. The Burnside enumeration has a written proof.
 
 [Detailed proof](WitnessCounts.md) · [Finite examples](examples.txt) · [Manuscript](../note.tex)
 
@@ -27,3 +27,7 @@ The script compiles the modules in dependency order in a temporary directory, ru
 - [WholeCount.lean](WholeCount.lean) combines the geometric and permutation counts.
 - [ClosedCount.lean](ClosedCount.lean) gives the two explicit products.
 - [OnePower.lean](OnePower.lean) derives separate witnesses from the two degree histograms.
+- [Histogram.lean](Histogram.lean), [AxisMass.lean](AxisMass.lean), [Pencil.lean](Pencil.lean) and [Degrees.lean](Degrees.lean) evaluate the neighbourhood counts.
+- [DegreeFormula.lean](DegreeFormula.lean) proves both closed histograms. [Individual.lean](Individual.lean) applies them directly.
+- [LogFactorial.lean](LogFactorial.lean), [LogJ.lean](LogJ.lean) and [LogPack.lean](LogPack.lean) bound the factorial, orbit count and products.
+- [LogXY.lean](LogXY.lean) gives the finite estimate, [Expansion.lean](Expansion.lean) its asymptotic form and [Growth.lean](Growth.lean) the two growth cases.
