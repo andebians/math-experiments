@@ -260,7 +260,16 @@ C4 x C3: 168 path/prime checks passed
 Order 147: 147 x 21 powers, normal lines 8 vs 2
 Order 605: 605 x 55 powers, normal lines 12 vs 2
 
-Fresh replay of imported declarations is tracked separately. No result for that pass is asserted in this log.
+Separate fresh replay from an empty Lean environment, including imports:
+leanchecker --fresh -v Joint
+'Reconstruction.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTests.powerRankComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTests.thinVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Single.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.closedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Joint with --fresh
+leanchecker --fresh -v Joint  907.67s user 11.38s system 99% cpu 15:27.16 total
+Fresh replay exit status: 0
 
 SHA-256, paths relative to experiments/
 c5c7e369492c471da6055273dd3d523fa9bb0a9fc78fd3bc710ba63e63b58e23  011/lean/Abundance.lean
