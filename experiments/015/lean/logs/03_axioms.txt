@@ -1,5 +1,5 @@
 $ lake env lean DistanceFields/Audit.lean
-inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
+inputs: 5703dad4d25d224608098b0adafae71af28df0c9faf8bcf952c20f466aa853c9
 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -7,6 +7,8 @@ inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
 'DistanceFields.Paper.hexagons_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.hexagons_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.hexagons_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.theorem_3_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.hexagons_field' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.rank_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.pencil_core' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.complex_root' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -43,5 +45,14 @@ inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
                 1 + min (Fintype.card ι) (DistanceFields.defect (WithLp.ofLp '' B)) ∧
               ∀ (σ : ↥(DistanceFields.distField (WithLp.ofLp '' A) (WithLp.ofLp '' B)) →+* ℂ)
                 (x : ↥(DistanceFields.distField (WithLp.ofLp '' A) (WithLp.ofLp '' B))), (σ x).im = 0
+DistanceFields.Paper.theorem_3_plane : ∃ A B,
+  A.Finite ∧
+    B.Finite ∧
+      affineSpan ℝ A = ⊤ ∧
+        affineSpan ℝ B = ⊤ ∧
+          (∀ a ∈ A, ∀ b ∈ B, ∃ q, DistanceFields.sqDist a b = ↑q) ∧
+            2 ≤ DistanceFields.defect A ∧
+              2 ≤ DistanceFields.defect B ∧ ∃ x ∈ DistanceFields.distField A B, Transcendental ℚ x
+DistanceFields.Paper.hexagons_field : Hexagons.field = ℚ⟮√9361⟯ ∧ Module.finrank ℚ ↥Hexagons.field = 2
 exit status: 0
 wall time: 4 s

@@ -1,5 +1,5 @@
 $ python3 -I checks/verify_1_hexagons.py
-inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
+inputs: 5703dad4d25d224608098b0adafae71af28df0c9faf8bcf952c20f466aa853c9
 evaluation ranks: 5 5
 cross lengths and counts: {7: 12, 13: 12, 17: 12}
 15 irrational internal squares
@@ -12,7 +12,7 @@ exit status: 0
 wall time: 0 s
 
 $ python3 -I checks/verify_2_sharp.py
-inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
+inputs: 5703dad4d25d224608098b0adafae71af28df0c9faf8bcf952c20f466aa853c9
 r 1 p 17 degree 2 ranks 2 2 weights [1] C 18
 r 2 p 17 degree 3 ranks 5 4 weights [4, 5] C 37
 r 3 p 73 degree 4 ranks 9 7 weights [16, 35, 2] C 882
@@ -37,7 +37,7 @@ exit status: 0
 wall time: 1 s
 
 $ python3 -I checks/verify_3_fields.py
-inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
+inputs: 5703dad4d25d224608098b0adafae71af28df0c9faf8bcf952c20f466aa853c9
 realised x^3-3x+1 - degree 3 defects 1 and 2 - 16 x 4 rational cross-squares, residues ['1/4', '51/4']
 realised x^4-4x^2+2 - degree 4 defects 1 and 3 - 130 x 8 rational cross-squares, residues ['1', '1', '1']
 realised x^2-x-1 - degree 2 defects 1 and 1 - 2 x 2 rational cross-squares, residues ['1']

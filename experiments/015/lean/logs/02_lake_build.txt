@@ -1,14 +1,15 @@
 $ lake build
-inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
-✔ [8924/8933] Built DistanceFields.Linear (4.7s)
-✔ [8925/8933] Built DistanceFields.Basic (5.7s)
-✔ [8926/8933] Built DistanceFields.Pencil (4.4s)
-✔ [8927/8933] Built DistanceFields.Transfer (3.9s)
-✔ [8928/8933] Built DistanceFields.Normal (4.9s)
-✔ [8929/8933] Built DistanceFields.Geometry (4.4s)
-✔ [8930/8933] Built DistanceFields.Main (6.9s)
-✔ [8931/8933] Built DistanceFields (3.8s)
-ℹ [8932/8933] Built DistanceFields.Audit (3.4s)
+inputs: 5703dad4d25d224608098b0adafae71af28df0c9faf8bcf952c20f466aa853c9
+✔ [8924/8934] Built DistanceFields.Linear (26s)
+✔ [8925/8934] Built DistanceFields.Basic (26s)
+✔ [8926/8934] Built DistanceFields.Pencil (4.3s)
+✔ [8927/8934] Built DistanceFields.Transfer (3.7s)
+✔ [8928/8934] Built DistanceFields.Normal (4.7s)
+✔ [8929/8934] Built DistanceFields.Geometry (4.1s)
+✔ [8930/8934] Built DistanceFields.Main (4.7s)
+✔ [8931/8934] Built DistanceFields.Examples (3.0s)
+✔ [8932/8934] Built DistanceFields (3.6s)
+ℹ [8933/8934] Built DistanceFields.Audit (3.3s)
 info: DistanceFields/Audit.lean:13:0: 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields/Audit.lean:14:0: 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields/Audit.lean:15:0: 'DistanceFields.Paper.theorem_1_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -16,19 +17,21 @@ info: DistanceFields/Audit.lean:16:0: 'DistanceFields.Paper.lemma_3_2' depends o
 info: DistanceFields/Audit.lean:17:0: 'DistanceFields.Paper.hexagons_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields/Audit.lean:18:0: 'DistanceFields.Paper.hexagons_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields/Audit.lean:19:0: 'DistanceFields.Paper.hexagons_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:22:0: 'DistanceFields.rank_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:23:0: 'DistanceFields.pencil_core' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:24:0: 'DistanceFields.complex_root' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:25:0: 'DistanceFields.transfer_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:26:0: 'DistanceFields.specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:27:0: 'DistanceFields.normal_main' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:28:0: 'DistanceFields.formSpace_le_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:29:0: 'DistanceFields.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:30:0: 'DistanceFields.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:31:0: 'DistanceFields.defect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:32:0: 'DistanceFields.main_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:33:0: 'DistanceFields.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields/Audit.lean:35:0: @DistanceFields.Paper.theorem_1 : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι] (A B : Set (ι → ℝ)),
+info: DistanceFields/Audit.lean:20:0: 'DistanceFields.Paper.theorem_3_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:21:0: 'DistanceFields.Paper.hexagons_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:24:0: 'DistanceFields.rank_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:25:0: 'DistanceFields.pencil_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:26:0: 'DistanceFields.complex_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:27:0: 'DistanceFields.transfer_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:28:0: 'DistanceFields.specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:29:0: 'DistanceFields.normal_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:30:0: 'DistanceFields.formSpace_le_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:31:0: 'DistanceFields.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:32:0: 'DistanceFields.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:33:0: 'DistanceFields.defect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:34:0: 'DistanceFields.main_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:35:0: 'DistanceFields.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:37:0: @DistanceFields.Paper.theorem_1 : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι] (A B : Set (ι → ℝ)),
   affineSpan ℝ A = ⊤ →
     affineSpan ℝ B = ⊤ →
       (∀ a ∈ A, ∀ b ∈ B, ∃ q, DistanceFields.sqDist a b = ↑q) →
@@ -36,12 +39,12 @@ info: DistanceFields/Audit.lean:35:0: @DistanceFields.Paper.theorem_1 : ∀ {ι 
           FiniteDimensional ℚ ↥(DistanceFields.distField A B) ∧
             Module.finrank ℚ ↥(DistanceFields.distField A B) ≤ 1 + min (Fintype.card ι) (DistanceFields.defect B) ∧
               ∀ (σ : ↥(DistanceFields.distField A B) →+* ℂ) (x : ↥(DistanceFields.distField A B)), (σ x).im = 0
-info: DistanceFields/Audit.lean:36:0: @DistanceFields.Paper.theorem_1_part_1 : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι] (A B : Set (ι → ℝ)),
+info: DistanceFields/Audit.lean:38:0: @DistanceFields.Paper.theorem_1_part_1 : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι] (A B : Set (ι → ℝ)),
   affineSpan ℝ A = ⊤ →
     affineSpan ℝ B = ⊤ →
       (∀ a ∈ A, ∀ b ∈ B, ∃ q, DistanceFields.sqDist a b = ↑q) →
         DistanceFields.defect A = 0 ∨ DistanceFields.defect B = 0 → DistanceFields.distField A B = ⊥
-info: DistanceFields/Audit.lean:37:0: @DistanceFields.Paper.theorem_1_euclidean : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι]
+info: DistanceFields/Audit.lean:39:0: @DistanceFields.Paper.theorem_1_euclidean : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι]
   (A B : Set (EuclideanSpace ℝ ι)),
   affineSpan ℝ A = ⊤ →
     affineSpan ℝ B = ⊤ →
@@ -52,6 +55,15 @@ info: DistanceFields/Audit.lean:37:0: @DistanceFields.Paper.theorem_1_euclidean 
                 1 + min (Fintype.card ι) (DistanceFields.defect (WithLp.ofLp '' B)) ∧
               ∀ (σ : ↥(DistanceFields.distField (WithLp.ofLp '' A) (WithLp.ofLp '' B)) →+* ℂ)
                 (x : ↥(DistanceFields.distField (WithLp.ofLp '' A) (WithLp.ofLp '' B))), (σ x).im = 0
-Build completed successfully (8933 jobs).
+info: DistanceFields/Audit.lean:40:0: DistanceFields.Paper.theorem_3_plane : ∃ A B,
+  A.Finite ∧
+    B.Finite ∧
+      affineSpan ℝ A = ⊤ ∧
+        affineSpan ℝ B = ⊤ ∧
+          (∀ a ∈ A, ∀ b ∈ B, ∃ q, DistanceFields.sqDist a b = ↑q) ∧
+            2 ≤ DistanceFields.defect A ∧
+              2 ≤ DistanceFields.defect B ∧ ∃ x ∈ DistanceFields.distField A B, Transcendental ℚ x
+info: DistanceFields/Audit.lean:41:0: DistanceFields.Paper.hexagons_field : Hexagons.field = ℚ⟮√9361⟯ ∧ Module.finrank ℚ ↥Hexagons.field = 2
+Build completed successfully (8934 jobs).
 exit status: 0
-wall time: 41 s
+wall time: 62 s

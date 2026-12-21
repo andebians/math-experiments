@@ -9,9 +9,9 @@ checksums in `01_environment.txt`), and ends with its exit status and wall time;
 | file | content |
 |---|---|
 | `01_environment.txt` | date, system, Lean/Lake/Python versions, the SHA-256 of every input file of the repository at the time of the run, and the digest of that list at the start and at the end of the run |
-| `02_lake_build.txt` | `lake build` after removing the package's build directory: the nine modules of the package are compiled from source (Mathlib and the other dependencies were already built); includes the `#print axioms` output of `DistanceFields/Audit.lean` |
+| `02_lake_build.txt` | `lake build` after removing the package's build directory: the ten modules of the package are compiled from source (Mathlib and the other dependencies were already built); includes the `#print axioms` output of `DistanceFields/Audit.lean` |
 | `03_axioms.txt` | `lake env lean DistanceFields/Audit.lean`: the axioms of each main statement, and the main statements as elaborated |
-| `04_leanchecker.txt` | `leanchecker` on the nine modules of the package: the kernel checks every declaration of the package once more, from the compiled files. Mathlib itself is not replayed |
+| `04_leanchecker.txt` | `leanchecker` on the ten modules of the package: the kernel checks every declaration of the package once more, from the compiled files. Mathlib itself is not replayed |
 | `05_python_checks.txt` | `checks/verify_1_hexagons.py`, `checks/verify_2_sharp.py`, `checks/verify_3_fields.py` |
 
 The input files are all files of the repository except `logs/`, Markdown files, and hidden files

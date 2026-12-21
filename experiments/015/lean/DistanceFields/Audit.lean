@@ -17,6 +17,8 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #print axioms DistanceFields.Paper.hexagons_cross
 #print axioms DistanceFields.Paper.hexagons_count
 #print axioms DistanceFields.Paper.hexagons_internal
+#print axioms DistanceFields.Paper.theorem_3_plane
+#print axioms DistanceFields.Paper.hexagons_field
 
 -- The proofs in the submodules
 #print axioms DistanceFields.rank_transfer
@@ -35,3 +37,5 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #check @DistanceFields.Paper.theorem_1
 #check @DistanceFields.Paper.theorem_1_part_1
 #check @DistanceFields.Paper.theorem_1_euclidean
+#check @DistanceFields.Paper.theorem_3_plane
+#check @DistanceFields.Paper.hexagons_field
