@@ -1,13 +1,13 @@
-date (UTC): 2026-12-21 09:20:59
+date (UTC): 2026-12-21 11:46:29
 system: Darwin 27.3.0 arm64
 elan: elan 4.5.0 (36ddaff58 2026-11-30)
 lean-toolchain: leanprover/lean4:v4.34.1
 lean: Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 lake: Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
 python3: Python 3.15.2
-git: parent commit b8fc19bae5c6b1621803cc2c3742b50daaf65282
+git: parent commit a8b5c599dac89165a66fb1fdc01eb521370f1c71
 
-inputs: 98904e7625eda273bc411bf19b370fdcabdc36ed3846b6e2763325da3d6bd157 (SHA-256 of the list below)
+inputs: 8fb7b34bb39d1a55743e8149247c481379730912160c4348db625bdc97be2d8c (SHA-256 of the list below)
 
 SHA-256 of the input files (git ls-files --cached --others --exclude-standard,
 without logs/, *.md, and hidden files and directories other than .gitignore):
@@ -36,8 +36,8 @@ da9ade13404e102fac1252ec9f75ac5ddf4bf8684a4d719b4b4e405c3503c50d  checks/verify_
 c71049cb3380b4a97d00ab32c32c7da3800d19e6a73450d5bba2aa3d7706e204  lake-manifest.json
 8cd859015bd49a5c3eae4616a7b8962350fa5ecf542f1798cd27589296114b40  lakefile.toml
 d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
-9876a720d1b3ee80a532031fc0d9ce550c9d535b5ceb3374ae854acf108d3bc0  paper/note.pdf
-2ce5cf47630ce327d04060921f8afc75fad863f32787ab800b5f54f92e604eed  paper/note.tex
+2706fd5829f3ca08476a65ea45130c4c37314652962e109b3b46187f0d2aa0e4  paper/note.pdf
+5a8affeb6c11f887bafc4a4467d53eb7d3fb63309b219a446c0d23498d5c3f30  paper/note.tex
 82cc57be31ce8f765b5defd138c66d2a40bb855ea2bd7a9bdd426498f44503f4  tools/replay.sh
 0e28ba2175a5a525fb63bc2bbd35f8df38fdb6659bc8a4591a2aa8dbdf0b8e83  verify.sh
-inputs at the end of the run: 98904e7625eda273bc411bf19b370fdcabdc36ed3846b6e2763325da3d6bd157
+inputs at the end of the run: 8fb7b34bb39d1a55743e8149247c481379730912160c4348db625bdc97be2d8c

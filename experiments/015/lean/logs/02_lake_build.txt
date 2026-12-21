@@ -1,19 +1,19 @@
 $ lake build
-inputs: 98904e7625eda273bc411bf19b370fdcabdc36ed3846b6e2763325da3d6bd157
-✔ [8924/8940] Built DistanceFields.Linear (5.7s)
-✔ [8925/8940] Built DistanceFields.Basic (6.0s)
-✔ [8926/8940] Built DistanceFields.Pencil (4.0s)
-✔ [8927/8940] Built DistanceFields.Transfer (3.5s)
-✔ [8928/8940] Built DistanceFields.Normal (4.5s)
-✔ [8929/8940] Built DistanceFields.Geometry (3.8s)
-✔ [8930/8940] Built DistanceFields.Dense (5.3s)
-✔ [8931/8940] Built DistanceFields.Defect (5.6s)
-✔ [8932/8940] Built DistanceFields.Quadric (5.8s)
-✔ [8933/8940] Built DistanceFields.Main (6.1s)
-✔ [8934/8940] Built DistanceFields.Poles (9.7s)
-✔ [8935/8940] Built DistanceFields.Sides (4.2s)
-✔ [8936/8940] Built DistanceFields.Examples (4.1s)
-✔ [8937/8940] Built DistanceFields.Converse (3.8s)
+inputs: 8fb7b34bb39d1a55743e8149247c481379730912160c4348db625bdc97be2d8c
+✔ [8924/8940] Built DistanceFields.Linear (12s)
+✔ [8925/8940] Built DistanceFields.Basic (13s)
+✔ [8926/8940] Built DistanceFields.Pencil (4.2s)
+✔ [8927/8940] Built DistanceFields.Transfer (3.6s)
+✔ [8928/8940] Built DistanceFields.Normal (4.6s)
+✔ [8929/8940] Built DistanceFields.Geometry (3.9s)
+✔ [8930/8940] Built DistanceFields.Dense (6.6s)
+✔ [8931/8940] Built DistanceFields.Quadric (7.0s)
+✔ [8932/8940] Built DistanceFields.Defect (7.0s)
+✔ [8933/8940] Built DistanceFields.Main (7.6s)
+✔ [8934/8940] Built DistanceFields.Poles (11s)
+✔ [8935/8940] Built DistanceFields.Sides (4.5s)
+✔ [8936/8940] Built DistanceFields.Examples (4.5s)
+✔ [8937/8940] Built DistanceFields.Converse (3.9s)
 ✔ [8938/8940] Built DistanceFields (3.4s)
 ℹ [8939/8940] Built DistanceFields.Audit (3.2s)
 info: DistanceFields/Audit.lean:13:0: 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -97,4 +97,4 @@ info: DistanceFields/Audit.lean:52:0: DistanceFields.Paper.theorem_3_plane : ∃
 info: DistanceFields/Audit.lean:53:0: DistanceFields.Paper.hexagons_field : Hexagons.field = ℚ⟮√9361⟯ ∧ Module.finrank ℚ ↥Hexagons.field = 2
 Build completed successfully (8940 jobs).
 exit status: 0
-wall time: 45 s
+wall time: 55 s

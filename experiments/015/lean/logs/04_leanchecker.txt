@@ -1,4 +1,4 @@
 $ lake env leanchecker DistanceFields DistanceFields.Basic DistanceFields.Linear DistanceFields.Pencil DistanceFields.Transfer DistanceFields.Normal DistanceFields.Geometry DistanceFields.Main DistanceFields.Examples DistanceFields.Quadric DistanceFields.Defect DistanceFields.Dense DistanceFields.Sides DistanceFields.Poles DistanceFields.Converse DistanceFields.Audit
-inputs: 98904e7625eda273bc411bf19b370fdcabdc36ed3846b6e2763325da3d6bd157
+inputs: 8fb7b34bb39d1a55743e8149247c481379730912160c4348db625bdc97be2d8c
 exit status: 0
-wall time: 473 s
+wall time: 565 s

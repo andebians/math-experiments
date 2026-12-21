@@ -1,5 +1,5 @@
 $ lake env lean DistanceFields/Audit.lean
-inputs: 98904e7625eda273bc411bf19b370fdcabdc36ed3846b6e2763325da3d6bd157
+inputs: 8fb7b34bb39d1a55743e8149247c481379730912160c4348db625bdc97be2d8c
 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]

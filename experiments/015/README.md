@@ -43,10 +43,11 @@ sh verify.sh
 tectonic ../note.tex
 ```
 
-`verify.sh` runs the three Python checks, fetches the Mathlib build cache, builds the package, checks the axioms of the main statements and replays the package with `leanchecker`. The directory [lean](lean/) is a copy of the standalone repository [andebians/experiment-015-lean](https://github.com/andebians/experiment-015-lean) at commit `a8b5c599dac89165a66fb1fdc01eb521370f1c71`, which is laid out for certXiv. Nothing has been submitted to certXiv.
+`verify.sh` runs the three Python checks, fetches the Mathlib build cache, builds the package, checks the axioms of the main statements and replays the package with `leanchecker`. The directory [lean](lean/) is a copy of the standalone repository [andebians/experiment-015-lean](https://github.com/andebians/experiment-015-lean) at commit `9a3011e3be6bac4f3125abf4d0fe387a11b8e332`, which is laid out for certXiv. Published on certXiv as [certxiv:2612.00138](https://certxiv.org/abs/certxiv:2612.00138) (version 1, 21 December 2026): certXiv replayed this commit, Lean build and `leanchecker` included, and shows TCB-0; its AI review, which is not human peer review, gave 86 of 100.
 
 ## Revision history
 
+- 21 December 2026: bibliography with titles emphasised and DOIs; published on certXiv as certxiv:2612.00138.
 - Draft 5, 21 December 2026: Theorem 2 (the converse) formalised in full (`theorem_2`); in the paper the choice of the dominant generator and of the poles follows the formal proof.
 - Draft 4, 21 December 2026: Theorem 3 in the plane and the field of the hexagon example formalised; context paragraph rewritten from the texts of Bolker and Roth and of Whiteley.
 - Draft 3, 21 December 2026: Theorem 1 formalised in full for point sets; Lean package split into modules; author line.
