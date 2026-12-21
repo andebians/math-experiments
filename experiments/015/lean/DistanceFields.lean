@@ -42,7 +42,7 @@ complete bipartite configurations* (Math Experiments 015, `paper/note.pdf`).
 * `DistanceFields/Dense.lean`: rational points are dense in a rational ellipsoid that has one
   rational point (`ell_dense`).
 * `DistanceFields/Sides.lean`: the two point families of the converse construction, their
-  defects, the rationality of the cross-distances and the field of distances.
+  defects, the rationality of the squared cross-distances and the field of squared distances.
 * `DistanceFields/Poles.lean`: every totally real field of degree `k + 1 ≥ 2` has a generator
   `θ` with `θ + ∑ ρ_i / (θ - s_i) ∈ ℚ` for rational poles `s_i < θ` and positive rational
   residues `ρ_i`, one of them a square (`exists_poles`).

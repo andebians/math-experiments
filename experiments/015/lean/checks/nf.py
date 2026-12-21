@@ -85,3 +85,40 @@ def real_roots(f):
         s = [p[-1] * (sign ** (len(p) - 1)) for p in seq]
         return sum(1 for a, b in zip(s, s[1:]) if (a > 0) != (b > 0))
     return var(-1) - var(1), len(seq[-1]) == 1
+
+def roots_above(f, a):
+    """Sturm: number of distinct real roots of f in (a, infinity); f(a) must be nonzero."""
+    f = [Q(x) for x in f]; seq = [f, [i * f[i] for i in range(1, len(f))]]
+    while True:
+        r = _rem(seq[-2], seq[-1])
+        if not r: break
+        seq.append([-x for x in r])
+    ev = lambda p, x: sum(c * Q(x) ** i for i, c in enumerate(p))
+    assert ev(f, a) != 0
+    va = [ev(p, a) for p in seq]; va = [x for x in va if x != 0]
+    vi = [p[-1] for p in seq]
+    ch = lambda s: sum(1 for x, y in zip(s, s[1:]) if (x > 0) != (y > 0))
+    return ch(va) - ch(vi)
+
+def _divisors(n):
+    n = abs(n); return [d for d in range(1, n + 1) if n % d == 0]
+
+def irreducible(f):
+    """Irreducibility over Q of a monic integer polynomial of degree 2, 3 or 4 with nonzero
+    constant term, by Gauss's lemma: no integer root, and in degree 4 no product of two monic
+    integer quadratics."""
+    from math import isqrt
+    assert all(int(c) == c for c in f) and f[-1] == 1 and f[0] != 0
+    f = [int(c) for c in f]; n = len(f) - 1; assert n in (2, 3, 4)
+    for d in _divisors(f[0]):
+        for x in (d, -d):
+            if sum(c * x ** i for i, c in enumerate(f)) == 0: return False
+    if n < 4: return True
+    f0, f1, f2, f3 = f[:4]
+    # (x^2 + a x + b)(x^2 + c x + d): a + c = f3, b + d + a c = f2, a d + b c = f1, b d = f0.
+    for b in [s * d for d in _divisors(f0) for s in (1, -1)]:
+        d = f0 // b; disc = f3 * f3 - 4 * (f2 - b - d)
+        if disc < 0 or isqrt(disc) ** 2 != disc or (f3 + isqrt(disc)) % 2: continue
+        for a in ((f3 + isqrt(disc)) // 2, (f3 - isqrt(disc)) // 2):
+            if a * d + b * (f3 - a) == f1: return False
+    return True

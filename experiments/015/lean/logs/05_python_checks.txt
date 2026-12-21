@@ -1,5 +1,5 @@
 $ python3 -I checks/verify_1_hexagons.py
-inputs: 14637206a9ac4611c1251af7d166a06876f3add8826240b1f7fff5b6eaceab8e
+inputs: 9e5a78438df3a406a5ba695ffc4bf4b06bd4709c9ff6c61b84c738c6f0e689d6
 evaluation ranks: 5 5
 cross lengths and counts: {7: 12, 13: 12, 17: 12}
 15 irrational internal squares
@@ -9,10 +9,10 @@ n = 5..204: 200 distinct nontrivial square classes of Delta
 no three of the twelve vertices collinear: least determinant 3.357
 cubic control: ranks 5 and 4, all 24 cross-squares rational
 exit status: 0
-wall time: 1 s
+wall time: 0 s
 
 $ python3 -I checks/verify_2_sharp.py
-inputs: 14637206a9ac4611c1251af7d166a06876f3add8826240b1f7fff5b6eaceab8e
+inputs: 9e5a78438df3a406a5ba695ffc4bf4b06bd4709c9ff6c61b84c738c6f0e689d6
 r 1 p 17 degree 2 ranks 2 2 weights [1] C 18
 r 2 p 17 degree 3 ranks 5 4 weights [4, 5] C 37
 r 3 p 73 degree 4 ranks 9 7 weights [16, 35, 2] C 882
@@ -34,10 +34,10 @@ k 5 cross-squares 640 rational, defects 1 and 5 , totally real, thinned ranks 6 
 k 6 cross-squares 1728 rational, defects 1 and 6 , totally real, thinned ranks 7 to 22
 full products with {0,1,2}^(r-k): defects 1 and k for k up to 3 and r up to 4
 exit status: 0
-wall time: 0 s
+wall time: 1 s
 
 $ python3 -I checks/verify_3_fields.py
-inputs: 14637206a9ac4611c1251af7d166a06876f3add8826240b1f7fff5b6eaceab8e
+inputs: 9e5a78438df3a406a5ba695ffc4bf4b06bd4709c9ff6c61b84c738c6f0e689d6
 realised x^3-3x+1 - degree 3 defects 1 and 2 - 16 x 4 rational cross-squares, residues ['1/4', '51/4']
 realised x^4-4x^2+2 - degree 4 defects 1 and 3 - 130 x 8 rational cross-squares, residues ['1', '1', '1']
 realised x^2-x-1 - degree 2 defects 1 and 1 - 2 x 2 rational cross-squares, residues ['1']

@@ -296,7 +296,7 @@ theorem sideB (P : Finset ι) (u : ι → ℝ) (hu : ∀ i, 0 < u i) (hu1 : ∀ 
 theorem rat_mem (F : IntermediateField ℚ ℝ) (q : ℚ) : (q : ℝ) ∈ F := by
   simpa using F.algebraMap_mem q
 
-/-- If the squares `u_i²` lie in `F` and the cross-distances are rational, all squared distances
+/-- If the squares `u_i²` lie in `F` and the squared cross-distances are rational, all squared distances
 of the two families lie in `F`. -/
 theorem distField_le (F : IntermediateField ℚ ℝ) (u : ι → ℝ) (hu : ∀ i, u i ≠ 0)
     (huF : ∀ i, u i ^ 2 ∈ F) (X Y : Set (ι → ℚ))
@@ -329,7 +329,7 @@ theorem distField_le (F : IntermediateField ℚ ℝ) (u : ι → ℝ) (hu : ∀ 
     rw [sqDist_comm, hr]; exact rat_mem F r
   · exact hBB y y'
 
-/-- **The cross-distances are rational**, by the secular equation
+/-- **The squared cross-distances are rational**, by the secular equation
 `θ + ∑ ρ_i / (θ - s_i) = C`. -/
 theorem cross_rational (P : Finset ι) (s ρ : ι → ℚ) (θ : ℝ) (C : ℚ)
     (hs : ∀ i ∈ P, (s i : ℝ) < θ) (hρ : ∀ i ∈ P, 0 < ρ i)

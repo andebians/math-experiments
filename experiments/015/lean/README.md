@@ -2,9 +2,9 @@
 
 Lean 4 package `DistanceFields` for Math Experiments 015, *Sharp degree bounds for fields of
 squared distances in complete bipartite configurations* ([paper/note.pdf](paper/note.pdf),
-version 2 (working draft 6), 21 December 2026). The experiment page, with the review and the revision history,
+version 3 (working draft 7), 21 December 2026). The experiment page, with the review and the revision history,
 is [math-experiments.bernhard.im/experiments/015](https://math-experiments.bernhard.im/experiments/015/index.html).
-Version 1 is published as [certxiv:2612.00138](https://certxiv.org/abs/certxiv:2612.00138) (commit `9a3011e`); version 2 answers its AI review.
+Version 1 is published as [certxiv:2612.00138](https://certxiv.org/abs/certxiv:2612.00138) (commit `9a3011e`) and version 2 as its revision (commit `36da512`); version 3 answers the AI review of version 2.
 
 ## What is proved
 
@@ -110,5 +110,5 @@ Theorem 2 (`converse`):
 3. `sideB`: the points `(y_i/u_i)` with `y_i = ±1` on the `k` coordinates and `y_i ∈ {0,1,2}` on
    the others have defect at most `k` (`box_real`) and span; thinning from an affine basis
    reaches every defect from `k` to `N − r − 1` (`exists_defect_eq`).
-4. `cross_rational`, `distField_le`: the cross-distances are rational by the secular equation,
+4. `cross_rational`, `distField_le`: the squared cross-distances are rational by the secular equation,
    all squared distances lie in `F`, and two points of the first set have squared distance `4θ`.

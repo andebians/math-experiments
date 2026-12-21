@@ -5,13 +5,20 @@ from itertools import product
 from math import isqrt, gcd
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # nf.py, also under python3 -I
-from nf import NF, rank, qrow, real_roots
+from nf import NF, rank, qrow, real_roots, roots_above, irreducible
 if not __debug__: raise RuntimeError('assertions required')
 
 def realise(F, poles, name):
     """Section 5 for the minimal polynomial F and rational poles p_1 > ... > p_k."""
     k = len(poles); K = NF(F); t = K.red([0, 1])
     assert real_roots(F) == (k + 1, True)
+    # F is irreducible over Q, so Q[T]/(F) is a field and every root of F gives an embedding.
+    assert irreducible(F)
+    # The intended embedding. With positive residues the secular function tends to +infinity at
+    # both ends of the interval above the largest pole, so F has exactly two roots there; theta is
+    # one of them (the paper takes the largest root), and every theta - p_i is positive. The
+    # identities below hold in Q[T]/(F), hence in every embedding.
+    assert roots_above(F, max(poles)) == 2
     ev = lambda x: sum(Q(c) * Q(x) ** i for i, c in enumerate(F))
     # Sign pattern forced by the interlacing of Section 5.
     for i, p in enumerate(poles, 1):
@@ -64,7 +71,11 @@ realise([-1, -1, 1], [Q(-1)], 'x^2-x-1')
 realise([1, -3, 1], [Q(0)], 'x^2-3x+1 (theta = eta^2, eta^2 = eta+1)')
 realise([-1, 9, -6, 1], [Q(1), Q(0)], 'x^3-6x^2+9x-1 (theta = eta^2, eta^3 = 3 eta+1)')
 # The cubic of Section 9 has three real roots.
-assert real_roots([1, -2, -3, 1]) == (3, True)
+assert real_roots([1, -2, -3, 1]) == (3, True) and irreducible([1, -2, -3, 1])
+# Controls for the two helpers: reducible inputs are rejected, interval counts are right.
+assert not irreducible([2, -3, 1]) and not irreducible([4, 0, -5, 0, 1])
+assert not irreducible([1, 2, 3, 2, 1]) and irreducible([1, 0, 0, 0, 1]) and irreducible([-2, 0, 1])
+assert roots_above([4, 0, -5, 0, 1], Q(3, 2)) == 1 and roots_above([4, 0, -5, 0, 1], 0) == 2
 
 # Section 7: rectangles (+-a,+-b) and (+-c,+-d). Cross-squares depend only on
 # ac, bd and a^2+b^2+c^2+d^2; both evaluation ranks are four.
