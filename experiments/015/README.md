@@ -43,7 +43,7 @@ sh verify.sh
 tectonic ../note.tex
 ```
 
-`verify.sh` runs the three Python checks, fetches the Mathlib build cache, builds the package, checks the axioms of the main statements and replays the package with `leanchecker`. The directory [lean](lean/) is a copy of the standalone repository `andebians/experiment-015-lean` at commit `3d733f9825236feaf28acaefe92d3163f8a1a2f5`, which is laid out for certXiv; that repository is private at the time of writing, and nothing has been submitted to certXiv.
+`verify.sh` runs the three Python checks, fetches the Mathlib build cache, builds the package, checks the axioms of the main statements and replays the package with `leanchecker`. The directory [lean](lean/) is a copy of the standalone repository [andebians/experiment-015-lean](https://github.com/andebians/experiment-015-lean) at commit `3d733f9825236feaf28acaefe92d3163f8a1a2f5`, which is laid out for certXiv. Nothing has been submitted to certXiv.
 
 ## Revision history
 
