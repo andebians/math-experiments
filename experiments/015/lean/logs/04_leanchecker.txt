@@ -1,0 +1,4 @@
+$ lake env leanchecker DistanceFields DistanceFields.Basic DistanceFields.Linear DistanceFields.Pencil DistanceFields.Transfer DistanceFields.Normal DistanceFields.Geometry DistanceFields.Main DistanceFields.Audit
+inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
+exit status: 0
+wall time: 215 s

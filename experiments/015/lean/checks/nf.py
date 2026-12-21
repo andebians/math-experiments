@@ -1,0 +1,87 @@
+"""Shared exact helpers: number fields Q[T]/(F), evaluation ranks, Sturm counts."""
+from fractions import Fraction as Q
+
+class NF:
+    """Q[T]/(F) for a monic F given by its coefficients from low to high degree."""
+    def __init__(s, F):
+        s.F = [Q(c) for c in F]; s.n = len(F) - 1
+        assert s.F[-1] == 1
+    def red(s, a):
+        a = [Q(c) for c in a]
+        while len(a) > s.n:
+            c = a.pop()
+            for i in range(s.n): a[len(a) - s.n + i] -= c * s.F[i]
+        return tuple(a + [Q(0)] * (s.n - len(a)))
+    def c(s, q): return s.red([q])
+    def add(s, a, b): return tuple(x + y for x, y in zip(a, b))
+    def sc(s, q, a): return tuple(q * x for x in a)
+    def mul(s, a, b):
+        r = [Q(0)] * (2 * s.n - 1)
+        for i, x in enumerate(a):
+            if x:
+                for j, y in enumerate(b): r[i + j] += x * y
+        return s.red(r)
+    def inv(s, a):
+        n = s.n
+        cols = [s.mul(a, tuple(Q(int(i == j)) for i in range(n))) for j in range(n)]
+        A = [[cols[j][i] for j in range(n)] + [Q(int(i == 0))] for i in range(n)]
+        for col in range(n):
+            p = next(r for r in range(col, n) if A[r][col])
+            A[col], A[p] = A[p], A[col]
+            A[col] = [x / A[col][col] for x in A[col]]
+            for r in range(n):
+                if r != col and A[r][col]:
+                    f = A[r][col]; A[r] = [x - f * y for x, y in zip(A[r], A[col])]
+        b = tuple(A[i][n] for i in range(n))
+        assert s.mul(a, b) == s.c(1)
+        return b
+    def israt(s, a): return all(x == 0 for x in a[1:])
+
+def rank(rows):
+    m = [list(map(Q, r)) for r in rows]; n = 0
+    for j in range(len(m[0])):
+        k = next((k for k in range(n, len(m)) if m[k][j]), None)
+        if k is None: continue
+        m[k], m[n] = m[n], m[k]
+        m[n] = [x / m[n][j] for x in m[n]]
+        for k in range(n + 1, len(m)):
+            if m[k][j]:
+                f = m[k][j]; m[k] = [a - f * b for a, b in zip(m[k], m[n])]
+        n += 1
+    return n
+
+def qrow(x):
+    """Evaluation row of all monomials of degree at most two."""
+    x = list(x)
+    return [1] + x + [x[i] * x[j] for i in range(len(x)) for j in range(i, len(x))]
+
+def pmul(a, b):
+    c = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b): c[i + j] += x * y
+    return c
+
+def padd(a, b):
+    n = max(len(a), len(b))
+    return [(a[i] if i < len(a) else 0) + (b[i] if i < len(b) else 0) for i in range(n)]
+
+def _rem(a, b):
+    a = [Q(x) for x in a]; b = [Q(x) for x in b]
+    while len(a) >= len(b):
+        c = a[-1] / b[-1]
+        for i in range(len(b)): a[len(a) - len(b) + i] -= c * b[i]
+        a.pop()
+    while a and a[-1] == 0: a.pop()
+    return a
+
+def real_roots(f):
+    """Sturm: (number of distinct real roots, whether f is squarefree)."""
+    f = [Q(x) for x in f]; seq = [f, [i * f[i] for i in range(1, len(f))]]
+    while True:
+        r = _rem(seq[-2], seq[-1])
+        if not r: break
+        seq.append([-x for x in r])
+    def var(sign):
+        s = [p[-1] * (sign ** (len(p) - 1)) for p in seq]
+        return sum(1 for a, b in zip(s, s[1:]) if (a > 0) != (b > 0))
+    return var(-1) - var(1), len(seq[-1]) == 1

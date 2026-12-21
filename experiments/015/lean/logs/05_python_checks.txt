@@ -1,0 +1,48 @@
+$ python3 -I checks/verify_1_hexagons.py
+inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
+evaluation ranks: 5 5
+cross lengths and counts: {7: 12, 13: 12, 17: 12}
+15 irrational internal squares
+15 irrational internal squares
+10000 parameters: progression, positivity and factorisation verified
+n = 5..204: 200 distinct nontrivial square classes of Delta
+no three of the twelve vertices collinear: least determinant 3.357
+cubic control: ranks 5 and 4, all 24 cross-squares rational
+exit status: 0
+wall time: 0 s
+
+$ python3 -I checks/verify_2_sharp.py
+inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
+r 1 p 17 degree 2 ranks 2 2 weights [1] C 18
+r 2 p 17 degree 3 ranks 5 4 weights [4, 5] C 37
+r 3 p 73 degree 4 ranks 9 7 weights [16, 35, 2] C 882
+r 4 p 73 degree 5 ranks 14 11 weights [31, 4, 34, 7] C 1397
+r 5 p 241 degree 6 ranks 20 16 weights [58, 106, 107, 116, 20] C 16403
+r 6 p 241 degree 7 ranks 27 22 weights [22, 86, 100, 70, 13, 104] C 10625
+r 7 p 2521 degree 8 ranks 35 29 weights [725, 1183, 200, 332, 734, 25, 1235] C 1593300
+r 8 p 2521 degree 9 ranks 44 37 weights [523, 27, 777, 883, 593, 1002, 666, 719] C 1036167
+r 9 p 2521 degree 10 ranks 54 46 weights [648, 911, 504, 1189, 395, 346, 1182, 94, 14] C 1525250
+r 10 p 2521 degree 11 ranks 65 56 weights [210, 828, 1079, 260, 314, 283, 468, 743, 461, 273] C 958035
+r 11 p 9241 degree 12 ranks 77 67 weights [398, 1012, 3571, 1077, 2869, 2290, 1854, 4241, 2703, 1149, 2219] C 11865510
+r 12 p 9241 degree 13 ranks 90 79 weights [936, 3636, 982, 3338, 353, 2237, 2843, 2178, 3722, 3401, 4605, 1487] C 18010787
+all 35 rank pairs for ambient dimensions 2 through 8 checked
+k 1 cross-squares 4 rational, defects 1 and 1 , totally real, thinned ranks 2 to 2
+k 2 cross-squares 20 rational, defects 1 and 2 , totally real, thinned ranks 3 to 4
+k 3 cross-squares 72 rational, defects 1 and 3 , totally real, thinned ranks 4 to 7
+k 4 cross-squares 224 rational, defects 1 and 4 , totally real, thinned ranks 5 to 11
+k 5 cross-squares 640 rational, defects 1 and 5 , totally real, thinned ranks 6 to 16
+k 6 cross-squares 1728 rational, defects 1 and 6 , totally real, thinned ranks 7 to 22
+full products with {0,1,2}^(r-k): defects 1 and k for k up to 3 and r up to 4
+exit status: 0
+wall time: 1 s
+
+$ python3 -I checks/verify_3_fields.py
+inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
+realised x^3-3x+1 - degree 3 defects 1 and 2 - 16 x 4 rational cross-squares, residues ['1/4', '51/4']
+realised x^4-4x^2+2 - degree 4 defects 1 and 3 - 130 x 8 rational cross-squares, residues ['1', '1', '1']
+realised x^2-x-1 - degree 2 defects 1 and 1 - 2 x 2 rational cross-squares, residues ['1']
+rectangles: ranks 4 and 4, cross-squares depend only on ac, bd and the sum of squares
+cubic example: no cross-distance is rational (obstruction modulo 16)
+exit status: 0
+wall time: 0 s
+

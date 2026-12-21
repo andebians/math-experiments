@@ -1,0 +1,36 @@
+date (UTC): 2026-12-21 07:57:00
+system: Darwin 27.3.0 arm64
+elan: elan 4.5.0 (36ddaff58 2026-11-30)
+lean-toolchain: leanprover/lean4:v4.34.1
+lean: Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+lake: Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+python3: Python 3.15.2
+git: parent commit 58844851a9fd6f48a6c5c195128904bec2027f8f
+
+inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d (SHA-256 of the list below)
+
+SHA-256 of the input files (git ls-files --cached --others --exclude-standard,
+without logs/, *.md, and hidden files and directories other than .gitignore):
+62317c448d7836c0db2109c88ac5ab5dfa895452e432bf809dcf09fa83ebca9f  .gitignore
+fc15a935b9db3bbadfe87474caa4e87b3ad8420ef73ce0b80f0c7abaf02e980c  DistanceFields.lean
+856393314b23f8d28a4039cb083e573044c5b05367b821263bdcc14e8c2ba3ca  DistanceFields/Audit.lean
+27e3ecef4acc6dc6ff2d2499c6c02adbcd1a4b44e93935d7bd681970bfb08fd5  DistanceFields/Basic.lean
+7829867fdf41daf577dbdd82ae0ddf0852909ec92f808f016b120d86183382e2  DistanceFields/Geometry.lean
+ef97aa031d83eafbcf4b4d5316020f836821338ca417cdef07376677c637cc8f  DistanceFields/Linear.lean
+a53ac343b4d535f8f921434c5f04e445d99b2007d447d0f90a5ac8f80ebe0169  DistanceFields/Main.lean
+0506e7ef78c802740cf9a033a4b592e3340835ce61b840db797688395375e12a  DistanceFields/Normal.lean
+dc010715402527e603c645bb7d6430319101a90092754f5f97f90119faa20340  DistanceFields/Pencil.lean
+a045f3047517e31924cc5ffd8f85d5d9729543dac23d062da08dffb2a876daf2  DistanceFields/Transfer.lean
+0dbf47524dd0fbb73e2af993916bdd3d15ba36aa15215b2436a48e24661a33cf  certxiv.json
+bfa188723cf51050a6c7fd52e821e5846b69aaf083d8f9e03a3d4e0c0f037025  checks/nf.py
+da9ade13404e102fac1252ec9f75ac5ddf4bf8684a4d719b4b4e405c3503c50d  checks/verify_1_hexagons.py
+322e7bbac76859319badb0ad358611db29ead10fc275260d64895d63123f2b05  checks/verify_2_sharp.py
+f70222502421cef984de8f5df1145b3e0719102828cdb722743c71f90dd45d22  checks/verify_3_fields.py
+c71049cb3380b4a97d00ab32c32c7da3800d19e6a73450d5bba2aa3d7706e204  lake-manifest.json
+50c2bd843ef2d31d493abed6711b7029146cda4195466e7a57cfef6b3aeeea7c  lakefile.toml
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
+5598b2d0193d9cb9dba372247ac7e18472a7a3df2c6a2829379b66fe59d63713  paper/note.pdf
+a2038b8844341abc4d8a0fbfb9a10dface71e49884e30f9c491a006c5fde5958  paper/note.tex
+638d2224e3b3805a51b953ccc0f621a6c9214baea33fffecf5c3f32489377bb9  tools/replay.sh
+d356e2368823ce29c9cc64679301e001cc3d8db8dd1924872f71333ca736fc81  verify.sh
+inputs at the end of the run: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d

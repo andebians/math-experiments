@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"run": "checks/verify_1_hexagons.py", "timeout_seconds": 120},
+    {"run": "checks/verify_2_sharp.py", "timeout_seconds": 300},
+    {"run": "checks/verify_3_fields.py", "timeout_seconds": 120}
+  ]
+}
