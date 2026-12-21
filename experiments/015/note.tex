@@ -2,7 +2,7 @@
 \usepackage[margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Sharp degree bounds for fields of squared distances in complete bipartite configurations},pdfauthor={Andreas Bernhard},pdfsubject={Math Experiments 015, working draft 4}}
+\hypersetup{pdftitle={Sharp degree bounds for fields of squared distances in complete bipartite configurations},pdfauthor={Andreas Bernhard},pdfsubject={Math Experiments 015, working draft 5}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
@@ -15,7 +15,7 @@
 \newcommand{\C}{\mathbb C}
 \newcommand{\T}{^{\mathsf T}}
 \title{Sharp degree bounds for fields of squared distances\\in complete bipartite configurations}
-\author{Andreas Bernhard\thanks{Math Experiments 015, working draft 4. Prepared with AI assistance under human direction. Section~10 specifies the scope of formal verification.}}
+\author{Andreas Bernhard\thanks{Math Experiments 015, working draft 5. Prepared with AI assistance under human direction. Section~10 specifies the scope of formal verification.}}
 \date{21 December 2026}
 \begin{document}\maketitle
 \begin{abstract}
@@ -251,35 +251,35 @@ Extend $p,q$ to an affine basis $T\subseteq S$. Affinely independent points have
 \end{proof}
 
 \begin{lemma}\label{dominant}
-Let $F\subset\R$ be a totally real number field of degree $m\ge2$. There is $\theta\in F$ with $F=\Q(\theta)$ which is larger than all its other conjugates.
+Let $F\subset\R$ be a totally real number field of degree $m\ge2$. There is $\theta\in F$ with $F=\Q(\theta)$ such that all conjugates of $\theta$ are positive, $\theta$ is larger than all its other conjugates, and the norm $N_{F/\Q}(\theta)$ is the square of a nonzero rational number.
 \end{lemma}
 \begin{proof}
-Let $\sigma_1,\dots,\sigma_m$ be the embeddings of $F$ into $\R$, with $\sigma_1$ the inclusion. The image of $F$ under $\alpha\mapsto(\sigma_i\alpha)_i$ is a $\Q$-subspace of $\R^m$ that contains a basis of $\R^m$, because the discriminant of a $\Q$-basis of $F$ is not zero. So it is dense. Choose $\theta\in F$ with $|\sigma_1\theta|<1/3$ and $|\sigma_i\theta+i|<1/3$ for $i\ge2$. Its conjugates are distinct, so $\theta$ is primitive, and $\sigma_1\theta$ is the largest.
+Let $\sigma_1,\dots,\sigma_m$ be the embeddings of $F$ into $\R$, with $\sigma_1$ the inclusion, and let $F=\Q(\alpha)$. The numbers $\sigma_i\alpha$ are distinct. Choose a rational number $q>\alpha$ so close to $\alpha$ that $q-\alpha<|q-\sigma_i\alpha|$ for all $i\ge2$, and put $\eta=1/(q-\alpha)>0$. Then $\sigma_i\eta=1/(q-\sigma_i\alpha)$, so $|\sigma_i\eta|<\eta$ for $i\ge2$. Let $\theta=\eta^2$. Its conjugates $\sigma_i\theta=(\sigma_i\eta)^2$ are positive, and $\sigma_i\theta<\theta$ for $i\ge2$. Thus the inclusion is the only embedding of $F$ that fixes $\theta$, and since the degree of $F$ over $\Q(\theta)$ is the number of such embeddings, $F=\Q(\theta)$. Finally $N_{F/\Q}(\theta)=N_{F/\Q}(\eta)^2$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{converse}]
 Let $m=[F:\Q]$ and $k=m-1$, so $0\le k\le\min\{r,\delta\}$.
 
-\emph{The case $k=0$.} Let $A$ be the set of points $\pm e_i$ and $(3e_i+4e_j)/5$, $i<j$, of the unit sphere in $\R^r$. It contains $\pm e_1$, and a direct computation (Section~6) shows $\delta(A)=1$. The grid $\{0,1,2\}^r$ has $\delta=0$, since a polynomial of degree at most two in each variable vanishing on it is zero. By Lemma~\ref{thin} it has a spanning subset $B$ with $\rho(B)=N-\delta$. All points are rational and $K=\Q$.
+\emph{The case $k=0$.} Let $A=\{\pm1\}\times\{0,1,2\}^{r-1}$. By Lemma~\ref{box} with $k=1$ and Lemma~\ref{product}, $A$ spans $\R^r$ affinely and $\delta(A)=1$. The grid $\{0,1,2\}^r$ has $\delta=0$, since a polynomial of degree at most two in each variable vanishing on it is zero. By Lemma~\ref{thin} it has a spanning subset $B$ with $\rho(B)=N-\delta$. All points are rational and $K=\Q$.
 
-\emph{The case $k\ge1$: choice of the poles.} By Lemma~\ref{dominant} let $F=\Q(\theta)$ with conjugates $\theta=\theta_0>\theta_1>\dots>\theta_k$, and let $f$ be the minimal polynomial of $\theta$. We choose rational numbers
+\emph{The case $k\ge1$: choice of the poles.} By Lemma~\ref{dominant} let $F=\Q(\theta)$ with conjugates $\theta=\theta_0>\theta_1>\dots>\theta_k>0$ and $N_{F/\Q}(\theta)=\nu^2$ with a rational number $\nu\ne0$, and let $f$ be the minimal polynomial of $\theta$. Put $s_k=0$, and for $1\le i<k$ choose a rational number $t_i>0$ with $\theta_{i+1}<t_i^2<\theta_i$ and put $s_i=t_i^2$. Then
 \[
- \theta_1>s_1>\theta_2>s_2>\dots>\theta_k>s_k ,
+ \theta_1>s_1>\theta_2>s_2>\dots>\theta_k>s_k=0 .
 \]
-that is $s_i\in(\theta_{i+1},\theta_i)$ for $i<k$ and $s_k<\theta_k$. Exactly $i+1$ roots of $f$ exceed $s_i$, so the sign of $f(s_i)$ is $(-1)^{i+1}$. Since $\prod_j(T-s_j)$ is monic of degree $k$ with simple roots, there is a partial fraction expansion
+Exactly $i+1$ roots of $f$ exceed $s_i$, so the sign of $f(s_i)$ is $(-1)^{i+1}$. Since $\prod_j(T-s_j)$ is monic of degree $k$ with simple roots, there is a partial fraction expansion
 \begin{equation}\label{pf}
  \frac{f(T)}{\prod_j(T-s_j)}=T-C+\sum_{i=1}^k\frac{\varrho_i}{T-s_i},\qquad
  \varrho_i=\frac{f(s_i)}{\prod_{j\ne i}(s_i-s_j)},
 \end{equation}
 with rational $C$ and $\varrho_i$. Among the factors $s_i-s_j$, $j\ne i$, exactly those with $j<i$ are negative, so the denominator has sign $(-1)^{i-1}$ and $\varrho_i>0$.
 
-We arrange in addition that $\varrho_1$ is the square of a positive rational number $\kappa$. If $k=1$, write $f=T^2+bT+c_0$ and take $s_1=(\sigma^2-c_0)/(b+2\sigma)$ for a rational $\sigma$. Then $f(s_1)=(s_1-\sigma)^2$. As $\sigma\to-\infty$ we have $s_1\to-\infty$, so $s_1<\theta_1$ for suitable $\sigma$, and $\varrho_1=f(s_1)$ is a nonzero square. If $k\ge2$, first choose $s_1$ and $s_3,\dots,s_k$. Then $\varrho_1=c_1/(s_1-s_2)$ with the positive rational number $c_1=f(s_1)/\prod_{j\ge3}(s_1-s_j)$. The real numbers $\kappa>0$ for which $s_1-c_1/\kappa^2$ lies in the open interval prescribed for $s_2$ form a nonempty open interval. Choose a rational $\kappa$ in it and $s_2=s_1-c_1/\kappa^2$.
+The residue $\varrho_k$ is the square of a positive rational number $\kappa$. Indeed $f(0)=(-1)^{k+1}\theta_0\cdots\theta_k=(-1)^{k+1}\nu^2$ and $\prod_{j<k}(0-s_j)=(-1)^{k-1}\prod_{j<k}t_j^2$, so $\varrho_k=\kappa^2$ with $\kappa=|\nu|/\prod_{j<k}t_j$.
 
 \emph{The configuration in $\R^k$.} Put $\lambda_i=\theta-s_i$. Since $s_i<\theta_1<\theta$, all $\lambda_i$ are positive. Evaluating \eqref{pf} at $T=\theta$ gives
 \begin{equation}\label{secular}
  \theta+\sum_i\frac{\varrho_i}{\lambda_i}=C .
 \end{equation}
-Let $E$ be the set of Lemma~\ref{quadric}. It contains $\xi^0=(\kappa,0,\dots,0)$ and $-\xi^0$. For $\xi\in E$ and $\varepsilon\in\{\pm1\}^k$ define points of $\R^k$ by
+Let $E$ be the set of Lemma~\ref{quadric}. It contains $\xi^0=(0,\dots,0,\kappa)$ and $-\xi^0$. For $\xi\in E$ and $\varepsilon\in\{\pm1\}^k$ define points of $\R^k$ by
 \[
  a(\xi)_i=\sqrt{\lambda_i/\varrho_i}\;\xi_i,\qquad b(\varepsilon)_i=\varepsilon_i\sqrt{\varrho_i/\lambda_i}.
 \]
@@ -289,11 +289,11 @@ Then, using $\sum_i\xi_i^2/\varrho_i=1$ and \eqref{secular},
  =\sum_i\frac{(\theta-s_i)\xi_i^2}{\varrho_i}-2\sum_i\varepsilon_i\xi_i+\sum_i\frac{\varrho_i}{\lambda_i}
  =C-\sum_i\frac{s_i\xi_i^2}{\varrho_i}-2\sum_i\varepsilon_i\xi_i\in\Q .
 \]
-The internal squared distances are $\sum_i\lambda_i(\xi_i-\xi_i')^2/\varrho_i$ and $\sum_i\varrho_i(\varepsilon_i-\varepsilon_i')^2/\lambda_i$, which lie in $\Q(\theta)$. The points $a(\xi^0)$ and $a(-\xi^0)$ have squared distance $4\lambda_1\kappa^2/\varrho_1=4(\theta-s_1)$, which generates $\Q(\theta)$.
+The internal squared distances are $\sum_i\lambda_i(\xi_i-\xi_i')^2/\varrho_i$ and $\sum_i\varrho_i(\varepsilon_i-\varepsilon_i')^2/\lambda_i$, which lie in $\Q(\theta)$. The points $a(\xi^0)$ and $a(-\xi^0)$ have squared distance $4\lambda_k\kappa^2/\varrho_k=4(\theta-s_k)=4\theta$, which generates $\Q(\theta)$.
 
 By Lemma~\ref{quadric} choose a finite $E_0\subseteq E$ containing $\pm\xi^0$ with the same evaluation rank as $E$; it has $\delta(E_0)=1$ and spans, since no polynomial of degree one vanishes on it. Let $A_0=a(E_0)$ and $B_0=\{b(\varepsilon)\}$. Both are images under invertible diagonal maps, so $\delta(A_0)=1$, and $\delta(B_0)=k$ by Lemma~\ref{box}.
 
-\emph{Ambient dimension and second defect.} Let $Z=\{0,1,2\}^{r-k}$, $A=A_0\times Z$ and $B_1=B_0\times Z$. Squared cross-distances change by the rational numbers $\|z-z'\|^2$, and internal ones stay in $\Q(\theta)$. By Lemma~\ref{product}, $\delta(A)=1$ and $\delta(B_1)=k$ in $\R^r$, so $\rho(B_1)=N-k\ge N-\delta\ge r+1$. By Lemma~\ref{thin} there is a spanning $B\subseteq B_1$ with $\rho(B)=N-\delta$. Then $K\subseteq\Q(\theta)$, and $K$ contains $4(\theta-s_1)$ from two points of $A$. So $K=\Q(\theta)=F$.
+\emph{Ambient dimension and second defect.} Let $Z=\{0,1,2\}^{r-k}$, $A=A_0\times Z$ and $B_1=B_0\times Z$. Squared cross-distances change by the rational numbers $\|z-z'\|^2$, and internal ones stay in $\Q(\theta)$. By Lemma~\ref{product}, $\delta(A)=1$ and $\delta(B_1)=k$ in $\R^r$, so $\rho(B_1)=N-k\ge N-\delta\ge r+1$. By Lemma~\ref{thin} there is a spanning $B\subseteq B_1$ with $\rho(B)=N-\delta$. Then $K\subseteq\Q(\theta)$, and $K$ contains $4\theta$ from two points of $A$. So $K=\Q(\theta)=F$.
 \end{proof}
 
 \section{An explicit family}
@@ -383,7 +383,7 @@ and a check of all residues shows that it is not a square modulo $16$ unless $p$
 Section~8 gives integer cross-distances at ranks $(5,5)$. Sections~5, 6 and~9 require only rational squares. Whether a cubic field occurs at ranks $(5,4)$ for rational cross-distances themselves remains open here; by the remark it needs a family other than Example~\ref{cubic}. None of this settles the seven-anchor finiteness question of 008.
 
 \section{Two defects of one, and formal verification}
-Theorem~\ref{main} is verified in Lean in full; the paragraph on coverage below gives the exact statement. The following argument is the first, separate formalisation for two defects of one. Write
+Theorems~\ref{main} and~\ref{converse} are verified in Lean in full; the paragraph on coverage below gives the exact statements. The following argument is the first, separate formalisation for two defects of one. Write
 \[
  F(x)=c+x\T Gx-2x\T d,\qquad J(y)=c+y\T Hy+2y\T e.
 \]
@@ -414,7 +414,14 @@ Proposition~\ref{second}&\texttt{specialization}, \texttt{transfer}, inside \tex
 Defects $(1,1)$, degree at most two&also \texttt{two\_sided}, from certificates\\
 Theorem~\ref{dixon} for $r=2$, with defects at least two&\texttt{Paper.theorem\_3\_plane}\\
 Theorem~\ref{dixon}, $r>2$ and prescribed defects&not formalised\\
-Theorem~\ref{converse}, Section~6&not formalised\\
+Theorem~\ref{converse}&\texttt{Paper.theorem\_2}\\
+The number $N=\binom{r+2}{2}$&\texttt{Paper.dim\_quadFun}\\
+Lemmas~\ref{quadric} and~\ref{product}&\texttt{ell\_dense}, \texttt{ell\_real}\\
+Lemmas~\ref{box} and~\ref{product}&\texttt{box\_real}, the inclusion needed\\
+Lemma~\ref{thin}&\texttt{exists\_defect\_eq}, \texttt{exists\_finite\_vanishing\_eq}\\
+Lemma~\ref{dominant}, choice of the poles, \eqref{pf}&\texttt{exists\_poles}\\
+The two sets, cross-distances, the field&\texttt{sideA}, \texttt{sideB}, \texttt{cross\_rational}, \texttt{converse}\\
+Section~6, explicit family&not formalised\\
 Theorem~\ref{hex}, values $7,13,17$ and multiplicities&\texttt{Paper.hexagons\_cross}, \texttt{Paper.hexagons\_count}\\
 Theorem~\ref{hex}, internal irrationality&\texttt{Paper.hexagons\_internal}\\
 Theorem~\ref{hex}, the field $\Q(\sqrt{9361})$ of the small example&\texttt{Paper.hexagons\_field}\\
@@ -422,10 +429,12 @@ Theorem~\ref{hex}, ranks, collinearity, infinite family&not formalised\\
 Example~\ref{cubic}&not formalised
 \end{tabular}
 \end{center}
-The formal proof follows Sections 2 to 4 with three changes. First, rationality and linear dependence over $\Q$ are handled throughout by $\Q$-linear maps $L\colon\R\to\Q$ applied entrywise: if $L(1)=0$, the pair $(L(G),L(d))$ is a form vanishing on $X$, which gives Corollary~\ref{pencil} without choosing an interpolation basis. Second, Lemma~\ref{nonzero} is proved without derivatives. If all $\Phi_y$ vanished, then for $z=i$ every bordered matrix $M_y(i)$ would be singular; the argument in the proof of Lemma~\ref{realroots} applied to a kernel vector gives a real vector $p_y\ne0$ in the kernel of both $M_y(t)$ and $M_1$, and comparing these for $y$ and $0$ yields $G_1Hy=0$ for all $y\in Y$ as before. Third, total realness is obtained directly for an embedding $\sigma$ of $\Q(t)$: a $\Q$-linear map $L\colon\R\to\C$ extending $\sigma$ satisfies \eqref{rule} with $u=\sigma(t)$ on the entries of $H$ and $e$, so the bordered matrices at $\sigma(t)$ are singular and Lemma~\ref{realroots} applies. The Lean statements conclude $K\subseteq\Q(t)$ and the properties of $K$ stated in Theorem~\ref{main}; the equality $K=\Q(t)$ of Proposition~\ref{real} is not stated in Lean. All proofs depend only on the three standard axioms of Lean and Mathlib. \texttt{theorem\_3\_plane} states that there are two four-point sets in the plane, each affinely spanning, with rational squared cross-distances, each with defect at least two, whose distance field contains a transcendental number; it is the planar construction of Section~7 with the transcendental number $1+(1+\lambda^2)^{-1}$ for a Liouville number $\lambda$. Theorem~\ref{converse}, Theorem~\ref{dixon} for $r>2$ or prescribed defects, the explicit family, the infinite family of Theorem~\ref{hex} and Example~\ref{cubic} are not formalised.
+The formal proof follows Sections 2 to 4 with three changes. First, rationality and linear dependence over $\Q$ are handled throughout by $\Q$-linear maps $L\colon\R\to\Q$ applied entrywise: if $L(1)=0$, the pair $(L(G),L(d))$ is a form vanishing on $X$, which gives Corollary~\ref{pencil} without choosing an interpolation basis. Second, Lemma~\ref{nonzero} is proved without derivatives. If all $\Phi_y$ vanished, then for $z=i$ every bordered matrix $M_y(i)$ would be singular; the argument in the proof of Lemma~\ref{realroots} applied to a kernel vector gives a real vector $p_y\ne0$ in the kernel of both $M_y(t)$ and $M_1$, and comparing these for $y$ and $0$ yields $G_1Hy=0$ for all $y\in Y$ as before. Third, total realness is obtained directly for an embedding $\sigma$ of $\Q(t)$: a $\Q$-linear map $L\colon\R\to\C$ extending $\sigma$ satisfies \eqref{rule} with $u=\sigma(t)$ on the entries of $H$ and $e$, so the bordered matrices at $\sigma(t)$ are singular and Lemma~\ref{realroots} applies. The Lean statements conclude $K\subseteq\Q(t)$ and the properties of $K$ stated in Theorem~\ref{main}; the equality $K=\Q(t)$ of Proposition~\ref{real} is not stated in Lean. All proofs depend only on the three standard axioms of Lean and Mathlib. \texttt{theorem\_3\_plane} states that there are two four-point sets in the plane, each affinely spanning, with rational squared cross-distances, each with defect at least two, whose distance field contains a transcendental number; it is the planar construction of Section~7 with the transcendental number $1+(1+\lambda^2)^{-1}$ for a Liouville number $\lambda$. 
+
+\texttt{Paper.theorem\_2} reads: let $r\ge2$, $\delta+r+1\le(r+1)(r+2)/2$, and let $F$ be an intermediate field of $\R/\Q$, finite over $\Q$, of degree at most $1+\min\{r,\delta\}$, such that every ring homomorphism from $F$ to $\C$ has real values. Then there are finite sets $A,B\subseteq\R^r$ with affine span everything, with $\sum_i(a_i-b_i)^2$ rational for all $a\in A$, $b\in B$, with \texttt{defect}~$A=1$ and \texttt{defect}~$B=\delta$, such that the subfield of $\R$ generated by all $\sum_i(p_i-q_i)^2$ with $p,q\in A\cup B$ equals $F$. The hypothesis on $F$ is literally the conclusion of \texttt{theorem\_1}. The formal proof follows Section~5 with these changes. The product with the grid $\{0,1,2\}^{r-k}$ is built into the two lemmas on the ellipsoid and on the sign box, which are proved for the coefficients of $c+b\T x+x\T Mx$ by evaluating second differences at explicit points; there is no separate product lemma. For the sign box only the inequality $\delta\le k$ is proved, which suffices because thinning starts from an affine basis, where the defect is at least $N-r-1$. The finite subset $E_0$ is a finite subset of minimal defect. The positivity of the residues is proved without ordering the conjugates: each pole $s_i$ is paired with its conjugate $\theta_i$, and each quotient $(s_i-\theta_j)/(s_i-s_j)$, $j\ne i$, is positive. The poles are indexed by the embeddings of $F$ other than the inclusion. Theorem~\ref{dixon} for $r>2$ or prescribed defects, the explicit family of Section~6, the infinite family of Theorem~\ref{hex} and Example~\ref{cubic} are not formalised.
 
 \paragraph{Reproduction.}
-Run \texttt{sh verify.sh} in the Lean repository; it builds the package, prints the axioms, replays the package with \texttt{leanchecker} and runs the Python checks in \texttt{checks/}. The Python checks use exact arithmetic except for one labelled numerical control. They cover the planar examples, 10,000 progression parameters, the explicit family through degree thirteen with its geometry through degree seven, product and thinning ranks, three prescribed fields for Theorem~\ref{converse}, the rectangles of Section~7 and the residues of the remark in Section~9. These are regression checks and prove nothing beyond the cases run.
+Run \texttt{sh verify.sh} in the Lean repository; it builds the package, prints the axioms, replays the package with \texttt{leanchecker} and runs the Python checks in \texttt{checks/}. The Python checks use exact arithmetic except for one labelled numerical control. They cover the planar examples, 10,000 progression parameters, the explicit family through degree thirteen with its geometry through degree seven, product and thinning ranks, five prescribed fields for Theorem~\ref{converse}, the rectangles of Section~7 and the residues of the remark in Section~9. These are regression checks and prove nothing beyond the cases run.
 
 \begin{thebibliography}{9}
 \bibitem{BR} E. D. Bolker and B. Roth, When is a bipartite graph a rigid framework? \emph{Pacific J. Math.} 90 (1980), 27--44.

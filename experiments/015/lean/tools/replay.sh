@@ -6,7 +6,7 @@
 #                        the other dependencies are not rebuilt)
 #   03_axioms.txt        lean DistanceFields/Audit.lean: #print axioms and #check of the main
 #                        statements
-#   04_leanchecker.txt   leanchecker on the ten modules of the package
+#   04_leanchecker.txt   leanchecker on the sixteen modules of the package
 #   05_python_checks.txt the three checks listed in certxiv.json
 # Every transcript starts with its command; the next line records the digest of the input files
 # (the SHA-256 of the list of their checksums in 01_environment.txt).
@@ -88,7 +88,9 @@ step 02_lake_build.txt lake build
 step 03_axioms.txt lake env lean DistanceFields/Audit.lean
 step 04_leanchecker.txt lake env leanchecker DistanceFields DistanceFields.Basic \
   DistanceFields.Linear DistanceFields.Pencil DistanceFields.Transfer DistanceFields.Normal \
-  DistanceFields.Geometry DistanceFields.Main DistanceFields.Examples DistanceFields.Audit
+  DistanceFields.Geometry DistanceFields.Main DistanceFields.Examples DistanceFields.Quadric \
+  DistanceFields.Defect DistanceFields.Dense DistanceFields.Sides DistanceFields.Poles \
+  DistanceFields.Converse DistanceFields.Audit
 
 {
   for c in checks/verify_1_hexagons.py checks/verify_2_sharp.py checks/verify_3_fields.py; do

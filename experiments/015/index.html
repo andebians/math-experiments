@@ -9,7 +9,7 @@
 <body>
 <p><a href="../../index.html">Math Experiments</a> / Experiment 015</p>
 <h1>Sharp degree bounds for fields of squared distances in complete bipartite configurations</h1>
-<p><strong>Andreas Bernhard · AI-assisted working draft 4 · 21 December 2026. No independent human peer review. No priority claim is made. The finite checks do not prove the theorems.</strong></p>
+<p><strong>Andreas Bernhard · AI-assisted working draft 5 · 21 December 2026. No independent human peer review. No priority claim is made. The finite checks do not prove the theorems.</strong></p>
 <p><a href="note.pdf">PDF</a> · <a href="note.tex">LaTeX source</a> · <a href="https://github.com/andebians/math-experiments/tree/main/experiments/015/lean">Lean sources and replay</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/015/README.md">Reproduction instructions</a></p>
 <h2>Date</h2>
 <p>21 December 2026</p>
@@ -20,22 +20,23 @@
 <h2>Verification status</h2>
 <ul>
 <li>Classification: new results according to a targeted, not exhaustive literature search; partly formally verified; not independently reviewed by a human.</li>
-<li>Theorem 1 (the field is ℚ for defect zero; degree bound and total realness for defect one) is formally verified in Lean 4 with Mathlib, in full, for point sets: <code>DistanceFields.Paper.theorem_1_part_1</code>, <code>theorem_1</code>, <code>theorem_1_euclidean</code> in <a href="https://github.com/andebians/math-experiments/blob/main/experiments/015/lean/DistanceFields.lean">DistanceFields.lean</a>. Standard axioms only; the package was replayed with leanchecker, Mathlib itself was not (<a href="https://github.com/andebians/math-experiments/tree/main/experiments/015/lean/logs">transcripts</a>).</li>
+<li>Theorems 1 and 2 are formally verified in Lean 4 with Mathlib, in full, for point sets. Theorem 1 (the field is ℚ for defect zero; degree bound and total realness for defect one): <code>DistanceFields.Paper.theorem_1_part_1</code>, <code>theorem_1</code>, <code>theorem_1_euclidean</code>. Theorem 2 (every totally real number field within the bound occurs, with finite sets and prescribed second defect): <code>DistanceFields.Paper.theorem_2</code>. Both in <a href="https://github.com/andebians/math-experiments/blob/main/experiments/015/lean/DistanceFields.lean">DistanceFields.lean</a>. Standard axioms only; the package was replayed with leanchecker, Mathlib itself was not (<a href="https://github.com/andebians/math-experiments/tree/main/experiments/015/lean/logs">transcripts</a>).</li>
 <li>Also in Lean: Theorem 3 in the plane (two four-point sets with rational squared cross-distances, both defects at least two, and a transcendental number in the field), the real-root lemma for symmetric pencils and, for the hexagon example, the cross-values 7², 13², 17², their multiplicities, the irrationality of the internal squared distances and the field ℚ(√9361) of degree two.</li>
-<li>Written proofs only: the converse (Theorem 2), Theorem 3 for dimension above two or prescribed defects, the explicit family, the infinite family of the hexagon example, and the cubic example. Exact finite checks cover small cases and prove nothing beyond them.</li>
+<li>Written proofs only: Theorem 3 for dimension above two or prescribed defects, the explicit family, the infinite family of the hexagon example, and the cubic example. Exact finite checks cover small cases and prove nothing beyond them.</li>
 <li>The full-rank case is attributed to Schönemann and Gold, of whom only the publishers' abstracts were read. Bolker and Roth and Whiteley were read in full; their criteria concern one quadric through all joints and infinitesimal motions, not the field of distances.</li>
-<li><a href="https://github.com/andebians/math-experiments/blob/main/experiments/015/reviews/Review-015-Claude.md">AI review of draft 1</a> (in German): no mathematical error found, major revisions requested and carried out in drafts 2 and 3. The sections added in draft 2 have had no independent review.</li>
+<li><a href="https://github.com/andebians/math-experiments/blob/main/experiments/015/reviews/Review-015-Claude.md">AI review of draft 1</a> (in German): no mathematical error found, major revisions requested and carried out in drafts 2 and 3. Of the sections added in draft 2, Sections 3 and 5 are now covered by the Lean proofs; Section 7 beyond the plane has had no independent review.</li>
 </ul>
 <h2>PDF</h2>
-<p><a href="note.pdf">note.pdf</a> (13 pages)</p>
+<p><a href="note.pdf">note.pdf</a> (14 pages)</p>
 <h2>LaTeX source</h2>
 <p><a href="note.tex">note.tex</a></p>
 <h2>Code and proof files</h2>
-<p><a href="https://github.com/andebians/math-experiments/tree/main/experiments/015/lean">Lean package DistanceFields</a>, with <a href="https://github.com/andebians/math-experiments/blob/main/experiments/015/lean/README.md">overview</a>, <a href="https://github.com/andebians/math-experiments/blob/main/experiments/015/lean/verify.sh">verify.sh</a>, <a href="https://github.com/andebians/math-experiments/tree/main/experiments/015/lean/checks">Python checks</a> and <a href="https://github.com/andebians/math-experiments/tree/main/experiments/015/lean/logs">transcripts</a>. It is a copy of the standalone repository <a href="https://github.com/andebians/experiment-015-lean">andebians/experiment-015-lean</a> at commit <a href="https://github.com/andebians/experiment-015-lean/tree/b8fc19bae5c6b1621803cc2c3742b50daaf65282">b8fc19b</a>, which is laid out for certXiv. Nothing has been submitted to certXiv.</p>
+<p><a href="https://github.com/andebians/math-experiments/tree/main/experiments/015/lean">Lean package DistanceFields</a>, with <a href="https://github.com/andebians/math-experiments/blob/main/experiments/015/lean/README.md">overview</a>, <a href="https://github.com/andebians/math-experiments/blob/main/experiments/015/lean/verify.sh">verify.sh</a>, <a href="https://github.com/andebians/math-experiments/tree/main/experiments/015/lean/checks">Python checks</a> and <a href="https://github.com/andebians/math-experiments/tree/main/experiments/015/lean/logs">transcripts</a>. It is a copy of the standalone repository <a href="https://github.com/andebians/experiment-015-lean">andebians/experiment-015-lean</a> at commit <a href="https://github.com/andebians/experiment-015-lean/tree/a8b5c599dac89165a66fb1fdc01eb521370f1c71">a8b5c59</a>, which is laid out for certXiv. Nothing has been submitted to certXiv.</p>
 <h2>Related discussions</h2>
 <p><a href="../008/index.html">Experiment 008</a>, rational distances between two planar point sets.</p>
 <h2>Revision history</h2>
 <ul>
+<li>Draft 5, 21 December 2026: Theorem 2 (the converse) formalised in full; in the paper the choice of the dominant generator and of the poles follows the formal proof.</li>
 <li>Draft 4, 21 December 2026: Theorem 3 in the plane and the field of the hexagon example formalised; context paragraph rewritten from the sources.</li>
 <li>Draft 3, 21 December 2026: Theorem 1 formalised in full for point sets; author line.</li>
 <li>Draft 2, 21 December 2026: total realness, the converse, unboundedness, attribution of the full-rank case, answer to the review of draft 1.</li>

@@ -13,6 +13,8 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #print axioms DistanceFields.Paper.theorem_1
 #print axioms DistanceFields.Paper.theorem_1_part_1
 #print axioms DistanceFields.Paper.theorem_1_euclidean
+#print axioms DistanceFields.Paper.theorem_2
+#print axioms DistanceFields.Paper.dim_quadFun
 #print axioms DistanceFields.Paper.lemma_3_2
 #print axioms DistanceFields.Paper.hexagons_cross
 #print axioms DistanceFields.Paper.hexagons_count
@@ -33,9 +35,19 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #print axioms DistanceFields.defect_zero
 #print axioms DistanceFields.main_euclidean
 #print axioms DistanceFields.two_sided
+#print axioms DistanceFields.ell_real
+#print axioms DistanceFields.box_real
+#print axioms DistanceFields.ell_dense
+#print axioms DistanceFields.exists_defect_eq
+#print axioms DistanceFields.finrank_quadFun
+#print axioms DistanceFields.sideA
+#print axioms DistanceFields.sideB
+#print axioms DistanceFields.exists_poles
+#print axioms DistanceFields.converse
 
 #check @DistanceFields.Paper.theorem_1
 #check @DistanceFields.Paper.theorem_1_part_1
 #check @DistanceFields.Paper.theorem_1_euclidean
+#check @DistanceFields.Paper.theorem_2
 #check @DistanceFields.Paper.theorem_3_plane
 #check @DistanceFields.Paper.hexagons_field

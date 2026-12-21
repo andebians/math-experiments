@@ -24,13 +24,15 @@ def realise(F, poles, name):
             if j != i: den *= poles[i] - poles[j]
         rho.append(ev(poles[i]) / den)
     assert all(x > 0 for x in rho)
-    q = Q(isqrt(rho[0].numerator), isqrt(rho[0].denominator)); assert q * q == rho[0]
+    sq = lambda x: Q(isqrt(x.numerator), isqrt(x.denominator))
+    j0 = next(i for i in range(k) if sq(rho[i]) ** 2 == rho[i])   # a residue that is a square
+    q = sq(rho[j0]); assert q * q == rho[j0]
     C = -Q(F[k]) - sum(poles)
     lam = [K.add(t, K.c(-p)) for p in poles]; lami = [K.inv(l) for l in lam]
     s = K.add(t, K.c(-C))
     for r_, li in zip(rho, lami): s = K.add(s, K.sc(r_, li))
     assert s == K.c(0)
-    xi0 = [q] + [Q(0)] * (k - 1); E = [xi0, [-x for x in xi0]]
+    xi0 = [q if i == j0 else Q(0) for i in range(k)]; E = [xi0, [-x for x in xi0]]
     for d in product(range(-3, 4), repeat=k):
         if not any(d): continue
         bvv = sum(Q(d[i]) ** 2 / rho[i] for i in range(k)); b0v = sum(xi0[i] * d[i] / rho[i] for i in range(k))
@@ -50,7 +52,7 @@ def realise(F, poles, name):
                 e = K.add(e, K.sc(rho[i], lami[i]))
             assert K.israt(e) and e[0] > 0
             assert e[0] == C - sum(poles[i] * pt[i] ** 2 / rho[i] for i in range(k)) - 2 * sum(a * b for a, b in zip(pt, sg))
-    g = K.sc(4, lam[0]); pw = [K.c(1)]          # squared distance of the points from xi0 and -xi0
+    g = K.sc(4, lam[j0]); pw = [K.c(1)]          # squared distance of the points from xi0 and -xi0
     for _ in range(k): pw.append(K.mul(pw[-1], g))
     assert rank([list(x) for x in pw]) == k + 1
     print('realised', name, '- degree', k + 1, 'defects 1 and', k, '-', len(E), 'x', len(S), 'rational cross-squares, residues', [str(x) for x in rho])
@@ -58,6 +60,9 @@ def realise(F, poles, name):
 realise([1, -3, 0, 1], [Q(0), Q(-4)], 'x^3-3x+1')
 realise([2, 0, -4, 0, 1], [Q(0), Q(-1), Q(-2)], 'x^4-4x^2+2')
 realise([-1, -1, 1], [Q(-1)], 'x^2-x-1')
+# The pole choice of Section 5: theta = eta^2, smallest pole 0, the other poles rational squares.
+realise([1, -3, 1], [Q(0)], 'x^2-3x+1 (theta = eta^2, eta^2 = eta+1)')
+realise([-1, 9, -6, 1], [Q(1), Q(0)], 'x^3-6x^2+9x-1 (theta = eta^2, eta^3 = 3 eta+1)')
 # The cubic of Section 9 has three real roots.
 assert real_roots([1, -2, -3, 1]) == (3, True)
 

@@ -2,7 +2,7 @@
 
 [PDF](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Lean sources and replay](lean/README.md) · [Review of draft 1](reviews/Review-015-Claude.md)
 
-Andreas Bernhard · AI-assisted working draft 4 · 21 December 2026. No independent human peer review. No priority claim is made. The finite checks do not prove the theorems.
+Andreas Bernhard · AI-assisted working draft 5 · 21 December 2026. No independent human peer review. No priority claim is made. The finite checks do not prove the theorems.
 
 ## Question and reference
 
@@ -24,14 +24,14 @@ The full-rank case (δ = 0) is in essence the linear solution of metric unfoldin
 
 ## Verification status
 
-- **Theorem 1 is formally verified in Lean 4 with Mathlib, in full, for point sets**: `DistanceFields.Paper.theorem_1_part_1`, `theorem_1` and `theorem_1_euclidean` in [lean/DistanceFields.lean](lean/DistanceFields.lean). The statements depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The package was rebuilt and its ten modules replayed with `leanchecker` ([transcripts](lean/logs/README.md)); Mathlib itself was not replayed.
+- **Theorems 1 and 2 are formally verified in Lean 4 with Mathlib, in full, for point sets**: `DistanceFields.Paper.theorem_1_part_1`, `theorem_1`, `theorem_1_euclidean` and `theorem_2` in [lean/DistanceFields.lean](lean/DistanceFields.lean). The hypothesis on the field in `theorem_2` is the conclusion of `theorem_1`. The statements depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The package was rebuilt and its sixteen modules replayed with `leanchecker` ([transcripts](lean/logs/README.md)); Mathlib itself was not replayed.
 - Also in Lean: Theorem 3 in the plane (`theorem_3_plane`: two four-point sets with rational squared cross-distances, both defects at least two, and a transcendental number in the field); the real-root lemma for symmetric pencils (Lemma 3.2); and for the hexagon example the cross-values, their multiplicities, the irrationality of the internal squared distances and the field ℚ(√9361) of degree two (`hexagons_field`).
-- **Written proofs only:** Theorem 2, Theorem 3 for dimension above two or prescribed defects, the explicit family of Section 6, the ranks and the infinite family of Theorem 4, and the cubic example. Exact finite checks in [lean/checks](lean/checks) cover small cases of these; they prove nothing beyond the cases run.
-- [Review of draft 1](reviews/Review-015-Claude.md) (AI, in German): no mathematical error found; major revisions of exposition, attribution and coverage requested, which drafts 2 and 3 carry out. Sections 3, 5 and 7, added in draft 2, have had no independent review. No human review.
+- **Written proofs only:** Theorem 3 for dimension above two or prescribed defects, the explicit family of Section 6, the ranks and the infinite family of Theorem 4, and the cubic example. Exact finite checks in [lean/checks](lean/checks) cover small cases of these; they prove nothing beyond the cases run.
+- [Review of draft 1](reviews/Review-015-Claude.md) (AI, in German): no mathematical error found; major revisions of exposition, attribution and coverage requested, which drafts 2 and 3 carry out. Sections 3 and 5, added in draft 2, are now covered by the Lean proofs; Section 7 beyond the plane has had no independent review. No human review.
 
 ## Limitations
 
-The Lean theorems give the containment of the distance field in ℚ(t) and the conclusions of Theorem 1; the equality with ℚ(t) of Proposition 3.4 is on paper. The converse and the unboundedness result rest on written proofs. The literature comparison is incomplete as stated above: Schönemann and Gold are known from their abstracts only.
+The Lean theorems give the containment of the distance field in ℚ(t) and the conclusions of Theorem 1; the equality with ℚ(t) of Proposition 3.4 is on paper. The formal proof of Theorem 2 chooses the generator and the poles as Section 5 of the paper does and differs from it in the points listed in Section 10. The unboundedness result beyond the plane rests on a written proof. The literature comparison is incomplete as stated above: Schönemann and Gold are known from their abstracts only.
 
 ## Reproduction
 
@@ -43,10 +43,11 @@ sh verify.sh
 tectonic ../note.tex
 ```
 
-`verify.sh` runs the three Python checks, fetches the Mathlib build cache, builds the package, checks the axioms of the main statements and replays the package with `leanchecker`. The directory [lean](lean/) is a copy of the standalone repository [andebians/experiment-015-lean](https://github.com/andebians/experiment-015-lean) at commit `b8fc19bae5c6b1621803cc2c3742b50daaf65282`, which is laid out for certXiv. Nothing has been submitted to certXiv.
+`verify.sh` runs the three Python checks, fetches the Mathlib build cache, builds the package, checks the axioms of the main statements and replays the package with `leanchecker`. The directory [lean](lean/) is a copy of the standalone repository [andebians/experiment-015-lean](https://github.com/andebians/experiment-015-lean) at commit `a8b5c599dac89165a66fb1fdc01eb521370f1c71`, which is laid out for certXiv. Nothing has been submitted to certXiv.
 
 ## Revision history
 
+- Draft 5, 21 December 2026: Theorem 2 (the converse) formalised in full (`theorem_2`); in the paper the choice of the dominant generator and of the poles follows the formal proof.
 - Draft 4, 21 December 2026: Theorem 3 in the plane and the field of the hexagon example formalised; context paragraph rewritten from the texts of Bolker and Roth and of Whiteley.
 - Draft 3, 21 December 2026: Theorem 1 formalised in full for point sets; Lean package split into modules; author line.
 - Draft 2, 21 December 2026: total realness, the converse (Theorem 2), unboundedness (Theorem 3), attribution of the full-rank case, coverage table, answer to the review of draft 1.
