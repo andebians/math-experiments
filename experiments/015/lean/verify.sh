@@ -21,7 +21,7 @@ out="$(lake env lean DistanceFields/Audit.lean)"
 printf '%s\n' "$out"
 n="$(printf '%s\n' "$out" | grep -c 'depends on axioms' || true)"
 bad="$(printf '%s\n' "$out" | grep 'depends on axioms' | grep -vc 'depends on axioms: \[propext, Classical.choice, Quot.sound\]$' || true)"
-if [ "$n" -lt 32 ] || [ "$bad" -ne 0 ]; then
+if [ "$n" -lt 33 ] || [ "$bad" -ne 0 ]; then
   echo "axiom check failed: $n statements, $bad with other axioms"
   exit 1
 fi

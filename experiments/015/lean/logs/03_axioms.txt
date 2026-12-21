@@ -1,5 +1,5 @@
 $ lake env lean DistanceFields/Audit.lean
-inputs: 8fb7b34bb39d1a55743e8149247c481379730912160c4348db625bdc97be2d8c
+inputs: 14637206a9ac4611c1251af7d166a06876f3add8826240b1f7fff5b6eaceab8e
 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -7,6 +7,7 @@ inputs: 8fb7b34bb39d1a55743e8149247c481379730912160c4348db625bdc97be2d8c
 'DistanceFields.Paper.dim_quadFun' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.lemma_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.hexagons_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.hexagons_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.hexagons_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.hexagons_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_3_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -80,4 +81,4 @@ DistanceFields.Paper.theorem_3_plane : ∃ A B,
               2 ≤ DistanceFields.defect B ∧ ∃ x ∈ DistanceFields.distField A B, Transcendental ℚ x
 DistanceFields.Paper.hexagons_field : Hexagons.field = ℚ⟮√9361⟯ ∧ Module.finrank ℚ ↥Hexagons.field = 2
 exit status: 0
-wall time: 4 s
+wall time: 5 s

@@ -135,15 +135,32 @@ theorem lemma_3_2 {n : Type} [Fintype n] [DecidableEq n] {M₀ M₁ : Matrix n n
     (nz : ∃ u : ℝ, (M₀ + u • M₁).det ≠ 0) : b = 0 :=
   pencil_real h₁ psd hxy hre him nz
 
-/-- **Section 8, the hexagon example.**  Every squared distance between a vertex of the first
-hexagon (radius `R`) and a vertex of the second (radius `U`) is `7²`, `13²` or `17²`. -/
+/-- **Section 8, the hexagon example.**  The vertices are `point R (A i)` and `point U (B j)`,
+where `point a p = (a p₁ / 2, a p₂ √3 / 2)`.  Since `dot (A i) (A i) = 4` and
+`dot (B j) (B j) = 12`, the first hexagon has radius `R` and the second has radius `√3 · U`.
+Every squared distance between a vertex of the first and a vertex of the second is `7²`, `13²`
+or `17²`. -/
 theorem hexagons_cross (i j : Fin 6) :
     let d := Hexagons.d2 (Hexagons.point Hexagons.R (Hexagons.A i))
       (Hexagons.point Hexagons.U (Hexagons.B j))
     d = 7 ^ 2 ∨ d = 13 ^ 2 ∨ d = 17 ^ 2 :=
   Hexagons.cross i j
 
-/-- **Section 8.**  Each of the three cross-values occurs for exactly twelve of the 36 pairs. -/
+/-- **Section 8.**  The squared distance between a vertex of the first hexagon and a vertex of
+the second is `169 - 20 * dot (A i) (B j)`.  So the values `dot = 6, 0, -6` of `hexagons_count`
+are the squared distances `7² = 49`, `13² = 169` and `17² = 289`. -/
+theorem hexagons_sq (i j : Fin 6) :
+    Hexagons.d2 (Hexagons.point Hexagons.R (Hexagons.A i))
+      (Hexagons.point Hexagons.U (Hexagons.B j)) =
+      169 - 20 * (Hexagons.dot (Hexagons.A i) (Hexagons.B j) : ℝ) := by
+  rw [Hexagons.formula, Hexagons.data.1 i, Hexagons.data.2.1 j, Hexagons.radii.1,
+    Hexagons.radii.2.1, mul_assoc (2 : ℝ) Hexagons.R Hexagons.U, Hexagons.radii.2.2]
+  push_cast
+  ring
+
+/-- **Section 8.**  Each of the three values of `dot (A i) (B j)`, that is by `hexagons_sq` each
+of the three squared cross-distances `49`, `169`, `289`, occurs for exactly twelve of the 36
+pairs. -/
 theorem hexagons_count :
     (Finset.univ.filter fun ij : Fin 6 × Fin 6 =>
         Hexagons.dot (Hexagons.A ij.1) (Hexagons.B ij.2) = 6).card = 12 ∧
@@ -162,10 +179,12 @@ theorem hexagons_internal (i j : Fin 6) (hne : i ≠ j) :
       (Hexagons.point Hexagons.U (Hexagons.B j))) :=
   Hexagons.internal i j hne
 
-/-- **Theorem 3 of the manuscript in the plane.**  There are two four-point sets in the plane,
-each affinely spanning, with rational squared cross-distances, each lying on two independent
-quadrics (`2 ≤ defect`), such that the distance field contains a transcendental number.  So no
-bound as in `theorem_1` holds when both defects are at least two. -/
+/-- **Theorem 3 of the manuscript in the plane**, as an existence statement.  There are two
+finite sets in the plane, each affinely spanning, with rational squared cross-distances, each
+lying on two independent quadrics (`2 ≤ defect`), such that the distance field contains a
+transcendental number.  So no bound as in `theorem_1` holds when both defects are at least two.
+The statement asserts neither the cardinalities nor the exact defects; the proof takes the four
+corners of a rectangle on each side. -/
 theorem theorem_3_plane :
     ∃ A B : Set (Fin 2 → ℝ), A.Finite ∧ B.Finite ∧ affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧
       (∀ a ∈ A, ∀ b ∈ B, ∃ q : ℚ, sqDist a b = q) ∧ 2 ≤ defect A ∧ 2 ≤ defect B ∧

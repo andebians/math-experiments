@@ -2,7 +2,7 @@
 
 [PDF](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Lean sources and replay](lean/README.md) · [Review of draft 1](reviews/Review-015-Claude.md)
 
-Andreas Bernhard · AI-assisted working draft 5 · 21 December 2026. No independent human peer review. No priority claim is made. The finite checks do not prove the theorems.
+Andreas Bernhard · AI-assisted version 2 (working draft 6) · 21 December 2026. No independent human peer review. No priority claim is made. The finite checks do not prove the theorems.
 
 ## Question and reference
 
@@ -43,10 +43,11 @@ sh verify.sh
 tectonic ../note.tex
 ```
 
-`verify.sh` runs the three Python checks, fetches the Mathlib build cache, builds the package, checks the axioms of the main statements and replays the package with `leanchecker`. The directory [lean](lean/) is a copy of the standalone repository [andebians/experiment-015-lean](https://github.com/andebians/experiment-015-lean) at commit `9a3011e3be6bac4f3125abf4d0fe387a11b8e332`, which is laid out for certXiv. Published on certXiv as [certxiv:2612.00138](https://certxiv.org/abs/certxiv:2612.00138) (version 1, 21 December 2026): certXiv replayed this commit, Lean build and `leanchecker` included, and shows TCB-0; its AI review, which is not human peer review, gave 86 of 100.
+`verify.sh` runs the three Python checks, fetches the Mathlib build cache, builds the package, checks the axioms of the main statements and replays the package with `leanchecker`. The directory [lean](lean/) is a copy of the standalone repository [andebians/experiment-015-lean](https://github.com/andebians/experiment-015-lean) at commit `36da51239db74b081c32c08331dd1117b362211c`, which is laid out for certXiv. Published on certXiv as [certxiv:2612.00138](https://certxiv.org/abs/certxiv:2612.00138) (version 1, 21 December 2026): certXiv replayed its commit `9a3011e`, Lean build and `leanchecker` included, and shows TCB-0; its AI review, which is not human peer review, gave 86 of 100. The text here is version 2, which answers that review and has not been submitted to certXiv.
 
 ## Revision history
 
+- Version 2 (working draft 6), 21 December 2026: answers the certXiv review of version 1. Exact description of `theorem_3_plane`; hexagon radii and the new Lean statement `hexagons_sq`; the five computational examples counted as three fields; context paragraph made precise (Gram data, the count N as our own deduction, spanning case, isolation up to congruence, Example 7.2 of 008); parity proof for the cubic example. No theorem or proof changed.
 - 21 December 2026: bibliography with titles emphasised and DOIs; published on certXiv as certxiv:2612.00138.
 - Draft 5, 21 December 2026: Theorem 2 (the converse) formalised in full (`theorem_2`); in the paper the choice of the dominant generator and of the poles follows the formal proof.
 - Draft 4, 21 December 2026: Theorem 3 in the plane and the field of the hexagon example formalised; context paragraph rewritten from the texts of Bolker and Roth and of Whiteley.

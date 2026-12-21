@@ -17,6 +17,7 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #print axioms DistanceFields.Paper.dim_quadFun
 #print axioms DistanceFields.Paper.lemma_3_2
 #print axioms DistanceFields.Paper.hexagons_cross
+#print axioms DistanceFields.Paper.hexagons_sq
 #print axioms DistanceFields.Paper.hexagons_count
 #print axioms DistanceFields.Paper.hexagons_internal
 #print axioms DistanceFields.Paper.theorem_3_plane
