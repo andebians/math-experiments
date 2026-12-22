@@ -1,5 +1,7 @@
 # 014 · Two power maps suffice for coprime split extensions with abelian kernel and complement
 
+**Current version, 22 December 2026:** [certxiv:2612.00126v2](https://certxiv.org/abs/certxiv:2612.00126v2) (joint article of Experiments 011 and 014), [PDF](https://certxiv.org/pdf/certxiv:2612.00126v2.pdf), bound to commit [37f3a50](https://github.com/andebians/experiment-011-lean/tree/37f3a5062a475b2c7090048502415a26d3d3ee2c) of experiment-011-lean. certXiv status: TCB-0; the article lists which results are checked in Lean and which are proved in the text only. The automated AI review, which is not human peer review, gave 71 of 100. Working draft 6 and its records are kept below unchanged.
+
 [Joint paper](../011-014/note.pdf) · [Revision record and build](../011-014/) · [Literature comparison](../011-014/PRIORITY.md)
 
 [Companion PDF](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Check output](checks.txt)

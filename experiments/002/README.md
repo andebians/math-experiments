@@ -1,5 +1,7 @@
 # Infinitely Many Squarefree Volumes with Nonunique Minimum-Surface Integral Boxes
 
+**Current version, 22 December 2026:** [certxiv:2612.00057v4](https://certxiv.org/abs/certxiv:2612.00057v4), [PDF](https://certxiv.org/pdf/certxiv:2612.00057v4.pdf), bound to commit [ab3ccf9](https://github.com/andebians/experiment-002-lean/tree/ab3ccf915e64e5c210fe25a6a065ea155c791d5d) of experiment-002-lean. certXiv status: TCB-0; the Lean replay covers the conditional family theorem and the example, not the infinitude. The automated AI review, which is not human peer review, gave 86 of 100. Versions 1 and 2 of the note and their records are kept below unchanged.
+
 - **Research question.** Are there infinitely many volumes with two minimum-surface integral 3-boxes that cannot be obtained by scaling a smaller example? [Yu’s note, §6, question 1](https://doi.org/10.5281/zenodo.24889582).
 - **Result.** At prime points of nine explicit linear forms in a cone, the row and column products give exactly two minimizing 3-boxes of squarefree volume. A conventional proof gives infinitely many such volumes.
 - **Novelty.** The family and squarefree infinitude were absent from the reported literature search. The failure of uniqueness itself independently replicates prior work. [Novelty audit](novelty.html).

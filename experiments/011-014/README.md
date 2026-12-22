@@ -1,5 +1,7 @@
 # Reconstruction from two power maps in finite groups
 
+**Current version, 22 December 2026:** [certxiv:2612.00126v2](https://certxiv.org/abs/certxiv:2612.00126v2) (joint article of Experiments 011 and 014), [PDF](https://certxiv.org/pdf/certxiv:2612.00126v2.pdf), bound to commit [37f3a50](https://github.com/andebians/experiment-011-lean/tree/37f3a5062a475b2c7090048502415a26d3d3ee2c) of experiment-011-lean. certXiv status: TCB-0; the article lists which results are checked in Lean and which are proved in the text only. The automated AI review, which is not human peer review, gave 71 of 100. Working draft 6 and its records are kept below unchanged.
+
 **Working draft 6 · 17 December 2026** · [Joint paper](note.pdf) · [LaTeX](note.tex) · [Revision record](REVIEW.md) · [Literature comparison](PRIORITY.md) · [Verification log](verification.txt)
 
 Can two powers determine the existence of one bijection preserving every power? For finite split extensions with abelian factors of coprime orders, the radicals of the two factor orders suffice when those orders match. The output bijection may differ from the input. Without matched presentations the theorem uses agreement for every pair, with a different witness allowed for each pair.

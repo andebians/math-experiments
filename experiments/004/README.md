@@ -1,5 +1,7 @@
 # Two Finite Groups with Isomorphic Power Maps and No Common Bijection
 
+**Current version, 22 December 2026:** [certxiv:2612.00056v4](https://certxiv.org/abs/certxiv:2612.00056v4), [PDF](https://certxiv.org/pdf/certxiv:2612.00056v4.pdf), bound to commit [bf0b668](https://github.com/andebians/experiment-004-lean/tree/bf0b668b81de1aa955e65bf92c1c4b53e3fb6e2b) of experiment-004-lean. certXiv status: TCB-0; the Lean replay covers the first family for cyclic groups, not the minimality of 288. The automated AI review, which is not human peer review, gave 81 of 100. Revision 2 and its records are kept below unchanged.
+
 8–9 December 2026, revision 2. New results with written proofs; one infinite family is machine-checked in Lean; the minimality statement is computer-assisted. Not reviewed by a human expert.
 
 - **Research question.** For a finite group G and an integer t let Γ_t(G) be the digraph x → x^t. Write G ~5 H if Γ_t(G) ≅ Γ_t(H) for every t, and G ~2 H if one bijection f: G → H satisfies f(x^t) = f(x)^t for all x and t. Problem 6.1 of [Fernandes, Qureshi, Reis and Ribas, arXiv:2609.20516](https://arxiv.org/abs/2609.20516) asks whether G ~5 H can hold without G ~2 H. Revision 1 gave an example of order 288 found by computer search. Revision 2 asks why such pairs exist, how many there are, for which classes of groups they cannot exist, and whether 288 is the smallest order.

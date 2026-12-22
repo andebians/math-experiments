@@ -1,5 +1,7 @@
 # 010 · The hierarchy of simultaneous power maps on finite groups
 
+**Current version, 22 December 2026:** [certxiv:2612.00066v3](https://certxiv.org/abs/certxiv:2612.00066v3), [PDF](https://certxiv.org/pdf/certxiv:2612.00066v3.pdf), bound to commit [6008ec7](https://github.com/andebians/experiment-010/tree/6008ec76ef003e3ede8a6bbd58136feb24bece09) of experiment-010. certXiv status: TCB-2 for the Python checks; the lower bound 2058 is conditional on the completeness of the GAP library SmallGrp. The automated AI review, which is not human peer review, gave 79 of 100. Revision 8 of the working paper and the notes are kept below unchanged.
+
 **Revision 8** · [Paper (PDF)](paper.pdf) · [Source](paper.md) · [Referee questions and revision notes](referee.md)
 
 Opened 12 December 2026 · [Experiment page](index.html) · [Research note](NOTE.md)
