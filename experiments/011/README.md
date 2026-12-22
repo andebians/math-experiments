@@ -22,7 +22,7 @@ For a prime q and a field of size Q containing the q-th roots of unity, we assoc
 
 The draft extends the three-marker argument in 004 to arbitrary admissible marker sets. The classification concerns this family only. The initial checks cover the original examples and affine orbit counts through q = 23. Weighted profiles for the general family were checked at q = 7, 11 and 13.
 
-[Original addendum](../004/abelian-sylow.md) · [Working argument](../../MARKERS.md) · [Companion draft 014](../014/) · [Research plan](../../RESEARCH.md)
+[Original addendum](../004/abelian-sylow.md) · [Working argument](../../MARKERS.md) · [Companion draft 014](../014/)
 
 ## Reproduction
 

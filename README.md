@@ -1,25 +1,10 @@
 # Math Experiments
 
-AI-assisted mathematical research experiments. Not independently reviewed by human experts.
+Documentation of AI-assisted mathematical research experiments: what was asked, what was found, and how it was checked. Not independently reviewed by human experts.
 
 Plain HTML, no build step. One directory per experiment under `experiments/`.
 
 **Website:** [math-experiments.bernhard.im](https://math-experiments.bernhard.im/)
-
-## Research priorities
-
-### Proof drafts · 16 December 2026
-
-Four AI-assisted proof drafts are available for independent review. The general question of whether agreement for every pair implies simultaneous agreement remains open.
-
-- **011** · [Exact affine classification](MARKERS.md). Check the recovery of marker matchings. The orbit counts agree with Burnside’s formula.
-- **014** · [Bounded intersection criterion](FIXED-INTERSECTIONS.md). Audit the extraction of a complement bijection and the example where singleton tests fail.
-- **012 + 014** · [Mixed graphs and cancellation](MIXED-GRAPHS.md). Check why two powers suffice on these families even for arbitrarily large cliques.
-- **007** · [First height outside the box](HEIGHT-THRESHOLD.md). Formalize the equality cases while retaining the separate level-one cutoff.
-
-Next, seek a specialist review of 008 and finish the version audit for 001.
-
-[Research priorities and reproducible checks](RESEARCH.md) — The 15 December 2026 assessment covers 001–014, including six versioned certXiv scores, the proposed marker extension for 011 and the threshold calculation for 007. Future reviews should check the current sources against this dated assessment before using its conclusions.
 
 ## Experiments
 
@@ -34,21 +19,25 @@ Each numbered directory contains the experiment's research note, verification st
 | [005](experiments/005/) | Five Sages in a Row with Three Symbols | Unresolved; negative computational evidence | — |
 | [006](experiments/006/) | Independent Domination versus Minimum Maximal Matching in Cubic Graphs | Rediscovery of prior art; reduction unresolved | — |
 | [007](experiments/007/) | Height Bounds for Preimages of (x, y) → xⁿ + 3yⁿ from Explicit abc Inequalities | Height bounds and the first height outside the box formally verified in Lean, from OpenAI's Lean proof of effective abc (compiled and kernel-replayed here, not reviewed by a human); injectivity only through proofs released by others, which were read as statements and not built; low novelty | [certxiv:2612.00058v8](https://certxiv.org/abs/certxiv:2612.00058v8) · AI score 75/100 (v8, 2026-12-22), TCB-0 |
-| [008](experiments/008/) | Rational Distances Between Two Planar Point Sets | Sharpening of a known theorem; unconditional and conditional consequences; partial result for seven anchors, where eight cannot be lowered (example from a certXiv AI review); arithmetic upgrade conditional on the unrefereed OpenAI abc and Vojta manuscripts, and unconditional results for irrational squared distances (revision 10); partly formally verified | [certxiv:2612.00060v8](https://certxiv.org/abs/certxiv:2612.00060v8) · AI score 80/100 (v8, 2026-12-22), TCB-2 |
+| [008](experiments/008/) | Rational Distances Between Two Planar Point Sets | Classification of the curves of genus at most one for at least eight anchors, sharpening a known theorem; an explicit example shows that seven anchors do not suffice; unconditional results for irrational squared distances; finiteness for eight anchors conditional on the Bombieri–Lang conjecture; written proofs, parts of the counting formally verified; not independently reviewed | [certxiv:2612.00060v8](https://certxiv.org/abs/certxiv:2612.00060v8) · AI score 80/100 (v8, 2026-12-22), TCB-2 |
 | [009](experiments/009/) | Graphs with Finitely Many S-Unit Realisations: S-Prime Graphs and Effectivity (Working Notes) | Working notes; finiteness criterion known; effectivity results partly computer-assisted, novelty not checked by a targeted search; manuscript draft not recommended as a standalone paper, since its graph-theoretic part is known (Brešar 2004) | — |
 | [010](experiments/010/) | Reconstructing power maps from exponent pairs. Separation, uniform commutation and a sharp bound at exponent 42 | At exponent 42, individual powers can agree while 98 pairs fail. Whether agreement for every pair implies simultaneous agreement remains open. Computational checks passed on certXiv (TCB-2). | [certxiv:2612.00066v3](https://certxiv.org/abs/certxiv:2612.00066v3) · AI score 79/100 (v3, 2026-12-22), TCB-2 |
 | [011](experiments/011/) | [Affine classification of power maps in a family with elementary abelian Sylow subgroups](experiments/011/note.pdf) | Published as version 3 of the joint article (22 December 2026); partly formally verified. Affine classification, exact counts and formally verified asymptotics. [Joint paper and Lean replay](experiments/011-014/). | [certxiv:2612.00126v3](https://certxiv.org/abs/certxiv:2612.00126v3) · AI score 77/100 (v3, 2026-12-22), TCB-0 |
 | [014](experiments/014/) | [Two power maps suffice for coprime split extensions with abelian kernel and complement](experiments/014/note.pdf) | Published as version 3 of the joint article (22 December 2026); partly formally verified. Two radical powers, sharp uniform branching and paths at exponent four. [Joint paper and Lean replay](experiments/011-014/). | [certxiv:2612.00126v3](https://certxiv.org/abs/certxiv:2612.00126v3) · AI score 77/100 (v3, 2026-12-22), TCB-0 |
 | [015](experiments/015/) | [Sharp degree bounds for fields of squared distances in complete bipartite configurations](experiments/015/note.pdf) | Version 3, on certXiv as certxiv:2612.00138 (TCB-0). Degree bound and total realness (Theorem 1) and the converse (Theorem 2) formally verified in Lean, as are the planar case of Theorem 3 and the field of the hexagon example; literature search targeted; not independently reviewed by a human. [Lean](experiments/015/lean/). | [certxiv:2612.00138v3](https://certxiv.org/abs/certxiv:2612.00138v3) · AI score 86/100 (v3, 2026-12-21), TCB-0 |
 
-## Possible follow-up papers from Experiment 004
+## Additional notes
 
-011 and 014 now have working drafts above. These two remaining topics are provisional. The arguments are already public as [addenda to 004](experiments/004/#research-addenda-12-december-2026). Before treating any of them as a separate paper, check the proofs independently, review the literature and identify the contribution beyond [004](https://certxiv.org/abs/certxiv:2612.00056) and [010](https://certxiv.org/abs/certxiv:2612.00066).
+Short written arguments that accompany the experiments. They were produced with AI and have not been independently reviewed. The numbers 012 and 013 are not in use.
 
-| Proposed experiment | Working topic | Question and starting point |
-| --- | --- | --- |
-| 012 | [Colouring the graph of mixed prime pairs](experiments/004/mixed-primes.md) | How many powers suffice for reconstruction? Develop the [one-power-per-prime bound](experiments/004/prime-powers.md) using graph colouring and investigate whether odd cycles can force a third power. |
-| 013 | [Rotation families and the choice of exponents](experiments/004/rotation-family.md) | How many pairwise equivalence classes can share all individual power graphs? Study the family where powers 35 and 36 agree together but powers 2 and 3 separate the groups. Compare the [reconstruction theorem for separate twists](experiments/004/rotation-reconstruction.md). |
+- [Classification of the marker family](MARKERS.md). 16 December 2026. Included in the joint article of 011 and 014.
+- [A criterion using intersections of fixed subgroups](FIXED-INTERSECTIONS.md). 16 December 2026. Written proof, belongs to 014.
+- [Two powers with a prescribed graph of mixed primes](MIXED-GRAPHS.md). 16 December 2026. Written proof, belongs to 011 and 014.
+- [First height outside the small box](HEIGHT-THRESHOLD.md). 16 December 2026. Included in the article of 007 and proved there in Lean.
+- [Colouring the graph of mixed prime pairs](experiments/004/mixed-primes.md). 12 December 2026. Addendum to 004.
+- [One power for each prime](experiments/004/prime-powers.md). 12 December 2026. Addendum to 004.
+- [Rotation families and the choice of exponents](experiments/004/rotation-family.md). 12 December 2026. Addendum to 004.
+- [Reconstruction for separate twists](experiments/004/rotation-reconstruction.md). 12 December 2026. Addendum to 004.
 
 ## Publications and verification
 

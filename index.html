@@ -25,20 +25,7 @@ td:nth-child(2) { width: 40%; }
 </head>
 <body>
 <h1>Math Experiments</h1>
-<p>Experiments in mathematical research using AI. Results are published with their proofs, source code and verification status. They have not been independently reviewed by human experts.</p>
-<section aria-labelledby="priorities">
-<h2 id="priorities">Research priorities</h2>
-<h3>Proof drafts · 16 December 2026</h3>
-<p>Four AI-assisted proof drafts are available for independent review. The general question of whether agreement for every pair implies simultaneous agreement remains open.</p>
-<ul>
-<li><strong>011</strong> · <a href="https://github.com/andebians/math-experiments/blob/main/MARKERS.md">Exact affine classification</a>. Check the recovery of marker matchings. The orbit counts agree with Burnside’s formula.</li>
-<li><strong>014</strong> · <a href="https://github.com/andebians/math-experiments/blob/main/FIXED-INTERSECTIONS.md">Bounded intersection criterion</a>. Audit the extraction of a complement bijection and the example where singleton tests fail.</li>
-<li><strong>012 + 014</strong> · <a href="https://github.com/andebians/math-experiments/blob/main/MIXED-GRAPHS.md">Mixed graphs and cancellation</a>. Check why two powers suffice on these families even for arbitrarily large cliques.</li>
-<li><strong>007</strong> · <a href="https://github.com/andebians/math-experiments/blob/main/HEIGHT-THRESHOLD.md">First height outside the box</a>. Formalize the equality cases while retaining the separate level-one cutoff.</li>
-</ul>
-<p>Next, seek a specialist review of 008 and finish the version audit for 001.</p>
-<p><a href="https://github.com/andebians/math-experiments/blob/main/RESEARCH.md">Research priorities and reproducible checks</a>. The 15 December 2026 assessment covers 001–014, including six versioned certXiv scores, the proposed marker extension for 011 and the threshold calculation for 007.</p>
-</section>
+<p>This site documents experiments in mathematical research using AI: what was asked, what was found, and how it was checked. Each experiment is published with its proofs, source code and verification status. The results have not been independently reviewed by human experts.</p>
 <h2>Experiments</h2>
 <div class="table-wrap" role="region" aria-label="Experiment overview" tabindex="0">
 <table>
@@ -91,7 +78,7 @@ td:nth-child(2) { width: 40%; }
 <tr>
 <th scope="row">008</th>
 <td><a href="experiments/008/index.html">Rational Distances Between Two Planar Point Sets</a></td>
-<td>Sharpening of a known theorem, with unconditional and conditional consequences; partial result for seven anchors, and an example (proposed by an AI review on certXiv) showing that eight anchors cannot be lowered to seven; an arithmetic upgrade conditional on the unrefereed OpenAI manuscripts on abc and Vojta's conjecture, and unconditional results for irrational squared distances (revision 10); parts of the proofs formally verified; not independently reviewed</td>
+<td>Classification of the curves of genus at most one for at least eight anchors, sharpening a known theorem; an explicit example shows that seven anchors do not suffice; unconditional results for irrational squared distances; finiteness for eight anchors conditional on the Bombieri–Lang conjecture; written proofs, parts of the counting formally verified; not independently reviewed</td>
 <td><a href="https://certxiv.org/abs/certxiv:2612.00060v8">certxiv:2612.00060v8</a><br><small>AI score 80/100 (v8, 2026-12-22), TCB-2</small></td>
 </tr>
 <tr>
@@ -127,27 +114,18 @@ td:nth-child(2) { width: 40%; }
 </tbody>
 </table>
 </div>
-<section aria-labelledby="follow-ups">
-<h2 id="follow-ups">Possible follow-up papers from Experiment 004</h2>
-<p>011 and 014 now have working drafts above. These two remaining topics are provisional. The arguments are already public as <a href="https://github.com/andebians/math-experiments/tree/main/experiments/004/#research-addenda-12-december-2026">addenda to 004</a>. Before treating any of them as a separate paper, check the proofs independently, review the literature and identify the contribution beyond <a href="https://certxiv.org/abs/certxiv:2612.00056">004</a> and <a href="https://certxiv.org/abs/certxiv:2612.00066">010</a>.</p>
-<div class="table-wrap" role="region" aria-labelledby="follow-ups" tabindex="0">
-<table>
-<thead><tr><th scope="col">Proposed experiment</th><th scope="col">Working topic</th><th scope="col">Question and starting point</th></tr></thead>
-<tbody>
-<tr>
-<th scope="row">012</th>
-<td><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/mixed-primes.md">Colouring the graph of mixed prime pairs</a></td>
-<td>How many powers suffice for reconstruction? Develop the <a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/prime-powers.md">one-power-per-prime bound</a> using graph colouring and investigate whether odd cycles can force a third power.</td>
-</tr>
-<tr>
-<th scope="row">013</th>
-<td><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/rotation-family.md">Rotation families and the choice of exponents</a></td>
-<td>How many pairwise equivalence classes can share all individual power graphs? Study the family where powers 35 and 36 agree together but powers 2 and 3 separate the groups. Compare the <a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/rotation-reconstruction.md">reconstruction theorem for separate twists</a>.</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
+<h2>Additional notes</h2>
+<p>Short written arguments that accompany the experiments. They were produced with AI and have not been independently reviewed. The numbers 012 and 013 are not in use.</p>
+<ul>
+<li><a href="https://github.com/andebians/math-experiments/blob/main/MARKERS.md">Classification of the marker family</a>. 16 December 2026. Included in the joint article of 011 and 014.</li>
+<li><a href="https://github.com/andebians/math-experiments/blob/main/FIXED-INTERSECTIONS.md">A criterion using intersections of fixed subgroups</a>. 16 December 2026. Written proof, belongs to 014.</li>
+<li><a href="https://github.com/andebians/math-experiments/blob/main/MIXED-GRAPHS.md">Two powers with a prescribed graph of mixed primes</a>. 16 December 2026. Written proof, belongs to 011 and 014.</li>
+<li><a href="https://github.com/andebians/math-experiments/blob/main/HEIGHT-THRESHOLD.md">First height outside the small box</a>. 16 December 2026. Included in the article of 007 and proved there in Lean.</li>
+<li><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/mixed-primes.md">Colouring the graph of mixed prime pairs</a>. 12 December 2026. Addendum to 004.</li>
+<li><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/prime-powers.md">One power for each prime</a>. 12 December 2026. Addendum to 004.</li>
+<li><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/rotation-family.md">Rotation families and the choice of exponents</a>. 12 December 2026. Addendum to 004.</li>
+<li><a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/rotation-reconstruction.md">Reconstruction for separate twists</a>. 12 December 2026. Addendum to 004.</li>
+</ul>
 <h2>Publications and verification</h2>
 <p class="note">The Public record column links published versions. A dash means no record is listed here. certXiv lists these works as journal articles. Preprint publication, computational verification, formal verification, author confirmation of replication, and independent peer review are distinct. See the individual experiments for exact hypotheses, verification scope, novelty assessments, and limitations.</p>
 <p>Source: <a href="https://github.com/andebians/math-experiments">github.com/andebians/math-experiments</a></p>

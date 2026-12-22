@@ -22,7 +22,7 @@ Let a finite group be a split extension of an abelian kernel by an abelian compl
 
 The draft combines the Hall argument from 004 with a bounded intersection test. The fixed pair assumes matching factor orders. The class result assumes a witness for every pair. The checks cover a group of order 2100 and all 5040 complement permutations fixing zero in the sign example. Of these, 48 pass singleton tests and 16 pass all subset tests.
 
-[Original addendum](../004/hall-pair.md) · [Working argument](../../FIXED-INTERSECTIONS.md) · [Companion draft 011](../011/) · [Research plan](../../RESEARCH.md)
+[Original addendum](../004/hall-pair.md) · [Working argument](../../FIXED-INTERSECTIONS.md) · [Companion draft 011](../011/)
 
 ## Reproduction
 
