@@ -55,11 +55,11 @@ tectonic ../note.tex
 
 ## Publication on certXiv
 
-The text here is version 4, published on 23 December 2026 as [certxiv:2612.00138v4](https://certxiv.org/abs/certxiv:2612.00138v4) and bound to commit `5a5e254`. certXiv has replayed the Python checks of this commit (TCB-2). At the time of writing its Lean replay and its AI review of version 4 were still pending. The AI reviews are not human peer review.
+The text here is version 4, published on 23 December 2026 as [certxiv:2612.00138v4](https://certxiv.org/abs/certxiv:2612.00138v4) and bound to commit `5a5e254`. certXiv has replayed this commit, Lean build and leanchecker included, and shows TCB-0. At the time of writing its AI review of version 4 was still pending. The AI reviews are not human peer review.
 
 | Version | Commit | certXiv replay | AI review |
 |---|---|---|---|
-| [4](https://certxiv.org/abs/certxiv:2612.00138v4) | `5a5e254` | TCB-2; Lean replay pending | pending |
+| [4](https://certxiv.org/abs/certxiv:2612.00138v4) | `5a5e254` | TCB-0 | pending |
 | [3](https://certxiv.org/abs/certxiv:2612.00138v3) | `659dfb2` | TCB-0 | 86/100 |
 | [2](https://certxiv.org/abs/certxiv:2612.00138v2) | `36da512` | TCB-0 | 82/100 |
 | [1](https://certxiv.org/abs/certxiv:2612.00138v1) | `9a3011e` | TCB-0 | 86/100 |
