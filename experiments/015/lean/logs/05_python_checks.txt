@@ -1,5 +1,5 @@
 $ python3 -I checks/verify_1_hexagons.py
-inputs: 9e5a78438df3a406a5ba695ffc4bf4b06bd4709c9ff6c61b84c738c6f0e689d6
+inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
 evaluation ranks: 5 5
 cross lengths and counts: {7: 12, 13: 12, 17: 12}
 15 irrational internal squares
@@ -12,7 +12,7 @@ exit status: 0
 wall time: 0 s
 
 $ python3 -I checks/verify_2_sharp.py
-inputs: 9e5a78438df3a406a5ba695ffc4bf4b06bd4709c9ff6c61b84c738c6f0e689d6
+inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
 r 1 p 17 degree 2 ranks 2 2 weights [1] C 18
 r 2 p 17 degree 3 ranks 5 4 weights [4, 5] C 37
 r 3 p 73 degree 4 ranks 9 7 weights [16, 35, 2] C 882
@@ -37,7 +37,7 @@ exit status: 0
 wall time: 1 s
 
 $ python3 -I checks/verify_3_fields.py
-inputs: 9e5a78438df3a406a5ba695ffc4bf4b06bd4709c9ff6c61b84c738c6f0e689d6
+inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
 realised x^3-3x+1 - degree 3 defects 1 and 2 - 16 x 4 rational cross-squares, residues ['1/4', '51/4']
 realised x^4-4x^2+2 - degree 4 defects 1 and 3 - 130 x 8 rational cross-squares, residues ['1', '1', '1']
 realised x^2-x-1 - degree 2 defects 1 and 1 - 2 x 2 rational cross-squares, residues ['1']
@@ -45,6 +45,51 @@ realised x^2-3x+1 (theta = eta^2, eta^2 = eta+1) - degree 2 defects 1 and 1 - 2 
 realised x^3-6x^2+9x-1 (theta = eta^2, eta^3 = 3 eta+1) - degree 3 defects 1 and 2 - 16 x 4 rational cross-squares, residues ['3', '1']
 rectangles: ranks 4 and 4, cross-squares depend only on ac, bd and the sum of squares
 cubic example: no cross-distance is rational (obstruction modulo 16)
+exit status: 0
+wall time: 0 s
+
+$ python3 -I checks/verify_4_cubic.py
+inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+lengths 4 4 6 6
+lengths 6 6 4 4
+lengths 1 7 4 8
+lengths 7 1 8 4
+lengths 4 8 1 7
+lengths 8 4 7 1
+24 distinct discriminant square classes, ranks (5,4), degree 3, 576 integer lengths verified after scaling
+fresh prime 23 parameter 17992903/17986001
+fresh prime 37 parameter 46559703/46546001
+fresh prime 61 parameter 126566106/126514001
+fresh prime 73 parameter 181212657/181186001
+fresh prime 109 parameter 403989650/403954001
+fresh prime 113 parameter 434286472/434146001
+fresh prime 137 parameter 638202322/638146001
+fresh prime 163 parameter 903372640/903346001
+fresh prime 167 parameter 948421297/948226001
+fresh prime 173 parameter 1017975097/1017586001
+fresh prime 179 parameter 1089394018/1089394001
+fresh prime 191 parameter 1240682407/1240354001
+fresh prime 197 parameter 1319738935/1319506001
+fresh prime 229 parameter 1783256209/1782994001
+fresh prime 271 parameter 2498169092/2496994001
+fresh prime 277 parameter 2609783578/2608786001
+fresh prime 281 parameter 2685384720/2684674001
+fresh prime 283 parameter 2723106156/2723026001
+fresh prime 293 parameter 2920153853/2918866001
+fresh prime 307 parameter 3204843146/3204466001
+fresh prime 313 parameter 3331533895/3330946001
+fresh prime 331 parameter 3725402730/3725074001
+fresh prime 347 parameter 4094387764/4093906001
+fresh prime 379 parameter 4884512370/4883794001
+fresh prime 383 parameter 4988452835/4987426001
+25 CRT steps verified. Each configuration checks 45 pairs and both sizes.
+exit status: 0
+wall time: 1 s
+
+$ python3 -I checks/verify_5_planar.py
+inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+cyclic cubic: 20 edges, ranks (5,4), generator substitution, discriminant 169
+quartic: off-line squares 3,4,9, six axis samples, generated degree four
 exit status: 0
 wall time: 0 s
 

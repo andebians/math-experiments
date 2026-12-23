@@ -6,8 +6,9 @@
 #                        the other dependencies are not rebuilt)
 #   03_axioms.txt        lean DistanceFields/Audit.lean: #print axioms and #check of the main
 #                        statements
-#   04_leanchecker.txt   leanchecker on the sixteen modules of the package
-#   05_python_checks.txt the three checks listed in certxiv.json
+#   04_leanchecker.txt   leanchecker on the thirty modules of the package
+#   05_python_checks.txt the five checks listed in certxiv.json
+#   06_all_theorems.txt  the axioms behind every theorem of the package (tools/AllAxioms.lean)
 # Every transcript starts with its command; the next line records the digest of the input files
 # (the SHA-256 of the list of their checksums in 01_environment.txt).
 # Usage: tools/replay.sh, in a clone where `lake exe cache get` has been run.  Needs elan and
@@ -16,6 +17,8 @@ set -u
 cd "$(dirname "$0")/.." || exit 2
 REPO="$(pwd -P)"
 LOGS="$REPO/logs"
+# leanchecker replays modules in parallel and each one loads Mathlib: limit the memory it needs.
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}"
 mkdir -p "$LOGS"
 FAILED=0
 
@@ -60,8 +63,8 @@ step() {
   sanitize < "$tmp" >> "$log"
   rm -f "$tmp"
   printf 'exit status: %s\nwall time: %s s\n' "$status" "$((t1 - t0))" >> "$log"
-  if [ "$status" -ne 0 ]; then FAILED=1; fi
   printf '%-24s exit status %s, %s s\n' "$name" "$status" "$((t1 - t0))"
+  return "$status"
 }
 
 DIGEST="$(inputs digest)"
@@ -84,16 +87,17 @@ DIGEST="$(inputs digest)"
 echo "01_environment.txt       written"
 
 rm -rf "$REPO/.lake/build"
-step 02_lake_build.txt lake build
-step 03_axioms.txt lake env lean DistanceFields/Audit.lean
-step 04_leanchecker.txt lake env leanchecker DistanceFields DistanceFields.Basic \
-  DistanceFields.Linear DistanceFields.Pencil DistanceFields.Transfer DistanceFields.Normal \
-  DistanceFields.Geometry DistanceFields.Main DistanceFields.Examples DistanceFields.Quadric \
-  DistanceFields.Defect DistanceFields.Dense DistanceFields.Sides DistanceFields.Poles \
-  DistanceFields.Converse DistanceFields.Audit
+step 02_lake_build.txt lake build || FAILED=1
+# The remaining Lean steps only read the build and run at the same time.
+step 03_axioms.txt lake env lean DistanceFields/Audit.lean &
+PID3=$!
+step 04_leanchecker.txt lake env leanchecker -v DistanceFields &
+PID4=$!
+step 06_all_theorems.txt lake env lean tools/AllAxioms.lean &
+PID6=$!
 
 {
-  for c in checks/verify_1_hexagons.py checks/verify_2_sharp.py checks/verify_3_fields.py; do
+  for c in checks/verify_1_hexagons.py checks/verify_2_sharp.py checks/verify_3_fields.py checks/verify_4_cubic.py checks/verify_5_planar.py; do
     echo "\$ python3 -I $c"
     echo "inputs: $DIGEST"
     t0=$(date +%s)
@@ -107,7 +111,19 @@ step 04_leanchecker.txt lake env leanchecker DistanceFields DistanceFields.Basic
   done
 } 2>&1 | sanitize > "$LOGS/05_python_checks.txt"
 if grep -q '^FAILED: ' "$LOGS/05_python_checks.txt"; then FAILED=1; fi
-echo "05_python_checks.txt     $(grep -c '^exit status: 0$' "$LOGS/05_python_checks.txt") of 3 checks with exit status 0"
+echo "05_python_checks.txt     $(grep -c '^exit status: 0$' "$LOGS/05_python_checks.txt") of 5 checks with exit status 0"
+
+for pid in "$PID3" "$PID4" "$PID6"; do
+  wait "$pid" || FAILED=1
+done
+
+# The prefix DistanceFields must have covered every module of the package.
+expected="$(printf '%s\n' DistanceFields.lean DistanceFields/*.lean | sed 's|/|.|g;s|\.lean$||' | LC_ALL=C sort)"
+actual="$(awk '/^replaying /{print $2}' "$LOGS/04_leanchecker.txt" | LC_ALL=C sort)"
+if [ "$actual" != "$expected" ]; then
+  echo "== kernel replay module inventory mismatch =="
+  FAILED=1
+fi
 
 END_DIGEST="$(inputs digest)"
 echo "inputs at the end of the run: $END_DIGEST" >> "$LOGS/01_environment.txt"

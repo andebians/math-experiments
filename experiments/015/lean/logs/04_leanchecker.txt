@@ -1,4 +1,34 @@
-$ lake env leanchecker DistanceFields DistanceFields.Basic DistanceFields.Linear DistanceFields.Pencil DistanceFields.Transfer DistanceFields.Normal DistanceFields.Geometry DistanceFields.Main DistanceFields.Examples DistanceFields.Quadric DistanceFields.Defect DistanceFields.Dense DistanceFields.Sides DistanceFields.Poles DistanceFields.Converse DistanceFields.Audit
-inputs: 9e5a78438df3a406a5ba695ffc4bf4b06bd4709c9ff6c61b84c738c6f0e689d6
+$ lake env leanchecker -v DistanceFields
+inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+replaying DistanceFields.CubicInfinite
+replaying DistanceFields.Geometry
+replaying DistanceFields.PlanarMetric
+replaying DistanceFields.CubicEnlarge
+replaying DistanceFields.Defect
+replaying DistanceFields.Supplements
+replaying DistanceFields.Dense
+replaying DistanceFields.Normal
+replaying DistanceFields.Pencil
+replaying DistanceFields.Sides
+replaying DistanceFields.Examples
+replaying DistanceFields.HexagonFamily
+replaying DistanceFields.Basic
+replaying DistanceFields.Converse
+replaying DistanceFields.Quadric
+replaying DistanceFields.CubicSpecialize
+replaying DistanceFields.CubicClasses
+replaying DistanceFields.Transfer
+replaying DistanceFields.PlanarSharp
+replaying DistanceFields.Prescribed
+replaying DistanceFields.Poles
+replaying DistanceFields.CubicPrimes
+replaying DistanceFields.Linear
+replaying DistanceFields.PlanarRank
+replaying DistanceFields.CubicEdges
+replaying DistanceFields.Audit
+replaying DistanceFields.PlanarBound
+replaying DistanceFields.Main
+replaying DistanceFields.IntegerCubic
+replaying DistanceFields
 exit status: 0
-wall time: 607 s
+wall time: 51 s

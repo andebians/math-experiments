@@ -1,3 +1,10 @@
+import DistanceFields.PlanarSharp
+import DistanceFields.CubicEdges
+import DistanceFields.CubicInfinite
+import DistanceFields.CubicEnlarge
+import DistanceFields.Supplements
+import DistanceFields.Prescribed
+import DistanceFields.HexagonFamily
 import DistanceFields.Basic
 import DistanceFields.Linear
 import DistanceFields.Pencil
@@ -46,19 +53,29 @@ complete bipartite configurations* (Math Experiments 015, `paper/note.pdf`).
 * `DistanceFields/Poles.lean`: every totally real field of degree `k + 1 ≥ 2` has a generator
   `θ` with `θ + ∑ ρ_i / (θ - s_i) ∈ ℚ` for rational poles `s_i < θ` and positive rational
   residues `ρ_i`, one of them a square (`exists_poles`).
+* `DistanceFields/IntegerCubic.lean` and `DistanceFields/Cubic*.lean`: the integer-length
+  construction and the infinitude of pairwise nonisomorphic cubic fields (Theorem 5).
 * `DistanceFields/Converse.lean`: Theorem 2 (`converse`).
 * `DistanceFields/Audit.lean`: `#print axioms` for the statements below and the main lemmas.
+
+* `DistanceFields/CubicEdges.lean`: exact length set and minimum cardinalities.
+* `DistanceFields/CubicEnlarge.lean`: the optional sixth point of Theorem 5.
+* `DistanceFields/Planar*.lean`: Theorem 6 and the sharp quartic example.
+* `DistanceFields/Prescribed.lean`: Theorem 3 for every `r ≥ 2` with both defects prescribed.
+* `DistanceFields/HexagonFamily.lean`: Theorem 4, the infinite family of quadratic fields.
+* `DistanceFields/Supplements.lean`: the exact small example of Theorem 5 and the finite example
+  attaining the bound of Theorem 6.
 
 This file restates the formalised results of the manuscript in one place.  Each proof refers to the
 theorem that proves it.  To check what is proved it suffices to read this file and the definitions
 it uses: `DistanceFields.hcoord`, `quadFun`, `vanishing`, `defect`, `sqDist` and `distField` in
 `DistanceFields/Geometry.lean` (`affFun` there is used only in proofs), `Hexagons.A`, `B`, `dot`, `point`, `d2`, `R`, `U` in
-`DistanceFields/Basic.lean`, and `Hexagons.verts`, `Hexagons.field` in
-`DistanceFields/Examples.lean`.
+`DistanceFields/Basic.lean`, `Hexagons.verts`, `Hexagons.field` in
+`DistanceFields/Examples.lean`, and `HexagonFamily.hexagon` in `DistanceFields/HexagonFamily.lean`.
 
-Not formalised: Theorem 3 beyond the plane and beyond the statement `theorem_3_plane` below, the
-explicit family of Section 6, the infinite family of quadratic fields in Theorem 4, and the cubic
-example.
+All six numbered theorems are formalised.  Not formalised: the explicit family of Section 6,
+Example 9.1, the Ivory interpretation, the supplementary cyclic example, the comparison with
+planar flexibility, and the equality `K = ℚ(t)` of Proposition 3.4.
 -/
 
 namespace DistanceFields.Paper
@@ -179,6 +196,18 @@ theorem hexagons_internal (i j : Fin 6) (hne : i ≠ j) :
       (Hexagons.point Hexagons.U (Hexagons.B j))) :=
   Hexagons.internal i j hne
 
+/-- **Theorem 3 of the manuscript.**  Let `r ≥ 2` and let `δA`, `δB` lie between `2` and
+`N - r - 1`, `N = (r + 1) (r + 2) / 2`.  There are finite sets in `ℝ^r`, each affinely spanning,
+with rational squared cross-distances and with defects exactly `δA` and `δB`, whose distance field
+contains a transcendental number. -/
+theorem theorem_3 (r : ℕ) (hr : 2 ≤ r) (δA δB : ℕ) (hA : 2 ≤ δA) (hB : 2 ≤ δB)
+    (hA' : δA + r + 1 ≤ (r + 1) * (r + 2) / 2) (hB' : δB + r + 1 ≤ (r + 1) * (r + 2) / 2) :
+    ∃ A B : Set (Fin r → ℝ), A.Finite ∧ B.Finite ∧ affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧
+      (∀ a ∈ A, ∀ b ∈ B, ∃ q : ℚ, sqDist a b = q) ∧ defect A = δA ∧ defect B = δB ∧
+      ∃ x ∈ distField A B, Transcendental ℚ x :=
+  Prescribed.transcendental (by simpa using hr) δA δB hA hB (by simpa using hA')
+    (by simpa using hB')
+
 /-- **Theorem 3 of the manuscript in the plane**, as an existence statement.  There are two
 finite sets in the plane, each affinely spanning, with rational squared cross-distances, each
 lying on two independent quadrics (`2 ≤ defect`), such that the distance field contains a
@@ -197,5 +226,105 @@ theorem hexagons_field :
     Hexagons.field = IntermediateField.adjoin ℚ {Real.sqrt 9361} ∧
       Module.finrank ℚ Hexagons.field = 2 :=
   ⟨Hexagons.field_eq, Hexagons.field_degree⟩
+
+/-- **Theorem 4 of the manuscript.**  `HexagonFamily.hexagon ρ φ` is the regular hexagon with
+centre `0`, circumradius `ρ` and a vertex in direction `φ`, that is the set of the points
+`(ρ cos (φ + k π / 3), ρ sin (φ + k π / 3))`, `k = 0, …, 5`.  There is a sequence of pairwise
+nonisomorphic quadratic fields `K i ⊆ ℝ` such that each `K i` is the field of all squared distances
+of two such hexagons with radii `R > ϱ > 0`, the second rotated by `π / 6`.  Both hexagons span and
+have defect one, that is evaluation rank five.  The cross-distances are positive integers, and all
+nonzero squared distances inside each hexagon are irrational. -/
+theorem theorem_4 :
+    ∃ K : ℕ → IntermediateField ℚ ℝ,
+      (∀ i, (∃ R ϱ : ℝ, 0 < ϱ ∧ ϱ < R ∧
+        affineSpan ℝ (HexagonFamily.hexagon R 0) = ⊤ ∧
+        affineSpan ℝ (HexagonFamily.hexagon ϱ (Real.pi / 6)) = ⊤ ∧
+        defect (HexagonFamily.hexagon R 0) = 1 ∧
+        defect (HexagonFamily.hexagon ϱ (Real.pi / 6)) = 1 ∧
+        (∀ x ∈ HexagonFamily.hexagon R 0, ∀ y ∈ HexagonFamily.hexagon ϱ (Real.pi / 6),
+          ∃ l : ℕ, 0 < l ∧ sqDist x y = (l : ℝ) ^ 2) ∧
+        (∀ x ∈ HexagonFamily.hexagon R 0, ∀ y ∈ HexagonFamily.hexagon R 0, x ≠ y →
+          Irrational (sqDist x y)) ∧
+        (∀ x ∈ HexagonFamily.hexagon ϱ (Real.pi / 6),
+          ∀ y ∈ HexagonFamily.hexagon ϱ (Real.pi / 6), x ≠ y → Irrational (sqDist x y)) ∧
+        distField (HexagonFamily.hexagon R 0) (HexagonFamily.hexagon ϱ (Real.pi / 6)) = K i) ∧
+        Module.finrank ℚ (K i) = 2) ∧
+      ∀ i j, i ≠ j → IsEmpty (K i ≃+* K j) :=
+  HexagonFamily.infinitely_many
+
+/-- Theorem 5. The minimal configuration in infinitely many isomorphism classes. -/
+theorem theorem_5 :
+    ∃ K : ℕ → IntermediateField ℚ ℝ,
+      (∀ i, (∃ A B : Set (Fin 2 → ℝ), A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
+        affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧ defect A = 1 ∧ defect B = 2 ∧
+        distField A B = K i ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2) ∧
+        Module.finrank ℚ (K i) = 3 ∧ (∀ σ : K i →+* ℂ, ∀ x, (σ x).im = 0)) ∧
+      ∀ i j, i ≠ j → IsEmpty (K i ≃+* K j) :=
+  IntegerCubic.infinitely_many
+
+/-- Theorem 5, the enlargement.  In each configuration of the sequence a sixth point can be added
+to the first set.  Defect, field and integrality of the cross-distances are unchanged. -/
+theorem theorem_5_six_points :
+    ∃ K : ℕ → IntermediateField ℚ ℝ,
+      (∀ i, (∃ (A B : Set (Fin 2 → ℝ)) (p : Fin 2 → ℝ),
+        (A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
+        affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧ defect A = 1 ∧ defect B = 2 ∧
+        distField A B = K i ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2) ∧
+        p ∉ A ∧ defect (insert p A) = 1 ∧ distField (insert p A) B = K i ∧
+        ∀ u ∈ insert p A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2) ∧
+        Module.finrank ℚ (K i) = 3 ∧ (∀ σ : K i →+* ℂ, ∀ x, (σ x).im = 0)) ∧
+      ∀ i j, i ≠ j → IsEmpty (K i ≃+* K j) :=
+  IntegerCubic.infinitely_many_six
+
+/-- Theorem 5, minimality.  Evaluation rank five needs five points and rank four needs four: a
+finite planar set `S` has at least `6 - defect S` points. -/
+theorem theorem_5_minimal (S : Set (Fin 2 → ℝ)) (hs : S.Finite) : 6 ≤ defect S + S.ncard :=
+  IntegerCubic.min_size S hs
+
+/-- Theorem 5, the small example.  One configuration of this shape with a cubic field has
+exactly the cross-distances `1, 4, 6, 7, 8`. -/
+theorem theorem_5_example :
+    ∃ A B : Set (Fin 2 → ℝ), A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
+      affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧ defect A = 1 ∧ defect B = 2 ∧
+      Module.finrank ℚ (distField A B) = 3 ∧
+      {l : ℝ | ∃ u ∈ A, ∃ v ∈ B, l = Real.sqrt (sqDist u v)} = {1, 4, 6, 7, 8} :=
+  IntegerCubic.example_exact
+
+/-- **Theorem 6 of the manuscript.**  The embedding of `Fin 5` says that the set has at least five
+points; it may be infinite, and the two sets may overlap.  In degree four the field is generated by
+two real numbers with rational squares, that is, it is biquadratic. -/
+theorem theorem_6 (A B : Set (Fin 2 → ℝ)) (ha : affineSpan ℝ A = ⊤) (hb : affineSpan ℝ B = ⊤)
+    (five : Nonempty (Fin 5 ↪ A) ∨ Nonempty (Fin 5 ↪ B))
+    (cross : ∀ x ∈ A, ∀ y ∈ B, ∃ q : ℚ, sqDist x y = q) :
+    FiniteDimensional ℚ (distField A B) ∧ Module.finrank ℚ (distField A B) ≤ 4 ∧
+    (∀ σ : distField A B →+* ℂ, ∀ x, (σ x).im = 0) ∧
+    (Module.finrank ℚ (distField A B) = 4 →
+      ∃ u v : ℝ, u^2 ∈ (⊥ : IntermediateField ℚ ℝ) ∧ v^2 ∈ (⊥ : IntermediateField ℚ ℝ) ∧
+        distField A B = IntermediateField.adjoin ℚ {u,v}) := by
+  rcases five with ⟨⟨five⟩⟩ | ⟨⟨five⟩⟩
+  · exact Planar.bound A B ha hb five cross
+  · have comm : distField A B = distField B A := by unfold distField; rw [Set.union_comm]
+    rw [comm]
+    exact Planar.bound B A hb ha five fun y hy x hx => by
+      obtain ⟨q, hq⟩ := cross x hx y hy
+      exact ⟨q, by rw [sqDist_comm]; exact hq⟩
+
+/-- Theorem 6, sharpness for finite sets.  Five points against three with rational squared
+cross-distances and field `ℚ(√5, √7)` of degree four. -/
+theorem theorem_6_sharp :
+    ∃ A B : Set (Fin 2 → ℝ), A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 3 ∧
+      affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧
+      (∀ a ∈ A, ∀ b ∈ B, ∃ z : ℚ, sqDist a b = z) ∧
+      distField A B = IntermediateField.adjoin ℚ {Real.sqrt 5, Real.sqrt 7} ∧
+      Module.finrank ℚ (distField A B) = 4 :=
+  Planar.sharp_finite
+
+/-- Theorem 6, sharpness with an infinite first set and the same field. -/
+theorem theorem_6_sharp_infinite :
+    ∃ A B : Set (Fin 2 → ℝ), A.Infinite ∧ affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧
+      (∀ a ∈ A, ∀ b ∈ B, ∃ z : ℚ, sqDist a b = z) ∧
+      distField A B = IntermediateField.adjoin ℚ {Real.sqrt 5, Real.sqrt 7} ∧
+      Module.finrank ℚ (distField A B) = 4 :=
+  ⟨Planar.strip, Planar.anchors, Planar.sharp⟩
 
 end DistanceFields.Paper

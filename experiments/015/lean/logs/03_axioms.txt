@@ -1,5 +1,5 @@
 $ lake env lean DistanceFields/Audit.lean
-inputs: 9e5a78438df3a406a5ba695ffc4bf4b06bd4709c9ff6c61b84c738c6f0e689d6
+inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -80,5 +80,181 @@ DistanceFields.Paper.theorem_3_plane : ∃ A B,
             2 ≤ DistanceFields.defect A ∧
               2 ≤ DistanceFields.defect B ∧ ∃ x ∈ DistanceFields.distField A B, Transcendental ℚ x
 DistanceFields.Paper.hexagons_field : Hexagons.field = ℚ⟮√9361⟯ ∧ Module.finrank ℚ ↥Hexagons.field = 2
+'DistanceFields.IntegerCubic.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.root_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.mod17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.integer_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+DistanceFields.IntegerCubic.integer_example :
+  ∃ A B,
+    A.Finite ∧
+      B.Finite ∧
+        A.ncard = 5 ∧
+          B.ncard = 4 ∧
+            affineSpan ℝ A = ⊤ ∧
+              affineSpan ℝ B = ⊤ ∧
+                DistanceFields.defect A = 1 ∧
+                  DistanceFields.defect B = 2 ∧
+                    Module.finrank ℚ ↥(DistanceFields.distField A B) = 3 ∧
+                      ∀ u ∈ A, ∀ v ∈ B, ∃ l, DistanceFields.sqDist u v = ↑l ^ 2
+'DistanceFields.IntegerCubic.basis_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.disc_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.choose_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+DistanceFields.IntegerCubic.infinitely_many :
+  ∃ K,
+    (∀ (i : ℕ),
+        (∃ A B,
+            A.Finite ∧
+              B.Finite ∧
+                A.ncard = 5 ∧
+                  B.ncard = 4 ∧
+                    affineSpan ℝ A = ⊤ ∧
+                      affineSpan ℝ B = ⊤ ∧
+                        DistanceFields.defect A = 1 ∧
+                          DistanceFields.defect B = 2 ∧
+                            DistanceFields.distField A B = K i ∧
+                              ∀ u ∈ A, ∀ v ∈ B, ∃ l, 0 < l ∧ DistanceFields.sqDist u v = ↑l ^ 2) ∧
+          Module.finrank ℚ ↥(K i) = 3 ∧ ∀ (σ : ↥(K i) →+* ℂ) (x : ↥(K i)), (σ x).im = 0) ∧
+      ∀ (i j : ℕ), i ≠ j → IsEmpty (↥(K i) ≃+* ↥(K j))
+'DistanceFields.IntegerCubic.min_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.edge_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.theorem_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Planar.rank_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Planar.triple_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Planar.from_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Planar.collinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Planar.two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.theorem_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Planar.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+DistanceFields.Paper.theorem_5 :
+  ∃ K,
+    (∀ (i : ℕ),
+        (∃ A B,
+            A.Finite ∧
+              B.Finite ∧
+                A.ncard = 5 ∧
+                  B.ncard = 4 ∧
+                    affineSpan ℝ A = ⊤ ∧
+                      affineSpan ℝ B = ⊤ ∧
+                        DistanceFields.defect A = 1 ∧
+                          DistanceFields.defect B = 2 ∧
+                            DistanceFields.distField A B = K i ∧
+                              ∀ u ∈ A, ∀ v ∈ B, ∃ l, 0 < l ∧ DistanceFields.sqDist u v = ↑l ^ 2) ∧
+          Module.finrank ℚ ↥(K i) = 3 ∧ ∀ (σ : ↥(K i) →+* ℂ) (x : ↥(K i)), (σ x).im = 0) ∧
+      ∀ (i j : ℕ), i ≠ j → IsEmpty (↥(K i) ≃+* ↥(K j))
+DistanceFields.Paper.theorem_6 (A B : Set (Fin 2 → ℝ)) (ha : affineSpan ℝ A = ⊤) (hb : affineSpan ℝ B = ⊤)
+  (five : Nonempty (Fin 5 ↪ ↑A) ∨ Nonempty (Fin 5 ↪ ↑B))
+  (cross : ∀ x ∈ A, ∀ y ∈ B, ∃ q, DistanceFields.sqDist x y = ↑q) :
+  FiniteDimensional ℚ ↥(DistanceFields.distField A B) ∧
+    Module.finrank ℚ ↥(DistanceFields.distField A B) ≤ 4 ∧
+      (∀ (σ : ↥(DistanceFields.distField A B) →+* ℂ) (x : ↥(DistanceFields.distField A B)), (σ x).im = 0) ∧
+        (Module.finrank ℚ ↥(DistanceFields.distField A B) = 4 →
+          ∃ u v, u ^ 2 ∈ ⊥ ∧ v ^ 2 ∈ ⊥ ∧ DistanceFields.distField A B = ℚ⟮u, v⟯)
+DistanceFields.Planar.sharp :
+  DistanceFields.Planar.strip.Infinite ∧
+    affineSpan ℝ DistanceFields.Planar.strip = ⊤ ∧
+      affineSpan ℝ DistanceFields.Planar.anchors = ⊤ ∧
+        (∀ a ∈ DistanceFields.Planar.strip, ∀ b ∈ DistanceFields.Planar.anchors, ∃ z, DistanceFields.sqDist a b = ↑z) ∧
+          DistanceFields.distField DistanceFields.Planar.strip DistanceFields.Planar.anchors =
+              ℚ⟮DistanceFields.Planar.u, DistanceFields.Planar.v⟯ ∧
+            Module.finrank ℚ ↥(DistanceFields.distField DistanceFields.Planar.strip DistanceFields.Planar.anchors) = 4
+'DistanceFields.Paper.theorem_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.theorem_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.theorem_5_six_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.theorem_5_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.theorem_5_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.theorem_6_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.Paper.theorem_6_sharp_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.HexagonFamily.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.HexagonFamily.exhibits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+DistanceFields.Paper.theorem_3 (r : ℕ) (hr : 2 ≤ r) (δA δB : ℕ) (hA : 2 ≤ δA) (hB : 2 ≤ δB)
+  (hA' : δA + r + 1 ≤ (r + 1) * (r + 2) / 2) (hB' : δB + r + 1 ≤ (r + 1) * (r + 2) / 2) :
+  ∃ A B,
+    A.Finite ∧
+      B.Finite ∧
+        affineSpan ℝ A = ⊤ ∧
+          affineSpan ℝ B = ⊤ ∧
+            (∀ a ∈ A, ∀ b ∈ B, ∃ q, DistanceFields.sqDist a b = ↑q) ∧
+              DistanceFields.defect A = δA ∧
+                DistanceFields.defect B = δB ∧ ∃ x ∈ DistanceFields.distField A B, Transcendental ℚ x
+DistanceFields.Paper.theorem_4 :
+  ∃ K,
+    (∀ (i : ℕ),
+        (∃ R ϱ,
+            0 < ϱ ∧
+              ϱ < R ∧
+                affineSpan ℝ (DistanceFields.HexagonFamily.hexagon R 0) = ⊤ ∧
+                  affineSpan ℝ (DistanceFields.HexagonFamily.hexagon ϱ (Real.pi / 6)) = ⊤ ∧
+                    DistanceFields.defect (DistanceFields.HexagonFamily.hexagon R 0) = 1 ∧
+                      DistanceFields.defect (DistanceFields.HexagonFamily.hexagon ϱ (Real.pi / 6)) = 1 ∧
+                        (∀ x ∈ DistanceFields.HexagonFamily.hexagon R 0,
+                            ∀ y ∈ DistanceFields.HexagonFamily.hexagon ϱ (Real.pi / 6),
+                              ∃ l, 0 < l ∧ DistanceFields.sqDist x y = ↑l ^ 2) ∧
+                          (∀ x ∈ DistanceFields.HexagonFamily.hexagon R 0,
+                              ∀ y ∈ DistanceFields.HexagonFamily.hexagon R 0,
+                                x ≠ y → Irrational (DistanceFields.sqDist x y)) ∧
+                            (∀ x ∈ DistanceFields.HexagonFamily.hexagon ϱ (Real.pi / 6),
+                                ∀ y ∈ DistanceFields.HexagonFamily.hexagon ϱ (Real.pi / 6),
+                                  x ≠ y → Irrational (DistanceFields.sqDist x y)) ∧
+                              DistanceFields.distField (DistanceFields.HexagonFamily.hexagon R 0)
+                                  (DistanceFields.HexagonFamily.hexagon ϱ (Real.pi / 6)) =
+                                K i) ∧
+          Module.finrank ℚ ↥(K i) = 2) ∧
+      ∀ (i j : ℕ), i ≠ j → IsEmpty (↥(K i) ≃+* ↥(K j))
+DistanceFields.Paper.theorem_5_six_points :
+  ∃ K,
+    (∀ (i : ℕ),
+        (∃ A B p,
+            (A.Finite ∧
+                B.Finite ∧
+                  A.ncard = 5 ∧
+                    B.ncard = 4 ∧
+                      affineSpan ℝ A = ⊤ ∧
+                        affineSpan ℝ B = ⊤ ∧
+                          DistanceFields.defect A = 1 ∧
+                            DistanceFields.defect B = 2 ∧
+                              DistanceFields.distField A B = K i ∧
+                                ∀ u ∈ A, ∀ v ∈ B, ∃ l, 0 < l ∧ DistanceFields.sqDist u v = ↑l ^ 2) ∧
+              p ∉ A ∧
+                DistanceFields.defect (insert p A) = 1 ∧
+                  DistanceFields.distField (insert p A) B = K i ∧
+                    ∀ u ∈ insert p A, ∀ v ∈ B, ∃ l, 0 < l ∧ DistanceFields.sqDist u v = ↑l ^ 2) ∧
+          Module.finrank ℚ ↥(K i) = 3 ∧ ∀ (σ : ↥(K i) →+* ℂ) (x : ↥(K i)), (σ x).im = 0) ∧
+      ∀ (i j : ℕ), i ≠ j → IsEmpty (↥(K i) ≃+* ↥(K j))
+DistanceFields.Paper.theorem_5_minimal (S : Set (Fin 2 → ℝ)) (hs : S.Finite) : 6 ≤ DistanceFields.defect S + S.ncard
+DistanceFields.Paper.theorem_5_example :
+  ∃ A B,
+    A.Finite ∧
+      B.Finite ∧
+        A.ncard = 5 ∧
+          B.ncard = 4 ∧
+            affineSpan ℝ A = ⊤ ∧
+              affineSpan ℝ B = ⊤ ∧
+                DistanceFields.defect A = 1 ∧
+                  DistanceFields.defect B = 2 ∧
+                    Module.finrank ℚ ↥(DistanceFields.distField A B) = 3 ∧
+                      {l | ∃ u ∈ A, ∃ v ∈ B, l = √(DistanceFields.sqDist u v)} = {1, 4, 6, 7, 8}
+DistanceFields.Paper.theorem_6_sharp :
+  ∃ A B,
+    A.Finite ∧
+      B.Finite ∧
+        A.ncard = 5 ∧
+          B.ncard = 3 ∧
+            affineSpan ℝ A = ⊤ ∧
+              affineSpan ℝ B = ⊤ ∧
+                (∀ a ∈ A, ∀ b ∈ B, ∃ z, DistanceFields.sqDist a b = ↑z) ∧
+                  DistanceFields.distField A B = ℚ⟮√5, √7⟯ ∧ Module.finrank ℚ ↥(DistanceFields.distField A B) = 4
+DistanceFields.Paper.theorem_6_sharp_infinite :
+  ∃ A B,
+    A.Infinite ∧
+      affineSpan ℝ A = ⊤ ∧
+        affineSpan ℝ B = ⊤ ∧
+          (∀ a ∈ A, ∀ b ∈ B, ∃ z, DistanceFields.sqDist a b = ↑z) ∧
+            DistanceFields.distField A B = ℚ⟮√5, √7⟯ ∧ Module.finrank ℚ ↥(DistanceFields.distField A B) = 4
 exit status: 0
-wall time: 5 s
+wall time: 6 s

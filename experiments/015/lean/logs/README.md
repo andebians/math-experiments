@@ -1,18 +1,12 @@
-# Transcripts
+# Verification of version 4
 
-Written by `tools/replay.sh` (one run, on the machine named in `01_environment.txt`); absolute
-paths of that machine are replaced by `<repo>` and `~`. Each file starts with the command and,
-on the next line, the digest of the input files (`inputs: ...`, the SHA-256 of the list of
-checksums in `01_environment.txt`), and ends with its exit status and wall time;
-`05_python_checks.txt` records command and digest for each of its three runs.
+The numbered transcripts were written by `sh tools/replay.sh` for the input files whose digest is
+recorded in `01_environment.txt`. The package was built from scratch with cached dependencies.
+All five Python checks, 65 named axiom checks and the kernel replay of all 30 package modules
+passed. Mathlib itself was not replayed.
 
-| file | content |
-|---|---|
-| `01_environment.txt` | date, system, Lean/Lake/Python versions, the SHA-256 of every input file of the repository at the time of the run, and the digest of that list at the start and at the end of the run |
-| `02_lake_build.txt` | `lake build` after removing the package's build directory: the sixteen modules of the package are compiled from source (Mathlib and the other dependencies were already built); includes the `#print axioms` output of `DistanceFields/Audit.lean` |
-| `03_axioms.txt` | `lake env lean DistanceFields/Audit.lean`: the axioms of each main statement, and the main statements as elaborated |
-| `04_leanchecker.txt` | `leanchecker` on the sixteen modules of the package: the kernel checks every declaration of the package once more, from the compiled files. Mathlib itself is not replayed |
-| `05_python_checks.txt` | `checks/verify_1_hexagons.py`, `checks/verify_2_sharp.py`, `checks/verify_3_fields.py` |
+`06_all_theorems.txt` is a separate check of every theorem in the namespaces of the package, not
+only of the 65 named declarations. It is produced by `lake env lean tools/AllAxioms.lean`.
 
-The input files are all files of the repository except `logs/`, Markdown files, and hidden files
-and directories other than `.gitignore`.
+The transcripts for commit 659dfb2 are in [archive/v3](archive/v3/), that for commit d117d93 in
+[archive/v4-d117d93](archive/v4-d117d93/).

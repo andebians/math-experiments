@@ -1,0 +1,5 @@
+$ lake env lean tools/AllAxioms.lean
+inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+654 constants, 543 theorems, 63541 constants visited; axioms used: [propext, Quot.sound, Classical.choice]
+exit status: 0
+wall time: 10 s

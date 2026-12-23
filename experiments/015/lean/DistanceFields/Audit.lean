@@ -52,3 +52,52 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #check @DistanceFields.Paper.theorem_2
 #check @DistanceFields.Paper.theorem_3_plane
 #check @DistanceFields.Paper.hexagons_field
+#print axioms DistanceFields.IntegerCubic.geometry
+#print axioms DistanceFields.IntegerCubic.scaled
+#print axioms DistanceFields.IntegerCubic.factor
+#print axioms DistanceFields.IntegerCubic.root_one
+#print axioms DistanceFields.IntegerCubic.mod17
+#print axioms DistanceFields.IntegerCubic.integer_example
+#check DistanceFields.IntegerCubic.integer_example
+
+-- Theorem 5, including the infinitude of field isomorphism classes.
+#print axioms DistanceFields.IntegerCubic.basis_disc
+#print axioms DistanceFields.IntegerCubic.disc_transfer
+#print axioms DistanceFields.IntegerCubic.choose_params
+#print axioms DistanceFields.IntegerCubic.different
+#print axioms DistanceFields.IntegerCubic.certify
+#print axioms DistanceFields.IntegerCubic.infinitely_many
+#check DistanceFields.IntegerCubic.infinitely_many
+
+#print axioms DistanceFields.IntegerCubic.min_size
+#print axioms DistanceFields.IntegerCubic.edge_values
+#print axioms DistanceFields.Paper.theorem_5
+#print axioms DistanceFields.Planar.rank_five
+#print axioms DistanceFields.Planar.triple_length
+#print axioms DistanceFields.Planar.from_triangle
+#print axioms DistanceFields.Planar.collinear
+#print axioms DistanceFields.Planar.two_bound
+#print axioms DistanceFields.Paper.theorem_6
+#print axioms DistanceFields.Planar.sharp
+#check DistanceFields.Paper.theorem_5
+#check DistanceFields.Paper.theorem_6
+#check DistanceFields.Planar.sharp
+
+-- Statements added in the final form of version 4.
+#print axioms DistanceFields.Paper.theorem_3
+#print axioms DistanceFields.Paper.theorem_4
+#print axioms DistanceFields.Paper.theorem_5_six_points
+#print axioms DistanceFields.Paper.theorem_5_minimal
+#print axioms DistanceFields.Paper.theorem_5_example
+#print axioms DistanceFields.Paper.theorem_6_sharp
+#print axioms DistanceFields.Paper.theorem_6_sharp_infinite
+#print axioms DistanceFields.HexagonFamily.fresh
+#print axioms DistanceFields.HexagonFamily.exhibits
+#print axioms DistanceFields.IntegerCubic.enlarge
+#check DistanceFields.Paper.theorem_3
+#check DistanceFields.Paper.theorem_4
+#check DistanceFields.Paper.theorem_5_six_points
+#check DistanceFields.Paper.theorem_5_minimal
+#check DistanceFields.Paper.theorem_5_example
+#check DistanceFields.Paper.theorem_6_sharp
+#check DistanceFields.Paper.theorem_6_sharp_infinite
