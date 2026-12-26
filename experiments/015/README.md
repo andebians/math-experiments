@@ -17,7 +17,7 @@ Let δ(S) be the dimension of the space of polynomials of degree at most two van
 - **Theorem 3.** If δ ≥ 2 on both sets there is no such bound: for every r ≥ 2 and every admissible pair of defects, K can contain a transcendental number.
 - **Theorem 4.** Two concentric regular hexagons with integer cross-distances give infinitely many real quadratic fields. The small example of the paper has the distances 7, 13 and 17.
 - **Theorem 5.** Five points against four with positive integer cross-distances, at evaluation ranks (5,4), give infinitely many pairwise nonisomorphic totally real cubic fields. The numbers of points are minimal for these ranks. One example has exactly the distances 1, 4, 6, 7, 8. This answers the question that version 3 left open.
-- **Theorem 6.** In the plane, five points on either side force K to be totally real of degree at most four, with no condition on δ. In degree four K is biquadratic. Five points against three with the field ℚ(√5, √7) attain the bound; this example has rational squared cross-distances, and no rational distances are claimed.
+- **Theorem 6.** If both sets span the plane, five points on either side force K to be totally real of degree at most four, with no condition on δ. In degree four K is biquadratic. Five points against three with the field ℚ(√5, √7) attain the bound; this example has rational squared cross-distances, and no rational distances are claimed.
 
 ## Novelty and prior art
 
@@ -55,11 +55,11 @@ tectonic ../note.tex
 
 ## Publication on certXiv
 
-The text here is version 4, published on 23 December 2026 as [certxiv:2612.00138v4](https://certxiv.org/abs/certxiv:2612.00138v4) and bound to commit `5a5e254`. certXiv has replayed this commit, Lean build and leanchecker included, and shows TCB-0. The first AI review of version 4 gave 91 of 100. It was written by certXiv's stand-in reviewer, and its rubric calls such a review provisional until the primary reviewer has scored the version. The AI reviews are not human peer review.
+The text here is version 4, published on 23 December 2026 as [certxiv:2612.00138v4](https://certxiv.org/abs/certxiv:2612.00138v4) and bound to commit `5a5e254`. certXiv has replayed this commit, Lean build and leanchecker included, and shows TCB-0. The AI review of version 4 by certXiv's primary reviewer gave 90 of 100 (26 December 2026); it replaced a provisional review with 91. The AI reviews are not human peer review.
 
 | Version | Commit | certXiv replay | AI review |
 |---|---|---|---|
-| [4](https://certxiv.org/abs/certxiv:2612.00138v4) | `5a5e254` | TCB-0 | 91/100 (provisional) |
+| [4](https://certxiv.org/abs/certxiv:2612.00138v4) | `5a5e254` | TCB-0 | 90/100 |
 | [3](https://certxiv.org/abs/certxiv:2612.00138v3) | `659dfb2` | TCB-0 | 86/100 |
 | [2](https://certxiv.org/abs/certxiv:2612.00138v2) | `36da512` | TCB-0 | 82/100 |
 | [1](https://certxiv.org/abs/certxiv:2612.00138v1) | `9a3011e` | TCB-0 | 86/100 |
