@@ -1,5 +1,5 @@
 $ lake env lean DistanceFields/Audit.lean
-inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+inputs: dee1a749b10d3baf313215e19479608da66b0ea57e44b09a43b48e8862408874
 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -252,9 +252,11 @@ DistanceFields.Paper.theorem_6_sharp :
 DistanceFields.Paper.theorem_6_sharp_infinite :
   ∃ A B,
     A.Infinite ∧
-      affineSpan ℝ A = ⊤ ∧
-        affineSpan ℝ B = ⊤ ∧
-          (∀ a ∈ A, ∀ b ∈ B, ∃ z, DistanceFields.sqDist a b = ↑z) ∧
-            DistanceFields.distField A B = ℚ⟮√5, √7⟯ ∧ Module.finrank ℚ ↥(DistanceFields.distField A B) = 4
+      B.Finite ∧
+        B.ncard = 3 ∧
+          affineSpan ℝ A = ⊤ ∧
+            affineSpan ℝ B = ⊤ ∧
+              (∀ a ∈ A, ∀ b ∈ B, ∃ z, DistanceFields.sqDist a b = ↑z) ∧
+                DistanceFields.distField A B = ℚ⟮√5, √7⟯ ∧ Module.finrank ℚ ↥(DistanceFields.distField A B) = 4
 exit status: 0
-wall time: 6 s
+wall time: 11 s

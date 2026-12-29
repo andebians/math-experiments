@@ -2,7 +2,7 @@
 
 [PDF](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Lean sources and replay](lean/README.md) · [Review of draft 1](reviews/Review-015-Claude.md)
 
-Andreas Bernhard · AI-assisted version 4 · 23 December 2026. No independent human peer review. No priority claim is made. The finite checks do not prove the theorems.
+Andreas Bernhard · AI-assisted version 5 · 29 December 2026. No independent human peer review. No priority claim is made. The finite checks do not prove the theorems.
 
 ## Question and reference
 
@@ -23,17 +23,17 @@ Let δ(S) be the dimension of the space of polynomials of degree at most two van
 
 The full-rank case (δ = 0) is in essence the linear solution of metric unfolding by Schönemann (1970) and Gold (1973); its planar case for rational distances is in Experiment 008. Bolker and Roth (1980) and Whiteley (1984) use quadrics for the rigidity of bipartite frameworks and do not consider the field of the distances. The following parts of the theorems are not new:
 
-- the planar motion behind Theorem 3 (Dixon, 1899/1900);
+- the planar motion behind Theorem 3 (Dixon, 1899/1900, for three points on each side; apparently Bottema, 1960, for four);
 - the formula for the squared radii in Theorem 4, for one equilateral triangle and one point (Barbara and Karam, 2018);
 - the existence of integral plane drawings of all finite graphs (Maehara, Ota and Tokushige, 1997), which is the background of Theorem 5;
 - the rigidity threshold of five points in Theorem 6 (Maehara and Tokushige, 2001).
 
-No earlier statement of the degree bound with total realness, of the converse for prescribed fields, or of the sharp degree and equality case in Theorem 6 was found. The search was targeted and not exhaustive; MathSciNet and zbMATH were not available. Schönemann, Gold and Maehara–Tokushige (2001) are known from abstracts, the last one also from its description by Kovalev and Orevkov, and Dixon's paper was not consulted. Details are in the [literature and priority review](lean/PRIORITY-015.md).
+No earlier statement of the degree bound with total realness, of the converse for prescribed fields, or of the sharp degree and equality case in Theorem 6 was found. The search was targeted and not exhaustive; MathSciNet and zbMATH were not searched systematically. Schönemann, Gold and Maehara–Tokushige (2001) are known from abstracts, the last one also from its description by Kovalev and Orevkov, and the papers of Dixon and Bottema were not consulted. Details are in the [literature and priority review](lean/PRIORITY-015.md).
 
 ## Verification status
 
 - **All six numbered theorems are formally verified in Lean 4 with Mathlib**: `DistanceFields.Paper.theorem_1_part_1`, `theorem_1`, `theorem_1_euclidean`, `theorem_2`, `theorem_3`, `theorem_4`, `theorem_5`, `theorem_5_minimal`, `theorem_5_example`, `theorem_5_six_points`, `theorem_6`, `theorem_6_sharp` and `theorem_6_sharp_infinite` in [lean/DistanceFields.lean](lean/DistanceFields.lean).
-- The package was rebuilt and its thirty modules were replayed with `leanchecker` ([transcripts](lean/logs/README.md)); Mathlib itself was not replayed. None of the 543 theorems of the package uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`. The published commit also passed `verify.sh` in a fresh clone.
+- The package was rebuilt and its thirty modules were replayed with `leanchecker` ([transcripts](lean/logs/README.md)); Mathlib itself was not replayed. None of the 544 theorems of the package uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`. The published commit also passed `verify.sh` in a fresh clone.
 - **Written proofs only:** the explicit family of Section 6, the absence of collinear triples in the small hexagon example, Example 9.1, the interpretation by Ivory's theorem, the cyclic cubic example, the comparison with planar flexibility, and the equality K = ℚ(t) of Proposition 3.4. The five scripts in [lean/checks](lean/checks) cover finite cases and prove nothing beyond the cases run.
 - [Review of draft 1](reviews/Review-015-Claude.md) (AI, in German): no mathematical error found; the requested revisions were carried out in drafts 2 and 3. No human has reviewed the mathematics.
 
@@ -51,14 +51,15 @@ sh verify.sh
 tectonic ../note.tex
 ```
 
-`verify.sh` runs the five Python checks, fetches the Mathlib build cache, builds the package, checks the axioms and replays the package with `leanchecker`. The directory [lean](lean/) is a copy of the standalone repository [andebians/experiment-015-lean](https://github.com/andebians/experiment-015-lean) at commit `5a5e254d4a6227461c79118f3cb5dc57d5b3173d`, which is laid out for certXiv.
+`verify.sh` runs the five Python checks, fetches the Mathlib build cache, builds the package, checks the axioms and replays the package with `leanchecker`. The directory [lean](lean/) is a copy of the standalone repository [andebians/experiment-015-lean](https://github.com/andebians/experiment-015-lean) at commit `c286a2b6267bdeafe2c7d704a3727cb208dda01d`, which is laid out for certXiv.
 
 ## Publication on certXiv
 
-The text here is version 4, published on 23 December 2026 as [certxiv:2612.00138v4](https://certxiv.org/abs/certxiv:2612.00138v4) and bound to commit `5a5e254`. certXiv has replayed this commit, Lean build and leanchecker included, and shows TCB-0. The AI review of version 4 by certXiv's primary reviewer gave 90 of 100 (26 December 2026); it replaced a provisional review with 91. The AI reviews are not human peer review.
+The text here is version 5, published on 29 December 2026 as [certxiv:2612.00138v5](https://certxiv.org/abs/certxiv:2612.00138v5) and bound to commit `c286a2b`. certXiv has replayed the Python checks of this commit (TCB-2). At the time of writing its Lean replay and its AI review of version 5 were still pending. The AI reviews are not human peer review.
 
 | Version | Commit | certXiv replay | AI review |
 |---|---|---|---|
+| [5](https://certxiv.org/abs/certxiv:2612.00138v5) | `c286a2b` | TCB-2; Lean replay pending | pending |
 | [4](https://certxiv.org/abs/certxiv:2612.00138v4) | `5a5e254` | TCB-0 | 90/100 |
 | [3](https://certxiv.org/abs/certxiv:2612.00138v3) | `659dfb2` | TCB-0 | 86/100 |
 | [2](https://certxiv.org/abs/certxiv:2612.00138v2) | `36da512` | TCB-0 | 82/100 |
@@ -66,6 +67,7 @@ The text here is version 4, published on 23 December 2026 as [certxiv:2612.00138
 
 ## Revision history
 
+- Version 5, 29 December 2026; on certXiv as version 5: answers the certXiv reviews of version 4. No theorem changed. The Lean statement of the infinite sharp example also says that the second set has three points; three short steps of the paper are written out; the four-by-four case of the motion behind Theorem 3 is credited to Bottema (1960), following Kovalev and Orevkov. The plain-language summary on certXiv, which had omitted that both sets must span the plane, is corrected.
 - Version 4, 23 December 2026; on certXiv as version 4: new Theorems 5 (infinitely many cubic fields with integer cross-distances) and 6 (sharp degree bound four from five planar points). Theorem 3 with prescribed defects in every dimension and the infinite family of Theorem 4 formalised, so that all six numbered theorems are in Lean. Extended comparison with the literature on planar flexibility and integral drawings; answers to the certXiv review of version 3.
 - Version 3 (working draft 7), 21 December 2026; on certXiv as version 3: answers the certXiv review of version 2. Four comments in the Lean repository said "cross-distances are rational" where the squared cross-distances are meant; corrected. Statements of Bolker–Roth and Whiteley quoted in the wording of the sources; what is known of Dixon's and Maehara–Tokushige's papers stated; comparison of Theorem 1, part 1, with the planar conic theorem of Experiment 008; the Python check of the five presentations now proves irreducibility and locates the embedding. No theorem, proof or Lean declaration changed.
 - Version 2 (working draft 6), 21 December 2026; on certXiv as version 2: answers the certXiv review of version 1. Exact description of `theorem_3_plane`; hexagon radii and the new Lean statement `hexagons_sq`; the five computational examples counted as three fields; context paragraph made precise (Gram data, the count N as our own deduction, spanning case, isolation up to congruence, Example 7.2 of 008); parity proof for the cubic example. No theorem or proof changed.

@@ -2,9 +2,17 @@
 
 Lean 4 package `DistanceFields` for Math Experiments 015, *Sharp degree bounds for fields of
 squared distances in complete bipartite configurations* ([paper/note.pdf](paper/note.pdf),
-version 4, 23 December 2026). The experiment page, with the review and the revision history,
+version 5, 29 December 2026). The experiment page, with the review and the revision history,
 is [math-experiments.bernhard.im/experiments/015](https://math-experiments.bernhard.im/experiments/015/index.html).
-Version 1 is published as [certxiv:2612.00138](https://certxiv.org/abs/certxiv:2612.00138) (commit `9a3011e`) and version 2 as its revision (commit `36da512`). [Version 3](https://certxiv.org/abs/certxiv:2612.00138v3) (commit `659dfb2`) answers the AI review of version 2, and this version answers the review of version 3.
+Version 1 is published as [certxiv:2612.00138](https://certxiv.org/abs/certxiv:2612.00138) (commit `9a3011e`) and version 2 as its revision (commit `36da512`). [Version 3](https://certxiv.org/abs/certxiv:2612.00138v3) (commit `659dfb2`) answers the AI review of version 2, [version 4](https://certxiv.org/abs/certxiv:2612.00138v4) (commit `5a5e254`) added Theorems 5 and 6 and completed the formalisation, and version 5 answers the review of version 4.
+
+## New in version 5
+
+No theorem has changed. `Paper.theorem_6_sharp_infinite` now also states that the second set has
+exactly three points. The paper spells out three short steps (the hexagon example, the sixth point of
+Theorem 5 and the quadratic equation in Section 11), notes that Theorem 1 holds for r = 1, and credits
+the four-by-four case of the planar motion behind Theorem 3 to Bottema, following Kovalev and Orevkov.
+[REVIEW-V5.md](REVIEW-V5.md) lists the points of the review of version 4 with the changes.
 
 ## New in version 4
 
@@ -104,7 +112,7 @@ in Lean; the Lean theorems give `K ⊆ ℚ(t)` and the conclusions of Theorem 1.
 | `DistanceFields/Audit.lean` | `#print axioms` for the main statements |
 | `checks/` | Python checks (standard library only), listed in `certxiv.json`; `nf.py` is their shared exact arithmetic |
 | `paper/` | `note.tex` and `note.pdf` |
-| `logs/` | transcripts for version 4 and archived earlier ones, see [logs/README.md](logs/README.md) |
+| `logs/` | transcripts for the current version, see [logs/README.md](logs/README.md) |
 | `tools/replay.sh` | writes the transcripts |
 | `tools/AllAxioms.lean` | collects the axioms behind every theorem of the package |
 | `verify.sh` | runs all checks |

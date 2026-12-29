@@ -87,6 +87,12 @@ theorem sharp_subset {S : Set P} (hS : S ⊆ strip) (sp : affineSpan ℝ S = ⊤
     · exact hu
     · rw [Set.mem_singleton_iff.mp hx]; exact hv
 
+theorem anchors_card : anchors.ncard = 3 := by
+  have pq : p ≠ q := fun h => by have := congrFun h 0; norm_num [p, q] at this
+  have pr : p ≠ r := fun h => by have := congrFun h 0; norm_num [p, r] at this
+  have qr : q ≠ r := fun h => by have := congrFun h 0; norm_num [q, r] at this
+  exact Set.ncard_eq_three.mpr ⟨p, q, r, pq, pr, qr, rfl⟩
+
 /-- **Sharpness of Theorem 6 for finite sets**: five points against three with degree four. -/
 theorem sharp_finite :
     ∃ A B : Set P, A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 3 ∧
@@ -129,11 +135,6 @@ theorem sharp_finite :
     rw [Fintype.card_fin, ← Nat.card_eq_fintype_card, Nat.card_coe_set_eq, card]
   obtain ⟨five⟩ := five
   obtain ⟨h1, h2⟩ := sharp_subset sub sp five
-  have cB : anchors.ncard = 3 := by
-    have pq : p ≠ q := fun h => by have := congrFun h 0; norm_num [p, q] at this
-    have pr : p ≠ r := fun h => by have := congrFun h 0; norm_num [p, r] at this
-    have qr : q ≠ r := fun h => by have := congrFun h 0; norm_num [q, r] at this
-    exact Set.ncard_eq_three.mpr ⟨p, q, r, pq, pr, qr, rfl⟩
-  exact ⟨A, anchors, fin, by simp [anchors], card, cB, sp, span_anchors,
+  exact ⟨A, anchors, fin, by simp [anchors], card, anchors_card, sp, span_anchors,
     fun a ha b hb => edges a (sub ha) b hb, h1, h2⟩
 end DistanceFields.Planar

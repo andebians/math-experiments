@@ -319,12 +319,15 @@ theorem theorem_6_sharp :
       Module.finrank ℚ (distField A B) = 4 :=
   Planar.sharp_finite
 
-/-- Theorem 6, sharpness with an infinite first set and the same field. -/
+/-- Theorem 6, sharpness with an infinite first set, three points in the second set and the same
+field. -/
 theorem theorem_6_sharp_infinite :
-    ∃ A B : Set (Fin 2 → ℝ), A.Infinite ∧ affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧
+    ∃ A B : Set (Fin 2 → ℝ), A.Infinite ∧ B.Finite ∧ B.ncard = 3 ∧
+      affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧
       (∀ a ∈ A, ∀ b ∈ B, ∃ z : ℚ, sqDist a b = z) ∧
       distField A B = IntermediateField.adjoin ℚ {Real.sqrt 5, Real.sqrt 7} ∧
       Module.finrank ℚ (distField A B) = 4 :=
-  ⟨Planar.strip, Planar.anchors, Planar.sharp⟩
+  ⟨Planar.strip, Planar.anchors, Planar.sharp.1, by simp [Planar.anchors], Planar.anchors_card,
+    Planar.sharp.2⟩
 
 end DistanceFields.Paper

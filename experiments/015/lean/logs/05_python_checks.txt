@@ -1,5 +1,5 @@
 $ python3 -I checks/verify_1_hexagons.py
-inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+inputs: dee1a749b10d3baf313215e19479608da66b0ea57e44b09a43b48e8862408874
 evaluation ranks: 5 5
 cross lengths and counts: {7: 12, 13: 12, 17: 12}
 15 irrational internal squares
@@ -12,7 +12,7 @@ exit status: 0
 wall time: 0 s
 
 $ python3 -I checks/verify_2_sharp.py
-inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+inputs: dee1a749b10d3baf313215e19479608da66b0ea57e44b09a43b48e8862408874
 r 1 p 17 degree 2 ranks 2 2 weights [1] C 18
 r 2 p 17 degree 3 ranks 5 4 weights [4, 5] C 37
 r 3 p 73 degree 4 ranks 9 7 weights [16, 35, 2] C 882
@@ -34,10 +34,10 @@ k 5 cross-squares 640 rational, defects 1 and 5 , totally real, thinned ranks 6 
 k 6 cross-squares 1728 rational, defects 1 and 6 , totally real, thinned ranks 7 to 22
 full products with {0,1,2}^(r-k): defects 1 and k for k up to 3 and r up to 4
 exit status: 0
-wall time: 1 s
+wall time: 2 s
 
 $ python3 -I checks/verify_3_fields.py
-inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+inputs: dee1a749b10d3baf313215e19479608da66b0ea57e44b09a43b48e8862408874
 realised x^3-3x+1 - degree 3 defects 1 and 2 - 16 x 4 rational cross-squares, residues ['1/4', '51/4']
 realised x^4-4x^2+2 - degree 4 defects 1 and 3 - 130 x 8 rational cross-squares, residues ['1', '1', '1']
 realised x^2-x-1 - degree 2 defects 1 and 1 - 2 x 2 rational cross-squares, residues ['1']
@@ -49,7 +49,7 @@ exit status: 0
 wall time: 0 s
 
 $ python3 -I checks/verify_4_cubic.py
-inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+inputs: dee1a749b10d3baf313215e19479608da66b0ea57e44b09a43b48e8862408874
 lengths 4 4 6 6
 lengths 6 6 4 4
 lengths 1 7 4 8
@@ -84,10 +84,10 @@ fresh prime 379 parameter 4884512370/4883794001
 fresh prime 383 parameter 4988452835/4987426001
 25 CRT steps verified. Each configuration checks 45 pairs and both sizes.
 exit status: 0
-wall time: 1 s
+wall time: 2 s
 
 $ python3 -I checks/verify_5_planar.py
-inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+inputs: dee1a749b10d3baf313215e19479608da66b0ea57e44b09a43b48e8862408874
 cyclic cubic: 20 edges, ranks (5,4), generator substitution, discriminant 169
 quartic: off-line squares 3,4,9, six axis samples, generated degree four
 exit status: 0

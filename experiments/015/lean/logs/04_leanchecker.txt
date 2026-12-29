@@ -1,5 +1,5 @@
 $ lake env leanchecker -v DistanceFields
-inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+inputs: dee1a749b10d3baf313215e19479608da66b0ea57e44b09a43b48e8862408874
 replaying DistanceFields.CubicInfinite
 replaying DistanceFields.Geometry
 replaying DistanceFields.PlanarMetric
@@ -31,4 +31,4 @@ replaying DistanceFields.Main
 replaying DistanceFields.IntegerCubic
 replaying DistanceFields
 exit status: 0
-wall time: 51 s
+wall time: 245 s

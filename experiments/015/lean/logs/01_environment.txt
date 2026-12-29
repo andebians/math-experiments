@@ -1,19 +1,19 @@
-date (UTC): 2026-12-23 09:45:38
+date (UTC): 2026-12-29 14:37:49
 system: Darwin 27.3.0 arm64
 elan: elan 4.5.0 (36ddaff58 2026-11-30)
 lean-toolchain: leanprover/lean4:v4.34.1
 lean: Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 lake: Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
 python3: Python 3.15.3
-git: parent commit d117d939377e7790101dc84851d8125e9631bd68
+git: parent commit 5a5e254d4a6227461c79118f3cb5dc57d5b3173d
 
-inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c (SHA-256 of the list below)
+inputs: dee1a749b10d3baf313215e19479608da66b0ea57e44b09a43b48e8862408874 (SHA-256 of the list below)
 
 SHA-256 of the input files (git ls-files --cached --others --exclude-standard,
 without logs/, *.md, and hidden files and directories other than .gitignore):
 62317c448d7836c0db2109c88ac5ab5dfa895452e432bf809dcf09fa83ebca9f  .gitignore
-a2080de060ca8b36d173eba62b9b1576d4bb48266e18a9c23e1f95c67ed0a5a0  DistanceFields.lean
-4c3186f8636c6f6526c84720e76fdd931bdcfd140343202dea4de3241cb449f5  DistanceFields/Audit.lean
+8a292dcf8f243356a14c9a933508d84161f9928f98a7bf569b8df1bf21124858  DistanceFields.lean
+892aaedec4524990e60e9b85ea9382b20af8eb231e65e432530ad6e9ea423fb9  DistanceFields/Audit.lean
 27e3ecef4acc6dc6ff2d2499c6c02adbcd1a4b44e93935d7bd681970bfb08fd5  DistanceFields/Basic.lean
 18b0a2b84a765ba5ef516dda0500e30722bd97f8021f983deec3b4ccbb5d4d0c  DistanceFields/Converse.lean
 7bd46106cc0eabce3befe336c1a885e47a460a73762ce97bc499a37d605f2590  DistanceFields/CubicClasses.lean
@@ -40,7 +40,7 @@ fe15516e2b5fad4ad1594e970f530ef521a1f91f24ad0eb9f83f505dd1d6b7b5  DistanceFields
 f597f7547e0330dde924d3c5edc277b61140e7130e6551177ebbf4678f73bd54  DistanceFields/Prescribed.lean
 22560489e554960b0ccb4fd6845f32d16baffd185be31a825e1790a3df7afda4  DistanceFields/Quadric.lean
 cf9c2773b1b7e09fddc9a16105de28d1312b9d95658311c88a4b522ca0062b29  DistanceFields/Sides.lean
-9b8f277703d98166902faa2f79eb04e96023a28079b8807e6b9e74b57ba19209  DistanceFields/Supplements.lean
+6f3e10ca2d46b817c9c0fca2a628574ac9844e50425f3c20537f3af7c3d0c31e  DistanceFields/Supplements.lean
 a045f3047517e31924cc5ffd8f85d5d9729543dac23d062da08dffb2a876daf2  DistanceFields/Transfer.lean
 bfea443822ae1560013b3b5cb974a0c319f33f0fac9418bf898620ad79ab07a2  certxiv.json
 1245833c35b657ba3ed755c69a5b14fb3f69ab7d5a1941bc6a7c300980e0dbf8  checks/nf.py
@@ -52,9 +52,9 @@ c0357b8681ad3a203d6d84df565144f33ccdff48b7ffae97c06968aeeaf0d5ef  checks/verify_
 c71049cb3380b4a97d00ab32c32c7da3800d19e6a73450d5bba2aa3d7706e204  lake-manifest.json
 53d425e22564628479c1eb173fb4188e8fa59080c76a7c538bf81a353c7dd3bd  lakefile.toml
 d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
-f58f49124c6b510019cabc98e09093a8313c666e4a7def7e84f0dce52d1e2bed  paper/note.pdf
-4aa3a0bb51dbd1403f3e94ff9b7c0de09b3f66f62faa07e8ff7348b2a3dc8a05  paper/note.tex
+b60e3ccf61f32cab56750cbea297064ccce9d7ca8aaee4c5eaaef620f2e69e1e  paper/note.pdf
+e185fd123cb788d5399080a5988d308461421ec7f9553a11528316f09b21e518  paper/note.tex
 df131cc861ff4c9f4619a4a2879d82fb59a072d0ac7f00a706d824e63f10e0e8  tools/AllAxioms.lean
 5fd16521b67fb5584c0bcc34a36c669eb794bd9ec67d836f65135c6eb09c1048  tools/replay.sh
 0ca867a400509f4b53f35e63516d317d8e785e903dfcd7f5ad710488dd835812  verify.sh
-inputs at the end of the run: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
+inputs at the end of the run: dee1a749b10d3baf313215e19479608da66b0ea57e44b09a43b48e8862408874

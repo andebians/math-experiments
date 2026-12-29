@@ -83,7 +83,7 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #check DistanceFields.Paper.theorem_6
 #check DistanceFields.Planar.sharp
 
--- Statements added in the final form of version 4.
+-- Remaining assertions of Theorems 3 to 6.
 #print axioms DistanceFields.Paper.theorem_3
 #print axioms DistanceFields.Paper.theorem_4
 #print axioms DistanceFields.Paper.theorem_5_six_points

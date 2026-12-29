@@ -1,35 +1,35 @@
 $ lake build
-inputs: fe69656dd81d98ba472fb9f4c0bdebb31b4ce1651465e2bc52af252eb21de81c
-✔ [8924/8954] Built DistanceFields.CubicPrimes (1.0s)
-✔ [8925/8954] Built DistanceFields.Linear (4.4s)
-✔ [8926/8954] Built DistanceFields.Basic (5.2s)
-✔ [8927/8954] Built DistanceFields.Pencil (4.2s)
-✔ [8928/8954] Built DistanceFields.Transfer (3.7s)
-✔ [8929/8954] Built DistanceFields.Normal (8.5s)
-✔ [8930/8954] Built DistanceFields.Geometry (5.6s)
-✔ [8931/8954] Built DistanceFields.Dense (4.7s)
-✔ [8932/8954] Built DistanceFields.Quadric (5.2s)
-✔ [8933/8954] Built DistanceFields.Main (5.6s)
-✔ [8934/8954] Built DistanceFields.Defect (4.6s)
-✔ [8935/8954] Built DistanceFields.Poles (9.4s)
-✔ [8936/8954] Built DistanceFields.Examples (4.2s)
-✔ [8937/8954] Built DistanceFields.PlanarRank (4.5s)
-✔ [8938/8954] Built DistanceFields.Sides (4.8s)
-✔ [8939/8954] Built DistanceFields.IntegerCubic (4.9s)
-✔ [8940/8954] Built DistanceFields.PlanarMetric (4.9s)
-✔ [8941/8954] Built DistanceFields.CubicEnlarge (4.4s)
-✔ [8942/8954] Built DistanceFields.Prescribed (4.0s)
-✔ [8943/8954] Built DistanceFields.Converse (5.1s)
-✔ [8944/8954] Built DistanceFields.PlanarBound (4.1s)
-✔ [8945/8954] Built DistanceFields.CubicEdges (4.4s)
-✔ [8946/8954] Built DistanceFields.CubicClasses (4.8s)
-✔ [8947/8954] Built DistanceFields.PlanarSharp (4.8s)
-✔ [8948/8954] Built DistanceFields.CubicSpecialize (4.0s)
-✔ [8949/8954] Built DistanceFields.HexagonFamily (6.6s)
-✔ [8950/8954] Built DistanceFields.CubicInfinite (4.4s)
-✔ [8951/8954] Built DistanceFields.Supplements (3.8s)
-✔ [8952/8954] Built DistanceFields (4.3s)
-ℹ [8953/8954] Built DistanceFields.Audit (3.6s)
+inputs: dee1a749b10d3baf313215e19479608da66b0ea57e44b09a43b48e8862408874
+✔ [8924/8954] Built DistanceFields.CubicPrimes (4.2s)
+✔ [8925/8954] Built DistanceFields.Linear (25s)
+✔ [8926/8954] Built DistanceFields.Basic (26s)
+✔ [8927/8954] Built DistanceFields.Pencil (10s)
+✔ [8928/8954] Built DistanceFields.Transfer (10s)
+✔ [8929/8954] Built DistanceFields.Normal (12s)
+✔ [8930/8954] Built DistanceFields.Geometry (9.7s)
+✔ [8931/8954] Built DistanceFields.Dense (10s)
+✔ [8932/8954] Built DistanceFields.Quadric (12s)
+✔ [8933/8954] Built DistanceFields.Defect (12s)
+✔ [8934/8954] Built DistanceFields.Main (13s)
+✔ [8935/8954] Built DistanceFields.Sides (12s)
+✔ [8936/8954] Built DistanceFields.PlanarRank (11s)
+✔ [8937/8954] Built DistanceFields.Examples (12s)
+✔ [8938/8954] Built DistanceFields.PlanarMetric (11s)
+✔ [8939/8954] Built DistanceFields.Prescribed (12s)
+✔ [8940/8954] Built DistanceFields.Poles (28s)
+✔ [8941/8954] Built DistanceFields.IntegerCubic (14s)
+✔ [8942/8954] Built DistanceFields.PlanarBound (16s)
+✔ [8943/8954] Built DistanceFields.CubicEnlarge (15s)
+✔ [8944/8954] Built DistanceFields.Converse (17s)
+✔ [8945/8954] Built DistanceFields.CubicClasses (18s)
+✔ [8946/8954] Built DistanceFields.CubicEdges (15s)
+✔ [8947/8954] Built DistanceFields.PlanarSharp (13s)
+✔ [8948/8954] Built DistanceFields.CubicSpecialize (15s)
+✔ [8949/8954] Built DistanceFields.HexagonFamily (21s)
+✔ [8950/8954] Built DistanceFields.CubicInfinite (14s)
+✔ [8951/8954] Built DistanceFields.Supplements (12s)
+✔ [8952/8954] Built DistanceFields (10s)
+ℹ [8953/8954] Built DistanceFields.Audit (6.8s)
 info: DistanceFields/Audit.lean:13:0: 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields/Audit.lean:14:0: 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields/Audit.lean:15:0: 'DistanceFields.Paper.theorem_1_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -282,10 +282,12 @@ info: DistanceFields/Audit.lean:102:0: DistanceFields.Paper.theorem_6_sharp :
 info: DistanceFields/Audit.lean:103:0: DistanceFields.Paper.theorem_6_sharp_infinite :
   ∃ A B,
     A.Infinite ∧
-      affineSpan ℝ A = ⊤ ∧
-        affineSpan ℝ B = ⊤ ∧
-          (∀ a ∈ A, ∀ b ∈ B, ∃ z, DistanceFields.sqDist a b = ↑z) ∧
-            DistanceFields.distField A B = ℚ⟮√5, √7⟯ ∧ Module.finrank ℚ ↥(DistanceFields.distField A B) = 4
+      B.Finite ∧
+        B.ncard = 3 ∧
+          affineSpan ℝ A = ⊤ ∧
+            affineSpan ℝ B = ⊤ ∧
+              (∀ a ∈ A, ∀ b ∈ B, ∃ z, DistanceFields.sqDist a b = ↑z) ∧
+                DistanceFields.distField A B = ℚ⟮√5, √7⟯ ∧ Module.finrank ℚ ↥(DistanceFields.distField A B) = 4
 Build completed successfully (8954 jobs).
 exit status: 0
-wall time: 76 s
+wall time: 194 s
