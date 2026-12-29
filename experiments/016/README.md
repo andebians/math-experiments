@@ -51,6 +51,10 @@ sh tools/verify_lean.sh
 
 The directory [lean](lean/) is a copy of [andebians/experiment-016-lean](https://github.com/andebians/experiment-016-lean) at commit `1ee5eccdeb6b2ff5524a4f28894c5588b8264478`.
 
+## Publication on certXiv
+
+Version 2 is published as [certxiv:2612.00214v1](https://certxiv.org/abs/certxiv:2612.00214v1) (29 December 2026), bound to commit `1ee5ecc`. certXiv's replay and AI review are recorded on the article page; an AI review is not human peer review.
+
 ## Revision history
 
 - Version 2, 29 December 2026: all four theorems formalised in Lean; shorter proofs of Theorems 1, 2 and 4(b); Theorem 2 for arbitrary pairwise incomparable sets; Theorem 4(b) without the condition m ≥ 3.
