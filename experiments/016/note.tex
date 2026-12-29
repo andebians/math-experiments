@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sperner compression and flag-complex duality for power maps in finite groups},
+  pdfauthor={Andreas Bernhard},
+  pdfsubject={Math Experiments 016, version 1}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+
+\title{Sperner compression and flag-complex duality\\for power maps in finite groups}
+\author{Andreas Bernhard\thanks{Math Experiments 016, version 1. Text, proofs and programs were generated primarily by AI systems under human direction. No human expert has reviewed them. Section~\ref{sec:verif} states what is checked by computer and what is not.}}
+\date{29 December 2026}
+\emergencystretch=3em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite group $G$ and an integer $t$, write $P_t(x)=x^t$. Two finite groups $G$ and $H$ are all-power equivalent ($G\sim_2 H$) if a single bijection $f:G\to H$ intertwines $P_t$ for every $t\in\Z$, and $k$-wise power equivalent ($G\sim_5^{(k)} H$) if every $k$-element set of exponents admits a common intertwining bijection. First, we restate all-power equivalence, for arbitrary finite groups, as isomorphism of the posets of cyclic subgroups of prime power order together with the graph of commutation between different primes; this is a reformulation of a theorem of Fernandes, Qureshi, Reis and Ribas. Second, we prove a compression theorem: whenever $G$ and $H$ have prime divisors among a set of $m\le\binom{k}{\lfloor k/2\rfloor}$ primes, a single witness bijection for one explicit set of at most $k$ exponents implies $G\sim_2 H$, with no structural assumptions on $G$ or $H$. The exponents come from antichains, that is, from completely separating systems in the sense of Dickson and Spencer. Thus the $k$-wise hierarchy stabilises on all finite groups with $m$ prime divisors at $k\le (1+o(1))\log_2 m$ rather than $k=m$; for example, four exponents suffice for up to six prime divisors and six exponents for up to twenty. Third, for groups of squarefree exponent whose cross-prime commutation is star-shaped around one prime, such as the non-solvable group $\F_{11}^3\rtimes A_5$, we give a short proof that two explicit exponents suffice alongside the numbers of elements of each order; this is a special case of an earlier note of the author on colourings of the graph of mixed prime pairs. Finally, Sperner's theorem shows that every $k$-subset of $\Z$ lies in some monoid $\{t:p_a\mid t\Rightarrow p_b\mid t\}$, $a\ne b$, if and only if $m>\binom{k}{\lfloor k/2\rfloor}$, and a bipartite parity-deck construction produces abstract power systems, not groups, that separate $k$-wise from all-power equivalence whenever $m>\binom{k}{\lfloor k/2\rfloor}$ and $m\ge 3$. An example for $k=2$, $m=3$ was known. Whether finite groups can do so for some $k\ge2$ remains open.
+\end{abstract}
+
+\section{Introduction and main results}
+
+Let $G$ and $H$ be finite groups. For each integer $t\in\Z$, the $t$-th power map $P_t:G\to G$, $P_t(x)=x^t$, defines a functional digraph on $G$. A bijection $f:G\to H$ is a \emph{witness} for a set of exponents $S\subseteq\Z$ if
+\[
+ f(x^t)=f(x)^t \qquad (x\in G,\ t\in S).
+\]
+Following the equivalence hierarchy introduced by Fernandes, Qureshi, Reis and Ribas~\cite{FQRR} (see Qureshi and Reis~\cite{QR} for the individual functional digraphs), write $G\sim_2 H$ if some bijection $f:G\to H$ witnesses all $t\in\Z$ simultaneously, and write $G\sim_5^{(k)} H$ ($k\ge 1$) if every subset $S\subseteq\Z$ with $|S|\le k$ admits a witness $f_S:G\to H$, allowed to depend on $S$. In particular, $\sim_5^{(1)}$ is individual power-digraph equivalence ($\sim_5$ in~\cite{FQRR}). By \cite[Theorem~1.7]{FQRR}, $G\sim_2H$ holds if and only if the power graphs of $G$ and $H$ are isomorphic, and if and only if their inclusion digraphs of cyclic subgroups, weighted by order, are isomorphic. Problem~6.1 of~\cite{FQRR} asks whether $\sim_5^{(1)}$ implies $\sim_2$. It does not: a pair of order $4374$ was given in~\cite{omega}, a pair of order $288$ and infinite families in~\cite{four}, and further families in~\cite{ten,eleven}.
+
+Once $k=1$ separates from $\sim_2$, the central structural question is how many exponents tested simultaneously force a single bijection for all integer powers, and what combinatorial invariant governs the threshold $k$. One exponent per prime divisor always suffices~\cite{perprime}; this is the case $A_i=\{i\}$ of the argument below. Call two primes mixed for $G$ if some, but not all, pairs of non-trivial elements of the respective prime power orders commute. If the graph of mixed pairs is $k$-colourable with $k\ge2$, then $\sim_5^{(k)}$ implies $\sim_2$~\cite{colouring}. This bound can be smaller or larger than the one of Theorem~\ref{thm:sperner}, which does not depend on the mixed pairs. Two exponents are known to suffice for groups whose exponent is a product of three primes, two of which commute always or never~\cite[Theorem~3]{ten} (given one image size), and for split extensions $A\rtimes B$ in which $A$ and $B$ are abelian of coprime orders~\cite[Theorem~1]{eleven}. The notes~\cite{perprime,colouring,nine} are AI-generated addenda in the author's archive and have not been refereed.
+
+Theorem~\ref{thm:flag} is the form in which we use $\sim_2$. It is not new in substance. By \cite[Theorem~1.7]{FQRR}, $\sim_2$ is determined by the poset of all cyclic subgroups with their orders. A cyclic subgroup is the product of its primary parts, and cyclic subgroups of coprime orders lie in a common cyclic subgroup exactly when they commute, so this poset and the data below determine each other. The version with bijections of elements is \cite[Proposition~6]{four}, and the case of squarefree exponent is \cite[Lemma~1]{ten}. The passage from element trees to subgroup trees and the replacement of one primary component at a time are also in~\cite{perprime}. We include a proof because Theorem~\ref{thm:sperner} uses this surgery. For a finite group $G$ and a prime $p$, let $G_p=\{x\in G : \ord(x)=p^h\text{ for some }h\ge 0\}$ be the set of $p$-power elements of $G$, and let $\mathcal C_p(G)$ be the poset of cyclic $p$-subgroups of $G$ ordered by inclusion, rooted at $\{1\}$ and graded by height $h$ ($|C|=p^h$). Given distinct primes $p_1<\dots<p_m$, define the \emph{$m$-partite primary commutation graph} $\Gamma(G)$ on the vertex set
+\[
+ V(\Gamma(G))=\bigsqcup_{i=1}^m \bigl(\mathcal C_{p_i}(G)\setminus\{\{1\}\}\bigr)
+\]
+by placing an undirected edge between $C\in\mathcal C_{p_i}(G)\setminus\{\{1\}\}$ and $D\in\mathcal C_{p_j}(G)\setminus\{\{1\}\}$ ($i\ne j$) whenever $cd=dc$ for all $c\in C$ and $d\in D$. Its \emph{flag complex} (clique complex) $\Delta(\Gamma(G))$ consists of all pairwise adjacent subsets $K\subseteq V(\Gamma(G))$, the empty clique $\emptyset$ included; since $\Gamma(G)$ is $m$-partite, every clique $K\in\Delta(\Gamma(G))$ contains at most one vertex from each part. Write $\pi(G)$ for the set of prime divisors of $|G|$.
+
+\begin{theorem}[Flag-complex characterisation of all-power equivalence]\label{thm:flag}
+Let $G$ be a finite group with $\pi(G)=\{p_1,\dots,p_m\}$.
+\begin{enumerate}
+\item[\textup{(a)}] Every element $x\in G$ admits a unique decomposition $x=x_1\cdots x_m$ with $x_i\in G_{p_i}$ and $x_i x_j=x_j x_i$ for all $1\le i,j\le m$. Sending $x$ to $K(x)=\{\langle x_i\rangle : x_i\ne 1\}$ maps $G$ surjectively onto the flag complex $\Delta(\Gamma(G))$, and the fibre over each clique $K\in\Delta(\Gamma(G))$ has cardinality $\prod_{C\in K}\varphi(|C|)$. In particular,
+\[
+ |G|=\sum_{K\in\Delta(\Gamma(G))}\ \prod_{C\in K}\varphi(|C|).
+\]
+\item[\textup{(b)}] Two finite groups $G$ and $H$ satisfy $G\sim_2 H$ if and only if $\pi(G)=\pi(H)$ and, writing $\pi(G)=\{p_1,\dots,p_m\}$, there exist poset isomorphisms $\alpha_i:\mathcal C_{p_i}(G)\xrightarrow{\sim}\mathcal C_{p_i}(H)$ ($1\le i\le m$) such that for all $1\le i<j\le m$ and all non-trivial $C\in\mathcal C_{p_i}(G)$, $D\in\mathcal C_{p_j}(G)$,
+\[
+ \{C,D\}\in E(\Gamma(G))\iff \{\alpha_i(C),\alpha_j(D)\}\in E(\Gamma(H)).
+\]
+\end{enumerate}
+\end{theorem}
+
+Cameron and Ghosh~\cite{CG} conjectured, and Cameron~\cite{Cam} proved, that finite groups with isomorphic undirected power graphs have the same number of elements of each order; Cameron showed that the undirected power graph determines the directed one up to isomorphism. Aalipour, Akbari, Cameron, Nikandish and Shaveisi~\cite{AACNS} studied the enhanced power graph, in which $x$ and $y$ are joined when $\langle x,y\rangle$ is cyclic. On elements of coprime prime-power orders, $\langle x,y\rangle$ is cyclic precisely when $xy=yx$, so $\Gamma(G)$ is the cross-primary quotient of the enhanced power graph on cyclic primary subgroups. Theorem~\ref{thm:flag} shows that the \emph{exponent-labelled} directed power graph $(G,(P_t)_{t\in\Z})$ is governed completely by the primary trees $\mathcal C_{p_i}(G)$ together with the flag complex $\Delta(\Gamma(G))$.
+
+Our second theorem combines Theorem~\ref{thm:flag} with antichains from the middle layer of $\mathcal P(\{1,\dots,k\})$. An assignment of pairwise incomparable sets $A_i\subseteq\{1,\dots,k\}$ to $m$ points is a completely separating system in the sense of Dickson~\cite{Dickson}, and Spencer~\cite{Spencer} observed that by Sperner's theorem~\cite{Sperner} the least possible $k$ is determined by $m\le\binom{k}{\lfloor k/2\rfloor}$. The combinatorics is therefore classical; what the theorem adds is that such a system of exponents suffices for all power maps of arbitrary finite groups. This lowers the bound of~\cite{perprime} from $m$ to about $\log_2m$ exponents.
+
+\begin{theorem}[Sperner compression]\label{thm:sperner}
+Let $k\ge 1$ and let $p_1<\dots<p_m$ be distinct primes with
+\begin{equation}\label{eq:sperner-bound}
+ m\le\binom{k}{\lfloor k/2\rfloor}.
+\end{equation}
+Define a set $S_0=\{t_1,\dots,t_k\}$ of at most $k$ positive integers as follows (for small $m$ some $t_j$ may coincide): for $k=1$, put $S_0=\{p_1\}$ if $m=1$ and $S_0=\{1\}$ if $m=0$; for $k\ge 2$, choose $m$ distinct subsets $A_1,\dots,A_m\subseteq\{1,\dots,k\}$ of uniform cardinality $r=\lceil k/2\rceil$ and put
+\[
+ t_j=\prod_{i\,:\,j\in A_i} p_i \qquad (1\le j\le k),
+\]
+with the empty product equal to~$1$. Let $G$ and $H$ be any two finite groups with $\pi(G),\pi(H)\subseteq\{p_1,\dots,p_m\}$. If $S_0$ admits a witness bijection $f:G\to H$, then $G\sim_2 H$.
+
+Consequently, for all finite groups $G$ and $H$ with at most $\binom{k}{\lfloor k/2\rfloor}$ prime divisors, $G\sim_5^{(k)} H$ implies $G\sim_2 H$.
+\end{theorem}
+
+Theorem~\ref{thm:sperner} imposes no solvability, split-extension, or abelian-Sylow hypothesis on $G$ or $H$. The resulting threshold $k(m)=\min\{k\ge 1:\binom{k}{\lfloor k/2\rfloor}\ge m\}$ satisfies $k(m)=(1+o(1))\log_2 m$ by Stirling's formula:
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Number of exponents $k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+Maximum number of primes $\binom{k}{\lfloor k/2\rfloor}$ & 1 & 2 & 3 & 6 & 10 & 20 & 35 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For instance, four explicit exponents suffice for every finite group whose order has at most six distinct prime divisors; for $\{2,3,5,7,11\}$ ($m=5$), the four exponents $S_0=\{30,154,21,55\}$ already force all-power equivalence.
+
+When a group family has arbitrarily many prime divisors, can $k=2$ still suffice without abelian complements? In~\cite{eleven}, two radical exponents were proved sufficient for coprime split extensions $A\rtimes B$ with both $A$ and $B$ abelian. When $B$ is non-abelian, \cite{eleven} does not apply. The result of~\cite{ten} still covers three primes, for example $\F_5^3\rtimes S_3$ and $\F_7^3\rtimes A_4$, where elements of orders $2$ and $3$ never commute; it does not cover four primes, for example the non-solvable group $\F_{11}^3\rtimes A_5$. The result of~\cite{colouring} does: if no two spoke primes commute, all mixed pairs contain the hub, so the graph of mixed pairs is $2$-colourable. For squarefree exponent the two exponents chosen in the proof there satisfy the congruences of Theorem~\ref{thm:star}. Theorem~\ref{thm:star} is therefore not new; its proof is shorter because no trees have to be counted. It says that at squarefree exponent, whenever cross-prime commutation is star-shaped around a single hub prime $p_m$ (meaning no two spoke primes $p_1,\dots,p_{m-1}$ commute with each other), primitive roots modulo the primes allow a \emph{single} Chinese-remainder pair $\{s,t\}$ to separate all $m-1$ spokes simultaneously by cycle length and reconstruct the entire flag complex.
+
+\begin{theorem}[Star-commutation two-power theorem]\label{thm:star}
+Let $m\ge 2$, let $p_1<\dots<p_{m-1}$ and $p_m$ be $m$ distinct primes ($p_m\notin\{p_1,\dots,p_{m-1}\}$), and put $E=p_1\cdots p_m$. For each $1\le i\le m$, let $g_i$ be an integer whose residue modulo $p_i$ generates $(\Z/p_i\Z)^\times$ (taking $g_i=1$ if $p_i=2$). Choose positive integers $s,t$ satisfying
+\begin{align*}
+ p_m\mid s,\quad s&\equiv g_i\pmod{p_i}\quad (1\le i\le m-1),\\
+ p_1\cdots p_{m-1}\mid t,\quad t&\equiv g_m\pmod{p_m}.
+\end{align*}
+Let $G$ and $H$ be finite groups of exponent dividing $E$ that have the same number of elements of each order dividing $E$ (in particular, this holds whenever $G\sim_5^{(1)} H$). Assume that $G$ has no element of order $p_i p_j$ for $1\le i<j\le m-1$. If $\{s,t\}$ admits a witness bijection $f:G\to H$, then $G\sim_2 H$. In particular, $G\sim_5^{(2)} H$ implies $G\sim_2 H$ for all such groups, independently of $m$.
+\end{theorem}
+
+For the non-solvable four-prime group $G=\F_{11}^3\rtimes A_5$ of order $79{,}860=2^2\cdot 3\cdot 5\cdot 11^3$ and exponent $330=2\cdot3\cdot5\cdot11$, where $A_5\subset\operatorname{SL}_3(\F_{11})$ acts via its three-dimensional icosahedral representation (using $\sqrt{5}\equiv 4\pmod{11}$), every non-identity element of $A_5$ has prime order in $\{2,3,5\}$ and fixes a one-dimensional rotation axis in $\F_{11}^3$. By Theorem~\ref{thm:star}, every group $H$ of exponent dividing $330$ with the same number of elements of each order as $G$ and with a common witness for the pair $\{77,90\}$ satisfies $G\sim_2H$.
+
+Our fourth theorem shows that the threshold $\binom{k}{\lfloor k/2\rfloor}$ in Theorem~\ref{thm:sperner} cannot be raised by an argument that uses only the data of Theorem~\ref{thm:flag}: above it there are separating abstract power systems. These are not known to come from groups. For $k=2$ and $m=3$ the example with $85$ elements below is that of~\cite[Section~6]{nine}, given there for the primes $2,3,7$; the construction for all $k$ and $m$ is what part~(b) adds. Part~(a) is Sperner's theorem in the language of divisibility. Given distinct primes $p_1<\dots<p_m$:
+\begin{itemize}
+\item For each ordered pair $a\ne b$ in $\{1,\dots,m\}$, define the \emph{implication monoid}
+\[
+ \mathcal M_{a\to b}=\{t\in\Z : p_a\mid t \implies p_b\mid t\},
+\]
+which is a multiplicative submonoid of $\Z$ containing~$1$.
+\item An \emph{abstract primary flag-complex power system} over $\{p_1,\dots,p_m\}$ (of squarefree exponent $E=p_1\cdots p_m$) is a finite $m$-partite graph $\Gamma$ on disjoint finite vertex sets $V_1,\dots,V_m$ equipped with the element set
+\[
+ X(\Gamma)=\bigsqcup_{K\in\Delta(\Gamma)}\ \prod_{i\,:\,v_i\in K\cap V_i} \bigl((\Z/p_i\Z)\setminus\{0\}\bigr)
+\]
+and the integer power maps $P_t:X(\Gamma)\to X(\Gamma)$ ($t\in\Z$) sending a tuple $(r_i)_{v_i\in K}$ on a clique $K\in\Delta(\Gamma)$ to the tuple $(t r_i\bmod p_i)_{v_i\in K'}$ on the subclique $K'=\{v_i\in K : p_i\nmid t\}$.
+\end{itemize}
+By Theorem~\ref{thm:flag}, for every finite group $G$ of squarefree exponent dividing $E$, $(G,(P_t)_{t\in\Z})$ is isomorphic to $(X(\Gamma(G)),(P_t)_{t\in\Z})$ after a choice of a generator of each cyclic subgroup of prime order, and the proof of Theorem~\ref{thm:sperner} applies to all abstract primary flag-complex power systems whenever $m\le\binom{k}{\lfloor k/2\rfloor}$.
+
+\begin{theorem}[Sperner duality and flag-complex sharpness]\label{thm:duality}
+Let $k\ge 1$ and let $p_1<\dots<p_m$ be $m\ge 2$ distinct primes.
+\begin{enumerate}
+\item[\textup{(a)}] Every $k$-element subset $S\subseteq\Z$ is contained in $\mathcal M_{a\to b}$ for at least one ordered pair $a\ne b$ in $\{1,\dots,m\}$ if and only if
+\[
+ m>\binom{k}{\lfloor k/2\rfloor}.
+\]
+Moreover, when $k=2$ and $m=3$, every $2$-element subset $S\subseteq\Z$ is already contained in one of the three cyclic implication monoids $\mathcal M_{1\to 2}$, $\mathcal M_{2\to 3}$, $\mathcal M_{3\to 1}$.
+\item[\textup{(b)}] For every $k\ge 1$ and every $m>\binom{k}{\lfloor k/2\rfloor}$ with $m\ge 3$, there exist finite triangle-free $m$-partite graphs $\Gamma_X$ and $\Gamma_Y$ such that $X(\Gamma_X)$ and $X(\Gamma_Y)$ admit an intertwining bijection $\Phi_{a\to b}:X(\Gamma_X)\to X(\Gamma_Y)$ for each of the $m(m-1)$ implication monoids $\mathcal M_{a\to b}$ ($1\le a\ne b\le m$), and hence satisfy $X(\Gamma_X)\sim_5^{(k)} X(\Gamma_Y)$, while $X(\Gamma_X)\not\sim_2 X(\Gamma_Y)$.
+\end{enumerate}
+\end{theorem}
+
+For $k=1$ and $m=2>\binom{1}{0}=1$, the separation $G\sim_5^{(1)} H$ with $G\not\sim_2 H$ is realised by finite groups for any two primes~\cite[Corollary~3]{four}. For $k\ge 2$ (starting at $k=2$, $m=3$), we do not know whether finite groups can separate $\sim_5^{(k)}$ from $\sim_2$. In particular it remains open, as in~\cite{ten,eleven}, whether $G\sim_5^{(2)} H$ implies $G\sim_2 H$ for all finite groups; by Theorem~\ref{thm:sperner} a counterexample needs at least three prime divisors. Section~6 describes one attempt that fails. A search of arXiv and the web on 29~December 2026 and a comparison with the author's archive found no earlier statement of Theorem~\ref{thm:sperner} for $k<m$ or of Theorem~\ref{thm:duality}(b) for general $k$ and $m$. It was not exhaustive, MathSciNet and zbMATH were not consulted, and we make no priority claim.
+
+\section{Proof of Theorem~\ref{thm:flag}: Primary trees and the flag complex}
+
+\begin{lemma}[Primary decomposition]\label{lem:primary}
+Let $G$ be a finite group with $\pi(G)=\{p_1,\dots,p_m\}$. Every element $x\in G$ can be written uniquely as $x=x_1\cdots x_m$ such that $x_i\in G_{p_i}$ for each $i$ and $x_i x_j=x_j x_i$ for all $i,j$. Moreover, there exist positive integers $e_1,\dots,e_m$ depending only on $|G|$ such that $x_i=x^{e_i}$ for every $x\in G$ and every $1\le i\le m$.
+\end{lemma}
+\begin{proof}
+Write $|G|=\prod_{i=1}^m p_i^{a_i}$ with $a_i\ge 1$. By the Chinese remainder theorem, for each $1\le i\le m$ there is an integer $e_i\ge 1$ satisfying $e_i\equiv 1\pmod{p_i^{a_i}}$ and $e_i\equiv 0\pmod{p_j^{a_j}}$ for all $j\ne i$. Then $\sum_{i=1}^m e_i\equiv 1\pmod{|G|}$. For any $x\in G$, put $x_i=x^{e_i}$. Since $x^{|G|}=1$, the powers $x_1,\dots,x_m$ commute pairwise and $\prod_{i=1}^m x_i=x^{\sum_i e_i}=x$. Furthermore, $(x_i)^{p_i^{a_i}}=x^{e_i p_i^{a_i}}=1$ because $|G|$ divides $e_i p_i^{a_i}$, so $x_i\in G_{p_i}$.
+
+For uniqueness, suppose $x=y_1\cdots y_m$ with $y_i\in G_{p_i}$ pairwise commuting. Because the $y_j$ commute, $x^{e_i}=\prod_{j=1}^m y_j^{e_i}$. For $j\ne i$, $\ord(y_j)\mid p_j^{a_j}\mid e_i$, so $y_j^{e_i}=1$; for $j=i$, $\ord(y_i)\mid p_i^{a_i}\mid (e_i-1)$, so $y_i^{e_i}=y_i$. Hence $y_i=x^{e_i}=x_i$.
+\end{proof}
+
+\begin{lemma}[Injectivity of coloured element-tree encoding]\label{lem:tree-decode}
+Let $p$ be a prime, let $G$ and $H$ be finite groups, and let $\Sigma$ be any colour set. Suppose $\gamma_G:\mathcal C_p(G)\to\Sigma$ and $\gamma_H:\mathcal C_p(H)\to\Sigma$ are colourings of the cyclic $p$-subgroup posets, extended to elements $z\in G_p$ and $w\in H_p$ via $\widetilde\gamma_G(z)=\gamma_G(\langle z\rangle)$ and $\widetilde\gamma_H(w)=\gamma_H(\langle w\rangle)$. If there is a bijection $h:G_p\to H_p$ satisfying $h(z^p)=h(z)^p$ and $\widetilde\gamma_G(z)=\widetilde\gamma_H(h(z))$ for all $z\in G_p$, then:
+\begin{enumerate}
+\item[\textup{(a)}] There exists an order-preserving poset isomorphism $\alpha:\mathcal C_p(G)\xrightarrow{\sim}\mathcal C_p(H)$ satisfying $\gamma_G(C)=\gamma_H(\alpha(C))$ for all $C\in\mathcal C_p(G)$.
+\item[\textup{(b)}] Any order-preserving poset isomorphism $\alpha:\mathcal C_p(G)\xrightarrow{\sim}\mathcal C_p(H)$ lifts to a bijection $g:G_p\to H_p$ satisfying $\langle g(z)\rangle=\alpha(\langle z\rangle)$ and $g(z^t)=g(z)^t$ for all $z\in G_p$ and all $t\in\Z$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In $\mathcal C_p(G)$, every non-trivial cyclic $p$-subgroup $C$ of order $p^r$ ($r\ge 1$) has a unique maximal proper subgroup $C^p$ of order $p^{r-1}$, so the Hasse diagram of $\mathcal C_p(G)$ is a tree rooted at $\{1\}$ with parent map $C\mapsto C^p$. Likewise, the functional digraph $T(G_p)$ of $z\mapsto z^p$ on $G_p$ is a rooted tree at $1$ (ignoring the self-loop $1^p=1$), in which the children of $1$ are the elements of order $p$, and the children of an element $x$ of order $p^r$ ($r\ge 1$) are the elements $y\in G_p$ with $y^p=x$ (all of order $p^{r+1}$).
+
+For any non-trivial $C\in\mathcal C_p(G)$ of order $p^r$, write $C^\times=C\setminus C^p$ for its set of $\varphi(p^r)=p^{r-1}(p-1)$ generators. If $r=1$, $C^\times$ consists of $p-1$ children of $1$ in $T(G_p)$. If $r\ge 2$, $C\cong\Z/p^r\Z$, so the $p$-th power map sends $C^\times$ surjectively and $p$-to-$1$ onto $(C^p)^\times$. Consequently, for every generator $x\in(C^p)^\times$ of a subgroup $C_0=C^p$ of order $p^{r-1}$ ($r\ge 2$), each child subgroup $C$ of $C_0$ in $\mathcal C_p(G)$ contributes \emph{exactly $p$ children} of $x$ in $T(G_p)$, whereas at the root $x=1$ ($C_0=\{1\}$) each child subgroup $C$ of order $p$ contributes \emph{exactly $p-1$ children} of $1$ in $T(G_p)$.
+
+By bottom-up induction from maximum height down to $\{1\}$, the isomorphism class $\Phi(\mathcal C_{\ge C})$ of the $\widetilde\gamma_G$-coloured element subtree $T_x$ rooted at a generator $x$ of $C$ depends only on the isomorphism class of the $\gamma_G$-coloured subgroup subtree $\mathcal C_{\ge C}$ rooted at $C$, and $\Phi$ is injective: the root colour of $T_x$ recovers $\gamma_G(C)$, and dividing the multiplicity of each coloured element-subtree type among the children of $x$ by $p$ (when $C\ne\{1\}$) or by $p-1$ (when $C=\{1\}$) uniquely recovers the multiset of coloured subgroup-subtree types of the children of $C$. Since $h:T(G_p)\to T(H_p)$ is a colour-preserving rooted-tree isomorphism (as $h(1)=1$ is the unique fixed point of $P_p$), $\Phi(\mathcal C_p(G))=\Phi(\mathcal C_p(H))$, and injectivity of $\Phi$ yields~(a).
+
+For~(b), note first that $\alpha$ preserves height from the root $\{1\}$, so $|\alpha(C)|=|C|$ for all $C\in\mathcal C_p(G)$. Choose a generator $x(C)\in C^\times$ for each $C\ne\{1\}$ in $\mathcal C_p(G)$ and $y(D)\in D^\times$ for each $D\ne\{1\}$ in $\mathcal C_p(H)$ by top-down induction on the height $r\ge 1$: at $r=1$ pick any generators $x(C)\in C^\times$ and $y(\alpha(C))\in\alpha(C)^\times$; having chosen $x(C_0)$ and $y(\alpha(C_0))$ at height $r-1\ge 1$, for each child $C$ of $C_0$ choose $x(C)\in C^\times$ with $x(C)^p=x(C_0)$ and $y(\alpha(C))\in\alpha(C)^\times$ with $y(\alpha(C))^p=y(\alpha(C_0))$ (which exist by surjectivity of $C^\times\to C_0^\times$). By induction on $s$, $x(C)^{p^s}=x(C^{p^s})$ and $y(\alpha(C))^{p^s}=y(\alpha(C^{p^s}))$ whenever $0\le s<r$.
+
+Since $G_p=\{1\}\sqcup\bigsqcup_{C\ne\{1\}} C^\times$, define $g:G_p\to H_p$ by $g(1)=1$ and $g(x(C)^u)=y(\alpha(C))^u$ for every $C\ne\{1\}$ of order $p^r$ and every $1\le u<p^r$ with $\gcd(u,p)=1$. This is a bijection satisfying $\langle g(z)\rangle=\alpha(\langle z\rangle)$. For any $t\in\Z$ and $z=x(C)^u$ ($|C|=p^r$, $\gcd(u,p)=1$), write $t=p^s v$ with $s\ge 0$ and $\gcd(v,p)=1$ (or $t=0$, where $g(z^0)=g(1)=1=g(z)^0$). If $s\ge r$, then $z^t=1$ and $g(z)^t=1$. If $0\le s<r$, then $C^{p^s}$ has order $p^{r-s}>1$ and $\gcd(uv,p)=1$; reducing $uv$ modulo $p^{r-s}$ shows
+\[
+ g(z^t)=g\bigl(x(C)^{p^s uv}\bigr)=g\bigl(x(C^{p^s})^{uv}\bigr)=y\bigl(\alpha(C^{p^s})\bigr)^{uv}=\bigl(y(\alpha(C))^{p^s}\bigr)^{uv}=\bigl(y(\alpha(C))^u\bigr)^t=g(z)^t.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flag}]
+\emph{Part~\textup{(a)}.} The first assertion is Lemma~\ref{lem:primary}. Two cyclic subgroups $C=\langle x_i\rangle$ and $D=\langle x_j\rangle$ ($i\ne j$, $x_i\ne 1$, $x_j\ne 1$) commute elementwise if and only if their generators $x_i$ and $x_j$ commute, because $x_i x_j=x_j x_i$ implies $x_i^a x_j^b=x_j^b x_i^a$ for all $a,b\in\Z$. Thus a tuple $(x_1,\dots,x_m)\in G_{p_1}\times\cdots\times G_{p_m}$ consists of pairwise commuting elements if and only if $K=\{\langle x_i\rangle : x_i\ne 1\}$ is a clique of $\Gamma(G)$. Fixing such a clique $K$, each $C\in K$ has $\varphi(|C|)$ generators $x_i$ with $\langle x_i\rangle=C$, while the remaining coordinates have $x_i=1$; multiplying these choices gives $\prod_{C\in K}\varphi(|C|)$ elements in the fibre over $K$.
+
+\emph{Part~\textup{(b)}, sufficiency.} If $\pi(G)=\pi(H)=\emptyset$, then $|G|=|H|=1$ and $G\sim_2 H$ trivially. Otherwise let $\alpha_i:\mathcal C_{p_i}(G)\xrightarrow{\sim}\mathcal C_{p_i}(H)$ ($1\le i\le m$) be poset isomorphisms preserving $E(\Gamma)$. Note that if $C'\le C$ in $\mathcal C_{p_i}(G)$ and $\{C,D\}\in E(\Gamma(G))$, then $\{C',D\}\in E(\Gamma(G))$. By Lemma~\ref{lem:tree-decode}(b), each $\alpha_i$ lifts to a bijection $g_i:G_{p_i}\to H_{p_i}$ satisfying $\langle g_i(z)\rangle=\alpha_i(\langle z\rangle)$ and $g_i(z^t)=g_i(z)^t$ for all $z\in G_{p_i}$ and $t\in\Z$. For any $x=x_1\cdots x_m\in G$ as in part~(a), the images $g_1(x_1),\dots,g_m(x_m)$ pairwise commute in $H$ because $\alpha_1,\dots,\alpha_m$ preserve $E(\Gamma)$. Hence $g(x)=g_1(x_1)\cdots g_m(x_m)$ defines a bijection $g:G\to H$ (with inverse $y_1\cdots y_m\mapsto g_1^{-1}(y_1)\cdots g_m^{-1}(y_m)$), and for every $t\in\Z$,
+\[
+ g(x^t)=g(x_1^t\cdots x_m^t)=g_1(x_1^t)\cdots g_m(x_m^t)=g_1(x_1)^t\cdots g_m(x_m)^t=\bigl(g_1(x_1)\cdots g_m(x_m)\bigr)^t=g(x)^t.
+\]
+
+\emph{Part~\textup{(b)}, necessity.} Suppose $f:G\to H$ witnesses all $t\in\Z$. Then $|G|=|H|$, $f(1)=f(x^0)=f(x)^0=1$, and $\ord(f(x))=\ord(x)$ for all $x\in G$ (since $x^t=1\iff f(x)^t=1$). Thus $\pi(G)=\pi(H)$, and $f$ restricts to bijections $h_i^{(0)}:G_{p_i}\to H_{p_i}$ ($1\le i\le m$) intertwining $P_{p_i}$. Moreover, for $i\ne j$, $z\in G_{p_i}$ and $w\in G_{p_j}$ commute if and only if there exists $x\in G$ with primary components $x^{e_i}=z$ and $x^{e_j}=w$ (where $e_1,\dots,e_m$ are the integers of Lemma~\ref{lem:primary}, which depend only on $|G|=|H|$); applying $f$ shows that $z$ and $w$ commute in $G$ if and only if $h_i^{(0)}(z)$ and $h_j^{(0)}(w)$ commute in $H$.
+
+We now perform one-prime-at-a-time surgery for $k=1,2,\dots,m$ to construct bijections $h_1^{(k)},\dots,h_m^{(k)}$ ($h_j^{(k)}:G_{p_j}\to H_{p_j}$) such that:
+\begin{enumerate}
+\item[(i)] each $h_j^{(k)}$ intertwines $P_{p_j}$;
+\item[(ii)] for all $r\ne s$, $z\in G_{p_r}$ and $w\in G_{p_s}$ commute in $G$ if and only if $h_r^{(k)}(z)$ and $h_s^{(k)}(w)$ commute in $H$;
+\item[(iii)] for every $r\le k$, there is a poset isomorphism $\alpha_r:\mathcal C_{p_r}(G)\xrightarrow{\sim}\mathcal C_{p_r}(H)$ with $\langle h_r^{(k)}(z)\rangle=\alpha_r(\langle z\rangle)$ for all $z\in G_{p_r}$.
+\end{enumerate}
+At $k=0$ all three conditions hold. Given $h_1^{(k-1)},\dots,h_m^{(k-1)}$ ($1\le k\le m$), put $\Sigma_k=\mathcal P\bigl(\bigsqcup_{j\ne k} H_{p_j}\bigr)$ and colour $\mathcal C_{p_k}(G)$ and $\mathcal C_{p_k}(H)$ by
+\[
+ \gamma_G(C)=\bigl\{y\in\textstyle\bigsqcup_{j\ne k} H_{p_j} : h_k^{(k-1)}(c)\,y=y\,h_k^{(k-1)}(c)\text{ for a generator }c\text{ of }C\bigr\},
+\]
+\[
+ \gamma_H(D)=\bigl\{y\in\textstyle\bigsqcup_{j\ne k} H_{p_j} : d\,y=y\,d\text{ for a generator }d\text{ of }D\bigr\},
+\]
+with $\gamma_G(\{1\})=\gamma_H(\{1\})=\bigsqcup_{j\ne k} H_{p_j}$. By~(ii) at step $k-1$, $\gamma_G(C)=\bigl\{h_j^{(k-1)}(w) : j\ne k,\ w\in G_{p_j},\ cw=wc\text{ for all }c\in C\bigr\}$, which is independent of the choice of generator $c$ of $C$. By Lemma~\ref{lem:tree-decode}(a)--(b) applied to $h_k^{(k-1)}$, there exist a poset isomorphism $\alpha_k:\mathcal C_{p_k}(G)\xrightarrow{\sim}\mathcal C_{p_k}(H)$ with $\gamma_G(C)=\gamma_H(\alpha_k(C))$ and a bijection $g_k:G_{p_k}\to H_{p_k}$ intertwining all powers and satisfying $\langle g_k(z)\rangle=\alpha_k(\langle z\rangle)$. Set $h_k^{(k)}=g_k$ and $h_j^{(k)}=h_j^{(k-1)}$ for $j\ne k$. Because $\gamma_H(\alpha_k(\langle z\rangle))=\gamma_G(\langle z\rangle)$, $g_k(z)$ commutes with the exact same elements of $\bigsqcup_{j\ne k} H_{p_j}$ as $h_k^{(k-1)}(z)$ did, so~(ii) is preserved along with~(i) and~(iii). After step $k=m$, property~(ii) combined with $\langle h_i^{(m)}(z)\rangle=\alpha_i(\langle z\rangle)$ for all $1\le i\le m$ implies that $\alpha_1,\dots,\alpha_m$ preserve all edges of $\Gamma$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:sperner}: Sperner compression}
+
+\begin{lemma}[Unit-shift primary conjugation]\label{lem:unit-shift}
+Let $p$ be a prime, let $G$ be a finite group, and let $w$ be an integer with $p\nmid w$. Define $\tau:G_p\to G_p$ by $\tau(1)=1$ and
+\[
+ \tau(x)=x^{w^h} \qquad (\text{when }\ord(x)=p^h,\ h\ge 1).
+\]
+Then $\tau$ is a bijection satisfying $\langle\tau(x)\rangle=\langle x\rangle$ and $\tau(x^{pw})=\tau(x)^p$ for all $x\in G_p$.
+\end{lemma}
+\begin{proof}
+For each non-trivial cyclic subgroup $C\in\mathcal C_p(G)$ of order $p^h$ ($h\ge 1$), $\gcd(w^h,p^h)=1$, so $x\mapsto x^{w^h}$ permutes the generator set $C^\times$ bijectively and satisfies $\langle x^{w^h}\rangle=C=\langle x\rangle$. Since $G_p=\{1\}\sqcup\bigsqcup_{C\ne\{1\}} C^\times$, $\tau$ is a bijection on $G_p$.
+
+Now check $\tau(x^{pw})=\tau(x)^p$. For $x=1$ both sides equal~$1$. Suppose $\ord(x)=p^h$ with $h\ge 1$. If $h=1$, then $x^{pw}=(x^p)^w=1$, so $\tau(x^{pw})=\tau(1)=1=(x^{p})^w=(x^w)^p=\tau(x)^p$. If $h\ge 2$, then $\gcd(w,p)=1$ implies $\ord(x^{pw})=p^{h-1}$ with $h-1\ge 1$, whence
+\[
+ \tau(x^{pw})=(x^{pw})^{w^{h-1}}=x^{p w\cdot w^{h-1}}=x^{p w^h}=(x^{w^h})^p=\tau(x)^p.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sperner}]
+Let $f:G\to H$ be a witness bijection for $S_0$. Then $|G|=|H|=N$, and $\pi(G),\pi(H)\subseteq\{p_1,\dots,p_m\}$. If $N=1$ (including $m=0$), $G\sim_2 H$ trivially; assume $N>1$, so $m\ge 1$. Let $M=\langle 1,S_0\rangle$ be the multiplicative submonoid of $\Z_{\ge 1}$ generated by $S_0$; by induction on word length, $f(x^u)=f(x)^u$ for all $x\in G$ and all $u\in M$.
+
+\emph{Step~1: Fixing the identity.} Consider $U=\prod_{j=1}^k t_j\in M$. For $k=1$, $S_0=\{p_1\}$ and $U=p_1$. For $k\ge 2$, every set $A_i$ ($1\le i\le m$) has cardinality $r=\lceil k/2\rceil\ge 1$ and is therefore non-empty, so $p_i\mid U$ for every $1\le i\le m$. Since $\pi(G),\pi(H)\subseteq\{p_1,\dots,p_m\}$, $N$ divides $U^N$. Thus $x^{U^N}=1_G$ for all $x\in G$ and $y^{U^N}=1_H$ for all $y\in H$. Because $U^N\in M$,
+\[
+ f(1_G)=f(1_G^{U^N})=f(1_G)^{U^N}=1_H.
+\]
+
+\emph{Step~2: Isolating primary projections in $M$.} Write $N=\prod_{i=1}^m p_i^{a_i}$ ($a_i\ge 0$). If $m=1$, set $e_1=1\in M$; then $G=G_{p_1}$ and $H=H_{p_1}$. Suppose now that $m\ge 2$ (which forces $k\ge 2$, since $\binom{1}{0}=1$). Then $r=\lceil k/2\rceil$ satisfies $1\le r\le k-1$. For each $1\le i\le m$, put
+\[
+ u_i=\prod_{j\in\{1,\dots,k\}\setminus A_i} t_j \in M,
+\]
+a non-empty product since $|A_i|=r<k$. By definition of $t_j$, the prime $p_i$ divides $t_j$ if and only if $j\in A_i$; hence $p_i\nmid u_i$. On the other hand, for every $i'\ne i$, the sets $A_{i'}$ and $A_i$ are distinct subsets of equal cardinality $r$, so $A_{i'}\not\subseteq A_i$; choosing $j\in A_{i'}\setminus A_i$ gives $p_{i'}\mid t_j\mid u_i$. Raising $u_i$ to the power $L=N\prod_{q\in\{p_1,\dots,p_m\}}(q-1)\ge 1$ yields $e_i=u_i^L\in M$, which satisfies $e_i\equiv 1\pmod{p_i^{a_i}}$ (by Euler's theorem when $a_i\ge 1$, since $\varphi(p_i^{a_i})\mid L$) and $e_i\equiv 0\pmod{p_{i'}^{a_{i'}}}$ for all $i'\ne i$ (since $a_{i'}\le N\le L$).
+
+By Lemma~\ref{lem:primary}, for every $x\in G$ and $y\in H$, $x^{e_i}$ and $y^{e_i}$ are the exact $p_i$-primary components of $x$ and $y$. In particular, $G_{p_i}=\{x\in G : x^{e_i}=x\text{ and }x^{e_{i'}}=1_G\text{ for all }i'\ne i\}$, and the same characterisation holds in $H$ because $|H|=|G|=N$. Since $f(1_G)=1_H$ and $f$ intertwines every $e_i\in M$, $f$ maps $G_{p_i}$ bijectively onto $H_{p_i}$ for each $1\le i\le m$. In particular, $|G_{p_i}|>1\iff |H_{p_i}|>1$, so $\pi(G)=\pi(H)$. Moreover, two elements $z\in G_{p_i}$ and $w\in G_{p_{i'}}$ ($i\ne i'$) commute if and only if there exists $x\in G$ with $x^{e_i}=z$ and $x^{e_{i'}}=w$; applying $f$ shows that $z$ and $w$ commute in $G$ if and only if $f(z)$ and $f(w)$ commute in $H$.
+
+\emph{Step~3: Unit-shift conjugation on each primary component.} Fix $i\in\{1,\dots,m\}$ with $p_i\in\pi(G)$. Choose $j\in A_i$ (or $t_1=p_1$ when $k=1$), so that $t_j=p_i w_i$ with $p_i\nmid w_i$. For any $z\in G_{p_i}$, $\ord_G(z)=p_i^h$ ($h\ge 0$) if and only if $h$ is the least non-negative integer with $P_{t_j}^h(z)=1_G$, because $\gcd(w_i,p_i)=1$. Since $f$ intertwines $P_{t_j}$ and $f(1_G)=1_H$, we have $\ord_H(f(z))=\ord_G(z)$ for all $z\in G_{p_i}$.
+
+Let $\tau_{G,i}:G_{p_i}\to G_{p_i}$ and $\tau_{H,i}:H_{p_i}\to H_{p_i}$ be the bijections of Lemma~\ref{lem:unit-shift} associated with $p=p_i$ and $w=w_i$, and put
+\[
+ h_i^{(0)}=\tau_{H,i}\circ f|_{G_{p_i}}\circ\tau_{G,i}^{-1} : G_{p_i}\to H_{p_i}.
+\]
+For every $z\in G_{p_i}$, write $z=\tau_{G,i}(x)$ with $x\in G_{p_i}$. By Lemma~\ref{lem:unit-shift}, $z^{p_i}=\tau_{G,i}(x)^{p_i}=\tau_{G,i}(x^{p_i w_i})=\tau_{G,i}(x^{t_j})$, so $\tau_{G,i}^{-1}(z^{p_i})=x^{t_j}$, and hence
+\[
+ h_i^{(0)}(z^{p_i})=\tau_{H,i}\bigl(f(x^{t_j})\bigr)=\tau_{H,i}\bigl(f(x)^{t_j}\bigr)=\tau_{H,i}\bigl(f(x)^{p_i w_i}\bigr)=\tau_{H,i}(f(x))^{p_i}=h_i^{(0)}(z)^{p_i}.
+\]
+Furthermore, since $\langle\tau_{G,i}(x)\rangle=\langle x\rangle$ and $\langle\tau_{H,i}(y)\rangle=\langle y\rangle$, neither $\tau_{G,i}$ nor $\tau_{H,i}$ alters which elements commute across distinct primes: for $i\ne i'$, $z\in G_{p_i}$ and $z'\in G_{p_{i'}}$ commute in $G$ if and only if $h_i^{(0)}(z)$ and $h_{i'}^{(0)}(z')$ commute in $H$.
+
+\emph{Step~4: Conclusion.} The bijections $h_i^{(0)}:G_{p_i}\to H_{p_i}$ ($p_i\in\pi(G)$) satisfy the exact hypotheses of the one-prime-at-a-time surgery in the proof of necessity of Theorem~\ref{thm:flag}(b). They therefore yield poset isomorphisms $\alpha_i:\mathcal C_{p_i}(G)\xrightarrow{\sim}\mathcal C_{p_i}(H)$ preserving $E(\Gamma)$, whence $G\sim_2 H$ by Theorem~\ref{thm:flag}(b).
+\end{proof}
+
+\begin{remark}
+Note that the intermediate bijections $h_i^{(0)}$ need not preserve individual cyclic subgroups when sibling subgroups have identical commutation neighbourhoods; accordingly, the surgery of Theorem~\ref{thm:flag}(b) constructs a new all-power witness $g$ that may differ from the input witness $f$ (as verified explicitly on $S_5$ in Section~\ref{sec:verif}).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:star}: Star-commutation reconstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:star}]
+Let $f:G\to H$ be a witness bijection for $\{s,t\}$. Since $G$ and $H$ have the same number of elements of each order dividing $E=p_1\cdots p_m$, have exponent dividing $E$, and $G$ has no element of order $p_i p_j$ for $1\le i<j\le m-1$, neither $G$ nor $H$ contains any element whose order is divisible by $p_i p_j$ ($1\le i<j\le m-1$): if $\ord(z)=p_i p_j d$, then $\ord(z^d)=p_i p_j$. Thus every element of $G$ and of $H$ has order in
+\[
+ \{1\}\ \cup\ \{p_1,\dots,p_{m-1}\}\ \cup\ \{p_m\}\ \cup\ \{p_1 p_m,\dots,p_{m-1} p_m\},
+\]
+and $\pi(G)=\pi(H)\subseteq\{p_1,\dots,p_m\}$. Moreover, every non-trivial cyclic primary subgroup in $\mathcal C_{p_i}$ ($1\le i\le m$) has prime order $p_i$; write $V_i(G)=\mathcal C_{p_i}(G)\setminus\{\{1\}\}$ and $V_i(H)=\mathcal C_{p_i}(H)\setminus\{\{1\}\}$. Because $E_{ij}(G)=E_{ij}(H)=\emptyset$ for all $1\le i<j\le m-1$, Theorem~\ref{thm:flag}(b) reduces $G\sim_2 H$ to constructing bijections $\alpha_i:V_i(G)\to V_i(H)$ ($1\le i\le m$) that preserve the spoke-to-hub edges $E_{im}$ for every $1\le i\le m-1$.
+
+\emph{Step~1: Identifying the identity and the pure primary sets.} In $G$ (and identically in $H$):
+\begin{itemize}
+\item For $z=1$, $z^s=1$ and $z^t=1$.
+\item For $z\in G_{p_m}\setminus\{1\}$ ($\ord(z)=p_m$), $p_m\mid s$ implies $z^s=1$, while $t\equiv g_m\not\equiv 0\pmod{p_m}$ implies $z^t=z^{g_m}\ne 1$ (and if $p_m=2$, $g_2=1$, so $z^t=z\ne 1$, still with $z^s=1\ne z$).
+\item For $z\in G_{p_i}\setminus\{1\}$ ($1\le i\le m-1$, $\ord(z)=p_i$), $p_i\mid t$ implies $z^t=1$, while $s\equiv g_i\not\equiv 0\pmod{p_i}$ implies $z^s=z^{g_i}\ne 1$.
+\item For $z$ of order $p_i p_m$ ($1\le i\le m-1$), write $z=x_i x_m$ with $x_i\in G_{p_i}\setminus\{1\}$, $x_m\in G_{p_m}\setminus\{1\}$, and $x_i x_m=x_m x_i$. Then $z^s=x_i^{g_i}\ne 1$ and $z^t=x_m^{g_m}\ne 1$.
+\end{itemize}
+Consequently $1$ is the unique element satisfying $z^s=z$ and $z^t=z$, so $f(1_G)=1_H$. Then:
+\begin{itemize}
+\item $G_{p_m}\setminus\{1_G\}=\{z\in G\setminus\{1_G\} : z^s=1_G\}$ maps bijectively under $f$ onto $H_{p_m}\setminus\{1_H\}$;
+\item $\bigsqcup_{i=1}^{m-1}(G_{p_i}\setminus\{1_G\})=\{z\in G\setminus\{1_G\} : z^t=1_G\}$ maps bijectively under $f$ onto $\bigsqcup_{i=1}^{m-1}(H_{p_i}\setminus\{1_H\})$;
+\item the set of mixed elements $\{z\in G : z^s\ne 1_G\text{ and }z^t\ne 1_G\}$ maps bijectively under $f$ onto the mixed elements of $H$.
+\end{itemize}
+
+\emph{Step~2: Separating the $m-1$ spokes by $P_s$-cycle length and recovering cyclic subgroups.} On $G_{p_i}\setminus\{1_G\}$ ($1\le i\le m-1$), $P_s(z)=z^s=z^{g_i}$. Because $g_i\bmod p_i$ generates $(\Z/p_i\Z)^\times$ of order $p_i-1$, $P_s$ permutes $G_{p_i}\setminus\{1_G\}$ in disjoint cycles of exact length $p_i-1$, and each $(p_i-1)$-cycle is precisely $C\setminus\{1_G\}$ for a unique cyclic subgroup $C\in V_i(G)$. Since $p_1<p_2<\dots<p_{m-1}$ are distinct primes, the cycle lengths
+\[
+ p_1-1 < p_2-1 < \dots < p_{m-1}-1
+\]
+are pairwise distinct. As $f$ intertwines $P_s$, $f$ preserves $P_s$-cycle lengths, so $f$ maps $G_{p_i}\setminus\{1_G\}$ onto $H_{p_i}\setminus\{1_H\}$ for each $1\le i\le m-1$ separately, and sends each $(p_i-1)$-cycle $C\setminus\{1_G\}$ onto a $(p_i-1)$-cycle $\alpha_i(C)\setminus\{1_H\}$, defining a bijection $\alpha_i:V_i(G)\to V_i(H)$.
+
+Likewise, on $G_{p_m}\setminus\{1_G\}$, $P_t(z)=z^t=z^{g_m}$ permutes $G_{p_m}\setminus\{1_G\}$ in disjoint $(p_m-1)$-cycles, each equal to $D\setminus\{1_G\}$ for a unique $D\in V_m(G)$. Since $f$ intertwines $P_t$, $f$ sends each $D\setminus\{1_G\}$ onto a unique $\alpha_m(D)\setminus\{1_H\}$, defining a bijection $\alpha_m:V_m(G)\to V_m(H)$.
+
+\emph{Step~3: Recovering the spoke-to-hub edges.} Let $z=x_i x_m\in G$ be any mixed element of order $p_i p_m$ ($1\le i\le m-1$). Iterating $P_s$ $p_i-1$ times and $P_t$ $p_m-1$ times gives
+\[
+ P_s^{p_i-1}(z)=x_i^{s^{p_i-1}}\cdot 1_G = x_i^{g_i^{p_i-1}}=x_i, \qquad P_t^{p_m-1}(z)=1_G\cdot x_m^{t^{p_m-1}}=x_m^{g_m^{p_m-1}}=x_m,
+\]
+by Fermat's little theorem. Thus $\{C,D\}\in E_{im}(G)$ ($C\in V_i(G)$, $D\in V_m(G)$) if and only if there exists a mixed element $z\in G$ with $P_s(z)\in G_{p_i}\setminus\{1_G\}$, $P_s^{p_i-1}(z)\in C\setminus\{1_G\}$, and $P_t^{p_m-1}(z)\in D\setminus\{1_G\}$. Because $f$ intertwines both $P_s$ and $P_t$, the exact same condition holds in $H$ for $\alpha_i(C)$ and $\alpha_m(D)$. Hence $(\alpha_1,\dots,\alpha_m)$ is a flag-complex isomorphism $\Gamma(G)\xrightarrow{\sim}\Gamma(H)$, and Theorem~\ref{thm:flag}(b) gives $G\sim_2 H$.
+\end{proof}
+
+\begin{example}[The non-solvable icosahedral extension $\F_{11}^3\rtimes A_5$]\label{ex:a5}
+In $\F_{11}$, $4^2=16\equiv 5\pmod{11}$, so $\phi=(1+4)\cdot 2^{-1}\equiv 8\pmod{11}$ satisfies $\phi^2-\phi-1\equiv 0\pmod{11}$, with $\phi^{-1}\equiv 7\pmod{11}$. Put $u=(1,8,7)^{\mathsf T}\in\F_{11}^3$; then $u^{\mathsf T}u\equiv 1+64+49=114\equiv 4\pmod{11}$. The matrices
+\[
+ A = 6\,u u^{\mathsf T}-I_3 = \begin{pmatrix} 5 & 4 & 9 \\ 4 & 9 & 6 \\ 9 & 6 & 7 \end{pmatrix}\in\operatorname{SL}_3(\F_{11}), \qquad
+ B = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}\in\operatorname{SL}_3(\F_{11})
+\]
+satisfy $A^2=B^3=(AB)^5=I_3$ (with $\operatorname{tr}(AB)\equiv 8=\phi\pmod{11}$) and generate $A_5\subset\operatorname{SL}_3(\F_{11})$. Every non-identity element of $A_5$ has prime order $2$, $3$ or $5$ and fixes a $1$-dimensional subspace of $\F_{11}^3$. Hence $G=\F_{11}^3\rtimes A_5$ has order $79{,}860$, exponent $330=2\cdot 3\cdot 5\cdot 11$, empty spoke edges $E_{23}=E_{25}=E_{35}=\emptyset$, and non-uniform hub edges $|E_{2,11}|=1{,}815$, $|E_{3,11}|=1{,}210$, $|E_{5,11}|=726$ (against $|V_{11}|=133$). Taking primitive roots $(g_2,g_3,g_5;g_{11})=(1,2,2;2)$ yields the explicit pair $\{s,t\}=\{77,90\}$ in Theorem~\ref{thm:star}.
+\end{example}
+
+\section{Proof of Theorem~\ref{thm:duality}: Sperner duality and parity-deck sharpness}
+
+\begin{lemma}[Implication-monoid fibre criterion]\label{lem:fiber}
+Let $p_1<\dots<p_m$ ($m\ge 3$) be distinct primes, let $\Gamma_X$ and $\Gamma_Y$ be finite triangle-free $m$-partite graphs on parts $(V_1^X,\dots,V_m^X)$ and $(V_1^Y,\dots,V_m^Y)$, and fix $a\ne b$ in $\{1,\dots,m\}$. Suppose there exist bijections $\phi_i:V_i^X\to V_i^Y$ ($1\le i\le m$) such that:
+\begin{enumerate}
+\item[\textup{(i)}] for every unordered pair $\{c,d\}\ne\{a,b\}$, $(\phi_c,\phi_d)$ is a bipartite graph isomorphism $E_{cd}(\Gamma_X)\xrightarrow{\sim} E_{cd}(\Gamma_Y)$;
+\item[\textup{(ii)}] for every vertex $u\in V_a^X$, $\deg_{E_{ab}(\Gamma_X)}(u)=\deg_{E_{ab}(\Gamma_Y)}(\phi_a(u))$.
+\end{enumerate}
+Then there exists an explicit bijection $\Phi_{a\to b}:X(\Gamma_X)\to X(\Gamma_Y)$ intertwining $P_t$ for every $t\in\mathcal M_{a\to b}$.
+\end{lemma}
+\begin{proof}
+Because $\Gamma_X$ and $\Gamma_Y$ are triangle-free, $\Delta(\Gamma_X)$ and $\Delta(\Gamma_Y)$ contain only cliques of cardinality $0$, $1$, or $2$:
+\begin{itemize}
+\item the empty clique $1$;
+\item weight-$1$ elements $(u,r)$ with $u\in V_c^X$ and $r\in(\Z/p_c\Z)\setminus\{0\}$ ($1\le c\le m$);
+\item weight-$2$ elements $((u,r_c),(v,r_d))$ with $\{u,v\}\in E_{cd}(\Gamma_X)$ ($1\le c<d\le m$), $r_c\in(\Z/p_c\Z)\setminus\{0\}$, and $r_d\in(\Z/p_d\Z)\setminus\{0\}$.
+\end{itemize}
+By~(ii), for each $u\in V_a^X$ we may choose a bijection $\eta_u:N_{E_{ab}(\Gamma_X)}(u)\xrightarrow{\sim} N_{E_{ab}(\Gamma_Y)}(\phi_a(u))$ between the $E_{ab}$-neighbourhoods of $u$ and $\phi_a(u)$. Define $\Phi_{a\to b}:X(\Gamma_X)\to X(\Gamma_Y)$ by:
+\begin{itemize}
+\item $\Phi_{a\to b}(1)=1$;
+\item $\Phi_{a\to b}(u,r)=(\phi_c(u),r)$ on weight-$1$ elements ($u\in V_c^X$);
+\item $\Phi_{a\to b}((u,r_c),(v,r_d))=((\phi_c(u),r_c),(\phi_d(v),r_d))$ on weight-$2$ elements with $\{c,d\}\ne\{a,b\}$ (well defined and bijective by~(i));
+\item on weight-$2$ elements supported on $\{a,b\}$, with $u\in V_a^X$ and $v\in N_{E_{ab}(\Gamma_X)}(u)$, map the pair $\{ (u,r_a), (v,r_b) \}$ to $\{ (\phi_a(u),r_a), (\eta_u(v),r_b) \}$ (preserving the fixed ordering of the parts $a$ and $b$).
+\end{itemize}
+Since each $\eta_u$ is a bijection on the fibre over $u\in V_a^X$, $\Phi_{a\to b}$ is a bijection on $X(\Gamma_X)$.
+
+Let $t\in\mathcal M_{a\to b}$, so $p_a\mid t\implies p_b\mid t$. On $1$, weight-$1$ elements, and weight-$2$ elements with $\{c,d\}\ne\{a,b\}$, $\Phi_{a\to b}$ acts coordinatewise via $(\phi_1,\dots,\phi_m)$ and leaves the modular residues $r\mapsto t r\bmod p_c$ untouched, so $\Phi_{a\to b}(P_t(z))=P_t(\Phi_{a\to b}(z))$ holds immediately. Now let $z$ be a weight-$2$ element on $\{a,b\}$ with coordinates $(u,r_a)$ and $(v,r_b)$. There are three cases for $t\in\mathcal M_{a\to b}$:
+\begin{enumerate}
+\item $p_a\nmid t$ and $p_b\nmid t$: then $t r_a\not\equiv 0\pmod{p_a}$ and $t r_b\not\equiv 0\pmod{p_b}$, so both $P_t(z)$ and $P_t(\Phi_{a\to b}(z))$ remain in weight~$2$ over $u$ and $\phi_a(u)$ respectively, and $\Phi_{a\to b}(P_t(z))$ uses the same fibre map $\eta_u(v)$ as $P_t(\Phi_{a\to b}(z))$.
+\item $p_a\nmid t$ and $p_b\mid t$: then $P_t$ annihilates the $b$-coordinate while keeping the $a$-coordinate $(u, t r_a\bmod p_a)$, so
+\[
+ \Phi_{a\to b}(P_t(z))=\Phi_{a\to b}(u, t r_a\bmod p_a)=(\phi_a(u), t r_a\bmod p_a)=P_t(\Phi_{a\to b}(z)),
+\]
+because $P_t$ likewise annihilates $(\eta_u(v),r_b)$ in $X(\Gamma_Y)$.
+\item $p_a\mid t$: since $t\in\mathcal M_{a\to b}$, we must also have $p_b\mid t$! Hence $P_t$ annihilates \emph{both} coordinates at once: $P_t(z)=1$ and $P_t(\Phi_{a\to b}(z))=1$, so $\Phi_{a\to b}(P_t(z))=1=P_t(\Phi_{a\to b}(z))$.
+\end{enumerate}
+(Crucially, the fourth divisibility pattern $p_a\mid t$, $p_b\nmid t$---which would project $z$ onto $(v, t r_b\bmod p_b)$ and expose $\eta_u(v)\ne\phi_b(v)$---is excluded by $t\in\mathcal M_{a\to b}$.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:duality}]
+\emph{Part~\textup{(a)}.} Let $S=\{s_1,\dots,s_k\}\subseteq\Z$ (allowing repetitions if we index a $k$-tuple $(s_1,\dots,s_k)$; note every subset of size at most $k$ is the image of a $k$-tuple). Associate to each $1\le i\le m$ its divisibility signature
+\[
+ A_i(S)=\{j\in\{1,\dots,k\} : p_i\mid s_j\}\subseteq\{1,\dots,k\}.
+\]
+By definition of $\mathcal M_{a\to b}$, $S\subseteq\mathcal M_{a\to b}$ holds if and only if $A_a(S)\subseteq A_b(S)$.
+
+Suppose $m>\binom{k}{\lfloor k/2\rfloor}$. If the sets $A_1(S),\dots,A_m(S)$ are not pairwise distinct, say $A_a(S)=A_b(S)$ with $a\ne b$, then $A_a(S)\subseteq A_b(S)$ and $S\subseteq\mathcal M_{a\to b}$. If they are pairwise distinct, they form a family of $m>\binom{k}{\lfloor k/2\rfloor}$ subsets of $\{1,\dots,k\}$; by Sperner's theorem~\cite{Sperner}, this family is not an antichain, so $A_a(S)\subseteq A_b(S)$ for some $a\ne b$, giving $S\subseteq\mathcal M_{a\to b}$.
+
+Conversely, suppose $m\le\binom{k}{\lfloor k/2\rfloor}$ (with $m\ge 2$, which implies $k\ge 2$). Choose $m$ distinct subsets $A_1,\dots,A_m$ of $\{1,\dots,k\}$ of uniform size $r=\lceil k/2\rceil$, choose $k$ distinct auxiliary primes $q_1,\dots,q_k\notin\{p_1,\dots,p_m\}$, and put $t'_j=q_j\prod_{i:j\in A_i} p_i$ ($1\le j\le k$). Then $S'=\{t'_1,\dots,t'_k\}$ has cardinality exactly $k$, and $A_i(S')=A_i$ for every $1\le i\le m$. Because $|A_a|=|A_b|=r$ and $A_a\ne A_b$ for all $a\ne b$, $A_a\not\subseteq A_b$, so $S'\not\subseteq\mathcal M_{a\to b}$ for every $a\ne b$.
+
+Finally, let $k=2$ and $m=3$. Suppose for contradiction that some pair $\{s_1,s_2\}\subseteq\Z$ lies in none of $\mathcal M_{1\to 2}$, $\mathcal M_{2\to 3}$, $\mathcal M_{3\to 1}$. Put $A_i=A_i(\{s_1,s_2\})\subseteq\{1,2\}$. Then $A_1\not\subseteq A_2$, $A_2\not\subseteq A_3$, and $A_3\not\subseteq A_1$. None of $A_1,A_2,A_3$ can be $\emptyset$ (which is contained in every set) or $\{1,2\}$ (which contains every set). Hence $A_1,A_2,A_3$ all belong to the two-element set $\{\{1\},\{2\}\}$, so two of them coincide; since $A_1\ne A_2$, $A_2\ne A_3$, and $A_3\ne A_1$, this is impossible by the pigeonhole principle.
+
+\emph{Part~\textup{(b)}.} Fix $k\ge 1$ and $m>\binom{k}{\lfloor k/2\rfloor}$ with $m\ge 3$. Put $M=\binom{m}{2}$ and index coordinates of $s\in\{0,1\}^M$ by the unordered pairs $\{a,b\}\subset\{1,\dots,m\}$.
+
+For each bit-vector $s=(s_{\{a,b\}})\in\{0,1\}^M$, define an $m$-partite graph $C(s)$ on parts $V_1(s),\dots,V_m(s)$ where each part $V_a(s)=V_a^{(0)}(s)\sqcup V_a^{(1)}(s)$ has $4+4=8$ vertices, labelled $\{0,1,2,3\}$ in half $(0)$ and $\{4,5,6,7\}$ in half $(1)$:
+\begin{itemize}
+\item If $s_{\{a,b\}}=0$ ($a<b$), let $E_{ab}(C(s))$ consist of an $8$-cycle on $V_a^{(0)}(s)\sqcup V_b^{(1)}(s)$ and an $8$-cycle on $V_a^{(1)}(s)\sqcup V_b^{(0)}(s)$. This bipartite graph is $2$-regular, is connected on each $4+4$ half, and contains \emph{zero} $4$-cycles.
+\item If $s_{\{a,b\}}=1$ ($a<b$), let $E_{ab}(C(s))$ consist of $C_4\sqcup C_4$ on $V_a^{(0)}(s)\sqcup V_b^{(1)}(s)$ and $C_4\sqcup C_4$ on $V_a^{(1)}(s)\sqcup V_b^{(0)}(s)$. This bipartite graph is again $2$-regular and contains \emph{four} $4$-cycles.
+\end{itemize}
+Because every edge of $C(s)$ joins a half-$(0)$ vertex to a half-$(1)$ vertex, the parity label $\epsilon\in\{0,1\}$ is a proper $2$-colouring of the entire graph $C(s)$. Hence $C(s)$ has no odd cycles and, in particular, is \emph{triangle-free} for every $s\in\{0,1\}^M$.
+
+Now define $\Gamma_X$ and $\Gamma_Y$ as the $m$-partite disjoint unions over even-parity and odd-parity bit-vectors:
+\[
+ \Gamma_X = \bigsqcup_{\substack{s\in\{0,1\}^M \\ \sum s\equiv 0\pmod 2}} C(s), \qquad
+ \Gamma_Y = \bigsqcup_{\substack{s\in\{0,1\}^M \\ \sum s\equiv 1\pmod 2}} C(s).
+\]
+Each part of $\Gamma_X$ and $\Gamma_Y$ has $2^{M-1}\cdot 8=2^{M+2}$ vertices, and both graphs are triangle-free.
+
+First, fix any ordered pair $a\ne b$ in $\{1,\dots,m\}$, and let $e_{\{a,b\}}\in\{0,1\}^M$ be the unit vector at $\{a,b\}$. The involution $s\mapsto s\oplus e_{\{a,b\}}$ maps even-parity vectors in $\{0,1\}^M$ bijectively onto odd-parity vectors while leaving $s_{\{c,d\}}$ unchanged for every $\{c,d\}\ne\{a,b\}$. Defining $\phi_i:V_i(\Gamma_X)\to V_i(\Gamma_Y)$ ($1\le i\le m$) to send each vertex of $V_i(C(s))$ to the identically labelled vertex of $V_i(C(s\oplus e_{\{a,b\}}))$ therefore preserves $E_{cd}$ identically for all $\{c,d\}\ne\{a,b\}$, while every vertex in $V_a$ has $E_{ab}$-degree equal to~$2$ in both $\Gamma_X$ and $\Gamma_Y$. By Lemma~\ref{lem:fiber}, $\mathcal M_{a\to b}$ admits an intertwining bijection $\Phi_{a\to b}:X(\Gamma_X)\to X(\Gamma_Y)$ for all $1\le a\ne b\le m$. Since $m>\binom{k}{\lfloor k/2\rfloor}$, part~(a) implies $X(\Gamma_X)\sim_5^{(k)} X(\Gamma_Y)$.
+
+Second, suppose for contradiction that $X(\Gamma_X)\sim_2 X(\Gamma_Y)$. Just as in the proof of necessity in Theorem~\ref{thm:flag}(b), any all-power bijection $X(\Gamma_X)\to X(\Gamma_Y)$ preserves primary orders (hence maps $V_i(\Gamma_X)$ to $V_i(\Gamma_Y)$ up to cyclic generator choice) and preserves primary products of weight~$2$, inducing a part-preserving graph isomorphism $\psi:\Gamma_X\xrightarrow{\sim}\Gamma_Y$. Consider the all-zero component $C(0,\dots,0)\subseteq\Gamma_X$:
+\begin{itemize}
+\item For every $1\le a<b\le m$, $V_a^{(0)}(0)$ is connected to $V_b^{(1)}(0)$ and $V_a^{(1)}(0)$ is connected to $V_b^{(0)}(0)$ via $8$-cycles. Around the triangle $(1,2,3)$ (which exists since $m\ge 3$), the chain $V_1^{(0)}(0)\leftrightarrow V_2^{(1)}(0)\leftrightarrow V_3^{(0)}(0)\leftrightarrow V_1^{(1)}(0)$ joins both halves into a \emph{single connected component} of $\Gamma_X$ of cardinality $8m$.
+\item None of the induced bipartite subgraphs $E_{ab}$ of $C(0,\dots,0)$ contains a $4$-cycle.
+\end{itemize}
+Under $\psi$, $C(0,\dots,0)$ must map onto a single connected component of $\Gamma_Y$ of cardinality $8m$. Every connected component of $\Gamma_Y$ lies inside $C(s)$ for a single odd-parity vector $s\in\{0,1\}^M$; since $|C(s)|=8m$, $\psi$ must map $C(0,\dots,0)$ onto the entirety of $C(s)$ for some odd-parity $s$. Because $\sum s$ is odd, $s_{\{a,b\}}=1$ for at least one pair $\{a,b\}$, so the induced bipartite subgraph $E_{ab}(C(s))$ contains four $4$-cycles, whereas $E_{ab}(C(0,\dots,0))$ contains none---contradicting that $\psi$ is a part-preserving graph isomorphism.
+\end{proof}
+
+\begin{example}[A separation with $85$ elements at $k=2$, $m=3$, $E=30$]\label{ex:holonomy85}
+This is the example of~\cite[Section~6]{nine} with the prime $7$ replaced by $5$. At $(k,m)=(2,3)$ and $E=2\cdot 3\cdot 5=30$, part~(a) requires witnesses only for the three cyclic monoids $\mathcal M_{1\to 2}$, $\mathcal M_{2\to 3}$, $\mathcal M_{3\to 1}$, allowing an even smaller holonomy construction than the four-component parity deck ($|X|=1{,}121$). Take $|V_1|=|V_2|=|V_3|=4$ (indexed by $\Z/4\Z$), set $E_{12}=E_{23}=\{(i,i):i\in\Z/4\Z\}$, and compare
+\[
+ E_{13}(\Gamma_X)=\{(i,i+1\bmod 4):i\in\Z/4\Z\} \quad\text{vs.}\quad E_{13}(\Gamma_Y)=\{(0,1),(1,0),(2,3),(3,2)\}.
+\]
+Both $3$-partite graphs are $1$-regular per pair and triangle-free ($\Gamma_X$ is a single $12$-cycle; $\Gamma_Y$ is $C_6\sqcup C_6$), giving $|X(\Gamma_X)|=|X(\Gamma_Y)|=1+4(1+2+4)+4(2+4+8)=85$. Deleting any one of $E_{12},E_{23},E_{13}$ leaves a disjoint union of four $3$-vertex paths $P_3$ in both $\Gamma_X$ and $\Gamma_Y$ with degree~$1$ on the deleted pair, so Lemma~\ref{lem:fiber} supplies explicit witnesses for $\mathcal M_{1\to 2}$, $\mathcal M_{2\to 3}$, $\mathcal M_{3\to 1}$ (and indeed for all six $\mathcal M_{a\to b}$), while $\Gamma_X\not\cong\Gamma_Y$ separates $\sim_5^{(2)}$ from $\sim_2$. Neither system comes from a group, since $85$ is odd and both contain elements of order~$2$. The same applies to the parity deck whenever $2$ is among the primes, because all its vertex and edge sets have even size.
+\end{example}
+
+\section{Discussion: Coprime group realisations and conformal controls}
+
+\paragraph{Why coprime abelian kernels resist pairwise holonomy.}
+A natural attempt to realise Example~\ref{ex:holonomy85} in genuine finite groups of squarefree exponent $p_1 p_2 p_3$ is to take a coprime semidirect product $G=V\rtimes B$, where $V\cong\F_{p_3}^d$ is elementary abelian and $B$ is a $\{p_1,p_2\}$-group of exponent $p_1 p_2$, coupling $p_1$-characters and $p_2$-characters of $B^n$ on $V$ via non-conjugate permutations $\pi_G,\pi_H\in S_n$ (such as a $4$-cycle versus two $2$-cycles). For example, letting $B_0=\F_3^2\rtimes(C_2\times C_3)$ of order $54$ and exponent~$6$ (where $C_2$ acts by $-I_2$ and $C_3$ by $\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$, so $B_0$ is indecomposable with abelianisation $C_6$) act on $\F_7^n$ via $\varepsilon_i\otimes\chi_{\pi(i)}$ produces groups $G_\pi=\F_7^n\rtimes_\pi B_0^n$ of exponent $42$ whose element-order spectra agree for $\pi_G=(1\,2\,3\,4)$ and $\pi_H=(1\,2)(3\,4)$ (and even at $n=2$ for $\mathrm{id}$ versus $(1\,2)$).
+
+Nevertheless, the single exponent pair $\{14,21\}\pmod{42}$ still separates $G_{\pi_G}$ from $G_{\pi_H}$. The reason is that in any coprime semidirect product $V\rtimes B$ with $V\cong\F_{p_3}^d$ abelian, Maschke's theorem implies that over every commuting pair $(x,\langle y\rangle)$ in $B$ ($\ord(x)=p_1$, $\ord(y)=p_2$, $xy=yx$), the number of commuting pairs in $E_{12}(V\rtimes B)$ is $p_3^{d-\dim\operatorname{Fix}_V(xy)}$, and each cyclic $p_2$-subgroup over $\langle y\rangle$ has $E_{12}$-degree summing $p_3^{\dim([x,V]\cap\operatorname{Fix}_V(y))}$ over $x\in C_B(y)$. Thus the single bipartite block $E_{12}(V\rtimes B)$---which is reconstructed directly by $\{p_1 p_3, p_2 p_3\}$---already couples $\operatorname{Fix}_V(x)$ and $\operatorname{Fix}_V(y)$ without referencing $V_{p_3}$. This explains why the present attempt fails. It is not a proof that no coprime semidirect product with abelian kernel separates $\sim_5^{(2)}$ from $\sim_2$.
+
+\paragraph{Conformal equivalence versus $\sim_5^{(1)}$.}
+In Theorem~\ref{thm:star}, equality of element-order spectra (conformal equivalence) suffices alongside $\{s,t\}$, which is strictly weaker than requiring $G\sim_5^{(1)} H$. To record a compact squarefree-exponent witness of this strictness at exponent~$6$, let $B=C_2^3$ act diagonally by signs $(-1)^{\langle c_r,b\rangle}$ on $V=\F_3^6$ via the two character $6$-tuples in $(\F_2^3)^6$:
+\begin{align*}
+ \mathcal X_G &= \bigl((0,0,1),(0,0,1),(0,0,1),(1,0,1),(0,1,1),(1,1,1)\bigr),\\
+ \mathcal X_H &= \bigl((1,0,0),(1,0,0),(0,1,0),(0,1,0),(0,0,1),(0,0,1)\bigr),
+\end{align*}
+so $H\cong(\F_3^2\rtimes_{-I} C_2)^3$ and $|G|=|H|=3^6\cdot 8=5{,}832$. On the seven non-zero elements of $C_2^3$, both $\mathcal X_G$ and $\mathcal X_H$ have fixed-space dimension multiset $\{4,4,4,2,2,2,0\}$, so $G$ and $H$ have identical element-order spectra ($1$ element of order~$1$, $999$ of order~$2$, $728$ of order~$3$, and $4{,}104$ of order~$6$). Yet the squaring map $P_2$ has distinct preimage-size distributions on the elements of order~$3$ (reflecting distinct line-stabiliser counts in $\mathbb P^5(\F_3)$), so $G\not\sim_5^{(1)} H$.
+
+\section{Scope of computational and formal verification}\label{sec:verif}
+
+All four theorems are proved in the text (Sections~2--5), and no proof uses a computation. The proofs were checked line by line by a second AI instance on 29~December 2026; no human expert has reviewed them. None of the four theorems is formalised in Lean as stated; the last paragraph lists the parts that are.
+
+\paragraph{Executed exact Python checks and fault-injection testing.}
+Three standalone Python~3 scripts (using the standard library only and executed under \texttt{python3 -I -B -W error}) independently test the constructions and algorithms of the paper:
+\begin{enumerate}
+\item \texttt{checks/verify\_1\_sperner.py} verifies the Sperner exponent schedules $S_0$ of Theorem~\ref{thm:sperner} for $k=1,\dots,6$ (up to $m=20$ primes) and executes the complete constructive algorithm of Theorems~\ref{thm:flag} and~\ref{thm:sperner} (monoid primary projection, height-dependent unit-shift conjugation $\tau(x)=x^{w^h}$, bottom-up coloured subtree decoding, and one-prime-at-a-time surgery) on concrete non-abelian finite groups, always with $H$ equal to $G$ or a relabelled copy of it, so that these runs test the algorithm and not the implication for non-isomorphic groups: $S_5$ (order $120$, exponent $60$, starting from a scrambled $\{6,10,15\}$-witness that fails $P_2$), $D_{18}\times C_5$ (order $90$, exponent $90$, exercising the height $h=2$ at the prime $3$), $D_{10}\times(\F_7\rtimes C_3)$ (order $210$), and the five-prime group $D_{10}\times(\F_7\rtimes C_3)\times C_{11}$ (order $2{,}310=2\cdot 3\cdot 5\cdot 7\cdot 11$ reconstructed from the four-exponent schedule $\{30,154,21,55\}$), together with a negative control ($D_{30}$ versus $C_5\times S_3$).
+\item \texttt{checks/verify\_2\_flag\_complex.py} verifies the Sperner covering equivalence of Theorem~\ref{thm:duality}(a) (including the three-cyclic covering at $E=30$), verifies all $900$ ordered exponent pairs and the intrinsic component obstruction on the $85$-element holonomy pair of Example~\ref{ex:holonomy85}, and verifies the bipartite parity-deck flag complexes of Theorem~\ref{thm:duality}(b) at $(k,m,E)=(2,3,30)$ ($|X|=1{,}121$, all $6$ implication monoids) and $(3,4,210)$ ($|X|=32{,}001$, all $12$ implication monoids, together with the $(8m,0)$ four-cycle component invariant).
+\item \texttt{checks/verify\_3\_star\_and\_controls.py} recovers $\Gamma(G)$ from $P_s$ and $P_t$ alone, as in the proof of Theorem~\ref{thm:star}, on $\F_5^3\rtimes S_3$ (order $750$, pair $\{5,12\}$), $\F_7^3\rtimes A_4$ (order $4{,}116$, pair $\{35,24\}$), and the non-solvable icosahedral group $\F_{11}^3\rtimes A_5$ of Example~\ref{ex:a5} (order $79{,}860$, pair $\{77,90\}$), as well as the $5{,}832$-element conformal control of Section~6.
+\end{enumerate}
+In addition, following the fault-injection methodology of automated proof-script auditing, the mutation runner \texttt{tools/\allowbreak mutate\_\allowbreak checks.py} plants twelve targeted mathematical and algorithmic mutations into temporary copies of the three check scripts (such as altering the Sperner layer $\lceil k/2\rceil$, shifting the $\binom{k}{\lfloor k/2\rfloor}$ capacity by~$1$, replacing $w^h$ by $w$ in $\tau$, dropping $\mathcal M_{3\to 1}$, corrupting a fibre witness, collapsing the $C_4\sqcup C_4$ parity-deck gadget, or replacing $p_m-1$ by $p_m-2$ in Theorem~\ref{thm:star}) and verifies that all $12$ mutants terminate with non-zero exit status. Some of these mutations only invert an assertion or an expected value, so the count says little about coverage.
+
+\paragraph{Independent search for counterexamples.}
+The directory \texttt{audit/} contains separately written programs. For Theorems~\ref{thm:sperner} and~\ref{thm:star} they enumerate or sample small abstract power systems with two, three or four primes, including cyclic subgroups of order $p^2$, and compare canonical forms computed by \texttt{nauty}~\cite{nauty} for the exponents in the theorem and for the graph of Theorem~\ref{thm:flag}. In $15$ families with $5{,}157$ classes no two inequivalent systems agreed on the exponents of the theorem. They also check the witnesses of Lemma~\ref{lem:fiber} for the $85$-element pair and the parity deck at $(k,m)=(2,3)$, the matrices of Example~\ref{ex:a5}, and the spectra in Section~6.
+
+\paragraph{Lean~4.}
+The package \texttt{SpernerPowers} (Lean~4.34.1, Mathlib~\cite{lean,mathlib} at commit \texttt{d13f23b723\allowbreak b8a846827a\allowbreak 245b89c10f\allowbreak c7d3f11612}) builds without \texttt{sorry}. Its eight theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and \texttt{leanchecker} replays all modules. They cover the following elementary parts.
+\begin{itemize}
+\item \texttt{sperner\_implication\_covering}: the direction ``if'' of Theorem~\ref{thm:duality}(a), for $k$-tuples of integers.
+\item \texttt{three\_cyclic\_implication\_covering}: the last statement of Theorem~\ref{thm:duality}(a).
+\item \texttt{sized\_layer\_isAntichain} and \texttt{exists\_mem\_notMem\_of\_card\_eq}: distinct sets of equal size are incomparable, as used in Theorem~\ref{thm:sperner} and in the direction ``only if'' of Theorem~\ref{thm:duality}(a). That direction itself is not formalised.
+\item \texttt{pow\_unit\_shift\_eq}: the exponent identity in Lemma~\ref{lem:unit-shift}.
+\item \texttt{one\_mem\_implicationMonoid}, \texttt{mul\_mem\_implicationMonoid} and \texttt{divSignature\_subset\_iff}: $\mathcal M_{a\to b}$ is a monoid, and the translation between divisibility signatures and implication monoids.
+\end{itemize}
+Theorems~\ref{thm:flag}, \ref{thm:sperner}, \ref{thm:star} and~\ref{thm:duality}(b) are not formalised. The definitions of $\sim_2$ and $\sim_5^{(k)}$ are in the package, but no Lean theorem uses them. The script \texttt{tools/\allowbreak verify\_\allowbreak lean.sh} repeats the build, the axiom check and the replay.
+
+\begin{thebibliography}{99}
+
+\bibitem{AACNS}
+G.~Aalipour, S.~Akbari, P.~J.~Cameron, R.~Nikandish and F.~Shaveisi,
+\emph{On the structure of the power graph and the enhanced power graph of a group},
+Electronic Journal of Combinatorics \textbf{24} (2017), no.~3, Paper~P3.16,
+\href{https://doi.org/10.37236/6497}{doi:10.37236/6497}.
+
+\bibitem{Dickson}
+T.~J.~Dickson,
+\emph{On a problem concerning separating systems of a finite set},
+Journal of Combinatorial Theory \textbf{7} (1969), no.~3, 191--196,
+\href{https://doi.org/10.1016/S0021-9800(69)80011-6}{doi:10.1016/S0021-9800(69)80011-6}.
+
+\bibitem{Spencer}
+J.~Spencer,
+\emph{Minimal completely separating systems},
+Journal of Combinatorial Theory \textbf{8} (1970), no.~4, 446--447,
+\href{https://doi.org/10.1016/S0021-9800(70)80038-2}{doi:10.1016/S0021-9800(70)80038-2}.
+
+\bibitem{omega}
+The Omega Institute,
+\emph{Finite groups with separately isomorphic power maps and no simultaneous power bijection},
+research note (2026), file \texttt{FINITE\_GROUP\_POWER\_MAP\_SEPARATION.md},
+\url{https://github.com/the-omega-institute/trureturing/pull/25548}.
+
+\bibitem{nauty}
+B.~D.~McKay and A.~Piperno,
+\emph{Practical graph isomorphism, II},
+Journal of Symbolic Computation \textbf{60} (2014), 94--112,
+\href{https://doi.org/10.1016/j.jsc.2013.09.003}{doi:10.1016/j.jsc.2013.09.003}.
+
+\bibitem{four}
+A.~Bernhard,
+\emph{Two groups of order 288 with isomorphic power-map digraphs but no simultaneous power-preserving bijection},
+certXiv: Journal of Certified and Reproducible Science (2026),
+\url{https://certxiv.org/abs/certxiv:2612.00056v4}.
+
+\bibitem{perprime}
+A.~Bernhard,
+\emph{One exponent per prime suffices},
+Math Experiments, addendum to Experiment 004, 12 December 2026,
+\url{https://github.com/andebians/math-experiments/blob/main/experiments/004/prime-powers.md}.
+
+\bibitem{colouring}
+A.~Bernhard,
+\emph{Bounding the number of powers by colouring the primes},
+Math Experiments, addendum to Experiment 004, 12 December 2026,
+\url{https://github.com/andebians/math-experiments/blob/main/experiments/004/mixed-primes.md}.
+
+\bibitem{nine}
+A.~Bernhard,
+\emph{Nine tests for exponent 42},
+Math Experiments, note to Experiment 010, 12 December 2026,
+\url{https://github.com/andebians/math-experiments/blob/main/experiments/010/nine.md}.
+
+\bibitem{ten}
+A.~Bernhard,
+\emph{Reconstructing power maps from exponent pairs. Separation, uniform commutation and a sharp bound at exponent 42},
+certXiv: Journal of Certified and Reproducible Science (2026),
+\url{https://certxiv.org/abs/certxiv:2612.00066v3}.
+
+\bibitem{eleven}
+A.~Bernhard,
+\emph{Reconstruction from two power maps in finite groups: Coprime abelian factors, affine classification and exact witness counts},
+certXiv: Journal of Certified and Reproducible Science (2026),
+\url{https://certxiv.org/abs/certxiv:2612.00126v3}.
+
+\bibitem{Cam}
+P.~J.~Cameron,
+\emph{The power graph of a finite group, II},
+Journal of Group Theory \textbf{13} (2010), no.~6, 779--783,
+\href{https://doi.org/10.1515/jgt.2010.023}{doi:10.1515/jgt.2010.023}.
+
+\bibitem{CG}
+P.~J.~Cameron and S.~Ghosh,
+\emph{The power graph of a finite group},
+Discrete Mathematics \textbf{311} (2011), no.~13, 1220--1222,
+\href{https://doi.org/10.1016/j.disc.2010.02.011}{doi:10.1016/j.disc.2010.02.011}.
+
+\bibitem{lean}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean~4 theorem prover and programming language},
+in \emph{Automated Deduction -- CADE~28}, Lecture Notes in Computer Science \textbf{12699}, Springer, 2021, 625--635,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{FQRR}
+A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,
+\emph{On a class of combinatorial group invariants},
+preprint (2026), version~1,
+\url{https://arxiv.org/abs/2609.20516v1}.
+
+\bibitem{mathlib}
+{The mathlib Community},
+\emph{The Lean mathematical library},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{QR}
+C.~Qureshi and L.~Reis,
+\emph{On the functional graph of the power map over finite groups},
+Discrete Mathematics \textbf{346} (2023), no.~7, 113393,
+\href{https://doi.org/10.1016/j.disc.2023.113393}{doi:10.1016/j.disc.2023.113393}.
+
+\bibitem{Sperner}
+E.~Sperner,
+\emph{Ein Satz \"uber Untermengen einer endlichen Menge},
+Mathematische Zeitschrift \textbf{27} (1928), 544--548,
+\href{https://doi.org/10.1007/BF01171114}{doi:10.1007/BF01171114}.
+
+\end{thebibliography}
+\end{document}

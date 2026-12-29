@@ -1,0 +1,9 @@
+{
+  "checks": [
+    {"run": "checks/verify_1_sperner.py", "timeout_seconds": 120},
+    {"run": "checks/verify_2_flag_complex.py", "timeout_seconds": 120},
+    {"run": "checks/verify_3_star_and_controls.py", "timeout_seconds": 120},
+    {"run": "tools/audit_claims.py", "timeout_seconds": 60},
+    {"run": "tools/mutate_checks.py", "timeout_seconds": 180}
+  ]
+}

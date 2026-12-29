@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sperner compression and flag-complex duality for power maps in finite groups</title>
+<style>body{max-width:48rem;margin:2rem auto;padding:0 1rem;line-height:1.55}h1,h2{line-height:1.2}a{text-underline-offset:.15em}</style>
+</head>
+<body>
+<p><a href="../../index.html">Math Experiments</a> / Experiment 016</p>
+<h1>Sperner compression and flag-complex duality for power maps in finite groups</h1>
+<p><strong>Andreas Bernhard · AI-generated version 1 · 29 December 2026. No independent human review. No priority claim is made. The finite checks do not prove the theorems.</strong></p>
+<p><a href="note.pdf">PDF</a> · <a href="note.tex">LaTeX source</a> · <a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean">Lean sources and checks</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/README.md">Reproduction instructions</a></p>
+<h2>Date</h2>
+<p>29 December 2026 (version 1)</p>
+<h2>Original research question and reference</h2>
+<p>How many exponents have to be tested together before one bijection respecting these power maps <i>x</i> → <i>x</i><sup><i>t</i></sup> forces a bijection respecting all of them? The question is in <a href="../004/index.html">Experiment 004</a>. It continues Problem 6.1 of A. Fernandes, C. Qureshi, L. Reis and S. Ribas, <a href="https://arxiv.org/abs/2609.20516">On a class of combinatorial group invariants</a>.</p>
+<h2>Abstract</h2>
+<p>Two finite groups are all-power equivalent if one bijection respects every power map. If all prime divisors of the two group orders are among <i>m</i> primes, and <i>m</i> is at most the central binomial coefficient of <i>k</i>, then one bijection respecting an explicit set of at most <i>k</i> exponents already forces all-power equivalence. Nothing is assumed about the structure of the groups. Four exponents suffice for six primes and six exponents for twenty, so about log<sub>2</sub> <i>m</i> exponents suffice in general. Above this threshold there are abstract power systems, for every <i>k</i> and every <i>m</i> ≥ 3, in which every <i>k</i> exponents have a common bijection but not all exponents do. These systems are not known to come from groups. The article also restates a known description of all-power equivalence through cyclic subgroups of prime power order and gives a short proof of a known two-exponent theorem for star-shaped commutation.</p>
+<h2>Verification status</h2>
+<ul>
+<li>Classification: partly new according to a targeted, not exhaustive literature search; written proofs; only elementary parts formally verified; not independently reviewed by a human.</li>
+<li>New as far as we found: Theorem 2 for fewer exponents than primes, and Theorem 4(b) for general <i>k</i> and <i>m</i>.</li>
+<li>Known before: Theorem 1 reformulates Theorem 1.7 of Fernandes, Qureshi, Reis and Ribas. That one exponent per prime suffices is in an <a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/prime-powers.md">addendum to 004</a>. Theorem 3 is a special case of the <a href="https://github.com/andebians/math-experiments/blob/main/experiments/004/mixed-primes.md">colouring theorem</a> in another addendum to 004. Theorem 4(a) is Sperner’s theorem in the language of divisibility. The 85-element example is in essence that of <a href="https://github.com/andebians/math-experiments/blob/main/experiments/010/nine.md">Section 6 of a note to 010</a>.</li>
+<li>Lean 4 checks eight elementary theorems: one direction of Theorem 4(a), its case <i>k</i> = 2, <i>m</i> = 3, and lemmas on sets of equal size, on an exponent identity and on the monoids used. They depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, and leanchecker replayed all six modules. Theorems 1, 2, 3 and 4(b) are not formalised.</li>
+<li>Python programs check examples of the constructions. Separately written programs searched 15 families of small abstract systems for counterexamples to Theorems 2 and 3 and found none.</li>
+<li>The proofs were checked by a second AI instance, which corrected several errors of the first draft (<a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/lean/REVIEW.md">review record</a>).</li>
+<li>Unresolved: whether agreement for every pair of exponents implies all-power equivalence for all finite groups.</li>
+</ul>
+<h2>PDF</h2>
+<p><a href="note.pdf">note.pdf</a> (17 pages)</p>
+<h2>LaTeX source</h2>
+<p><a href="note.tex">note.tex</a></p>
+<h2>Code and proof files</h2>
+<p><a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean">Repository copy</a> with the Lean package SpernerPowers, <a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean/checks">checks</a>, <a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean/audit">independent checks</a>, <a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/lean/verify.sh">verify.sh</a> and <a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/lean/tools/verify_lean.sh">verify_lean.sh</a>. It is a copy of <a href="https://github.com/andebians/experiment-016-lean">andebians/experiment-016-lean</a> at commit <a href="https://github.com/andebians/experiment-016-lean/tree/7507f8a61c6e3fd76c57101d183bc383ba2b97a7">7507f8a</a>.</p>
+<h2>Related discussions</h2>
+<p><a href="../004/index.html">Experiment 004</a>, <a href="../010/index.html">Experiment 010</a> and the <a href="../011-014/index.html">joint article of 011 and 014</a> study the same relations.</p>
+<h2>Revision history</h2>
+<ul>
+<li>Version 1, 29 December 2026.</li>
+</ul>
+</body>
+</html>
