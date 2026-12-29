@@ -53,7 +53,7 @@ The directory [lean](lean/) is a copy of [andebians/experiment-016-lean](https:/
 
 ## Publication on certXiv
 
-Version 4 of the manuscript is published as [certxiv:2612.00214v3](https://certxiv.org/abs/certxiv:2612.00214v3) (29 December 2026), bound to commit `0a9e20d`. It answers the AI review of [version 2](https://certxiv.org/abs/certxiv:2612.00214v2) there (commit `f9c8aa2`, TCB-0, 77 of 100). [Version 1](https://certxiv.org/abs/certxiv:2612.00214v1) (commit `1ee5ecc`, TCB-0) had 71 of 100. Neither review found an error in the proofs of the four theorems; the points raised and the answers are in the [review record](lean/REVIEW.md). certXiv's replay and AI review of the new version are recorded on the article page. An AI review is not human peer review.
+Version 4 of the manuscript is published as [certxiv:2612.00214v3](https://certxiv.org/abs/certxiv:2612.00214v3) (29 December 2026), bound to commit `0a9e20d`. It answers the AI review of [version 2](https://certxiv.org/abs/certxiv:2612.00214v2) there (commit `f9c8aa2`, TCB-0, 77 of 100). [Version 1](https://certxiv.org/abs/certxiv:2612.00214v1) (commit `1ee5ecc`, TCB-0) had 71 of 100. None of the reviews found an error in the proofs of the four theorems; the points raised and the answers are in the [review record](lean/REVIEW.md). certXiv has replayed the commit of version 3, Lean build included, and shows TCB-0. The AI review of version 3 gave 86 of 100 (29 December 2026). It confirms that the Lean statements cover all four theorems and names small points of wording and of comments in the check programs; they do not affect the theorems. An AI review is not human peer review.
 
 ## Revision history
 
