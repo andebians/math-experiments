@@ -1,0 +1,31 @@
+def Geometry017.Classification : Prop :=
+PartA ∧ PartB
+def Geometry017.PartA : Prop :=
+∀ (m : ℕ) (a : Fin m → ℂ),
+  8 ≤ m →
+    Function.Injective a →
+      Noncollinear a →
+        ∀ (C : Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+          (r : Fin m → ↑(CategoryTheory.Over.left C).functionField),
+          PresentsCurve C r →
+            ∀ (x y : ↑(CategoryTheory.Over.left C).functionField),
+              Lift (fun i => (constants C) ↑(a i).re) (fun i => (constants C) ↑(a i).im) r x y →
+                (genus C ≤ 1 ↔ ∃ L, L.Adapted (Set.range a) ∧ OnComplexification C L x y)
+def Geometry017.PartB : Prop :=
+∀ (m : ℕ) (a : Fin m → ℝ),
+  8 ≤ m →
+    Function.Injective a →
+      ∀ (C : Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+        (r : Fin m → ↑(CategoryTheory.Over.left C).functionField),
+        PresentsCurve C r →
+          (∃ x q, ∀ (i : Fin m), r i ^ 2 = (x - (constants C) ↑(a i)) ^ 2 + q) →
+            (genus C ≤ 1 ↔ Signed (fun i => (constants C) ↑(a i)) r)
+'Geometry017.Classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.lift_unique' depends on axioms: [propext, Quot.sound]
+'Geometry017.projection_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.axis_unique' depends on axioms: [propext, Quot.sound]
+'Geometry017.signed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.signed_iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.signed_iff_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.line_injective' depends on axioms: [propext, Quot.sound]
+'Geometry017.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]

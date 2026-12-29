@@ -1,0 +1,70 @@
+# 017 · Formalizing the Geometry of Rational Distance Sets
+
+Can constantterm/gln close the gap in Experiment 008?
+
+**Partial result.** The two classification equivalences of Theorem 1.2 now have a typechecked generic-point formulation with a concrete genus. Eight supporting theorems are proved. Neither genus equivalence is proved. The translation between this formulation and the paper's embedded curves is still a mathematical argument outside Lean.
+
+[Statements](lean/Geometry017.lean) · [Genus](lean/Geometry017/Genus.lean) · [Proofs](lean/Geometry017/Distances.lean) · [Audit](lean/Audit.lean) · [Output](lean/Audit.txt) · [License for the extract](lean/LICENSE-gln)
+
+This is a formalization experiment based on earlier work. No new classification result is claimed. No independent human review is recorded.
+
+## 1 · What was missing
+
+[008](https://github.com/andebians/math-experiments/tree/main/experiments/008) already has polynomial reconstruction over the complex numbers in DistanceVariety, an adapted-locus test in Moebius, and results including FibreData.bidegree_one_of_le and moebius_classification. Roadmap.RationalCurveTarget asks for a forward implication over rational functions. It cannot quantify over curves of genus one. The count in CurveCombinatorics assumes geometric inequalities. Nothing here rechecks the whole of 008.
+
+## 2 · Compatibility
+
+| Need | Assessment |
+| --- | --- |
+| Smooth proper integral curves and their function fields | Mathlib supplies the ingredients. Model is a scheme over the complex numbers. Integrality is a typeclass argument. PresentsCurve requires properness and smoothness of relative dimension one. |
+| A genus usable over the complex numbers | The SectionsAndComplements construction in [Challenge.lean](https://github.com/constantterm/gln/blob/main/Challenge.lean#L29401-L29439) works over any field. It takes the dimension of compatible Kähler differentials on affine opens. This is the intended invariant on smooth proper curves. No comparison theorem with another definition of genus is assumed or proved. |
+| Adapted real lines and circles | Reuse the equations of 008, including its exceptional points. The line or circle is real even when the generic point is complex. |
+| Normalization, ramification and singularity estimates | No ready-to-use chain from the inspected gln interface to the exact 008 hypotheses was identified. This is a limited interface audit, not an exhaustive search of gln. |
+
+## 3 · Isolation
+
+Geometry017/Genus.lean extracts the definitions Fn through genus, changes imports and namespace and drops unrelated declarations. It uses the Lean 4.33.1 and Mathlib revision of 008. No gln build, number-field assumptions, announced statements or conjectures are dependencies. Geometry017/Distances.lean takes LineOrCircle through Adapted from 008's CrossDist/Moebius.lean in a fresh namespace. These are local copies, so a future combined build should share one definition. See LICENSE-gln for the extracted material.
+
+## 4 · What the statements mean
+
+Read Geometry017.lean starting at PresentsCurve. Classification is the conjunction of PartA and PartB. All three are definitions of propositions, with no assumption that they are true.
+
+For an irreducible curve Z of distance vectors, take a smooth proper model C of its function field. The coordinate functions r generate that field over the constants. Conversely the closure of the image of the rational map given by r is intended to recover Z. A nonconstant coordinate excludes a point. Generation excludes using a higher cover with a different genus. Establishing this correspondence formally, including existence of the model and agreement of genera, remains open.
+
+* **A.** Three noncollinear anchors determine x and y by subtracting squared distances and solving two linear equations. The target equates genus at most one with the generic point satisfying the complexified equation of an adapted line or circle. For an irreducible image, a polynomial identity at its generic point expresses containment of the closure.
+* **B.** After horizontal alignment the corresponding equations determine x and q = y². Requiring y in the field would be stronger. For instance a variable q need not have a rational square root. The target equates genus at most one with membership in a signed line. The separate line_count theorem counts these candidate lines even over the complex numbers. It does not classify all low-genus curves.
+
+## 5 · What Lean proves
+
+| Declaration | Conclusion |
+| --- | --- |
+| lift_unique, projection_unique | Uniqueness of both projected coordinates, first over a field of characteristic zero and then for the actual function field and real anchor hypothesis |
+| axis_unique | Two distinct horizontal anchors determine x and q uniquely |
+| signed_iff, signed_iff_zero | Signed form is equivalent to a lift on the axis and, for two distinct anchors, to q vanishing |
+| signed_iff_line | The signed formula describes exactly the union of the parametrized lines |
+| line_injective, line_count | Distinct sign patterns give different subsets, hence exactly 2^n lines for any two distinct anchors among the n |
+
+The line count uses a test parameter one unit away from the anchor whose sign is being compared. Uniqueness forces the same parameter on both lines. Equality then forces equality of that sign.
+
+**Next test.** Compute the extracted genus on the projective line using its two affine charts. Then identify the function field generated by a signed line with the rational function field and transport the genus. This would target the reverse implication in B. The forward direction and A still need substantial geometry, including ramification and genus bounds for the argument of 008.
+
+## Reproduction
+
+With elan installed, run from the [Lean project directory](lean/).
+
+```sh
+lake update
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The recorded check used the Lean compiler directly with the pinned Mathlib build cache on LEAN_PATH. Audit.lean prints the targets and the dependencies of each proof. The audit is not independent validation of the choice of definitions.
+
+### Source fingerprints (SHA-256)
+
+```
+7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d  Challenge.lean
+6f87d2b16aec23b99571c1c44e5e603ca68e0d90a05c165354b7fda9a1e9196a  note.tex
+cb48cfce1d00792e609ad847d77683fd04f58389ae7023c1b62e8e03f7a200c0  Moebius.lean
+```
