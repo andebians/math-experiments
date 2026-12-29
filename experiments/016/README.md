@@ -2,7 +2,7 @@
 
 [PDF](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Lean sources and checks](lean/README.md) · [Review record](lean/REVIEW.md)
 
-Andreas Bernhard · AI-generated version 2 · 29 December 2026. No independent human review. No priority claim is made. The finite checks do not prove the theorems.
+Andreas Bernhard · AI-generated version 3 · 29 December 2026. No independent human review. No priority claim is made. The finite checks do not prove the theorems.
 
 ## Question and reference
 
@@ -37,7 +37,7 @@ The search covered arXiv, the web and this archive on 29 December 2026. MathSciN
 
 ## Limitations
 
-The systems of Theorem 4(b) are not known to come from groups. Whether ~₅⁽²⁾ implies ~₂ for all finite groups remains open.
+The systems constructed for Theorem 4(b) never come from groups, so the threshold is exact for abstract systems only. Whether ~₅⁽²⁾ implies ~₂ for all finite groups remains open.
 
 ## Reproduction
 
@@ -49,13 +49,14 @@ sh verify.sh
 sh tools/verify_lean.sh
 ```
 
-The directory [lean](lean/) is a copy of [andebians/experiment-016-lean](https://github.com/andebians/experiment-016-lean) at commit `1ee5eccdeb6b2ff5524a4f28894c5588b8264478`.
+The directory [lean](lean/) is a copy of [andebians/experiment-016-lean](https://github.com/andebians/experiment-016-lean) at commit `f9c8aa29f60013127dea47661260b78ec3b4291b`.
 
 ## Publication on certXiv
 
-Version 2 is published as [certxiv:2612.00214v1](https://certxiv.org/abs/certxiv:2612.00214v1) (29 December 2026), bound to commit `1ee5ecc`. certXiv has replayed this commit, Lean build included, and shows TCB-0. The AI review of version 1 on certXiv gave 71 of 100 (29 December 2026) and found no error in the proofs of the four theorems. It points out inaccuracies in the text: the comparison with the joint article of 011 and 014 omits that the factor orders must match, and a counting formula in Section 6 must run over subgroups instead of elements. It also observes that the systems of Theorem 4(b) constructed in the proof cannot come from groups for any choice of primes. An AI review is not human peer review.
+Version 3 of the manuscript is published as [certxiv:2612.00214v2](https://certxiv.org/abs/certxiv:2612.00214v2) (29 December 2026), bound to commit `f9c8aa2`. It answers the AI review of [version 1](https://certxiv.org/abs/certxiv:2612.00214v1) there (commit `1ee5ecc`, TCB-0, 71 of 100), which found no error in the proofs of the four theorems and pointed out inaccuracies in the text; they are listed in the [review record](lean/REVIEW.md). certXiv's replay and AI review of the new version are recorded on the article page. An AI review is not human peer review.
 
 ## Revision history
 
-- Version 2, 29 December 2026: all four theorems formalised in Lean; shorter proofs of Theorems 1, 2 and 4(b); Theorem 2 for arbitrary pairwise incomparable sets; Theorem 4(b) without the condition m ≥ 3.
+- Version 3, 29 December 2026; on certXiv as version 2: exact hypotheses of the theorem of 011/014, scope of the sharpness claim, counting formula and separating number in Section 6, Theorem 2 for abstract systems. Theorems, proofs and Lean files unchanged.
+- Version 2, 29 December 2026 ([1ee5ecc](https://github.com/andebians/experiment-016-lean/tree/1ee5eccdeb6b2ff5524a4f28894c5588b8264478)); on certXiv as version 1: all four theorems formalised in Lean; shorter proofs of Theorems 1, 2 and 4(b); Theorem 2 for arbitrary pairwise incomparable sets; Theorem 4(b) without the condition m ≥ 3.
 - Version 1, 29 December 2026 ([7507f8a](https://github.com/andebians/experiment-016-lean/tree/7507f8a61c6e3fd76c57101d183bc383ba2b97a7)): written proofs; only elementary parts in Lean.

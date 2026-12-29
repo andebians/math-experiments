@@ -121,12 +121,12 @@ def verify_star_reconstruction_on_semidirect(
     N = nV * nB
     s, t = build_star_crt_pair(spokes, p_hub)
 
-    # Encode vectors in F_{p_hub}^dim as 0..nV-1 in base p_hub (0 = zero vector, B[0] = identity matrix)
+    # Encode vectors in F_{p_hub}^dim as 0.nV-1 in base p_hub (0 = zero vector, B[0] = identity matrix)
     vecs = list(itertools.product(range(p_hub), repeat=dim))
     vec_idx = {v: i for i, v in enumerate(vecs)}
     assert vecs[0] == (0,) * dim
 
-    # Precompute B-orders and verify every non-identity element of B has prime order in `spokes`!
+    # Precompute B-orders and verify every non-identity element of B has prime order in `spokes`.
     B_ord = [1] * nB
     for b in range(1, nB):
         cur = b
@@ -137,10 +137,7 @@ def verify_star_reconstruction_on_semidirect(
         assert o in spokes, f"Non-spoke order {o} in complement B of {name}"
         B_ord[b] = o
 
-    # Precompute matrix action act[b][v_i] -> v_j and vector addition?
-    # Even faster: for each b in B, precompute linear sum T_k(b) = I + b + ... + b^{k-1} for k in {s, t}!
-    # Because in V \rtimes B: (v, b)^k = ((I + b + ... + b^{k-1}) v, b^k), and since ord(b) in {1} U spokes
-    # is small (<= 5!), (I + b + ... + b^{k-1}) depends ONLY on k and b!!
+    # In V : B, (v, b)^k = ((I + b + .. + b^{k-1}) v, b^k), and the matrix sum depends only on k and b.
     def mat_mul(X, Y):
         return tuple(
             tuple(sum(X[r][c] * Y[c][ col] for c in range(dim)) % p_hub for col in range(dim))
@@ -180,7 +177,7 @@ def verify_star_reconstruction_on_semidirect(
             q_scaled = tuple(tuple((q_mod * period_sum[r][c]) % p_hub for c in range(dim)) for r in range(dim))
             S_mat = mat_add(q_scaled, rem_sum)
 
-            # Apply S_mat to all v in 0..nV-1
+            # Apply S_mat to all v in 0.nV-1
             for vi, v in enumerate(vecs):
                 nv = tuple(sum(S_mat[r][c] * v[c] for c in range(dim)) % p_hub for r in range(dim))
                 out[vi * nB + b] = vec_idx[nv] * nB + b_rem
@@ -189,16 +186,16 @@ def verify_star_reconstruction_on_semidirect(
     P_s = power_op_table(s)
     P_t = power_op_table(t)
 
-    # Now reconstruct the ENTIRE flag complex Gamma(G) PURELY from P_s and P_t (without looking at V or B)!
+    # Now reconstruct the ENTIRE flag complex Gamma(G) PURELY from P_s and P_t (without looking at V or B).
     # 1. Identity is the unique common fixed point of P_s and P_t (or unique point hit by iterates):
     common_fixed = [x for x in range(N) if P_s[x] == x and P_t[x] == x]
-    # Note: if 2 in spokes, g_2 = 1 mod 2, so involutions satisfy P_s[x] == x, while P_t[x] == 0!
+    # Note: if 2 in spokes, g_2 = 1 mod 2, so involutions satisfy P_s[x] == x, while P_t[x] == 0.
     assert common_fixed == [0], f"Unexpected common fixed points: {common_fixed}"
 
     # 2. Pure hub elements G_{p_hub} \ {0}: characterized by x != 0 and P_s[x] == 0!
     hub_elems = [x for x in range(1, N) if P_s[x] == 0]
     assert len(hub_elems) == nV - 1
-    # Partition hub_elems into (p_hub - 1)-cycles of P_t -> exact V_hub!
+    # Partition hub_elems into (p_hub - 1)-cycles of P_t -> exact V_hub.
     seen_hub = set()
     V_hub = {}  # element -> hub_vertex_id
     hub_subgroups = []
@@ -218,7 +215,7 @@ def verify_star_reconstruction_on_semidirect(
     assert len(hub_subgroups) == (nV - 1) // (p_hub - 1)
 
     # 3. Pure spoke elements G_{p_i} \ {0}: characterized by x != 0 and P_t[x] == 0,
-    #    separated across spokes by their EXACT P_s-cycle length (p_i - 1)!
+    #    separated across spokes by their EXACT P_s-cycle length (p_i - 1).
     spoke_elems = [x for x in range(1, N) if P_t[x] == 0]
     seen_spoke = set()
     V_spoke = {p: {} for p in spokes}
@@ -252,7 +249,7 @@ def verify_star_reconstruction_on_semidirect(
 
     # 4. Mixed elements (those with P_s[x] != 0 and P_t[x] != 0):
     #    Iterating P_s (p_i - 1) times gives the exact primary component x_i;
-    #    iterating P_t (p_hub - 1) times gives the exact primary component x_hub (with x_i * x_hub == z)!
+    #    iterating P_t (p_hub - 1) times gives the exact primary component x_hub (with x_i * x_hub == z).
     def iterate_map(tbl: list[int], x: int, steps: int) -> int:
         cur = x
         for _ in range(steps):
@@ -276,7 +273,7 @@ def verify_star_reconstruction_on_semidirect(
             recovered_edges[p_found].add((V_spoke[p_found][x_i], V_hub[x_hub]))
 
     # Verify total element count matches flag-complex formula:
-    # 1 + (nV - 1) + sum_p (p-1)|V_p| + sum_p (p-1)(p_hub-1)|E_{p, hub}| == N!
+    # 1 + (nV - 1) + sum_p (p-1)|V_p| + sum_p (p-1)(p_hub-1)|E_{p, hub}| == N.
     formula_N = 1 + (nV - 1)
     for p in spokes:
         vp = len(spoke_subgroups[p])
@@ -328,7 +325,7 @@ def build_group_from_gens(dim: int, p_mod: int, gens: list[tuple[tuple[int, ...]
 
 def test_star_groups() -> None:
     # 1) F_5^3 \rtimes S_3 (order 750, exponent 30, natural 3D permutation representation of S_3 over F_5):
-    #    transposition (0 1) fixes 2-plane {x0=x1}; 3-cycle (0 1 2) fixes diagonal line {x0=x1=x2}!
+    #    transposition (0 1) fixes 2-plane {x0=x1}; 3-cycle (0 1 2) fixes diagonal line {x0=x1=x2}.
     g2_s3 = ((0, 1, 0), (1, 0, 0), (0, 0, 1))
     g3_s3 = ((0, 0, 1), (1, 0, 0), (0, 1, 0))
     mats_s3, mul_s3 = build_group_from_gens(3, 5, [g2_s3, g3_s3])
@@ -343,7 +340,7 @@ def test_star_groups() -> None:
     assert len(mats_a4) == 12
     verify_star_reconstruction_on_semidirect("F_7^3 : A_4", 7, 3, mats_a4, mul_a4, (2, 3))
 
-    # 3) F_{11}^3 \rtimes A_5 (order 79,860, exponent 330 = 2 * 3 * 5 * 11, NON-SOLVABLE icosahedral group!):
+    # 3) F_{11}^3 \rtimes A_5 (order 79,860, exponent 330 = 2 * 3 * 5 * 11, NON-SOLVABLE icosahedral group.):
     #    phi = 8 mod 11 (8^2 - 8 - 1 = 55 === 0 mod 11), u = (1, 8, 7), A = 6 u u^T - I mod 11, B = cyclic shift
     u = (1, 8, 7)
     g2_a5 = tuple(tuple((6 * u[i] * u[j] - (1 if i == j else 0)) % 11 for j in range(3)) for i in range(3))

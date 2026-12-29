@@ -1,40 +1,22 @@
 #!/usr/bin/env python3
 r"""
-verify_1_sperner.py — Exact computational verification for Theorem 2 (Sperner compression)
-and Theorem 1 (constructive primary-tree & flag-complex assembly of all-power witnesses).
+verify_1_sperner.py: checks for Theorem 2 (Sperner compression) on examples.
 
-Standard library only. Executes:
-1. Verification of explicit middle-layer Sperner exponent schedules S_0 of size k for
-   k = 1..6 and m = C(k, floor(k/2)) distinct primes (up to m = 20 primes with k = 6):
-   - checks |S_0| == k;
-   - checks that for every prime index i in 0..m-1, u_i = prod_{j notin A_i} t_j satisfies
-     p_i not dividing u_i and p_{i'} | u_i for all i' != i;
-   - checks that for every i, some t_j in S_0 satisfies v_{p_i}(t_j) == 1.
-2. Full constructive reconstruction algorithm from Theorem 1 and Theorem 2:
-   Given two finite groups G, H (possibly non-abelian, non-solvable, with non-abelian Sylow
-   subgroups of prime-power exponent > p) and an intentionally scrambled bijection f : G -> H
-   that intertwines ONLY S_0 (and FAILS to intertwine other powers!):
-   - recovers primary projectors pi_i as explicit words in <1, S_0>;
-   - conjugates unit-shifted prime powers x -> x^{p_i w_i} to pure prime powers x -> x^{p_i}
-     via tau(x) = x^{w_i^h} on elements of order p_i^h, verifying tau(x^{p_i w_i}) == tau(x)^{p_i}
-     and <tau(x)> == <x>;
-   - executes one-prime-at-a-time bottom-up coloured tree extraction and compatible top-down
-     generator lifting to synthesize an explicit bijection g : G -> H;
-   - verifies element-by-element that g(x^t) == g(x)^t for ALL x in G and ALL t in 0..exp(G).
-3. Positive and negative controls:
-   - Positive controls:
-     (a) S_5 (order 120 = 2^3 * 3 * 5, exponent 60, non-abelian Sylow-2 subgroup D_8 of exponent 4)
-         with k = 3 Sperner schedule S_0 = {6, 10, 15}, starting from a scrambled S_0-only witness f
-         that mixes sibling subgroups and FAILS t = 2!
-     (b) 4-prime group D_10 x (F_7 \rtimes C_3) (order 210 = 2 * 3 * 5 * 7, exponent 210)
-         compressed from m = 4 primes to k = 4 middle-layer schedule (which simultaneously handles
-         up to m = 6 primes!), plus an explicit 5-prime group C_11 x D_10 x S_3 (order 660, m = 5
-         primes {2, 3, 5, 7? -> 2, 3, 5, 11, 13} — wait: C_11 x C_7 x C_5 x S_3 of order 2310 = 2*3*5*7*11,
-         FIVE primes compressed into k = 4 exponents!!).
-   - Negative control:
-     D_30 vs C_5 x S_3 (both of order 30 = 2 * 3 * 5, exponent 15? No: D_15 has order 30, exponent 30?
-     Wait: D_{15} = C_{15} \rtimes C_2 has exponent 30; C_5 x S_3 ALSO has order 30 and exponent 30!):
-     verifies our primary flag-complex invariant rejects D_{15} vs C_5 x S_3 cleanly!
+Standard library only.
+
+1. Exponent schedules S_0 for k = 1..6 and m = C(k, floor(k/2)) primes (up to 20 primes): p_i does
+   not divide u_i, every other prime divides u_i, and some t_j contains p_i exactly once.
+2. Construction of an all-power bijection from a given S_0-witness. The method (conjugation by
+   x -> x^{w^h}, matching of coloured trees of cyclic subgroups, one prime at a time) is older and
+   more explicit than the proof in the paper. H is always G or a relabelled copy of G, so these runs
+   test the method, not the implication for non-isomorphic groups. The result is checked on all
+   elements for all exponents 1..exp(G):
+     - S_5 (order 120), from a scrambled {6, 10, 15}-witness that fails for the exponent 2;
+     - D_18 x C_5 (order 90), with elements of order 9;
+     - D_10 x (F_7 : C_3) (order 210), four primes and four exponents;
+     - D_10 x (F_7 : C_3) x C_11 (order 2310), five primes and four exponents.
+3. Negative control: the dihedral group of order 30 and C_5 x S_3 have different element orders, and
+   the identity of labels is not an S_0-witness.
 """
 
 import itertools
@@ -186,7 +168,7 @@ def make_cyclic(m: int) -> FiniteGroup:
 
 
 def make_dihedral(m: int) -> FiniteGroup:
-    # D_{2m} of order 2m: elements (r, s) with r in 0..m-1, s in 0..1; (0,0) = id
+    # D_{2m} of order 2m: elements (r, s) with r in 0.m-1, s in 0.1; (0,0) = id
     elems = [(r, s) for s in range(2) for r in range(m)]
     assert elems[0] == (0, 0)
     idx = {el: i for i, el in enumerate(elems)}
@@ -249,7 +231,7 @@ def reconstruct_all_power_witness(
     assert is_witness_for(G, H, f_S0, S0), "Input f_S0 is not a valid S_0-witness!"
 
     # Step 1: Build primary projectors pi_i as explicit elements of the monoid <1, S_0>.
-    # Note: since G and H have the same S_0 functional digraphs, raising u_i to |G|! (or lcm_euler * |G|)
+    # Note: since G and H have the same S_0 functional digraphs, raising u_i to |G|. (or lcm_euler * |G|)
     # yields an idempotent in <1, S_0> congruent to 1 mod |G|_{p_i} and 0 mod |G|_{p_{i'}} (i' != i).
     N = G.n
     # Compute Euler totient of N to ensure u_i^{phi(N) * N} == 1 mod p_i^{a_i} and 0 mod p_{i'}^{a_{i'}}
@@ -276,7 +258,7 @@ def reconstruct_all_power_witness(
                     u_H = (u_H * S0[j]) % H.exp
             e_G = pow(u_G, proj_power, G.exp)
             e_H = pow(u_H, proj_power, H.exp)
-            # Verify f_S0 intertwines the monoid word u^proj_power!
+            # Verify f_S0 intertwines the monoid word u^proj_power.
             for x in range(N):
                 assert f_S0[G.pow(x, e_G)] == H.pow(f_S0[x], e_H)
             proj_exps_G.append(e_G)
@@ -298,7 +280,7 @@ def reconstruct_all_power_witness(
         G_prim.append(gp)
         H_prim.append(hp)
 
-    # Step 2: Unit-shift conjugation tau_{G,i}(x) = x^{w_i^h} on elements of order p_i^h!
+    # Step 2: Unit-shift conjugation tau_{G,i}(x) = x^{w_i^h} on elements of order p_i^h.
     h_maps = {}  # i -> dict mapping x in G_{p_i} to y in H_{p_i}
     for i, p in enumerate(primes):
         if k == 1:
@@ -331,21 +313,21 @@ def reconstruct_all_power_witness(
             tau_H[y] = ty
         assert len(set(tau_H.values())) == len(H_prim[i]), "tau_H not bijective!"
 
-        # Check key identity tau(x^{p*w}) == tau(x)^p on G and H!
+        # Check key identity tau(x^{p*w}) == tau(x)^p on G and H.
         for x in G_prim[i]:
             assert tau_G[G.pow(x, p * w)] == G.pow(tau_G[x], p)
         for y in H_prim[i]:
             assert tau_H[H.pow(y, p * w)] == H.pow(tau_H[y], p)
 
-        # Conjugated map f_i^# = tau_H o f_S0 o tau_G^{-1} intertwines pure p-th power!
+        # Conjugated map f_i^# = tau_H o f_S0 o tau_G^{-1} intertwines pure p-th power.
         f_sharp = {x: tau_H[f_S0[tau_G_inv[x]]] for x in G_prim[i]}
         for x in G_prim[i]:
             assert f_sharp[G.pow(x, p)] == H.pow(f_sharp[x], p)
         h_maps[i] = f_sharp
 
-    # Verify cross-prime commutation invariance of (h_maps[0], ..., h_maps[m-1]):
+    # Verify cross-prime commutation invariance of (h_maps[0], .., h_maps[m-1]):
     # Two elements x_i in G_{p_i}, x_j in G_{p_j} (i != j) commute iff they are the primary
-    # projections of a single element z = x_i * x_j in G!
+    # projections of a single element z = x_i * x_j in G.
     for i in range(m):
         for j in range(i + 1, m):
             for xi in G_prim[i]:
@@ -400,7 +382,7 @@ def reconstruct_all_power_witness(
             d0 = subs_H[sub][0]
             return frozenset((j, y) for (j, y) in other_H if H.commutes(d0, y))
 
-        # Compute canonical bottom-up coloured rooted subtree signature for every subgroup node!
+        # Compute canonical bottom-up coloured rooted subtree signature for every subgroup node.
         sig_G = {}
         sig_H = {}
 
@@ -419,7 +401,7 @@ def reconstruct_all_power_witness(
         )
 
         # Match C_i(G) -> C_i(H) top-down preserving signatures, and lift compatible generators
-        # x(C)^p = x(C^p), y(alpha(C))^p = y(alpha(C^p))!
+        # x(C)^p = x(C^p), y(alpha(C))^p = y(alpha(C^p)).
         alpha = {root_G: root_H}
         gen_choice_G = {root_G: 0}
         gen_choice_H = {root_H: 0}
@@ -452,7 +434,7 @@ def reconstruct_all_power_witness(
                     gen_choice_H[sub_d] = y_d
                     queue.append(sub_c)
 
-        # Build g_i : G_{p_i} -> H_{p_i} from compatible generators: g_i(x(C)^r) = y(alpha(C))^r!
+        # Build g_i : G_{p_i} -> H_{p_i} from compatible generators: g_i(x(C)^r) = y(alpha(C))^r.
         g_i = {0: 0}
         for sub_c, gens_c in subs_G.items():
             if sub_c == root_G:
@@ -464,10 +446,10 @@ def reconstruct_all_power_witness(
                 if gcd(r, p) == 1:
                     g_i[G.pow(xc, r)] = H.pow(yd, r)
         assert len(g_i) == len(G_prim[i]) and len(set(g_i.values())) == len(H_prim[i])
-        # Replace h_maps[i] by g_i (one-prime-at-a-time surgery)!
+        # Replace h_maps[i] by g_i (one-prime-at-a-time surgery).
         h_maps[i] = g_i
 
-    # Step 4: Assemble global bijection g(x_1 * ... * x_m) = g_1(x_1) * ... * g_m(x_m)!
+    # Step 4: Assemble global bijection g(x_1 * .. * x_m) = g_1(x_1) * .. * g_m(x_m).
     g_global = [0] * N
     for x in range(N):
         y_prod = 0
@@ -489,25 +471,11 @@ def reconstruct_all_power_witness(
 
 def scramble_s0_witness_on_s5(S5: FiniteGroup, S0: list[int]) -> list[int]:
     """
-    Build a non-trivial bijection f : S_5 -> S_5 that intertwines S_0 = {6, 10, 15}
-    but DELIBERATELY FAILS to intertwine t = 2 (hence is NOT an all-power witness!).
-    How: S_0 = {6, 10, 15} mod 60 has:
-      - on G_2 (elements of order 1, 2, 4 in S_5):
-        6 = 2 * 3 (maps z -> z^6 = z^2, since z^4 = 1!),
-        10 = 2 * 5 (maps z -> z^2),
-        15 = 15 === 3 mod 4 (maps z -> z^3 = z^{-1})!
-      Look! On an element x of order 4 in S_5 (a 4-cycle, e.g. (0 1 2 3)):
-      Pick TWO 4-cycles c1 = (0 1 2 3) and c2 = (0 1 3 2) that commute with NO 3-cycle and NO 5-cycle!
-      Wait: if we swap ONE generator c1 of <c1> with ONE generator c2 of <c2> while keeping c1^3 and c2^3?
-      No: z -> z^{15} = z^{-1} pairs {c1, c1^{-1}}, and z -> z^6 = z^2 maps c1 -> c1^2 = (0 2)(1 3)!
-      Wait: what about on G_5 (six 5-cycles subgroups, 24 elements of order 5, commuting with NO 2- or 3-element!)?
-      On G_5:
-        - 10 and 15 map z -> 1!
-        - 6 === 1 mod 5 maps z -> z^1 = z (THE IDENTITY ON G_5)!!
-      AHA!! On G_5 (all 24 five-cycles of S_5), S_0 = {6, 10, 15} ONLY EVER APPLIES z -> z^1 AND z -> 1!!
-      So swapping ONE 5-cycle x with ANOTHER 5-cycle y from a DIFFERENT cyclic subgroup (leaving x^2 in its old subgroup!)
-      STILL INTERTWINES ALL OF S_0 = {6, 10, 15} ON ALL 120 ELEMENTS OF S_5,
-      WHILE BREAKING x -> x^2 (t = 2)!!
+    A bijection f : S_5 -> S_5 that respects {6, 10, 15} but not 2.
+
+    On elements of order 5 the exponent 6 acts as the identity, and 10 and 15 lead to 1. So f may
+    exchange two elements of order 5 from different subgroups. They are no proper powers of other
+    elements, since S_5 has no elements of order 10, 15 or 20.
     """
     ord5 = [x for x in range(S5.n) if S5.orders[x] == 5]
     x0 = ord5[0]
@@ -522,7 +490,7 @@ def scramble_s0_witness_on_s5(S5: FiniteGroup, S0: list[int]) -> list[int]:
 
 
 def test_constructive_group_compression() -> None:
-    # Control A: S_5 (order 120 = 2^3 * 3 * 5, exponent 60, non-abelian Sylow-2 D_8 of exponent 4!)
+    # Control A: S_5 (order 120 = 2^3 * 3 * 5, exponent 60, non-abelian Sylow-2 D_8 of exponent 4.)
     S5 = make_perm_group("S_5", list(itertools.permutations(range(5))))
     assert S5.n == 120 and S5.exp == 60
     S0_3, _ = build_sperner_schedule((2, 3, 5), 3)
@@ -546,23 +514,7 @@ def test_constructive_group_compression() -> None:
     assert is_witness_for(G90, H90, g90, list(range(1, 91)))
     print("[PASS] Odd prime-square height h = 2 conjugation tau(x) = x^{w^h} verified on D_18 x C_5 (order 90, exp 90).")
 
-    # Control B: 5-prime non-abelian group G of order 2310 = 2 * 3 * 5 * 7 * 11 compressed into ONLY k = 4 exponents!
-    # Take G = D_10 x S_3 x C_77 (order 10 * 6 * 77? No: D_10 (order 10) x S_3 (order 6) x C_7 x C_11 -> order 4620,
-    # OR even tighter: D_{105} (order 210 = 2*3*5*7) x C_11 -> order 2310, exponent 2310? Wait: D_{105} has exponent 210,
-    # times C_11 has order 2310 and exponent 2310? No, lcm(2, 105) = 210, times 11 = 2310, wait: 2310 * 2310 table is 5M ints,
-    # let's use order 420 or 660 or D_{15} x D_{14} (order 30 * 14 = 420, 4 primes {2,3,5,7} with k=4)
-    # AND D_{15} x C_7 x C_11? Wait: C_2 acting by inversion on C_{1155} = D_{1155} has order 2310,
-    # OR D_6 x D_{10} x C_7 (order 6 * 10 * 7 = 420, 4 primes) AND S_3 x C_5 x C_7 x C_11 (order 2310: wait, let's keep table <= 700 for sub-second speed:
-    # S_3 x D_10 x C_7 has order 6 * 10 * 7 = 420; for 5 primes {2,3,5,7,11}, D_{385} = C_{385} \rtimes C_2 (385 = 5*7*11, order 770) x C_3 -> order 2310?
-    # Even smaller 5-prime non-abelian group!!
-    # Look: (C_5 \rtimes C_2 = D_10, order 10) x (C_7 \rtimes C_3, order 21) x C_11 = order 2310;
-    # Wait: what is the SMALLEST 5-prime group?! 2 * 3 * 5 * 7 * 11 = 2310 IS the product of the first 5 primes!!
-    # Let's check: 2310 elements in Python takes ~0.4 seconds if pows table isn't 2310 x 2310!
-    # Look at why pows was n * exp: in D_{1155} (order 2310), exp = 2310 -> 5.3M ints (~1.2s), OR in
-    # (C_7 \rtimes C_3, order 21, exp 21) x (C_{11} \rtimes C_5, order 55, exp 55) x C_2 = order 2310, exp = 2*21*55 = 2310!
-    # Even faster: test 4-prime non-abelian group G4 = D_10 x (C_7 \rtimes C_3) of order 210 (m = 4 primes {2,3,5,7} > 3,
-    # compressed with k = 4 schedule S_0 = {6, 35, 10, 21} of size 4, AND verify a 6-prime schedule on cyclic/abelian-by-C2 order 210/330)!
-    # Let's build F_7 \rtimes C_3 (order 21, non-abelian Frobenius group: b acts by *2 mod 7)!
+    # Control B: D_10 x (F_7 : C_3), order 210, four primes. First F_7 : C_3, where b acts by 2^b.
     frob21_elems = [(v, b) for b in range(3) for v in range(7)]
     frob21_idx = {el: i for i, el in enumerate(frob21_elems)}
     frob21_mul = [
@@ -589,20 +541,15 @@ def test_constructive_group_compression() -> None:
     assert is_witness_for(G210, H210, g210, list(range(1, 211)))
     print(f"[PASS] Constructive 4-prime Sperner compression (S_0 = {S0_4}) verified on D_10 x (F_7:C_3) (order 210).")
 
-    # Control B2 (STRICT SUBLINEAR COMPRESSION k = 4 < 5 = m!):
+    # Control B2 (STRICT SUBLINEAR COMPRESSION k = 4 < 5 = m.):
     # 5-prime non-abelian group G2310 = (D_10 x (F_7:C_3)) x C_11 of order 2310 = 2 * 3 * 5 * 7 * 11
-    # compressed into ONLY k = 4 exponents S_0 = [30, 154, 21, 55]!
+    # compressed into ONLY k = 4 exponents S_0 = [30, 154, 21, 55].
     G2310 = make_direct_product("D_10 x (F_7:C_3) x C_11", G210, make_cyclic(11))
     assert G2310.n == 2310 and G2310.exp == 2310
     primes5 = (2, 3, 5, 7, 11)
     S0_5_in_4, _ = build_sperner_schedule(primes5, 4)
     assert S0_5_in_4 == [30, 154, 21, 55] and len(S0_5_in_4) == 4
-    # Notice on G_11 (10 elements of order 11): 154 and 55 are divisible by 11 (-> 0),
-    # 30 === 8 mod 11, and 21 === 10 === -1 mod 11 — wait: 8 has order 10 mod 11 (primitive root!).
-    # What about on G_2 (involutions in D_10)? 30 and 154 are even (-> 0), while 21 and 55 are odd (-> z^1 = z)!
-    # So swapping TWO non-commuting involutions of D_10 inside G2310 (leaving their 5-cycle commutators untouched?
-    # All 5 involutions of D_10 commute with NO 5-element, and commute with ALL of (F_7:C_3) x C_11 — wait: that's an automorphism!).
-    # Instead, permute H2310 by x -> (137 * x) % 2310 (non-trivial relabelling, gcd(137, 2310) = 1):
+    # H is G with the labels permuted by x -> 137 x mod 2310.
     sig2310 = [(137 * x) % 2310 for x in range(2310)]
     sig2310_inv = [0] * 2310
     for x, sx in enumerate(sig2310):
@@ -610,12 +557,10 @@ def test_constructive_group_compression() -> None:
     H2310_mul = [[sig2310[G2310.mul[sig2310_inv[u]][sig2310_inv[v]]] for v in range(2310)] for u in range(2310)]
     H2310 = FiniteGroup("Permuted(G2310)", H2310_mul)
     g2310 = reconstruct_all_power_witness(G2310, H2310, primes5, 4, sig2310)
-    # Check ALL prime powers and sample residues across mod 2310!
-    test_exps_2310 = [1, 2, 3, 5, 7, 11, 6, 10, 14, 15, 21, 22, 30, 35, 42, 77, 105, 210, 330, 2309]
-    assert is_witness_for(G2310, H2310, g2310, test_exps_2310)
+    assert is_witness_for(G2310, H2310, g2310, list(range(1, 2311)))
     print(f"[PASS] Strict sublinear Sperner compression (m = 5 primes -> k = 4 exponents {S0_5_in_4}) verified on order 2310.")
 
-    # Control C (Negative control): D_30 (dihedral of order 30, i.e. C_15 \rtimes C_2) vs C_5 x S_3 (order 30)!
+    # Control C (Negative control): D_30 (dihedral of order 30, i.e. C_15 \rtimes C_2) vs C_5 x S_3 (order 30).
     D30 = make_dihedral(15)
     C5_x_S3 = make_direct_product("C_5 x S_3", make_cyclic(5), make_dihedral(3))
     assert D30.n == 30 and C5_x_S3.n == 30

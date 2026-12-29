@@ -1,6 +1,8 @@
 # experiment-016
 
-Math Experiments 016, *Sperner compression and flag-complex duality for power maps in finite groups* ([paper/note.pdf](paper/note.pdf)), version 2, 29 December 2026. Text, proofs and programs were generated primarily by AI systems under human direction. No human expert has reviewed them.
+Math Experiments 016, *Sperner compression and flag-complex duality for power maps in finite groups* ([paper/note.pdf](paper/note.pdf)), version 3, 29 December 2026. Text, proofs and programs were generated primarily by AI systems under human direction. No human expert has reviewed them.
+
+Published on certXiv as [certxiv:2612.00214](https://certxiv.org/abs/certxiv:2612.00214). Its version 1 is version 2 of the manuscript, at commit [1ee5ecc](https://github.com/andebians/experiment-016-lean/tree/1ee5eccdeb6b2ff5524a4f28894c5588b8264478). Version 3 of the manuscript answers the AI review of that version; see [REVIEW.md](REVIEW.md).
 
 It continues Experiments 004, 010 and 011/014 of [Math Experiments](https://math-experiments.bernhard.im/).
 
@@ -15,7 +17,7 @@ Let $P_t(x) = x^t$ on finite groups $G, H$. Write $G \sim_2 H$ if one bijection 
 | Theorem 3 | For squarefree exponent, if elements of different "spoke" primes never commute, equal numbers of elements of each order and one explicit pair of exponents force $G \sim_2 H$. | No. Special case of the [colouring theorem](https://github.com/andebians/math-experiments/blob/main/experiments/004/mixed-primes.md) in another addendum to 004, with a shorter proof. |
 | Theorem 4 | (a) Every $k$ integers lie in some monoid $\{t : p_a \mid t \Rightarrow p_b \mid t\}$ iff $m > \binom{k}{\lfloor k/2 \rfloor}$. (b) Above this threshold, abstract power systems separate $\sim_5^{(k)}$ from $\sim_2$. | (a) is Sperner's theorem in other words. For (b), the case $k=2$, $m=3$ is in Section 6 of [a note to 010](https://github.com/andebians/math-experiments/blob/main/experiments/010/nine.md); we found no earlier statement for general $k$ and $m$. |
 
-The systems in Theorem 4(b) are not known to come from groups. Whether $\sim_5^{(2)}$ implies $\sim_2$ for all finite groups remains open. The literature search (arXiv, web and the archive, 29 December 2026) was not exhaustive. No priority claim is made.
+The systems constructed for Theorem 4(b) never come from groups (Remark 5.3 of the paper), so the threshold is exact for abstract systems only. Whether $\sim_5^{(2)}$ implies $\sim_2$ for all finite groups remains open. The literature search (arXiv, web and the archive, 29 December 2026) was not exhaustive. No priority claim is made.
 
 ## Lean
 
@@ -30,7 +32,7 @@ All four theorems are proved in Lean 4 with Mathlib. The statements are in [Sper
 | Theorem 4(a) | `theorem_4a`, `theorem_4a_cyclic` |
 | Theorem 4(b) | `theorem_4b` |
 
-They depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. Not formalised: the growth of the number of exponents, the examples, Section 6, and the remark that the proof of Theorem 2 also applies to abstract systems.
+They depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. Not formalised: the growth of the number of exponents, the examples, Section 6, and the remarks on abstract systems and on groups.
 
 | Module | Content |
 |---|---|
