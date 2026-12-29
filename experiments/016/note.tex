@@ -5,7 +5,7 @@
 \hypersetup{
   pdftitle={Sperner compression and flag-complex duality for power maps in finite groups},
   pdfauthor={Andreas Bernhard},
-  pdfsubject={Math Experiments 016, version 3}
+  pdfsubject={Math Experiments 016, version 4}
 }
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}[section]
@@ -23,7 +23,7 @@
 \newcommand{\rad}{\operatorname{rad}}
 
 \title{Sperner compression and flag-complex duality\\for power maps in finite groups}
-\author{Andreas Bernhard\thanks{Math Experiments 016, version 3. Text, proofs and programs were generated primarily by AI systems under human direction. No human expert has reviewed them. Section~\ref{sec:verif} states what is checked by computer and what is not.}}
+\author{Andreas Bernhard\thanks{Math Experiments 016, version 4. Text, proofs and programs were generated primarily by AI systems under human direction. No human expert has reviewed them. Section~\ref{sec:verif} states what is checked by computer and what is not.}}
 \date{29 December 2026}
 \emergencystretch=3em
 
@@ -353,7 +353,7 @@ Both $3$-partite graphs are $1$-regular per pair and triangle-free ($\Gamma_X$ i
 \end{example}
 
 \begin{remark}[The parity decks do not come from groups]\label{rem:notgroup}
-This was pointed out in the AI review of the previous version on certXiv. In $\Gamma_X$ and $\Gamma_Y$ of the proof of Theorem~\ref{thm:duality}(b) every vertex has exactly two neighbours in each other part. Suppose that such a graph is $\Gamma(G)$ for a group $G$ of exponent dividing $E$, let $C$ be a vertex of order $p_a$, and let $b\ne a$. The neighbours of $C$ in part $b$ are the subgroups of order $p_b$ of the centraliser of $C$. By a theorem of Frobenius, the number of subgroups of prime order $q$ in a finite group whose order is divisible by $q$ is congruent to $1$ modulo $q$. But $2\not\equiv1\pmod q$ for every prime~$q$.
+This was pointed out in the AI review of version~1 of this article on certXiv. In $\Gamma_X$ and $\Gamma_Y$ of the proof of Theorem~\ref{thm:duality}(b) every vertex has exactly two neighbours in each other part. Suppose that such a graph is $\Gamma(G)$ for a group $G$ of exponent dividing $E$, let $C$ be a vertex of order $p_a$, and let $b\ne a$. The neighbours of $C$ in part $b$ are the subgroups of order $p_b$ of the centraliser of $C$. By a theorem of Frobenius, the number of subgroups of prime order $q$ in a finite group whose order is divisible by $q$ is congruent to $1$ modulo $q$. But $2\not\equiv1\pmod q$ for every prime~$q$.
 \end{remark}
 
 \section{Discussion: Coprime group realisations and conformal controls}
@@ -369,13 +369,24 @@ A witness for $\{14,21\}$ also respects $28$ and $21$, whose power maps are the 
 \[
  S\bigl((1\,2\,3\,4)\bigr)=474{,}645{,}075{,}533{,}568,\qquad S\bigl((1\,2)(3\,4)\bigr)=476{,}258{,}343{,}342{,}336,
 \]
-and $S(\mathrm{id})=23{,}619{,}600$, $S((1\,2))=21{,}823{,}344$ for $n=2$. The sums $\sum c(y)$ agree in both cases. The numbers come from a $2\times2$ transfer matrix, which was compared with an enumeration in the groups for $n=2$.
+and $S(\mathrm{id})=23{,}619{,}600$, $S((1\,2))=21{,}823{,}344$ for $n=2$. The sums $\sum c(y)$ agree in both cases.
 
-The following count shows what the pair sees in general. Let $V\rtimes B$ be a coprime semidirect product with $V\cong\F_{p_3}^d$. Let $\langle x\rangle$ and $\langle y\rangle$ be commuting subgroups of $B$ of orders $p_1$ and $p_2$. The number of pairs of commuting subgroups of $V\rtimes B$ that map onto $\langle x\rangle$ and $\langle y\rangle$ is $p_3^{d-\dim\operatorname{Fix}_V(xy)}$, and a subgroup of order $p_2$ that maps onto $\langle y\rangle$ has
+The numbers are obtained as follows. The $27$ elements $y_0\in B_0$ with $y_0^3=1$ form $\F_3^2\rtimes C_3$. Let $a(y_0)$ be the number of involutions of $B_0$ that commute with $y_0$. It is $9$ for $y_0=1$ and $0$ for the other $8$ elements of $\F_3^2$. Of the $18$ elements with $\chi(y_0)\ne1$, six are conjugate to a non-trivial element of the complement $C_3$ and have $a(y_0)=3$; the other twelve have $a(y_0)=0$. An element $y\in G_\pi$ with $y^3=1$ lies over some $(y_1,\dots,y_n)$ with $y_i^3=1$, and there are $7^{\#\{i:\chi(y_i)\ne1\}}$ of them. By coprimality they are conjugate under $\F_7^n$, so we may take $y=(y_1,\dots,y_n)$. An element $x$ with $x^2=1$ over $(x_1,\dots,x_n)$ is determined by a vector $v$ with $v_i=0$ whenever $x_i=1$, since involutions have $\chi=1$. It commutes with $y$ if and only if each $x_i$ commutes with $y_i$ and $v_i=0$ whenever $\chi(y_{\pi(i)})\ne1$. Hence
+\[
+ c(y)=\prod_{i=1}^n\bigl(1+a(y_i)\,7^{\delta_{\pi(i)}}\bigr),\qquad \delta_j=1\text{ if }\chi(y_j)=1,\quad \delta_j=0\text{ otherwise}.
+\]
+The $i$-th factor depends only on $y_i$ and $\delta_{\pi(i)}$. Summing over the $y_i$ with given $\delta_i$ gives
+\[
+ S(\pi)=\prod_{\ell}\operatorname{tr}(M^{\ell}),\qquad
+ M=\begin{pmatrix}64^2+8&10^2+8\\ 7(6\cdot22^2+12)&7(6\cdot4^2+12)\end{pmatrix}=\begin{pmatrix}4104&108\\20412&756\end{pmatrix},
+\]
+where $\ell$ runs over the cycle lengths of $\pi$, and rows and columns are indexed by $\delta_i=1,0$ and $\delta_{\pi(i)}=1,0$. For $n=2$ the program also computes $S(\pi)$ by enumeration in $B_0^2$ and over all lifts, with the same result.
+
+The following count shows what the pair sees in general. Let $V\rtimes B$ be a coprime semidirect product with $V\cong\F_{p_3}^d$, and let $x,y\in B$ be commuting elements of orders $p_1$ and $p_2$. Call a subgroup of $V\rtimes B$ a \emph{lift} of $\langle x\rangle$ if it has order $p_1$ and maps onto $\langle x\rangle$, and similarly for $\langle y\rangle$. A lift of $\langle x\rangle$ contains exactly one element $vx$ over $x$, and $vx$ has order $p_1$ if and only if $v\in[x,V]$, because $V=\operatorname{Fix}_V(x)\oplus[x,V]$. Pairs of commuting lifts of $\langle x\rangle$ and $\langle y\rangle$ correspond to the elements of order $p_1p_2$ over $xy$, so their number is $|[xy,V]|=p_3^{d-\dim\operatorname{Fix}_V(xy)}$. The lifts of $\langle y\rangle$ are conjugate under $V$, and $vx$ commutes with $y$ if and only if $v\in\operatorname{Fix}_V(y)$. So every lift of $\langle y\rangle$ has
 \[
  \sum_{\langle x\rangle}p_3^{\dim([x,V]\cap\operatorname{Fix}_V(y))}
 \]
-neighbours in the first part, where $\langle x\rangle$ runs over the subgroups of order $p_1$ of $C_B(y)$. So the block $E_{12}(V\rtimes B)$, which the exponents $p_1p_3$ and $p_2p_3$ determine, already depends on how the fixed spaces of $x$ and $y$ meet. This explains why the present attempt fails. It is not a proof that no coprime semidirect product with abelian kernel separates $\sim_5^{(2)}$ from $\sim_2$.
+neighbours in the first part, where $\langle x\rangle$ runs over the subgroups of order $p_1$ of $C_B(y)$. Thus the block $E_{12}(V\rtimes B)$, which the exponents $p_1p_3$ and $p_2p_3$ determine, already depends on how the fixed spaces of $x$ and $y$ meet. This explains why the present attempt fails. It is not a proof that no coprime semidirect product with abelian kernel separates $\sim_5^{(2)}$ from $\sim_2$.
 
 \paragraph{Conformal equivalence versus $\sim_5^{(1)}$.}
 In Theorem~\ref{thm:star}, equality of element-order spectra (conformal equivalence) suffices alongside $\{s,t\}$, which is strictly weaker than requiring $G\sim_5^{(1)} H$. To record a compact squarefree-exponent witness of this strictness at exponent~$6$, let $B=C_2^3$ act diagonally by signs $(-1)^{\langle c_r,b\rangle}$ on $V=\F_3^6$ via the two character $6$-tuples in $(\F_2^3)^6$:
@@ -399,7 +410,7 @@ Three standalone Python~3 scripts (using the standard library only and executed 
 In addition, following the fault-injection methodology of automated proof-script auditing, the mutation runner \texttt{tools/\allowbreak mutate\_\allowbreak checks.py} plants twelve targeted mathematical and algorithmic mutations into temporary copies of the three check scripts (such as altering the Sperner layer $\lceil k/2\rceil$, shifting the $\binom{k}{\lfloor k/2\rfloor}$ capacity by~$1$, replacing $w^h$ by $w$ in the conjugation, dropping $\mathcal M_{3\to 1}$, corrupting a fibre witness, collapsing the $C_4\sqcup C_4$ parity-deck gadget, or replacing $p_m-1$ by $p_m-2$ in Theorem~\ref{thm:star}) and verifies that all $12$ mutants terminate with non-zero exit status. Some of these mutations only invert an assertion or an expected value, so the count says little about coverage.
 
 \paragraph{Independent search for counterexamples.}
-The directory \texttt{audit/} contains separately written programs. For Theorems~\ref{thm:sperner} and~\ref{thm:star} they enumerate or sample small abstract power systems with two, three or four primes, including cyclic subgroups of order $p^2$, and compare canonical forms computed by \texttt{nauty}~\cite{nauty} for the exponents in the theorem and for the graph of Theorem~\ref{thm:flag}. The larger families are random samples, and for Theorem~\ref{thm:star} the numbers of elements of each order are compared as well. Systems with equal \texttt{nauty} hashes of the graph are treated as one class, so a collision of hashes would hide a class. In $15$ families this gave $5{,}157$ classes, and no two of them agreed on the exponents of the theorem. They also check the witnesses of Lemma~\ref{lem:fiber} for the $85$-element pair and the parity deck at $(k,m)=(2,3)$, the matrices of Example~\ref{ex:a5}, and the spectra in Section~6.
+The directory \texttt{audit/} contains separately written programs. For Theorems~\ref{thm:sperner} and~\ref{thm:star} they enumerate or sample small abstract power systems with two, three or four primes, including cyclic subgroups of order $p^2$, and compare canonical forms computed by \texttt{nauty}~\cite{nauty} for the exponents in the theorem and for the graph of Theorem~\ref{thm:flag}. The larger families are random samples, and for Theorem~\ref{thm:star} the numbers of elements of each order are compared as well. Systems with equal \texttt{nauty} hashes of the graph are treated as one class, so a collision of hashes would hide a class. Classes are compared within a family only; the file \texttt{audit/\allowbreak README.md} lists the $15$ families, which have between $27$ and $795$ classes. In no family did two classes agree on the exponents of the theorem. They also check the witnesses of Lemma~\ref{lem:fiber} for the $85$-element pair and the parity deck at $(k,m)=(2,3)$, the matrices of Example~\ref{ex:a5}, and the spectra in Section~6.
 
 \paragraph{Lean~4.}
 The package \texttt{SpernerPowers} (Lean~4.34.1, Mathlib~\cite{lean,mathlib} at commit \texttt{d13f23b723\allowbreak b8a846827a\allowbreak 245b89c10f\allowbreak c7d3f11612}) proves Theorems~\ref{thm:flag}, \ref{thm:sperner}, \ref{thm:star} and~\ref{thm:duality}. The statements are collected in \texttt{Statements.lean}, namespace \texttt{SpernerPowers.\allowbreak Paper}. They depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and \texttt{leanchecker} replays all modules of the package; Mathlib itself is not replayed. Table~\ref{tab:lean} relates the formal statements to the text.
@@ -412,8 +423,8 @@ Text & Lean & Form of the statement\\
 \midrule
 Theorem~\ref{thm:flag}(a) & \texttt{theorem\_1a\_\allowbreak decomposition}, \texttt{\_fibres}, \texttt{\_count} & $K(x)$ is defined as the set of maximal subgroups of prime power order in $\langle x\rangle$\\
 Theorem~\ref{thm:flag}(b) & \texttt{theorem\_1b} & as in the text\\
-Theorem~\ref{thm:sperner} & \texttt{theorem\_2}, \texttt{theorem\_2\_kwise} & the condition on $\pi(H)$ is omitted, since $|G|=|H|$; the existence of the sets $A_i$ is used inside the second statement\\
-Theorem~\ref{thm:star} & \texttt{theorem\_3} & ``$g_i$ generates'' is expressed by the order of $s$ modulo $p_i$; any finite set of spoke primes is allowed\\
+Theorem~\ref{thm:sperner} & \texttt{theorem\_2}, \texttt{\_sets}, \texttt{\_kwise} & the condition on $\pi(H)$ is omitted, since $|G|=|H|$; the existence of the sets $A_i$ and the consequence are separate statements\\
+Theorem~\ref{thm:star} & \texttt{theorem\_3}, \texttt{\_exponents}, \texttt{\_orders}, \texttt{\_pairs} & ``$g_i$ generates'' is expressed by the order of $s$ modulo $p_i$; any finite set of spoke primes is allowed; the existence of $s$ and $t$, the equality of the numbers of elements of each order, and the consequence for $\sim_5^{(2)}$ are separate statements\\
 Theorem~\ref{thm:duality}(a) & \texttt{theorem\_4a}, \texttt{theorem\_4a\_cyclic} & as in the text, for all $m$ and $k$\\
 Theorem~\ref{thm:duality}(b) & \texttt{theorem\_4b} & as in the text; an element is a choice of a vertex and a non-zero residue on some of the parts\\
 \bottomrule

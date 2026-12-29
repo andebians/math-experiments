@@ -9,10 +9,10 @@
 <body>
 <p><a href="../../index.html">Math Experiments</a> / Experiment 016</p>
 <h1>Sperner compression and flag-complex duality for power maps in finite groups</h1>
-<p><strong>Andreas Bernhard · AI-generated version 3 · 29 December 2026. No independent human review. No priority claim is made. The finite checks do not prove the theorems.</strong></p>
+<p><strong>Andreas Bernhard · AI-generated version 4 · 29 December 2026. No independent human review. No priority claim is made. The finite checks do not prove the theorems.</strong></p>
 <p><a href="note.pdf">PDF</a> · <a href="note.tex">LaTeX source</a> · <a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean">Lean sources and checks</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/README.md">Reproduction instructions</a></p>
 <h2>Date</h2>
-<p>29 December 2026 (version 3)</p>
+<p>29 December 2026 (version 4)</p>
 <h2>Original research question and reference</h2>
 <p>How many exponents have to be tested together before one bijection respecting these power maps <i>x</i> → <i>x</i><sup><i>t</i></sup> forces a bijection respecting all of them? The question is in <a href="../004/index.html">Experiment 004</a>. It continues Problem 6.1 of A. Fernandes, C. Qureshi, L. Reis and S. Ribas, <a href="https://arxiv.org/abs/2609.20516">On a class of combinatorial group invariants</a>.</p>
 <h2>Abstract</h2>
@@ -28,17 +28,18 @@
 <li>Unresolved: whether agreement for every pair of exponents implies all-power equivalence for all finite groups.</li>
 </ul>
 <h2>PDF</h2>
-<p><a href="note.pdf">note.pdf</a> (16 pages)</p>
+<p><a href="note.pdf">note.pdf</a> (17 pages)</p>
 <h2>LaTeX source</h2>
 <p><a href="note.tex">note.tex</a></p>
 <h2>Code and proof files</h2>
-<p><a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean">Repository copy</a> with the Lean package SpernerPowers, <a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean/checks">checks</a>, <a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean/audit">independent checks</a>, <a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/lean/verify.sh">verify.sh</a> and <a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/lean/tools/verify_lean.sh">verify_lean.sh</a>. It is a copy of <a href="https://github.com/andebians/experiment-016-lean">andebians/experiment-016-lean</a> at commit <a href="https://github.com/andebians/experiment-016-lean/tree/f9c8aa29f60013127dea47661260b78ec3b4291b">f9c8aa2</a>.</p>
-<p>Version 3 of the manuscript is published on certXiv as <a href="https://certxiv.org/abs/certxiv:2612.00214v2">certxiv:2612.00214v2</a> (29 December 2026), bound to commit f9c8aa2. It answers the AI review of <a href="https://certxiv.org/abs/certxiv:2612.00214v1">version 1</a> there (commit 1ee5ecc, TCB-0, 71 of 100), which found no error in the proofs of the four theorems and pointed out inaccuracies in the text; they are listed in the <a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/lean/REVIEW.md">review record</a>. certXiv has replayed the commit of version 2, Lean build included, and shows TCB-0. The AI review of version 2 gave 77 of 100 (29 December 2026). It notes that three routine parts of the statement of Theorem 3 are not in Lean: that exponents with the required congruences exist, that agreement for single exponents implies equal numbers of elements of each order, and the resulting statement for pairs of exponents. It also asks for a more precise wording and a derivation in Section 6. An AI review is not human peer review.</p>
+<p><a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean">Repository copy</a> with the Lean package SpernerPowers, <a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean/checks">checks</a>, <a href="https://github.com/andebians/math-experiments/tree/main/experiments/016/lean/audit">independent checks</a>, <a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/lean/verify.sh">verify.sh</a> and <a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/lean/tools/verify_lean.sh">verify_lean.sh</a>. It is a copy of <a href="https://github.com/andebians/experiment-016-lean">andebians/experiment-016-lean</a> at commit <a href="https://github.com/andebians/experiment-016-lean/tree/0a9e20d7414507b2e4e9fc3b10ef2743c52955d1">0a9e20d</a>.</p>
+<p>Version 4 of the manuscript is published on certXiv as <a href="https://certxiv.org/abs/certxiv:2612.00214v3">certxiv:2612.00214v3</a> (29 December 2026), bound to commit 0a9e20d. It answers the AI review of <a href="https://certxiv.org/abs/certxiv:2612.00214v2">version 2</a> there (commit f9c8aa2, TCB-0, 77 of 100). <a href="https://certxiv.org/abs/certxiv:2612.00214v1">Version 1</a> (commit 1ee5ecc, TCB-0) had 71 of 100. Neither review found an error in the proofs of the four theorems; the points raised and the answers are in the <a href="https://github.com/andebians/math-experiments/blob/main/experiments/016/lean/REVIEW.md">review record</a>. certXiv’s replay and AI review of the new version are recorded on the article page. An AI review is not human peer review.</p>
 <h2>Related discussions</h2>
 <p><a href="../004/index.html">Experiment 004</a>, <a href="../010/index.html">Experiment 010</a> and the <a href="../011-014/index.html">joint article of 011 and 014</a> study the same relations.</p>
 <h2>Revision history</h2>
 <ul>
-<li>Version 3, 29 December 2026; on certXiv as version 2: exact hypotheses of the theorem of 011/014, scope of the sharpness claim, counting formula and separating number in Section 6, Theorem 2 for abstract systems. Theorems, proofs and Lean files unchanged.</li>
+<li>Version 4, 29 December 2026; on certXiv as version 3: the remaining parts of Theorem 3 and the sets of Theorem 2 formalised in Lean; derivation and precise statement of the counts in Section 6; corrections in the checks.</li>
+<li>Version 3, 29 December 2026 (<a href="https://github.com/andebians/experiment-016-lean/tree/f9c8aa29f60013127dea47661260b78ec3b4291b">f9c8aa2</a>); on certXiv as version 2: exact hypotheses of the theorem of 011/014, scope of the sharpness claim, counting formula and separating number in Section 6, Theorem 2 for abstract systems. Theorems, proofs and Lean files unchanged.</li>
 <li>Version 2, 29 December 2026 (<a href="https://github.com/andebians/experiment-016-lean/tree/1ee5eccdeb6b2ff5524a4f28894c5588b8264478">1ee5ecc</a>); on certXiv as version 1: all four theorems formalised in Lean; shorter proofs of Theorems 1, 2 and 4(b); Theorem 2 for arbitrary pairwise incomparable sets; Theorem 4(b) without the condition <i>m</i> ≥ 3.</li>
 <li>Version 1, 29 December 2026 (<a href="https://github.com/andebians/experiment-016-lean/tree/7507f8a61c6e3fd76c57101d183bc383ba2b97a7">7507f8a</a>): written proofs; only elementary parts in Lean.</li>
 </ul>

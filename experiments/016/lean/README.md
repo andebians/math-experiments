@@ -1,8 +1,8 @@
 # experiment-016
 
-Math Experiments 016, *Sperner compression and flag-complex duality for power maps in finite groups* ([paper/note.pdf](paper/note.pdf)), version 3, 29 December 2026. Text, proofs and programs were generated primarily by AI systems under human direction. No human expert has reviewed them.
+Math Experiments 016, *Sperner compression and flag-complex duality for power maps in finite groups* ([paper/note.pdf](paper/note.pdf)), version 4, 29 December 2026. Text, proofs and programs were generated primarily by AI systems under human direction. No human expert has reviewed them.
 
-Published on certXiv as [certxiv:2612.00214](https://certxiv.org/abs/certxiv:2612.00214). Its version 1 is version 2 of the manuscript, at commit [1ee5ecc](https://github.com/andebians/experiment-016-lean/tree/1ee5eccdeb6b2ff5524a4f28894c5588b8264478). Version 3 of the manuscript answers the AI review of that version; see [REVIEW.md](REVIEW.md).
+Published on certXiv as [certxiv:2612.00214](https://certxiv.org/abs/certxiv:2612.00214). Versions 1, 2 and 3 there are versions 2, 3 and 4 of the manuscript; the first two are at commits [1ee5ecc](https://github.com/andebians/experiment-016-lean/tree/1ee5eccdeb6b2ff5524a4f28894c5588b8264478) and [f9c8aa2](https://github.com/andebians/experiment-016-lean/tree/f9c8aa29f60013127dea47661260b78ec3b4291b). The answers to the AI reviews are in [REVIEW.md](REVIEW.md).
 
 It continues Experiments 004, 010 and 011/014 of [Math Experiments](https://math-experiments.bernhard.im/).
 
@@ -27,8 +27,8 @@ All four theorems are proved in Lean 4 with Mathlib. The statements are in [Sper
 |---|---|
 | Theorem 1(a) | `theorem_1a_decomposition`, `theorem_1a_fibres`, `theorem_1a_count` |
 | Theorem 1(b) | `theorem_1b` |
-| Theorem 2 | `theorem_2`, `theorem_2_kwise` |
-| Theorem 3 | `theorem_3` |
+| Theorem 2 | `theorem_2`, `theorem_2_sets`, `theorem_2_kwise` |
+| Theorem 3 | `theorem_3`, `theorem_3_exponents`, `theorem_3_orders`, `theorem_3_pairs` |
 | Theorem 4(a) | `theorem_4a`, `theorem_4a_cyclic` |
 | Theorem 4(b) | `theorem_4b` |
 
@@ -40,7 +40,7 @@ They depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. N
 | `Primary` | primary parts, assembly, reconstruction theorem |
 | `Compression` | Theorem 2 |
 | `Flag`, `FlagCount` | Theorem 1 |
-| `Star` | Theorem 3 |
+| `Star`, `StarExponents` | Theorem 3 with its exponents and consequences; the sets in Theorem 2 |
 | `Proofs`, `PowerSystem`, `Rigidity`, `Deck` | Theorem 4 |
 
 ## Checking

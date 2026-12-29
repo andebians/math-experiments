@@ -2,7 +2,7 @@
 
 [PDF](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Lean sources and checks](lean/README.md) · [Review record](lean/REVIEW.md)
 
-Andreas Bernhard · AI-generated version 3 · 29 December 2026. No independent human review. No priority claim is made. The finite checks do not prove the theorems.
+Andreas Bernhard · AI-generated version 4 · 29 December 2026. No independent human review. No priority claim is made. The finite checks do not prove the theorems.
 
 ## Question and reference
 
@@ -49,14 +49,15 @@ sh verify.sh
 sh tools/verify_lean.sh
 ```
 
-The directory [lean](lean/) is a copy of [andebians/experiment-016-lean](https://github.com/andebians/experiment-016-lean) at commit `f9c8aa29f60013127dea47661260b78ec3b4291b`.
+The directory [lean](lean/) is a copy of [andebians/experiment-016-lean](https://github.com/andebians/experiment-016-lean) at commit `0a9e20d7414507b2e4e9fc3b10ef2743c52955d1`.
 
 ## Publication on certXiv
 
-Version 3 of the manuscript is published as [certxiv:2612.00214v2](https://certxiv.org/abs/certxiv:2612.00214v2) (29 December 2026), bound to commit `f9c8aa2`. It answers the AI review of [version 1](https://certxiv.org/abs/certxiv:2612.00214v1) there (commit `1ee5ecc`, TCB-0, 71 of 100), which found no error in the proofs of the four theorems and pointed out inaccuracies in the text; they are listed in the [review record](lean/REVIEW.md). certXiv has replayed the commit of version 2, Lean build included, and shows TCB-0. The AI review of version 2 gave 77 of 100 (29 December 2026). It notes that three routine parts of the statement of Theorem 3 are not in Lean: that exponents with the required congruences exist, that agreement for single exponents implies equal numbers of elements of each order, and the resulting statement for pairs of exponents. It also asks for a more precise wording and a derivation in Section 6. An AI review is not human peer review.
+Version 4 of the manuscript is published as [certxiv:2612.00214v3](https://certxiv.org/abs/certxiv:2612.00214v3) (29 December 2026), bound to commit `0a9e20d`. It answers the AI review of [version 2](https://certxiv.org/abs/certxiv:2612.00214v2) there (commit `f9c8aa2`, TCB-0, 77 of 100). [Version 1](https://certxiv.org/abs/certxiv:2612.00214v1) (commit `1ee5ecc`, TCB-0) had 71 of 100. Neither review found an error in the proofs of the four theorems; the points raised and the answers are in the [review record](lean/REVIEW.md). certXiv's replay and AI review of the new version are recorded on the article page. An AI review is not human peer review.
 
 ## Revision history
 
-- Version 3, 29 December 2026; on certXiv as version 2: exact hypotheses of the theorem of 011/014, scope of the sharpness claim, counting formula and separating number in Section 6, Theorem 2 for abstract systems. Theorems, proofs and Lean files unchanged.
+- Version 4, 29 December 2026; on certXiv as version 3: the remaining parts of Theorem 3 and the sets of Theorem 2 formalised in Lean; derivation and precise statement of the counts in Section 6; corrections in the checks.
+- Version 3, 29 December 2026 ([f9c8aa2](https://github.com/andebians/experiment-016-lean/tree/f9c8aa29f60013127dea47661260b78ec3b4291b)); on certXiv as version 2: exact hypotheses of the theorem of 011/014, scope of the sharpness claim, counting formula and separating number in Section 6, Theorem 2 for abstract systems. Theorems, proofs and Lean files unchanged.
 - Version 2, 29 December 2026 ([1ee5ecc](https://github.com/andebians/experiment-016-lean/tree/1ee5eccdeb6b2ff5524a4f28894c5588b8264478)); on certXiv as version 1: all four theorems formalised in Lean; shorter proofs of Theorems 1, 2 and 4(b); Theorem 2 for arbitrary pairwise incomparable sets; Theorem 4(b) without the condition m ≥ 3.
 - Version 1, 29 December 2026 ([7507f8a](https://github.com/andebians/experiment-016-lean/tree/7507f8a61c6e3fd76c57101d183bc383ba2b97a7)): written proofs; only elementary parts in Lean.

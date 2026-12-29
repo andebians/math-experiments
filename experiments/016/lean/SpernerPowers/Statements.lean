@@ -1,5 +1,5 @@
 import SpernerPowers.FlagCount
-import SpernerPowers.Star
+import SpernerPowers.StarExponents
 import SpernerPowers.Deck
 
 /-!
@@ -59,6 +59,12 @@ theorem theorem_2 {m k : ℕ} (p : Fin m → ℕ) (hp : ∀ i, (p i).Prime) (hin
     (f : G ≃ H) (hf : ∀ j, Intertwines f (spernerExponent p A j : ℤ)) : AllPowerEquiv G H :=
   sperner_compression p hp hinj A hA hne hG f hf
 
+/-- **Theorem 2.** Such sets exist iff `m` is at most the middle binomial coefficient. -/
+theorem theorem_2_sets {m k : ℕ} (hk : 1 ≤ k) :
+    (∃ A : Fin m → Finset (Fin k), (∀ i j, i ≠ j → ¬ A i ⊆ A j) ∧ ∀ i, (A i).Nonempty) ↔
+      m ≤ k.choose (k / 2) :=
+  exists_sets_iff hk
+
 /-- **Theorem 2, consequence.** -/
 theorem theorem_2_kwise {k : ℕ} (hk : 1 ≤ k) {G H : Type*} [Group G] [Group H] [Finite G]
     [Finite H] (hcard : (Nat.card G).primeFactors.card ≤ k.choose (k / 2))
@@ -73,6 +79,26 @@ theorem theorem_3 {spokes : Finset ℕ} {hub s t : ℕ} (hE : StarExponents spok
     (hstar : ∀ q ∈ spokes, ∀ r ∈ spokes, q ≠ r → ∀ x : G, orderOf x ≠ q * r)
     (f : G ≃ H) (hfs : Intertwines f (s : ℤ)) (hft : Intertwines f (t : ℤ)) : AllPowerEquiv G H :=
   star_two_powers hE hG hH hcount hstar f hfs hft
+
+/-- **Theorem 3.** Exponents with the required congruences exist. -/
+theorem theorem_3_exponents (spokes : Finset ℕ) (hub : ℕ) (hsp : ∀ q ∈ spokes, q.Prime)
+    (hhub : hub.Prime) (hnot : hub ∉ spokes) :
+    ∃ s t : ℕ, 0 < s ∧ 0 < t ∧ StarExponents spokes hub s t :=
+  exists_starExponents spokes hub hsp hhub hnot
+
+/-- **Theorem 3.** Agreement for single exponents implies equal numbers of elements of each order. -/
+theorem theorem_3_orders {G H : Type*} [Group G] [Group H] [Finite G] [Finite H]
+    (h : KWisePowerEquiv 1 G H) (d : ℕ) :
+    Nat.card {x : G // orderOf x = d} = Nat.card {x : H // orderOf x = d} :=
+  card_orderOf_eq h d
+
+/-- **Theorem 3, consequence.** Agreement for pairs of exponents suffices. -/
+theorem theorem_3_pairs {spokes : Finset ℕ} {hub : ℕ} (hsp : ∀ q ∈ spokes, q.Prime)
+    (hhub : hub.Prime) (hnot : hub ∉ spokes) {G H : Type*} [Group G] [Group H] [Finite G] [Finite H]
+    (hG : ∀ x : G, x ^ (hub * ∏ q ∈ spokes, q) = 1) (hH : ∀ x : H, x ^ (hub * ∏ q ∈ spokes, q) = 1)
+    (hstar : ∀ q ∈ spokes, ∀ r ∈ spokes, q ≠ r → ∀ x : G, orderOf x ≠ q * r)
+    (h : KWisePowerEquiv 2 G H) : AllPowerEquiv G H :=
+  star_pairs hsp hhub hnot hG hH hstar h
 
 /-- **Theorem 4(a).** -/
 theorem theorem_4a {m k : ℕ} (p : Fin m → ℕ) (hp : ∀ i, (p i).Prime) (hinj : Function.Injective p) :

@@ -8,8 +8,7 @@ Standard library only. Executes:
    - Exhaustively checks on Z/EZ that every k-tuple of exponents lies in at least one implication
      monoid M_{a->b} = {t : p_a | t => p_b | t} (a != b) IF AND ONLY IF m > C(k, floor(k/2)),
      for (k=1, m=1 vs m=2), (k=2, m=2 vs m=3), (k=3, m=3 vs m=4), and explicit Sperner antichain
-     obstruction vs covering on boolean divisibility signatures {0,1}^m for k=4 (m=6 vs m=7)
-     and k=5 (m=10 vs m=11).
+     obstruction vs covering on boolean divisibility signatures {0,1}^m for k=4 (m=6 vs m=7).
    - Verifies that at (k=2, m=3, E=30), already the THREE cyclic implication monoids
      M_{1->2}, M_{2->3}, M_{3->1} cover all 900 ordered pairs in (Z/30Z)^2.
 2. 85-element 3-partite holonomy flag-complex separation at (k=2, m=3, E=30):

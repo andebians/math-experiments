@@ -14,8 +14,8 @@ def order(M):
         X=mul(X,M);n+=1
         if n>5000:return None
     return n
-print("6uu^T-I =",A0,"; printed in note:",Am)
-for name,A in(("formula",A0),("printed",Am)):
+print("6uu^T-I =",A0,"; printed in the first draft (wrong):",Am)
+for name,A in(("formula",A0),("first draft",Am)):
     AB=mul(A,B)
     print(name,"det",det(A),"ord A,B,AB",order(A) if det(A) else None,order(B),order(AB) if det(AB) else None,"tr AB",sum(AB[i][i] for i in range(3))%p)
 def gen(gs):
@@ -32,4 +32,4 @@ def gen(gs):
 G=gen([A0,B]);print("|<A,B>|",len(G),Counter(order(g) for g in G))
 print("exponent of F11^3:A5 =",math.lcm(11,*[order(g) for g in G]))
 fix=lambda M:sum(1 for v in itertools.product(range(p),repeat=3) if all(sum(M[i][j]*v[j] for j in range(3))%p==v[i] for i in range(3)))
-print("fixed sizes",{order(g):fix(g) for g in G})
+print("(order, number of fixed vectors), with multiplicity:",dict(Counter((order(g),fix(g)) for g in G)))

@@ -376,11 +376,11 @@ def reconstruct_all_power_witness(
         def colour_G(sub):
             g0 = subs_G[sub][0]
             yg0 = h_maps[i][g0]
-            return frozenset((j, y) for (j, y) in other_H if H.commutes(yg0, y))
+            return tuple(sorted((j, y) for (j, y) in other_H if H.commutes(yg0, y)))
 
         def colour_H(sub):
             d0 = subs_H[sub][0]
-            return frozenset((j, y) for (j, y) in other_H if H.commutes(d0, y))
+            return tuple(sorted((j, y) for (j, y) in other_H if H.commutes(d0, y)))
 
         # Compute canonical bottom-up coloured rooted subtree signature for every subgroup node.
         sig_G = {}
