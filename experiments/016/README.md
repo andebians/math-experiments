@@ -53,7 +53,7 @@ The directory [lean](lean/) is a copy of [andebians/experiment-016-lean](https:/
 
 ## Publication on certXiv
 
-Version 3 of the manuscript is published as [certxiv:2612.00214v2](https://certxiv.org/abs/certxiv:2612.00214v2) (29 December 2026), bound to commit `f9c8aa2`. It answers the AI review of [version 1](https://certxiv.org/abs/certxiv:2612.00214v1) there (commit `1ee5ecc`, TCB-0, 71 of 100), which found no error in the proofs of the four theorems and pointed out inaccuracies in the text; they are listed in the [review record](lean/REVIEW.md). certXiv's replay and AI review of the new version are recorded on the article page. An AI review is not human peer review.
+Version 3 of the manuscript is published as [certxiv:2612.00214v2](https://certxiv.org/abs/certxiv:2612.00214v2) (29 December 2026), bound to commit `f9c8aa2`. It answers the AI review of [version 1](https://certxiv.org/abs/certxiv:2612.00214v1) there (commit `1ee5ecc`, TCB-0, 71 of 100), which found no error in the proofs of the four theorems and pointed out inaccuracies in the text; they are listed in the [review record](lean/REVIEW.md). certXiv has replayed the commit of version 2, Lean build included, and shows TCB-0. The AI review of version 2 gave 77 of 100 (29 December 2026). It notes that three routine parts of the statement of Theorem 3 are not in Lean: that exponents with the required congruences exist, that agreement for single exponents implies equal numbers of elements of each order, and the resulting statement for pairs of exponents. It also asks for a more precise wording and a derivation in Section 6. An AI review is not human peer review.
 
 ## Revision history
 
