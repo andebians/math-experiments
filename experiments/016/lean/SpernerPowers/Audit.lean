@@ -1,10 +1,12 @@
 import SpernerPowers.Statements
 
-#print axioms SpernerPowers.one_mem_implicationMonoid
-#print axioms SpernerPowers.mul_mem_implicationMonoid
-#print axioms SpernerPowers.divSignature_subset_iff
-#print axioms SpernerPowers.sperner_implication_covering
-#print axioms SpernerPowers.three_cyclic_implication_covering
-#print axioms SpernerPowers.pow_unit_shift_eq
-#print axioms SpernerPowers.exists_mem_notMem_of_card_eq
-#print axioms SpernerPowers.sized_layer_isAntichain
+#print axioms SpernerPowers.Paper.theorem_1a_decomposition
+#print axioms SpernerPowers.Paper.theorem_1a_fibres
+#print axioms SpernerPowers.Paper.theorem_1a_count
+#print axioms SpernerPowers.Paper.theorem_1b
+#print axioms SpernerPowers.Paper.theorem_2
+#print axioms SpernerPowers.Paper.theorem_2_kwise
+#print axioms SpernerPowers.Paper.theorem_3
+#print axioms SpernerPowers.Paper.theorem_4a
+#print axioms SpernerPowers.Paper.theorem_4a_cyclic
+#print axioms SpernerPowers.Paper.theorem_4b

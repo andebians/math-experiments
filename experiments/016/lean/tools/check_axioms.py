@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the output of `lean SpernerPowers/Audit.lean` against the standard axioms.
 
-Every theorem declared in SpernerPowers/*.lean must be listed in Audit.lean, and each
+Every theorem of SpernerPowers/Statements.lean must be listed in Audit.lean, and each
 must have exactly one report naming only propext, Classical.choice and Quot.sound.
 """
 import re
@@ -14,12 +14,11 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 src = ROOT / "SpernerPowers"
 names = re.findall(r"^#print axioms (\S+)$", (src / "Audit.lean").read_text(), re.M)
 declared = {
-    "SpernerPowers." + n
-    for f in src.glob("*.lean")
-    for n in re.findall(r"^\s*(?:private |protected )?(?:theorem|lemma) (\S+)", f.read_text(), re.M)
+    "SpernerPowers.Paper." + n
+    for n in re.findall(r"^theorem (\S+)", (src / "Statements.lean").read_text(), re.M)
 }
 if len(names) != len(set(names)) or set(names) != declared:
-    sys.exit(f"Audit.lean does not match the declared theorems: {sorted(set(names) ^ declared)}")
+    sys.exit(f"Audit.lean does not match Statements.lean: {sorted(set(names) ^ declared)}")
 
 report = Path(sys.argv[1]).read_text()
 for name in names:

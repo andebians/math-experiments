@@ -2,7 +2,7 @@
 
 [PDF](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Lean sources and checks](lean/README.md) · [Review record](lean/REVIEW.md)
 
-Andreas Bernhard · AI-generated version 1 · 29 December 2026. No independent human review. No priority claim is made. The finite checks do not prove the theorems.
+Andreas Bernhard · AI-generated version 2 · 29 December 2026. No independent human review. No priority claim is made. The finite checks do not prove the theorems.
 
 ## Question and reference
 
@@ -15,7 +15,7 @@ Write G ~₂ H if one bijection respects every power map, and G ~₅⁽ᵏ⁾ H 
 - **Theorem 1.** ~₂ is isomorphism of the posets of cyclic subgroups of prime power order, respecting commutation between different primes.
 - **Theorem 2.** If the prime divisors of both orders are among m ≤ C(k) primes, one bijection for an explicit set of at most k exponents forces G ~₂ H. Four exponents suffice for six primes, six for twenty.
 - **Theorem 3.** For squarefree exponent and star-shaped commutation around one prime, two explicit exponents and the numbers of elements of each order suffice.
-- **Theorem 4.** (a) Every k integers satisfy a common implication "p_a divides t ⇒ p_b divides t" exactly when m > C(k). (b) For every such m ≥ 3 there are abstract power systems with ~₅⁽ᵏ⁾ but not ~₂.
+- **Theorem 4.** (a) Every k integers satisfy a common implication "p_a divides t ⇒ p_b divides t" exactly when m > C(k). (b) For every such m there are abstract power systems with ~₅⁽ᵏ⁾ but not ~₂.
 
 ## Novelty and prior art
 
@@ -31,8 +31,8 @@ The search covered arXiv, the web and this archive on 29 December 2026. MathSciN
 
 ## Verification status
 
-- All four theorems have written proofs. A second AI instance checked them; no human has.
-- Lean 4 covers eight elementary theorems: the direction "if" of Theorem 4(a), its case k = 2, m = 3, and small lemmas. Standard axioms only; `leanchecker` replayed all six modules. Theorems 1, 2, 3 and 4(b) are not formalised.
+- All four theorems have written proofs and are proved in Lean 4 with Mathlib: [lean/SpernerPowers/Statements.lean](lean/SpernerPowers/Statements.lean), namespace `SpernerPowers.Paper`. Standard axioms only; `leanchecker` replayed all modules of the package, not Mathlib itself.
+- Not formalised: the growth of the number of exponents, the examples and Section 6.
 - Python programs check examples. Separate programs in [lean/audit](lean/audit/README.md) found no counterexample to Theorems 2 and 3 in 15 families of small abstract systems.
 
 ## Limitations
@@ -49,8 +49,9 @@ sh verify.sh
 sh tools/verify_lean.sh
 ```
 
-The directory [lean](lean/) is a copy of [andebians/experiment-016-lean](https://github.com/andebians/experiment-016-lean) at commit `7507f8a61c6e3fd76c57101d183bc383ba2b97a7`.
+The directory [lean](lean/) is a copy of [andebians/experiment-016-lean](https://github.com/andebians/experiment-016-lean) at commit `1ee5eccdeb6b2ff5524a4f28894c5588b8264478`.
 
 ## Revision history
 
-- Version 1, 29 December 2026.
+- Version 2, 29 December 2026: all four theorems formalised in Lean; shorter proofs of Theorems 1, 2 and 4(b); Theorem 2 for arbitrary pairwise incomparable sets; Theorem 4(b) without the condition m ≥ 3.
+- Version 1, 29 December 2026 ([7507f8a](https://github.com/andebians/experiment-016-lean/tree/7507f8a61c6e3fd76c57101d183bc383ba2b97a7)): written proofs; only elementary parts in Lean.

@@ -38,8 +38,8 @@ def audit_certxiv_json() -> None:
 
 def audit_lean_hygiene() -> None:
     lean_files = [REPO_ROOT / "SpernerPowers.lean"] + sorted((REPO_ROOT / "SpernerPowers").glob("*.lean"))
-    assert len(lean_files) == 6, f"Expected 6 Lean files, found {len(lean_files)}"
-    forbidden = re.compile(r"\b(sorry|admit|native_decide)\b|^\s*axiom\s+", re.MULTILINE)
+    assert len(lean_files) > 6, f"Expected all Lean modules, found {len(lean_files)}"
+    forbidden = re.compile(r"\b(sorry|sorryAx|admit|native_decide|ofReduceBool|implemented_by|skipKernelTC)\b|^\s*axiom\s+", re.MULTILINE)
     for lf in lean_files:
         text = lf.read_text(encoding="utf-8")
         if lf.name != "Audit.lean":

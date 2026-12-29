@@ -34,7 +34,7 @@ theorem divSignature_subset_iff {m k : ℕ} (primes : Fin m → ℕ) (S : Fin k 
     have hdb : ((primes b : ℤ) ∣ S j) := hall j hda
     simp [DivSignature, hdb]
 
-/-- **Sperner Implication-Monoid Covering Theorem** (Theorem 4(a), sufficiency).
+/-- **Sperner Implication-Monoid Covering Theorem** (one direction of Theorem 4(a)).
 Whenever `k.choose (k / 2) < m`, every `k`-tuple `S : Fin k → ℤ` lies entirely inside at least
 one directed prime-divisibility implication monoid `M_{a -> b}` with `a ≠ b`. -/
 theorem sperner_implication_covering {m k : ℕ} (primes : Fin m → ℕ)
@@ -83,21 +83,5 @@ theorem three_cyclic_implication_covering (p₁ p₂ p₃ : ℕ) (s t : ℤ) :
   by_cases h2t : ((p₂ : ℤ) ∣ t) <;>
   by_cases h3t : ((p₃ : ℤ) ∣ t) <;>
   tauto
-
-/-- **Unit-Shift Primary Conjugation Identity** (key step of Theorem 2).
-In any group `G`, for `h ≥ 1`, raising `x ^ (p * w)` to `w ^ (h - 1)` equals raising `x ^ (w ^ h)`
-to `p`. Consequently `τ(x) = x ^ (w ^ h)` on elements of order `p ^ h` conjugates `x ↦ x ^ (p * w)`
-to the pure prime power `x ↦ x ^ p`. -/
-theorem pow_unit_shift_eq {G : Type*} [Group G] (x : G) (p w h : ℕ) (hh : 1 ≤ h) :
-    (x ^ (p * w)) ^ (w ^ (h - 1)) = (x ^ (w ^ h)) ^ p := by
-  rw [← pow_mul, ← pow_mul]
-  congr 1
-  calc
-    p * w * w ^ (h - 1) = p * (w * w ^ (h - 1)) := by rw [Nat.mul_assoc]
-    _ = p * w ^ h := by
-      congr 1
-      rcases Nat.exists_eq_succ_of_ne_zero (Nat.one_le_iff_ne_zero.mp hh) with ⟨n, rfl⟩
-      simp [pow_succ']
-    _ = w ^ h * p := Nat.mul_comm p (w ^ h)
 
 end SpernerPowers
