@@ -53,7 +53,7 @@ The directory [lean](lean/) is a copy of [andebians/experiment-016-lean](https:/
 
 ## Publication on certXiv
 
-Version 2 is published as [certxiv:2612.00214v1](https://certxiv.org/abs/certxiv:2612.00214v1) (29 December 2026), bound to commit `1ee5ecc`. certXiv has replayed this commit, Lean build included, and shows TCB-0. An AI review by certXiv is recorded on the article page once it exists; it is not human peer review.
+Version 2 is published as [certxiv:2612.00214v1](https://certxiv.org/abs/certxiv:2612.00214v1) (29 December 2026), bound to commit `1ee5ecc`. certXiv has replayed this commit, Lean build included, and shows TCB-0. The AI review of version 1 on certXiv gave 71 of 100 (29 December 2026) and found no error in the proofs of the four theorems. It points out inaccuracies in the text: the comparison with the joint article of 011 and 014 omits that the factor orders must match, and a counting formula in Section 6 must run over subgroups instead of elements. It also observes that the systems of Theorem 4(b) constructed in the proof cannot come from groups for any choice of primes. An AI review is not human peer review.
 
 ## Revision history
 
