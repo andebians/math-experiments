@@ -1,0 +1,25 @@
+Geometry017.Direct.principal_le_iff {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {f g : ↑(CategoryTheory.Over.left C).functionField} (nf : f ≠ 0) (ng : g ≠ 0) :
+  (∀ (p : ClosedPt C), (principalOnCurve C g) p ≤ (principalOnCurve C f) p) ↔ ∃ c, c ≠ 0 ∧ f = (constants C) c * g
+Geometry017.Direct.common_poles {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {f : ↑(CategoryTheory.Over.left C).functionField} (h : ∀ (c : ℂ), (constants C) c ≠ f) (a : ℂ) (p : ClosedPt C) :
+  min ((principalOnCurve C (f - (constants C) a)) p) 0 = min ((principalOnCurve C f) p) 0
+Geometry017.Direct.distinct_fibres {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {f : ↑(CategoryTheory.Over.left C).functionField} (h : ∀ (c : ℂ), (constants C) c ≠ f) (a b : ℂ) (p : ClosedPt C)
+  (u : 0 < (principalOnCurve C (f - (constants C) a)) p) (v : 0 < (principalOnCurve C (f - (constants C) b)) p) : a = b
+Geometry017.Direct.every_fibre {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {f : ↑(CategoryTheory.Over.left C).functionField} (h : ∀ (c : ℂ), (constants C) c ≠ f) (a : ℂ) :
+  ∃ p, 0 < (principalOnCurve C (f - (constants C) a)) p
+'Geometry017.Direct.scalar_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.principal_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.common_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.distinct_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.every_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,28 @@
+def Geometry017.Direct.GeometricInput : Prop :=
+∀ (C : Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)],
+  AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C) →
+    AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C) →
+      genus C ≤ 1 → Nonempty (Divisors C) ∧ Nonempty (VectorField C)
+Geometry017.Direct.curve_inputs {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] (A : Divisors C)
+  (V : VectorField C) : FibreInput V.D ∧ PlaneInput V.D
+Geometry017.Direct.axis_of_geometry (h : GeometricInput) (m : ℕ) (a : Fin m → ℝ) :
+  8 ≤ m →
+    Function.Injective a →
+      ∀ (C : Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+        (r : Fin m → ↑(CategoryTheory.Over.left C).functionField),
+        PresentsCurve C r →
+          ∀ (x q : ↑(CategoryTheory.Over.left C).functionField),
+            (∀ (i : Fin m), r i ^ 2 = (x - (constants C) ↑(a i)) ^ 2 + q) → genus C ≤ 1 → q = 0
+'Geometry017.Direct.Orders.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.Orders.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.Orders.fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.Orders.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.LocalOrder.lose_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.LocalOrder.no_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.Divisors.scalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.Divisors.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.Divisors.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.Divisors.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.curve_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.curve_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.axis_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+Geometry017.Direct.axis_general {K : Type} [Field K] [Algebra ℂ K] [CharZero K] {D : Derivation ℂ K K} {m : ℕ}
+  (nz : D ≠ 0) (I : FibreInput D) (J : PlaneInput D) (hm : 8 ≤ m) (x v : K) (a r : Fin m → K)
+  (ha : ∀ (i : Fin m), D (a i) = 0) (ia : Function.Injective a) (gen : IntermediateField.adjoin ℂ (Set.range r) = ⊤)
+  (eq : ∀ (i : Fin m), r i ^ 2 = (x - a i) ^ 2 + v) : v = 0
+Geometry017.Direct.graph_general {K : Type} [Field K] [Algebra ℂ K] [CharZero K] {D : Derivation ℂ K K} {m : ℕ}
+  (nz : D ≠ 0) (I : FibreInput D) (hm : 8 ≤ m) (z w : K) (a b r : Fin m → K) (ha : ∀ (i : Fin m), D (a i) = 0)
+  (hb : ∀ (i : Fin m), D (b i) = 0) (ia : Function.Injective a) (ib : Function.Injective b)
+  (gen : IntermediateField.adjoin ℂ (Set.range r) = ⊤) (eq : ∀ (i : Fin m), r i ^ 2 = (z - a i) * (w - b i)) :
+  D z ≠ 0 ∧ D w ≠ 0
+'Geometry017.Direct.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.infinity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.disc_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.axis_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.graph_general' depends on axioms: [propext, Classical.choice, Quot.sound]

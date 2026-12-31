@@ -1,0 +1,30 @@
+Geometry017.Direct.smooth_dvr (C : Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] : StalkDVR C
+Geometry017.Direct.smooth_cotangent (C : Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] : CotangentOne C
+Geometry017.Direct.principalOnCurve (C : Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  (f : ↑(CategoryTheory.Over.left C).functionField) : ClosedPt C →₀ ℤ
+def Geometry017.Direct.SmoothGeometry : Prop :=
+∀ (X : Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+  [inst_1 : AlgebraicGeometry.IsProper (CategoryTheory.Over.hom X)]
+  [inst_2 : AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom X)],
+  genus X ≤ 1 → PrincipalDegree X ∧ Nonempty (VectorField X)
+Geometry017.Direct.axis_smooth (h : SmoothGeometry) (m : ℕ) (a : Fin m → ℝ) :
+  8 ≤ m →
+    Function.Injective a →
+      ∀ (X : Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+        (r : Fin m → ↑(CategoryTheory.Over.left X).functionField),
+        PresentsCurve X r →
+          ∀ (x q : ↑(CategoryTheory.Over.left X).functionField),
+            (∀ (i : Fin m), r i ^ 2 = (x - (constants X) ↑(a i)) ^ 2 + q) → genus X ≤ 1 → q = 0
+'Geometry017.Direct.etale_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.affine_dvr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.smooth_dvr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.smooth_cotangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.principalOnCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.remaining_of_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.axis_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]

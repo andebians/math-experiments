@@ -1,0 +1,57 @@
+def Geometry017.Direct.PrincipalDegree : (C : Model) →
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] →
+    [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)] →
+      [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] → Prop :=
+fun C [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+    [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] =>
+  ∀ (f : ↑(CategoryTheory.Over.left C).functionField),
+    f ≠ 0 → ∑ p ∈ (principalOnCurve C f).support, (principalOnCurve C f) p = 0
+def Geometry017.Direct.VectorGoal : Prop :=
+∀ (X : Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom X)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom X)], genus X ≤ 1 → Nonempty (VectorField X)
+Geometry017.Direct.principal_degree (C : Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] : PrincipalDegree C
+Geometry017.Direct.curveDivisors (C : Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] : Divisors C
+Geometry017.Direct.inputs_from_vector (C : Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C) :
+  FibreInput V.D ∧ PlaneInput V.D
+Geometry017.Direct.axis_of_vector (h : VectorGoal) (m : ℕ) (a : Fin m → ℝ) :
+  8 ≤ m →
+    Function.Injective a →
+      ∀ (X : Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+        (r : Fin m → ↑(CategoryTheory.Over.left X).functionField),
+        PresentsCurve X r →
+          ∀ (x q : ↑(CategoryTheory.Over.left X).functionField),
+            (∀ (i : Fin m), r i ^ 2 = (x - (constants X) ↑(a i)) ^ 2 + q) → genus X ≤ 1 → q = 0
+Geometry017.Direct.signed_of_vector (h : VectorGoal) (m : ℕ) (a : Fin m → ℝ) (hm : 8 ≤ m) (ha : Function.Injective a)
+  (C : Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : PresentsCurve C r)
+  (lift : ∃ x q, ∀ (i : Fin m), r i ^ 2 = (x - (constants C) ↑(a i)) ^ 2 + q) (g : genus C ≤ 1) :
+  Signed (fun i => (constants C) ↑(a i)) r
+Geometry017.Direct.graph_from_vector {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  (V : VectorField C) {m : ℕ} (hm : 8 ≤ m) (a b : Fin m → ℂ) (ia : Function.Injective a) (ib : Function.Injective b)
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : PresentsCurve C r)
+  (z w : ↑(CategoryTheory.Over.left C).functionField)
+  (eq : ∀ (i : Fin m), r i ^ 2 = (z - (constants C) (a i)) * (w - (constants C) (b i))) : V.D z ≠ 0 ∧ V.D w ≠ 0
+'Geometry017.Direct.bounded_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.clip_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.jet_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.independent_by_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.independent_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.count_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.zeros_le_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.principal_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.curveDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.inputs_from_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.axis_of_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.signed_of_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.graph_from_vector' depends on axioms: [propext, Classical.choice, Quot.sound]

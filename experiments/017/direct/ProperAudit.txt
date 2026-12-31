@@ -1,0 +1,19 @@
+Geometry017.Direct.constant_of_all_stalks {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)] (f : ↑(CategoryTheory.Over.left C).functionField)
+  (h : ∀ (p : ClosedPt C), inStalk C p f) : ∃ c, (constants C) c = f
+Geometry017.Direct.pole_of_nonconstant {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  (f : ↑(CategoryTheory.Over.left C).functionField) (h : ∀ (c : ℂ), (constants C) c ≠ f) :
+  ∃ p, (principalOnCurve C f) p < 0
+Geometry017.Direct.zero_of_nonconstant {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  (f : ↑(CategoryTheory.Over.left C).functionField) (h : ∀ (c : ℂ), (constants C) c ≠ f) :
+  ∃ p, 0 < (principalOnCurve C f) p
+'Geometry017.Direct.generic_over_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.stalk_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.integral_at_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.constant_of_all_stalks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.pole_of_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.zero_of_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]

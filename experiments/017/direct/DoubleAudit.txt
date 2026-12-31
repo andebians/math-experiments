@@ -1,0 +1,171 @@
+def Geometry017.Direct.RegDiff : (C : Model) →
+  [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] →
+    ClosedPt C → Ω[↑(CategoryTheory.Over.left C).functionField⁄ℂ] → Prop :=
+fun C [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] p ω =>
+  ∃ a f, inStalk C p a ∧ inStalk C p f ∧ a • (KaehlerDifferential.D ℂ ↑(CategoryTheory.Over.left C).functionField) f = ω
+def Geometry017.Direct.FirstOdd : {C : Model} →
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] →
+    [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)] →
+      [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] → ClosedPt C → ℕ → Prop :=
+fun {C} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+    [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] p n =>
+  n % 2 = 1 ∧ ∀ (m : ℕ), m % 2 = 1 → ∀ (z : ↑(CategoryTheory.Over.left C).functionField), Sole p m z → n ≤ m
+def Geometry017.Direct.PoleGaps : {C : Model} →
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] →
+    [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)] →
+      [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] → ClosedPt C → Set ℕ :=
+fun {C} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+    [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] p =>
+  {n | ¬∃ f, Sole p n f}
+def Geometry017.Direct.DoublePoleGoal : Prop :=
+∀ (X : Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+  [inst_1 : AlgebraicGeometry.IsProper (CategoryTheory.Over.hom X)]
+  [inst_2 : AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom X)],
+  genus X ≤ 1 → ∃ p, 2 ≤ Module.finrank ℂ ↥(poleSpace p 2)
+Geometry017.Direct.global_iff (C : Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  (ω : Ω[↑(CategoryTheory.Over.left C).functionField⁄ℂ]) :
+  (∃! w, (genericForm C) w = ω) ↔ ∀ (p : ClosedPt C), RegDiff C p ω
+Geometry017.Direct.only_scalar_multiple (C : Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (g : genus C ≤ 1)
+  {ω : Ω[↑(CategoryTheory.Over.left C).functionField⁄ℂ]} (n : ω ≠ 0) (h : ∀ (p : ClosedPt C), RegDiff C p ω)
+  (x : ↑(CategoryTheory.Over.left C).functionField) (k : ∀ (p : ClosedPt C), RegDiff C p (x • ω)) :
+  ∃ c, (constants C) c = x
+Geometry017.Direct.first_odd_le_three {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C}
+  {x y : ↑(CategoryTheory.Over.left C).functionField} {n : ℕ} (g : genus C ≤ 1) (sx : Sole p 2 x) (sy : Sole p n y)
+  (m : FirstOdd p n) : n ≤ 3
+Geometry017.Direct.triple_of_double {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (g : genus C ≤ 1) (sx : Sole p 2 x) : ∃ y, Sole p 3 y
+Geometry017.Direct.gap_iff_double {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (g : genus C ≤ 1) (p : ClosedPt C) :
+  gapRank p ≤ 1 ↔ ∃ x, Sole p 2 x
+Geometry017.Direct.vector_double {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (g : genus C ≤ 1) (sx : Sole p 2 x) : Nonempty (VectorField C)
+Geometry017.Direct.axis_double {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C}
+  {x : ↑(CategoryTheory.Over.left C).functionField} {m : ℕ} (a : Fin m → ℝ) (hm : 8 ≤ m) (ha : Function.Injective a)
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : PresentsCurve C r)
+  (z q : ↑(CategoryTheory.Over.left C).functionField) (eq : ∀ (i : Fin m), r i ^ 2 = (z - (constants C) ↑(a i)) ^ 2 + q)
+  (g : genus C ≤ 1) (sx : Sole p 2 x) : q = 0
+Geometry017.Direct.graph_double {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (g : genus C ≤ 1) (sx : Sole p 2 x) {m : ℕ} (hm : 8 ≤ m)
+  (a b : Fin m → ℂ) (ia : Function.Injective a) (ib : Function.Injective b)
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : PresentsCurve C r)
+  (z w : ↑(CategoryTheory.Over.left C).functionField)
+  (eq : ∀ (i : Fin m), r i ^ 2 = (z - (constants C) (a i)) * (w - (constants C) (b i))) :
+  (∀ (c : ℂ), z ≠ (constants C) c) ∧ ∀ (c : ℂ), w ≠ (constants C) c
+Geometry017.Direct.some_pole {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (v : ClosedPt C) :
+  ∃ n, 0 < n ∧ ∃ f, Sole v n f
+Geometry017.Direct.eventual_poles {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C) :
+  ∃ N, ∀ (n : ℕ), N ≤ n → ∃ f, Sole p n f
+Geometry017.Direct.gap_rank_count {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C) :
+  gapRank p = ↑(Nat.card ↑(PoleGaps p))
+Geometry017.Direct.pole_dimension {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C) (n : ℕ) :
+  Module.finrank ℂ ↥(poleSpace p n) + (missing p n).card = n + 1
+Geometry017.Direct.eventual_dimension {C : Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C) :
+  ∃ N, ∀ (n : ℕ), N ≤ n → Module.finrank ℂ ↥(poleSpace p n) + Nat.card ↑(PoleGaps p) = n + 1
+Geometry017.Direct.double_goal_iff_gap : DoublePoleGoal ↔ GapGoal
+Geometry017.Direct.axis_of_double_goal (h : DoublePoleGoal) (m : ℕ) (a : Fin m → ℝ) :
+  8 ≤ m →
+    Function.Injective a →
+      ∀ (X : Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+        (r : Fin m → ↑(CategoryTheory.Over.left X).functionField),
+        PresentsCurve X r →
+          ∀ (x q : ↑(CategoryTheory.Over.left X).functionField),
+            (∀ (i : Fin m), r i ^ 2 = (x - (constants X) ↑(a i)) ^ 2 + q) → genus X ≤ 1 → q = 0
+'Geometry017.Direct.generic_inj_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.generic_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.empty_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.genericForm_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.affine_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.RegDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.fraction_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.clear_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.clear_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.denIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.reg_on_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.glue_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.positive_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.parameter_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.diff_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.reg_iff_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.generic_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.global_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.only_scalar_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.Sole.moving_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.Sole.shift_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.odd_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.FirstOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.first_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.reduce_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.poly_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.square_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.two_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.branch_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.double_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.derivative_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.two_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.first_odd_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.Away.obstruction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.gap_of_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.triple_of_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.gap_iff_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.vector_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.axis_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.exceptBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.except_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.except_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.except_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.strict_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.some_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.pole_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.residue_one_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.eventual_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.PoleGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.finite_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.equal_order_of_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.kernel_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.gap_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.gap_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.gap_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.gapBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.gap_rank_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.poleSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.realized_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.nonpositive_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.pole_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.pole_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.eventual_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.double_iff_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.gap_iff_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.DoublePoleGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.double_goal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.axis_of_double_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.graph_double' depends on axioms: [propext, Classical.choice, Quot.sound]

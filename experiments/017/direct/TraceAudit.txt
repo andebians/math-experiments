@@ -1,0 +1,202 @@
+Geometry017.Direct.ord_sum_bound {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {ι : Type} (p : ClosedPt C)
+  (f : ι → ↑(CategoryTheory.Over.left C).functionField) (s : Finset ι) (n : ℤ)
+  (h : ∀ i ∈ s, (valAt p).atLeast (f i) n) : (valAt p).atLeast (∑ i ∈ s, f i) n
+'Geometry017.Direct.ord_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.ord_winner {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {ι : Type} [Fintype ι] (p : ClosedPt C)
+  (f : ι → ↑(CategoryTheory.Over.left C).functionField) (i : ι) (n : f i ≠ 0)
+  (h : ∀ (j : ι), f j ≠ 0 → j ≠ i → (valAt p).o (f i) < (valAt p).o (f j)) :
+  ∑ j, f j ≠ 0 ∧ (valAt p).o (∑ j, f j) = (valAt p).o (f i)
+'Geometry017.Direct.ord_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.polynomial_orders {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (S : Finset (ClosedPt C))
+  (ne : S.Nonempty) {t : ↑(CategoryTheory.Over.left C).functionField} (nt : t ≠ 0) (pos : ∀ q ∈ S, 0 < (valAt q).o t)
+  {z : ↑(CategoryTheory.Over.left C).functionField} (nz : z ≠ 0) (hz : z ∈ polynomials t) :
+  ∃ k, ∀ q ∈ S, (valAt q).o z = k * (valAt q).o t
+'Geometry017.Direct.polynomial_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.rational_orders {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (S : Finset (ClosedPt C))
+  (ne : S.Nonempty) {t : ↑(CategoryTheory.Over.left C).functionField} (nt : t ≠ 0) (pos : ∀ q ∈ S, 0 < (valAt q).o t)
+  {z : ↑(CategoryTheory.Over.left C).functionField} (nz : z ≠ 0) (hz : z ∈ ℂ⟮t⟯) :
+  ∃ k, ∀ q ∈ S, (valAt q).o z = k * (valAt q).o t
+'Geometry017.Direct.rational_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.apery_exists {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C) (m : ℕ) (hm : 0 < m) :
+  Nonempty (Apery p m)
+'Geometry017.Direct.apery_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.Apery.reduce {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (A : Apery p m) (sx : Sole p m x) (hm : 0 < m)
+  (P : ↑(CategoryTheory.Over.left C).functionField → Prop) (zero : P 0)
+  (add : ∀ (f g : ↑(CategoryTheory.Over.left C).functionField), P f → P g → P (f + g))
+  (scale : ∀ (c : ℂ) (f : ↑(CategoryTheory.Over.left C).functionField), P f → P (c • f))
+  (shift : ∀ (f : ↑(CategoryTheory.Over.left C).functionField), P f → P (x * f)) (base : ∀ (i : Fin m), P (A.b i))
+  (f : ↑(CategoryTheory.Over.left C).functionField) (h : Away p f) : P f
+'Geometry017.Direct.Apery.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.base_mem {F : Type} [Field F] [Algebra ℂ F] (x : F) : x ∈ baseField x
+'Geometry017.Direct.base_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.base_order {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (sx : Sole p m x) (hm : 0 < m) (a : ↥(baseField x)) (ha : ↑a ≠ 0) :
+  ∃ k, (valAt p).o ↑a = k * ↑m
+'Geometry017.Direct.base_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.Apery.distinct {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (A : Apery p m) (sx : Sole p m x) (hm : 0 < m) (i j : Fin m)
+  (a b : ↥(baseField x)) (ha : ↑a ≠ 0) (hb : ↑b ≠ 0) (e : (valAt p).o (↑a * A.b i) = (valAt p).o (↑b * A.b j)) : i = j
+'Geometry017.Direct.Apery.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.Apery.minimum {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (A : Apery p m) (sx : Sole p m x) (hm : 0 < m)
+  (c : Fin m → ↥(baseField x)) (i : Fin m) (ni : ↑(c i) ≠ 0) :
+  ∑ j, ↑(c j) * A.b j ≠ 0 ∧ (valAt p).o (∑ j, ↑(c j) * A.b j) ≤ (valAt p).o (↑(c i) * A.b i)
+'Geometry017.Direct.Apery.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.clear_away {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (sx : Sole p m x) (hm : 0 < m)
+  (f : ↑(CategoryTheory.Over.left C).functionField) : ∃ d, ↑d ≠ 0 ∧ Away p (↑d * f)
+'Geometry017.Direct.clear_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.Apery.basis_exists {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (A : Apery p m) (sx : Sole p m x) (hm : 0 < m) :
+  ∃ B, ∀ (i : Fin m), B i = A.b i
+'Geometry017.Direct.Apery.basis_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.apery_coord {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (A : Apery p m) (sx : Sole p m x) (hm : 0 < m)
+  (B : Module.Basis (Fin m) ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField)
+  (hB : ∀ (i : Fin m), B i = A.b i) (i : Fin m) (f : ↑(CategoryTheory.Over.left C).functionField) (h : Away p f) :
+  Away p ↑((B.coord i) f)
+'Geometry017.Direct.apery_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.dual_at_pole {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (A : Apery p m) (sx : Sole p m x) (hm : 0 < m)
+  (B : Module.Basis (Fin m) ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField)
+  (hB : ∀ (i : Fin m), B i = A.b i) (i : Fin m) :
+  ∃ y,
+    y ≠ 0 ∧
+      ↑(A.w i) ≤ (valAt p).o y ∧
+        ∀ (f : ↑(CategoryTheory.Over.left C).functionField),
+          (Algebra.trace ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField) (y * f) = (B.repr f) i
+'Geometry017.Direct.dual_at_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.fibre_data {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (sx : Sole p m x) (hm : 0 < m) (c : ℂ) (q : ClosedPt C)
+  (hq : Value q x c) :
+  ∃ F,
+    q ∈ F.S ∧
+      ∀ (r : ClosedPt C),
+        (r ∈ F.S ↔ 0 < (valAt r).o (x - (Geometry017.constants C) c)) ∧
+          (r ∈ F.S → (valAt r).o (x - (Geometry017.constants C) c) = ↑(F.w r))
+'Geometry017.Direct.fibre_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.fin_heq {a b : ℕ} (hab : a = b) (i : Fin a) (j : Fin b) (h : ↑i = ↑j) : i ≍ j
+'Geometry017.Direct.fin_heq' does not depend on any axioms
+Geometry017.Direct.fibre_min {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (F : FibreData x m)
+  (b : F.I → ↑(CategoryTheory.Over.left C).functionField) (nb : ∀ (i : F.I), b i ≠ 0)
+  (own : ∀ (i : F.I), (valAt ↑i.fst).o (b i) = ↑↑i.snd)
+  (other : ∀ (i : F.I), ∀ q ∈ F.S, q ≠ ↑i.fst → ↑(F.w q) ≤ (valAt q).o (b i)) (a : F.I → ↥(baseField x)) (l : F.I)
+  (nl : ↑(a l) ≠ 0) :
+  have f := ∑ j, ↑(a j) * b j;
+  f ≠ 0 ∧
+    ((∀ r ∈ F.S, (valAt r).atLeast f 0) →
+      (valAt ↑l.fst).atLeast f (↑↑l.snd + 1) → ∀ r ∈ F.S, (valAt r).atLeast (↑(a l)) 1)
+'Geometry017.Direct.fibre_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.fibre_trace {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (F : FibreData x m)
+  (B : Module.Basis (Fin m) ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField)
+  (g : ↑(CategoryTheory.Over.left C).functionField) (c : ↥F.S → ℂ) (hg : ∀ (r : ↥F.S), Value (↑r) g (c r)) (q : ↥F.S) :
+  Value (↑q) (↑((Algebra.trace ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField) g)) (∑ i, c i.fst)
+'Geometry017.Direct.fibre_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.clear_preserving {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (sx : Sole p m x) (hm : 0 < m) (r₀ : ClosedPt C) (c₀ : ℂ)
+  (v : Value r₀ x c₀) (f : ↑(CategoryTheory.Over.left C).functionField)
+  (reg : ∀ (q : ClosedPt C), Value q x c₀ → (valAt q).atLeast f 0) : ∃ d, ↑d ≠ 0 ∧ (valAt r₀).o ↑d = 0 ∧ Away p (↑d * f)
+'Geometry017.Direct.clear_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.trace_test {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (F : FibreData x m)
+  (B : Module.Basis (Fin m) ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField) (q : ClosedPt C) (mq : q ∈ F.S)
+  (u : ↑(CategoryTheory.Over.left C).functionField) (nu : u ≠ 0) (ou : (valAt q).o u ≤ 0) :
+  ∃ z,
+    (∀ r ∈ F.S, (valAt r).atLeast z 0) ∧
+      ¬(valAt q).atLeast (↑((Algebra.trace ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField) (u * z))) 1
+'Geometry017.Direct.trace_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.dual_finite {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (sx : Sole p m x) (hm : 0 < m)
+  (B : Module.Basis (Fin m) ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField) (ny : y ≠ 0)
+  (h :
+    ∀ (f : ↑(CategoryTheory.Over.left C).functionField),
+      Away p f → Away p ↑((Algebra.trace ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField) (y * f)))
+  (q : ClosedPt C) (ne : q ≠ p) (c : ℂ) (v : Value q x c) :
+  1 ≤ (valAt q).o y + (valAt q).o (x - (Geometry017.constants C) c)
+'Geometry017.Direct.dual_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.dual_global {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {p : ClosedPt C} {m : ℕ}
+  {x : ↑(CategoryTheory.Over.left C).functionField} (A : Apery p m) (sx : Sole p m x) (hm : 0 < m)
+  (B : Module.Basis (Fin m) ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField)
+  (hB : ∀ (i : Fin m), B i = A.b i) (i : Fin m) (hi : m < A.w i) :
+  ∃ y,
+    y ≠ 0 ∧
+      (∀ (q : ClosedPt C), RegDiff C q (y • (KaehlerDifferential.D ℂ ↑(CategoryTheory.Over.left C).functionField) x)) ∧
+        ∀ (f : ↑(CategoryTheory.Over.left C).functionField),
+          (Algebra.trace ↥(baseField x) ↑(CategoryTheory.Over.left C).functionField) (y * f) = (B.repr f) i
+'Geometry017.Direct.dual_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.double_everywhere {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (g : Geometry017.genus C ≤ 1)
+  (p : ClosedPt C) : ∃ x, Sole p 2 x
+'Geometry017.Direct.double_everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.double_complete : DoublePoleGoal
+'Geometry017.Direct.double_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.vector_complete : VectorGoal
+'Geometry017.Direct.vector_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.axis_complete (m : ℕ) (a : Fin m → ℝ) :
+  8 ≤ m →
+    Function.Injective a →
+      ∀ (X : Geometry017.Model) [inst : AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+        (r : Fin m → ↑(CategoryTheory.Over.left X).functionField),
+        Geometry017.PresentsCurve X r →
+          ∀ (x q : ↑(CategoryTheory.Over.left X).functionField),
+            (∀ (i : Fin m), r i ^ 2 = (x - (Geometry017.constants X) ↑(a i)) ^ 2 + q) → Geometry017.genus X ≤ 1 → q = 0
+'Geometry017.Direct.axis_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.signed_complete (m : ℕ) (a : Fin m → ℝ) (hm : 8 ≤ m) (ha : Function.Injective a)
+  (C : Geometry017.Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r)
+  (lift : ∃ x q, ∀ (i : Fin m), r i ^ 2 = (x - (Geometry017.constants C) ↑(a i)) ^ 2 + q)
+  (g : Geometry017.genus C ≤ 1) : Geometry017.Signed (fun i => (Geometry017.constants C) ↑(a i)) r
+'Geometry017.Direct.signed_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.graph_both_vary {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (g : Geometry017.genus C ≤ 1) {m : ℕ}
+  (hm : 8 ≤ m) (a b : Fin m → ℂ) (ia : Function.Injective a) (ib : Function.Injective b)
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r)
+  (z w : ↑(CategoryTheory.Over.left C).functionField)
+  (eq : ∀ (i : Fin m), r i ^ 2 = (z - (Geometry017.constants C) (a i)) * (w - (Geometry017.constants C) (b i))) :
+  (∀ (c : ℂ), z ≠ (Geometry017.constants C) c) ∧ ∀ (c : ℂ), w ≠ (Geometry017.constants C) c
+'Geometry017.Direct.graph_both_vary' depends on axioms: [propext, Classical.choice, Quot.sound]
