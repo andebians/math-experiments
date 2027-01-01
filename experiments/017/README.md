@@ -45,7 +45,7 @@ sh verify.sh
 sh tools/verify_lean.sh
 ```
 
-The directory [lean](lean/) is a copy of [andebians/experiment-017-lean](https://github.com/andebians/experiment-017-lean) at commit `18540308b52a0395f7905b32b7f201c98b6c5281`.
+The directory [lean](lean/) is a copy of [andebians/experiment-017-lean](https://github.com/andebians/experiment-017-lean) at commit `5f773957b29549070574b1dab3286946fb77b624`.
 
 ## Development files
 
