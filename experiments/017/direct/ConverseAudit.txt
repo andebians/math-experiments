@@ -1,0 +1,34 @@
+Geometry017.Direct.generator_parameter {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C)
+  {x t : ↑(CategoryTheory.Over.left C).functionField} (gen : baseField x = ⊤) (mem : x ∈ baseField t) (nt : t ≠ 0)
+  (pos : 0 < (valAt p).o t) : (valAt p).o t = 1
+'Geometry017.Direct.generator_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.rational_coefficient {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x a : ↑(CategoryTheory.Over.left C).functionField} (gen : baseField x = ⊤)
+  (mov : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) (na : a ≠ 0)
+  (reg : ∀ (p : ClosedPt C), RegDiff C p (a • (KaehlerDifferential.D ℂ ↑(CategoryTheory.Over.left C).functionField) x))
+  (p : ClosedPt C) : 0 ≤ (valAt p).o a ∧ ((valAt p).o x < 0 → 0 < (valAt p).o a)
+'Geometry017.Direct.rational_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.genus_of_generator {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x : ↑(CategoryTheory.Over.left C).functionField} (gen : baseField x = ⊤)
+  (mov : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) : Geometry017.genus C = 0
+'Geometry017.Direct.genus_of_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.signed_genus_zero {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {m : ℕ} (a : Fin m → ℂ)
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r)
+  (s : Geometry017.Signed (fun i => (Geometry017.constants C) (a i)) r) : Geometry017.genus C = 0
+'Geometry017.Direct.signed_genus_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.partB_complete : Geometry017.PartB
+'Geometry017.Direct.partB_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.axis_genus_zero (m : ℕ) (a : Fin m → ℝ) (hm : 8 ≤ m) (ha : Function.Injective a)
+  (X : Geometry017.Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+  (r : Fin m → ↑(CategoryTheory.Over.left X).functionField) (model : Geometry017.PresentsCurve X r)
+  (lift : ∃ x q, ∀ (i : Fin m), r i ^ 2 = (x - (Geometry017.constants X) ↑(a i)) ^ 2 + q)
+  (g : Geometry017.genus X ≤ 1) : Geometry017.genus X = 0
+'Geometry017.Direct.axis_genus_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
