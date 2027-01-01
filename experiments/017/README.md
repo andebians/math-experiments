@@ -54,7 +54,7 @@ The directory [lean](lean/) is a copy of [andebians/experiment-017-lean](https:/
 
 ## Publication on certXiv
 
-Version 1 is published as [certxiv:2701.00006v1](https://certxiv.org/abs/certxiv:2701.00006v1) (1 January 2027), bound to commit `5f77395` of the Lean repository. The Lean replay and the AI review on certXiv are pending.
+Version 1 is published as [certxiv:2701.00006v1](https://certxiv.org/abs/certxiv:2701.00006v1) (1 January 2027), bound to commit `5f77395` of the Lean repository. certXiv's own Lean replay of this commit passed (TCB-0). The AI review is pending.
 
 ## Revision history
 
