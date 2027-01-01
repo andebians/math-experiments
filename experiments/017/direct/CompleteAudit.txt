@@ -1,0 +1,5 @@
+'Geometry017.Direct.odd_no_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.four_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossDist.moebius_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.forward_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry017.Direct.classification_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

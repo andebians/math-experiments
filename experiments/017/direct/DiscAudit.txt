@@ -1,0 +1,185 @@
+Geometry017.Direct.branch_transfer {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) (dx : V.D x ≠ 0)
+  (sq : V.D x ^ 2 ∈ baseField x) (a : Fin 8 → ℂ) (i : Marks) (q : ClosedPt C) (hq : 0 < contactAt x a q i)
+  (hit : 0 < branchWeight V x q) (p : ClosedPt C) (hp : 0 < contactAt x a p i) :
+  contactAt x a p i ≤ 2 * branchWeight V x p
+'Geometry017.Direct.branch_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.full_unbranched {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) (dx : V.D x ≠ 0) {a b : Fin 8 → ℂ} (i : Marks)
+  (par : ∀ (p : ClosedPt C), 2 ∣ contactAt x a p i + contactAt y b p i)
+  (zero : ∀ (p : ClosedPt C), 0 < contactAt x a p i → branchWeight V x p ≤ 0) : FullMark x y a b i
+'Geometry017.Direct.full_unbranched' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.derivative_square_graph {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (dx : V.D x ≠ 0) (dy : V.D y ≠ 0) (a b : Fin 8 → ℂ)
+  (ia : Function.Injective a) (ib : Function.Injective b) (r : Fin 8 → ↑(CategoryTheory.Over.left C).functionField)
+  (eq : ∀ (i : Fin 8), r i ^ 2 = (x - (Geometry017.constants C) (a i)) * (y - (Geometry017.constants C) (b i)))
+  (sq : V.D x ^ 2 ∈ baseField x) : BilinearRelation x y
+'Geometry017.Direct.derivative_square_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.quartic_rows {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  (x : ↑(CategoryTheory.Over.left C).functionField) (c : BoxIdx 2 → ℂ) :
+  ∃ a b d e f, rowValue x c 1 ^ 2 - 4 * rowValue x c 2 * rowValue x c 0 = quartForm x a b d e f
+'Geometry017.Direct.quartic_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.translate_quart {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  (x : ↑(CategoryTheory.Over.left C).functionField) (a b c d e h : ℂ) :
+  ∃ j k l m n, quartForm x a b c d e = quartForm (x - (Geometry017.constants C) h) j k l m n
+'Geometry017.Direct.translate_quart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.invert_quart {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  {x u : ↑(CategoryTheory.Over.left C).functionField} (nx : x ≠ 0) (a b c d e : ℂ)
+  (eq : u ^ 2 = quartForm x a b c d e) : (u / x ^ 2) ^ 2 = quartForm x⁻¹ e d c b a
+'Geometry017.Direct.invert_quart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.quart_double {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C)
+  {t s : ↑(CategoryTheory.Over.left C).functionField} (nt : t ≠ 0) (ns : s ≠ 0) (pos : 0 < (valAt p).o t)
+  (high : (valAt p).o t ≤ (valAt p).o s) (a b c d e : ℂ) (eq : s ^ 2 = quartForm t a b c d e) :
+  a = 0 ∧ b = 0 ∧ (s / t) ^ 2 = quadForm t c d e
+'Geometry017.Direct.quart_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.ratio_pole {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x u : ↑(CategoryTheory.Over.left C).functionField} (nu : u ≠ 0) (sq : u ^ 2 ∈ baseField x)
+  (bad : V.D x ^ 2 ∉ baseField x) : ∃ p, (valAt p).o (V.D x) < (valAt p).o u
+'Geometry017.Direct.ratio_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.discriminant_drop {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x u : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) (nu : u ≠ 0)
+  (sq : u ^ 2 ∈ baseField x) (bad : V.D x ^ 2 ∉ baseField x) (a b c d e : ℂ) (eq : u ^ 2 = quartForm x a b c d e) :
+  DiscDrop x u
+'Geometry017.Direct.discriminant_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.parameter_formula {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  {x u : ↑(CategoryTheory.Over.left C).functionField} (nonrat : u ∉ baseField x) (h : DiscDrop x u) :
+  ∃ z,
+    (∀ (E : IntermediateField ℂ ↑(CategoryTheory.Over.left C).functionField), z ∈ E ↔ x ∈ E ∧ u ∈ E) ∧
+      ∃ t,
+        (t = x⁻¹ ∨ ∃ c, t = x - (Geometry017.constants C) c) ∧
+          ∃ b k c,
+            z ^ 2 - (Geometry017.constants C) c ≠ 0 ∧
+              t =
+                ((Geometry017.constants C) b - (1 + 1) * (Geometry017.constants C) k * z) /
+                  (z ^ 2 - (Geometry017.constants C) c)
+'Geometry017.Direct.parameter_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.degree_invert {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x : ↑(CategoryTheory.Over.left C).functionField} (nx : x ≠ 0) : mapDegree x⁻¹ = mapDegree x
+'Geometry017.Direct.degree_invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.degree_shift {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) (a : ℂ) :
+  mapDegree (x - (Geometry017.constants C) a) = mapDegree x
+'Geometry017.Direct.degree_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.parameter_degree {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {z t : ↑(CategoryTheory.Over.left C).functionField} (nz : z ≠ 0) (nt : t ≠ 0) (b k c : ℂ)
+  (den : z ^ 2 - (Geometry017.constants C) c ≠ 0)
+  (rel :
+    t =
+      ((Geometry017.constants C) b - (1 + 1) * (Geometry017.constants C) k * z) /
+        (z ^ 2 - (Geometry017.constants C) c)) :
+  mapDegree t ≤ 2 * mapDegree z
+'Geometry017.Direct.parameter_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.section_multiple {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {t x y f : ↑(CategoryTheory.Over.left C).functionField} (nt : t ≠ 0) (nx : x ≠ 0) (ny : y ≠ 0) (nf : f ≠ 0)
+  (hx : x ∈ baseField t) (hy : y ∈ baseField t) (hf : f ∈ baseField t) (p q : ClosedPt C) (hp : 0 < (valAt p).o t)
+  (hq : 0 < (valAt q).o t) : ∃ k, sectionOrder x y f p = k * (valAt p).o t ∧ sectionOrder x y f q = k * (valAt q).o t
+'Geometry017.Direct.section_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.contact_multiple {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {t x : ↑(CategoryTheory.Over.left C).functionField} (nt : t ≠ 0) (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (hx : x ∈ baseField t) (a : Fin 8 → ℂ) (i : Marks) (p q : ClosedPt C) (hp : 0 < (valAt p).o t)
+  (hq : 0 < (valAt q).o t) : ∃ k, contactAt x a p i = k * (valAt p).o t ∧ contactAt x a q i = k * (valAt q).o t
+'Geometry017.Direct.contact_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.bad_fibre {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x y z : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) (mz : ∀ (c : ℂ), (Geometry017.constants C) c ≠ z) (dx : V.D x ≠ 0)
+  (dz : V.D z ≠ 0) (hx : x ∈ baseField z) (hy : y ∈ baseField z) (a b : Fin 8 → ℂ) (i : Marks)
+  (par : ∀ (p : ClosedPt C), 2 ∣ contactAt x a p i + contactAt y b p i) (bad : ¬FullMark x y a b i) :
+  ∃ t,
+    t ≠ 0 ∧
+      mapDegree t = mapDegree z ∧
+        ∀ (p : ClosedPt C),
+          0 < (valAt p).o t → 0 < contactAt x a p i ∧ (valAt p).o t ≤ branchWeight V x p + branchWeight V z p
+'Geometry017.Direct.bad_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.parameter_graph {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (dx : V.D x ≠ 0) (dy : V.D y ≠ 0) (a b : Fin 8 → ℂ)
+  (ia : Function.Injective a) (ib : Function.Injective b) (r : Fin 8 → ↑(CategoryTheory.Over.left C).functionField)
+  (eq : ∀ (i : Fin 8), r i ^ 2 = (x - (Geometry017.constants C) (a i)) * (y - (Geometry017.constants C) (b i)))
+  {z : ↑(CategoryTheory.Over.left C).functionField} (mz : ∀ (c : ℂ), (Geometry017.constants C) c ≠ z)
+  (hx : x ∈ baseField z) (hy : y ∈ baseField z) (deg : mapDegree x ≤ 2 * mapDegree z) : BilinearRelation x y
+'Geometry017.Direct.parameter_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.graph_bilinear {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (dx : V.D x ≠ 0) (dy : V.D y ≠ 0) (a b : Fin 8 → ℂ)
+  (ia : Function.Injective a) (ib : Function.Injective b) (r : Fin 8 → ↑(CategoryTheory.Over.left C).functionField)
+  (eq : ∀ (i : Fin 8), r i ^ 2 = (x - (Geometry017.constants C) (a i)) * (y - (Geometry017.constants C) (b i))) :
+  BilinearRelation x y
+'Geometry017.Direct.graph_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.forward_bilinear (m : ℕ) (a : Fin m → ℂ) (hm : 8 ≤ m) (ha : Function.Injective a)
+  (X : Geometry017.Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+  (r : Fin m → ↑(CategoryTheory.Over.left X).functionField) (model : Geometry017.PresentsCurve X r)
+  (x y : ↑(CategoryTheory.Over.left X).functionField)
+  (lift :
+    Geometry017.Lift (fun i => (Geometry017.constants X) ↑(a i).re) (fun i => (Geometry017.constants X) ↑(a i).im) r x
+      y)
+  (g : Geometry017.genus X ≤ 1) :
+  have z := x + (Geometry017.constants X) Complex.I * y;
+  have w := x - (Geometry017.constants X) Complex.I * y;
+  BilinearRelation z w
+'Geometry017.Direct.forward_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.mobius_coefficients {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] {x y : ↑(CategoryTheory.Over.left C).functionField}
+  (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) (a b c d : ℂ)
+  (n : ¬(c = 0 ∧ d = 0 ∧ a = 0 ∧ b = 0))
+  (eq :
+    ((Geometry017.constants C) c * x + (Geometry017.constants C) d) * y =
+      (Geometry017.constants C) a * x + (Geometry017.constants C) b) :
+  FractionalGraph x y
+'Geometry017.Direct.mobius_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.bilinear_mobius {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) (rel : BilinearRelation x y) : FractionalGraph x y
+'Geometry017.Direct.bilinear_mobius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.four_anchors {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (dx : V.D x ≠ 0) (dy : V.D y ≠ 0) (a b : Fin 8 → ℂ)
+  (ia : Function.Injective a) (ib : Function.Injective b) (r : Fin 8 → ↑(CategoryTheory.Over.left C).functionField)
+  (eq : ∀ (i : Fin 8), r i ^ 2 = (x - (Geometry017.constants C) (a i)) * (y - (Geometry017.constants C) (b i))) :
+  ∃ S, 4 ≤ S.card ∧ ∀ i ∈ S, ∃ p, Value p x (a i) ∧ Value p y (b i)
+'Geometry017.Direct.four_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.forward_mobius (m : ℕ) (a : Fin m → ℂ) (hm : 8 ≤ m) (ha : Function.Injective a)
+  (X : Geometry017.Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+  (r : Fin m → ↑(CategoryTheory.Over.left X).functionField) (model : Geometry017.PresentsCurve X r)
+  (x y : ↑(CategoryTheory.Over.left X).functionField)
+  (lift :
+    Geometry017.Lift (fun i => (Geometry017.constants X) ↑(a i).re) (fun i => (Geometry017.constants X) ↑(a i).im) r x
+      y)
+  (g : Geometry017.genus X ≤ 1) :
+  have z := x + (Geometry017.constants X) Complex.I * y;
+  have w := x - (Geometry017.constants X) Complex.I * y;
+  ∃ A B E F,
+    A * F - B * E ≠ 0 ∧
+      (Geometry017.constants X) E * z + (Geometry017.constants X) F ≠ 0 ∧
+        w =
+            ((Geometry017.constants X) A * z + (Geometry017.constants X) B) /
+              ((Geometry017.constants X) E * z + (Geometry017.constants X) F) ∧
+          ∃ S, 4 ≤ S.card ∧ ∀ i ∈ S, (E * a i + F) * (starRingEnd ℂ) (a i) = A * a i + B
+'Geometry017.Direct.forward_mobius' depends on axioms: [propext, Classical.choice, Quot.sound]
