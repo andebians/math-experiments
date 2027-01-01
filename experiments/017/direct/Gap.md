@@ -44,7 +44,7 @@ For a fixed p, take a rational function u as a representative of a local princip
 
 [Gap017](Gap017.lean) proves that if this rank is at most one and there is no simple pole, a local simple pole u gives a nonzero class spanning the image. For every n ≥ 2 the class of uⁿ is a scalar multiple of that of u. Subtracting this multiple leaves a solvable principal part of exact order n. Taking n = 2 and n = 3 now gives the vector field.
 
-**GapGoal is open.** For curves of genus at most one in the project's definition, one must still find a closed point with gapRank at most one. An inequality gapRank p ≤ genus C would suffice. These two ranks are defined differently. None of the proofs identifies them by definition.
+**Later result.** [Trace017](Trace017.lean) proves DoublePoleGoal in `double_complete`. Applying `double_goal_iff_gap.mp` gives GapGoal, as used in `vector_complete`. This argument does not identify gapRank with the genus by definition.
 
 ## A separate dual approach
 

@@ -42,7 +42,7 @@ The sections below describe earlier milestones. The previous open double-pole, g
 
 ## Earlier double-pole reduction
 
-[GapDouble017](GapDouble017.lean) proves the axis conclusion for genus at most one given a single function with a unique double pole. The triple pole is now derived. [DoubleBound017](DoubleBound017.lean) proves equivalence of GapGoal with existence of a point satisfying dim L(2p) ≥ 2 on each curve of genus at most one. This existence statement is open. The general gap-basis theorem and one-point dimension formula are independent of the genus assumption. See the [proof and remaining issue](Double.md) and [Lean audit](DoubleAudit.txt).
+[GapDouble017](GapDouble017.lean) proves the axis conclusion for genus at most one given a single function with a unique double pole. The triple pole is now derived. [DoubleBound017](DoubleBound017.lean) proves equivalence of GapGoal with existence of a point satisfying dim L(2p) ≥ 2 on each curve of genus at most one. [Trace017](Trace017.lean) subsequently proves this existence statement. The general gap-basis theorem and one-point dimension formula are independent of the genus assumption. See the [earlier reduction](Double.md) and [Lean audit](DoubleAudit.txt).
 
 ## Previous pole-order result
 
@@ -50,7 +50,7 @@ The sections below describe earlier milestones. The previous open double-pole, g
 
 ## Earlier vector field reductions
 
-[Vector017](Vector017.lean) proves the axis conclusion on a curve with a function having just one simple pole. [One017](One017.lean) gives the vector field from a locally generating global differential. [Alternative017](Alternative017.lean) combines both constructions under one explicit remaining hypothesis, AlternativeGoal. The full genus bound remains open. See the [proof and open step](Vector.md) and [audit](VectorAudit.txt).
+[Vector017](Vector017.lean) proves the axis conclusion on a curve with a function having just one simple pole. [One017](One017.lean) gives the vector field from a locally generating global differential. [Alternative017](Alternative017.lean) combines both constructions under one explicit remaining hypothesis, AlternativeGoal. [Trace017](Trace017.lean) later proves VectorGoal. See the [earlier argument](Vector.md) and [audit](VectorAudit.txt).
 
 ## Degree formula
 
@@ -63,7 +63,7 @@ See [General.lean](General.lean) and [Audit.txt](Audit.txt). In a characteristic
 * axis_general proves v = 0 from rᵢ² = (x − aᵢ)² + v **assuming FibreInput and PlaneInput**.
 * graph_general proves Dz and Dw are both nonzero from rᵢ² = (z − aᵢ)(w − bᵢ), with the bᵢ also distinct constants, **assuming FibreInput**. It does not classify nonconstant pairs. Take bᵢ to be the complex conjugates of the aᵢ for 008.
 
-The geometric inputs are explicit hypotheses. The audit lists logical axioms and does not discharge these hypotheses. Neither original target is closed.
+The geometric inputs are explicit hypotheses. The audit lists logical axioms and does not discharge these hypotheses. These are intermediate results. The combined proof is in [Complete017](Complete017.lean).
 
 ## Argument
 
@@ -109,7 +109,7 @@ The constructor principalOnCurve needs only the original model, integrality, pro
 
 The sole additional hypothesis of axis_of_vector is VectorGoal. For every such curve of genus at most one, produce a nonzero complex derivation of the function field preserving all closed-point stalks. The earlier vector_reduction derives this from AlternativeGoal. The alternative is detailed in Vector.md. The independent route in Gap.md requires only the one-point rank bound.
 
-[Finish017](Finish017.lean) derives the forward direction of PartB under VectorGoal. The converse is separate. For the graph equation, graph_from_vector proves that both derivatives are nonzero given a regular nonzero vector field and the presentation hypotheses. GraphGoal for two varying coordinates remains open. Earlier audits are retained to show the intermediate conditional reductions. The original model files come from andebians/math-experiments, experiments/017/lean. The extracted genus definition retains its attribution and [license](LICENSE-gln).
+[Finish017](Finish017.lean) derives the forward direction of PartB under VectorGoal. The converse is separate. For the graph equation, graph_from_vector proves that both derivatives are nonzero given a regular nonzero vector field and the presentation hypotheses. [Disc017](Disc017.lean) later proves the bilinear relation for two varying projections. Earlier audits are retained to show the intermediate conditional reductions. The original model files come from andebians/math-experiments, experiments/017/lean. The extracted genus definition retains its attribution and [license](LICENSE-gln).
 
 ## Reproduction
 
@@ -136,4 +136,4 @@ Lean 4.33.1 with Mathlib pinned as in Experiment 008. Run from the extracted dir
     lake env lean DiscAudit.lean
     lake env lean CompleteAudit.lean
 
-Local checks used the Lean compiler directly against the available Mathlib binary cache, in dependency order from lakefile.toml. The cache revision was not independently identified. The pinned Lake configuration was checked separately. No clean network rebuild was run.
+The original local checks used a Mathlib binary cache. A subsequent [Claude audit](../README.md) of commit `06136e92` reported a clean build with Lean 4.33.1 and Mathlib `0df444a3`, followed by kernel replay of all 98 project modules.
