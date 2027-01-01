@@ -1,0 +1,223 @@
+Geometry017.Direct.sum_scaled_dvd {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C) (d k : ℤ)
+  (u v : ↑(CategoryTheory.Over.left C).functionField) (hu : u ≠ 0 → d ∣ k * (valAt p).o u)
+  (hv : v ≠ 0 → d ∣ k * (valAt p).o v) (hn : u ^ 2 - v ^ 2 ≠ 0 → d ∣ k * (valAt p).o (u ^ 2 - v ^ 2)) (nz : u + v ≠ 0) :
+  d ∣ k * (valAt p).o (u + v)
+'Geometry017.Direct.sum_scaled_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.quadratic_step {F : Type} [Field F] [Algebra ℂ F] (S : Set F) (x : F)
+  (sq : x ^ 2 ∈ Algebra.adjoin ℂ S) (z : F) (hz : z ∈ Algebra.adjoin ℂ (insert x S)) :
+  ∃ u ∈ Algebra.adjoin ℂ S, ∃ v ∈ Algebra.adjoin ℂ S, z = u + v * x
+'Geometry017.Direct.quadratic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.scaled_radical_orders {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C) (d k : ℤ)
+  (E : IntermediateField ℂ ↑(CategoryTheory.Over.left C).functionField) (base : ∀ z ∈ E, z ≠ 0 → d ∣ k * (valAt p).o z)
+  {m : ℕ} (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (sq : ∀ (i : Fin m), r i ^ 2 ∈ E)
+  (ord : ∀ (i : Fin m), r i ≠ 0 → d ∣ k * (valAt p).o (r i)) (s : Finset (Fin m))
+  (z : ↑(CategoryTheory.Over.left C).functionField) (hz : z ∈ Algebra.adjoin ℂ (r '' ↑s ∪ ↑E)) (nz : z ≠ 0) :
+  d ∣ k * (valAt p).o z
+'Geometry017.Direct.scaled_radical_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.radical_index {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C) {m : ℕ}
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r)
+  {t : ↑(CategoryTheory.Over.left C).functionField} (nt : t ≠ 0) (pos : 0 < (valAt p).o t)
+  (sq : ∀ (i : Fin m), r i ^ 2 ∈ baseField t) (k : ℤ)
+  (ord : ∀ (i : Fin m), r i ≠ 0 → (valAt p).o t ∣ k * (valAt p).o (r i)) : (valAt p).o t ∣ k
+'Geometry017.Direct.radical_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.radical_ramification {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (p : ClosedPt C) {m : ℕ}
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r)
+  {t : ↑(CategoryTheory.Over.left C).functionField} (nt : t ≠ 0) (pos : 0 < (valAt p).o t)
+  (sq : ∀ (i : Fin m), r i ^ 2 ∈ baseField t) :
+  (valAt p).o t = 1 ∨ (valAt p).o t = 2 ∧ ∃ i, r i ≠ 0 ∧ ¬2 ∣ (valAt p).o (r i)
+'Geometry017.Direct.radical_ramification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.genus_of_vector {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C) :
+  Geometry017.genus C ≤ 1
+'Geometry017.Direct.genus_of_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.radical_genus {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {m : ℕ}
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mov : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) (ny : y ≠ 0)
+  (sq : ∀ (i : Fin m), r i ^ 2 ∈ baseField x)
+  (bounds :
+    ∀ (p : ClosedPt C),
+      have b := 2 * min ((valAt p).o x) 0;
+      b ≤ (valAt p).o y ∧ ∀ (i : Fin m), r i ≠ 0 → ¬2 ∣ (valAt p).o (r i) → ¬2 ∣ (valAt p).o x ∨ b < (valAt p).o y) :
+  Geometry017.genus C ≤ 1
+'Geometry017.Direct.radical_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.two_radicals {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x u v : ↑(CategoryTheory.Over.left C).functionField} (mov : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) (nu : u ≠ 0)
+  (nv : v ≠ 0) (su : u ^ 2 ∈ baseField x) (sv : v ^ 2 ∈ baseField x)
+  (bound :
+    ∀ (p : ClosedPt C),
+      have b := min ((valAt p).o x) 0;
+      b ≤ (valAt p).o u ∧ b ≤ (valAt p).o v)
+  (gen : ℂ⟮x, u, v⟯ = ⊤) : Geometry017.genus C ≤ 1
+'Geometry017.Direct.two_radicals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.square_constant {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  {z : ↑(CategoryTheory.Over.left C).functionField} {c : ℂ} (h : z ^ 2 = (Geometry017.constants C) c) :
+  ∃ a, (Geometry017.constants C) a = z
+'Geometry017.Direct.square_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.pair_root {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x u : ↑(CategoryTheory.Over.left C).functionField} {k a b : ℂ} (mov : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (nk : k ≠ 0) (eq : u ^ 2 = pairPoly C x k a b) :
+  u ≠ 0 ∧ u ^ 2 ∈ baseField x ∧ ∀ (p : ClosedPt C), min ((valAt p).o x) 0 ≤ (valAt p).o u
+'Geometry017.Direct.pair_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.pick_pair {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {m : ℕ}
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) {x : ↑(CategoryTheory.Over.left C).functionField}
+  (mov : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) {k : ℂ} (nk : k ≠ 0) (a b : ℂ) :
+  ∃ u,
+    u ≠ 0 ∧
+      u ^ 2 ∈ baseField x ∧
+        (∀ (p : ClosedPt C), min ((valAt p).o x) 0 ≤ (valAt p).o u) ∧
+          ∀ (i : Fin m), r i ^ 2 = pairPoly C x k a b → r i = u ∨ r i = -u
+'Geometry017.Direct.pick_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.paired_genus {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {m : ℕ}
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r)
+  (x : ↑(CategoryTheory.Over.left C).functionField) (k : ℂ) (nk : k ≠ 0) (a b c d : ℂ)
+  (eq :
+    ∀ (i : Fin m), (∃ t, r i ^ 2 = pairPoly C x k t t) ∨ r i ^ 2 = pairPoly C x k a b ∨ r i ^ 2 = pairPoly C x k c d) :
+  Geometry017.genus C ≤ 1
+'Geometry017.Direct.paired_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.line_coeff (L : Geometry017.LineOrCircle) (h : L.c₃ = 0) : L.B ≠ 0
+'Geometry017.Direct.line_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.line_sigma (L : Geometry017.LineOrCircle) (h : L.c₃ = 0) (a : ℂ) :
+  (starRingEnd ℂ) L.B * L.sigma a = -(L.B * (starRingEnd ℂ) a + ↑L.c₀)
+'Geometry017.Direct.line_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.line_involution (L : Geometry017.LineOrCircle) (h : L.c₃ = 0) (a : ℂ) : L.sigma (L.sigma a) = a
+'Geometry017.Direct.line_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.line_fixed (L : Geometry017.LineOrCircle) (h : L.c₃ = 0) (a : ℂ) (ha : a ∈ L.carrier) : L.sigma a = a
+'Geometry017.Direct.line_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.line_coordinates {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  (L : Geometry017.LineOrCircle) (h : L.c₃ = 0) {x y : ↑(CategoryTheory.Over.left C).functionField}
+  (onL : Geometry017.OnComplexification C L x y) :
+  (Geometry017.constants C) ((starRingEnd ℂ) L.B) * (x + (Geometry017.constants C) Complex.I * y) +
+        (Geometry017.constants C) L.B * (x - (Geometry017.constants C) Complex.I * y) +
+      (Geometry017.constants C) ↑L.c₀ =
+    0
+'Geometry017.Direct.line_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.complex_distance {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  (a : ℂ) (x y : ↑(CategoryTheory.Over.left C).functionField) :
+  (x - (Geometry017.constants C) ↑a.re) ^ 2 + (y - (Geometry017.constants C) ↑a.im) ^ 2 =
+    (x + (Geometry017.constants C) Complex.I * y - (Geometry017.constants C) a) *
+      (x - (Geometry017.constants C) Complex.I * y - (Geometry017.constants C) ((starRingEnd ℂ) a))
+'Geometry017.Direct.complex_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.adapted_line {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {m : ℕ} (a : Fin m → ℂ)
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r)
+  (x y : ↑(CategoryTheory.Over.left C).functionField)
+  (lift :
+    Geometry017.Lift (fun i => (Geometry017.constants C) ↑(a i).re) (fun i => (Geometry017.constants C) ↑(a i).im) r x
+      y)
+  (L : Geometry017.LineOrCircle) (h : L.c₃ = 0) (adapt : L.Adapted (Set.range a))
+  (onL : Geometry017.OnComplexification C L x y) : Geometry017.genus C ≤ 1
+'Geometry017.Direct.adapted_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.radius_ne (L : Geometry017.LineOrCircle) : radiusTerm L ≠ 0
+'Geometry017.Direct.radius_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.shifted_zero (L : Geometry017.LineOrCircle) (h : L.c₃ ≠ 0) (a : ℂ) :
+  shiftedAnchor L a = 0 ↔ a = L.centre
+'Geometry017.Direct.shifted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.shifted_carrier (L : Geometry017.LineOrCircle) (a : ℂ) (ha : a ∈ L.carrier) :
+  shiftedAnchor L a * (starRingEnd ℂ) (shiftedAnchor L a) = radiusTerm L
+'Geometry017.Direct.shifted_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.shifted_sigma (L : Geometry017.LineOrCircle) (h : L.c₃ ≠ 0) (a : ℂ) (ha : a ≠ L.centre) :
+  shiftedAnchor L (L.sigma a) * (starRingEnd ℂ) (shiftedAnchor L a) = radiusTerm L
+'Geometry017.Direct.shifted_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.carrier_anchor {m : ℕ} (a : Fin m → ℂ) (hm : 8 ≤ m) (ha : Function.Injective a)
+  (L : Geometry017.LineOrCircle) (h : L.c₃ ≠ 0) (adapt : L.Adapted (Set.range a)) : ∃ i, a i ∈ L.carrier
+'Geometry017.Direct.carrier_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.circle_coordinates {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] (L : Geometry017.LineOrCircle)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (onL : Geometry017.OnComplexification C L x y) :
+  ((Geometry017.constants C) ↑L.c₃ * (x + (Geometry017.constants C) Complex.I * y) + (Geometry017.constants C) L.B) *
+      ((Geometry017.constants C) ↑L.c₃ * (x - (Geometry017.constants C) Complex.I * y) +
+        (Geometry017.constants C) ((starRingEnd ℂ) L.B)) =
+    (Geometry017.constants C) (radiusTerm L)
+'Geometry017.Direct.circle_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.shifted_distance {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  (L : Geometry017.LineOrCircle) (a : ℂ) (x y r : ↑(CategoryTheory.Over.left C).functionField)
+  (lift : r ^ 2 = (x - (Geometry017.constants C) ↑a.re) ^ 2 + (y - (Geometry017.constants C) ↑a.im) ^ 2) :
+  ((Geometry017.constants C) ↑L.c₃ * r) ^ 2 =
+    ((Geometry017.constants C) ↑L.c₃ * (x + (Geometry017.constants C) Complex.I * y) + (Geometry017.constants C) L.B -
+        (Geometry017.constants C) (shiftedAnchor L a)) *
+      ((Geometry017.constants C) ↑L.c₃ * (x - (Geometry017.constants C) Complex.I * y) +
+          (Geometry017.constants C) ((starRingEnd ℂ) L.B) -
+        (Geometry017.constants C) ((starRingEnd ℂ) (shiftedAnchor L a)))
+'Geometry017.Direct.shifted_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.proportional_square {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] {u v : ↑(CategoryTheory.Over.left C).functionField}
+  {c : ℂ} (h : u ^ 2 = (Geometry017.constants C) c * v ^ 2) : ∃ b, u = (Geometry017.constants C) b * v
+'Geometry017.Direct.proportional_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.circle_radicals {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {m : ℕ}
+  (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r)
+  (x u : ↑(CategoryTheory.Over.left C).functionField) (mov : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (eu : u ^ 2 = x) (a b : ℂ)
+  (cases :
+    ∀ (i : Fin m),
+      (∃ c, r i = (Geometry017.constants C) c) ∨
+        (∃ c d, u * r i = (Geometry017.constants C) c * (x - (Geometry017.constants C) d)) ∨
+          ∃ k, k ≠ 0 ∧ (u * r i) ^ 2 = pairPoly C x k a b) :
+  Geometry017.genus C ≤ 1
+'Geometry017.Direct.circle_radicals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.rescale_model {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  {m : ℕ} (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r) (c : ℂ)
+  (nc : c ≠ 0) : Geometry017.PresentsCurve C fun i => (Geometry017.constants C) c * r i
+'Geometry017.Direct.rescale_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.shifted_pair {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  {x y r : ↑(CategoryTheory.Over.left C).functionField} {a b d : ℂ} (xy : x * y = (Geometry017.constants C) d)
+  (ab : b * (starRingEnd ℂ) a = d)
+  (e : r ^ 2 = (x - (Geometry017.constants C) a) * (y - (Geometry017.constants C) ((starRingEnd ℂ) a))) :
+  x * r ^ 2 = pairPoly C x (-(starRingEnd ℂ) a) a b
+'Geometry017.Direct.shifted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.shifted_moving {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  {m : ℕ} (r : Fin m → ↑(CategoryTheory.Over.left C).functionField) (model : Geometry017.PresentsCurve C r)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} {d : ℂ} (nd : d ≠ 0) (xy : x * y = (Geometry017.constants C) d)
+  (A : Fin m → ℂ)
+  (e :
+    ∀ (i : Fin m),
+      r i ^ 2 = (x - (Geometry017.constants C) (A i)) * (y - (Geometry017.constants C) ((starRingEnd ℂ) (A i))))
+  (c : ℂ) : (Geometry017.constants C) c ≠ x
+'Geometry017.Direct.shifted_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.circle_sqrt {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  {x r : ↑(CategoryTheory.Over.left C).functionField} {a k : ℂ} (mov : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (nk : k ≠ 0) (h : x * r ^ 2 = pairPoly C x k a a) : ∃ u, u ^ 2 = x
+'Geometry017.Direct.circle_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.adapted_circle {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {m : ℕ} (a : Fin m → ℂ) (hm : 8 ≤ m)
+  (ha : Function.Injective a) (r : Fin m → ↑(CategoryTheory.Over.left C).functionField)
+  (model : Geometry017.PresentsCurve C r) (x y : ↑(CategoryTheory.Over.left C).functionField)
+  (lift :
+    Geometry017.Lift (fun i => (Geometry017.constants C) ↑(a i).re) (fun i => (Geometry017.constants C) ↑(a i).im) r x
+      y)
+  (L : Geometry017.LineOrCircle) (h : L.c₃ ≠ 0) (adapt : L.Adapted (Set.range a))
+  (onL : Geometry017.OnComplexification C L x y) : Geometry017.genus C ≤ 1
+'Geometry017.Direct.adapted_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.partA_reverse (m : ℕ) (a : Fin m → ℂ) (hm : 8 ≤ m) (ha : Function.Injective a)
+  (X : Geometry017.Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+  (r : Fin m → ↑(CategoryTheory.Over.left X).functionField) (model : Geometry017.PresentsCurve X r)
+  (x y : ↑(CategoryTheory.Over.left X).functionField)
+  (lift :
+    Geometry017.Lift (fun i => (Geometry017.constants X) ↑(a i).re) (fun i => (Geometry017.constants X) ↑(a i).im) r x
+      y)
+  (geom : ∃ L, L.Adapted (Set.range a) ∧ Geometry017.OnComplexification X L x y) : Geometry017.genus X ≤ 1
+'Geometry017.Direct.partA_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.classification_iff_forward : Geometry017.Classification ↔ ForwardA
+'Geometry017.Direct.classification_iff_forward' depends on axioms: [propext, Classical.choice, Quot.sound]

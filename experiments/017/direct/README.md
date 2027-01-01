@@ -2,13 +2,19 @@
 
 Can one handle higher-degree projections without constructing the dual curve in the proof of Experiment 008, Proposition Vojta–Pasten (label prop:line)? This standalone supplement takes the function field of the curve carrying the distances as its starting point. It includes the original 017 definitions. No priority claim is made.
 
+## PartA proved from adapted geometry to the genus bound
+
+[Circle017](Circle017.lean) proves partA_reverse for the original presentation, lift and adapted geometry. A lift on an adapted line or circle has genus at most one. This implication also holds for collinear anchors. The count and injectivity are used only for the circle.
+
+The theorem classification_iff_forward reduces Geometry017.Classification to exactly ForwardA. The open direction is to deduce the existence of an adapted line or circle containing the lift from the genus bound for noncollinear anchors. See the [proof outline](Circle.md), [type check](CircleAudit.lean) and [axiom report](CircleAudit.txt).
+
 ## PartB proved in both directions
 
 [Converse017](Converse017.lean) proves partB_complete with the original type Geometry017.PartB. The [audit](ConverseAudit.lean) checks the exact type and records [axiom dependencies](ConverseAudit.txt). Under the presentation and lift hypotheses for eight or more distinct real anchors, genus at most one is equivalent to the signed form. In fact the genus in this case is zero.
 
 For the reverse implication, the signed form expresses every distance as ±(x−aᵢ). The presentation therefore gives K = ℂ(x), with x nonconstant. At each closed point, x−c for the local value c, or 1/x at a pole, has order one. Indeed its positive order divides the order of every nonzero rational function, including a local parameter. Write a global differential generically as a dx. Regularity makes a regular everywhere and forces it to vanish at each pole of x. Properness makes a constant, so it vanishes. Injectivity at the generic point gives genus zero. This direction needs neither the anchor count nor the initial lift.
 
-PartA remains open. The equivalence above concerns the axis case only.
+The equivalence above concerns the axis case only.
 
 ## Axis bound proved
 
@@ -106,5 +112,6 @@ Lean 4.33.1 with Mathlib pinned as in Experiment 008. Run from the extracted dir
     lake env lean DoubleAudit.lean
     lake env lean TraceAudit.lean
     lake env lean ConverseAudit.lean
+    lake env lean CircleAudit.lean
 
 Local checks used the Lean compiler directly against the available Mathlib binary cache, in dependency order from lakefile.toml. The cache revision was not independently identified. The pinned Lake configuration was checked separately. No clean network rebuild was run.
