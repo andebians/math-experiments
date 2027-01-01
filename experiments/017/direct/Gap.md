@@ -6,7 +6,7 @@ Let C be a proper smooth integral curve of relative dimension one over ℂ. Supp
 
 The Lean theorems [vector_of_two_three and axis_two_three](GapAxis017.lean) require neither an equation for C nor a separate field generation hypothesis on these two functions. The original assumption that the distance coordinates present the curve is still used by the axis argument. The exceptional case of a simple pole is covered by the previous construction.
 
-A second theorem, vector_small_gap, uses only a bound on the dimension of an obstruction space at one point. The remaining implication from the project's genus is stated in GapGoal below.
+A second theorem, vector_small_gap, uses only a bound on the dimension of an obstruction space at one point. The implication from the project's genus is GapGoal below, proved later in [Trace017](Trace017.lean).
 
 ## A local test for regularity
 
@@ -38,7 +38,7 @@ Assume there is no function with a unique pole of order one. Let x and y have so
 
 [PoleGen017](PoleGen017.lean) first applies this to all functions regular away from p. For any other function, multiplying by powers of x−c at its remaining poles clears those poles without introducing new ones away from p. Dividing back proves K = ℂ(x,y). [Equation017](Equation017.lean) reduces y² successively using x³, xy, x², y and x. The leading coefficient is nonzero. The helpers are in [Sole017](Sole017.lean).
 
-## What remains open
+## The obstruction space at one point
 
 For a fixed p, take a rational function u as a representative of a local principal part at p, with zero principal part at every other point. Map it to its class modulo families differing from one global rational function by regular germs. The dimension of the image is gapRank p. This counts obstructions at p only. It does not use the dimension of the unrestricted product quotient.
 
@@ -50,6 +50,6 @@ For a fixed p, take a rational function u as a representative of a local princip
 
 [PrincipalParts017](PrincipalParts017.lean), [Balance017](Balance017.lean) and [LocalTest017](LocalTest017.lean) prove a finite interpolation criterion by linear separation. The tests are families of linear functionals vanishing on regular germs and summing to zero on each global function. [NoObstruction017](NoObstruction017.lean) proves all tests vanish exactly when a simple pole exists somewhere.
 
-[Detect017](Detect017.lean), [RationalForm017](RationalForm017.lean) and [Duality017](Duality017.lean) give a second conditional reduction. Representing every such family by a global differential with local residue functionals would suffice. This representation remains open in general. The pole-order route does not assume it.
+[Detect017](Detect017.lean), [RationalForm017](RationalForm017.lean) and [Duality017](Duality017.lean) give a second conditional reduction. Representing every such family by a global differential with local residue functionals would suffice. This representation was not proved in general. The pole-order route, which the final proof uses, does not assume it.
 
-See [GapAudit.txt](GapAudit.txt) for exact statements and axioms. Neither the full axis theorem from genus alone nor the classification of moving graph pairs follows unconditionally from this supplement.
+See [GapAudit.txt](GapAudit.txt) for exact statements and axioms. The axis theorem from genus alone and the classification of moving graph pairs do not follow from this supplement alone. They are proved in [Trace017](Trace017.lean) and [Complete017](Complete017.lean).

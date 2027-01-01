@@ -27,7 +27,7 @@ def OnComplexification (L : LineOrCircle) (x y : X.left.functionField) : Prop :=
 def Noncollinear (a : Fin n → ℂ) : Prop :=
   ∃ i j k, area (fun l => (a l).re) (fun l => (a l).im) i j k ≠ 0
 
-/-- Open target, 008 Theorem 1.2(a), at the generic point. -/
+/-- 008 Theorem 1.2(a), at the generic point. Proved in `Complete017` (`classification_complete`). -/
 def PartA : Prop :=
   ∀ (m : ℕ) (a : Fin m → ℂ), 8 ≤ m → Function.Injective a → Noncollinear a →
   ∀ (C : Model) [IsIntegral C.left] (r : Fin m → C.left.functionField),
@@ -35,7 +35,8 @@ def PartA : Prop :=
   Lift (fun i => constants C (a i).re) (fun i => constants C (a i).im) r x y →
   (genus C ≤ 1 ↔ ∃ L : LineOrCircle, L.Adapted (Set.range a) ∧ OnComplexification C L x y)
 
-/-- Open target, 008 Theorem 1.2(b). Do not assume an initial lift on the axis. -/
+/-- 008 Theorem 1.2(b), at the generic point, without assuming an initial lift on the axis.
+Proved in `Complete017` (`classification_complete`). -/
 def PartB : Prop :=
   ∀ (m : ℕ) (a : Fin m → ℝ), 8 ≤ m → Function.Injective a →
   ∀ (C : Model) [IsIntegral C.left] (r : Fin m → C.left.functionField),

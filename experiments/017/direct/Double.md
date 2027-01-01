@@ -6,7 +6,7 @@ Let C be a smooth proper integral curve of relative dimension one over ℂ. Use 
 
 [GapDouble017](GapDouble017.lean) proves triple_of_double, vector_double and axis_double. The last theorem concludes q = 0 for the distance equations with eight or more distinct real anchors and the original presentation assumptions. The auxiliary double-pole function can be different from the axis coordinate. [DoubleBound017](DoubleBound017.lean) excludes either graph projection being constant under the same pole and genus assumptions.
 
-**Open.** For each curve of genus at most one, prove there is a point p with dim L(2p) ≥ 2. This statement is DoublePoleGoal. It is equivalent to the earlier GapGoal. The reduction does not establish it or the full classification of moving graph pairs.
+**Later result.** This reduction assumes that each curve of genus at most one has a point p with dim L(2p) ≥ 2. The statement is DoublePoleGoal and is equivalent to the earlier GapGoal. [Trace017](Trace017.lean) proves it in `double_complete`.
 
 ## From local differentials to the project's genus
 

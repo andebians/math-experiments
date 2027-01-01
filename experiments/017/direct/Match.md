@@ -20,4 +20,4 @@ The three heaviest marks similarly account for at least 5D/3 hits. If this excee
 
 ## Scope
 
-The polynomial is nonzero as a formal polynomial. Its coefficients may depend on the eight anchors selected. The proof neither rules out an irreducible relation of bidegree (2,2) nor establishes the adapted geometry required by ForwardA.
+The polynomial is nonzero as a formal polynomial. Its coefficients may depend on the eight anchors selected. This step neither rules out an irreducible relation of bidegree (2,2) nor establishes the adapted geometry required by ForwardA. Both follow later, in [Disc017](Disc017.lean) and [Complete017](Complete017.lean). See the [outline](Disc.md).

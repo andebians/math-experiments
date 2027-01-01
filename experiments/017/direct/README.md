@@ -46,7 +46,7 @@ The sections below describe earlier milestones. The previous open double-pole, g
 
 ## Previous pole-order result
 
-[GapAxis017](GapAxis017.lean) proves the axis result if two functions have sole poles of orders two and three at a common point. [Models017](Models017.lean) treats a given smooth Weierstrass presentation, including the case of projections of higher degree. The remaining genus implication is explicit in GapGoal. See the [proof outline](Gap.md) and [Lean audit](GapAudit.txt).
+[GapAxis017](GapAxis017.lean) proves the axis result if two functions have sole poles of orders two and three at a common point. [Models017](Models017.lean) treats a given smooth Weierstrass presentation, including the case of projections of higher degree. The genus implication used here is GapGoal, which [Trace017](Trace017.lean) proves. See the [proof outline](Gap.md) and [Lean audit](GapAudit.txt).
 
 ## Earlier vector field reductions
 
@@ -105,9 +105,9 @@ The constructor principalOnCurve needs only the original model, integrality, pro
 
 [Fibres017.lean](Fibres017.lean) proves that two nonzero functions with pointwise comparable principal divisors differ by a nonzero constant factor. For nonconstant f, all f−a have identical pole multiplicities, every finite fibre is nonempty and distinct fibres have disjoint supports. See [FibreAudit.txt](FibreAudit.txt).
 
-### Remaining obligations
+### The former hypothesis VectorGoal
 
-The sole additional hypothesis of axis_of_vector is VectorGoal. For every such curve of genus at most one, produce a nonzero complex derivation of the function field preserving all closed-point stalks. The earlier vector_reduction derives this from AlternativeGoal. The alternative is detailed in Vector.md. The independent route in Gap.md requires only the one-point rank bound.
+The sole additional hypothesis of axis_of_vector is VectorGoal. For every such curve of genus at most one there is a nonzero complex derivation of the function field preserving all closed-point stalks. [Trace017](Trace017.lean) proves it in `vector_complete`. The earlier vector_reduction derives this from AlternativeGoal. The alternative is detailed in Vector.md. The independent route in Gap.md requires only the one-point rank bound.
 
 [Finish017](Finish017.lean) derives the forward direction of PartB under VectorGoal. The converse is separate. For the graph equation, graph_from_vector proves that both derivatives are nonzero given a regular nonzero vector field and the presentation hypotheses. [Disc017](Disc017.lean) later proves the bilinear relation for two varying projections. Earlier audits are retained to show the intermediate conditional reductions. The original model files come from andebians/math-experiments, experiments/017/lean. The extracted genus definition retains its attribution and [license](LICENSE-gln).
 
