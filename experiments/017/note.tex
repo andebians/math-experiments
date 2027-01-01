@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,alltt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Curves of genus at most one on distance varieties: a formally verified classification},
+  pdfauthor={Andreas Bernhard},
+  pdfsubject={Math Experiments 017, version 1}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\bc}{\bar c}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\emergencystretch=3em
+
+\title{Curves of genus at most one on distance varieties:\\ a formally verified classification}
+\author{Andreas Bernhard\thanks{Math Experiments 017, version 1. The mathematics, the Lean files, the programs and the text were generated primarily by AI systems under human direction. No human expert has reviewed them. Section~\ref{sec:formal} states what is checked by computer and what is not.}}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a set $A$ of $n$ points $(x_i,y_i)$ of the Euclidean plane let $X_A\subset\C^n$ be the set of all $r$ with $r_i^2=(x-x_i)^2+(y-y_i)^2$ for $1\le i\le n$ and some $(x,y)\in\C^2$. We verify in Lean~4 with Mathlib the classification of the irreducible curves of geometric genus at most one on $X_A$ for $n\ge8$. If $A$ is not contained in a line, these are the irreducible curves on $X_A$ along which $(x,y)$ satisfies the equation of a real line $\Gamma$ such that the points of $A$ outside $\Gamma$ belong to at most two pairs of mirror images, or of a circle $\Gamma$ such that the points of $A$ outside $\Gamma$ and different from its centre belong to at most one pair of inverse points. If $A$ is contained in a line, they are $2^n$ explicit lines, by a theorem of Vojta and Pasten. The classification was proved in an earlier article of the author. We give a different proof that there are no other curves in the first case. It uses a global vector field on the smooth model of the curve, nine marked fibres, and interpolation by polynomials of low degree. The formal proof starts from prime ideals in $\C[X_1,\dots,X_n]$. It includes the existence of smooth proper models of function fields of one variable over $\C$ and the comparison of two definitions of the genus.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The classification}
+Let $A=\{P_1,\dots,P_n\}$ be a set of $n$ points $P_i=(x_i,y_i)$ of the Euclidean plane, called \emph{anchors}. The \emph{distance variety} of $A$ is
+\[
+ X_A=\bigl\{r\in\C^n :\ r_i^2=(x-x_i)^2+(y-y_i)^2\ \ (1\le i\le n)\ \text{ for some }(x,y)\in\C^2\bigr\}.
+\]
+It contains the vector of distances from the anchors of every point of the plane. A point whose distances from all anchors are rational gives a rational point of $X_A$, and by Faltings's theorem~\cite{F} an irreducible curve on $X_A$ with infinitely many rational points has geometric genus at most one. This is why one wants to know these curves.
+
+Circles have positive radius. For a line or circle $\Gamma$ in the plane let $\sigma_\Gamma$ be the reflection in $\Gamma$, respectively the inversion in $\Gamma$, which is defined outside the centre, and let $\Gamma_\C\subset\C^2$ be the zero set of the equation of $\Gamma$.
+
+\begin{definition}\label{def:adapted}
+The set $A$ is \emph{adapted} to a line $\Gamma$ if $A\setminus\Gamma\subseteq\{p,\sigma_\Gamma(p),q,\sigma_\Gamma(q)\}$ for some points $p,q$ of the plane. It is \emph{adapted} to a circle $\Gamma$ with centre $c$ if $A\setminus\Gamma\subseteq\{c,p,\sigma_\Gamma(p)\}$ for some point $p\ne c$ of the plane.
+\end{definition}
+
+The points $p$, $\sigma_\Gamma(p)$, $q$, $\sigma_\Gamma(q)$ and $c$ need not belong to $A$. A line to which $A$ is adapted contains all but at most four anchors, a circle all but at most three.
+
+An \emph{irreducible curve} in $\C^n$ is an irreducible Zariski closed subset of dimension one. Its geometric genus is the genus of the smooth projective curve with the same function field. We say that a subset $Z\subseteq X_A$ \emph{lies over} $\Gamma$ if $(x,y)\in\Gamma_\C$ for all $r\in Z$ and all $(x,y)\in\C^2$ with $r_i^2=(x-x_i)^2+(y-y_i)^2$ for $1\le i\le n$. If $A$ is not contained in a line, then $(x,y)$ is determined by $r$.
+
+\begin{theorem}\label{thm:main}
+Let $A$ be a set of $n\ge8$ points of the plane.
+\begin{enumerate}
+\item[\textup{(a)}] Suppose that $A$ is not contained in a line. An irreducible curve $Z\subset X_A$ has geometric genus at most one if and only if it lies over some line or circle to which $A$ is adapted.
+\item[\textup{(b)}] Suppose that $A$ is contained in a line, and let $\alpha_1,\dots,\alpha_n$ be the coordinates of the anchors along this line. The irreducible curves of geometric genus at most one on $X_A$ are the $2^n$ lines $\{(\varepsilon_i(t-\alpha_i))_{1\le i\le n}:t\in\C\}$ with $\varepsilon\in\{1,-1\}^n$.
+\item[\textup{(c)}] If no line contains $n-4$ or more anchors and no circle contains $n-3$ or more anchors, then every irreducible curve on $X_A$ has geometric genus at least two.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main} is Theorem~1.2 of the earlier article~\cite{B8}, and part~(b) is due to Vojta~\cite{V} and Pasten~\cite{P12}. What is new is the proof of the harder implication in~(a), and that the whole theorem, in the form stated above, is verified in Lean~4 with Mathlib. We now say what the verification covers, and then what was known.
+
+\subsection{The verified statement}\label{ss:statement}
+In Lean the plane is the field of complex numbers with its usual distance, the anchors are the values of an injective map $P$ on $\{0,\dots,n-1\}$, and an irreducible curve is given by its prime ideal in the polynomial ring $\C[X_1,\dots,X_n]$, with the condition that the quotient has Krull dimension one. The main part of the theorem reads as follows.
+
+\begin{footnotesize}
+\begin{alltt}
+theorem theorem_1a (hn : 8 \(\le\) n) (P : Fin n \(\to\) \(\C\)) (hP : Function.Injective P)
+    (hA : \(\neg\) Collinear \(\R\) (Set.range P)) (Z : AffineCurve n) (hZ : Z.points \(\subseteq\) distanceVariety P) :
+    Z.geometricGenus \(\le\) 1 \(\leftrightarrow\)
+      \(\exists\) \(\Gamma\) : LineOrCircle, \(\Gamma\).Adapted (Set.range P) \(\land\) LiesOver P Z.points \(\Gamma\).complexPoints
+\end{alltt}
+\end{footnotesize}
+The geometric genus is defined without reference to a smooth model. Let $K$ be a field of transcendence degree one over $\C$. A \emph{valuation ring of $K$} is a subring $\cO$ of $K$ such that $f\in\cO$ or $1/f\in\cO$ for every nonzero $f\in K$; the field $K$ itself is one of them. If $\cO$ contains $\C$, call a differential of $K$ over $\C$ \emph{regular} at $\cO$ if it is a sum of terms $f\,dg$ with $f,g\in\cO$. A differential is \emph{of the first kind} if it is regular at all valuation rings of $K$ that contain $\C$. The genus of $K$ is the dimension over $\C$ of the space of differentials of the first kind, and the geometric genus of a curve is the genus of its function field. The collection~\cite{AAC} uses the same definition. The following theorem, which is classical, says that this is the usual notion. It is also part of the verification, and the proof of Theorem~\ref{thm:main} uses its parts (a) and~(b).
+
+\begin{theorem}\label{thm:genus}
+Let $K$ be a field containing $\C$ that is a finite extension of $\C(t)$ for some $t\in K$ transcendental over~$\C$.
+\begin{enumerate}
+\item[\textup{(a)}] There is an integral scheme $C$, smooth of relative dimension one and proper over $\C$, whose function field is isomorphic to $K$ over $\C$.
+\item[\textup{(b)}] For every such $C$ the dimension of the space of global differentials on $C$ is the genus of $K$.
+\item[\textup{(c)}] The genus of $K$ is at most one if and only if there is a $\C$-linear derivation $D\ne0$ of $K$ with $D(\cO)\subseteq\cO$ for every valuation ring $\cO$ of $K$ that contains $\C$.
+\end{enumerate}
+\end{theorem}
+
+Finally, neither side of the equivalence in Theorem~\ref{thm:main}(a) is vacuous.
+
+\begin{theorem}\label{thm:both}
+Suppose that $A$ is not contained in a line.
+\begin{enumerate}
+\item[\textup{(a)}] For every line and every circle $\Gamma$ there is an irreducible curve on $X_A$ that lies over $\Gamma$.
+\item[\textup{(b)}] If $n\ge8$, then $X_A$ contains an irreducible curve of geometric genus at least two.
+\end{enumerate}
+\end{theorem}
+
+\subsection{What was known, and what is new}\label{ss:known}
+\emph{The theorem.} Theorem~\ref{thm:main} was stated and proved in~\cite[Theorem~1.2]{B8}. That article has not been refereed by a human expert, which is one reason for the formal verification. An unreviewed text of Xue~\cite{X} of December~2026 states the same classification for at least seven distinct rational anchors; for at least eight anchors its proof is similar to the one in~\cite{B8}.
+
+\emph{Part \textup{(b)}} is due to Vojta and Pasten. If the coordinates $\alpha_i$ are consecutive integers, then $X_A$ is an affine part of the surface of Büchi's problem. Vojta~\cite{V} determined the curves of genus at most one on this surface for $n\ge8$ with a symmetric differential; we had no access to~\cite{V} and refer to the survey~\cite[Section~9]{PPV}. Pasten~\cite[Theorem~5.9]{P12} treated arbitrary distinct complex numbers $\alpha_i$ and $n\ge8$ in the same way. His Theorem~2.7, on monic quadratic polynomials over function fields of characteristic zero, contains our Proposition~\ref{prop:axis}. In the language of derivations the argument occurs in work of Pheidas and Vidaux, which is described in~\cite[Section~10]{PPV}, and of Shlapentokh and Vidaux~\cite{SV}. Section~\ref{sec:axis} combines these versions; see Remark~\ref{rem:vojta}.
+
+\emph{Part \textup{(a)}.} A special case of a theorem of Pasten~\cite[Theorem~1.7]{P17} says that for $M\ge47$ pairs $(a_j,b_j)$ of complex numbers with distinct $a_j$ and distinct $b_j$ there is a nonzero polynomial $P$ of degree at most $\sqrt{2M}$ such that $P(f,g)=0$ for all meromorphic functions $f,g$ on~$\C$, not both constant, for which all products $(f-a_j)(g-b_j)$ are squares. For the distance variety of at least $47$ anchors that are not on a line it follows that all curves of genus at most one lie over one plane curve, which is not determined~\cite{B8}. Henriksson~\cite[Theorem~5.1]{He1}, in a preprint that its author marks as an AI-generated draft requiring verification, states that for eight pairs $(a_j,b_j)$ outside a proper closed set of configurations the corresponding surface contains no nonconstant entire curve. The classification for every set of at least eight anchors is from~\cite{B8}. The proof there passes to the closure of the image of $Z$ in $\PP^1\times\PP^1$. It uses the group of the covering and the Riemann--Hurwitz formula for the normalization of this curve, and it bounds the number of its singular branches by its arithmetic genus.
+
+\emph{The new proof.} The forward implication in~(a) is proved here in a different way, and not all of its steps are new. The lower bound in Lemma~\ref{lem:shared} for the number of points at which $z$ and $w$ take corresponding marked values is in~\cite[Lemma~3.3]{B8} and in~\cite{He1}; for genus at most one it is a special case of an inequality of Grivaux, Restrepo Velasquez and Rousseau for curves on product-quotient surfaces~\cite[Lemma~4.1]{GRR}. Auxiliary polynomials through the marked pairs are used in~\cite{P17} and~\cite{He1}, and Steinmetz~\cite{St} uses quadratic polynomials and a parametrization of the resulting conic for meromorphic functions that share pairs of values. We did not find the transfer along fibres, the notion of a full mark, and the exclusion of quadratic relations in Section~\ref{sec:bilinear} in the literature on this problem. They replace the estimate of singularities in~\cite{B8} and cover all positions of the anchors. The converse by an explicit vector field in Section~\ref{sec:converse} also differs from~\cite{B8}.
+
+\emph{The formal verification} is the main contribution. Curves of genus at most one on surfaces have been treated in Lean~4 before: they were classified on the Fermat surfaces of degree at least seven in the collection~\cite{AAC} and on the surface of perfect cuboids by Sato~\cite{Sa}, and Lavault~\cite{La} proved that on the surface of $3\times3$ magic squares of squares a curve along which the nine entries are nonzero and pairwise different functions has genus at least two. Smooth proper models of function fields have been formalized before as well, see Section~\ref{ss:sources}. We found no formal proof of Theorem~\ref{thm:main} for arbitrary sets of at least eight anchors, and none of the theorem of Vojta and Pasten. Our search of the literature was limited, and we make no claim of priority.
+
+\subsection{Outline of the proof}\label{ss:outline}
+Let $Z\subset X_A$ be an irreducible curve of geometric genus at most one and $C$ its smooth proper model. In the coordinates $z=x+iy$, $w=x-iy$ the equations of $X_A$ are $r_i^2=(z-a_i)(w-\bar a_i)$ with $a_i=x_i+iy_i$. By Proposition~\ref{prop:field} there is a vector field $D$ on $C$, that is, a nonzero derivation of its function field that preserves all local rings. If $z$ has degree $d$, then the divisor of $Dz$ shows that the total ramification of $z$ is at most $2d$. Eight anchors and the point at infinity give nine fibres of $z$, and nine of $w$. Parity of the orders of $(z-a_i)(w-\bar a_i)$ forces a point of such a fibre to be ramified for $z$ or to lie in the corresponding fibre of $w$. Counting gives at least $5d$ points at which $z$ and $w$ take corresponding marked values (Section~\ref{sec:marks}). Interpolation by a polynomial of degree one in each variable through three of the nine marked pairs, and of degree two in each variable through eight of them, bounds the possible relations between $z$ and $w$. The remaining case of a relation of degree two in each variable is excluded in Section~\ref{sec:bilinear}. So $w=M(z)$ for a Möbius transformation $M$, and the rest is the count of places of odd order from~\cite{B8} (Section~\ref{sec:moebius}). The converse is proved by writing down a vector field (Section~\ref{sec:converse}).
+
+The genus enters this argument only through the vector field. In particular the proof uses neither the Riemann--Hurwitz formula, nor the group of the covering of the plane curve by $Z$, nor the singularities of the plane curve.
+
+\section{Function fields and their models}\label{sec:models}
+
+This section proves parts (a) and (b) of Theorem~\ref{thm:genus}. Both are standard; we describe the argument that was formalized.
+
+\begin{proof}[Proof of Theorem~\ref{thm:genus}\textup{(a)}]
+The element $t$ defines a morphism from $\operatorname{Spec}K$ to the projective line $\PP^1$. Let $C$ be the normalization of $\PP^1$ in $K$. Over the chart $\operatorname{Spec}\C[t]$ it is the spectrum of the integral closure $B$ of $\C[t]$ in $K$, and over the chart $\operatorname{Spec}\C[t^{-1}]$ the same holds with $t^{-1}$. Since $K$ is a finite separable extension of $\C(t)$, the ring $B$ is a Dedekind domain with fraction field $K$, and it is a finite $\C[t]$-module. So $C\to\PP^1$ is finite, $C$ is proper over $\C$, and its function field is $K$.
+
+It remains to see that $B$ is smooth of relative dimension one over $\C$. Let $\mathfrak m$ be a maximal ideal of $B$ and $\pi\in\mathfrak m\setminus\mathfrak m^2$. The homomorphism $\C[X]\to B$ with $X\mapsto\pi$ is injective, so $B$ is flat over $\C[X]$. It is unramified at $\mathfrak m$, because $\pi$ generates the maximal ideal of $B_{\mathfrak m}$ and the residue field of $\mathfrak m$ is $\C$. A flat unramified homomorphism of finite presentation is étale. So $B$ is étale over $\C[X]$ near $\mathfrak m$, and therefore smooth of relative dimension one over $\C$ there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:genus}\textup{(b)}]
+A global differential on $C$ is a compatible family of elements of $\Omega_{\cO(U)/\C}$ for the affine open sets $U$. As $C$ is smooth, these modules are projective, so the family is determined by its value $\omega\in\Omega_{K/\C}$ at the generic point. Conversely, $\omega\in\Omega_{K/\C}$ comes from a global differential if and only if, for every closed point $p$, it is of the form $f\,dg$ with $f,g$ in the local ring $\cO_p$: for an affine open set $U$ the elements $h\in\cO(U)$ with $h\omega$ in the image of $\Omega_{\cO(U)/\C}$ form an ideal, which by this condition is contained in no maximal ideal.
+
+The ring $\cO_p$ is a discrete valuation ring with fraction field $K$, and it contains $\C$. A sum of terms $f\,dg$ with $f,g\in\cO_p$ equals $h\,ds$ for a local parameter $s$ and some $h\in\cO_p$. So a differential of the first kind comes from a global differential. In the other direction let $\cO$ be any valuation ring of $K$ that contains $\C$. By the valuative criterion of properness, $\operatorname{Spec}K\to C$ extends to $\operatorname{Spec}\cO\to C$. Hence $\cO$ contains the local ring of some point of $C$, and so the local ring $\cO_p$ of some closed point~$p$. A differential $f\,dg$ with $f,g\in\cO_p$ is regular at $\cO$.
+\end{proof}
+
+\section{Orders and vector fields}\label{sec:fields}
+
+In Sections~\ref{sec:fields} to~\ref{sec:converse}, $C$ is a smooth proper integral curve over $\C$ and $K$ is its function field. \emph{Points} are closed points of $C$. For a point $p$ let $\cO_p$ be its local ring and $\ord_p$ the normalized valuation of $K$. We use that a function without poles is constant and that
+\begin{equation}\label{eq:degree}
+ \sum_p\ord_p(f)=0\qquad(f\in K,\ f\ne0).
+\end{equation}
+
+For $f\in K$, $f\ne0$, and a point $p$ put $\delta_p(f)=\max(0,-\ord_p(f))$. Let $x\in K$ be nonconstant, and put $d(x)=\sum_p\delta_p(x)$. This is the degree of $x$, and $d(x)\ge1$. For $c\in\C$ and a point $p$ with $x(p)=c$ we call $\ord_p(x-c)$ the \emph{multiplicity} of $x$ at $p$; at a pole the multiplicity is $\delta_p(x)$. By~\eqref{eq:degree}, applied to $x-c$, the multiplicities of $x$ at the points of the fibre over any $c\in\C\cup\{\infty\}$ add up to $d(x)$.
+
+A \emph{vector field} on $C$ is a $\C$-linear derivation $D\ne0$ of $K$ with $D(\cO_p)\subseteq\cO_p$ for all points $p$. If $x$ is nonconstant, then $Dx\ne0$, because $K$ is algebraic over $\C(x)$. For a vector field $D$ and nonconstant $x\in K$ let
+\[
+ B_p(x)=\ord_p(Dx)+2\delta_p(x).
+\]
+
+\begin{lemma}\label{lem:branch}
+Let $D$ be a vector field and $x\in K$ nonconstant. Then $B_p(x)\ge0$ for all points $p$, and $\sum_pB_p(x)=2d(x)$. If $e$ is the multiplicity of $x$ at $p$, then $e\le B_p(x)+1$. In particular $e\le 2B_p(x)$ if $e\ge2$.
+\end{lemma}
+
+\begin{proof}
+Let $f\in\cO_p$ have order $m\ge1$. Writing $f=s^mu$ with a local parameter $s$ and a unit $u$ we get $\ord_p(Df)\ge m-1$. If $x(p)=c\in\C$, apply this to $f=x-c$, with $Df=Dx$ and $\delta_p(x)=0$. If $p$ is a pole of $x$, apply it to $f=1/x$; then $Df=-Dx/x^2$ has order $B_p(x)$. This gives the first and the third assertion, and the second is~\eqref{eq:degree} for $f=Dx$. If $e\ge2$, then $B_p(x)\ge e-1\ge1$ and $e\le B_p(x)+1\le2B_p(x)$.
+\end{proof}
+
+\begin{proposition}\label{prop:field}
+The space of global differentials on $C$ has dimension at most one if and only if there is a vector field on $C$.
+\end{proposition}
+
+\begin{proof}
+Let $D$ be a vector field. The $K$-linear map $\Omega_{K/\C}\to K$ with $df\mapsto Df$ is injective, because $\Omega_{K/\C}$ has dimension one over $K$. It maps a global differential to a function without poles, that is, to a constant. So the space of global differentials has dimension at most one.
+
+Conversely, suppose that this dimension $g$ is at most one. If $g=0$, then $K=\C(s)$ for some $s$, and the derivation with $Ds=1$ is a vector field, since $D(1/s)=-1/s^2$. If $g=1$, then by the Riemann--Roch theorem a nonzero global differential $\omega$ generates $\Omega_{\cO_p/\C}$ at every point~$p$, and the derivation $D$ with $df=(Df)\,\omega$ is a vector field. The verified proof does not use the Riemann--Roch theorem. It is described in Section~\ref{ss:field}.
+\end{proof}
+
+Theorem~\ref{thm:genus}(c) follows. If $D$ is a vector field on the model $C$ of $K$, and $\cO$ is a valuation ring of $K$ that contains $\C$, then $\cO$ contains some $\cO_p$ by the proof of part~(b). There is no ring strictly between the discrete valuation ring $\cO_p$ and $K$. So $\cO=\cO_p$ or $\cO=K$, and $D(\cO)\subseteq\cO$.
+
+\section{Anchors on a line}\label{sec:axis}
+
+\begin{proposition}\label{prop:axis}
+Suppose that there is a vector field on $C$. Let $n\ge8$, let $\alpha_1,\dots,\alpha_n\in\C$ be distinct, and let $x,q,r_1,\dots,r_n\in K$ satisfy $r_i^2=(x-\alpha_i)^2+q$ for all $i$. If $K=\C(r_1,\dots,r_n)$, then $q=0$.
+\end{proposition}
+
+\begin{lemma}\label{lem:three}
+Suppose that there is a vector field on $C$. Let $y\in K$ be nonconstant and $S\subset\C$ a finite set such that $y-b$ is a square in $K$ for every $b\in S$. Then $|S|\le3$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $S$ is not empty. All orders of the functions $y-b$, $b\in S$, are even. So the multiplicity $e$ of $y$ is even, hence $e\le2B_p(y)$ by Lemma~\ref{lem:branch}, at every point $p$ of the $|S|+1$ fibres of $y$ over the points of $S\cup\{\infty\}$. Summing over these fibres we get $(|S|+1)\,d(y)\le2\sum_pB_p(y)=4d(y)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:axis}]
+Let $D$ be a vector field and suppose that $q\ne0$. We use only the first eight anchors, and that not all $r_i$ are constant. Put $A_i=r_i^2=(x-\alpha_i)^2+q$.
+
+\emph{Step 1: $x$ is not constant.} If $x$ were constant, then $q$ would not be constant, and $q-b$ would be a square for each of the numbers $b=-(x-\alpha_i)^2$, $1\le i\le8$. Each value $b$ occurs for at most two indices $i$, so there are at least four of them, contrary to Lemma~\ref{lem:three}.
+
+\emph{Step 2: there is a constant $c$ with $(x-c)^2+q=0$.} This is clear if $A_i=0$ for some $i\le 8$. Suppose that $A_i\ne0$ for all $i\le8$. Write $[f,g]=(Df)g-f(Dg)$ and $\Delta=(Dq)^2+4q(Dx)^2$. From $DA_i=2(x-\alpha_i)Dx+Dq$ one computes, for $i\ne j$,
+\begin{align}
+ \Delta&=DA_i\,DA_j-\tfrac{2}{\alpha_i-\alpha_j}\,[A_i,A_j]\,Dx,\label{eq:pair}\\
+ \Delta&=(DA_i)^2-4\,[A_i,x-\alpha_i]\,Dx.\label{eq:infinity}
+\end{align}
+We claim that $\Delta=0$. Fix a point $p$, and let $s$ be the inverse of an element of smallest order at $p$ among $1,A_1,\dots,A_8$. Put $2m_p=\ord_p(s)\ge0$, $2m_p(i)=\ord_p(sA_i)\ge0$ for $i\le8$, and $m_p(\infty)=m_p$. These are integers, since the $A_i$ are squares. By~\eqref{eq:degree} the sum $\sum_pm_p(i)$ has the same value $m=\sum_pm_p$ for all $i\in I=\{1,\dots,8,\infty\}$. At least one $A_i$ is not constant, because $A_1-A_2$ is not, and so $m>0$.
+
+At most two of the nine numbers $m_p(i)$, $i\in I$, are positive. Indeed, $s$ and the $sA_i$ are the values of nine linear forms, any three of which are linearly independent, at the vector $(s,sx,s(x^2+q))\in\cO_p^3$. If three of them vanish at $p$, then all nine do, but one of them is $1$.
+
+If $F,G\in\cO_p$ have orders at least $2k$ and $2l$ with integers $k,l\ge0$, then $[F,G]$ has order at least $k+l$, since $\ord_p(DF)\ge k$ and $\ord_p(DG)\ge l$. We apply this to $s^2[f,g]=[sf,sg]$. Note that $sx\in\cO_p$, because $x$ is a linear combination of $1$, $A_1$ and $A_2$. So $s^2DA_i=[sA_i,s]$ has order at least $m_p(i)+m_p$, $s^2Dx=[sx,s]$ has order at least $m_p$, $s^2[A_i,A_j]$ has order at least $m_p(i)+m_p(j)$, and $s^2[A_i,x-\alpha_i]$ has order at least $m_p(i)$. By~\eqref{eq:pair} and~\eqref{eq:infinity}, $s^4\Delta$ has order at least $m_p(i)+m_p(j)$ for any two different $i,j\in I$. If $\Delta\ne0$, it follows that
+\[
+ \ord_p(\Delta)+8m_p\ \ge\ \sum_{i\in I}m_p(i).
+\]
+Summing over $p$ and using~\eqref{eq:degree} we get $8m\ge9m$, a contradiction. So $\Delta=0$.
+
+Now $y=-Dq/(2Dx)$ satisfies $y^2=-q$. Differentiation gives $2y\,Dy=-Dq=2y\,Dx$, and $y\ne0$, so $D(x-y)=0$. Hence $c=x-y$ is constant and $(x-c)^2+q=y^2+q=0$.
+
+\emph{Step 3.} We have $A_i=(x-\alpha_i)^2-(x-c)^2=(c-\alpha_i)\bigl(2x-(\alpha_i+c)\bigr)$. For the at least seven indices $i\le8$ with $\alpha_i\ne c$ the function $2x-(\alpha_i+c)$ is a square in $K$. This contradicts Lemma~\ref{lem:three} for $y=2x$.
+\end{proof}
+
+\begin{remark}\label{rem:vojta}
+This is the argument of Vojta and Pasten. In the notation of~\cite[Section~5]{P12}, with $x_i^2=(f+\delta_i)^2-g$ and $\delta_1=0$, the symmetric differential used there is
+\[
+ \omega=x_1x_2\,dx_1^2+(\delta_2^2-x_1^2-x_2^2)\,dx_1\,dx_2+x_1x_2\,dx_2^2,\qquad 4x_1x_2\,\omega=\delta_2^2\,(dg^2-4g\,df^2).
+\]
+So up to a factor our $\Delta$, with $x=f$ and $q=-g$, is the value of $\omega$ on the vector field $D$, and $\Delta=0$ means that the curve is an integral curve of $\omega$. The inequality $8m\ge9m$ corresponds to the fact that on the surface for $n$ anchors $\omega/(x_3\cdots x_n)$ is a section of a sheaf that is twisted by $7-n$~\cite[Lemma~5.7]{P12}; here $n=8$. Only Step~3 is different: in~\cite{P12} the genus of the curves with $(x-c)^2+q=0$ is computed, here squares are counted. The expression $\Delta$ also occurs in the work of Shlapentokh and Vidaux on Büchi's problem for function fields~\cite{SV}.
+\end{remark}
+
+\section{Nine marked fibres}\label{sec:marks}
+
+In this and the next section we fix a vector field $D$ on $C$ and the following data: distinct numbers $a_1,\dots,a_8\in\C$, distinct numbers $b_1,\dots,b_8\in\C$, nonconstant functions $x,y\in K$ and functions $r_1,\dots,r_8\in K$ with
+\begin{equation}\label{eq:product}
+ r_i^2=(x-a_i)(y-b_i)\qquad(1\le i\le8).
+\end{equation}
+Put $a_\infty=b_\infty=\infty$ and $I=\{1,\dots,8,\infty\}$. The elements of $I$ are called \emph{marks}. For $i\in I$ and a point $p$ let $e_p(i)$ be the multiplicity of $x$ at $p$ if $x(p)=a_i$, and $e_p(i)=0$ otherwise. Let $e'_p(i)$ be the same for $y$ and $b_i$. We say that $x$ and $y$ \emph{share} the mark $i$ at $p$ if $e_p(i)>0$ and $e'_p(i)>0$, and we denote by $h(i)$ the number of points at which they share the mark $i$.
+
+\begin{lemma}\label{lem:parity}
+For all points $p$ and all $i\in I$ the number $e_p(i)+e'_p(i)$ is even.
+\end{lemma}
+
+\begin{proof}
+For $j\le8$ we have $\ord_p(x-a_j)=e_p(j)-\delta_p(x)$ and the analogous formula for $y$. So by~\eqref{eq:product} the number $e_p(j)+e'_p(j)-\delta_p(x)-\delta_p(y)$ is even. At most one $e_p(j)$ and at most one $e'_p(j)$ is different from $0$. Hence there is $j\le8$ with $e_p(j)=e'_p(j)=0$, and $\delta_p(x)+\delta_p(y)$ is even. This is the assertion for $i=\infty$, and the other cases follow.
+\end{proof}
+
+\begin{lemma}\label{lem:shared}
+We have $\sum_{i\in I}h(i)\ge5\max(d(x),d(y))$, and $h(i)\le\min(d(x),d(y))$ for all $i\in I$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ be a point and $i\in I$ with $e=e_p(i)>0$. If $e\ge2$, then $e\le2B_p(x)$ by Lemma~\ref{lem:branch}. If $e=1$, then $e'_p(i)$ is odd by Lemma~\ref{lem:parity}, so $x$ and $y$ share the mark $i$ at $p$. Summing over all points of the nine fibres of $x$ we get $9d(x)\le2\sum_pB_p(x)+\sum_ih(i)=4d(x)+\sum_ih(i)$. The same holds for $y$. The second assertion is clear, since the fibre of $x$ over $a_i$ has at most $d(x)$ points.
+\end{proof}
+
+Let $F\in\C[X,Y]$ have degree at most $k$ in $X$ and degree at most $k$ in $Y$; we say that $F$ has \emph{bidegree at most $(k,k)$}. We say that $F$ \emph{vanishes at the mark} $i\le8$ if $F(a_i,b_i)=0$, and that it vanishes at the mark $\infty$ if the coefficient of $X^kY^k$ in $F$ is zero. If $F(x,y)\ne0$, put
+\[
+ \omega_p(F)=\ord_p\bigl(F(x,y)\bigr)+k\,\delta_p(x)+k\,\delta_p(y).
+\]
+
+\begin{lemma}\label{lem:interpolation}
+Let $F$ have bidegree at most $(k,k)$, and suppose that $F(x,y)\ne0$. Then $\omega_p(F)\ge0$ for all $p$ and $\sum_p\omega_p(F)=k\,(d(x)+d(y))$. If $F$ vanishes at the mark $i$, and $x$ and $y$ share this mark at $p$, then $\omega_p(F)\ge1$. Consequently, if $F$ vanishes at all marks of a set $S\subseteq I$, then $\sum_{i\in S}h(i)\le k\,(d(x)+d(y))$.
+\end{lemma}
+
+\begin{proof}
+Every monomial $x^my^l$ with $m,l\le k$ has order at least $-k\delta_p(x)-k\delta_p(y)$ at $p$. The sum formula is~\eqref{eq:degree}. If $i\le8$ and $x(p)=a_i$, $y(p)=b_i$, then $F(x,y)$ has the value $F(a_i,b_i)=0$ at $p$. If $p$ is a pole of both $x$ and $y$ and the coefficient of $X^kY^k$ is zero, all monomials that occur have order at least $1-k\delta_p(x)-k\delta_p(y)$. At a given point at most one mark is shared, which gives the last assertion.
+\end{proof}
+
+A \emph{bilinear relation} between $x$ and $y$ is a nonzero polynomial $F$ of bidegree at most $(1,1)$ with $F(x,y)=0$.
+
+\begin{proposition}\label{prop:control}
+There is a nonzero polynomial $F$ of bidegree at most $(2,2)$ with $F(x,y)=0$. If there is no bilinear relation between $x$ and $y$, then $2\max(d(x),d(y))\le3\min(d(x),d(y))$.
+\end{proposition}
+
+\begin{proof}
+Let $d=\max(d(x),d(y))$. Leave out a mark $i$ for which $h(i)$ is smallest. For the other eight marks the sum of the $h(i)$ is at least $\frac89\cdot5d>4d$. Polynomials of bidegree at most $(2,2)$ have nine coefficients, so there is such a polynomial $F\ne0$ that vanishes at these eight marks. If $F(x,y)\ne0$, then Lemma~\ref{lem:interpolation} with $k=2$ would give $4d<2(d(x)+d(y))\le4d$.
+
+Now take three marks for which $h(i)$ is largest. Their sum is at least $\frac53d$. There is a polynomial $F\ne0$ of bidegree at most $(1,1)$ that vanishes at these three marks. If $F(x,y)\ne0$, then Lemma~\ref{lem:interpolation} with $k=1$ gives $\frac53d\le d(x)+d(y)=d+\min(d(x),d(y))$, that is $2d\le3\min(d(x),d(y))$.
+\end{proof}
+
+We call a mark $i$ \emph{full} if, with $k=1$, every polynomial $F$ of bidegree at most $(1,1)$ that vanishes at $i$ and satisfies $F(x,y)\ne0$ has $\omega_p(F)\ge e_p(i)$ at all points $p$ with $x(p)=a_i$.
+
+\begin{lemma}\label{lem:full}
+If at least three marks are full, then there is a bilinear relation between $x$ and $y$.
+\end{lemma}
+
+\begin{proof}
+A polynomial of bidegree at most $(1,1)$ has four coefficients, so there is such a polynomial $F\ne0$ that vanishes at three full marks. If $F(x,y)\ne0$, then $3d(x)\le\sum_p\omega_p(F)=d(x)+d(y)$, so $d(y)\ge2d(x)$. This is impossible if there is no bilinear relation, by Proposition~\ref{prop:control}.
+\end{proof}
+
+We often use the following remark. Let $t\in K$ be nonconstant and let $f\ne0$ be an element of $\C(t)$. Let $p$ be a point of a fibre of $t$, and let $e$ be the multiplicity of $t$ at $p$. Then $\ord_p(f)=ke$, where the integer $k$, the order of the rational function $f$ at the point $t(p)$ of $\PP^1$, is the same for all points of the fibre. Hence $\max(0,\ord_p(f))=\max(0,k)\,e$ and $\delta_p(f)=\max(0,-k)\,e$ are products of $e$ with integers that are the same for all points of the fibre as well. If $x,y\in\C(t)$, this applies to $e_p(i)$, which is $\max(0,\ord_p(x-a_i))$ for $i\le8$ and $\delta_p(x)$ for $i=\infty$, and to $\omega_p(F)$ if $F(x,y)\ne0$.
+
+\begin{proposition}\label{prop:rational}
+If $y\in\C(x)$, then there is a bilinear relation between $x$ and $y$.
+\end{proposition}
+
+\begin{proof}
+Let $i$ be a mark that is shared at some point $q$, and let $F$ vanish at $i$, with bidegree at most $(1,1)$ and $F(x,y)\ne0$. By the remark for $t=x$ there is an integer $k$ with $\omega_p(F)=k\,e_p(i)$ for all points $p$ with $x(p)=a_i$. It is positive, because $\omega_q(F)\ge1$. So $i$ is full. By Lemma~\ref{lem:shared} at least five marks are shared at some point, and Lemma~\ref{lem:full} applies.
+\end{proof}
+
+\section{The bilinear relation}\label{sec:bilinear}
+
+\begin{proposition}\label{prop:bilinear}
+In the situation of Section~\ref{sec:marks} there is a bilinear relation between $x$ and $y$.
+\end{proposition}
+
+The proof occupies this section. We treat two special cases first.
+
+\begin{lemma}\label{lem:square}
+If $(Dx)^2\in\C(x)$, then there is a bilinear relation between $x$ and $y$.
+\end{lemma}
+
+\begin{proof}
+Let $i\in I$. By the remark before Proposition~\ref{prop:rational} there is an integer $k$ with $2B_p(x)=2\ord_p(Dx)+4\delta_p(x)=k\,e_p(i)$ for all $p$ with $x(p)=a_i$, and $k\ge0$ by Lemma~\ref{lem:branch}. If $k\ge1$, then the sum of $2B_p(x)$ over the points of this fibre is at least $d(x)$. Since $\sum_p2B_p(x)=4d(x)$, this happens for at most four marks $i$. For the other marks, at least five, we have $B_p(x)=0$ and hence $e_p(i)=1$ at all points $p$ with $x(p)=a_i$. By Lemma~\ref{lem:parity}, $x$ and $y$ share the mark $i$ at all these points, and by Lemma~\ref{lem:interpolation} the mark $i$ is full. Now use Lemma~\ref{lem:full}.
+\end{proof}
+
+\begin{lemma}\label{lem:parameter}
+If there is $v\in K$ with $x,y\in\C(v)$ and $d(x)\le2d(v)$, then there is a bilinear relation between $x$ and $y$.
+\end{lemma}
+
+\begin{proof}
+Let $i$ be a mark that is not full. Then there are a polynomial $F$ of bidegree at most $(1,1)$ that vanishes at $i$, with $F(x,y)\ne0$, and a point $q$ with $x(q)=a_i$ and $\omega_q(F)<e_q(i)$. Consider the points $p$ of the fibre of $v$ through $q$. By the remark for $t=v$, each of the numbers $\omega_p(F)$ and $e_p(i)$ is the product of the multiplicity $\nu_p$ of $v$ at $p$ with an integer that does not depend on $p$. So $e_p(i)>0$ and $\omega_p(F)<e_p(i)$ for all these~$p$. If $e_p(i)$ were $1$, then $x$ and $y$ would share the mark $i$ at $p$ by Lemma~\ref{lem:parity}, and $\omega_p(F)\ge1$ by Lemma~\ref{lem:interpolation}, a contradiction. So $e_p(i)\ge2$ and $B_p(x)\ge1$. Together with $\nu_p\le B_p(v)+1$ this gives $\nu_p\le B_p(x)+B_p(v)$. Summing over the fibre we see that the sum of $B_p(x)+B_p(v)$ over its points is at least $d(v)$.
+
+For different marks $i$ that are not full these fibres of $v$ are disjoint, since $x(p)=a_i$ at all their points. So if $N$ marks are not full, then $N\,d(v)\le\sum_p(B_p(x)+B_p(v))=2d(x)+2d(v)\le6d(v)$, and $N\le6$. Hence at least three marks are full, and Lemma~\ref{lem:full} applies.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bilinear}]
+Suppose that there is no bilinear relation between $x$ and $y$. By Proposition~\ref{prop:rational}, $y\notin\C(x)$. By Proposition~\ref{prop:control} there are polynomials $a,b,c\in\C[T]$ of degree at most two, not all zero, with $a(x)y^2+b(x)y+c(x)=0$. Here $a\ne0$: if $a=0$, then $b\ne0$, because $x$ is transcendental over $\C$, and $y\in\C(x)$. Put $u=2a(x)y+b(x)$. Then $u\notin\C(x)$ and
+\[
+ u^2=\Delta(x),\qquad \Delta=b^2-4ac ,
+\]
+where $\Delta\ne0$ is a polynomial of degree at most four.
+
+\emph{Step 1: $\Delta$ has a multiple root, where $\infty$ counts as a root of multiplicity $4-\deg\Delta$.} By Lemma~\ref{lem:square}, $(Dx)^2\notin\C(x)$. So the square of $f=Dx/u$ is not in $\C(x)$, and $f$ is not constant. Hence $f$ has a pole $p$, and $\ord_p(Dx)<\ord_p(u)$. Let $e$ be the multiplicity of $x$ at $p$. If $x(p)=\gamma\in\C$, then $\ord_p(Dx)\ge e-1$, so $\ord_p(u)\ge e$ and $\ord_p(\Delta(x))\ge2e$. So $\gamma$ is a multiple root of $\Delta$. If $p$ is a pole of $x$, put $s=1/x$. Then $(u/x^2)^2=s^4\Delta(1/s)$ is a polynomial in $s$ of degree at most four, and $\ord_p(u/x^2)>\ord_p(Dx/x^2)=\ord_p(Ds)\ge e-1$. So this polynomial has a multiple root at $s=0$, which means that $\deg\Delta\le2$.
+
+In the first case let $s=x-\gamma$ and $u_1=u$, in the second case let $s=1/x$ and $u_1=u/x^2$. In both cases there are $\kappa,\lambda,\mu\in\C$ with
+\[
+ (u_1/s)^2=\kappa^2+\lambda s+\mu s^2 .
+\]
+
+\emph{Step 2: parametrization.} Put $v=(u_1/s-\kappa)/s$, so that $u_1/s=\kappa+vs$. Inserting this and dividing by $s$ we get
+\[
+ s\,(v^2-\mu)=\lambda-2\kappa v .
+\]
+If $v$ were constant, then $u_1=s(\kappa+vs)$ and hence $u$ would belong to $\C(x)$. So $v$ is not constant, $s=(\lambda-2\kappa v)/(v^2-\mu)$, and $x$, $u$ and $y$ belong to $\C(v)$. At a pole of $s$ that is not a pole of $v$ the order of $s$ is at least $-\ord_p(v^2-\mu)$, and at a pole of $v$ the function $s$ has no pole. So $d(s)\le d(v^2-\mu)=2d(v)$. Finally $d(x)=d(s)$, because $x=s+\gamma$ or $x=1/s$. By Lemma~\ref{lem:parameter} there is a bilinear relation between $x$ and $y$, a contradiction.
+\end{proof}
+
+The number of marks is used in full here: of the nine marks at most six are not full, and three full marks are needed. For seven anchors there are only eight marks, and the argument breaks down. In fact Theorem~\ref{thm:main}(a) is false for some sets of seven anchors~\cite{B8}.
+
+\section{The Möbius transformation}\label{sec:moebius}
+
+We identify the plane with $\C$ by $(x,y)\mapsto x+iy$. For a line or circle $\Gamma$ let $M_\Gamma$ be the Möbius transformation with $M_\Gamma(\zeta)=\bar\zeta$ for all $\zeta\in\Gamma$. If $\Gamma$ is the circle $|\zeta-c|=R$, then $M_\Gamma(z)=\bc+R^2/(z-c)$. If $\Gamma$ is the line through $\zeta_0$ with direction $v$, then $M_\Gamma(z)=\bar\zeta_0+(\bar v/v)(z-\zeta_0)$. In both cases $\overline{M_\Gamma(\zeta)}=\sigma_\Gamma(\zeta)$, where we put $\sigma_\Gamma(c)=\infty$ and $\sigma_\Gamma(\infty)=c$ for a circle with centre $c$, and $\sigma_\Gamma(\infty)=\infty$ for a line. In the coordinates $z=x+iy$, $w=x-iy$ of $\C^2$ the set $\Gamma_\C$ has the equation $w=M_\Gamma(z)$.
+
+\begin{proposition}[{\cite{B8}}]\label{prop:count}
+Let $a_1,\dots,a_n\in\C$ be distinct, $n\ge7$, and let $M$ be a Möbius transformation. Let $\Sigma\subset\PP^1(\C)$ be the set of all points at which at least one of the rational functions $f_i(T)=(T-a_i)(M(T)-\bar a_i)$ has odd order. If $|\Sigma|\le4$, then $M=M_\Gamma$ for some line or circle $\Gamma$ to which the set $\{a_1,\dots,a_n\}$ is adapted.
+\end{proposition}
+
+\begin{proof}
+Put $\eta=M^{-1}(\infty)$ and $b_i=M^{-1}(\bar a_i)$. The divisor of $f_i$ is $[a_i]+[b_i]-[\infty]-[\eta]$. First let $\eta=\infty$. Then $a_i\in\Sigma$ for all $i$ with $a_i\ne b_i$, so $a_i=b_i$ for at least $n-4\ge3$ indices. Now let $\eta\ne\infty$. For at most one index $a_i=\eta$, and for at most one index $b_i=\infty$. For any other index both $\infty$ and $\eta$ have odd order, so $\infty,\eta\in\Sigma$. If $a_i\ne\eta$ and $a_i\ne b_i$, then $a_i$ is one of the at most two elements of $\Sigma\setminus\{\infty,\eta\}$. So $a_i=b_i$ for at least $n-3\ge4$ indices.
+
+In both cases $M(a_i)=\bar a_i$ for three different indices. Let $\Gamma$ be the line or circle through these three points. The Möbius transformations $M$ and $M_\Gamma$ agree at three points, so they are equal. It follows that $b_i=\sigma_\Gamma(a_i)$ for all $i$ and $\eta=\sigma_\Gamma(\infty)$. If $\Gamma$ is a line, then $\Sigma$ consists of the points $a_i$ and $\sigma_\Gamma(a_i)$ with $a_i\notin\Gamma$. If $\Gamma$ is a circle with centre $c$, then $\Sigma$ consists of $\infty$, $c$ and the points $a_i$ and $\sigma_\Gamma(a_i)$ with $a_i\notin\Gamma\cup\{c\}$. Since $|\Sigma|\le4$, the points $a_i\notin\Gamma$, respectively $a_i\notin\Gamma\cup\{c\}$, belong to at most two pairs $\{\zeta,\sigma_\Gamma(\zeta)\}$, respectively to at most one.
+\end{proof}
+
+\begin{proposition}\label{prop:forward}
+Suppose that there is a vector field on $C$. Let $n\ge8$, let $a_1,\dots,a_n\in\C$ be distinct, and let $z,w,r_1,\dots,r_n\in K$ satisfy $r_i^2=(z-a_i)(w-\bar a_i)$ for all $i$. If $K=\C(r_1,\dots,r_n)$, then there is a line or circle $\Gamma$ to which $\{a_1,\dots,a_n\}$ is adapted such that $w=M_\Gamma(z)$.
+\end{proposition}
+
+\begin{proof}
+Neither $z$ nor $w$ is constant. Indeed, suppose that $z$ is constant. Then $w$ is not, because otherwise all $r_i$ would be constant. For the at least seven indices $i\le8$ with $a_i\ne z$ the function $w-\bar a_i$ is a square in $K$. This contradicts Lemma~\ref{lem:three}. For constant $w$ the argument is the same.
+
+So Proposition~\ref{prop:bilinear} applies to $z$, $w$ and the first eight anchors. It gives a polynomial relation $w(\gamma z+\delta)=\alpha z+\beta$ with $\alpha,\beta,\gamma,\delta\in\C$, not all zero. Since $z$ and $w$ are not constant, $\alpha\delta-\beta\gamma\ne0$. So $w=M(z)$ for a Möbius transformation $M$.
+
+Let $\Sigma$ be as in Proposition~\ref{prop:count} and $\zeta\in\Sigma$. Let $p$ be a point with $z(p)=\zeta$ and $e$ the multiplicity of $z$ at $p$. If $f_i$ has odd order $k$ at $\zeta$, then $ke=\ord_p(f_i(z))=2\ord_p(r_i)$. So $e$ is even, and $e\le2B_p(z)$ by Lemma~\ref{lem:branch}. Summing over the points of the fibres over a finite subset $\Sigma'\subseteq\Sigma$ we get $|\Sigma'|\,d(z)\le2\sum_pB_p(z)=4d(z)$. Hence $|\Sigma|\le4$, and Proposition~\ref{prop:count} gives the assertion.
+\end{proof}
+
+\section{The converse}\label{sec:converse}
+
+\begin{lemma}\label{lem:roots}
+Let $K=\C(z,u,v)$, where $z$ is not constant, $u,v\ne0$ and $u^2,v^2\in\C(z)$. Suppose that $\delta_p(u)\le\delta_p(z)$ and $\delta_p(v)\le\delta_p(z)$ for all points $p$. Then the derivation $D$ of $K$ with $Dz=uv$ is a vector field on $C$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ be a point, let $\tau=z-z(p)$ or $\tau=1/z$ if $p$ is a pole of $z$, and let $e=\ord_p(\tau)$. Let $s$ be a local parameter at $p$. Since $\tau=s^e\cdot(\text{unit})$, the derivative of $\tau$ with respect to $s$ has order $e-1$. So $D(\cO_p)\subseteq\cO_p$ if and only if $\ord_p(D\tau)\ge e-1$.
+
+The completion of $K$ at $p$ is obtained from $\C((\tau))$ by adjoining $u$ and $v$, the square roots of two elements of $\C((\tau))$. Every element of $\C((\tau))$ is a square or $\tau$ times a square. So the completion has degree at most two over $\C((\tau))$, and $e\le2$. If $\ord_p(u)$ is even and $e=2$, then $u^2$ has even order with respect to $\tau$, and $u\in\C((\tau))$; the same holds for $v$. Hence $\ord_p(u)$ or $\ord_p(v)$ is odd if $e=2$.
+
+If $p$ is not a pole of $z$, then $D\tau=uv$ has order at least $0$, and if $e=2$, order at least $1$. If $p$ is a pole of $z$, then $D\tau=-uv/z^2$ has order $\ord_p(u)+\ord_p(v)+2e\ge0$. If $e=2$, then one of $\ord_p(u)$, $\ord_p(v)$ is odd and at least $-2$, hence at least $-1$, and the order of $D\tau$ is at least $1$.
+\end{proof}
+
+\begin{proposition}\label{prop:converse}
+Let $n\ge8$, let $a_1,\dots,a_n\in\C$ be distinct, and let $\Gamma$ be a line or circle to which $\{a_1,\dots,a_n\}$ is adapted. Let $z,w,r_1,\dots,r_n\in K$ satisfy $r_i^2=(z-a_i)(w-\bar a_i)$ for all $i$, and suppose that $(z,w)$ satisfies the equation of $\Gamma_\C$. If $K=\C(r_1,\dots,r_n)$, then there is a vector field on $C$.
+\end{proposition}
+
+\begin{proof}
+Write $\sigma=\sigma_\Gamma$.
+
+\emph{Lines.} Here $w=M_\Gamma(z)$, and $M_\Gamma(z)-\bar a=\kappa\,(z-\sigma(a))$ with a constant $\kappa\ne0$, for every $a\in\C$. So $z$ is not constant, since otherwise all $r_i$ would be constant. If $a_i\in\Gamma$, then $r_i$ is a constant multiple of $z-a_i$. All other $a_i$ belong to one of two pairs $\{p,\sigma(p)\}$ and $\{q,\sigma(q)\}$, and then $r_i$ is a constant multiple of a square root $u$ of $(z-p)(z-\sigma(p))$ or $v$ of $(z-q)(z-\sigma(q))$. If no $a_i$ outside $\Gamma$ belongs to one of the two pairs, we replace the corresponding square root by $1$. Then $K=\C(z,u,v)$. Since $u^2$ and $v^2$ are polynomials in $z$ of degree at most two, the poles of $u$ and $v$ satisfy the condition of Lemma~\ref{lem:roots}, and the lemma applies.
+
+\emph{Circles.} Let $\Gamma$ have centre $c$ and radius $R$, and put $t=z-c$. Then $t\,(w-\bc)=R^2$, so $t\ne0$. With $\rho_i=a_i-c$ we have
+\[
+ t\,r_i^2=(t-\rho_i)(R^2-\bar\rho_i\,t).
+\]
+So $t$ is not constant. If $a_i\in\Gamma$, the right side is $-\bar\rho_i(t-\rho_i)^2$. As $n\ge8$, there is an anchor on $\Gamma$, and so $t=u^2$ for some $u\in K$. It follows that $r_i$ is a constant multiple of $(t-\rho_i)/u$ if $a_i\in\Gamma$. If $a_i=c$, then $r_i$ is constant. The remaining $a_i$ belong to one pair $\{p,\sigma(p)\}$, and $ur_i$ is a constant multiple of a square root $v$ of $(t-p+c)(t-\sigma(p)+c)$. If there are no remaining $a_i$, put $v=1$. Then $K=\C(t,u,v)$, where $u^2=t$ and $v^2$ are polynomials in $t$ of degree at most two, and Lemma~\ref{lem:roots} applies with $t$ in place of~$z$.
+\end{proof}
+
+\section{Proof of Theorems \ref{thm:main} and \ref{thm:both}}\label{sec:proofs}
+
+Let $Z\subset\C^n$ be an irreducible curve, $\mathfrak p\subset\C[X_1,\dots,X_n]$ its ideal, $K$ its function field and $r_1,\dots,r_n\in K$ the coordinate functions. They generate $K$, and not all of them are constant. By Hilbert's Nullstellensatz, for $G\in\C[X_1,\dots,X_n]$ we have
+\begin{equation}\label{eq:null}
+ G(r_1,\dots,r_n)=0\text{ in }K\iff G\text{ vanishes at all points of }Z .
+\end{equation}
+Let $C$ be a smooth proper curve with function field $K$ (Theorem~\ref{thm:genus}(a)). The geometric genus of $Z$ is at most one if and only if there is a vector field on $C$ (Theorem~\ref{thm:genus}(b) and Proposition~\ref{prop:field}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(a)}]
+The difference of two of the equations $r_i^2=(x-x_i)^2+(y-y_i)^2$ is linear in $x$ and $y$. Three anchors that are not collinear therefore give polynomials $G$ and $H$ of degree two in $r_1,\dots,r_n$ such that for $r\in X_A$ the only point $(x,y)$ over $r$ is $(G(r),H(r))$. Let $Z\subset X_A$ be an irreducible curve, and let $x=G(r_1,\dots,r_n)$ and $y=H(r_1,\dots,r_n)$ in $K$. By~\eqref{eq:null} the equations $r_i^2=(x-x_i)^2+(y-y_i)^2$ hold in $K$, and $Z$ lies over a line or circle $\Gamma$ if and only if $x,y\in K$ satisfy the equation of $\Gamma$. With $z=x+iy$, $w=x-iy$ and $a_i=x_i+iy_i$ the assertion follows from Propositions~\ref{prop:forward} and~\ref{prop:converse}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(b)}]
+After an isometry of the plane, $P_i=(\alpha_i,0)$; a real isometry, written as a formula on $\C^2$, does not change $X_A$. For $r\in X_A$ the difference of the first two equations determines $x=G(r)$ with a polynomial $G$, and $r_i^2=(G(r)-\alpha_i)^2+q$ with $q=r_1^2-(G(r)-\alpha_1)^2$. Let $Z\subset X_A$ be an irreducible curve of geometric genus at most one. By~\eqref{eq:null} these equations hold in $K$ with $x=G(r_1,\dots,r_n)$, and $q=0$ by Proposition~\ref{prop:axis}. So $r_i=\varepsilon_i(x-\alpha_i)$ with $\varepsilon_i\in\{1,-1\}$, and by~\eqref{eq:null} the curve $Z$ is contained in the line $L_\varepsilon=\{(\varepsilon_i(t-\alpha_i))_i:t\in\C\}$. Since $Z$ and $L_\varepsilon$ are irreducible of dimension one, $Z=L_\varepsilon$. Conversely, $L_\varepsilon$ is contained in $X_A$, with $(x,y)=(t,0)$, and its function field is $\C(t)$, which has genus zero. If $L_\varepsilon=L_{\varepsilon'}$, then the point of $L_\varepsilon$ with parameter $t$ is the point of $L_{\varepsilon'}$ with the same parameter, because $G$ has the value $t$ there. So $\varepsilon=\varepsilon'$, and there are $2^n$ such lines.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(c)}]
+By assumption $A$ is not contained in a line. A line to which $A$ is adapted contains at least $n-4$ anchors, and a circle to which $A$ is adapted at least $n-3$. So there is no such line or circle, and part~(a) gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:both}]
+Let $E$ be an algebraic closure of $\C(s)$, where $s$ is a variable. Let $x,y\in E$, not both constant, and choose $r_i\in E$ with $r_i^2=(x-x_i)^2+(y-y_i)^2$. The polynomials $G\in\C[X_1,\dots,X_n]$ with $G(r_1,\dots,r_n)=0$ form a prime ideal. Since $x$ and $y$ are polynomials in the $r_i$, not all $r_i$ are constant, and so this is the ideal of an irreducible curve $Z$. By~\eqref{eq:null} the curve $Z$ is contained in $X_A$, and it lies over a line or circle $\Gamma$ if and only if $(x,y)$ satisfies the equation of~$\Gamma$. Part~(a) follows, because every $\Gamma_\C$ has a point with coordinates in $E$ that are not both constant.
+
+For part (b) let $\Gamma$ be a line $\{x=\gamma\}$ that contains no anchor, and take the point $(\gamma,s)$. If $Z$ had geometric genus at most one, then by Theorem~\ref{thm:main}(a) the point $(\gamma,s)$ would satisfy the equation of a line or circle $\Gamma'$ to which $A$ is adapted. The equation of a circle has the coefficient $1$ at $s^2$, so $\Gamma'$ is a line, and then $\Gamma'=\Gamma$. But $\Gamma$ contains no anchor, and $n\ge8$, so $A$ is not adapted to $\Gamma$.
+\end{proof}
+
+\section{The formal verification}\label{sec:formal}
+
+\subsection{Statements and definitions}
+The Lean package \texttt{DistanceCurves} is in the repository~\cite{repo}. It uses Lean~4.33.1~\cite{lean} and a fixed revision of Mathlib~\cite{mathlib}. The theorems of this article are stated in the file \texttt{DistanceCurves.lean}, in the namespace \texttt{DistanceCurves.Paper}. Table~\ref{tab:lean} lists them. To judge what has been proved, a reader has to compare this file and the definitions in \texttt{DistanceCurves/Definitions.lean}, about 130 lines that import only Mathlib, with Section~\ref{sec:intro}. Only Theorem~\ref{thm:genus} also refers to schemes; the definitions for it are in \texttt{DistanceCurves/Generic/Statement.lean}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Statement & Lean name in \texttt{DistanceCurves.Paper} & Remark\\
+\midrule
+Theorem~\ref{thm:main}(a) & \lean{theorem_1a}, \lean{theorem_1a_projection} & the point over $r\in X_A$ is unique\\
+Theorem~\ref{thm:main}(b) & \lean{theorem_1b}, \lean{theorem_1b_count} & anchors $(\alpha_i,0)$\\
+ & \lean{theorem_1b_collinear} & anchors on any line\\
+Theorem~\ref{thm:main}(c) & \lean{theorem_1c} & \\
+Theorem~\ref{thm:genus}(a) & \lean{theorem_2a}, \lean{theorem_2_exists} & \\
+Theorem~\ref{thm:genus}(b) & \lean{theorem_2b} & \\
+Theorem~\ref{thm:genus}(c) & \lean{theorem_2c} & \\
+Theorem~\ref{thm:both}(a), (b) & \lean{theorem_3a}, \lean{theorem_3b} & \\
+ & \lean{theorem_3c} & an example with $n=8$\\
+\bottomrule
+\end{tabular}
+\caption{The formal statements.}\label{tab:lean}
+\end{table}
+
+The definitions follow Section~\ref{sec:intro}, and the file \texttt{DistanceCurves/Supplements.lean} compares them with the usual notions. The zero sets of the prime ideals that stand for the irreducible curves are exactly the irreducible Zariski closed subsets of $\C^n$ of dimension one (\lean{exists_points_eq_iff}). A line is given by a unit normal and an offset, and a circle by its centre and its positive radius. These lines are exactly the one-dimensional affine subspaces of the plane (\lean{line_points}, \lean{finrank_direction_of_line}, \lean{exists_line_eq}), and the reflection used in the definition is the orthogonal reflection of Mathlib (\lean{mirror_line_eq_reflection}). The inversion is the one of Mathlib. The genus is a cardinal number, so that no finiteness is assumed or hidden in the statements. The genus of $\C(t)$ is zero (\lean{genus_ratFunc}).
+
+Table~\ref{tab:steps} gives the Lean names of the main steps of the proof. The theorems in its upper part are stated as they are printed here; they are in the file \texttt{DistanceCurves/Steps.lean}, except for \lean{CrossDist.moebius_classification}. Those in the lower part are in the namespace \texttt{Geometry017.Direct} and have the form in which the proof uses them. For instance, \lean{three_full} assumes $d(y)<2d(x)$, which follows from Proposition~\ref{prop:control} if there is no bilinear relation. The proof for smooth proper curves is written out in more detail in the file \texttt{paper/companion.pdf} of the repository, with the names of the Lean lemmas for every step.
+
+All statements of Sections~\ref{sec:models} to~\ref{sec:proofs} are verified, except for the comparisons with the literature and the remark on seven anchors at the end of Section~\ref{sec:bilinear}. The formal proofs have the same structure as the text, with two larger differences. Proposition~\ref{prop:field} is proved without the Riemann--Roch theorem, see Section~\ref{ss:field}. In the proof of Lemma~\ref{lem:roots} the assertions on $e$ and on the parity of $\ord_p(u)$ and $\ord_p(v)$ are proved by comparing orders, without completions (\lean{radical_ramification}). Smaller differences are listed in the companion file.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+\toprule
+Step & Lean name\\
+\midrule
+Equation~\eqref{eq:degree} & \lean{degree_formula}\\
+Proposition~\ref{prop:field} & \lean{proposition_3_2}\\
+Lemma~\ref{lem:three}, Proposition~\ref{prop:axis} & \lean{lemma_4_2}, \lean{proposition_4_1}\\
+Proposition~\ref{prop:bilinear} & \lean{proposition_6_1}\\
+Proposition~\ref{prop:count} & \lean{CrossDist.moebius_classification}\\
+Proposition~\ref{prop:forward} & \lean{proposition_7_2}\\
+Lemma~\ref{lem:roots}, Proposition~\ref{prop:converse} & \lean{lemma_8_1}, \lean{proposition_8_2}\\
+\midrule
+Lemma~\ref{lem:branch} & \lean{branch_budget}\\
+Proposition~\ref{prop:field}, both directions & \lean{genus_of_vector}, \lean{vector_complete}\\
+Lemmas~\ref{lem:parity} and~\ref{lem:shared} & \lean{parity_contact}, \lean{global_matches}\\
+Lemma~\ref{lem:interpolation}, Proposition~\ref{prop:control} & \lean{boxEval_vanish}, \lean{graph_control}\\
+Lemma~\ref{lem:full}, Proposition~\ref{prop:rational} & \lean{three_full}, \lean{rational_graph}\\
+Lemmas~\ref{lem:square} and~\ref{lem:parameter} & \lean{derivative_square_graph}, \lean{parameter_graph}\\
+$|\Sigma|\le4$ in Proposition~\ref{prop:forward} & \lean{four_odd}\\
+\bottomrule
+\end{tabular}
+\caption{The main steps of the proof.}\label{tab:steps}
+\end{table}
+
+\subsection{Two standard facts proved on the way}\label{ss:field}
+The version of Mathlib that we use contains neither the Riemann--Roch theorem for curves nor the formula~\eqref{eq:degree} in the form needed here. We describe how the package proves what is needed.
+
+\emph{The degree formula.} For an effective divisor $E$ the functions $f$ with $\ord_p(f)\ge-E(p)$ for all $p$ span a space of dimension at most $1+\deg E$. Let $f\ne0$ have $k$ zeros and $d$ poles, counted with multiplicity. There are $k$ functions whose orders at the zeros of $f$ are prescribed in such a way that their products with $1,f,\dots,f^{N-1}$ are linearly independent for every $N$. All these products have poles bounded by a fixed divisor plus $N$ times the divisor of poles of $f$. So $Nk\le\text{const}+Nd$ for all $N$, and $k\le d$. The same for $1/f$ gives equality.
+
+\emph{Functions with one pole.} For every point $p$ and all large $m$ there is a function whose only pole is at $p$ and has order $m$. To see this, suppose first that every function without poles outside $p$ is constant. Then the dimension bound above holds without any condition on the orders at $p$, and the argument for the degree formula, applied to a function $f$ with a simple pole at $p$, gives $Nk\le\text{const}+N(d-1)$ for all $N$. So $k<d$, in contradiction to the degree formula. Hence there is a nonconstant function $x_0$ whose only pole is at $p$, of order $m_0$, say. Multiplying a function that has a simple pole at $p$ by suitable powers of functions $x_0-c$ with $c\in\C$, we get a function $y_0$ whose only pole is at $p$ and has an order congruent to $1$ modulo $m_0$. The products $x_0^iy_0^j$ have all large pole orders.
+
+\emph{A vector field in genus at most one.} Let $p$ be a point, $m>2$, and $x$ a function whose only pole is at $p$ and has order $m$. Let $F=\C(x)$. For $0\le i<m$ let $w_i$ be the smallest number congruent to $i$ modulo $m$ that is the order of the pole at $p$ of a function without poles outside $p$, and let $b_i$ be such a function; $w_0=0$, and $b_0$ is constant. Subtracting constant multiples of the functions $x^jb_i$ one sees that $b_0,\dots,b_{m-1}$ generate the $\C[x]$-module of all functions without poles outside $p$. They are a basis of $K$ over $F$, because the $w_i$ are different modulo $m$. Let $y_0,\dots,y_{m-1}$ be the dual basis for the trace form of $K/F$. Then $\Tr(y_ig)\in\C[x]$ for every function $g$ without poles outside $p$, and therefore the differential $y_i\,dx$ has no poles outside~$p$: this is the classical relation between the trace and the different. The coefficient of $b_i$ in $1/y_i$ is $\Tr(1)=m\ne0$, and the orders at $p$ of the nonzero terms $fb_j$ with $f\in F$ are different for different $j$. It follows that $\ord_p(y_i)\ge w_i$, and $y_i\,dx$ is regular at $p$ if $w_i>m$.
+
+If there were no function whose only pole is at $p$ and has order one or two, then $w_1,w_2>m$, and $y_1\,dx$, $y_2\,dx$ would be linearly independent global differentials. So in genus at most one there is such a function for every point~$p$. If some function has a simple pole and no other pole, it generates $K$, and there is a vector field. Otherwise let $x$ be a function whose only pole is at $p$ and has order two, and let $y$ have a single pole, at $p$, of smallest possible odd order $n$; then $n\ge3$. After adding a polynomial in $x$ to $y$ we have $y^2=f(x)$ with a polynomial $f$ of degree $n$. It has no multiple root $c$, since $y/(x-c)$ would have a single pole, at $p$, of the smaller odd order $n-2$. So $dx/y$ has no poles outside $p$, and its order at $p$ is $n-3$. If $n\ge5$, then $dx/y$ and $x\,dx/y$ are two linearly independent global differentials, which is excluded. So $n=3$, and $f$ is a cubic polynomial without multiple root. The derivation with $Dx=2y$ and $Dy=f'(x)$ is a vector field.
+
+\subsection{Sources of the code and related formalizations}\label{ss:sources}
+The definitions of the spaces of global differentials on a smooth proper curve are adapted from the project~\cite{gln} (Apache License~2.0). Proposition~\ref{prop:count} was formalized for the article~\cite{B8}; its three files are used without the declarations that are not needed here and with two lemmas made public. The theorems on étale and smooth homomorphisms, on the relative normalization, on the properness of projective schemes and the valuative criterion are those of Mathlib.
+
+Theorem~\ref{thm:genus}(a), the comparison of differentials in Theorem~\ref{thm:genus}(b) and the degree formula have been formalized before, in Lean~4 and partly in greater generality. Li~\cite{Li} proved the Riemann--Roch theorem for function fields. The repository~\cite{FLT} contains smooth proper models of function fields of one variable over infinite perfect fields, the comparison of their global differentials with the differentials that are regular at all places, and the Riemann--Roch theorem. We did not use this code. Our proofs of these facts are independent and use only Mathlib.
+
+\subsection{Checks}
+The package contains no \texttt{sorry} and no axioms of its own, and all its theorems depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A script in the repository builds the package, checks this for every declaration, and sends all modules of the package through the Lean kernel a second time with \texttt{leanchecker}. This detects declarations that were added without a check by the kernel; it is not an independent implementation of the kernel. Mathlib itself is not replayed.
+
+Two programs in exact arithmetic test whether the definitions mean what they should. They do not use the theorem and prove nothing. The first one takes 900 sets of anchors with a given line or circle $\Gamma$, computes the genus of the curves over $\Gamma$ from the polynomials $(x-x_i)^2+(y-y_i)^2$ by the Riemann--Hurwitz formula, and compares it with Definition~\ref{def:adapted}. The second one takes 260 sets of eight to ten anchors. It determines the Möbius transformations $M$ with $M(a_i)=\bar a_i$ for at least three anchors for which the set $\Sigma$ of Proposition~\ref{prop:count} has at most four elements, and compares them with the list of all lines and circles to which the anchors are adapted. By the first step of the proof of Proposition~\ref{prop:count} there are no other $M$ with $|\Sigma|\le4$; the program does not test this step.
+
+\subsection{What is not verified}
+The comparison with earlier work, the statement that eight cannot be replaced by seven, and the arithmetic consequences of the classification in~\cite{B8}, which use Faltings's theorem, are not part of the formal verification.
+
+\begin{thebibliography}{99}
+
+\bibitem{AAC}
+L.~Alpöge, an anonymous collaborator and Claude,
+\emph{Alpöge--Anonymous--Claude Lean proofs: readable edition},
+edited by A.~V.~Sutherland, GitHub repository, December 2026, file \texttt{LowGenusFermatCurves.lean},
+\url{https://github.com/AndrewVSutherland/alpoge-anon-claude}.
+
+\bibitem{FLT}
+Anthropic,
+\emph{Fermat's Last Theorem in Lean 4},
+GitHub repository, September 2026,
+\url{https://github.com/anthropics/fermats-last-theorem}.
+
+\bibitem{B8}
+A.~Bernhard,
+\emph{Rational Distances Between Two Planar Point Sets},
+certXiv, version~8, 22~December 2026,
+\url{https://certxiv.org/abs/certxiv:2612.00060v8}.
+
+\bibitem{repo}
+A.~Bernhard,
+\emph{DistanceCurves: Lean~4 package of Experiment 017},
+GitHub repository, 2027,
+\url{https://github.com/andebians/experiment-017-lean}.
+
+\bibitem{F}
+G.~Faltings,
+\emph{Endlichkeitssätze für abelsche Varietäten über Zahlkörpern},
+Inventiones Mathematicae \textbf{73} (1983), 349--366.
+
+\bibitem{gln}
+constantterm,
+\emph{gln},
+GitHub repository, file \texttt{Challenge.lean},
+\url{https://github.com/constantterm/gln}.
+
+\bibitem{GRR}
+J.~Grivaux, J.~Restrepo Velasquez and E.~Rousseau,
+\emph{On Lang's conjecture for some product-quotient surfaces},
+Annali della Scuola Normale Superiore di Pisa, Classe di Scienze (5) \textbf{18} (2018), 1483--1501,
+\href{https://doi.org/10.2422/2036-2145.201610_014}{doi:10.2422/2036-2145.201610\_014}.
+
+\bibitem{He1}
+A.~Henriksson,
+\emph{Erdos Ulam v1},
+Zenodo preprint, 26~November 2026; the title of the text is ``Genus-two heights and hyperbolic surfaces in the Erdős--Ulam problem'',
+\href{https://doi.org/10.5281/zenodo.24557126}{doi:10.5281/zenodo.24557126}.
+
+\bibitem{La}
+A.~Lavault,
+\emph{A Lean 4 proof of finiteness for $3\times3$ magic squares of distinct rational squares},
+preprint, December 2026,
+\url{https://hexagonmath.org/2612.08411v1}.
+
+\bibitem{lean}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean 4 Theorem Prover and Programming Language},
+Automated Deduction -- CADE 28 (2021), 625--635,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{Li}
+G.~Li,
+\emph{Riemann--Roch for Function Fields, in Lean 4},
+GitHub repository, July 2026,
+\url{https://github.com/vaca22/riemann-roch-function-fields}.
+
+\bibitem{mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (2020), 367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{P12}
+H.~Pasten,
+\emph{Representation of squares by monic second degree polynomials in the field of $p$-adic meromorphic functions},
+Transactions of the American Mathematical Society \textbf{364} (2012), 417--446,
+\href{https://doi.org/10.1090/S0002-9947-2011-05530-3}{doi:10.1090/S0002-9947-2011-05530-3}.
+
+\bibitem{P17}
+H.~Pasten,
+\emph{Definability of Frobenius orbits and a result on rational distance sets},
+Monatshefte für Mathematik \textbf{182} (2017), 99--126,
+\href{https://doi.org/10.1007/s00605-016-0973-2}{doi:10.1007/s00605-016-0973-2}.
+
+\bibitem{PPV}
+H.~Pasten, T.~Pheidas and X.~Vidaux,
+\emph{A survey on Büchi's problem: new presentations and open problems},
+Journal of Mathematical Sciences \textbf{171} (2010), 765--781,
+\href{https://doi.org/10.1007/s10958-010-0181-x}{doi:10.1007/s10958-010-0181-x}.
+
+\bibitem{Sa}
+S.~Sato,
+\emph{Curves of Genus at Most One on the Perfect Cuboid Surface},
+preprint, December 2026,
+\url{https://hexagonmath.org/2612.00964v2}.
+
+\bibitem{SV}
+A.~Shlapentokh and X.~Vidaux,
+\emph{The analogue of Büchi's problem for function fields},
+Journal of Algebra \textbf{330} (2011), 482--506,
+\href{https://doi.org/10.1016/j.jalgebra.2011.01.008}{doi:10.1016/j.jalgebra.2011.01.008}.
+
+\bibitem{St}
+N.~Steinmetz,
+\emph{Remark on meromorphic functions sharing five pairs},
+Analysis, published online 26~January 2015,
+\href{https://doi.org/10.1515/anly-2014-1296}{doi:10.1515/anly-2014-1296}.
+
+\bibitem{V}
+P.~Vojta,
+\emph{Diagonal quadratic forms and Hilbert's tenth problem},
+Contemporary Mathematics \textbf{270} (2000), 261--274,
+\href{https://doi.org/10.1090/conm/270/04378}{doi:10.1090/conm/270/04378}.
+
+\bibitem{X}
+W.~Xue,
+\emph{MewBeyond/unit-square-rational-distance: v1.0.0},
+Zenodo, 26~December 2026, file \texttt{paper/many.tex},
+\href{https://doi.org/10.5281/zenodo.25664184}{doi:10.5281/zenodo.25664184}.
+
+\end{thebibliography}
+\end{document}

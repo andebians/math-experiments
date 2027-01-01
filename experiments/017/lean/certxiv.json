@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"run": "checks/verify_1_lines_and_circles.py", "timeout_seconds": 120},
+    {"run": "checks/verify_2_moebius_graphs.py", "timeout_seconds": 180},
+    {"run": "tools/audit_claims.py", "timeout_seconds": 60}
+  ]
+}

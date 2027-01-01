@@ -1,5 +1,7 @@
 # 017 · A differential approach on the covering curve
 
+**Development record.** These are the files in which the proof for a smooth proper curve was developed, together with notes on the intermediate steps. The finished package, which merges them and adds the passage from irreducible curves on the distance variety, is in [../lean](../lean/). The [experiment README](../README.md) describes the result.
+
 Can one handle higher-degree projections without constructing the dual curve in the proof of Experiment 008, Proposition Vojta–Pasten (label prop:line)? This standalone supplement takes the function field of the curve carrying the distances as its starting point. It includes the original 017 definitions. No priority claim is made.
 
 ## Classification proved at the generic point
@@ -109,7 +111,7 @@ The constructor principalOnCurve needs only the original model, integrality, pro
 
 The sole additional hypothesis of axis_of_vector is VectorGoal. For every such curve of genus at most one there is a nonzero complex derivation of the function field preserving all closed-point stalks. [Trace017](Trace017.lean) proves it in `vector_complete`. The earlier vector_reduction derives this from AlternativeGoal. The alternative is detailed in Vector.md. The independent route in Gap.md requires only the one-point rank bound.
 
-[Finish017](Finish017.lean) derives the forward direction of PartB under VectorGoal. The converse is separate. For the graph equation, graph_from_vector proves that both derivatives are nonzero given a regular nonzero vector field and the presentation hypotheses. [Disc017](Disc017.lean) later proves the bilinear relation for two varying projections. Earlier audits are retained to show the intermediate conditional reductions. The original model files come from andebians/math-experiments, experiments/017/lean. The extracted genus definition retains its attribution and [license](LICENSE-gln).
+[Finish017](Finish017.lean) derives the forward direction of PartB under VectorGoal. The converse is separate. For the graph equation, graph_from_vector proves that both derivatives are nonzero given a regular nonzero vector field and the presentation hypotheses. [Disc017](Disc017.lean) later proves the bilinear relation for two varying projections. Earlier audits are retained to show the intermediate conditional reductions. The original model files come from the first formulation in [../formulation](../formulation/). The extracted genus definition retains its attribution and [license](LICENSE-gln).
 
 ## Reproduction
 

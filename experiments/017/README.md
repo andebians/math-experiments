@@ -1,78 +1,61 @@
-# 017 · Formalizing the Geometry of Rational Distance Sets
+# 017 · Curves of genus at most one on distance varieties: a formally verified classification
 
-Can constantterm/gln close the gap in Experiment 008?
+[PDF](note.pdf) · [LaTeX](note.tex) · [Experiment page](index.html) · [Lean sources and checks](lean/README.md) · [Detailed proof along the Lean files](lean/paper/companion.pdf)
 
-**Status · 1 January 2027.** [classification_complete](direct/Complete017.lean) proves both equivalences of Theorem 1.2 from [008](../008/) for function fields of smooth proper curves under the [presentation and lift hypotheses](direct/Geometry017.lean). The [differential proof](direct/Disc.md) uses global vector fields and interpolation on fibres, then reuses the Möbius count from 008.
+Andreas Bernhard · AI-generated version 1 · 1 January 2027. No independent human review. No priority claim is made.
 
-**Audit.** Claude reported “verified with caveats” for [06136e92](https://github.com/andebians/math-experiments/commit/06136e928adc02de25a79b0b6cf343fd5c372c62068b02b66f752cca09dc1bbb). The clean build and kernel replay of all 98 project modules passed according to the audit. Mathlib itself was not replayed. The [axiom report](direct/CompleteAudit.txt) lists only `propext`, `Classical.choice` and `Quot.sound`.
+## Question and reference
 
-**Main gap.** The passage from an irreducible curve in the distance variety X_A to this formulation remains outside Lean. It requires formalizing X_A, constructing a smooth proper model, comparing genera and relating containment of the projected curve to the generic-point equation. A concrete example satisfying `PresentsCurve` would also provide a useful check.
+[Experiment 008](../008/) classifies the irreducible curves of geometric genus at most one on the distance variety X_A of a set A of at least eight points of the plane (Theorem 1.2 of [certxiv:2612.00060v8](https://certxiv.org/abs/certxiv:2612.00060v8)). Some steps of the proof were formally verified there, among them the final count for Möbius maps, but not the theorem itself. Can the whole theorem be stated and proved in Lean?
 
-### Original formulation and supporting lemmas
+## Result
 
-[Statements](lean/Geometry017.lean) · [Genus](lean/Geometry017/Genus.lean) · [Proofs](lean/Geometry017/Distances.lean) · [Audit](lean/Audit.lean) · [Output](lean/Audit.txt) · [License for the extract](lean/LICENSE-gln)
+Yes. X_A ⊂ ℂⁿ is the set of all r with r_i² = (x − x_i)² + (y − y_i)² for some (x, y) ∈ ℂ², where (x_i, y_i) are the n ≥ 8 points of A. Lean 4 with Mathlib checks the following statements about irreducible curves in ℂⁿ, given by their prime ideals.
 
-This is a formalization experiment based on earlier work. No new classification result is claimed. No independent human review is recorded.
+- **Theorem 1(a).** If A is not contained in a line, an irreducible curve on X_A has geometric genus at most one if and only if it lies over a real line or circle Γ to which A is adapted: the points of A outside the line Γ belong to at most two pairs of mirror images, or the points of A outside the circle Γ and different from its centre belong to at most one pair of inverse points.
+- **Theorem 1(b).** If A is contained in a line, these curves are 2ⁿ explicit lines.
+- **Theorem 1(c).** If no line contains n − 4 or more points of A and no circle n − 3 or more, there are no such curves.
+- **Theorem 2.** Every finite extension of ℂ(t) is the function field of a smooth proper curve, and its genus, defined through its valuation rings, is the dimension of the space of global differentials on this curve. It is at most one if and only if there is a nonzero global vector field.
+- **Theorem 3.** If A is not contained in a line, there are curves on X_A over every line and circle, and for n ≥ 8 also curves of genus at least two.
 
-## 1 · What was missing
+## Novelty and prior art
 
-[008](https://github.com/andebians/math-experiments/tree/main/experiments/008) already has polynomial reconstruction over the complex numbers in DistanceVariety, an adapted-locus test in Moebius, and results including FibreData.bidegree_one_of_le and moebius_classification. Roadmap.RationalCurveTarget asks for a forward implication over rational functions. It cannot quantify over curves of genus one. The count in CurveCombinatorics assumes geometric inequalities. Nothing here rechecks the whole of 008.
+- Theorem 1 is Theorem 1.2 of Experiment 008. Part (b) is due to Vojta (2000) and Pasten (2012); the proof given here is theirs, written with a vector field.
+- New as far as we found: the proof that in (a) there are no other curves. It works on the smooth model of the curve with a global vector field, nine marked fibres and interpolation by polynomials of low degree. It does not use the Riemann–Hurwitz formula or the singularities of the projected curve. Not all of its steps are new. The count of common marked values is a special case of an inequality of Grivaux, Restrepo Velasquez and Rousseau (2018) and is also in Henriksson (2026) and Experiment 008; auxiliary polynomials are used by Pasten (2017) and Henriksson.
+- Theorem 2 is classical. Smooth proper models of function fields and the comparison of differentials have been formalised in Lean before.
+- The main contribution is the formal verification. Curves of genus at most one have been treated in Lean before on other surfaces: Fermat surfaces (Alpöge and others), the perfect cuboid surface (Sato) and the surface of 3 × 3 magic squares of squares (Lavault). No earlier formal proof of Theorem 1 was found.
 
-## 2 · Compatibility
+The literature search was limited; the sources and what was read of them are listed in [lean/SOURCES.md](lean/SOURCES.md).
 
-| Need | Assessment |
-| --- | --- |
-| Smooth proper integral curves and their function fields | Mathlib supplies the ingredients. Model is a scheme over the complex numbers. Integrality is a typeclass argument. PresentsCurve requires properness and smoothness of relative dimension one. |
-| A genus usable over the complex numbers | The SectionsAndComplements construction in [Challenge.lean](https://github.com/constantterm/gln/blob/main/Challenge.lean#L29401-L29439) works over any field. It takes the dimension of compatible Kähler differentials on affine opens. This is the intended invariant on smooth proper curves. No comparison theorem with another definition of genus is assumed or proved. |
-| Adapted real lines and circles | Reuse the equations of 008, including its exceptional points. The line or circle is real even when the generic point is complex. |
-| Normalization, ramification and singularity estimates | No ready-to-use chain from the inspected gln interface to the exact 008 hypotheses was identified. This is a limited interface audit, not an exhaustive search of gln. |
+## Verification status
 
-## 3 · Isolation
-
-Geometry017/Genus.lean extracts the definitions Fn through genus, changes imports and namespace and drops unrelated declarations. It uses the Lean 4.33.1 and Mathlib revision of 008. No gln build, number-field assumptions, announced statements or conjectures are dependencies. Geometry017/Distances.lean takes LineOrCircle through Adapted from 008's CrossDist/Moebius.lean in a fresh namespace. These are local copies, so a future combined build should share one definition. See LICENSE-gln for the extracted material.
-
-## 4 · What the statements mean
-
-Read Geometry017.lean starting at PresentsCurve. Classification is the conjunction of PartA and PartB. All three are definitions of propositions, with no assumption that they are true.
-
-For an irreducible curve Z of distance vectors, take a smooth proper model C of its function field. The coordinate functions r generate that field over the constants. Conversely the closure of the image of the rational map given by r is intended to recover Z. A nonconstant coordinate excludes a point. Generation excludes using a higher cover with a different genus. Establishing this correspondence formally, including existence of the model and agreement of genera, remains open.
-
-* **A.** Three noncollinear anchors determine x and y by subtracting squared distances and solving two linear equations. The statement equates genus at most one with the generic point satisfying the complexified equation of an adapted line or circle. For an irreducible image, a polynomial identity at its generic point expresses containment of the closure.
-* **B.** After horizontal alignment the corresponding equations determine x and q = y². Requiring y in the field would be stronger. For instance a variable q need not have a rational square root. The statement equates genus at most one with membership in a signed line. The separate line_count theorem counts these candidate lines even over the complex numbers. It does not classify all low-genus curves.
-
-## 5 · Supporting results in the original Lean package
-
-| Declaration | Conclusion |
-| --- | --- |
-| lift_unique, projection_unique | Uniqueness of both projected coordinates, first over a field of characteristic zero and then for the actual function field and real anchor hypothesis |
-| axis_unique | Two distinct horizontal anchors determine x and q uniquely |
-| signed_iff, signed_iff_zero | Signed form is equivalent to a lift on the axis and, for two distinct anchors, to q vanishing |
-| signed_iff_line | The signed formula describes exactly the union of the parametrized lines |
-| line_injective, line_count | Distinct sign patterns give different subsets, hence exactly 2^n lines for any two distinct anchors among the n |
-
-The line count uses a test parameter one unit away from the anchor whose sign is being compared. Uniqueness forces the same parameter on both lines. Equality then forces equality of that sign.
-
-**Later results.** The plan at this stage was to compute the genus of the projective line and to transport it to the function field of a signed line. The reverse implication of B was proved differently, in [Converse017](direct/Converse017.lean), by showing that every global differential vanishes at the poles of x. The forward direction of B is in [Trace017](direct/Trace017.lean) and both directions of A are in [Circle017](direct/Circle017.lean) and [Complete017](direct/Complete017.lean).
+- All theorems are proved in Lean 4 with Mathlib: [lean/DistanceCurves.lean](lean/DistanceCurves.lean), namespace `DistanceCurves.Paper`, with the definitions in [lean/DistanceCurves/Definitions.lean](lean/DistanceCurves/Definitions.lean). Standard axioms only; `leanchecker` replayed all modules of the package, not Mathlib itself.
+- Two Python programs compute genera and Möbius maps for examples independently and agree with the definitions. They prove nothing.
+- Not formalised: the comparison with the literature, the fact that eight cannot be replaced by seven (Experiment 008), and the arithmetic consequences.
+- On 1 January 2027 an AI audit of an earlier state of the Lean files ([direct](direct/), commit [06136e92](https://github.com/andebians/math-experiments/commit/06136e928adc02de25a79b0b6cf343fd5c372c62068b02b66f752cca09dc1bbb)) found no error in the proof. Its main reservation was that the theorem was then proved only for an abstract smooth curve, without the passage from curves on X_A. This passage, the existence of the smooth model and the comparison of the genera are now part of the Lean proof.
+- Two AI instances that had not written the article checked a draft of version 1. One compared the Lean statements with the article and found that they agree; it corrected two sentences on the scope of the verification and supplied a stronger form of Theorem 1(b). The other one rechecked the written proof and found it correct; one lemma lacked a hypothesis in its wording, and the sketch in Section 10.2 lacked three reasons. All points are corrected in version 1.
 
 ## Reproduction
 
-For the classification proof, follow the [direct package instructions](direct/README.md#reproduction). The commands below cover the original formulation.
-
-With elan installed, run from the [Lean project directory](lean/).
+Needs Python 3, and for Lean [elan](https://github.com/leanprover/elan) and Git. Lean 4.33.1, Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. The PDF files are built with Tectonic.
 
 ```sh
-lake update
-lake exe cache get
-lake build
-lake env lean Audit.lean
+cd lean
+sh verify.sh
+sh tools/verify_lean.sh
 ```
 
-The recorded check used the Lean compiler directly with the pinned Mathlib build cache on LEAN_PATH. Audit.lean prints the targets and the dependencies of each proof. The audit is not independent validation of the choice of definitions.
+The directory [lean](lean/) is a copy of [andebians/experiment-017-lean](https://github.com/andebians/experiment-017-lean) at commit `18540308b52a0395f7905b32b7f201c98b6c5281`.
 
-### Source fingerprints (SHA-256)
+## Development files
 
-```
-7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d  Challenge.lean
-6f87d2b16aec23b99571c1c44e5e603ca68e0d90a05c165354b7fda9a1e9196a  note.tex
-cb48cfce1d00792e609ad847d77683fd04f58389ae7023c1b62e8e03f7a200c0  Moebius.lean
-```
+- [direct](direct/) holds the files in which the proof for a smooth proper curve was developed, with notes on the intermediate steps. The finished package merges them.
+- [formulation](formulation/) is the first formulation of the two statements for a smooth proper curve, with eight supporting lemmas.
+
+## Publication on certXiv
+
+Not submitted.
+
+## Revision history
+
+- Version 1, 1 January 2027.

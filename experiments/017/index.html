@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curves of genus at most one on distance varieties: a formally verified classification</title>
+<style>body{max-width:48rem;margin:2rem auto;padding:0 1rem;line-height:1.55}h1,h2{line-height:1.2}a{text-underline-offset:.15em}</style>
+</head>
+<body>
+<p><a href="../../index.html">Math Experiments</a> / Experiment 017</p>
+<h1>Curves of genus at most one on distance varieties: a formally verified classification</h1>
+<p><strong>Andreas Bernhard · AI-generated version 1 · 1 January 2027. No independent human review. No priority claim is made.</strong></p>
+<p><a href="note.pdf">PDF</a> · <a href="note.tex">LaTeX source</a> · <a href="https://github.com/andebians/math-experiments/tree/main/experiments/017/lean">Lean sources and checks</a> · <a href="lean/paper/companion.pdf">Detailed proof along the Lean files</a> · <a href="https://github.com/andebians/math-experiments/blob/main/experiments/017/README.md">Reproduction instructions</a></p>
+<h2>Date</h2>
+<p>1 January 2027 (version 1)</p>
+<h2>Original research question and reference</h2>
+<p>Experiment 008 classifies the irreducible curves of geometric genus at most one on the distance variety of a set of at least eight points of the plane (Theorem 1.2 of <a href="https://certxiv.org/abs/certxiv:2612.00060v8">certxiv:2612.00060v8</a>, <a href="../008/index.html">experiment page</a>). Some steps of the proof were formally verified there, among them the final count for Möbius maps, but not the theorem itself. Can the whole theorem be stated and proved in Lean?</p>
+<h2>Abstract</h2>
+<p>The distance variety of a set <i>A</i> of <i>n</i> points (<i>x</i><sub><i>i</i></sub>, <i>y</i><sub><i>i</i></sub>) of the Euclidean plane consists of all <i>r</i> in ℂ<sup><i>n</i></sup> such that <i>r</i><sub><i>i</i></sub><sup>2</sup> = (<i>x</i> − <i>x</i><sub><i>i</i></sub>)<sup>2</sup> + (<i>y</i> − <i>y</i><sub><i>i</i></sub>)<sup>2</sup> for all <i>i</i> and some (<i>x</i>, <i>y</i>) in ℂ<sup>2</sup>. The article presents a proof, verified in Lean 4 with Mathlib, of the classification of the irreducible curves of geometric genus at most one on this variety for <i>n</i> ≥ 8. If <i>A</i> is not contained in a line, these are the irreducible curves on the variety that lie over a real line or circle Γ of the following kind: Γ is a line and the points of <i>A</i> outside Γ lie in at most two pairs of mirror images, or Γ is a circle and the points of <i>A</i> outside Γ and different from its centre lie in at most one pair of inverse points. If <i>A</i> is contained in a line, there are exactly 2<sup><i>n</i></sup> such curves, all of them lines; this case is due to Vojta and Pasten. The theorem is known from Experiment 008. New are the formal verification and a part of the proof that there are no other curves in the first case. The proof works on the smooth model of the curve, with a global vector field, nine marked fibres and interpolation by polynomials of low degree.</p>
+<h2>Verification status</h2>
+<ul>
+<li>Classification: formal verification of a known theorem with a partly new proof; literature search limited; not independently reviewed by a human.</li>
+<li>All three theorems are proved in Lean 4 with Mathlib, for irreducible curves in ℂ<sup><i>n</i></sup> given by their prime ideals. The statements are in <a href="https://github.com/andebians/math-experiments/blob/main/experiments/017/lean/DistanceCurves.lean">DistanceCurves.lean</a>, namespace <code>DistanceCurves.Paper</code>, and the definitions in <a href="https://github.com/andebians/math-experiments/blob/main/experiments/017/lean/DistanceCurves/Definitions.lean">Definitions.lean</a>. They depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, and leanchecker replayed all modules of the package; Mathlib itself was not replayed.</li>
+<li>New as far as we found: the formal verification of this theorem, and a part of the proof of the forward implication of Theorem 1(a), namely the transfer along fibres and the exclusion of quadratic relations. The count that precedes them is a special case of an inequality of Grivaux, Restrepo Velasquez and Rousseau (2018), and auxiliary polynomials are used by Pasten (2017) and Henriksson (2026).</li>
+<li>Known before: Theorem 1 is Theorem 1.2 of Experiment 008; its part (b) is due to Vojta (2000) and Pasten (2012). Theorem 2 (smooth proper models, comparison of two definitions of the genus, vector fields) is classical, and its first two parts have been formalised in Lean before in similar form. Curves of genus at most one have been treated in Lean before on other surfaces: Fermat surfaces (Alpöge and others), the perfect cuboid surface (Sato) and the surface of 3 × 3 magic squares of squares (Lavault). No earlier formal proof of Theorem 1 was found.</li>
+<li>Two Python programs compute genera and Möbius maps for examples independently and agree with the definitions. They prove nothing.</li>
+<li>Not formalised: the comparison with the literature, the fact that eight cannot be replaced by seven (Experiment 008), and the arithmetic consequences of the classification.</li>
+<li>An AI audit of an earlier state of the Lean files found no error in the proof. Its main reservation, the missing passage from curves on the distance variety to the abstract smooth curve of the formal proof, is now closed in Lean.</li>
+<li>Two AI instances that had not written the article checked a draft of version 1. One found that the Lean statements agree with the article, the other one that the written proof is correct. The inaccurate sentences and missing reasons that they found are corrected.</li>
+</ul>
+<h2>PDF</h2>
+<p><a href="note.pdf">note.pdf</a> (16 pages); <a href="lean/paper/companion.pdf">companion.pdf</a> (28 pages), a detailed proof that follows the Lean files</p>
+<h2>LaTeX source</h2>
+<p><a href="note.tex">note.tex</a></p>
+<h2>Code and proof files</h2>
+<p><a href="https://github.com/andebians/math-experiments/tree/main/experiments/017/lean">Repository copy</a> with the Lean package DistanceCurves, <a href="https://github.com/andebians/math-experiments/tree/main/experiments/017/lean/checks">checks</a>, <a href="https://github.com/andebians/math-experiments/blob/main/experiments/017/lean/verify.sh">verify.sh</a> and <a href="https://github.com/andebians/math-experiments/blob/main/experiments/017/lean/tools/verify_lean.sh">verify_lean.sh</a>. It is a copy of <a href="https://github.com/andebians/experiment-017-lean">andebians/experiment-017-lean</a> at commit <a href="https://github.com/andebians/experiment-017-lean/tree/18540308b52a0395f7905b32b7f201c98b6c5281">1854030</a>. The files in which the proof was developed are in <a href="https://github.com/andebians/math-experiments/tree/main/experiments/017/direct">direct</a> and <a href="https://github.com/andebians/math-experiments/tree/main/experiments/017/formulation">formulation</a>.</p>
+<h2>Related discussions</h2>
+<p><a href="../008/index.html">Experiment 008</a> contains the theorem with its first proof, the example with seven points and the arithmetic consequences.</p>
+<h2>Revision history</h2>
+<ul>
+<li>Version 1, 1 January 2027.</li>
+</ul>
+</body>
+</html>
