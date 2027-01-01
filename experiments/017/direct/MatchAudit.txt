@@ -1,0 +1,162 @@
+Geometry017.Direct.contact_finite {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) (a : Fin 8 → ℂ)
+  (p : ClosedPt C) (i : Fin 8) : contactAt x a p (some i) = max ((valAt p).o (x - (Geometry017.constants C) (a i))) 0
+'Geometry017.Direct.contact_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.contact_nn {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) (a : Fin 8 → ℂ)
+  (p : ClosedPt C) (i : Marks) : 0 ≤ contactAt x a p i
+'Geometry017.Direct.contact_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.contact_unique {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) {a : Fin 8 → ℂ}
+  (ia : Function.Injective a) (p : ClosedPt C) (i j : Marks) (u : 0 < contactAt x a p i) (v : 0 < contactAt x a p j) :
+  i = j
+'Geometry017.Direct.contact_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.parity_contact {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) {a b : Fin 8 → ℂ} (ia : Function.Injective a)
+  (ib : Function.Injective b) (r : Fin 8 → ↑(CategoryTheory.Over.left C).functionField)
+  (eq : ∀ (i : Fin 8), r i ^ 2 = (x - (Geometry017.constants C) (a i)) * (y - (Geometry017.constants C) (b i)))
+  (p : ClosedPt C) (i : Marks) : 2 ∣ contactAt x a p i + contactAt y b p i
+'Geometry017.Direct.parity_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.branch_budget {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) (dx : V.D x ≠ 0)
+  (a : Fin 8 → ℂ) (p : ClosedPt C) :
+  have B := (valAt p).o (V.D x) + 2 * depth x p;
+  0 ≤ B ∧ ∀ (i : Marks), contactAt x a p i ≤ B + 1
+'Geometry017.Direct.branch_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.local_matches {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) (dx : V.D x ≠ 0) {a b : Fin 8 → ℂ} (ia : Function.Injective a)
+  (p : ClosedPt C) (par : ∀ (i : Marks), 2 ∣ contactAt x a p i + contactAt y b p i) :
+  ∑ i, contactAt x a p i ≤ 2 * ((valAt p).o (V.D x) + 2 * depth x p) + ∑ i, shared x y a b p i
+'Geometry017.Direct.local_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.order_sum {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (T : Finset (ClosedPt C))
+  {f : ↑(CategoryTheory.Over.left C).functionField} (n : f ≠ 0) (sub : (principalOnCurve C f).support ⊆ T) :
+  ∑ p ∈ T, (valAt p).o f = 0
+'Geometry017.Direct.order_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.global_matches {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) (dx : V.D x ≠ 0) {a b : Fin 8 → ℂ} (ia : Function.Injective a)
+  (par : ∀ (p : ClosedPt C) (i : Marks), 2 ∣ contactAt x a p i + contactAt y b p i) (T : Finset (ClosedPt C))
+  (cov : coversMarks T x a) (der : (principalOnCurve C (V.D x)).support ⊆ T) :
+  5 * ∑ p ∈ T, depth x p ≤ ∑ i, ∑ p ∈ T, shared x y a b p i
+'Geometry017.Direct.global_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.omit_lightest (f : Marks → ℤ) (d : ℤ) (pos : 0 < d) (h : 5 * d ≤ ∑ i, f i) :
+  ∃ i, 4 * d < ∑ j ∈ Finset.univ.erase i, f j
+'Geometry017.Direct.omit_lightest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.interpolateBox {n : ℕ} (a b : Fin 8 → ℂ) (T : Finset Marks) (small : T.card < (n + 1) * (n + 1)) :
+  ∃ c, (∃ j, c j ≠ 0) ∧ ∀ k ∈ T, ∑ j, c j * markedBox a b j k = 0
+'Geometry017.Direct.interpolateBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.boxEval_value {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {n : ℕ}
+  {x y : ↑(CategoryTheory.Over.left C).functionField} {p : ClosedPt C} {u v : ℂ} (hx : Value p x u) (hy : Value p y v)
+  (c : BoxIdx n → ℂ) : Value p (boxEval x y c) (∑ j, c j * monomialBox u v j)
+'Geometry017.Direct.boxEval_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.boxEval_order {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {n : ℕ}
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (nx : x ≠ 0) (ny : y ≠ 0) (p : ClosedPt C) (c : BoxIdx n → ℂ)
+  (k : ℤ) (h : k ≤ 0 ∨ k = 1 ∧ 0 < depth x p ∧ 0 < depth y p ∧ c (corner n) = 0) :
+  (valAt p).atLeast (boxEval x y c) (k - ↑n * depth x p - ↑n * depth y p)
+'Geometry017.Direct.boxEval_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.boxEval_shared {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {n : ℕ}
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) {a b : Fin 8 → ℂ} (p : ClosedPt C) (c : BoxIdx n → ℂ) (i : Marks)
+  (h : ∑ j, c j * markedBox a b j i = 0) (u : 0 < contactAt x a p i) (v : 0 < contactAt y b p i) :
+  (valAt p).atLeast (boxEval x y c) (1 - ↑n * depth x p - ↑n * depth y p)
+'Geometry017.Direct.boxEval_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.boxEval_vanish {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] {n : ℕ}
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) {a b : Fin 8 → ℂ} (ia : Function.Injective a)
+  (T : Finset (ClosedPt C)) (out : ∀ p ∉ T, depth x p = 0 ∧ depth y p = 0) (S : Finset Marks) (c : BoxIdx n → ℂ)
+  (h : ∀ i ∈ S, ∑ j, c j * markedBox a b j i = 0)
+  (big : ↑n * ∑ p ∈ T, depth x p + ↑n * ∑ p ∈ T, depth y p < ∑ i ∈ S, ∑ p ∈ T, shared x y a b p i) : boxEval x y c = 0
+'Geometry017.Direct.boxEval_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.best_three (f : Marks → ℤ) : ∃ S, S.card = 3 ∧ ∑ i, f i ≤ 3 * ∑ i ∈ S, f i
+'Geometry017.Direct.best_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.three_bound {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) {a b : Fin 8 → ℂ} (ia : Function.Injective a)
+  (T : Finset (ClosedPt C)) (out : ∀ p ∉ T, depth x p = 0 ∧ depth y p = 0) (no : ¬BilinearRelation x y)
+  (S : Finset Marks) (hs : S.card ≤ 3) : ∑ i ∈ S, ∑ p ∈ T, shared x y a b p i ≤ ∑ p ∈ T, depth x p + ∑ p ∈ T, depth y p
+'Geometry017.Direct.three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.graph_control {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)] (V : VectorField C)
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (dx : V.D x ≠ 0) (dy : V.D y ≠ 0) (a b : Fin 8 → ℂ)
+  (ia : Function.Injective a) (ib : Function.Injective b) (r : Fin 8 → ↑(CategoryTheory.Over.left C).functionField)
+  (eq : ∀ (i : Fin 8), r i ^ 2 = (x - (Geometry017.constants C) (a i)) * (y - (Geometry017.constants C) (b i))) :
+  (∃ c, (∃ j, c j ≠ 0) ∧ boxEval x y c = 0 ∧ ∃ i, ∀ k ∈ Finset.univ.erase i, ∑ j, c j * markedBox a b j k = 0) ∧
+    (¬BilinearRelation x y → 2 * max (mapDegree x) (mapDegree y) ≤ 3 * min (mapDegree x) (mapDegree y))
+'Geometry017.Direct.graph_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.degree_on {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {z : ↑(CategoryTheory.Over.left C).functionField} {T : Finset (ClosedPt C)} (m : (principalOnCurve C z).support ⊆ T) :
+  mapDegree z = ∑ p ∈ T, depth z p
+'Geometry017.Direct.degree_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.linear_order {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  (x : ↑(CategoryTheory.Over.left C).functionField) (p : ClosedPt C) (a b : ℂ) :
+  (valAt p).atLeast ((Geometry017.constants C) a * x + (Geometry017.constants C) b) (-depth x p)
+'Geometry017.Direct.linear_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.linear_indep {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  {x : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x) {a b : ℂ}
+  (e : (Geometry017.constants C) a * x + (Geometry017.constants C) b = 0) : a = 0 ∧ b = 0
+'Geometry017.Direct.linear_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.linear_degree {C : Geometry017.Model} [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) (a b c d : ℂ) (nz : ¬(a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0))
+  (eq :
+    ((Geometry017.constants C) a * x + (Geometry017.constants C) b) * y =
+      (Geometry017.constants C) c * x + (Geometry017.constants C) d) :
+  mapDegree y ≤ mapDegree x
+'Geometry017.Direct.linear_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.bilinear_equal_degree {C : Geometry017.Model}
+  [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left C)] [AlgebraicGeometry.IsProper (CategoryTheory.Over.hom C)]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 (CategoryTheory.Over.hom C)]
+  {x y : ↑(CategoryTheory.Over.left C).functionField} (mx : ∀ (c : ℂ), (Geometry017.constants C) c ≠ x)
+  (my : ∀ (c : ℂ), (Geometry017.constants C) c ≠ y) (rel : BilinearRelation x y) : mapDegree x = mapDegree y
+'Geometry017.Direct.bilinear_equal_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry017.Direct.forward_constraints (m : ℕ) (a : Fin m → ℂ) (hm : 8 ≤ m) (ha : Function.Injective a)
+  (X : Geometry017.Model) [AlgebraicGeometry.IsIntegral (CategoryTheory.Over.left X)]
+  (r : Fin m → ↑(CategoryTheory.Over.left X).functionField) (model : Geometry017.PresentsCurve X r)
+  (x y : ↑(CategoryTheory.Over.left X).functionField)
+  (lift :
+    Geometry017.Lift (fun i => (Geometry017.constants X) ↑(a i).re) (fun i => (Geometry017.constants X) ↑(a i).im) r x
+      y)
+  (g : Geometry017.genus X ≤ 1) (e : Fin 8 → Fin m) (ie : Function.Injective e) :
+  (∃ c,
+      (∃ j, c j ≠ 0) ∧
+        boxEval (x + (Geometry017.constants X) Complex.I * y) (x - (Geometry017.constants X) Complex.I * y) c = 0 ∧
+          ∃ i, ∀ k ∈ Finset.univ.erase i, ∑ j, c j * markedBox (a ∘ e) (⇑(starRingEnd ℂ) ∘ a ∘ e) j k = 0) ∧
+    have u := mapDegree (x + (Geometry017.constants X) Complex.I * y);
+    have v := mapDegree (x - (Geometry017.constants X) Complex.I * y);
+    2 * max u v ≤ 3 * min u v
+'Geometry017.Direct.forward_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]

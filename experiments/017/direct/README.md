@@ -2,6 +2,10 @@
 
 Can one handle higher-degree projections without constructing the dual curve in the proof of Experiment 008, Proposition Vojta–Pasten (label prop:line)? This standalone supplement takes the function field of the curve carrying the distances as its starting point. It includes the original 017 definitions. No priority claim is made.
 
+## Necessary conditions for PartA
+
+[Match017](Match017.lean) proves forward_constraints. The two projections satisfy a nonzero polynomial relation of degree at most two in each variable. Their pole degrees on the covering curve differ by at most a factor of 3/2. This leaves the genuinely quadratic case open. See the [counting argument](Match.md) and [audit](MatchAudit.txt).
+
 ## PartA proved from adapted geometry to the genus bound
 
 [Circle017](Circle017.lean) proves partA_reverse for the original presentation, lift and adapted geometry. A lift on an adapted line or circle has genus at most one. This implication also holds for collinear anchors. The count and injectivity are used only for the circle.
@@ -113,5 +117,6 @@ Lean 4.33.1 with Mathlib pinned as in Experiment 008. Run from the extracted dir
     lake env lean TraceAudit.lean
     lake env lean ConverseAudit.lean
     lake env lean CircleAudit.lean
+    lake env lean MatchAudit.lean
 
 Local checks used the Lean compiler directly against the available Mathlib binary cache, in dependency order from lakefile.toml. The cache revision was not independently identified. The pinned Lake configuration was checked separately. No clean network rebuild was run.
